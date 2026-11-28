@@ -223,11 +223,15 @@ class FCastClient(
         volume: Double? = null
     ) {
         scope.launch {
-            val metadata = if (negotiatedVersion >= 3 && (!title.isNullOrBlank() || !thumbnailUrl.isNullOrBlank())) {
+            val resolvedThumbnail = thumbnailUrl?.trim()?.takeIf {
+                it.startsWith("http://", ignoreCase = true) ||
+                    it.startsWith("https://", ignoreCase = true)
+            }
+            val metadata = if (negotiatedVersion >= 3 && (!title.isNullOrBlank() || resolvedThumbnail != null)) {
                 FCastGenericMetadata(
                     type = 0,
                     title = title?.takeIf { it.isNotBlank() },
-                    thumbnailUrl = thumbnailUrl?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
+                    thumbnailUrl = resolvedThumbnail
                 )
             } else {
                 null
@@ -239,7 +243,7 @@ class FCastClient(
                 speed = if (negotiatedVersion >= 2) 1.0 else null,
                 metadata = metadata
             )
-            Log.d(TAG, "Sending FCast PLAY: url=$url, container=$container, title=$title")
+            Log.d(TAG, "Sending FCast PLAY: url=$url, container=$container, title=$title, thumbnailUrl=$resolvedThumbnail")
             sendPacketSafe(FCastProtocol.encodeJsonPacket(FCastOpcode.PLAY, message))
         }
     }

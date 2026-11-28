@@ -248,10 +248,9 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
                 ?: metadata?.title?.toString()?.takeIf { it.isNotEmpty() }
                 ?: this@FCastPlayerWrapper.stationName
                 ?: "AMARadio Live"
-            val artworkUrl = metadata?.artworkUri?.toString()
-                ?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
+            val artworkUrl = extractRemoteArtworkUrl(metadata?.artworkUri)
 
-            Log.d(TAG, "Playing via FCast: url='$resolvedUrl', mime='$mimeType', title='$title'")
+            Log.d(TAG, "Playing via FCast: url='$resolvedUrl', mime='$mimeType', title='$title', thumbnail='$artworkUrl'")
 
             withContext(Dispatchers.Main) {
                 fcastManager.play(
@@ -261,6 +260,19 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
                     thumbnailUrl = artworkUrl
                 )
             }
+        }
+    }
+
+    private fun extractRemoteArtworkUrl(uri: android.net.Uri?): String? {
+        if (uri == null) return null
+        val candidate = when (uri.scheme?.lowercase()) {
+            "http", "https" -> uri.toString()
+            "content" -> uri.getQueryParameter("url")
+            else -> null
+        }?.trim()
+        return candidate?.takeIf {
+            it.startsWith("http://", ignoreCase = true) ||
+                it.startsWith("https://", ignoreCase = true)
         }
     }
 
