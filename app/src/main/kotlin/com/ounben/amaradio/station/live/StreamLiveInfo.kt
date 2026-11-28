@@ -4,7 +4,7 @@ import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
-class StreamLiveInfo(
+data class StreamLiveInfo(
     var rawMetadata: Map<String, String>? = null,
     var title: String = "",
     var artist: String = "",

@@ -167,7 +167,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         override fun getTimerSeconds(): Long = this@PlayerService.getTimerSeconds()
         override fun getCurrentStationID(): String? = this@PlayerService.itsCurrentStation?.StationUuid
         override fun getCurrentStation(): DataRadioStation? = this@PlayerService.itsCurrentStation
-        override fun getMetadataLive(): StreamLiveInfo = this@PlayerService.liveInfo
+        override fun getMetadataLive(): StreamLiveInfo = this@PlayerService.liveInfo.copy()
         override fun getShoutcastInfo(): ShoutcastInfo? = this@PlayerService.streamInfo
         override fun getIsHls(): Boolean = this@PlayerService.isHls
         override fun isPlaying(): Boolean = this@PlayerService.radioPlayer?.isPlaying() ?: false
@@ -1100,7 +1100,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 if (provider == CoverArtProvider.OFF) {
                     clearTrackCoverArt()
                     if (liveInfo.artUrl.isNotEmpty()) {
-                        liveInfo.artUrl = ""
+                        liveInfo = liveInfo.copy(artUrl = "")
                         sendBroadCast(PLAYER_SERVICE_META_UPDATE)
                     }
                     updateMetadata(forceArtworkRefresh = true)
@@ -1108,6 +1108,10 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     val station = itsCurrentStation
                     if (station != null && radioPlayer?.isPlaying() == true && liveInfo.hasArtistAndTrack()) {
                         clearTrackCoverArt()
+                        if (liveInfo.artUrl.isNotEmpty()) {
+                            liveInfo = liveInfo.copy(artUrl = "")
+                            sendBroadCast(PLAYER_SERVICE_META_UPDATE)
+                        }
                         fetchTrackCoverArtIfEnabled(station, liveInfo)
                     }
                 }
@@ -1192,7 +1196,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
             currentCoverArtUrl = artUrl
             currentCoverArtBitmap = coverBitmap
-            liveInfo.artUrl = artUrl
+            liveInfo = liveInfo.copy(artUrl = artUrl)
             trackHistoryRepository?.setTrackArtUrlForMatchingLatest(expectedStationUuid, expectedTitle, artUrl)
             sendBroadCast(PLAYER_SERVICE_META_UPDATE)
             updateMetadata(station, expectedTitle, forceArtworkRefresh = true)
@@ -1735,7 +1739,11 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     }
     override fun foundLiveStreamInfo(liveInfo: StreamLiveInfo) {
         val oldTitle = this.liveInfo.title
-        this.liveInfo = liveInfo
+        this.liveInfo = if (oldTitle == liveInfo.title && liveInfo.artUrl.isEmpty() && !currentCoverArtUrl.isNullOrEmpty()) {
+            liveInfo.copy(artUrl = currentCoverArtUrl.orEmpty())
+        } else {
+            liveInfo
+        }
         
         if (oldTitle != this.liveInfo.title) {
             if (Utils.isDebug) {
