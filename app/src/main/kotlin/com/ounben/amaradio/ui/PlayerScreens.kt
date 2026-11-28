@@ -40,10 +40,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import android.content.SharedPreferences
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
+import androidx.preference.PreferenceManager
 import coil.compose.AsyncImage
 import com.ounben.amaradio.R
+import com.ounben.amaradio.coverart.CoverArtLookupService
+import com.ounben.amaradio.coverart.CoverArtProvider
 import com.ounben.amaradio.history.TrackHistoryEntry
 import com.ounben.amaradio.history.TrackHistoryViewModel
 import com.ounben.amaradio.players.PlayState
@@ -226,6 +230,26 @@ fun FullPlayer(
     val pagerState = rememberPagerState(initialPage = 0, pageCount = { 2 })
     val coroutineScope = rememberCoroutineScope()
     val safeSelectedIndex = pagerState.currentPage.coerceIn(0, 1)
+
+    val sharedPrefs = remember(context) { PreferenceManager.getDefaultSharedPreferences(context) }
+    var coverArtProvider by remember(sharedPrefs) {
+        mutableStateOf(
+            CoverArtProvider.fromPrefValue(
+                sharedPrefs.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
+            )
+        )
+    }
+    DisposableEffect(sharedPrefs) {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
+            if (key == CoverArtLookupService.PREF_COVER_ART_PROVIDER) {
+                coverArtProvider = CoverArtProvider.fromPrefValue(
+                    prefs.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
+                )
+            }
+        }
+        sharedPrefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { sharedPrefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
 
     Column(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceVariant)) {
         HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
@@ -449,22 +473,75 @@ fun FullPlayer(
                             .padding(horizontal = 24.dp, vertical = 16.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        val artSize = minOf(maxWidth, maxHeight).coerceIn(140.dp, 360.dp)
-                        Surface(
-                            modifier = Modifier.size(artSize),
-                            shape = RoundedCornerShape(12.dp),
-                            color = MaterialTheme.colorScheme.surface,
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                            tonalElevation = 0.dp
-                        ) {
-                            TrackOrStationArtwork(
-                                artUrl = activeArtUrl,
-                                stationName = station?.Name ?: "",
-                                stationUuid = station?.StationUuid ?: "",
-                                stationIconUrl = station?.IconUrl,
-                                cornerRadius = 12.dp,
-                                modifier = Modifier.fillMaxSize()
-                            )
+                        val isCoverArtOff = coverArtProvider == CoverArtProvider.OFF
+                        if (isCoverArtOff) {
+                            val availableArtHeight = (maxHeight - 92.dp).coerceAtLeast(100.dp)
+                            val artSize = minOf(maxWidth, availableArtHeight).coerceIn(100.dp, 300.dp)
+                            Column(
+                                modifier = Modifier.fillMaxSize(),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
+                            ) {
+                                Surface(
+                                    modifier = Modifier.size(artSize),
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = MaterialTheme.colorScheme.surface,
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                    tonalElevation = 0.dp
+                                ) {
+                                    TrackOrStationArtwork(
+                                        artUrl = activeArtUrl,
+                                        stationName = station?.Name ?: "",
+                                        stationUuid = station?.StationUuid ?: "",
+                                        stationIconUrl = station?.IconUrl,
+                                        cornerRadius = 12.dp,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                }
+                                Surface(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = MaterialTheme.colorScheme.surface,
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                    tonalElevation = 0.dp
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Info,
+                                            contentDescription = null,
+                                            tint = AmaradioAmber,
+                                            modifier = Modifier.size(20.dp)
+                                        )
+                                        Text(
+                                            text = stringResource(R.string.cover_art_disabled_hint),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                            }
+                        } else {
+                            val artSize = minOf(maxWidth, maxHeight).coerceIn(140.dp, 360.dp)
+                            Surface(
+                                modifier = Modifier.size(artSize),
+                                shape = RoundedCornerShape(12.dp),
+                                color = MaterialTheme.colorScheme.surface,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                tonalElevation = 0.dp
+                            ) {
+                                TrackOrStationArtwork(
+                                    artUrl = activeArtUrl,
+                                    stationName = station?.Name ?: "",
+                                    stationUuid = station?.StationUuid ?: "",
+                                    stationIconUrl = station?.IconUrl,
+                                    cornerRadius = 12.dp,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            }
                         }
                     }
                 }

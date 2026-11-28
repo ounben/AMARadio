@@ -203,6 +203,7 @@
     <string name="cover_art_provider_musicbrainz">MusicBrainz (open data)</string>
     <string name="cover_art_provider_itunes">iTunes Search</string>
     <string name="cover_art_provider_auto">MusicBrainz + iTunes fallback</string>
+    <string name="cover_art_disabled_hint">Album art lookup is turned off. You can enable it in Settings using MusicBrainz or iTunes.</string>
 
     <string name="settings_connectivity">Connectivity</string>
     <string name="settings_connect_timeout">Connection timeout</string>
