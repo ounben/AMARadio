@@ -136,6 +136,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     private var isTransitioning = false
     private var lastNotificationUpdateTime: Long = 0
     private var lastNotifiedState: PlayState? = null
+    private var lastNotifiedStationUuid: String? = null
+    private var lastNotifiedSubtitle: String? = null
+    private var lastNotifiedCoverArtUrl: String? = null
     private val NOTIFICATION_THROTTLE_MS = 1200L 
     private val pendingIntentFlag = PendingIntent.FLAG_IMMUTABLE
     internal lateinit var amaradioBrowser: AMARadioBrowser
@@ -1278,7 +1281,12 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 }
 
                 mediaSession?.setCustomLayout(listOf())
-                updateNotification(if (radioPlayer?.isPlaying() == true) PlayState.Playing else PlayState.Paused)
+                val notifPlayState = when {
+                    radioPlayer?.playState == PlayState.PrePlaying -> PlayState.PrePlaying
+                    radioPlayer?.isPlaying() == true -> PlayState.Playing
+                    else -> PlayState.Paused
+                }
+                updateNotification(notifPlayState, force = forceArtworkRefresh)
 
                 if (Utils.isDebug) {
                     Log.d("METADATA_SYNC", "Metadata synced. Station: ${station.Name}, Title: $liveTitle, CoverArt: ${currentCoverArtUrl != null}")
@@ -1379,21 +1387,31 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         return if (radioPlayer?.isPlaying() == true || isTransitioning) liveInfo.title else ""
     }
 
-    private fun updateNotification(playState: PlayState) {
+    private fun updateNotification(playState: PlayState, force: Boolean = false) {
         val station = itsCurrentStation
         val logicalState = if (pauseReason == PauseReason.USER) PlayState.Paused else playState
         
         val now = System.currentTimeMillis()
         val isTransition = logicalState == PlayState.PrePlaying || logicalState == PlayState.Idle || isTransitioning
+        val currentStationUuid = station?.StationUuid
+        val currentSubtitle = getDisplaySubtitle()
+        val currentCoverUrl = if (radioPlayer?.isPlaying() == true || isTransitioning) currentCoverArtUrl else null
         
-        // CRITICAL FIX: Always allow state changes to pass the throttle (e.g. Play -> Pause).
-        // Only throttle frequent identical states (like continuous buffering or playing updates).
-        val stateChanged = logicalState != lastNotifiedState
-        if (!stateChanged && !isTransition && logicalState != PlayState.Error && (now - lastNotificationUpdateTime < NOTIFICATION_THROTTLE_MS)) {
+        // CRITICAL FIX: Always allow state, station, subtitle, or cover art changes to pass the throttle.
+        // Only throttle frequent identical updates (like repeated buffering/playing ticks).
+        val contentChanged =
+            logicalState != lastNotifiedState ||
+            currentStationUuid != lastNotifiedStationUuid ||
+            currentSubtitle != lastNotifiedSubtitle ||
+            currentCoverUrl != lastNotifiedCoverArtUrl
+        if (!force && !contentChanged && !isTransition && logicalState != PlayState.Error && (now - lastNotificationUpdateTime < NOTIFICATION_THROTTLE_MS)) {
             return
         }
         lastNotificationUpdateTime = now
         lastNotifiedState = logicalState
+        lastNotifiedStationUuid = currentStationUuid
+        lastNotifiedSubtitle = currentSubtitle
+        lastNotifiedCoverArtUrl = currentCoverUrl
 
         handler?.post {
             // Force a refresh of the MediaSession state for system UI (Lockscreen/Quick Settings)
@@ -1511,8 +1529,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             isTransitioning = false
         }
 
-        // IMPORTANT: Sync system metadata. This handles the Play/Pause button and text in System UI.
-        updateMetadata() 
+        // IMPORTANT: Sync system metadata. Force refresh on Playing so cached title/cover art
+        // that arrived during PrePlaying/transition is guaranteed to reach MediaSession & Notification.
+        updateMetadata(forceArtworkRefresh = (status == PlayState.Playing)) 
         
         if (status == PlayState.Idle && pauseReason == PauseReason.USER) {
             // Keep the notification in Paused state even if engine stops
@@ -1635,15 +1654,19 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
             override fun getMediaMetadata(): MediaMetadata {
                 val station = itsCurrentStation ?: return MediaMetadata.EMPTY
+                val expectedSubtitle = getDisplaySubtitle()
                 if (radioPlayer?.isLocal == false) {
-                    val liveTitle = liveInfo.title.ifEmpty { station.Name }
+                    val liveTitle = expectedSubtitle.ifEmpty { station.Name }
                     return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
                 }
                 val realMetadata = super.getMediaMetadata()
+                val subtitleOutOfSync = expectedSubtitle.isNotEmpty() && realMetadata.artist?.toString() != expectedSubtitle
+                val artworkOutOfSync = (radioPlayer?.isPlaying() == true || isTransitioning) &&
+                    currentCoverArtBitmap != null && realMetadata.artworkData == null
 
-                // FORCE: If transition is active or metadata is incomplete, use our verified builder.
-                if (isTransitioning || realMetadata.title == null || (realMetadata.artworkUri == null && realMetadata.artworkData == null) || realMetadata.mediaType == MediaMetadata.MEDIA_TYPE_RADIO_STATION) {
-                    val liveTitle = liveInfo.title.ifEmpty { station.Name }
+                // FORCE: If transition is active or metadata is incomplete/out of sync, use our verified builder.
+                if (isTransitioning || subtitleOutOfSync || artworkOutOfSync || realMetadata.title == null || (realMetadata.artworkUri == null && realMetadata.artworkData == null) || realMetadata.mediaType == MediaMetadata.MEDIA_TYPE_RADIO_STATION) {
+                    val liveTitle = expectedSubtitle.ifEmpty { station.Name }
                     return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
                 }
                 return realMetadata
@@ -1659,7 +1682,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 val station = itsCurrentStation
                 if (radioPlayer?.isLocal == false && station != null) {
                     val streamUrl = (if (!station.playableUrl.isNullOrEmpty()) station.playableUrl else station.StreamUrl) ?: ""
-                    val liveTitle = liveInfo.title.ifEmpty { station.Name }
+                    val liveTitle = getDisplaySubtitle().ifEmpty { station.Name }
                     val metadata = Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
                     return Media3Utils.buildLiveMediaItem(
                         android.net.Uri.parse(streamUrl), 
@@ -1672,7 +1695,8 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 if ((realItem == null || isTransitioning) && station != null) {
                     val streamUrl = (if (!station.playableUrl.isNullOrEmpty()) station.playableUrl else station.StreamUrl) ?: ""
                     
-                    val metadata = Media3Utils.buildMetadata(station, station.Name, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+                    val liveTitle = getDisplaySubtitle().ifEmpty { station.Name }
+                    val metadata = Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
                     
                     return Media3Utils.buildLiveMediaItem(
                         android.net.Uri.parse(streamUrl), 
