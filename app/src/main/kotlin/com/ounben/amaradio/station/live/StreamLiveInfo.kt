@@ -38,8 +38,8 @@ data class StreamLiveInfo(
             return
         }
 
-        // 2. Pattern: Standard "Artist - Title" but with possible embedded tags
-        val parts = fullTitle.split(Regex(" [-–:] | by ", RegexOption.IGNORE_CASE), 2)
+        // 2. Pattern: Standard "Artist - Title" (including Unicode dashes/minus like U+02D7 "˗", em-dash "—", minus "−")
+        val parts = fullTitle.split(Regex("""\s+[\p{Pd}\u02D7\u2212:|]\s+|\s+by\s+""", RegexOption.IGNORE_CASE), 2)
         if (parts.size == 2) {
             artist = sanitizeMetadataField(parts[0])
             track = sanitizeMetadataField(parts[1])

@@ -68,7 +68,7 @@ class CoverArtLookupService(
             RegexOption.IGNORE_CASE
         )
         private val DASH_QUALIFIER_REGEX = Regex(
-            """\s*[-–—]\s*(?:radio\s*edit|clean|explicit|album\s*version|single\s*version|live.*|.*remaster.*|acoustic.*|.*remix.*|bonus\s*track|original\s*mix|instrumental|demo)$""",
+            """\s*[\p{Pd}\u02D7\u2212]\s*(?:radio\s*edit|clean|explicit|album\s*version|single\s*version|live.*|.*remaster.*|acoustic.*|.*remix.*|bonus\s*track|original\s*mix|instrumental|demo)$""",
             RegexOption.IGNORE_CASE
         )
         private val NON_ALNUM_REGEX = Regex("""[^a-z0-9\s]""")

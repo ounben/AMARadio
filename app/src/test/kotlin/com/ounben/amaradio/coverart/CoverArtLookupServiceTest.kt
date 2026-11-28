@@ -1,5 +1,6 @@
 package com.ounben.amaradio.coverart
 
+import com.ounben.amaradio.station.live.StreamLiveInfo
 import kotlinx.coroutines.runBlocking
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -13,6 +14,20 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CoverArtLookupServiceTest {
+
+    @Test
+    fun streamLiveInfo_splitsUnicodeDashesLikeNrjModifierMinus() {
+        val nrj = StreamLiveInfo(mapOf("StreamTitle" to "Rosa Linn \u02D7 SNAP"))
+        assertTrue(nrj.hasArtistAndTrack())
+        assertEquals("Rosa Linn", nrj.artist)
+        assertEquals("SNAP", nrj.track)
+        assertEquals("Rosa Linn - SNAP", nrj.title)
+
+        val emDash = StreamLiveInfo(mapOf("StreamTitle" to "The Cure \u2014 Just Like Heaven"))
+        assertTrue(emDash.hasArtistAndTrack())
+        assertEquals("The Cure", emDash.artist)
+        assertEquals("Just Like Heaven", emDash.track)
+    }
 
     @Test
     fun placeholderAndInvalidMetadata_areSkipped() {
