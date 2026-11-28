@@ -25,7 +25,8 @@ object Media3Utils {
         station: DataRadioStation,
         liveTitle: String? = null,
         bitmap: Bitmap? = null,
-        groupTitle: String? = null
+        groupTitle: String? = null,
+        coverArtUri: Uri? = null
     ): MediaMetadata {
         val stationName = station.Name
         
@@ -48,7 +49,7 @@ object Media3Utils {
             .setIsBrowsable(false)
             .setIsPlayable(true)
             
-        val artworkUri = StationIconProvider.getIconUri(station.StationUuid, station.Name, station.IconUrl)
+        val artworkUri = coverArtUri ?: StationIconProvider.getIconUri(station.StationUuid, station.Name, station.IconUrl)
         
         if (bitmap == null) {
             builder.setArtworkUri(artworkUri)

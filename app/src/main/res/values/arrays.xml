@@ -61,6 +61,20 @@
         <item>large</item>
     </string-array>
 
+    <string-array name="cover_art_provider_entries">
+        <item>@string/cover_art_provider_off</item>
+        <item>@string/cover_art_provider_musicbrainz</item>
+        <item>@string/cover_art_provider_itunes</item>
+        <item>@string/cover_art_provider_auto</item>
+    </string-array>
+
+    <string-array name="cover_art_provider_values" translatable="false">
+        <item>off</item>
+        <item>musicbrainz</item>
+        <item>itunes</item>
+        <item>auto</item>
+    </string-array>
+
     <string-array name="language_entries">
         <item>@string/theme_system</item>
         <item>English</item>

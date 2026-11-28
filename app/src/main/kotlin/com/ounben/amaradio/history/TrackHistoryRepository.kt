@@ -51,6 +51,15 @@ class TrackHistoryRepository(application: Application) {
         }
     }
 
+    fun setTrackArtUrlForMatchingLatest(stationUuid: String, title: String, artUrl: String) {
+        queryExecutor.execute {
+            val latest = dao.getLastInsertedHistoryItem()
+            if (latest != null && latest.stationUuid == stationUuid && latest.title == title) {
+                dao.setTrackArtUrl(latest.uid, artUrl)
+            }
+        }
+    }
+
     fun deleteHistory() {
         queryExecutor.execute { dao.deleteHistory() }
     }

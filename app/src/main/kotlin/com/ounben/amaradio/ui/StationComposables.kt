@@ -202,6 +202,60 @@ fun StationIcon(
     }
 }
 
+/**
+ * Displays online-resolved track album art when [artUrl] is present, seamlessly falling back
+ * to the station's [StationIcon] while loading, on error, or when no album art is available.
+ */
+@Composable
+fun TrackOrStationArtwork(
+    artUrl: String?,
+    stationName: String,
+    stationUuid: String,
+    stationIconUrl: String?,
+    modifier: Modifier = Modifier
+) {
+    if (artUrl.isNullOrBlank()) {
+        StationIcon(
+            stationName = stationName,
+            stationUuid = stationUuid,
+            iconUrl = stationIconUrl,
+            modifier = modifier
+        )
+        return
+    }
+
+    val context = LocalContext.current
+    var showCover by remember(artUrl) { mutableStateOf(false) }
+
+    val coverRequest = remember(artUrl) {
+        ImageRequest.Builder(context)
+            .data(artUrl)
+            .size(512, 512)
+            .crossfade(true)
+            .build()
+    }
+
+    Box(modifier = modifier.clip(RoundedCornerShape(8.dp)), contentAlignment = Alignment.Center) {
+        if (!showCover) {
+            StationIcon(
+                stationName = stationName,
+                stationUuid = stationUuid,
+                iconUrl = stationIconUrl,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+        AsyncImage(
+            model = coverRequest,
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+            onState = { state ->
+                showCover = state is AsyncImagePainter.State.Success
+            }
+        )
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StationListTemplate(
@@ -465,10 +519,11 @@ fun TrackListItem(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-            StationIcon(
+            TrackOrStationArtwork(
+                artUrl = track.artUrl,
                 stationName = track.stationName.ifEmpty { track.stationUuid },
                 stationUuid = track.stationUuid,
-                iconUrl = track.stationIconUrl,
+                stationIconUrl = track.stationIconUrl,
                 modifier = Modifier.fillMaxSize()
             )
         }

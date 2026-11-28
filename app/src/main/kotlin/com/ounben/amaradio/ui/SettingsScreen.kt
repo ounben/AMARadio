@@ -346,6 +346,14 @@ fun SettingsScreen(
                     icon = Icons.Default.GraphicEq,
                     onCheckedChange = { viewModel.updateBoolean("settings_volume_normalization", it) }
                 )
+                SettingsListPreference(
+                    title = stringResource(R.string.settings_cover_art_lookup),
+                    currentValue = uiState.coverArtProvider,
+                    entries = stringArrayResource(R.array.cover_art_provider_entries),
+                    entryValues = stringArrayResource(R.array.cover_art_provider_values),
+                    icon = Icons.Default.Album,
+                    onValueChange = { viewModel.updateString("settings_cover_art_provider", it) }
+                )
                 SettingsClickable(
                     title = stringResource(R.string.settings_equalizer),
                     icon = Icons.Default.Equalizer,

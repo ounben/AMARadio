@@ -8,7 +8,8 @@ class StreamLiveInfo(
     var rawMetadata: Map<String, String>? = null,
     var title: String = "",
     var artist: String = "",
-    var track: String = ""
+    var track: String = "",
+    var artUrl: String = ""
 ) : Parcelable {
 
     init {

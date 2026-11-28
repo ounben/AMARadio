@@ -48,6 +48,8 @@ import com.ounben.amaradio.IPlayerService
 import com.ounben.amaradio.InMemoryStationQueue
 import com.ounben.amaradio.R
 import com.ounben.amaradio.Utils
+import com.ounben.amaradio.coverart.CoverArtLookupService
+import com.ounben.amaradio.coverart.CoverArtProvider
 import com.ounben.amaradio.database.toDataStation
 import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import com.ounben.amaradio.favorites.FavoriteListHelper
@@ -90,6 +92,11 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     internal var itsCurrentStation: DataRadioStation? = null
     @Volatile
     private var currentStationBitmap: Bitmap? = null
+    @Volatile
+    private var currentCoverArtBitmap: Bitmap? = null
+    @Volatile
+    private var currentCoverArtUrl: String? = null
+    private var coverArtJob: Job? = null
     private var radioPlayer: RadioPlayer? = null
     private var currentForwardingPlayer: Player? = null
     private var audioManager: AudioManager? = null
@@ -276,6 +283,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
         
         sharedPref = PreferenceManager.getDefaultSharedPreferences(this)
+        sharedPref?.registerOnSharedPreferenceChangeListener(coverArtPrefListener)
         handler = Handler(mainLooper)
         
         itsContext = this
@@ -453,6 +461,8 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
     override fun onDestroy() {
         if (Utils.isDebug) Log.d(tag, "PlayService should be destroyed.")
+        sharedPref?.unregisterOnSharedPreferenceChangeListener(coverArtPrefListener)
+        clearTrackCoverArt()
         serviceScope.cancel()
         stop()
         mediaSession?.run {
@@ -650,6 +660,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             withContext(Dispatchers.Main) {
                 if (this@PlayerService.itsCurrentStation?.StationUuid != fullStation.StationUuid) {
                     currentStationBitmap = null
+                    clearTrackCoverArt()
                 }
                 this@PlayerService.itsCurrentStation = fullStation
                 this@PlayerService.lastPlayStartTime = 0 // Reset time basis for new station to prevent AA sync issues
@@ -659,7 +670,12 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 currentStationBitmap = bitmap
                 
                 // Initial metadata: Use current live title if available, else null (will fallback to tags)
-                val metadata = Media3Utils.buildMetadata(fullStation, liveInfo.title, bitmap)
+                val metadata = Media3Utils.buildMetadata(
+                    fullStation,
+                    liveInfo.title,
+                    getActiveArtworkBitmap() ?: bitmap,
+                    coverArtUri = getActiveCoverArtUri()
+                )
                 
                 // 1. Update Player Playlist Metadata
                 radioPlayer?.player?.let { player ->
@@ -735,6 +751,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         val station = itsCurrentStation
         if (station != null) {
             // ALWAYS reset metadata & bitmap for a fresh start. NO "old" data.
+            clearTrackCoverArt()
             liveInfo = StreamLiveInfo(null)
             lastPushedLiveTitle = null
             currentStationBitmap = null
@@ -876,6 +893,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         pauseReason = PauseReason.USER 
         lastMeteredConnectionWarningTime = 0
         notificationIsActive = false
+        clearTrackCoverArt()
         liveInfo = StreamLiveInfo(null)
         streamInfo = null
         forceStopAudioWarning()
@@ -1013,7 +1031,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setSmallIcon(R.drawable.ic_play_arrow_24dp)
-            .setLargeIcon(currentStationBitmap)
+            .setLargeIcon(getActiveArtworkBitmap())
             .addAction(R.drawable.ic_stop_24dp, getString(R.string.action_stop), pendingIntentStop)
             .addAction(R.drawable.ic_skip_previous_24dp, getString(R.string.action_skip_to_previous), pendingIntentPrevious)
 
@@ -1073,11 +1091,120 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     private var lastPushedLiveTitle: String? = null
     private var lastPushedStationUuid: String? = null
 
-    private fun updateMetadata(station: DataRadioStation, liveTitle: String) {
+    private val coverArtPrefListener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
+        if (key == CoverArtLookupService.PREF_COVER_ART_PROVIDER) {
+            val provider = CoverArtProvider.fromPrefValue(
+                prefs.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
+            )
+            handler?.post {
+                if (provider == CoverArtProvider.OFF) {
+                    clearTrackCoverArt()
+                    if (liveInfo.artUrl.isNotEmpty()) {
+                        liveInfo.artUrl = ""
+                        sendBroadCast(PLAYER_SERVICE_META_UPDATE)
+                    }
+                    updateMetadata(forceArtworkRefresh = true)
+                } else {
+                    val station = itsCurrentStation
+                    if (station != null && radioPlayer?.isPlaying() == true && liveInfo.hasArtistAndTrack()) {
+                        clearTrackCoverArt()
+                        fetchTrackCoverArtIfEnabled(station, liveInfo)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun clearTrackCoverArt() {
+        coverArtJob?.cancel()
+        coverArtJob = null
+        currentCoverArtUrl = null
+        currentCoverArtBitmap = null
+    }
+
+    private fun getActiveArtworkBitmap(): Bitmap? {
+        return if (radioPlayer?.isPlaying() == true || isTransitioning) {
+            currentCoverArtBitmap ?: currentStationBitmap
+        } else {
+            currentStationBitmap
+        }
+    }
+
+    private fun getActiveCoverArtUri(): Uri? {
+        if (radioPlayer?.isPlaying() != true && !isTransitioning) return null
+        return currentCoverArtUrl?.takeIf { it.isNotBlank() }?.let { Uri.parse(it) }
+    }
+
+    private fun fetchTrackCoverArtIfEnabled(station: DataRadioStation, info: StreamLiveInfo) {
+        val provider = CoverArtProvider.fromPrefValue(
+            sharedPref?.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
+        )
+        if (provider == CoverArtProvider.OFF) return
+        if (!info.hasArtistAndTrack()) return
+
+        val expectedStationUuid = station.StationUuid
+        val expectedTitle = info.title
+        val artist = info.artist
+        val track = info.track
+        val stationName = station.Name
+        val app = applicationContext as? AMARadioApp ?: return
+
+        coverArtJob?.cancel()
+        coverArtJob = serviceScope.launch {
+            val artUrl = app.coverArtLookupService.lookupCoverArtUrl(
+                provider = provider,
+                rawArtist = artist,
+                rawTitle = track,
+                stationName = stationName
+            ) ?: return@launch
+
+            if (itsCurrentStation?.StationUuid != expectedStationUuid || liveInfo.title != expectedTitle) {
+                return@launch
+            }
+
+            val coverBitmap = withContext(Dispatchers.IO) { fetchCoverArtBitmap(artUrl) } ?: return@launch
+
+            if (itsCurrentStation?.StationUuid != expectedStationUuid || liveInfo.title != expectedTitle) {
+                return@launch
+            }
+
+            currentCoverArtUrl = artUrl
+            currentCoverArtBitmap = coverBitmap
+            liveInfo.artUrl = artUrl
+            trackHistoryRepository?.setTrackArtUrlForMatchingLatest(expectedStationUuid, expectedTitle, artUrl)
+            sendBroadCast(PLAYER_SERVICE_META_UPDATE)
+            updateMetadata(station, expectedTitle, forceArtworkRefresh = true)
+        }
+    }
+
+    private suspend fun fetchCoverArtBitmap(artUrl: String): Bitmap? {
+        return try {
+            val request = ImageRequest.Builder(this)
+                .data(artUrl)
+                .size(512, 512)
+                .allowHardware(false)
+                .build()
+            val result = imageLoader.execute(request)
+            if (result is SuccessResult) {
+                (result.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
+                    ?: result.drawable.toBitmap(512, 512, Bitmap.Config.ARGB_8888)
+            } else {
+                null
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun updateMetadata(
+        station: DataRadioStation,
+        liveTitle: String,
+        forceArtworkRefresh: Boolean = false
+    ) {
         val stationUuid = station.StationUuid
         val stationChanged = (stationUuid != lastPushedStationUuid)
 
-        if (!stationChanged && liveTitle == lastPushedLiveTitle && currentStationBitmap != null) {
+        if (!forceArtworkRefresh && !stationChanged && liveTitle == lastPushedLiveTitle && currentStationBitmap != null) {
             return
         }
 
@@ -1086,14 +1213,20 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 currentStationBitmap = null
             }
 
-            val bitmap = withContext(Dispatchers.IO) { fetchStationBitmap(station) }
+            val stationBitmap = currentStationBitmap ?: withContext(Dispatchers.IO) { fetchStationBitmap(station) }
 
             if (itsCurrentStation?.StationUuid == stationUuid) {
-                currentStationBitmap = bitmap
+                currentStationBitmap = stationBitmap
                 lastPushedLiveTitle = liveTitle
                 lastPushedStationUuid = stationUuid
 
-                val metadata = Media3Utils.buildMetadata(station, liveTitle, bitmap)
+                val activeBitmap = getActiveArtworkBitmap() ?: stationBitmap
+                val metadata = Media3Utils.buildMetadata(
+                    station,
+                    liveTitle,
+                    activeBitmap,
+                    coverArtUri = getActiveCoverArtUri()
+                )
 
                 radioPlayer?.player?.let { player ->
                     if (radioPlayer?.isLocal == true) {
@@ -1113,7 +1246,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 updateNotification(if (radioPlayer?.isPlaying() == true) PlayState.Playing else PlayState.Paused)
 
                 if (Utils.isDebug) {
-                    Log.d("METADATA_SYNC", "Metadata synced. Station: ${station.Name}, Title: $liveTitle")
+                    Log.d("METADATA_SYNC", "Metadata synced. Station: ${station.Name}, Title: $liveTitle, CoverArt: ${currentCoverArtUrl != null}")
                 }
             }
         }
@@ -1199,11 +1332,11 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         }
     }
 
-    private fun updateMetadata() {
+    private fun updateMetadata(forceArtworkRefresh: Boolean = false) {
         val station = itsCurrentStation ?: return
         // STRICT: Clear title on pause/stop. Show ONLY when active (Playing or Buffering).
         val currentTitle = if (radioPlayer?.isPlaying() == true || isTransitioning) liveInfo.title else ""
-        updateMetadata(station, currentTitle)
+        updateMetadata(station, currentTitle, forceArtworkRefresh)
     }
 
     private fun getDisplaySubtitle(): String {
@@ -1453,14 +1586,14 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 val station = itsCurrentStation ?: return MediaMetadata.EMPTY
                 if (radioPlayer?.isLocal == false) {
                     val liveTitle = liveInfo.title.ifEmpty { station.Name }
-                    return Media3Utils.buildMetadata(station, liveTitle, currentStationBitmap)
+                    return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
                 }
                 val realMetadata = super.getPlaylistMetadata()
                 
                 // FORCE: If type is Radio Station (21) or title is missing, sanitize it to MUSIC (1).
                 if (realMetadata.title == null || realMetadata.mediaType == MediaMetadata.MEDIA_TYPE_RADIO_STATION) {
                     val liveTitle = liveInfo.title.ifEmpty { station.Name }
-                    return Media3Utils.buildMetadata(station, liveTitle, currentStationBitmap)
+                    return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
                 }
                 return realMetadata
             }
@@ -1469,14 +1602,14 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 val station = itsCurrentStation ?: return MediaMetadata.EMPTY
                 if (radioPlayer?.isLocal == false) {
                     val liveTitle = liveInfo.title.ifEmpty { station.Name }
-                    return Media3Utils.buildMetadata(station, liveTitle, currentStationBitmap)
+                    return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
                 }
                 val realMetadata = super.getMediaMetadata()
 
                 // FORCE: If transition is active or metadata is incomplete, use our verified builder.
-                if (isTransitioning || realMetadata.title == null || realMetadata.artworkUri == null || realMetadata.mediaType == MediaMetadata.MEDIA_TYPE_RADIO_STATION) {
+                if (isTransitioning || realMetadata.title == null || (realMetadata.artworkUri == null && realMetadata.artworkData == null) || realMetadata.mediaType == MediaMetadata.MEDIA_TYPE_RADIO_STATION) {
                     val liveTitle = liveInfo.title.ifEmpty { station.Name }
-                    return Media3Utils.buildMetadata(station, liveTitle, currentStationBitmap)
+                    return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
                 }
                 return realMetadata
             }
@@ -1492,7 +1625,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 if (radioPlayer?.isLocal == false && station != null) {
                     val streamUrl = (if (!station.playableUrl.isNullOrEmpty()) station.playableUrl else station.StreamUrl) ?: ""
                     val liveTitle = liveInfo.title.ifEmpty { station.Name }
-                    val metadata = Media3Utils.buildMetadata(station, liveTitle, currentStationBitmap)
+                    val metadata = Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
                     return Media3Utils.buildLiveMediaItem(
                         android.net.Uri.parse(streamUrl), 
                         metadata,
@@ -1504,7 +1637,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 if ((realItem == null || isTransitioning) && station != null) {
                     val streamUrl = (if (!station.playableUrl.isNullOrEmpty()) station.playableUrl else station.StreamUrl) ?: ""
                     
-                    val metadata = Media3Utils.buildMetadata(station, station.Name, currentStationBitmap)
+                    val metadata = Media3Utils.buildMetadata(station, station.Name, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
                     
                     return Media3Utils.buildLiveMediaItem(
                         android.net.Uri.parse(streamUrl), 
@@ -1577,6 +1710,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             if (Utils.isDebug) {
                 Log.d(tag, "New metadata received: ${liveInfo.title}")
             }
+            clearTrackCoverArt()
             sendBroadCast(PLAYER_SERVICE_META_UPDATE)
             updateMetadata() 
             
@@ -1599,6 +1733,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     }
                     trackHistoryRepository?.insert(newEntry)
                 }
+            }
+            itsCurrentStation?.let { station ->
+                fetchTrackCoverArtIfEnabled(station, this.liveInfo)
             }
             // Widget Update bei Track-Wechsel
             WidgetUpdateHelper.updateAllWidgets(this, itsCurrentStation, radioPlayer?.isPlaying() ?: false, getCurrentTrackInfo())

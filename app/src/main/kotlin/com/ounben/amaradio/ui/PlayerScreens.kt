@@ -106,11 +106,15 @@ fun MiniPlayer(
                         ),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    val activeArtUrl = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) {
+                        liveInfo.artUrl.ifBlank { null }
+                    } else null
                     Box(modifier = Modifier.size(60.dp), contentAlignment = Alignment.Center) {
-                        StationIcon(
+                        TrackOrStationArtwork(
+                            artUrl = activeArtUrl,
                             stationName = stationName,
                             stationUuid = station?.StationUuid ?: "",
-                            iconUrl = station?.IconUrl,
+                            stationIconUrl = station?.IconUrl,
                             modifier = Modifier.fillMaxSize()
                         )
                     }
@@ -217,12 +221,16 @@ fun FullPlayer(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.Top
             ) {
-                // Station Icon (top-aligned, same size as in station list: 52.dp)
+                val activeArtUrl = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) {
+                    liveInfo.artUrl.ifBlank { null }
+                } else null
+                // Track Album Art or Station Icon (top-aligned, same size as in station list: 52.dp)
                 Box(modifier = Modifier.size(52.dp).padding(top = 2.dp), contentAlignment = Alignment.TopCenter) {
-                    StationIcon(
+                    TrackOrStationArtwork(
+                        artUrl = activeArtUrl,
                         stationName = station?.Name ?: "",
                         stationUuid = station?.StationUuid ?: "",
-                        iconUrl = station?.IconUrl,
+                        stationIconUrl = station?.IconUrl,
                         modifier = Modifier.fillMaxSize()
                     )
                 }
@@ -533,11 +541,13 @@ fun SidePanelPlayer(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.CenterStart
                 ) {
+                    val activeArtUrl = if (isPlaying) liveInfo.artUrl.ifBlank { null } else null
                     Box(modifier = Modifier.size(iconSize), contentAlignment = Alignment.Center) {
-                        StationIcon(
+                        TrackOrStationArtwork(
+                            artUrl = activeArtUrl,
                             stationName = station?.Name ?: "",
                             stationUuid = station?.StationUuid ?: "",
-                            iconUrl = station?.IconUrl,
+                            stationIconUrl = station?.IconUrl,
                             modifier = Modifier.fillMaxSize()
                         )
                     }

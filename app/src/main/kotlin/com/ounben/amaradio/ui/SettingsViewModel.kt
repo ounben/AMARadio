@@ -36,6 +36,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         val removeNotificationOnStop: Boolean = false,
         val autoResumeAudioFocus: Boolean = true,
         val volumeNormalization: Boolean = false,
+        val coverArtProvider: String = "off",
         val isReviewCompleted: Boolean = false
     )
 
@@ -96,6 +97,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                 removeNotificationOnStop = sharedPref.getBoolean("settings_remove_notification_on_stop", false),
                 autoResumeAudioFocus = sharedPref.getBoolean("settings_auto_resume_audio_focus", true),
                 volumeNormalization = sharedPref.getBoolean("settings_volume_normalization", false),
+                coverArtProvider = sharedPref.getString("settings_cover_art_provider", "off") ?: "off",
                 isReviewCompleted = sharedPref.getBoolean("review_completed", false)
             )
         }
