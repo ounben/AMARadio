@@ -136,31 +136,34 @@ fun MiniPlayer(
                     ) {
                         // Row 1: Station Name
                         Text(
-                            text = stationName.ifEmpty { " " },
+                            text = stationName.ifBlank { " " },
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold,
                             color = AmaradioAmber,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = if (stationName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier
                         )
                         
                         // Row 2: Song Title
                         Text(
-                            text = songTitle.ifEmpty { " " },
+                            text = songTitle.ifBlank { " " },
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = if (songTitle.isBlank()) Modifier.clearAndSetSemantics {} else Modifier
                         )
                         
                         // Row 3: Artist
                         Text(
-                            text = artistName.ifEmpty { " " },
+                            text = artistName.ifBlank { " " },
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = if (artistName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier
                         )
                         
                         // Row 4: Status Indicator
@@ -254,37 +257,44 @@ fun FullPlayer(
                 // Left-aligned Text Info with identical titleLarge typography across all lines
                 Column(modifier = Modifier.weight(1f)) {
                     // Row 1: Station Name
+                    val fullStationName = station?.Name ?: ""
                     Text(
-                        text = (station?.Name ?: "").ifEmpty { " " },
+                        text = fullStationName.ifBlank { " " },
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = AmaradioAmber,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Start,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .then(if (fullStationName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
                     )
 
                     // Row 2: Song Title
                     Text(
-                        text = songTitle.ifEmpty { " " },
+                        text = songTitle.ifBlank { " " },
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Start,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .then(if (songTitle.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
                     )
 
                     // Row 3: Artist
                     Text(
-                        text = artistName.ifEmpty { " " },
+                        text = artistName.ifBlank { " " },
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Start,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .then(if (artistName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
                     )
 
                     // Row 4: Status / Metadata
@@ -658,34 +668,41 @@ fun SidePanelPlayer(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 // Left-aligned text with titleLarge typography across all lines in landscape side player
+                val sideStationName = station?.Name ?: ""
                 Text(
-                    text = (station?.Name ?: "").ifEmpty { " " },
+                    text = sideStationName.ifBlank { " " },
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = AmaradioAmber,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Start,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(if (sideStationName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
                 )
                 Text(
-                    text = songTitle.ifEmpty { " " },
+                    text = songTitle.ifBlank { " " },
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                     minLines = if (showTrackList) 2 else 1,
                     maxLines = if (showTrackList) 2 else 1,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Start,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(if (songTitle.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
                 )
                 Text(
-                    text = artistName.ifEmpty { " " },
+                    text = artistName.ifBlank { " " },
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Start,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(if (artistName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
                 )
                 Box(modifier = Modifier.padding(top = 4.dp), contentAlignment = Alignment.CenterStart) {
                     PlayerStatusRow(
