@@ -90,8 +90,8 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
 
     private val bufferCheckRunnable = object : Runnable {
         override fun run() {
-            // Pulse logic: Only run while actually playing.
-            if (playState != PlayState.Playing) return
+            // Pulse logic: Only run while actually playing on a local player.
+            if (playState != PlayState.Playing || !currentPlayer.isLocal) return
             
             val bufferTimeMs = currentPlayer.bufferedMs
             playerListener?.onBufferedTimeUpdate(bufferTimeMs)
@@ -164,7 +164,10 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
             val wasPlaying = isPlaying() || playState == PlayState.Playing || playState == PlayState.PrePlaying
             val stationToTransfer = currentStation
 
+            playerThreadHandler.removeCallbacks(bufferCheckRunnable)
             currentPlayer.stop()
+            cachedAudioSessionId = 0
+            (mainContext.applicationContext as? AMARadioApp)?.inAppEqualizerManager?.releaseSession()
             currentPlayer = targetPlayer
 
             // Re-apply state to notify listeners (Service) about the new player instance
@@ -180,7 +183,9 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
     private fun switchToLocal() {
         Log.d(castTag, "switchToLocal: switching playback engine back to Local ExoPlayer")
         if (currentPlayer != localPlayer) {
+            playerThreadHandler.removeCallbacks(bufferCheckRunnable)
             currentPlayer.stop()
+            cachedAudioSessionId = 0
             currentPlayer = localPlayer
             
             // Re-apply state to notify listeners (Service) about the new player instance
@@ -241,7 +246,9 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
         this.streamName = streamName
         (currentPlayer as? ExoPlayerWrapper)?.setCurrentStationUuid(currentStationUuid)
         val app = mainContext.applicationContext as AMARadioApp
-        app.inAppEqualizerManager.onStationChanged(currentStationUuid, audioSessionId)
+        if (currentPlayer.isLocal) {
+            app.inAppEqualizerManager.onStationChanged(currentStationUuid, audioSessionId)
+        }
         val customizedHttpClient = app.newHttpClient().build()
         currentPlayer.playRemote(customizedHttpClient, stationURL, mainContext, metadata)
     }
@@ -379,7 +386,7 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
         get() = playerThreadHandler.looper
 
     val audioSessionId: Int
-        get() = cachedAudioSessionId
+        get() = if (currentPlayer.isLocal) cachedAudioSessionId else 0
 
     fun setVolume(volume: Float) {
         playerThreadHandler.post {
@@ -401,21 +408,26 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
         
         val oldState = playState
         playState = state
+        val isLocalPlayer = currentPlayer.isLocal
 
         val resolvedSessionId = if (state == PlayState.Playing) {
             isPausing = false
             reconnectAttempts = 0
-            cachedAudioSessionId = currentPlayer.audioSessionId
+            cachedAudioSessionId = if (isLocalPlayer) currentPlayer.audioSessionId else 0
             lastPlayingStateTime = System.currentTimeMillis()
             
             playerThreadHandler.removeCallbacks(bufferCheckRunnable)
-            playerThreadHandler.post(bufferCheckRunnable)
-            if (audioSessionId > 0) audioSessionId else cachedAudioSessionId
+            if (isLocalPlayer) {
+                playerThreadHandler.post(bufferCheckRunnable)
+                if (audioSessionId > 0) audioSessionId else cachedAudioSessionId
+            } else {
+                0
+            }
         } else {
             playerThreadHandler.removeCallbacks(bufferCheckRunnable)
             // Critical: Only reset isPausing if we are logically stopping, not during a user-requested pause
             if (state == PlayState.Idle && userWantPlaying) isPausing = false
-            audioSessionId
+            if (isLocalPlayer) audioSessionId else 0
         }
 
         if (oldState != state) {
