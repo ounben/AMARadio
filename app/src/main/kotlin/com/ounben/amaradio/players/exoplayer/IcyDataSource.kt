@@ -255,12 +255,13 @@ class IcyDataSource(
 
     private fun parseMetadata(buffer: ByteArray, length: Int) {
         try {
-            val metadataString = String(buffer, 0, length, Charsets.UTF_8).trim()
+            val metadataString = String(buffer, 0, length, Charsets.UTF_8).trimEnd('\u0000').trim()
             if (metadataString.isEmpty() || metadataString == lastMetadataString) return
             lastMetadataString = metadataString
             
             val metadataMap = HashMap<String, String>()
-            val regex = Regex("(\\w+)='([^']*)'")
+            // ICY fields are delimited by "';" or end-of-string, allowing apostrophes inside titles (e.g. "Don't", "Guns N' Roses")
+            val regex = Regex("""(\w+)='(.*?)'(?:;|$)""", RegexOption.DOT_MATCHES_ALL)
             val matches = regex.findAll(metadataString)
             for (match in matches) {
                 if (match.groupValues.size == 3) {

@@ -105,6 +105,29 @@ internal class IcyDataSourceTest {
     }
 
     @Test
+    fun read_preservesApostrophesInsideIcyStreamTitles() {
+        val metaInterval = 6
+        val streamBytes = buildIcyStream(
+            chunk("audio1"),
+            metadataBlock("StreamTitle='Tom Grennan - Don't Break the Heart';StreamUrl='';"),
+            chunk("audio2"),
+            metadataBlock("StreamTitle='Guns N' Roses - Sweet Child O' Mine';"),
+            chunk("audio3")
+        )
+
+        icyDataSource.attachTestStream(ByteArrayInputStream(streamBytes), metaInterval)
+        val audio = readAllAudio(icyDataSource, readChunkSize = 32)
+
+        assertEquals("audio1audio2audio3", audio)
+        assertEquals(2, receivedLiveInfo.size)
+        assertEquals("Tom Grennan", receivedLiveInfo[0].artist)
+        assertEquals("Don't Break the Heart", receivedLiveInfo[0].track)
+        assertEquals("Tom Grennan - Don't Break the Heart", receivedLiveInfo[0].title)
+        assertEquals("Guns N' Roses", receivedLiveInfo[1].artist)
+        assertEquals("Sweet Child O' Mine", receivedLiveInfo[1].track)
+    }
+
+    @Test
     fun read_passesAllBytesUnchangedWhenNoMetadataInterval() {
         val payload = "plain_audio_stream_without_icy_metadata"
         icyDataSource.attachTestStream(ByteArrayInputStream(payload.toByteArray()), metadataInterval = 0)
