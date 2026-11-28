@@ -1140,7 +1140,12 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             sharedPref?.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
         )
         if (provider == CoverArtProvider.OFF) return
-        if (!info.hasArtistAndTrack()) return
+        if (!info.hasArtistAndTrack()) {
+            if (Utils.isDebug && info.title.isNotBlank()) {
+                Log.d(CoverArtLookupService.TAG, "[PlayerService] Skip lookup: no artist/track split in '${info.title}' (station='${station.Name}')")
+            }
+            return
+        }
 
         val expectedStationUuid = station.StationUuid
         val expectedTitle = info.title
@@ -1159,12 +1164,29 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             ) ?: return@launch
 
             if (itsCurrentStation?.StationUuid != expectedStationUuid || liveInfo.title != expectedTitle) {
+                if (Utils.isDebug) {
+                    Log.d(CoverArtLookupService.TAG, "[PlayerService] Discarded stale cover URL for '$expectedTitle' (now '${liveInfo.title}')")
+                }
                 return@launch
             }
 
-            val coverBitmap = withContext(Dispatchers.IO) { fetchCoverArtBitmap(artUrl) } ?: return@launch
+            val bmpStartMs = System.currentTimeMillis()
+            if (Utils.isDebug) {
+                Log.d(CoverArtLookupService.TAG, "[PlayerService] Downloading cover bitmap: $artUrl")
+            }
+            val coverBitmap = withContext(Dispatchers.IO) { fetchCoverArtBitmap(artUrl) }
+            val bmpElapsedMs = System.currentTimeMillis() - bmpStartMs
+            if (coverBitmap == null) {
+                if (Utils.isDebug) {
+                    Log.d(CoverArtLookupService.TAG, "[PlayerService] Cover bitmap download FAILED in ${bmpElapsedMs}ms: $artUrl")
+                }
+                return@launch
+            }
 
             if (itsCurrentStation?.StationUuid != expectedStationUuid || liveInfo.title != expectedTitle) {
+                if (Utils.isDebug) {
+                    Log.d(CoverArtLookupService.TAG, "[PlayerService] Discarded stale cover bitmap for '$expectedTitle' (now '${liveInfo.title}')")
+                }
                 return@launch
             }
 
@@ -1174,6 +1196,12 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             trackHistoryRepository?.setTrackArtUrlForMatchingLatest(expectedStationUuid, expectedTitle, artUrl)
             sendBroadCast(PLAYER_SERVICE_META_UPDATE)
             updateMetadata(station, expectedTitle, forceArtworkRefresh = true)
+            if (Utils.isDebug) {
+                Log.d(
+                    CoverArtLookupService.TAG,
+                    "[PlayerService] Cover applied in ${bmpElapsedMs}ms (${coverBitmap.width}x${coverBitmap.height}) for '$expectedTitle' -> $artUrl"
+                )
+            }
         }
     }
 
@@ -1191,7 +1219,10 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             } else {
                 null
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            if (Utils.isDebug) {
+                Log.d(CoverArtLookupService.TAG, "[PlayerService] fetchCoverArtBitmap exception for $artUrl: ${e.message}")
+            }
             null
         }
     }
