@@ -1,5 +1,6 @@
 package com.ounben.amaradio.ui
 
+import android.os.SystemClock
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -38,9 +39,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -56,7 +59,13 @@ import com.ounben.amaradio.R
 import com.ounben.amaradio.cast.fcast.FCastConnectionState
 import com.ounben.amaradio.cast.fcast.FCastDevice
 import com.ounben.amaradio.cast.fcast.FCastManager
+import kotlinx.coroutines.delay
+import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.milliseconds
+
+private const val VOLUME_THROTTLE_MS = 70L
+private const val VOLUME_ECHO_SETTLE_MS = 250L
 
 @Composable
 fun FCastDeviceDialog(
@@ -322,7 +331,20 @@ private fun FCastConnectedDialog(
     onDisconnect: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    var sliderValue by remember(volume) { mutableFloatStateOf(volume) }
+    var sliderValue by remember(device.id) { mutableFloatStateOf(volume) }
+    var isDragging by remember(device.id) { mutableStateOf(false) }
+    var lastSentTimeMs by remember(device.id) { mutableLongStateOf(0L) }
+    var lastSentVolume by remember(device.id) { mutableFloatStateOf(volume) }
+    var pendingEchoUntilMs by remember(device.id) { mutableLongStateOf(0L) }
+
+    LaunchedEffect(volume, isDragging) {
+        if (isDragging) return@LaunchedEffect
+        val remaining = pendingEchoUntilMs - SystemClock.elapsedRealtime()
+        if (remaining > 0L) {
+            delay(remaining.milliseconds)
+        }
+        sliderValue = volume
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -369,9 +391,28 @@ private fun FCastConnectedDialog(
                     Spacer(modifier = Modifier.width(8.dp))
                     Slider(
                         value = sliderValue,
-                        onValueChange = {
-                            sliderValue = it
-                            onVolumeChange(it)
+                        onValueChange = { newValue ->
+                            isDragging = true
+                            sliderValue = newValue
+                            val now = SystemClock.elapsedRealtime()
+                            if (lastSentTimeMs == 0L ||
+                                (now - lastSentTimeMs >= VOLUME_THROTTLE_MS && abs(newValue - lastSentVolume) >= 0.005f)
+                            ) {
+                                lastSentTimeMs = now
+                                lastSentVolume = newValue
+                                onVolumeChange(newValue)
+                            }
+                        },
+                        onValueChangeFinished = {
+                            isDragging = false
+                            val finalValue = sliderValue
+                            val now = SystemClock.elapsedRealtime()
+                            pendingEchoUntilMs = now + VOLUME_ECHO_SETTLE_MS
+                            if (finalValue != lastSentVolume) {
+                                lastSentTimeMs = now
+                                lastSentVolume = finalValue
+                                onVolumeChange(finalValue)
+                            }
                         },
                         valueRange = 0f..1f,
                         colors = SliderDefaults.colors(
