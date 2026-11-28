@@ -5,6 +5,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.58] - 2026-11-28
+### Added
+- **Online Album Art Lookup & Stream Cover Extraction (#175)**: Added `CoverArtLookupService` supporting opt-in cover art lookup via MusicBrainz Cover Art Archive (with MusicBrainz-compliant `User-Agent` and `1.2s` rate limiting), iTunes Search API, or MusicBrainz + iTunes fallback, combined with a 3-step lookup cascade (stream-embedded `StreamUrl` artwork → album lookup → artist + title lookup), in-memory & disk caching, and live cover display in MiniPlayer, FullPlayer, SidePanelPlayer, MediaSession notifications, and Android Auto.
+- **Dedicated Album Art Settings Dialog & Tab Activation Prompt (#175)**: Added `CoverArtSettingsDialog` with a master toggle, provider radio buttons, and an explicit privacy notice card; added a clickable hint card in the Album Art tab when online cover art lookup is turned off so users can enable MusicBrainz or iTunes directly from the player.
+- **Player Tabs for Album Art & Track History**: Split the expanded player into dedicated **Album Art** and **Track History** tabs (`PlayerScreens.kt`) showing full artwork alongside persistent song history entries with saved album covers.
+- **Persistent Track History Cover Cache**: Added `TrackCoverStorage` (`filesDir/track_covers/`, 10 MB cache cap) and capped `TrackHistoryEntry` (`MAX_HISTORY_ITEMS_IN_TABLE`) to the latest 200 entries with automatic cover cleanup on truncation and deletion.
+- **Stream Status Indicator & Screen Reader Announcements (#168)**: Propagated specific playback error and warning resource IDs across `IPlayerService.aidl`, `PlayerService`, `PlayerServiceUtil`, and `PlayerViewModel` to show human-readable connection/error states directly in the player status row (`PlayerStatusRow` in MiniPlayer, FullPlayer, and SidePanelPlayer) and announce playback status transitions via `PlaybackStatusLiveRegion` in `MainScreen`.
+- **Unit Tests**: Added `CoverArtLookupServiceTest`, `TrackCoverStorageTest`, and expanded `IcyDataSourceTest` and `AMARadioBrowserMediaIdTest`.
+
+### Changed
+- **Android Auto Unified Station List Queues**: Unified Android Auto station media IDs (`lststation_<listId>|<stationUuid>`) across Local, Filter, Favorites, History, Custom, and Search lists in `AMARadioBrowser`, `MediaSessionCallback`, and `PlayerService` so steering-wheel Next/Previous stays within the selected list.
+- **ICY & Stream Metadata Parsing**: Removed the `1.2s` metadata throttling delay in `MetadataHandler`, switched `StreamLiveInfo` to a `data class` for reliable Compose recomposition, and improved title/artist regex parsing (including Unicode modifier dash `˗` and apostrophes `'`) and `StreamUrl` extraction in `IcyDataSource`.
+- **Linked Notification & Audio Focus Settings**: Linked `settings_remove_notification_on_stop` and `settings_auto_resume_audio_focus` in `SettingsScreen` (`SettingsSwitch` with `enabled` state and hint) and `PlayerService` (`isAutoResumeAudioFocusEnabled`) so auto-resume is disabled while dismissing the notification on stop is active.
+
+### Fixed
+- **Background Audio Focus Denied Error with Dismiss Notification on Stop**: Released audio focus immediately on `FOCUS_LOSS_TRANSIENT` when `settings_remove_notification_on_stop` (or disabled auto-resume) is active and prevented premature `stopForeground` during `PlayState.PrePlaying` in `PlayerService`, eliminating Android 15+ *"Request for audio focus was not granted by the system"* toasts when returning to the homescreen after interrupting apps (e.g. TikTok).
+- **TalkBack Blank Placeholder Readout (#168)**: Added `Modifier.clearAndSetSemantics {}` to empty placeholder lines in `PlayerScreens.kt` so TalkBack no longer reads `"Leertaste"` / `"space"` while keeping vertical player layout alignment stable.
+
 ## [1.57] - 2026-11-28
 ### Added
 - **Automatic Volume Normalization & Per-Station Gain (#146)**: Added a Media3 `BaseAudioProcessor` (`VolumeNormalizationAudioProcessor`) in `ExoPlayerWrapper` combining optional real-time loudness normalization (high-pass filtered RMS targeting `-16 dBFS`, `-45 dBFS` silence gate, fast attack / slow release anti-pumping envelope, learned per-station start gain) with additive per-station manual gain (`-12 dB` to `+12 dB` in `0.5 dB` steps) and a smooth `tanh` soft-knee peak limiter (`-1 dBFS` threshold, `0.99` ceiling). Accessible via Settings (`Volume normalization` toggle) and each station's long-click menu (`StationOptionsDialog` → `StationGainDialog`) with live audio preview and Room/Backup persistence (`StationAudioEntity`, `StationAudioManager`, Room DB v10/v11, `BackupManager` v4).
