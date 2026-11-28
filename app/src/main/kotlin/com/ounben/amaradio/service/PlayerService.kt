@@ -1109,7 +1109,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     updateMetadata(forceArtworkRefresh = true)
                 } else {
                     val station = itsCurrentStation
-                    if (station != null && radioPlayer?.isPlaying() == true && liveInfo.hasArtistAndTrack()) {
+                    if (station != null && radioPlayer?.isPlaying() == true &&
+                        (liveInfo.streamArtUrl.isNotBlank() || liveInfo.hasArtistAndTrack() || liveInfo.hasArtistAndAlbum())
+                    ) {
                         clearTrackCoverArt()
                         if (liveInfo.artUrl.isNotEmpty()) {
                             liveInfo = liveInfo.copy(artUrl = "")
@@ -1147,9 +1149,12 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             sharedPref?.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
         )
         if (provider == CoverArtProvider.OFF) return
-        if (!info.hasArtistAndTrack()) {
+
+        val streamArtUrl = info.streamArtUrl.trim()
+        val hasLookupMetadata = info.hasArtistAndTrack() || info.hasArtistAndAlbum()
+        if (streamArtUrl.isEmpty() && !hasLookupMetadata) {
             if (Utils.isDebug && info.title.isNotBlank()) {
-                Log.d(CoverArtLookupService.TAG, "[PlayerService] Skip lookup: no artist/track split in '${info.title}' (station='${station.Name}')")
+                Log.d(CoverArtLookupService.TAG, "[PlayerService] Skip lookup: no stream art URL or artist/track split in '${info.title}' (station='${station.Name}')")
             }
             return
         }
@@ -1158,37 +1163,67 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         val expectedTitle = info.title
         val artist = info.artist
         val track = info.track
+        val album = info.album
         val stationName = station.Name
         val app = applicationContext as? AMARadioApp ?: return
 
         coverArtJob?.cancel()
         coverArtJob = serviceScope.launch {
-            val artUrl = app.coverArtLookupService.lookupCoverArtUrl(
-                provider = provider,
-                rawArtist = artist,
-                rawTitle = track,
-                stationName = stationName
-            ) ?: return@launch
+            var resolvedArtUrl: String? = null
+            var coverBitmap: Bitmap? = null
+            var bmpElapsedMs = 0L
 
-            if (itsCurrentStation?.StationUuid != expectedStationUuid || liveInfo.title != expectedTitle) {
+            // Step 1: Direct artwork URL from stream metadata (ICY StreamUrl/StreamArt or HLS artworkUri)
+            if (streamArtUrl.isNotEmpty()) {
+                val bmpStartMs = System.currentTimeMillis()
                 if (Utils.isDebug) {
-                    Log.d(CoverArtLookupService.TAG, "[PlayerService] Discarded stale cover URL for '$expectedTitle' (now '${liveInfo.title}')")
+                    Log.d(CoverArtLookupService.TAG, "[PlayerService] Step 1 (Stream URL): downloading $streamArtUrl")
                 }
-                return@launch
+                val streamBmp = withContext(Dispatchers.IO) { fetchCoverArtBitmap(streamArtUrl) }
+                bmpElapsedMs = System.currentTimeMillis() - bmpStartMs
+                if (streamBmp != null) {
+                    resolvedArtUrl = streamArtUrl
+                    coverBitmap = streamBmp
+                } else if (Utils.isDebug) {
+                    Log.d(CoverArtLookupService.TAG, "[PlayerService] Step 1 (Stream URL) failed in ${bmpElapsedMs}ms, falling back to metadata lookup")
+                }
             }
 
-            val bmpStartMs = System.currentTimeMillis()
-            if (Utils.isDebug) {
-                Log.d(CoverArtLookupService.TAG, "[PlayerService] Downloading cover bitmap: $artUrl")
-            }
-            val coverBitmap = withContext(Dispatchers.IO) { fetchCoverArtBitmap(artUrl) }
-            val bmpElapsedMs = System.currentTimeMillis() - bmpStartMs
-            if (coverBitmap == null) {
-                if (Utils.isDebug) {
-                    Log.d(CoverArtLookupService.TAG, "[PlayerService] Cover bitmap download FAILED in ${bmpElapsedMs}ms: $artUrl")
+            // Step 2 (Album) -> Step 3 (Artist + Title) via online lookup
+            if (coverBitmap == null && hasLookupMetadata) {
+                val artUrl = app.coverArtLookupService.lookupCoverArtUrl(
+                    provider = provider,
+                    rawArtist = artist,
+                    rawTitle = track,
+                    stationName = stationName,
+                    rawAlbum = album
+                ) ?: return@launch
+
+                if (itsCurrentStation?.StationUuid != expectedStationUuid || liveInfo.title != expectedTitle) {
+                    if (Utils.isDebug) {
+                        Log.d(CoverArtLookupService.TAG, "[PlayerService] Discarded stale cover URL for '$expectedTitle' (now '${liveInfo.title}')")
+                    }
+                    return@launch
                 }
-                return@launch
+
+                val bmpStartMs = System.currentTimeMillis()
+                if (Utils.isDebug) {
+                    Log.d(CoverArtLookupService.TAG, "[PlayerService] Downloading cover bitmap: $artUrl")
+                }
+                val lookedUpBmp = withContext(Dispatchers.IO) { fetchCoverArtBitmap(artUrl) }
+                bmpElapsedMs = System.currentTimeMillis() - bmpStartMs
+                if (lookedUpBmp == null) {
+                    if (Utils.isDebug) {
+                        Log.d(CoverArtLookupService.TAG, "[PlayerService] Cover bitmap download FAILED in ${bmpElapsedMs}ms: $artUrl")
+                    }
+                    return@launch
+                }
+                resolvedArtUrl = artUrl
+                coverBitmap = lookedUpBmp
             }
+
+            val finalArtUrl = resolvedArtUrl ?: return@launch
+            val finalBitmap = coverBitmap ?: return@launch
 
             if (itsCurrentStation?.StationUuid != expectedStationUuid || liveInfo.title != expectedTitle) {
                 if (Utils.isDebug) {
@@ -1197,16 +1232,16 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 return@launch
             }
 
-            currentCoverArtUrl = artUrl
-            currentCoverArtBitmap = coverBitmap
-            liveInfo = liveInfo.copy(artUrl = artUrl)
-            trackHistoryRepository?.setTrackArtUrlForMatchingLatest(expectedStationUuid, expectedTitle, artUrl)
+            currentCoverArtUrl = finalArtUrl
+            currentCoverArtBitmap = finalBitmap
+            liveInfo = liveInfo.copy(artUrl = finalArtUrl)
+            trackHistoryRepository?.setTrackArtUrlForMatchingLatest(expectedStationUuid, expectedTitle, finalArtUrl)
             sendBroadCast(PLAYER_SERVICE_META_UPDATE)
             updateMetadata(station, expectedTitle, forceArtworkRefresh = true)
             if (Utils.isDebug) {
                 Log.d(
                     CoverArtLookupService.TAG,
-                    "[PlayerService] Cover applied in ${bmpElapsedMs}ms (${coverBitmap.width}x${coverBitmap.height}) for '$expectedTitle' -> $artUrl"
+                    "[PlayerService] Cover applied in ${bmpElapsedMs}ms (${finalBitmap.width}x${finalBitmap.height}) for '$expectedTitle' -> $finalArtUrl"
                 )
             }
         }

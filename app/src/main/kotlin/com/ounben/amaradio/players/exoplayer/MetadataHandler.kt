@@ -24,6 +24,7 @@ object MetadataHandler {
     ) {
         var vorbisTitle: String? = null
         var vorbisArtist: String? = null
+        var vorbisAlbum: String? = null
 
         for (i in 0 until metadata.length()) {
             val entry = metadata[i]
@@ -39,9 +40,10 @@ object MetadataHandler {
                     onShoutcastInfo(shoutcastInfo)
                 }
                 is VorbisComment -> {
-                    when (entry.key) {
+                    when (entry.key.uppercase()) {
                         "TITLE" -> vorbisTitle = entry.value
                         "ARTIST" -> vorbisArtist = entry.value
+                        "ALBUM" -> vorbisAlbum = entry.value
                     }
                 }
             }
@@ -50,6 +52,9 @@ object MetadataHandler {
         if (!vorbisTitle.isNullOrEmpty()) {
             val formatted = if (!vorbisArtist.isNullOrEmpty()) "$vorbisArtist - $vorbisTitle" else vorbisTitle
             val liveInfo = StreamLiveInfo(null)
+            if (!vorbisAlbum.isNullOrBlank()) {
+                liveInfo.album = vorbisAlbum.trim()
+            }
             liveInfo.addMetadata("StreamTitle", formatted)
             onStreamLiveInfo(liveInfo)
         }
@@ -84,6 +89,14 @@ object MetadataHandler {
             }
 
             val liveInfo = StreamLiveInfo(null)
+            val album = mediaMetadata.albumTitle?.toString()?.trim()
+            if (!album.isNullOrEmpty() && (stationName == null || !album.equals(stationName, ignoreCase = true))) {
+                liveInfo.album = album
+            }
+            val artworkUri = mediaMetadata.artworkUri?.toString()?.trim()
+            if (!artworkUri.isNullOrEmpty() && StreamLiveInfo.isLikelyImageUrl(artworkUri)) {
+                liveInfo.streamArtUrl = artworkUri
+            }
             liveInfo.addMetadata("StreamTitle", formatted)
             onStreamLiveInfo(liveInfo)
         }

@@ -219,31 +219,34 @@ class CoverArtLookupService(
         provider: CoverArtProvider,
         rawArtist: String,
         rawTitle: String,
-        stationName: String = ""
+        stationName: String = "",
+        rawAlbum: String = ""
     ): String? {
         if (provider == CoverArtProvider.OFF) return null
-        if (isPlaceholderOrInvalid(rawArtist, rawTitle, stationName)) {
-            if (Utils.isDebug) {
-                Log.d(TAG, "[${provider.name}] Skipped placeholder/invalid: artist='$rawArtist', title='$rawTitle', station='$stationName'")
-            }
-            return null
-        }
 
         val normArtist = normalizeArtist(rawArtist)
         val normTitle = normalizeTitle(rawTitle)
-        if (isPlaceholderOrInvalid(normArtist, normTitle, stationName)) {
+        val normAlbum = if (rawAlbum.isNotBlank()) normalizeTitle(rawAlbum) else ""
+
+        val hasValidAlbum = normAlbum.isNotBlank() && !isPlaceholderOrInvalid(normArtist, normAlbum, stationName)
+        val hasValidTrack = !isPlaceholderOrInvalid(rawArtist, rawTitle, stationName) &&
+            !isPlaceholderOrInvalid(normArtist, normTitle, stationName)
+
+        if (!hasValidAlbum && !hasValidTrack) {
             if (Utils.isDebug) {
-                Log.d(TAG, "[${provider.name}] Skipped after normalization: raw=('$rawArtist' - '$rawTitle') -> norm=('$normArtist' - '$normTitle')")
+                Log.d(TAG, "[${provider.name}] Skipped placeholder/invalid: artist='$rawArtist', title='$rawTitle', album='$rawAlbum', station='$stationName'")
             }
             return null
         }
 
-        val cacheKey = "${provider.prefValue}|${canonicalizeForMatch(normArtist)}|${canonicalizeForMatch(normTitle)}"
+        val albumKeyPart = if (hasValidAlbum) canonicalizeForMatch(normAlbum) else ""
+        val trackKeyPart = if (hasValidTrack) canonicalizeForMatch(normTitle) else ""
+        val cacheKey = "${provider.prefValue}|${canonicalizeForMatch(normArtist)}|$albumKeyPart|$trackKeyPart"
         synchronized(cacheLock) {
             val cached = cache[cacheKey]
             if (cached != null) {
                 if (Utils.isDebug) {
-                    Log.d(TAG, "[${provider.name}] Cache HIT for '$normArtist' - '$normTitle' -> ${cached.ifEmpty { "<no cover>" }}")
+                    Log.d(TAG, "[${provider.name}] Cache HIT for '$normArtist' - '${if (hasValidTrack) normTitle else normAlbum}' -> ${cached.ifEmpty { "<no cover>" }}")
                 }
                 return cached.ifEmpty { null }
             }
@@ -251,16 +254,29 @@ class CoverArtLookupService(
 
         val startMs = System.currentTimeMillis()
         if (Utils.isDebug) {
-            Log.d(TAG, "[${provider.name}] Lookup START: raw=('$rawArtist' - '$rawTitle') norm=('$normArtist' - '$normTitle') station='$stationName' ua='$userAgent'")
+            val albumLog = if (hasValidAlbum) " album='$normAlbum'" else ""
+            Log.d(TAG, "[${provider.name}] Lookup START: raw=('$rawArtist' - '$rawTitle') norm=('$normArtist' - '$normTitle')$albumLog station='$stationName' ua='$userAgent'")
         }
 
         val outcome = withContext(Dispatchers.IO) {
             when (provider) {
                 CoverArtProvider.OFF -> LookupOutcome.NotFound
-                CoverArtProvider.ITUNES -> lookupItunes(normArtist, normTitle)
-                CoverArtProvider.MUSICBRAINZ -> lookupMusicBrainz(normArtist, normTitle)
+                CoverArtProvider.ITUNES -> lookupItunesCascaded(
+                    artist = normArtist,
+                    title = if (hasValidTrack) normTitle else "",
+                    album = if (hasValidAlbum) normAlbum else ""
+                )
+                CoverArtProvider.MUSICBRAINZ -> lookupMusicBrainzCascaded(
+                    artist = normArtist,
+                    title = if (hasValidTrack) normTitle else "",
+                    album = if (hasValidAlbum) normAlbum else ""
+                )
                 CoverArtProvider.AUTO -> {
-                    when (val mbOutcome = lookupMusicBrainz(normArtist, normTitle)) {
+                    when (val mbOutcome = lookupMusicBrainzCascaded(
+                        artist = normArtist,
+                        title = if (hasValidTrack) normTitle else "",
+                        album = if (hasValidAlbum) normAlbum else ""
+                    )) {
                         is LookupOutcome.Found -> mbOutcome
                         is LookupOutcome.TransientError -> {
                             if (Utils.isDebug) {
@@ -272,7 +288,11 @@ class CoverArtLookupService(
                             if (Utils.isDebug) {
                                 Log.d(TAG, "[AUTO] MusicBrainz has no cover for '$normArtist' - '$normTitle', falling back to iTunes")
                             }
-                            lookupItunes(normArtist, normTitle)
+                            lookupItunesCascaded(
+                                artist = normArtist,
+                                title = if (hasValidTrack) normTitle else "",
+                                album = if (hasValidAlbum) normAlbum else ""
+                            )
                         }
                     }
                 }
@@ -297,7 +317,84 @@ class CoverArtLookupService(
         return resolvedUrl
     }
 
-    private fun lookupItunes(artist: String, title: String): LookupOutcome {
+    /** Step 2 (Album) -> Step 3 (Artist + Title) cascade for iTunes. */
+    private fun lookupItunesCascaded(artist: String, title: String, album: String): LookupOutcome {
+        if (album.isNotEmpty()) {
+            when (val albumOutcome = lookupItunesByAlbum(artist, album)) {
+                is LookupOutcome.Found -> return albumOutcome
+                is LookupOutcome.TransientError -> return albumOutcome
+                is LookupOutcome.NotFound -> { /* proceed to Step 3: Artist + Title */ }
+            }
+        }
+        if (title.isNotEmpty()) {
+            return lookupItunesByTrack(artist, title, album)
+        }
+        return LookupOutcome.NotFound
+    }
+
+    /** Step 2 (Album) -> Step 3 (Artist + Title) cascade for MusicBrainz. */
+    private suspend fun lookupMusicBrainzCascaded(artist: String, title: String, album: String): LookupOutcome {
+        if (album.isNotEmpty()) {
+            when (val albumOutcome = lookupMusicBrainzByAlbum(artist, album)) {
+                is LookupOutcome.Found -> return albumOutcome
+                is LookupOutcome.TransientError -> return albumOutcome
+                is LookupOutcome.NotFound -> { /* proceed to Step 3: Artist + Title */ }
+            }
+        }
+        if (title.isNotEmpty()) {
+            return lookupMusicBrainzByTrack(artist, title)
+        }
+        return LookupOutcome.NotFound
+    }
+
+    private fun lookupItunesByAlbum(artist: String, album: String): LookupOutcome {
+        val startMs = System.currentTimeMillis()
+        return try {
+            val encodedTerm = URLEncoder.encode("$artist $album", "UTF-8")
+            val url = "https://itunes.apple.com/search?term=$encodedTerm&entity=album&limit=5&media=music"
+            if (Utils.isDebug) Log.d(TAG, "[iTunes/Album] GET $url")
+            val request = Request.Builder()
+                .url(url)
+                .header("User-Agent", userAgent)
+                .get()
+                .build()
+
+            httpClient.newCall(request).execute().use { response ->
+                val elapsedMs = System.currentTimeMillis() - startMs
+                if (!response.isSuccessful) {
+                    if (Utils.isDebug) Log.d(TAG, "[iTunes/Album] HTTP ${response.code} in ${elapsedMs}ms for '$artist' - '$album'")
+                    return if (response.code >= 500 || response.code == 429) LookupOutcome.TransientError else LookupOutcome.NotFound
+                }
+                val body = response.body?.string() ?: return LookupOutcome.NotFound
+                val parsed = json.decodeFromString<ItunesSearchResponse>(body)
+                val match = parsed.results.firstOrNull { item ->
+                    !item.artworkUrl100.isNullOrBlank() &&
+                        isGoodMatch(artist, album, item.artistName.orEmpty(), item.collectionName.orEmpty())
+                }
+                if (match == null) {
+                    if (Utils.isDebug) {
+                        val candidates = parsed.results.joinToString("; ") { "'${it.artistName}' - '${it.collectionName}'" }
+                        Log.d(TAG, "[iTunes/Album] HTTP ${response.code} in ${elapsedMs}ms: ${parsed.results.size} results, 0 matched [$candidates]")
+                    }
+                    return LookupOutcome.NotFound
+                }
+
+                val upgradedUrl = upgradeItunesArtworkUrl(match.artworkUrl100!!)
+                if (Utils.isDebug) {
+                    Log.d(TAG, "[iTunes/Album] HTTP ${response.code} in ${elapsedMs}ms: MATCH '${match.artistName}' - '${match.collectionName}' -> $upgradedUrl")
+                }
+                LookupOutcome.Found(upgradedUrl)
+            }
+        } catch (e: Exception) {
+            if (Utils.isDebug) {
+                val elapsedMs = System.currentTimeMillis() - startMs
+                Log.d(TAG, "[iTunes/Album] FAILED in ${elapsedMs}ms for '$artist' - '$album': ${e.message}")
+            }
+            LookupOutcome.TransientError
+        }
+    }
+
+    private fun lookupItunesByTrack(artist: String, title: String, albumHint: String = ""): LookupOutcome {
         val startMs = System.currentTimeMillis()
         return try {
             val encodedTerm = URLEncoder.encode("$artist $title", "UTF-8")
@@ -317,9 +414,16 @@ class CoverArtLookupService(
                 }
                 val body = response.body?.string() ?: return LookupOutcome.NotFound
                 val parsed = json.decodeFromString<ItunesSearchResponse>(body)
-                val match = parsed.results.firstOrNull { item ->
+                val matchingItems = parsed.results.filter { item ->
                     !item.artworkUrl100.isNullOrBlank() &&
                         isGoodMatch(artist, title, item.artistName.orEmpty(), item.trackName.orEmpty())
+                }
+                val match = if (albumHint.isNotEmpty()) {
+                    matchingItems.firstOrNull { item ->
+                        isGoodMatch(artist, albumHint, item.artistName.orEmpty(), item.collectionName.orEmpty())
+                    } ?: matchingItems.firstOrNull()
+                } else {
+                    matchingItems.firstOrNull()
                 }
                 if (match == null) {
                     if (Utils.isDebug) {
@@ -344,7 +448,127 @@ class CoverArtLookupService(
         }
     }
 
-    private suspend fun lookupMusicBrainz(artist: String, title: String): LookupOutcome {
+    private suspend fun executeMusicBrainzQuery(
+        logPrefix: String,
+        mbUrl: String,
+        luceneQuery: String,
+        parseReleaseIds: (String) -> List<String>
+    ): Pair<List<String>?, Int> {
+        val mbRequest = Request.Builder()
+            .url(mbUrl)
+            .header("User-Agent", userAgent)
+            .header("Accept", "application/json")
+            .get()
+            .build()
+
+        var candidateReleaseIds: List<String>? = null
+        var lastStatusCode = 0
+        for (attempt in 1..2) {
+            // MusicBrainz enforces max 1 request/second with an identifying User-Agent.
+            // Hold the rate-limit lock across the request so rapid zapping never overlaps.
+            val retryWaitMs = mbRateMutex.withLock {
+                val now = System.currentTimeMillis()
+                val elapsed = now - lastMusicBrainzRequestMs
+                if (elapsed in 0 until MUSICBRAINZ_MIN_INTERVAL_MS) {
+                    val waitMs = MUSICBRAINZ_MIN_INTERVAL_MS - elapsed
+                    if (Utils.isDebug) Log.d(TAG, "[$logPrefix] Rate-limit throttle: waiting ${waitMs}ms")
+                    delay(waitMs)
+                }
+
+                if (Utils.isDebug) Log.d(TAG, "[$logPrefix] GET (attempt $attempt) $mbUrl (query=$luceneQuery)")
+                val mbStartMs = System.currentTimeMillis()
+                var waitForRetry: Long? = null
+                httpClient.newCall(mbRequest).execute().use { response ->
+                    val mbElapsedMs = System.currentTimeMillis() - mbStartMs
+                    lastStatusCode = response.code
+                    lastMusicBrainzRequestMs = System.currentTimeMillis()
+
+                    if (response.code == 503 || response.code == 429) {
+                        val retryAfterSec = response.header("Retry-After")?.toLongOrNull()
+                        val errBody = try { response.body?.string()?.take(180)?.replace('\n', ' ') } catch (_: Exception) { null }
+                        if (Utils.isDebug) {
+                            Log.d(TAG, "[$logPrefix] HTTP ${response.code} in ${mbElapsedMs}ms (attempt $attempt, retryAfter=$retryAfterSec): $errBody")
+                        }
+                        if (attempt == 1) {
+                            waitForRetry = ((retryAfterSec?.times(1000L)) ?: MUSICBRAINZ_503_RETRY_DELAY_MS)
+                                .coerceIn(MUSICBRAINZ_MIN_INTERVAL_MS, 3000L)
+                        }
+                    } else if (!response.isSuccessful) {
+                        if (Utils.isDebug) Log.d(TAG, "[$logPrefix] HTTP ${response.code} in ${mbElapsedMs}ms")
+                    } else {
+                        val body = response.body?.string()
+                        if (body != null) {
+                            val topIds = parseReleaseIds(body)
+                            if (Utils.isDebug) {
+                                Log.d(TAG, "[$logPrefix] HTTP ${response.code} in ${mbElapsedMs}ms: candidate releases=$topIds")
+                            }
+                            candidateReleaseIds = topIds
+                        }
+                    }
+                }
+                waitForRetry
+            }
+
+            if (candidateReleaseIds != null) break
+            if (retryWaitMs != null) {
+                if (Utils.isDebug) Log.d(TAG, "[$logPrefix] Backing off ${retryWaitMs}ms before retry...")
+                delay(retryWaitMs)
+            } else {
+                break
+            }
+        }
+        return candidateReleaseIds to lastStatusCode
+    }
+
+    private suspend fun lookupMusicBrainzByAlbum(artist: String, album: String): LookupOutcome {
+        val startMs = System.currentTimeMillis()
+        return try {
+            val escapedAlbum = escapeLucenePhrase(album)
+            val escapedArtist = escapeLucenePhrase(artist)
+            val luceneQuery = """release:"$escapedAlbum" AND artist:"$escapedArtist""""
+            val encodedQuery = URLEncoder.encode(luceneQuery, "UTF-8")
+            val mbUrl = "https://musicbrainz.org/ws/2/release/?query=$encodedQuery&fmt=json&limit=5"
+
+            val (releases, lastStatusCode) = executeMusicBrainzQuery(
+                logPrefix = "MusicBrainz/Album",
+                mbUrl = mbUrl,
+                luceneQuery = luceneQuery
+            ) { body ->
+                val parsed = json.decodeFromString<MusicBrainzReleaseSearchResponse>(body)
+                val sorted = parsed.releases.sortedByDescending {
+                    if (it.status.equals("Official", ignoreCase = true)) 1 else 0
+                }
+                val ids = LinkedHashSet<String>()
+                for (rel in sorted) {
+                    val relArtist = rel.artistCredit.joinToString("") { credit ->
+                        (credit.name ?: credit.artist?.name ?: "") + (credit.joinphrase ?: "")
+                    }
+                    if (!isGoodMatch(artist, album, relArtist, rel.title.orEmpty())) continue
+                    if (!rel.id.isNullOrBlank()) {
+                        ids.add(rel.id)
+                    }
+                }
+                ids.take(3)
+            }
+
+            if (releases == null) {
+                return if (lastStatusCode == 503 || lastStatusCode == 429 || lastStatusCode >= 500) {
+                    LookupOutcome.TransientError
+                } else {
+                    LookupOutcome.NotFound
+                }
+            }
+            probeCoverArtArchive(releases)
+        } catch (e: Exception) {
+            if (Utils.isDebug) {
+                val elapsedMs = System.currentTimeMillis() - startMs
+                Log.d(TAG, "[MusicBrainz/Album] FAILED in ${elapsedMs}ms for '$artist' - '$album': ${e.message}")
+            }
+            LookupOutcome.TransientError
+        }
+    }
+
+    private suspend fun lookupMusicBrainzByTrack(artist: String, title: String): LookupOutcome {
         val startMs = System.currentTimeMillis()
         return try {
             val escapedTitle = escapeLucenePhrase(title)
@@ -353,94 +577,31 @@ class CoverArtLookupService(
             val encodedQuery = URLEncoder.encode(luceneQuery, "UTF-8")
             val mbUrl = "https://musicbrainz.org/ws/2/recording/?query=$encodedQuery&fmt=json&limit=5"
 
-            val mbRequest = Request.Builder()
-                .url(mbUrl)
-                .header("User-Agent", userAgent)
-                .header("Accept", "application/json")
-                .get()
-                .build()
-
-            var candidateReleaseIds: List<String>? = null
-            var lastStatusCode = 0
-            for (attempt in 1..2) {
-                // MusicBrainz enforces max 1 request/second with an identifying User-Agent.
-                // Hold the rate-limit lock across the request so rapid zapping never overlaps.
-                val retryWaitMs = mbRateMutex.withLock {
-                    val now = System.currentTimeMillis()
-                    val elapsed = now - lastMusicBrainzRequestMs
-                    if (elapsed in 0 until MUSICBRAINZ_MIN_INTERVAL_MS) {
-                        val waitMs = MUSICBRAINZ_MIN_INTERVAL_MS - elapsed
-                        if (Utils.isDebug) Log.d(TAG, "[MusicBrainz] Rate-limit throttle: waiting ${waitMs}ms")
-                        delay(waitMs)
+            val (releases, lastStatusCode) = executeMusicBrainzQuery(
+                logPrefix = "MusicBrainz",
+                mbUrl = mbUrl,
+                luceneQuery = luceneQuery
+            ) { body ->
+                val parsed = json.decodeFromString<MusicBrainzSearchResponse>(body)
+                val ids = LinkedHashSet<String>()
+                for (rec in parsed.recordings) {
+                    val recArtist = rec.artistCredit.joinToString("") { credit ->
+                        (credit.name ?: credit.artist?.name ?: "") + (credit.joinphrase ?: "")
                     }
+                    if (!isGoodMatch(artist, title, recArtist, rec.title.orEmpty())) continue
 
-                    if (Utils.isDebug) Log.d(TAG, "[MusicBrainz] GET (attempt $attempt) $mbUrl (query=$luceneQuery)")
-                    val mbStartMs = System.currentTimeMillis()
-                    var waitForRetry: Long? = null
-                    httpClient.newCall(mbRequest).execute().use { response ->
-                        val mbElapsedMs = System.currentTimeMillis() - mbStartMs
-                        lastStatusCode = response.code
-                        lastMusicBrainzRequestMs = System.currentTimeMillis()
-
-                        if (response.code == 503 || response.code == 429) {
-                            val retryAfterSec = response.header("Retry-After")?.toLongOrNull()
-                            val errBody = try { response.body?.string()?.take(180)?.replace('\n', ' ') } catch (_: Exception) { null }
-                            if (Utils.isDebug) {
-                                Log.d(TAG, "[MusicBrainz] HTTP ${response.code} in ${mbElapsedMs}ms (attempt $attempt, retryAfter=$retryAfterSec): $errBody")
-                            }
-                            if (attempt == 1) {
-                                waitForRetry = ((retryAfterSec?.times(1000L)) ?: MUSICBRAINZ_503_RETRY_DELAY_MS)
-                                    .coerceIn(MUSICBRAINZ_MIN_INTERVAL_MS, 3000L)
-                            }
-                        } else if (!response.isSuccessful) {
-                            if (Utils.isDebug) Log.d(TAG, "[MusicBrainz] HTTP ${response.code} in ${mbElapsedMs}ms for '$artist' - '$title'")
-                        } else {
-                            val body = response.body?.string()
-                            if (body != null) {
-                                val parsed = json.decodeFromString<MusicBrainzSearchResponse>(body)
-                                val ids = LinkedHashSet<String>()
-                                var matchedRecordings = 0
-                                for (rec in parsed.recordings) {
-                                    val recArtist = rec.artistCredit.joinToString("") { credit ->
-                                        (credit.name ?: credit.artist?.name ?: "") + (credit.joinphrase ?: "")
-                                    }
-                                    if (!isGoodMatch(artist, title, recArtist, rec.title.orEmpty())) continue
-                                    matchedRecordings++
-
-                                    // Prefer official releases first
-                                    val sortedReleases = rec.releases.sortedByDescending {
-                                        if (it.status.equals("Official", ignoreCase = true)) 1 else 0
-                                    }
-                                    for (rel in sortedReleases) {
-                                        if (!rel.id.isNullOrBlank()) {
-                                            ids.add(rel.id)
-                                        }
-                                    }
-                                }
-                                val topIds = ids.take(3)
-                                if (Utils.isDebug) {
-                                    Log.d(
-                                        TAG,
-                                        "[MusicBrainz] HTTP ${response.code} in ${mbElapsedMs}ms: ${parsed.recordings.size} recordings, $matchedRecordings matched, candidate releases=$topIds"
-                                    )
-                                }
-                                candidateReleaseIds = topIds
-                            }
+                    val sortedReleases = rec.releases.sortedByDescending {
+                        if (it.status.equals("Official", ignoreCase = true)) 1 else 0
+                    }
+                    for (rel in sortedReleases) {
+                        if (!rel.id.isNullOrBlank()) {
+                            ids.add(rel.id)
                         }
                     }
-                    waitForRetry
                 }
-
-                if (candidateReleaseIds != null) break
-                if (retryWaitMs != null) {
-                    if (Utils.isDebug) Log.d(TAG, "[MusicBrainz] Backing off ${retryWaitMs}ms before retry...")
-                    delay(retryWaitMs)
-                } else {
-                    break
-                }
+                ids.take(3)
             }
 
-            val releases = candidateReleaseIds
             if (releases == null) {
                 return if (lastStatusCode == 503 || lastStatusCode == 429 || lastStatusCode >= 500) {
                     LookupOutcome.TransientError
@@ -448,37 +609,7 @@ class CoverArtLookupService(
                     LookupOutcome.NotFound
                 }
             }
-
-            // Probe Cover Art Archive for the first matching release with front artwork
-            for (releaseId in releases) {
-                val coverUrl = "https://coverartarchive.org/release/$releaseId/front-500"
-                val headReq = Request.Builder()
-                    .url(coverUrl)
-                    .header("User-Agent", userAgent)
-                    .head()
-                    .build()
-                val caaStartMs = System.currentTimeMillis()
-                try {
-                    httpClient.newCall(headReq).execute().use { headResp ->
-                        val caaElapsedMs = System.currentTimeMillis() - caaStartMs
-                        if (headResp.isSuccessful) {
-                            val finalUrl = headResp.request.url.toString()
-                            if (Utils.isDebug) {
-                                Log.d(TAG, "[CoverArtArchive] HEAD $coverUrl -> HTTP ${headResp.code} in ${caaElapsedMs}ms (finalUrl=$finalUrl)")
-                            }
-                            return LookupOutcome.Found(finalUrl)
-                        } else if (Utils.isDebug) {
-                            Log.d(TAG, "[CoverArtArchive] HEAD $coverUrl -> HTTP ${headResp.code} in ${caaElapsedMs}ms (no front art)")
-                        }
-                    }
-                } catch (e: Exception) {
-                    if (Utils.isDebug) {
-                        val caaElapsedMs = System.currentTimeMillis() - caaStartMs
-                        Log.d(TAG, "[CoverArtArchive] HEAD $coverUrl FAILED in ${caaElapsedMs}ms: ${e.message}")
-                    }
-                }
-            }
-            LookupOutcome.NotFound
+            probeCoverArtArchive(releases)
         } catch (e: Exception) {
             if (Utils.isDebug) {
                 val elapsedMs = System.currentTimeMillis() - startMs
@@ -486,6 +617,38 @@ class CoverArtLookupService(
             }
             LookupOutcome.TransientError
         }
+    }
+
+    private fun probeCoverArtArchive(releaseIds: List<String>): LookupOutcome {
+        for (releaseId in releaseIds) {
+            val coverUrl = "https://coverartarchive.org/release/$releaseId/front-500"
+            val headReq = Request.Builder()
+                .url(coverUrl)
+                .header("User-Agent", userAgent)
+                .head()
+                .build()
+            val caaStartMs = System.currentTimeMillis()
+            try {
+                httpClient.newCall(headReq).execute().use { headResp ->
+                    val caaElapsedMs = System.currentTimeMillis() - caaStartMs
+                    if (headResp.isSuccessful) {
+                        val finalUrl = headResp.request.url.toString()
+                        if (Utils.isDebug) {
+                            Log.d(TAG, "[CoverArtArchive] HEAD $coverUrl -> HTTP ${headResp.code} in ${caaElapsedMs}ms (finalUrl=$finalUrl)")
+                        }
+                        return LookupOutcome.Found(finalUrl)
+                    } else if (Utils.isDebug) {
+                        Log.d(TAG, "[CoverArtArchive] HEAD $coverUrl -> HTTP ${headResp.code} in ${caaElapsedMs}ms (no front art)")
+                    }
+                }
+            } catch (e: Exception) {
+                if (Utils.isDebug) {
+                    val caaElapsedMs = System.currentTimeMillis() - caaStartMs
+                    Log.d(TAG, "[CoverArtArchive] HEAD $coverUrl FAILED in ${caaElapsedMs}ms: ${e.message}")
+                }
+            }
+        }
+        return LookupOutcome.NotFound
     }
 
     private fun escapeLucenePhrase(input: String): String {
@@ -501,12 +664,26 @@ class CoverArtLookupService(
     private data class ItunesTrackResult(
         val artistName: String? = null,
         val trackName: String? = null,
+        val collectionName: String? = null,
         val artworkUrl100: String? = null
     )
 
     @Serializable
     private data class MusicBrainzSearchResponse(
         val recordings: List<MusicBrainzRecording> = emptyList()
+    )
+
+    @Serializable
+    private data class MusicBrainzReleaseSearchResponse(
+        val releases: List<MusicBrainzReleaseEntry> = emptyList()
+    )
+
+    @Serializable
+    private data class MusicBrainzReleaseEntry(
+        val id: String? = null,
+        val title: String? = null,
+        val status: String? = null,
+        @SerialName("artist-credit") val artistCredit: List<MusicBrainzArtistCredit> = emptyList()
     )
 
     @Serializable

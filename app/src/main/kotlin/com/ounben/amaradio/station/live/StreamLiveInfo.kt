@@ -9,6 +9,8 @@ data class StreamLiveInfo(
     var title: String = "",
     var artist: String = "",
     var track: String = "",
+    var album: String = "",
+    var streamArtUrl: String = "",
     var artUrl: String = ""
 ) : Parcelable {
 
@@ -24,8 +26,32 @@ data class StreamLiveInfo(
     }
 
     private fun updateFromMetadata() {
-        val fullTitle = rawMetadata?.get("StreamTitle") ?: ""
+        val meta = rawMetadata
+        if (meta != null) {
+            // Step 1 candidate: direct artwork URL from ICY fields (e.g. StreamUrl, StreamArt, CoverUrl)
+            val candidateArtUrl = findRawValueIgnoreCase(
+                meta,
+                "StreamArt", "CoverUrl", "ImageUrl", "ArtworkUrl", "artwork", "StreamUrl"
+            )
+            if (!candidateArtUrl.isNullOrBlank() && isLikelyImageUrl(candidateArtUrl)) {
+                streamArtUrl = candidateArtUrl.trim()
+            }
+
+            // Step 2 candidate: separate album field in ICY/Vorbis raw metadata
+            val rawAlbum = findRawValueIgnoreCase(meta, "Album", "StreamAlbum")
+            if (!rawAlbum.isNullOrBlank()) {
+                album = rawAlbum.trim()
+            }
+        }
+
+        val fullTitle = meta?.get("StreamTitle") ?: ""
         if (fullTitle.isEmpty()) return
+
+        // Embedded album="..." tag (iHeart / extended technical ICY style)
+        val techAlbum = Regex("""album="([^"]+)"""", RegexOption.IGNORE_CASE).find(fullTitle)?.groupValues?.get(1)
+        if (!techAlbum.isNullOrBlank()) {
+            album = techAlbum.trim()
+        }
 
         // 1. Pattern: artist="Name" title="Song" (Pure Technical iHeart style)
         val techArtist = Regex("""artist="([^"]+)"""", RegexOption.IGNORE_CASE).find(fullTitle)?.groupValues?.get(1)
@@ -59,5 +85,34 @@ data class StreamLiveInfo(
 
     fun hasArtistAndTrack(): Boolean {
         return artist.isNotEmpty() && track.isNotEmpty()
+    }
+
+    fun hasArtistAndAlbum(): Boolean {
+        return artist.isNotEmpty() && album.isNotEmpty()
+    }
+
+    companion object {
+        private val IMAGE_EXT_REGEX = Regex("""\.(?:jpe?g|png|webp|avif)(?:$|\?)""", RegexOption.IGNORE_CASE)
+        private val IMAGE_PATH_HINT_REGEX = Regex(
+            """(/cover|/artwork|/albumart|/thumb|mzstatic\.com|coverartarchive\.org|scdn\.co|deezer\.com/images/cover)""",
+            RegexOption.IGNORE_CASE
+        )
+
+        private fun findRawValueIgnoreCase(map: Map<String, String>, vararg keys: String): String? {
+            for (target in keys) {
+                map[target]?.takeIf { it.isNotBlank() }?.let { return it }
+                map.entries.firstOrNull { it.key.equals(target, ignoreCase = true) && it.value.isNotBlank() }
+                    ?.let { return it.value }
+            }
+            return null
+        }
+
+        fun isLikelyImageUrl(raw: String): Boolean {
+            val url = raw.trim()
+            if (!url.startsWith("http://", ignoreCase = true) && !url.startsWith("https://", ignoreCase = true)) {
+                return false
+            }
+            return IMAGE_EXT_REGEX.containsMatchIn(url) || IMAGE_PATH_HINT_REGEX.containsMatchIn(url)
+        }
     }
 }

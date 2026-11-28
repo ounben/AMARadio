@@ -236,4 +236,186 @@ class CoverArtLookupServiceTest {
         assertEquals(2, mbCalls) // initial + 1 retry after 503 backoff
         assertEquals(0, itunesCalls) // must NOT fall back to iTunes on MusicBrainz 503
     }
+
+    @Test
+    fun streamLiveInfo_extractsDirectImageUrlAndAlbumAndIgnoresStationHomepage() {
+        val withImageAndAlbum = StreamLiveInfo(
+            mapOf(
+                "StreamTitle" to "Daft Punk - Get Lucky",
+                "StreamUrl" to "https://cdn.station.fm/covers/ram.jpg?w=500",
+                "Album" to "Random Access Memories"
+            )
+        )
+        assertEquals("https://cdn.station.fm/covers/ram.jpg?w=500", withImageAndAlbum.streamArtUrl)
+        assertEquals("Random Access Memories", withImageAndAlbum.album)
+        assertTrue(withImageAndAlbum.hasArtistAndAlbum())
+
+        val withHomepageStreamUrl = StreamLiveInfo(
+            mapOf(
+                "StreamTitle" to "The Smiths - How Soon Is Now",
+                "StreamUrl" to "https://somafm.com/indiepop/"
+            )
+        )
+        assertEquals("", withHomepageStreamUrl.streamArtUrl)
+        assertEquals("", withHomepageStreamUrl.album)
+        assertFalse(withHomepageStreamUrl.hasArtistAndAlbum())
+
+        val withEmbeddedAlbumTag = StreamLiveInfo(
+            mapOf(
+                "StreamTitle" to """artist="Phoenix" title="1901" album="Wolfgang Amadeus Phoenix"""",
+                "StreamArt" to "https://is1-ssl.mzstatic.com/image/thumb/Music/source/600x600bb"
+            )
+        )
+        assertEquals("Phoenix", withEmbeddedAlbumTag.artist)
+        assertEquals("1901", withEmbeddedAlbumTag.track)
+        assertEquals("Wolfgang Amadeus Phoenix", withEmbeddedAlbumTag.album)
+        assertEquals("https://is1-ssl.mzstatic.com/image/thumb/Music/source/600x600bb", withEmbeddedAlbumTag.streamArtUrl)
+    }
+
+    @Test
+    fun musicBrainzLookup_prefersAlbumBeforeTrackAndSkipsRecordingQueryOnHit() = runBlocking {
+        val requestedPaths = mutableListOf<String>()
+        val mockClient = OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                val url = chain.request().url
+                requestedPaths += "${url.host}${url.encodedPath}"
+                when {
+                    url.host == "musicbrainz.org" && url.encodedPath.contains("/release/") -> {
+                        val body = """
+                            {
+                              "releases": [
+                                {
+                                  "id": "rel-1234",
+                                  "title": "Random Access Memories",
+                                  "artist-credit": [{"name": "Daft Punk"}]
+                                }
+                              ]
+                            }
+                        """.trimIndent()
+                        Response.Builder()
+                            .request(chain.request())
+                            .protocol(Protocol.HTTP_1_1)
+                            .code(200)
+                            .message("OK")
+                            .body(body.toResponseBody("application/json".toMediaType()))
+                            .build()
+                    }
+                    url.host == "coverartarchive.org" && url.encodedPath == "/release/rel-1234/front-500" -> {
+                        Response.Builder()
+                            .request(chain.request())
+                            .protocol(Protocol.HTTP_1_1)
+                            .code(200)
+                            .message("OK")
+                            .body("".toResponseBody("image/jpeg".toMediaType()))
+                            .build()
+                    }
+                    else -> error("Unexpected request: $url")
+                }
+            }
+            .build()
+
+        val service = CoverArtLookupService(mockClient, "AMARadio/1.57 (test)")
+        val cover = service.lookupCoverArtUrl(
+            provider = CoverArtProvider.MUSICBRAINZ,
+            rawArtist = "Daft Punk",
+            rawTitle = "Get Lucky",
+            rawAlbum = "Random Access Memories"
+        )
+
+        assertEquals("https://coverartarchive.org/release/rel-1234/front-500", cover)
+        assertEquals(
+            listOf(
+                "musicbrainz.org/ws/2/release/",
+                "coverartarchive.org/release/rel-1234/front-500"
+            ),
+            requestedPaths
+        )
+    }
+
+    @Test
+    fun itunesLookup_triesAlbumFirstThenFallsBackToTrackOnMiss() = runBlocking {
+        val entitiesQueried = mutableListOf<String>()
+        val mockClient = OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                val entity = chain.request().url.queryParameter("entity") ?: ""
+                entitiesQueried += entity
+                val body = when (entity) {
+                    "album" -> """{"resultCount": 0, "results": []}"""
+                    "song" -> """
+                        {
+                          "resultCount": 1,
+                          "results": [
+                            {
+                              "artistName": "Daft Punk",
+                              "trackName": "Get Lucky",
+                              "collectionName": "Random Access Memories",
+                              "artworkUrl100": "https://example.com/ram/100x100bb.jpg"
+                            }
+                          ]
+                        }
+                    """.trimIndent()
+                    else -> error("Unexpected entity: $entity")
+                }
+                Response.Builder()
+                    .request(chain.request())
+                    .protocol(Protocol.HTTP_1_1)
+                    .code(200)
+                    .message("OK")
+                    .body(body.toResponseBody("application/json".toMediaType()))
+                    .build()
+            }
+            .build()
+
+        val service = CoverArtLookupService(mockClient, "AMARadio/1.57 (test)")
+        val cover = service.lookupCoverArtUrl(
+            provider = CoverArtProvider.ITUNES,
+            rawArtist = "Daft Punk",
+            rawTitle = "Get Lucky",
+            rawAlbum = "Some Obscure Compilation"
+        )
+
+        assertEquals("https://example.com/ram/600x600bb.jpg", cover)
+        assertEquals(listOf("album", "song"), entitiesQueried)
+    }
+
+    @Test
+    fun itunesLookup_returnsImmediatelyOnAlbumHitWithoutQueryingSong() = runBlocking {
+        val entitiesQueried = mutableListOf<String>()
+        val mockClient = OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                val entity = chain.request().url.queryParameter("entity") ?: ""
+                entitiesQueried += entity
+                val body = """
+                    {
+                      "resultCount": 1,
+                      "results": [
+                        {
+                          "artistName": "Phoenix",
+                          "collectionName": "Wolfgang Amadeus Phoenix",
+                          "artworkUrl100": "https://example.com/wap/100x100bb.jpg"
+                        }
+                      ]
+                    }
+                """.trimIndent()
+                Response.Builder()
+                    .request(chain.request())
+                    .protocol(Protocol.HTTP_1_1)
+                    .code(200)
+                    .message("OK")
+                    .body(body.toResponseBody("application/json".toMediaType()))
+                    .build()
+            }
+            .build()
+
+        val service = CoverArtLookupService(mockClient, "AMARadio/1.57 (test)")
+        val cover = service.lookupCoverArtUrl(
+            provider = CoverArtProvider.ITUNES,
+            rawArtist = "Phoenix",
+            rawTitle = "1901",
+            rawAlbum = "Wolfgang Amadeus Phoenix"
+        )
+
+        assertEquals("https://example.com/wap/600x600bb.jpg", cover)
+        assertEquals(listOf("album"), entitiesQueried)
+    }
 }
