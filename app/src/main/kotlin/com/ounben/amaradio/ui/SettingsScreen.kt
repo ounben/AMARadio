@@ -346,17 +346,39 @@ fun SettingsScreen(
                     icon = Icons.Default.GraphicEq,
                     onCheckedChange = { viewModel.updateBoolean("settings_volume_normalization", it) }
                 )
-                SettingsListPreference(
+                val currentCoverArtProvider = com.ounben.amaradio.coverart.CoverArtProvider.fromPrefValue(uiState.coverArtProvider)
+                var showCoverArtDialog by remember { mutableStateOf(false) }
+                SettingsClickable(
                     title = stringResource(R.string.settings_cover_art_lookup),
-                    currentValue = uiState.coverArtProvider,
-                    entries = stringArrayResource(R.array.cover_art_provider_entries),
-                    entryValues = stringArrayResource(R.array.cover_art_provider_values),
+                    summary = coverArtProviderDisplayLabel(currentCoverArtProvider),
                     icon = Icons.Default.Album,
-                    onValueChange = { viewModel.updateString("settings_cover_art_provider", it) }
+                    iconTint = if (currentCoverArtProvider != com.ounben.amaradio.coverart.CoverArtProvider.OFF) {
+                        AmaradioAmber
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    trailingContent = {
+                        Icon(
+                            imageVector = Icons.Default.ChevronRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    },
+                    onClick = { showCoverArtDialog = true }
                 )
+                if (showCoverArtDialog) {
+                    CoverArtSettingsDialog(onDismiss = { showCoverArtDialog = false })
+                }
                 SettingsClickable(
                     title = stringResource(R.string.settings_equalizer),
                     icon = Icons.Default.Equalizer,
+                    trailingContent = {
+                        Icon(
+                            imageVector = Icons.Default.ChevronRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    },
                     onClick = onOpenEqualizer
                 )
             }
@@ -462,6 +484,7 @@ fun SettingsClickable(
     iconTint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     iconSize: Dp = 24.dp,
     verticalPadding: Dp = 12.dp,
+    trailingContent: (@Composable () -> Unit)? = null,
     onClick: () -> Unit
 ) {
     Row(
@@ -495,6 +518,10 @@ fun SettingsClickable(
                     } else Modifier
                 )
             }
+        }
+        if (trailingContent != null) {
+            Spacer(modifier = Modifier.width(8.dp))
+            trailingContent()
         }
     }
 }

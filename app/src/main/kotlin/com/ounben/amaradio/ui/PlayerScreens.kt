@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -217,6 +218,7 @@ fun FullPlayer(
     val context = LocalContext.current
     var trackWithOptions by remember { mutableStateOf<TrackHistoryEntry?>(null) }
     var showRemoveFavoriteDialog by remember { mutableStateOf(false) }
+    var showCoverArtDialog by remember { mutableStateOf(false) }
     
     val station = uiState.currentStation
     val liveInfo = uiState.liveInfo
@@ -499,7 +501,10 @@ fun FullPlayer(
                                     )
                                 }
                                 Surface(
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .clickable(role = Role.Button) { showCoverArtDialog = true },
                                     shape = RoundedCornerShape(8.dp),
                                     color = MaterialTheme.colorScheme.surface,
                                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
@@ -519,7 +524,14 @@ fun FullPlayer(
                                         Text(
                                             text = stringResource(R.string.cover_art_disabled_hint),
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        Icon(
+                                            imageVector = Icons.Default.ChevronRight,
+                                            contentDescription = null,
+                                            tint = AmaradioAmber,
+                                            modifier = Modifier.size(20.dp)
                                         )
                                     }
                                 }
@@ -686,6 +698,10 @@ fun FullPlayer(
             track = track,
             onDismiss = { trackWithOptions = null }
         )
+    }
+
+    if (showCoverArtDialog) {
+        CoverArtSettingsDialog(onDismiss = { showCoverArtDialog = false })
     }
 }
 
