@@ -363,15 +363,16 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 if (intent.action == MediaSessionCallback.BROADCAST_PLAY_STATION_BY_ID) {
                     val stationId = intent.getStringExtra(MediaSessionCallback.EXTRA_STATION_ID)
                     val playlistId = intent.getStringExtra(MediaSessionCallback.EXTRA_PLAYLIST_ID)
+                    val listId = intent.getStringExtra(MediaSessionCallback.EXTRA_LIST_ID)
                     if (!stationId.isNullOrEmpty()) {
                         val baseStation = amaradioBrowser.getStationById(stationId)
                             ?: app.favouriteManager.getById(stationId)
                             ?: app.historyManager.getById(stationId)
                         baseStation?.let { station ->
-                            val stationToPlay = if (!playlistId.isNullOrEmpty()) {
-                                buildPlaylistStationWithQueue(stationId, playlistId, station)
-                            } else {
-                                station
+                            val stationToPlay = when {
+                                !playlistId.isNullOrEmpty() -> buildPlaylistStationWithQueue(stationId, playlistId, station)
+                                !listId.isNullOrEmpty() -> buildListStationWithQueue(stationId, listId, station)
+                                else -> station
                             }
                             playWithoutWarnings(stationToPlay)
                         }
@@ -528,6 +529,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     ACTION_PLAY_STATION -> {
                         val stationId = it.getStringExtra(EXTRA_STATION_ID)
                         val playlistId = it.getStringExtra(EXTRA_PLAYLIST_ID)
+                        val listId = it.getStringExtra(EXTRA_LIST_ID)
                         if (!stationId.isNullOrEmpty()) {
                             val placeholderStation = DataRadioStation(StationUuid = stationId, Name = "Connecting...")
                             if (itsCurrentStation == null) {
@@ -542,10 +544,10 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                                                 ?: app.historyManager.getById(stationId)
                                                 ?: placeholderStation
 
-                                val stationToPlay = if (!playlistId.isNullOrEmpty()) {
-                                    buildPlaylistStationWithQueue(stationId, playlistId, station)
-                                } else {
-                                    station
+                                val stationToPlay = when {
+                                    !playlistId.isNullOrEmpty() -> buildPlaylistStationWithQueue(stationId, playlistId, station)
+                                    !listId.isNullOrEmpty() -> buildListStationWithQueue(stationId, listId, station)
+                                    else -> station
                                 }
 
                                 withContext(Dispatchers.Main) {
@@ -595,16 +597,38 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             val allItems = userDb.favoriteListDao().getAllItems()
             FavoriteListHelper.filterStationsForList(allFavorites, allItems, playlistId)
         }
-        if (playlistStations.isEmpty()) return fallback
-        val queue = InMemoryStationQueue(this@PlayerService, playlistStations)
-        val matched = playlistStations.find { it.StationUuid == stationId }
+        return attachQueueToStation(stationId, playlistStations, fallback)
+    }
+
+    private suspend fun buildListStationWithQueue(
+        stationId: String,
+        listId: String,
+        fallback: DataRadioStation
+    ): DataRadioStation {
+        val listStations = withContext(Dispatchers.IO) {
+            amaradioBrowser.getStationsForList(listId)
+        }
+        return attachQueueToStation(stationId, listStations, fallback)
+    }
+
+    private fun attachQueueToStation(
+        stationId: String,
+        stations: List<DataRadioStation>,
+        fallback: DataRadioStation
+    ): DataRadioStation {
+        if (stations.isEmpty()) return fallback
+        val isolatedStations = stations.map { s ->
+            s.copy().apply { playableUrl = s.playableUrl }
+        }
+        val queue = InMemoryStationQueue(this@PlayerService, isolatedStations)
+        val matched = isolatedStations.find { it.StationUuid == stationId }
         if (matched != null) {
             if (matched.playableUrl.isNullOrEmpty() && !fallback.playableUrl.isNullOrEmpty()) {
                 matched.playableUrl = fallback.playableUrl
             }
             return matched
         }
-        return fallback.getLightweightCopy().apply {
+        return fallback.copy().apply {
             this.playableUrl = fallback.playableUrl
             this.queue = queue
         }
@@ -1858,6 +1882,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         const val ACTION_PLAY_STATION = "com.ounben.amaradio.play_station"
         const val EXTRA_STATION_ID = "STATION_ID"
         const val EXTRA_PLAYLIST_ID = "PLAYLIST_ID"
+        const val EXTRA_LIST_ID = "LIST_ID"
         private const val FULL_VOLUME = 100f; private const val DUCK_VOLUME = 40f
         private const val METERED_CONNECTION_WARNING_COOLDOWN = 20 * 1000
         private const val AUDIO_WARNING_DURATION = 2000

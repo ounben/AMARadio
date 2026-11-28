@@ -48,6 +48,55 @@ class AMARadioBrowserMediaIdTest {
         assertNull(AMARadioBrowser.playlistIdFromMediaId(null))
         assertNull(AMARadioBrowser.playlistIdFromMediaId(""))
         assertNull(AMARadioBrowser.playlistIdFromMediaId(AMARadioBrowser.PLAYLIST_LEAF_PREFIX + "no-separator"))
+        assertNull(AMARadioBrowser.listIdFromMediaId(null))
+        assertNull(AMARadioBrowser.listIdFromMediaId(""))
+        assertNull(AMARadioBrowser.listIdFromMediaId(AMARadioBrowser.LIST_LEAF_PREFIX + "no-separator"))
         assertEquals("", AMARadioBrowser.stationIdFromMediaId(null))
+    }
+
+    @Test
+    fun `list station mediaId round-trips local filter and stationUuid`() {
+        val listId = AMARadioBrowser.MEDIA_ID_FILTER_PREFIX + "local"
+        val stationUuid = "960e57c5-0601-11e8-ae97-52543be04c81"
+
+        val mediaId = AMARadioBrowser.buildListStationMediaId(listId, stationUuid)
+
+        assertEquals(listId, AMARadioBrowser.listIdFromMediaId(mediaId))
+        assertEquals(stationUuid, AMARadioBrowser.stationIdFromMediaId(mediaId))
+        assertNull(AMARadioBrowser.playlistIdFromMediaId(mediaId))
+    }
+
+    @Test
+    fun `list station mediaId preserves underscores in filterId and stationUuid`() {
+        val listId = AMARadioBrowser.MEDIA_ID_FILTER_PREFIX + "custom_filter_tab_1"
+        val stationUuid = "custom_station_uuid_42"
+
+        val mediaId = AMARadioBrowser.buildListStationMediaId(listId, stationUuid)
+
+        assertEquals(listId, AMARadioBrowser.listIdFromMediaId(mediaId))
+        assertEquals(stationUuid, AMARadioBrowser.stationIdFromMediaId(mediaId))
+    }
+
+    @Test
+    fun `list station mediaId supports favorites history custom and search queries with separator`() {
+        val cases = listOf(
+            AMARadioBrowser.MEDIA_ID_MUSICS_FAVORITE to "fav-uuid-1",
+            AMARadioBrowser.MEDIA_ID_MUSICS_HISTORY to "hist-uuid-2",
+            AMARadioBrowser.MEDIA_ID_MUSICS_CUSTOM to "custom_uuid_3",
+            (AMARadioBrowser.MEDIA_ID_SEARCH_PREFIX + "rock | jazz") to "search-uuid-4"
+        )
+        for ((listId, uuid) in cases) {
+            val mediaId = AMARadioBrowser.buildListStationMediaId(listId, uuid)
+            assertEquals(listId, AMARadioBrowser.listIdFromMediaId(mediaId))
+            assertEquals(uuid, AMARadioBrowser.stationIdFromMediaId(mediaId))
+        }
+    }
+
+    @Test
+    fun `playlist mediaId returns null listId and folder mediaIds return null listId`() {
+        val playlistMediaId = AMARadioBrowser.buildPlaylistStationMediaId("pl_1", "st_1")
+        assertNull(AMARadioBrowser.listIdFromMediaId(playlistMediaId))
+        assertNull(AMARadioBrowser.listIdFromMediaId(AMARadioBrowser.MEDIA_ID_FILTER_PREFIX + "local"))
+        assertNull(AMARadioBrowser.listIdFromMediaId(AMARadioBrowser.LEAF_PREFIX + "st_1"))
     }
 }

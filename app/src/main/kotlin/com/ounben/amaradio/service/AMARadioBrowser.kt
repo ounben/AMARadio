@@ -29,6 +29,14 @@ import kotlinx.coroutines.withContext
 
 class AMARadioBrowser(private val app: AMARadioApp) {
     private val stationIdToStation = java.util.concurrent.ConcurrentHashMap<String, DataRadioStation>()
+    private val listIdToStations: MutableMap<String, List<DataRadioStation>> =
+        java.util.Collections.synchronizedMap(
+            object : LinkedHashMap<String, List<DataRadioStation>>(16, 0.75f, true) {
+                override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<DataRadioStation>>?): Boolean {
+                    return size > 20
+                }
+            }
+        )
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
     
     // Lazy init databases to prevent blocking service startup
@@ -101,14 +109,14 @@ class AMARadioBrowser(private val app: AMARadioApp) {
             MEDIA_ID_MUSICS_HISTORY -> {
                 scope.future {
                     val stations = app.historyManager.getList()
-                    val mediaItems = createMediaItemsFromStations(stations)
+                    val mediaItems = createMediaItemsFromStations(stations, listId = MEDIA_ID_MUSICS_HISTORY)
                     LibraryResult.ofItemList(paginate(mediaItems, page, pageSize), params)
                 }
             }
             MEDIA_ID_MUSICS_CUSTOM -> {
                 scope.future {
                     val stations = app.customStationManager.getList()
-                    val mediaItems = createMediaItemsFromStations(stations)
+                    val mediaItems = createMediaItemsFromStations(stations, listId = MEDIA_ID_MUSICS_CUSTOM)
                     LibraryResult.ofItemList(paginate(mediaItems, page, pageSize), params)
                 }
             }
@@ -124,29 +132,16 @@ class AMARadioBrowser(private val app: AMARadioApp) {
                     val filterId = parentId.substring(MEDIA_ID_FILTER_PREFIX.length)
                     scope.future {
                         val stations = if (filterId == "local") fetchLocalStations() else fetchStationsForFilter(filterId)
-                        val mediaItems = createMediaItemsFromStations(stations)
+                        val mediaItems = createMediaItemsFromStations(stations, listId = parentId)
                         LibraryResult.ofItemList(paginate(mediaItems, page, pageSize), params)
                     }
                 } else {
                     scope.future {
-                        val words = parentId.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
-                        val results = stationDao.getStationsFiltered(
-                            w1 = words.getOrNull(0), 
-                            w2 = words.getOrNull(1), 
-                            w3 = words.getOrNull(2),
-                            countryCode = null,
-                            language = null,
-                            tag1 = null,
-                            tag2 = null,
-                            tag3 = null,
-                            tagOperator = "AND",
-                            codec = null,
-                            bitrate = 0,
-                            bitrateOperator = ">=",
-                            orderBy = "Name",
-                            reverse = 0
-                        ).map { it.toDataStation() }
-                        val mediaItems = createMediaItemsFromStations(results)
+                        val results = fetchStationsForQuery(parentId)
+                        val mediaItems = createMediaItemsFromStations(
+                            results,
+                            listId = MEDIA_ID_SEARCH_PREFIX + parentId.trim()
+                        )
                         LibraryResult.ofItemList(paginate(mediaItems, page, pageSize), params)
                     }
                 }
@@ -168,8 +163,12 @@ class AMARadioBrowser(private val app: AMARadioApp) {
     private fun createMediaItemsFromStations(
         stations: List<DataRadioStation>,
         playlistId: String? = null,
+        listId: String? = null,
         groupTitle: String? = null
     ): List<MediaItem> {
+        if (!listId.isNullOrEmpty()) {
+            listIdToStations[listId] = stations.toList()
+        }
         val mediaItems = ArrayList<MediaItem>(stations.size)
         for (station in stations) {
             stationIdToStation[station.StationUuid] = station
@@ -177,10 +176,10 @@ class AMARadioBrowser(private val app: AMARadioApp) {
                 station = station,
                 groupTitle = groupTitle
             )
-            val mediaId = if (!playlistId.isNullOrEmpty()) {
-                buildPlaylistStationMediaId(playlistId, station.StationUuid)
-            } else {
-                LEAF_PREFIX + station.StationUuid
+            val mediaId = when {
+                !playlistId.isNullOrEmpty() -> buildPlaylistStationMediaId(playlistId, station.StationUuid)
+                !listId.isNullOrEmpty() -> buildListStationMediaId(listId, station.StationUuid)
+                else -> LEAF_PREFIX + station.StationUuid
             }
             mediaItems.add(MediaItem.Builder()
                 .setMediaId(mediaId)
@@ -197,7 +196,7 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         val allFavorites = app.favouriteManager.getList()
         val lists = userDb.favoriteListDao().getAllLists()
         if (lists.isEmpty()) {
-            return createMediaItemsFromStations(allFavorites)
+            return createMediaItemsFromStations(allFavorites, listId = MEDIA_ID_MUSICS_FAVORITE)
         }
 
         val allItems = userDb.favoriteListDao().getAllItems()
@@ -222,7 +221,13 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         }
 
         val allSectionTitle = app.getString(R.string.favorite_list_all)
-        mediaItems.addAll(createMediaItemsFromStations(allFavorites, groupTitle = allSectionTitle))
+        mediaItems.addAll(
+            createMediaItemsFromStations(
+                allFavorites,
+                listId = MEDIA_ID_MUSICS_FAVORITE,
+                groupTitle = allSectionTitle
+            )
+        )
         return mediaItems
     }
 
@@ -261,6 +266,63 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         val countryCode = com.ounben.amaradio.Utils.getCountryCode(app)?.uppercase() ?: return emptyList()
         val results = stationDao.getStationsByCountryCode(countryCode)
         return results.map { it.toDataStation() }
+    }
+
+    private suspend fun fetchStationsForQuery(query: String): List<DataRadioStation> {
+        val words = query.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+        return stationDao.getStationsFiltered(
+            w1 = words.getOrNull(0),
+            w2 = words.getOrNull(1),
+            w3 = words.getOrNull(2),
+            countryCode = null,
+            language = null,
+            tag1 = null,
+            tag2 = null,
+            tag3 = null,
+            tagOperator = "AND",
+            codec = null,
+            bitrate = 0,
+            bitrateOperator = ">=",
+            orderBy = "Name",
+            reverse = 0
+        ).map { it.toDataStation() }
+    }
+
+    suspend fun getStationsForList(listId: String): List<DataRadioStation> {
+        return when {
+            listId == MEDIA_ID_MUSICS_FAVORITE -> {
+                app.userDbMigrationJob?.join()
+                app.favouriteManager.awaitLoaded()
+                app.favouriteManager.getList()
+            }
+            listId == MEDIA_ID_MUSICS_HISTORY -> app.historyManager.getList()
+            listId == MEDIA_ID_MUSICS_CUSTOM -> app.customStationManager.getList()
+            listId.startsWith(MEDIA_ID_PLAYLIST_PREFIX) -> {
+                val playlistId = listId.substring(MEDIA_ID_PLAYLIST_PREFIX.length)
+                fetchStationsForPlaylist(playlistId)
+            }
+            listId.startsWith(MEDIA_ID_FILTER_PREFIX) -> {
+                listIdToStations[listId]?.takeIf { it.isNotEmpty() } ?: run {
+                    val filterId = listId.substring(MEDIA_ID_FILTER_PREFIX.length)
+                    val loaded = if (filterId == "local") fetchLocalStations() else fetchStationsForFilter(filterId)
+                    if (loaded.isNotEmpty()) {
+                        listIdToStations[listId] = loaded
+                    }
+                    loaded
+                }
+            }
+            listId.startsWith(MEDIA_ID_SEARCH_PREFIX) -> {
+                listIdToStations[listId]?.takeIf { it.isNotEmpty() } ?: run {
+                    val query = listId.substring(MEDIA_ID_SEARCH_PREFIX.length)
+                    val loaded = fetchStationsForQuery(query)
+                    if (loaded.isNotEmpty()) {
+                        listIdToStations[listId] = loaded
+                    }
+                    loaded
+                }
+            }
+            else -> listIdToStations[listId].orEmpty()
+        }
     }
 
     fun onGetItem(browser: MediaSession.ControllerInfo, mediaId: String): ListenableFuture<LibraryResult<MediaItem>> {
@@ -303,28 +365,20 @@ class AMARadioBrowser(private val app: AMARadioApp) {
 
     fun onSearch(browser: MediaSession.ControllerInfo, query: String, params: LibraryParams?): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
         return scope.future {
-            val words = query.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
-            val results = stationDao.getStationsFiltered(
-                w1 = words.getOrNull(0),
-                w2 = words.getOrNull(1),
-                w3 = words.getOrNull(2),
-                countryCode = null,
-                language = null,
-                tag1 = null,
-                tag2 = null,
-                tag3 = null,
-                tagOperator = "AND",
-                codec = null,
-                bitrate = 0,
-                bitrateOperator = ">=",
-                orderBy = "Name",
-                reverse = 0
-            ).map { it.toDataStation() }
-            LibraryResult.ofItemList(ImmutableList.copyOf(createMediaItemsFromStations(results)), params)
+            val results = fetchStationsForQuery(query)
+            val listId = MEDIA_ID_SEARCH_PREFIX + query.trim()
+            LibraryResult.ofItemList(
+                ImmutableList.copyOf(createMediaItemsFromStations(results, listId = listId)),
+                params
+            )
         }
     }
 
-    data class ResolvedMedia(val stationId: String, val playlistId: String? = null)
+    data class ResolvedMedia(
+        val stationId: String,
+        val playlistId: String? = null,
+        val listId: String? = null
+    )
 
     suspend fun resolveStationByKeywords(query: String): String? = resolvePlaybackByKeywords(query)?.stationId
 
@@ -340,7 +394,7 @@ class AMARadioBrowser(private val app: AMARadioApp) {
             val playlistStations = fetchStationsForPlaylist(exactPlaylist.id)
             playlistStations.firstOrNull()?.let { first ->
                 stationIdToStation[first.StationUuid] = first
-                return ResolvedMedia(first.StationUuid, exactPlaylist.id)
+                return ResolvedMedia(first.StationUuid, playlistId = exactPlaylist.id)
             }
         }
         
@@ -348,19 +402,19 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         favorites.find { station ->
             val name = station.Name.lowercase()
             keywords.all { name.contains(it) }
-        }?.let { return ResolvedMedia(it.StationUuid) }
+        }?.let { return ResolvedMedia(it.StationUuid, listId = MEDIA_ID_MUSICS_FAVORITE) }
         
         val history = app.historyManager.getList()
         history.find { station ->
             val name = station.Name.lowercase()
             keywords.all { name.contains(it) }
-        }?.let { return ResolvedMedia(it.StationUuid) }
+        }?.let { return ResolvedMedia(it.StationUuid, listId = MEDIA_ID_MUSICS_HISTORY) }
 
         val customs = app.customStationManager.getList()
         customs.find { station ->
             val name = station.Name.lowercase()
             keywords.all { name.contains(it) }
-        }?.let { return ResolvedMedia(it.StationUuid) }
+        }?.let { return ResolvedMedia(it.StationUuid, listId = MEDIA_ID_MUSICS_CUSTOM) }
 
         // 2. Partial favorite playlist keyword match before global station DB fallback
         val keywordPlaylist = favoriteLists.find { list ->
@@ -495,9 +549,12 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         const val MEDIA_ID_MUSICS_HISTORY = "history_id"
         const val MEDIA_ID_FILTER_PREFIX = "filter_"
         const val MEDIA_ID_PLAYLIST_PREFIX = "playlist_"
+        const val MEDIA_ID_SEARCH_PREFIX = "search_"
         const val LEAF_PREFIX = "station_"
         const val PLAYLIST_LEAF_PREFIX = "plstation_"
         const val PLAYLIST_MEDIA_ID_SEPARATOR = "|"
+        const val LIST_LEAF_PREFIX = "lststation_"
+        const val LIST_MEDIA_ID_SEPARATOR = "|"
 
         @JvmStatic
         fun buildPlaylistStationMediaId(playlistId: String, stationUuid: String): String {
@@ -514,11 +571,31 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         }
 
         @JvmStatic
+        fun buildListStationMediaId(listId: String, stationUuid: String): String {
+            return "$LIST_LEAF_PREFIX$listId$LIST_MEDIA_ID_SEPARATOR$stationUuid"
+        }
+
+        @JvmStatic
+        fun listIdFromMediaId(mediaId: String?): String? {
+            if (mediaId == null || !mediaId.startsWith(LIST_LEAF_PREFIX)) return null
+            val payload = mediaId.substring(LIST_LEAF_PREFIX.length)
+            val sepIndex = payload.lastIndexOf(LIST_MEDIA_ID_SEPARATOR)
+            if (sepIndex <= 0) return null
+            return payload.substring(0, sepIndex)
+        }
+
+        @JvmStatic
         fun stationIdFromMediaId(mediaId: String?): String {
             if (mediaId == null) return ""
             if (mediaId.startsWith(PLAYLIST_LEAF_PREFIX)) {
                 val sepIndex = mediaId.indexOf(PLAYLIST_MEDIA_ID_SEPARATOR, PLAYLIST_LEAF_PREFIX.length)
                 if (sepIndex >= 0 && sepIndex + 1 < mediaId.length) {
+                    return mediaId.substring(sepIndex + 1)
+                }
+            }
+            if (mediaId.startsWith(LIST_LEAF_PREFIX)) {
+                val sepIndex = mediaId.lastIndexOf(LIST_MEDIA_ID_SEPARATOR)
+                if (sepIndex > LIST_LEAF_PREFIX.length && sepIndex + 1 < mediaId.length) {
                     return mediaId.substring(sepIndex + 1)
                 }
             }

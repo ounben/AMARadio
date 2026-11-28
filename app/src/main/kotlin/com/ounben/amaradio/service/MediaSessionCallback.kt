@@ -81,7 +81,8 @@ class MediaSessionCallback(
                     if (sid.isNotEmpty()) {
                         AMARadioBrowser.ResolvedMedia(
                             stationId = sid,
-                            playlistId = AMARadioBrowser.playlistIdFromMediaId(item.mediaId)
+                            playlistId = AMARadioBrowser.playlistIdFromMediaId(item.mediaId),
+                            listId = AMARadioBrowser.listIdFromMediaId(item.mediaId)
                         )
                     } else {
                         null
@@ -89,13 +90,17 @@ class MediaSessionCallback(
                 }
                 val stationId = resolved?.stationId
                 val playlistId = resolved?.playlistId
+                val listId = resolved?.listId
 
                 if (!stationId.isNullOrEmpty()) {
-                    // 2. Notify Service to start playback with proper warnings/history/playlist queue
+                    // 2. Notify Service to start playback with proper warnings/history/list queue
                     val intent = Intent(BROADCAST_PLAY_STATION_BY_ID)
                     intent.putExtra(EXTRA_STATION_ID, stationId)
                     if (!playlistId.isNullOrEmpty()) {
                         intent.putExtra(EXTRA_PLAYLIST_ID, playlistId)
+                    }
+                    if (!listId.isNullOrEmpty()) {
+                        intent.putExtra(EXTRA_LIST_ID, listId)
                     }
                     AppEventManager.sendEvent(intent)
 
@@ -181,6 +186,7 @@ class MediaSessionCallback(
         const val BROADCAST_PLAY_STATION_BY_ID = "PLAY_STATION_BY_ID"
         const val EXTRA_STATION_ID = "STATION_ID"
         const val EXTRA_PLAYLIST_ID = "PLAYLIST_ID"
+        const val EXTRA_LIST_ID = "LIST_ID"
         const val ACTION_PLAY_STATION_BY_UUID = "PLAY_STATION_BY_UUID"
         const val EXTRA_STATION_UUID = "STATION_UUID"
     }
