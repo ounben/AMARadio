@@ -5,6 +5,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import androidx.media3.common.DeviceInfo
+import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import androidx.media3.common.SimpleBasePlayer
@@ -43,7 +44,17 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
     private var currentPlayWhenReady: Boolean = false
 
     @Volatile
+    private var lastNotifiedPlayState: PlayState? = null
+
+    @Volatile
     private var currentDeviceVolume: Int = (fcastManager.volume.value * 100f).roundToInt().coerceIn(0, 100)
+
+    @Volatile
+    private var currentMediaItemData: SimpleBasePlayer.MediaItemData? = null
+
+    private val fallbackMediaItemData = SimpleBasePlayer.MediaItemData.Builder("fcast_live")
+        .setIsDynamic(true)
+        .build()
 
     private inner class FCastMedia3Player : SimpleBasePlayer(Looper.getMainLooper()) {
         private val supportedCommands = Player.Commands.Builder()
@@ -68,13 +79,22 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
         }
 
         override fun getState(): State {
-            return State.Builder()
+            val playlist = if (currentPlaybackState == STATE_BUFFERING || currentPlaybackState == STATE_READY) {
+                listOf(currentMediaItemData ?: fallbackMediaItemData)
+            } else {
+                currentMediaItemData?.let { listOf(it) } ?: emptyList()
+            }
+            val builder = State.Builder()
                 .setAvailableCommands(supportedCommands)
+                .setPlaylist(playlist)
                 .setPlaybackState(currentPlaybackState)
                 .setPlayWhenReady(currentPlayWhenReady, PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST)
                 .setDeviceInfo(remoteDeviceInfo)
                 .setDeviceVolume(currentDeviceVolume)
-                .build()
+            if (playlist.isNotEmpty()) {
+                builder.setCurrentMediaItemIndex(0)
+            }
+            return builder.build()
         }
 
         override fun handlePrepare(): ListenableFuture<*> {
@@ -84,6 +104,7 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
         override fun handleSetPlayWhenReady(playWhenReady: Boolean): ListenableFuture<*> {
             currentPlayWhenReady = playWhenReady
             if (!playWhenReady) {
+                lastNotifiedPlayState = null
                 fcastManager.stop()
             }
             return Futures.immediateVoidFuture()
@@ -92,6 +113,8 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
         override fun handleStop(): ListenableFuture<*> {
             currentPlayWhenReady = false
             currentPlaybackState = STATE_IDLE
+            lastNotifiedPlayState = null
+            currentMediaItemData = null
             fcastManager.stop()
             return Futures.immediateVoidFuture()
         }
@@ -123,23 +146,20 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
     private val fcastCallback = object : FCastManager.PlaybackCallback {
         override fun onPlaybackStateChanged(state: FCastPlaybackState) {
             mainHandler.post {
-                val mappedState = when (state) {
-                    FCastPlaybackState.PLAYING -> {
-                        currentPlaybackState = Player.STATE_READY
-                        currentPlayWhenReady = true
-                        PlayState.Playing
-                    }
-                    FCastPlaybackState.PAUSED -> {
-                        currentPlaybackState = Player.STATE_READY
-                        currentPlayWhenReady = false
-                        PlayState.Paused
-                    }
-                    FCastPlaybackState.IDLE -> {
-                        currentPlaybackState = Player.STATE_IDLE
-                        currentPlayWhenReady = false
-                        PlayState.Idle
-                    }
+                val (nextPlaybackState, nextPlayWhenReady, mappedState) = when (state) {
+                    FCastPlaybackState.PLAYING -> Triple(Player.STATE_READY, true, PlayState.Playing)
+                    FCastPlaybackState.PAUSED -> Triple(Player.STATE_READY, false, PlayState.Paused)
+                    FCastPlaybackState.IDLE -> Triple(Player.STATE_IDLE, false, PlayState.Idle)
                 }
+                if (currentPlaybackState == nextPlaybackState &&
+                    currentPlayWhenReady == nextPlayWhenReady &&
+                    lastNotifiedPlayState == mappedState
+                ) {
+                    return@post
+                }
+                currentPlaybackState = nextPlaybackState
+                currentPlayWhenReady = nextPlayWhenReady
+                lastNotifiedPlayState = mappedState
                 media3Player.notifyStateChanged()
                 listener?.onStateChanged(mappedState)
             }
@@ -147,7 +167,9 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
 
         override fun onVolumeChanged(volume: Float) {
             mainHandler.post {
-                currentDeviceVolume = (volume * 100f).roundToInt().coerceIn(0, 100)
+                val mappedVolume = (volume * 100f).roundToInt().coerceIn(0, 100)
+                if (currentDeviceVolume == mappedVolume) return@post
+                currentDeviceVolume = mappedVolume
                 media3Player.notifyStateChanged()
             }
         }
@@ -157,6 +179,7 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
             mainHandler.post {
                 currentPlaybackState = Player.STATE_IDLE
                 currentPlayWhenReady = false
+                lastNotifiedPlayState = PlayState.Idle
                 media3Player.notifyStateChanged()
                 listener?.onPlayerError(R.string.error_station_load)
             }
@@ -179,10 +202,21 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
             this.stationName = metaName
         }
 
+        val mediaItem = MediaItem.Builder()
+            .setUri(streamUrl)
+            .setMediaMetadata(metadata ?: MediaMetadata.EMPTY)
+            .build()
+        currentMediaItemData = SimpleBasePlayer.MediaItemData.Builder(streamUrl)
+            .setMediaItem(mediaItem)
+            .setMediaMetadata(metadata ?: MediaMetadata.EMPTY)
+            .setIsDynamic(true)
+            .build()
+
         resolveJob?.cancel()
         mainHandler.post {
             currentPlaybackState = Player.STATE_BUFFERING
             currentPlayWhenReady = true
+            lastNotifiedPlayState = PlayState.PrePlaying
             media3Player.notifyStateChanged()
             listener?.onStateChanged(PlayState.PrePlaying)
         }
@@ -235,6 +269,7 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
         resolveJob?.cancel()
         currentPlaybackState = Player.STATE_READY
         currentPlayWhenReady = false
+        lastNotifiedPlayState = PlayState.Paused
         fcastManager.stop()
         mainHandler.post {
             media3Player.notifyStateChanged()
@@ -247,6 +282,8 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
         resolveJob?.cancel()
         currentPlaybackState = Player.STATE_IDLE
         currentPlayWhenReady = false
+        lastNotifiedPlayState = null
+        currentMediaItemData = null
         fcastManager.stop()
         mainHandler.post {
             media3Player.notifyStateChanged()
