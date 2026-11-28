@@ -68,6 +68,20 @@ class CoverArtLookupServiceTest {
             )
         )
 
+        // Punctuation/hyphen split tolerance ("N-Joi" vs "NJOI", "R.E.M." vs "REM")
+        assertTrue(
+            CoverArtLookupService.isGoodMatch(
+                "N-Joi", "Anthem",
+                "NJOI", "Anthem"
+            )
+        )
+        assertTrue(
+            CoverArtLookupService.isGoodMatch(
+                "R.E.M.", "Losing My Religion",
+                "REM", "Losing My Religion"
+            )
+        )
+
         // Wrong artist -> must reject!
         assertFalse(
             CoverArtLookupService.isGoodMatch(
@@ -166,5 +180,45 @@ class CoverArtLookupServiceTest {
         )
         assertNull(off)
         assertEquals(1, callCount)
+    }
+
+    @Test
+    fun musicBrainz503_retriesAndDoesNotFallbackToItunes() = runBlocking {
+        var mbCalls = 0
+        var itunesCalls = 0
+        val mockClient = OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                val host = chain.request().url.host
+                when (host) {
+                    "musicbrainz.org" -> {
+                        mbCalls++
+                        Response.Builder()
+                            .request(chain.request())
+                            .protocol(Protocol.HTTP_1_1)
+                            .code(503)
+                            .message("Service Temporarily Unavailable")
+                            .body("""{"error":"Your requests are exceeding the allowable rate limit."}""".toResponseBody("application/json".toMediaType()))
+                            .build()
+                    }
+                    "itunes.apple.com" -> {
+                        itunesCalls++
+                        Response.Builder()
+                            .request(chain.request())
+                            .protocol(Protocol.HTTP_1_1)
+                            .code(200)
+                            .message("OK")
+                            .body("""{"resultCount":0,"results":[]}""".toResponseBody("application/json".toMediaType()))
+                            .build()
+                    }
+                    else -> error("Unexpected host: $host")
+                }
+            }
+            .build()
+
+        val service = CoverArtLookupService(mockClient, "AMARadio/1.57 ( https://github.com/ounben/AMARadio )")
+        val result = service.lookupCoverArtUrl(CoverArtProvider.AUTO, "N-Joi", "Anthem")
+        assertNull(result)
+        assertEquals(2, mbCalls) // initial + 1 retry after 503 backoff
+        assertEquals(0, itunesCalls) // must NOT fall back to iTunes on MusicBrainz 503
     }
 }

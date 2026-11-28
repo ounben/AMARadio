@@ -133,7 +133,9 @@ class AMARadioApp : Application(), ImageLoaderFactory, WorkConfiguration.Provide
             trackHistoryRepository = TrackHistoryRepository(this)
             stationAudioManager = StationAudioManager(this)
             inAppEqualizerManager = InAppEqualizerManager(this, stationAudioManager)
-            coverArtLookupService = CoverArtLookupService.create(this, httpClient)
+            // Build client without UserAgentInterceptor so CoverArtLookupService sends its
+            // exact MusicBrainz-compliant User-Agent header.
+            coverArtLookupService = CoverArtLookupService.create(this, newHttpClient().build())
 
             com.ounben.amaradio.service.SyncWorker.enqueue(this)
 
