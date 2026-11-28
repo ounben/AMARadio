@@ -6,6 +6,7 @@ import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import kotlinx.coroutines.flow.Flow
+import java.io.File
 import java.util.concurrent.Executor
 
 class TrackHistoryRepository(application: Application) {
@@ -15,9 +16,10 @@ class TrackHistoryRepository(application: Application) {
 
     private val dao: TrackHistoryDao
     private val queryExecutor: Executor
+    val coverStorage: TrackCoverStorage = TrackCoverStorage(File(application.filesDir, TrackCoverStorage.DIR_NAME))
     val allHistoryPagedFlow: Flow<PagingData<TrackHistoryEntry>>
 
-    private var insertsToTruncateLeft = 0
+    private var insertsToTruncateLeft = TRUNCATE_FREQUENCY
 
     init {
         val db = AMARadioUserDatabase.getDatabase(application)
@@ -30,6 +32,11 @@ class TrackHistoryRepository(application: Application) {
             ),
             pagingSourceFactory = { dao.getAllHistoryPaged() }
         ).flow
+
+        queryExecutor.execute {
+            dao.truncateHistory(TrackHistoryEntry.MAX_HISTORY_ITEMS_IN_TABLE)
+            coverStorage.pruneUnused(dao.getAllArtUrls())
+        }
     }
 
     fun insert(historyEntry: TrackHistoryEntry) {
@@ -38,6 +45,7 @@ class TrackHistoryRepository(application: Application) {
             if (insertsToTruncateLeft == 0) {
                 insertsToTruncateLeft = TRUNCATE_FREQUENCY
                 dao.truncateHistory(TrackHistoryEntry.MAX_HISTORY_ITEMS_IN_TABLE)
+                coverStorage.pruneUnused(dao.getAllArtUrls())
             } else {
                 insertsToTruncateLeft--
             }
@@ -61,7 +69,10 @@ class TrackHistoryRepository(application: Application) {
     }
 
     fun deleteHistory() {
-        queryExecutor.execute { dao.deleteHistory() }
+        queryExecutor.execute {
+            dao.deleteHistory()
+            coverStorage.clearAll()
+        }
     }
 
     companion object {

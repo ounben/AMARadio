@@ -1256,16 +1256,20 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 return@launch
             }
 
+            val persistedArtUrl = withContext(Dispatchers.IO) {
+                trackHistoryRepository?.coverStorage?.saveCoverBitmap(finalArtUrl, finalBitmap)
+            } ?: finalArtUrl
+
             currentCoverArtUrl = finalArtUrl
             currentCoverArtBitmap = finalBitmap
-            liveInfo = liveInfo.copy(artUrl = finalArtUrl)
-            trackHistoryRepository?.setTrackArtUrlForMatchingLatest(expectedStationUuid, expectedTitle, finalArtUrl)
+            liveInfo = liveInfo.copy(artUrl = persistedArtUrl)
+            trackHistoryRepository?.setTrackArtUrlForMatchingLatest(expectedStationUuid, expectedTitle, persistedArtUrl)
             sendBroadCast(PLAYER_SERVICE_META_UPDATE)
             updateMetadata(station, expectedTitle, forceArtworkRefresh = true)
             if (Utils.isDebug) {
                 Log.d(
                     CoverArtLookupService.TAG,
-                    "[PlayerService] Cover applied in ${bmpElapsedMs}ms (${finalBitmap.width}x${finalBitmap.height}) for '$expectedTitle' -> $finalArtUrl"
+                    "[PlayerService] Cover applied in ${bmpElapsedMs}ms (${finalBitmap.width}x${finalBitmap.height}) for '$expectedTitle' -> $persistedArtUrl"
                 )
             }
         }
@@ -1273,6 +1277,21 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
     private suspend fun fetchCoverArtBitmap(artUrl: String): Bitmap? {
         return try {
+            val localFile = trackHistoryRepository?.coverStorage?.findCachedFile(artUrl)
+            if (localFile != null) {
+                val cachedRequest = ImageRequest.Builder(this)
+                    .data(localFile)
+                    .size(512, 512)
+                    .allowHardware(false)
+                    .build()
+                val cachedResult = imageLoader.execute(cachedRequest)
+                if (cachedResult is SuccessResult) {
+                    return (cachedResult.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
+                        ?: cachedResult.drawable.toBitmap(512, 512, Bitmap.Config.ARGB_8888)
+                } else {
+                    localFile.delete()
+                }
+            }
             val request = ImageRequest.Builder(this)
                 .data(artUrl)
                 .size(512, 512)
@@ -1822,8 +1841,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     }
     override fun foundLiveStreamInfo(liveInfo: StreamLiveInfo) {
         val oldTitle = this.liveInfo.title
-        this.liveInfo = if (oldTitle == liveInfo.title && liveInfo.artUrl.isEmpty() && !currentCoverArtUrl.isNullOrEmpty()) {
-            liveInfo.copy(artUrl = currentCoverArtUrl.orEmpty())
+        val existingArtUrl = this.liveInfo.artUrl.ifEmpty { currentCoverArtUrl.orEmpty() }
+        this.liveInfo = if (oldTitle == liveInfo.title && liveInfo.artUrl.isEmpty() && existingArtUrl.isNotEmpty()) {
+            liveInfo.copy(artUrl = existingArtUrl)
         } else {
             liveInfo
         }

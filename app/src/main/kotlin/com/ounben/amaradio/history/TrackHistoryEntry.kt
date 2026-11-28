@@ -71,7 +71,7 @@ class TrackHistoryEntry {
     }
 
     companion object {
-        const val MAX_HISTORY_ITEMS_IN_TABLE = 1000
+        const val MAX_HISTORY_ITEMS_IN_TABLE = 200
         const val MAX_UNKNOWN_TRACK_DURATION = 3 * 60 * 1000 // 3 minutes
     }
 }
