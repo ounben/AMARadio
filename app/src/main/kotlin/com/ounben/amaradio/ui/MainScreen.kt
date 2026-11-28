@@ -598,6 +598,7 @@ fun MainScreen(
                 }
             }
         }
+        PlaybackStatusLiveRegion(uiState = playerUiState)
         }
     }
 

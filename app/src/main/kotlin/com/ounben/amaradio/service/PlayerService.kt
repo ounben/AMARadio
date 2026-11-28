@@ -117,7 +117,10 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     private val headsetConnectionReceiver = HeadsetConnectionReceiver()
     private val connectivityChecker = ConnectivityChecker()
     private var pauseReason = PauseReason.NONE
+    @Volatile
     private var lastErrorFromPlayer = -1
+    @Volatile
+    private var lastWarningFromPlayer = -1
     private var lastMeteredConnectionWarningTime: Long = 0
     private var toneGenerator: ToneGenerator? = null
     private var toneGeneratorStopRunnable: Runnable? = null
@@ -182,6 +185,8 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         override fun warnAboutMeteredConnection(playerType: PlayerType) { this@PlayerService.warnAboutMeteredConnection(playerType) }
         override fun isNotificationActive(): Boolean = this@PlayerService.notificationIsActive
         override fun getAudioSessionId(): Int = this@PlayerService.radioPlayer?.audioSessionId ?: 0
+        override fun getLastErrorMessageId(): Int = this@PlayerService.lastErrorFromPlayer
+        override fun getLastWarningMessageId(): Int = this@PlayerService.lastWarningFromPlayer
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? = mediaSession
@@ -804,6 +809,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         }
         
         lastErrorFromPlayer = -1
+        lastWarningFromPlayer = -1
         lastPlayStartTime = 0 // Reset timer for new playback
         this.pauseReason = PauseReason.NONE
         streamInfo = null
@@ -833,6 +839,8 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         playJob?.cancel()
         this.pauseReason = reason
         this.isTransitioning = false
+        lastErrorFromPlayer = -1
+        lastWarningFromPlayer = -1
         forceStopAudioWarning()
         if (reason == PauseReason.METERED_CONNECTION) lastMeteredConnectionWarningTime = System.currentTimeMillis()
         releaseWakeLockAndWifiLock()
@@ -918,6 +926,8 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         isTransitioning = false
         // User pause reason keeps the Play button in system UI
         pauseReason = PauseReason.USER 
+        lastErrorFromPlayer = -1
+        lastWarningFromPlayer = -1
         lastMeteredConnectionWarningTime = 0
         notificationIsActive = false
         clearTrackCoverArt()
@@ -1519,7 +1529,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 }
                 PlayState.Error -> {
                     if (pauseReason != PauseReason.USER) {
-                        sendMessage(station?.Name ?: "", resources.getString(R.string.error_station_load), station?.Name ?: "", logicalState)
+                        val errorRes = if (lastErrorFromPlayer != -1) lastErrorFromPlayer else R.string.error_station_load
+                        val errorText = try { resources.getString(errorRes) } catch (_: Exception) { resources.getString(R.string.error_station_load) }
+                        sendMessage(station?.Name ?: "", errorText, station?.Name ?: "", logicalState)
                     }
                 }
             }
@@ -1619,7 +1631,12 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         if (Utils.isDebug) {
             Log.d(tag, "onStateChanged: state=$status, audioSessionId=$audioSessionId")
         }
-        lastErrorFromPlayer = -1
+        if (status != PlayState.Error) {
+            lastErrorFromPlayer = -1
+        }
+        if (status != PlayState.PrePlaying) {
+            lastWarningFromPlayer = -1
+        }
         if (status == PlayState.Playing) {
             if (lastPlayStartTime <= 0) {
                 lastPlayStartTime = android.os.SystemClock.elapsedRealtime()
@@ -1664,15 +1681,31 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         WidgetUpdateHelper.updateAllWidgets(this, itsCurrentStation, isWidgetPlaying, getCurrentTrackInfo())
     }
 
-    override fun onPlayerWarning(messageId: Int) { 
+    override fun onPlayerWarning(messageId: Int) {
+        lastWarningFromPlayer = messageId
         if (Utils.isDebug) {
             Log.w(tag, "Player warning: ${resources.getString(messageId)}")
+        }
+        handler?.post {
+            val intent = Intent(PLAYER_SERVICE_STATE_CHANGE).apply {
+                putExtra(PLAYER_SERVICE_STATE_EXTRA_KEY, (radioPlayer?.playState ?: PlayState.PrePlaying) as Parcelable)
+            }
+            AppEventManager.sendEvent(intent)
         }
     }
 
     override fun onPlayerError(messageId: Int) {
         isTransitioning = false
-        handler?.post { lastErrorFromPlayer = messageId; toastOnUi(messageId); updateNotification(PlayState.Error) }
+        lastErrorFromPlayer = messageId
+        lastWarningFromPlayer = -1
+        handler?.post {
+            toastOnUi(messageId)
+            updateNotification(PlayState.Error)
+            val intent = Intent(PLAYER_SERVICE_STATE_CHANGE).apply {
+                putExtra(PLAYER_SERVICE_STATE_EXTRA_KEY, PlayState.Error as Parcelable)
+            }
+            AppEventManager.sendEvent(intent)
+        }
     }
 
     override fun onPlayerCreated(player: Player) {

@@ -30,7 +30,9 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
         val playState: PlayState = PlayState.Idle,
         val liveInfo: StreamLiveInfo = StreamLiveInfo(null),
         val isFavorite: Boolean = false,
-        val sleepTimerRemainingMinutes: Int = 0
+        val sleepTimerRemainingMinutes: Int = 0,
+        val errorMessageResId: Int? = null,
+        val warningMessageResId: Int? = null
     )
 
     private val _uiState = MutableStateFlow(PlayerUiState())
@@ -84,13 +86,26 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
             state = PlayState.Idle
         }
 
+        val serviceErrorResId = if (state == PlayState.Error) {
+            PlayerServiceUtil.getLastErrorMessageId().takeIf { it > 0 }
+        } else {
+            null
+        }
+        val serviceWarningResId = if (state == PlayState.PrePlaying) {
+            PlayerServiceUtil.getLastWarningMessageId().takeIf { it > 0 }
+        } else {
+            null
+        }
+
         _uiState.update {
             it.copy(
                 currentStation = station,
                 playState = state,
                 liveInfo = PlayerServiceUtil.getMetadataLive(),
                 isFavorite = station?.let { s -> (getApplication<AMARadioApp>()).favouriteManager.has(s.StationUuid) } ?: false,
-                sleepTimerRemainingMinutes = getSleepTimerRemainingMinutes()
+                sleepTimerRemainingMinutes = getSleepTimerRemainingMinutes(),
+                errorMessageResId = serviceErrorResId,
+                warningMessageResId = serviceWarningResId
             )
         }
         
@@ -158,10 +173,25 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
         // 1. Check Internet Connection
         if (!Utils.hasAnyConnection(app)) {
             _warningMessage.value = R.string.error_no_connection
+            _uiState.update {
+                it.copy(
+                    currentStation = station,
+                    playState = PlayState.Error,
+                    isFavorite = app.favouriteManager.has(station.StationUuid),
+                    errorMessageResId = R.string.error_no_connection,
+                    warningMessageResId = null
+                )
+            }
             return
         }
 
-        // 2. Start playback immediately (zero UI latency)
+        // 2. Clear any stale offline/error message and start playback immediately (zero UI latency)
+        _uiState.update {
+            it.copy(
+                errorMessageResId = null,
+                warningMessageResId = null
+            )
+        }
         PlayerServiceUtil.play(station)
 
         // 3. Check Volume asynchronously off the main thread to prevent Binder IPC ANR on OPlus/OPPO devices

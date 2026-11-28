@@ -29,8 +29,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -165,7 +167,10 @@ fun MiniPlayer(
                         Box(modifier = Modifier.wrapContentHeight().padding(top = 2.dp), contentAlignment = Alignment.CenterStart) {
                             PlayerStatusRow(
                                 playState = uiState.playState,
-                                bandwidthFlow = viewModel.bandwidth
+                                bandwidthFlow = viewModel.bandwidth,
+                                errorMessageResId = uiState.errorMessageResId,
+                                warningMessageResId = uiState.warningMessageResId,
+                                maxLines = 1
                             )
                         }
                     }
@@ -284,11 +289,16 @@ fun FullPlayer(
 
                     // Row 4: Status / Metadata
                     Box(modifier = Modifier.wrapContentHeight().padding(top = 2.dp), contentAlignment = Alignment.CenterStart) {
-                        if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) {
+                        if (uiState.playState == PlayState.Playing ||
+                            uiState.playState == PlayState.PrePlaying ||
+                            uiState.playState == PlayState.Error
+                        ) {
                             PlayerStatusRow(
                                 playState = uiState.playState,
                                 bandwidthFlow = playerViewModel.bandwidth,
-                                showText = true
+                                errorMessageResId = uiState.errorMessageResId,
+                                warningMessageResId = uiState.warningMessageResId,
+                                maxLines = 2
                             )
                         } else if (station != null) {
                             val flagEmoji = remember(station.CountryCode) { EmojiUtils.getFlagEmoji(station.CountryCode) ?: "" }
@@ -305,11 +315,18 @@ fun FullPlayer(
                                 }
                                 station.Country
                             }
-                            val spokenText = remember(countryName, details) {
-                                if (countryName.isNotEmpty()) "$countryName, $details" else details
+                            val pausedPrefix = if (uiState.playState == PlayState.Paused) {
+                                "${stringResource(R.string.notify_paused)} · "
+                            } else ""
+                            val spokenStatusPrefix = if (uiState.playState == PlayState.Paused) {
+                                "${stringResource(R.string.player_info_status)}${stringResource(R.string.notify_paused)}, "
+                            } else ""
+                            val spokenText = remember(spokenStatusPrefix, countryName, details) {
+                                val base = if (countryName.isNotEmpty()) "$countryName, $details" else details
+                                "$spokenStatusPrefix$base"
                             }
                             Text(
-                                text = if (flagEmoji.isNotEmpty()) "$flagEmoji $details" else details,
+                                text = "$pausedPrefix${if (flagEmoji.isNotEmpty()) "$flagEmoji $details" else details}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -674,7 +691,9 @@ fun SidePanelPlayer(
                     PlayerStatusRow(
                         playState = uiState.playState,
                         bandwidthFlow = playerViewModel.bandwidth,
-                        showText = true
+                        errorMessageResId = uiState.errorMessageResId,
+                        warningMessageResId = uiState.warningMessageResId,
+                        maxLines = 2
                     )
                 }
 
@@ -834,59 +853,189 @@ fun SidePanelPlayer(
 }
 
 
+/**
+ * Unmerged polite live-region mounted once at app level so TalkBack / Jieshuo automatically
+ * announce station playback errors and lost-connection reconnect warnings once without
+ * repeating live bandwidth updates or track metadata changes.
+ */
+@Composable
+fun PlaybackStatusLiveRegion(
+    uiState: PlayerViewModel.PlayerUiState
+) {
+    val stationName = uiState.currentStation?.Name?.trim().orEmpty()
+    val alertText = when {
+        uiState.playState == PlayState.Error -> {
+            val msg = stringResource(uiState.errorMessageResId ?: R.string.error_station_load)
+            if (stationName.isNotEmpty()) "$stationName: $msg" else msg
+        }
+        uiState.playState == PlayState.PrePlaying && uiState.warningMessageResId != null -> {
+            val msg = stringResource(uiState.warningMessageResId)
+            if (stationName.isNotEmpty()) "$stationName: $msg" else msg
+        }
+        else -> ""
+    }
+
+    Box(
+        modifier = Modifier
+            .size(0.dp)
+            .semantics {
+                liveRegion = LiveRegionMode.Polite
+                if (alertText.isNotEmpty()) {
+                    contentDescription = alertText
+                }
+            }
+    )
+}
+
 @Composable
 fun PlayerStatusRow(
     playState: PlayState,
     bandwidthFlow: StateFlow<String>,
-    showText: Boolean = false
+    errorMessageResId: Int? = null,
+    warningMessageResId: Int? = null,
+    maxLines: Int = 1
 ) {
-    val color = when (playState) {
-        PlayState.PrePlaying -> AmaradioAmber
-        PlayState.Playing -> Color(0xFF4CAF50) // Green
-        PlayState.Error -> Color(0xFFF44336) // Red
-        else -> Color.Transparent
-    }
+    val statusPrefix = stringResource(R.string.player_info_status)
+    val errorColor = Color(0xFFF44336)
+    val playingColor = Color(0xFF4CAF50)
 
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.wrapContentHeight()
-    ) {
-        if (playState == PlayState.PrePlaying || playState == PlayState.Playing) {
-            val bandwidth by bandwidthFlow.collectAsStateWithLifecycle()
-            Text(
-                text = bandwidth.ifEmpty { "0.0 kB/s" },
-                color = color,
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold
-            )
-            
-            if (showText && playState == PlayState.PrePlaying) {
+    when {
+        playState == PlayState.Error -> {
+            val errorText = stringResource(errorMessageResId ?: R.string.error_station_load)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .wrapContentHeight()
+                    .clearAndSetSemantics {
+                        contentDescription = "$statusPrefix$errorText"
+                    }
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Error,
+                    contentDescription = null,
+                    tint = errorColor,
+                    modifier = Modifier.size(16.dp)
+                )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = stringResource(R.string.notify_pre_play),
-                    color = color,
-                    style = MaterialTheme.typography.labelSmall
+                    text = errorText,
+                    color = errorColor,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = maxLines,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
-        } else if (playState == PlayState.Error) {
-            Icon(
-                imageVector = Icons.Default.Error,
-                contentDescription = null,
-                tint = color,
-                modifier = Modifier.size(16.dp)
-            )
-            Spacer(modifier = Modifier.width(6.dp))
-            Text(
-                text = stringResource(R.string.error_station_load),
-                color = color,
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold
-            )
-        } else {
-            // Placeholder to keep the 4th row height stable during Idle/Paused
+        }
+
+        playState == PlayState.PrePlaying && warningMessageResId != null -> {
+            val warningText = stringResource(warningMessageResId)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .wrapContentHeight()
+                    .clearAndSetSemantics {
+                        contentDescription = "$statusPrefix$warningText"
+                    }
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Warning,
+                    contentDescription = null,
+                    tint = AmaradioAmber,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = warningText,
+                    color = AmaradioAmber,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = maxLines,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+
+        playState == PlayState.PrePlaying -> {
+            val connectingText = stringResource(R.string.notify_pre_play)
+            val bandwidth by bandwidthFlow.collectAsStateWithLifecycle()
+            val displayText = if (bandwidth.isNotEmpty() && bandwidth != "0.0 kB/s") {
+                "$connectingText · $bandwidth"
+            } else {
+                connectingText
+            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .wrapContentHeight()
+                    .clearAndSetSemantics {
+                        contentDescription = "$statusPrefix$connectingText"
+                    }
+            ) {
+                Text(
+                    text = displayText,
+                    color = AmaradioAmber,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+
+        playState == PlayState.Playing -> {
+            val playingText = stringResource(R.string.notify_play)
+            val bandwidth by bandwidthFlow.collectAsStateWithLifecycle()
+            val displayText = if (bandwidth.isNotEmpty()) {
+                "$playingText · $bandwidth"
+            } else {
+                playingText
+            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .wrapContentHeight()
+                    .clearAndSetSemantics {
+                        contentDescription = "$statusPrefix$playingText"
+                    }
+            ) {
+                Text(
+                    text = displayText,
+                    color = playingColor,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+
+        playState == PlayState.Paused -> {
+            val pausedText = stringResource(R.string.notify_paused)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .wrapContentHeight()
+                    .clearAndSetSemantics {
+                        contentDescription = "$statusPrefix$pausedText"
+                    }
+            ) {
+                Text(
+                    text = pausedText,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+
+        else -> {
+            // Placeholder to keep the 4th row height stable during Idle
             Text(
                 text = " ",
-                style = MaterialTheme.typography.labelSmall
+                style = MaterialTheme.typography.labelSmall,
+                modifier = Modifier.clearAndSetSemantics {}
             )
         }
     }

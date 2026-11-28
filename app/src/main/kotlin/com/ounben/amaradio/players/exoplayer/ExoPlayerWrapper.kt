@@ -318,7 +318,12 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
     }
 
     override fun onDataSourceConnectionLostIrrecoverably() {
-        stateListener?.onPlayerError(R.string.error_station_load)
+        val messageId = if (!Utils.hasAnyConnection(context)) {
+            R.string.error_no_connection
+        } else {
+            R.string.error_station_load
+        }
+        stateListener?.onPlayerError(messageId)
     }
 
     override fun onDataSourceShoutcastInfo(shoutcastInfo: ShoutcastInfo?) {
@@ -409,12 +414,19 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
         }
 
         override fun onPlayerError(error: PlaybackException) {
-            val messageId = when (error.errorCode) {
-                PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
-                PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS,
-                PlaybackException.ERROR_CODE_IO_INVALID_HTTP_CONTENT_TYPE -> R.string.error_station_load
-                PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> R.string.error_stream_reconnect_timeout
-                else -> R.string.error_play_stream
+            val messageId = if (!Utils.hasAnyConnection(context)) {
+                R.string.error_no_connection
+            } else {
+                when (error.errorCode) {
+                    PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> R.string.error_stream_reconnect_timeout
+                    PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
+                    PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS,
+                    PlaybackException.ERROR_CODE_IO_INVALID_HTTP_CONTENT_TYPE,
+                    PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND -> R.string.error_station_load
+                    PlaybackException.ERROR_CODE_IO_CLEARTEXT_NOT_PERMITTED,
+                    PlaybackException.ERROR_CODE_IO_UNSPECIFIED -> R.string.error_stream_url
+                    else -> R.string.error_play_stream
+                }
             }
             if (fullStopTask != null) stop()
             stateListener?.onPlayerError(messageId)

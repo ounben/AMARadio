@@ -33,4 +33,6 @@ interface IPlayerService
     boolean isNotificationActive();
     void warnAboutMeteredConnection(in PlayerType playerType);
     int getAudioSessionId();
+    int getLastErrorMessageId();
+    int getLastWarningMessageId();
 }

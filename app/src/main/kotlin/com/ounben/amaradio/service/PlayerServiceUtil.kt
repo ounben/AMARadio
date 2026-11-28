@@ -312,4 +312,22 @@ object PlayerServiceUtil {
             0
         }
     }
+
+    @JvmStatic
+    fun getLastErrorMessageId(): Int {
+        return try {
+            itsPlayerService?.lastErrorMessageId ?: -1
+        } catch (_: RemoteException) {
+            -1
+        }
+    }
+
+    @JvmStatic
+    fun getLastWarningMessageId(): Int {
+        return try {
+            itsPlayerService?.lastWarningMessageId ?: -1
+        } catch (_: RemoteException) {
+            -1
+        }
+    }
 }
