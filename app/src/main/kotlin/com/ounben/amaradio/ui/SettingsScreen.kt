@@ -333,9 +333,16 @@ fun SettingsScreen(
                     icon = Icons.Default.NotificationsOff,
                     onCheckedChange = { viewModel.updateBoolean("settings_remove_notification_on_stop", it) }
                 )
+                val autoResumeAllowed = !uiState.removeNotificationOnStop
                 SettingsSwitch(
                     title = stringResource(R.string.settings_auto_resume_audio_focus),
-                    checked = uiState.autoResumeAudioFocus,
+                    summary = if (!autoResumeAllowed) {
+                        stringResource(R.string.settings_auto_resume_audio_focus_disabled_hint)
+                    } else {
+                        null
+                    },
+                    checked = autoResumeAllowed && uiState.autoResumeAudioFocus,
+                    enabled = autoResumeAllowed,
                     icon = Icons.AutoMirrored.Filled.VolumeUp,
                     onCheckedChange = { viewModel.updateBoolean("settings_auto_resume_audio_focus", it) }
                 )
@@ -445,13 +452,16 @@ fun SettingsSwitch(
     checked: Boolean,
     icon: ImageVector,
     summary: String? = null,
+    enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit
 ) {
+    val contentAlpha = if (enabled) 1f else 0.38f
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .toggleable(
                 value = checked,
+                enabled = enabled,
                 role = Role.Switch,
                 onValueChange = onCheckedChange
             )
@@ -462,16 +472,30 @@ fun SettingsSwitch(
             modifier = Modifier.size(32.dp),
             contentAlignment = Alignment.Center
         ) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(
+                icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha)
+            )
         }
         Spacer(modifier = Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = contentAlpha)
+            )
             if (!summary.isNullOrBlank()) {
-                Text(text = summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    text = summary,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(
+                        alpha = if (enabled) 1f else 0.7f
+                    )
+                )
             }
         }
-        Switch(checked = checked, onCheckedChange = null)
+        Switch(checked = checked, onCheckedChange = null, enabled = enabled)
     }
 }
 

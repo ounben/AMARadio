@@ -177,6 +177,7 @@
     <string name="settings_remove_notification_on_stop_desc">Automatically dismiss media notification when playback is stopped</string>
     <string name="settings_auto_resume_audio_focus">Resume after audio focus loss</string>
     <string name="settings_auto_resume_audio_focus_desc">Automatically resume playback after phone calls, alarms, or other audio stops</string>
+    <string name="settings_auto_resume_audio_focus_disabled_hint">Android requires the media notification to resume playback in the background.</string>
     <string name="settings_backup_restore">Backup &amp; Restore</string>
     <string name="settings_export_backup">Create full backup (ZIP)</string>
     <string name="settings_export_backup_desc">Saves all favorites, custom stations, and local icons into a single ZIP file</string>

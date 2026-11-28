@@ -210,8 +210,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 if (Utils.isDebug) {
                     Log.d(tag, "audio focus gain")
                 }
-                val autoResume = sharedPref?.getBoolean("settings_auto_resume_audio_focus", true) ?: true
-                if (autoResume && pauseReason == PauseReason.FOCUS_LOSS_TRANSIENT) {
+                if (isAutoResumeAudioFocusEnabled() && pauseReason == PauseReason.FOCUS_LOSS_TRANSIENT) {
                     resume()
                 }
                 radioPlayer?.setVolume(FULL_VOLUME)
@@ -844,7 +843,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         forceStopAudioWarning()
         if (reason == PauseReason.METERED_CONNECTION) lastMeteredConnectionWarningTime = System.currentTimeMillis()
         releaseWakeLockAndWifiLock()
-        if (reason != PauseReason.FOCUS_LOSS_TRANSIENT) releaseAudioFocus()
+        if (reason != PauseReason.FOCUS_LOSS_TRANSIENT || !isAutoResumeAudioFocusEnabled()) {
+            releaseAudioFocus()
+        }
         
         radioPlayer?.pause()
         
@@ -1538,12 +1539,18 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
             // Minimal Fix: Am Ende des MediaSession Updates die Notification löschen, wenn das Setting aktiv ist
             val removeOnStop = sharedPref?.getBoolean("settings_remove_notification_on_stop", false) ?: false
-            if (removeOnStop && radioPlayer?.isPlaying() != true && !isTransitioning) {
+            if (removeOnStop && logicalState != PlayState.PrePlaying && logicalState != PlayState.Playing && radioPlayer?.isPlaying() != true && !isTransitioning) {
                 stopForeground(STOP_FOREGROUND_REMOVE)
                 NotificationManagerCompat.from(this@PlayerService).cancel(NOTIFY_ID)
                 notificationIsActive = false
             }
         }
+    }
+
+    private fun isAutoResumeAudioFocusEnabled(): Boolean {
+        val removeOnStop = sharedPref?.getBoolean("settings_remove_notification_on_stop", false) ?: false
+        if (removeOnStop) return false
+        return sharedPref?.getBoolean("settings_auto_resume_audio_focus", true) ?: true
     }
 
     fun warnAboutMeteredConnection(playerType: PlayerType) {
