@@ -63,7 +63,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -120,7 +120,8 @@ fun StationIcon(
     stationName: String,
     stationUuid: String,
     iconUrl: String?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    cornerRadius: Dp = 8.dp
 ) {
     val context = LocalContext.current
     val placeholderText = remember(stationName) { StationPlaceholderUtils.extractPlaceholderText(stationName) }
@@ -176,7 +177,7 @@ fun StationIcon(
 
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(cornerRadius))
             .background(if (isError || isLoading) placeholderColor else Color.White),
         contentAlignment = Alignment.Center
     ) {
@@ -212,14 +213,16 @@ fun TrackOrStationArtwork(
     stationName: String,
     stationUuid: String,
     stationIconUrl: String?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    cornerRadius: Dp = 8.dp
 ) {
     if (artUrl.isNullOrBlank()) {
         StationIcon(
             stationName = stationName,
             stationUuid = stationUuid,
             iconUrl = stationIconUrl,
-            modifier = modifier
+            modifier = modifier,
+            cornerRadius = cornerRadius
         )
         return
     }
@@ -235,13 +238,14 @@ fun TrackOrStationArtwork(
             .build()
     }
 
-    Box(modifier = modifier.clip(RoundedCornerShape(8.dp)), contentAlignment = Alignment.Center) {
+    Box(modifier = modifier.clip(RoundedCornerShape(cornerRadius)), contentAlignment = Alignment.Center) {
         if (!showCover) {
             StationIcon(
                 stationName = stationName,
                 stationUuid = stationUuid,
                 iconUrl = stationIconUrl,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
+                cornerRadius = cornerRadius
             )
         }
         AsyncImage(

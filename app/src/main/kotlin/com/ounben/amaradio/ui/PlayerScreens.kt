@@ -7,10 +7,14 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.*
+import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,6 +47,7 @@ import com.ounben.amaradio.history.TrackHistoryViewModel
 import com.ounben.amaradio.players.PlayState
 import com.ounben.amaradio.utils.EmojiUtils
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
 @Composable
 fun MiniPlayer(
@@ -206,14 +211,21 @@ fun FullPlayer(
     
     val songTitle = if (liveInfo.track.isNotEmpty()) liveInfo.track else if (liveInfo.title.isNotEmpty()) liveInfo.title else ""
     val artistName = if (liveInfo.track.isNotEmpty()) liveInfo.artist else ""
+    val activeArtUrl = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) {
+        liveInfo.artUrl.ifBlank { null }
+    } else null
+
+    val pagerState = rememberPagerState(initialPage = 0, pageCount = { 2 })
+    val coroutineScope = rememberCoroutineScope()
+    val safeSelectedIndex = pagerState.currentPage.coerceIn(0, 1)
 
     Column(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceVariant)) {
         HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
         
         Column(
             modifier = Modifier
-                .weight(1f)
-                .padding(16.dp),
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 12.dp),
             horizontalAlignment = Alignment.Start
         ) {
             // Header Layout: Row with Icon Left (Top Aligned) and Text Right
@@ -221,9 +233,6 @@ fun FullPlayer(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.Top
             ) {
-                val activeArtUrl = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) {
-                    liveInfo.artUrl.ifBlank { null }
-                } else null
                 // Track Album Art or Station Icon (top-aligned, same size as in station list: 52.dp)
                 Box(modifier = Modifier.size(52.dp).padding(top = 2.dp), contentAlignment = Alignment.TopCenter) {
                     TrackOrStationArtwork(
@@ -314,10 +323,9 @@ fun FullPlayer(
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
-
             // Tags
             if (station != null && station.TagsAll.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(12.dp))
                 val tags = remember(station.TagsAll) { 
                     station.TagsAll.split(",").map { it.trim() }.filter { it.isNotEmpty() } 
                 }
@@ -343,23 +351,100 @@ fun FullPlayer(
                     }
                 }
             }
+        }
 
-            Spacer(modifier = Modifier.height(16.dp))
-            
-            Text(
-                text = stringResource(R.string.tab_player_history),
-                style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                color = MaterialTheme.colorScheme.onSurface
+        // AMARadio Tabs: Track History -> Album Cover
+        HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
+        SecondaryTabRow(
+            selectedTabIndex = safeSelectedIndex,
+            containerColor = MaterialTheme.colorScheme.secondary,
+            contentColor = MaterialTheme.colorScheme.onSecondary,
+            indicator = {
+                TabRowDefaults.SecondaryIndicator(
+                    Modifier.tabIndicatorOffset(safeSelectedIndex),
+                    color = MaterialTheme.colorScheme.primary
+                )
+            },
+            divider = {
+                HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
+            }
+        ) {
+            Tab(
+                selected = safeSelectedIndex == 0,
+                onClick = { coroutineScope.launch { pagerState.animateScrollToPage(0) } },
+                text = {
+                    Text(
+                        text = stringResource(R.string.tab_player_history),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        fontWeight = if (safeSelectedIndex == 0) FontWeight.Bold else FontWeight.Normal,
+                        color = if (safeSelectedIndex == 0) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             )
-            
-            TrackList(
-                tracks = tracks,
-                onTrackClick = onTrackClick,
-                onTrackLongClick = { trackWithOptions = it },
-                modifier = Modifier.fillMaxWidth()
+            Tab(
+                selected = safeSelectedIndex == 1,
+                onClick = { coroutineScope.launch { pagerState.animateScrollToPage(1) } },
+                text = {
+                    Text(
+                        text = stringResource(R.string.tab_player_art),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        fontWeight = if (safeSelectedIndex == 1) FontWeight.Bold else FontWeight.Normal,
+                        color = if (safeSelectedIndex == 1) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             )
         }
+
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+            beyondViewportPageCount = 1,
+            verticalAlignment = Alignment.Top
+        ) { page ->
+            when (page) {
+                0 -> {
+                    TrackList(
+                        tracks = tracks,
+                        onTrackClick = onTrackClick,
+                        onTrackLongClick = { trackWithOptions = it },
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+                else -> {
+                    BoxWithConstraints(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(MaterialTheme.colorScheme.background)
+                            .padding(horizontal = 24.dp, vertical = 16.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        val artSize = minOf(maxWidth, maxHeight).coerceIn(140.dp, 360.dp)
+                        Surface(
+                            modifier = Modifier.size(artSize),
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                            tonalElevation = 0.dp
+                        ) {
+                            TrackOrStationArtwork(
+                                artUrl = activeArtUrl,
+                                stationName = station?.Name ?: "",
+                                stationUuid = station?.StationUuid ?: "",
+                                stationIconUrl = station?.IconUrl,
+                                cornerRadius = 12.dp,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
 
         // Control Bar
         Surface(
