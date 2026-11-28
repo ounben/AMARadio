@@ -490,6 +490,22 @@
     <string name="cast_network_denied">Local network access is disabled. Allow Nearby devices in app settings, then tap Cast again. Radio playback on this phone remains available.</string>
     <string name="cast_network_settings">Open settings</string>
     <string name="cast_network_continue">Continue</string>
+    <string name="settings_cast_backend">Casting protocol</string>
+    <string name="cast_backend_google_cast" translatable="false">Google Cast</string>
+    <string name="cast_backend_fcast" translatable="false">FCast</string>
+    <string name="cast_backend_upnp" translatable="false">UPnP / DLNA</string>
+    <string name="fcast_dialog_title">FCast devices</string>
+    <string name="fcast_connected_content_desc">Connected to FCast device</string>
+    <string name="fcast_searching">Searching for FCast receivers…</string>
+    <string name="fcast_no_devices_found">No FCast receivers found on your network.</string>
+    <string name="fcast_connecting_to">Connecting to %1$s…</string>
+    <string name="fcast_connected_to">Connected (%1$s)</string>
+    <string name="fcast_connection_failed">Connection failed: %1$s</string>
+    <string name="fcast_manual_connect_label">Connect by IP or hostname</string>
+    <string name="fcast_manual_connect_hint">192.168.1.50 or host:46899</string>
+    <string name="fcast_manual_invalid">Enter a valid IP address or hostname</string>
+    <string name="fcast_connect">Connect</string>
+    <string name="fcast_disconnect">Disconnect</string>
     <string name="favorite_list_all">All</string>
     <string name="favorite_list_create">New playlist</string>
     <string name="favorite_list_rename">Rename playlist</string>

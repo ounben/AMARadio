@@ -254,6 +254,7 @@ class CastManager private constructor(context: Context) {
 
     companion object {
         private const val TAG = "ama_cast_castmanager"
+        const val isGoogleCastSupported: Boolean = true
         @Volatile
         private var instance: CastManager? = null
 

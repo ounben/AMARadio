@@ -376,6 +376,29 @@ fun SettingsScreen(
                 if (showCoverArtDialog) {
                     CoverArtSettingsDialog(onDismiss = { showCoverArtDialog = false })
                 }
+                val availableCastBackends = remember {
+                    com.ounben.amaradio.cast.CastBackend.availableBackends(
+                        com.ounben.amaradio.cast.CastManager.isGoogleCastSupported
+                    )
+                }
+                if (availableCastBackends.size > 1) {
+                    val castEntries = availableCastBackends.map { backend ->
+                        when (backend) {
+                            com.ounben.amaradio.cast.CastBackend.GOOGLE_CAST -> stringResource(R.string.cast_backend_google_cast)
+                            com.ounben.amaradio.cast.CastBackend.FCAST -> stringResource(R.string.cast_backend_fcast)
+                            com.ounben.amaradio.cast.CastBackend.UPNP -> stringResource(R.string.cast_backend_upnp)
+                        }
+                    }.toTypedArray()
+                    val castValues = availableCastBackends.map { it.prefValue }.toTypedArray()
+                    SettingsListPreference(
+                        title = stringResource(R.string.settings_cast_backend),
+                        currentValue = uiState.castBackend,
+                        entries = castEntries,
+                        entryValues = castValues,
+                        icon = Icons.Default.Cast,
+                        onValueChange = { viewModel.updateString(com.ounben.amaradio.cast.CastBackend.PREF_KEY, it) }
+                    )
+                }
                 SettingsClickable(
                     title = stringResource(R.string.settings_equalizer),
                     icon = Icons.Default.Equalizer,

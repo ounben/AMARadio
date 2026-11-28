@@ -14,8 +14,10 @@ class CastManager private constructor(context: Context) {
     val isCasting: StateFlow<Boolean> = _isCasting
 
     fun ensureInitializedAsync(context: Context, onInitialized: ((Any) -> Unit)? = null) {}
+    fun stopAndDisconnectCastSession(stopCasting: Boolean = true) {}
 
     companion object {
+        const val isGoogleCastSupported: Boolean = false
         fun init(context: Context): CastManager = CastManager(context)
         fun getInstance(context: Context? = null): CastManager? = null
     }

@@ -37,6 +37,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         val autoResumeAudioFocus: Boolean = true,
         val volumeNormalization: Boolean = false,
         val coverArtProvider: String = "off",
+        val castBackend: String = com.ounben.amaradio.cast.CastBackend.defaultBackend(
+            com.ounben.amaradio.cast.CastManager.isGoogleCastSupported
+        ).prefValue,
         val isReviewCompleted: Boolean = false
     )
 
@@ -98,6 +101,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                 autoResumeAudioFocus = sharedPref.getBoolean("settings_auto_resume_audio_focus", true),
                 volumeNormalization = sharedPref.getBoolean("settings_volume_normalization", false),
                 coverArtProvider = sharedPref.getString("settings_cover_art_provider", "off") ?: "off",
+                castBackend = com.ounben.amaradio.cast.CastBackend.resolve(
+                    sharedPref.getString(com.ounben.amaradio.cast.CastBackend.PREF_KEY, null),
+                    com.ounben.amaradio.cast.CastManager.isGoogleCastSupported
+                ).prefValue,
                 isReviewCompleted = sharedPref.getBoolean("review_completed", false)
             )
         }
@@ -107,6 +114,18 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         if (key == "settings_language") {
             sharedPref.edit { putString(key, value) }
             LocaleUtils.applyLocale(value)
+        } else if (key == com.ounben.amaradio.cast.CastBackend.PREF_KEY) {
+            sharedPref.edit { putString(key, value) }
+            val selected = com.ounben.amaradio.cast.CastBackend.resolve(
+                value,
+                com.ounben.amaradio.cast.CastManager.isGoogleCastSupported
+            )
+            if (selected != com.ounben.amaradio.cast.CastBackend.GOOGLE_CAST) {
+                com.ounben.amaradio.cast.CastManager.getInstance()?.stopAndDisconnectCastSession(true)
+            }
+            if (selected != com.ounben.amaradio.cast.CastBackend.FCAST) {
+                com.ounben.amaradio.cast.fcast.FCastManager.getInstance(getApplication()).disconnect(true)
+            }
         } else {
             sharedPref.edit { putString(key, value) }
         }

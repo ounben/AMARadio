@@ -37,7 +37,7 @@ import com.ounben.amaradio.cast.CastManager
 private const val TAG = "ama_cast_castbutton"
 
 @Composable
-fun CastButton(modifier: Modifier = Modifier) {
+fun GoogleCastButton(modifier: Modifier = Modifier) {
     CastButtonWithPermission(modifier)
 }
 

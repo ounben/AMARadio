@@ -1,0 +1,290 @@
+package com.ounben.amaradio.players
+
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import androidx.media3.common.DeviceInfo
+import androidx.media3.common.MediaMetadata
+import androidx.media3.common.Player
+import androidx.media3.common.SimpleBasePlayer
+import com.google.common.util.concurrent.Futures
+import com.google.common.util.concurrent.ListenableFuture
+import com.ounben.amaradio.R
+import com.ounben.amaradio.cast.fcast.FCastManager
+import com.ounben.amaradio.cast.fcast.FCastPlaybackState
+import com.ounben.amaradio.cast.fcast.FCastProtocol
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import java.util.concurrent.TimeUnit
+import kotlin.math.roundToInt
+
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper {
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    private var listener: PlayerWrapper.PlayListener? = null
+    private var resolveJob: Job? = null
+    private var stationName: String? = null
+
+    @Volatile
+    private var currentPlaybackState: Int = Player.STATE_IDLE
+
+    @Volatile
+    private var currentPlayWhenReady: Boolean = false
+
+    @Volatile
+    private var currentDeviceVolume: Int = (fcastManager.volume.value * 100f).roundToInt().coerceIn(0, 100)
+
+    private inner class FCastMedia3Player : SimpleBasePlayer(Looper.getMainLooper()) {
+        private val supportedCommands = Player.Commands.Builder()
+            .addAll(
+                COMMAND_PLAY_PAUSE,
+                COMMAND_STOP,
+                COMMAND_PREPARE,
+                COMMAND_GET_DEVICE_VOLUME,
+                COMMAND_SET_DEVICE_VOLUME_WITH_FLAGS,
+                COMMAND_ADJUST_DEVICE_VOLUME_WITH_FLAGS,
+                COMMAND_GET_CURRENT_MEDIA_ITEM,
+                COMMAND_GET_METADATA
+            )
+            .build()
+
+        private val remoteDeviceInfo = DeviceInfo.Builder(DeviceInfo.PLAYBACK_TYPE_REMOTE)
+            .setMaxVolume(100)
+            .build()
+
+        fun notifyStateChanged() {
+            invalidateState()
+        }
+
+        override fun getState(): State {
+            return State.Builder()
+                .setAvailableCommands(supportedCommands)
+                .setPlaybackState(currentPlaybackState)
+                .setPlayWhenReady(currentPlayWhenReady, PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST)
+                .setDeviceInfo(remoteDeviceInfo)
+                .setDeviceVolume(currentDeviceVolume)
+                .build()
+        }
+
+        override fun handlePrepare(): ListenableFuture<*> {
+            return Futures.immediateVoidFuture()
+        }
+
+        override fun handleSetPlayWhenReady(playWhenReady: Boolean): ListenableFuture<*> {
+            currentPlayWhenReady = playWhenReady
+            if (!playWhenReady) {
+                fcastManager.stop()
+            }
+            return Futures.immediateVoidFuture()
+        }
+
+        override fun handleStop(): ListenableFuture<*> {
+            currentPlayWhenReady = false
+            currentPlaybackState = STATE_IDLE
+            fcastManager.stop()
+            return Futures.immediateVoidFuture()
+        }
+
+        override fun handleSetDeviceVolume(deviceVolume: Int, flags: Int): ListenableFuture<*> {
+            val clamped = deviceVolume.coerceIn(0, 100)
+            currentDeviceVolume = clamped
+            fcastManager.setVolume(clamped / 100f)
+            return Futures.immediateVoidFuture()
+        }
+
+        override fun handleIncreaseDeviceVolume(flags: Int): ListenableFuture<*> {
+            val next = (currentDeviceVolume + VOLUME_STEP).coerceIn(0, 100)
+            currentDeviceVolume = next
+            fcastManager.setVolume(next / 100f)
+            return Futures.immediateVoidFuture()
+        }
+
+        override fun handleDecreaseDeviceVolume(flags: Int): ListenableFuture<*> {
+            val next = (currentDeviceVolume - VOLUME_STEP).coerceIn(0, 100)
+            currentDeviceVolume = next
+            fcastManager.setVolume(next / 100f)
+            return Futures.immediateVoidFuture()
+        }
+    }
+
+    private val media3Player = FCastMedia3Player()
+
+    private val fcastCallback = object : FCastManager.PlaybackCallback {
+        override fun onPlaybackStateChanged(state: FCastPlaybackState) {
+            mainHandler.post {
+                val mappedState = when (state) {
+                    FCastPlaybackState.PLAYING -> {
+                        currentPlaybackState = Player.STATE_READY
+                        currentPlayWhenReady = true
+                        PlayState.Playing
+                    }
+                    FCastPlaybackState.PAUSED -> {
+                        currentPlaybackState = Player.STATE_READY
+                        currentPlayWhenReady = false
+                        PlayState.Paused
+                    }
+                    FCastPlaybackState.IDLE -> {
+                        currentPlaybackState = Player.STATE_IDLE
+                        currentPlayWhenReady = false
+                        PlayState.Idle
+                    }
+                }
+                media3Player.notifyStateChanged()
+                listener?.onStateChanged(mappedState)
+            }
+        }
+
+        override fun onVolumeChanged(volume: Float) {
+            mainHandler.post {
+                currentDeviceVolume = (volume * 100f).roundToInt().coerceIn(0, 100)
+                media3Player.notifyStateChanged()
+            }
+        }
+
+        override fun onPlaybackError(message: String) {
+            Log.e(TAG, "FCast receiver reported playback error: $message")
+            mainHandler.post {
+                currentPlaybackState = Player.STATE_IDLE
+                currentPlayWhenReady = false
+                media3Player.notifyStateChanged()
+                listener?.onPlayerError(R.string.error_station_load)
+            }
+        }
+    }
+
+    init {
+        fcastManager.setPlaybackCallback(fcastCallback)
+    }
+
+    override fun playRemote(
+        httpClient: OkHttpClient,
+        streamUrl: String,
+        context: Context,
+        metadata: MediaMetadata?
+    ) {
+        val metaName = metadata?.station?.toString()?.takeIf { it.isNotEmpty() }
+            ?: metadata?.title?.toString()?.takeIf { it.isNotEmpty() }
+        if (!metaName.isNullOrEmpty()) {
+            this.stationName = metaName
+        }
+
+        resolveJob?.cancel()
+        mainHandler.post {
+            currentPlaybackState = Player.STATE_BUFFERING
+            currentPlayWhenReady = true
+            media3Player.notifyStateChanged()
+            listener?.onStateChanged(PlayState.PrePlaying)
+        }
+
+        resolveJob = scope.launch {
+            var resolvedUrl = streamUrl
+            var contentType: String? = null
+            try {
+                val fastClient = httpClient.newBuilder()
+                    .connectTimeout(3, TimeUnit.SECONDS)
+                    .readTimeout(3, TimeUnit.SECONDS)
+                    .build()
+                val request = Request.Builder()
+                    .url(streamUrl)
+                    .head()
+                    .build()
+                fastClient.newCall(request).execute().use { response ->
+                    if (response.isSuccessful) {
+                        resolvedUrl = response.request.url.toString()
+                        contentType = response.header("Content-Type")
+                    }
+                }
+            } catch (e: Exception) {
+                Log.d(TAG, "HEAD redirect resolution skipped/failed for $streamUrl: ${e.message}")
+            }
+
+            val mimeType = FCastProtocol.detectMimeType(resolvedUrl, contentType)
+            val title = metadata?.station?.toString()?.takeIf { it.isNotEmpty() }
+                ?: metadata?.title?.toString()?.takeIf { it.isNotEmpty() }
+                ?: this@FCastPlayerWrapper.stationName
+                ?: "AMARadio Live"
+            val artworkUrl = metadata?.artworkUri?.toString()
+                ?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
+
+            Log.d(TAG, "Playing via FCast: url='$resolvedUrl', mime='$mimeType', title='$title'")
+
+            withContext(Dispatchers.Main) {
+                fcastManager.play(
+                    url = resolvedUrl,
+                    container = mimeType,
+                    title = title,
+                    thumbnailUrl = artworkUrl
+                )
+            }
+        }
+    }
+
+    override fun pause() {
+        Log.d(TAG, "Pausing live radio on FCast (sending STOP)")
+        resolveJob?.cancel()
+        currentPlaybackState = Player.STATE_READY
+        currentPlayWhenReady = false
+        fcastManager.stop()
+        mainHandler.post {
+            media3Player.notifyStateChanged()
+            listener?.onStateChanged(PlayState.Paused)
+        }
+    }
+
+    override fun stop() {
+        Log.d(TAG, "Stopping playback on FCast")
+        resolveJob?.cancel()
+        currentPlaybackState = Player.STATE_IDLE
+        currentPlayWhenReady = false
+        fcastManager.stop()
+        mainHandler.post {
+            media3Player.notifyStateChanged()
+        }
+    }
+
+    override fun release() {
+        resolveJob?.cancel()
+        fcastManager.setPlaybackCallback(null)
+        scope.cancel()
+        mainHandler.post {
+            media3Player.release()
+        }
+    }
+
+    override fun isPlaying(): Boolean = currentPlaybackState == Player.STATE_READY && currentPlayWhenReady
+
+    override val player: Player get() = media3Player
+
+    override val bufferedMs: Long get() = 0L
+
+    override val audioSessionId: Int get() = 0
+
+    override val currentPlaybackTransferredBytes: Long get() = 0L
+
+    override val isLocal: Boolean get() = false
+
+    override fun setVolume(newVolume: Float) {
+        // Local audio-focus volume ducking/restores should not overwrite remote FCast receiver volume.
+        // User-initiated remote volume adjustments happen via FCastDeviceDialog or device volume keys.
+    }
+
+    override fun setStateListener(listener: PlayerWrapper.PlayListener?) {
+        this.listener = listener
+    }
+
+    companion object {
+        private const val TAG = "ama_fcast_wrapper"
+        private const val VOLUME_STEP = 5
+    }
+}

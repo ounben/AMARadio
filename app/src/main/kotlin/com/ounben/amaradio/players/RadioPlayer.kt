@@ -15,9 +15,12 @@ import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.station.live.ShoutcastInfo
 import com.ounben.amaradio.station.live.StreamLiveInfo
 import com.ounben.amaradio.cast.CastManager
+import com.ounben.amaradio.cast.fcast.FCastManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
@@ -38,6 +41,8 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
 
     private var localPlayer: PlayerWrapper
     private var castPlayer: PlayerWrapper? = null
+    private var fcastPlayer: PlayerWrapper? = null
+    private var castObserverJob: kotlinx.coroutines.Job? = null
     private var currentPlayer: PlayerWrapper
     private var currentTargetMediaItem: androidx.media3.common.MediaItem? = null
     
@@ -102,34 +107,66 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
         currentPlayer = localPlayer
         currentPlayer.setStateListener(this)
 
-        // Observe Cast state
-        CoroutineScope(Dispatchers.Main).launch {
-            CastManager.getInstance()?.isCasting?.collectLatest { isCasting ->
-                if (isCasting) {
-                    switchToCast()
-                } else {
-                    switchToLocal()
+        // Observe Google Cast & FCast states
+        val fcastManager = FCastManager.getInstance(mainContext)
+        val googleCastFlow = CastManager.getInstance()?.isCasting
+        castObserverJob = CoroutineScope(Dispatchers.Main).launch {
+            if (googleCastFlow != null) {
+                combine(googleCastFlow, fcastManager.isCasting) { isGoogleCasting, isFCasting ->
+                    when {
+                        isFCasting -> RemoteTarget.FCAST
+                        isGoogleCasting -> RemoteTarget.GOOGLE_CAST
+                        else -> RemoteTarget.LOCAL
+                    }
+                }.distinctUntilChanged().collectLatest { target ->
+                    when (target) {
+                        RemoteTarget.GOOGLE_CAST -> switchToCast()
+                        RemoteTarget.FCAST -> switchToFCast()
+                        RemoteTarget.LOCAL -> switchToLocal()
+                    }
+                }
+            } else {
+                fcastManager.isCasting.collectLatest { isFCasting ->
+                    if (isFCasting) {
+                        switchToFCast()
+                    } else {
+                        switchToLocal()
+                    }
                 }
             }
         }
     }
 
+    private enum class RemoteTarget { LOCAL, GOOGLE_CAST, FCAST }
+
     private fun switchToCast() {
         Log.d(castTag, "switchToCast: switching playback engine to CastPlayer")
         val manager = CastManager.getInstance() ?: return
         val player = manager.castPlayer ?: return
-        
+
         if (castPlayer == null) {
             castPlayer = CastPlayerWrapper(player).apply { setStateListener(this@RadioPlayer) }
         }
+        switchToRemote(castPlayer!!)
+    }
 
-        if (currentPlayer != castPlayer) {
+    private fun switchToFCast() {
+        Log.d(castTag, "switchToFCast: switching playback engine to FCastPlayerWrapper")
+        if (fcastPlayer == null) {
+            val fcastManager = FCastManager.getInstance(mainContext)
+            fcastPlayer = FCastPlayerWrapper(fcastManager).apply { setStateListener(this@RadioPlayer) }
+        }
+        switchToRemote(fcastPlayer!!)
+    }
+
+    private fun switchToRemote(targetPlayer: PlayerWrapper) {
+        if (currentPlayer != targetPlayer) {
             val wasPlaying = isPlaying() || playState == PlayState.Playing || playState == PlayState.PrePlaying
             val stationToTransfer = currentStation
-            
+
             currentPlayer.stop()
-            currentPlayer = castPlayer!!
-            
+            currentPlayer = targetPlayer
+
             // Re-apply state to notify listeners (Service) about the new player instance
             playerListener?.onPlayerCreated(currentPlayer.player!!)
 
@@ -312,6 +349,8 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
     fun destroy() {
         userWantPlaying = false
         isPausing = false
+        castObserverJob?.cancel()
+        castObserverJob = null
         playerThreadHandler.removeCallbacks(bufferCheckRunnable)
         playerThreadHandler.post {
             currentStationUuid = null
@@ -320,9 +359,14 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
             currentStation = null
             currentTargetMediaItem = null
             setState(PlayState.Idle, audioSessionId)
-            currentPlayer.setStateListener(null)
-            currentPlayer.stop()
-            currentPlayer.release()
+            val allWrappers = listOfNotNull(localPlayer, castPlayer, fcastPlayer).distinct()
+            allWrappers.forEach { wrapper ->
+                wrapper.setStateListener(null)
+                wrapper.stop()
+                wrapper.release()
+            }
+            castPlayer = null
+            fcastPlayer = null
         }
     }
 

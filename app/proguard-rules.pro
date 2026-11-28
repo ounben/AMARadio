@@ -14,6 +14,7 @@
 -keep class com.ounben.amaradio.history.TrackHistoryEntry { *; }
 -keep class com.ounben.amaradio.proxy.ProxySettings { *; }
 -keep class com.ounben.amaradio.CountryCodeDictionary$Country { *; }
+-keep class com.ounben.amaradio.cast.fcast.** { *; }
 
 # Keep Room DAOs and database
 -keep class * extends androidx.room.RoomDatabase
