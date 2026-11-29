@@ -1,15 +1,21 @@
 package com.ounben.amaradio.ui
 
+import android.app.SearchManager
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -19,11 +25,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -45,6 +54,7 @@ import com.ounben.amaradio.service.PlayerServiceUtil
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.station.StationActions
 import java.net.Proxy
+import java.net.URLEncoder
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -789,53 +799,289 @@ fun StationOptionsDialog(
     }
 }
 
+internal fun formatTrackInfo(track: TrackHistoryEntry): String {
+    return if (track.artist.isNotEmpty() && track.track.isNotEmpty()) {
+        "${track.artist} - ${track.track}"
+    } else {
+        track.title.ifEmpty { track.track }
+    }.trim()
+}
+
 @Composable
 fun TrackOptionsDialog(
     track: TrackHistoryEntry,
     onDismiss: () -> Unit
 ) {
+    TrackOptionsDialog(
+        trackInfo = formatTrackInfo(track),
+        onDismiss = onDismiss
+    )
+}
+
+@Composable
+fun TrackOptionsDialog(
+    trackInfo: String,
+    onDismiss: () -> Unit
+) {
     val context = LocalContext.current
-    val trackInfo = if (track.artist.isNotEmpty() && track.track.isNotEmpty()) {
-        "${track.artist} - ${track.track}"
-    } else {
-        track.title.ifEmpty { track.track }
+    val cleanQuery = remember(trackInfo) { trackInfo.trim() }
+    val encodedQuery = remember(cleanQuery) {
+        try {
+            URLEncoder.encode(cleanQuery, "UTF-8")
+        } catch (_: Throwable) {
+            Uri.encode(cleanQuery)
+        }
+    }
+    val encodedPathQuery = remember(cleanQuery) { Uri.encode(cleanQuery) }
+
+    fun openExternalUrl(url: String) {
+        try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(intent)
+        } catch (t: Throwable) {
+            android.util.Log.w("Dialogs", "Failed to open external track search URL: $url", t)
+        }
+    }
+
+    fun openWebSearch() {
+        try {
+            val intent = Intent(Intent.ACTION_WEB_SEARCH).apply {
+                putExtra(SearchManager.QUERY, cleanQuery)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(intent)
+        } catch (_: Throwable) {
+            openExternalUrl("https://duckduckgo.com/?q=$encodedQuery")
+        }
+    }
+
+    fun openSpotifySearch() {
+        val spotifyQuery = cleanQuery.replace(Regex("""\s+[-–—]\s+"""), " ").trim()
+        val encodedSpotify = Uri.encode(spotifyQuery)
+        try {
+            val appIntent = Intent(Intent.ACTION_VIEW, Uri.parse("spotify:search:$encodedSpotify")).apply {
+                setPackage("com.spotify.music")
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(appIntent)
+            return
+        } catch (_: Throwable) {
+            // Spotify app not installed -> fall back to Spotify web search
+        }
+        openExternalUrl("https://open.spotify.com/search/$encodedSpotify")
     }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surface,
         tonalElevation = 0.dp,
-        title = { Text(stringResource(R.string.tab_player_history), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface) },
+        title = {
+            Text(
+                text = stringResource(R.string.detail_share),
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
         text = {
-            Column {
+            val listState = rememberLazyListState()
+            val firstItemFocusRequester = remember { FocusRequester() }
+            val lastItemFocusRequester = remember { FocusRequester() }
+            val serviceGroups = remember(encodedQuery, encodedPathQuery) {
+                listOf(
+                    R.string.track_search_group_free to listOf(
+                        Triple(R.string.track_search_bandcamp, Icons.Default.Storefront, "https://bandcamp.com/search?q=$encodedQuery"),
+                        Triple(R.string.track_search_soundcloud, Icons.Default.Cloud, "https://soundcloud.com/search?q=$encodedQuery"),
+                        Triple(R.string.track_search_youtube, Icons.Default.SmartDisplay, "https://www.youtube.com/results?search_query=$encodedQuery"),
+                        Triple(R.string.track_search_youtube_music, Icons.Default.MusicNote, "https://music.youtube.com/search?q=$encodedQuery")
+                    ),
+                    R.string.track_search_group_open to listOf(
+                        Triple(R.string.track_search_discogs, Icons.Default.Album, "https://www.discogs.com/search/?q=$encodedQuery&type=all"),
+                        Triple(R.string.track_search_musicbrainz, Icons.Default.Public, "https://musicbrainz.org/search?query=$encodedQuery&type=recording")
+                    ),
+                    R.string.track_search_group_commercial to listOf(
+                        Triple(R.string.track_search_amazon_music, Icons.Default.PlayCircleOutline, "https://music.amazon.com/search/$encodedPathQuery"),
+                        Triple(R.string.track_search_apple_music, Icons.Default.LibraryMusic, "https://music.apple.com/search?term=$encodedQuery"),
+                        Triple(R.string.track_search_deezer, Icons.Default.Headphones, "https://www.deezer.com/search/$encodedPathQuery"),
+                        Triple(R.string.track_search_qobuz, Icons.Default.HighQuality, "https://www.qobuz.com/search?q=$encodedQuery"),
+                        Triple(R.string.track_search_spotify, Icons.Default.GraphicEq, "https://open.spotify.com/search/$encodedPathQuery"),
+                        Triple(R.string.track_search_tidal, Icons.Default.Waves, "https://listen.tidal.com/search?q=$encodedQuery")
+                    )
+                )
+            }
+            val lastServiceLabelRes = serviceGroups.lastOrNull()?.second?.lastOrNull()?.first
+
+            BindListScrollRangeAccessibility(listState = listState)
+
+            Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = trackInfo,
+                    text = cleanQuery,
                     style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(bottom = 16.dp, start = 16.dp, end = 16.dp),
+                    modifier = Modifier.padding(bottom = 12.dp, start = 16.dp, end = 16.dp),
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                ListItem(
-                    headlineContent = { 
-                        Text(
-                            text = stringResource(R.string.action_copy_info),
-                            color = MaterialTheme.colorScheme.onSurface
-                        ) 
-                    },
-                    leadingContent = { Icon(Icons.Default.ContentCopy, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
-                    modifier = Modifier.clickable {
-                        try {
-                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                            if (clipboard != null) {
-                                val clip = ClipData.newPlainText("Track info", trackInfo)
-                                clipboard.setPrimaryClip(clip)
-                                android.widget.Toast.makeText(context, R.string.notify_track_info_copied, android.widget.Toast.LENGTH_SHORT).show()
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f, fill = false)
+                        .verticalScrollbar(listState)
+                ) {
+                    item(key = "copy") {
+                        ListItem(
+                            headlineContent = {
+                                Text(
+                                    text = stringResource(R.string.action_copy_info),
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            },
+                            leadingContent = {
+                                Icon(
+                                    Icons.Default.ContentCopy,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            },
+                            modifier = Modifier
+                                .focusRequester(firstItemFocusRequester)
+                                .focusable()
+                                .clickable(role = Role.Button) {
+                                    try {
+                                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                        if (clipboard != null) {
+                                            val clip = ClipData.newPlainText("Track info", cleanQuery)
+                                            clipboard.setPrimaryClip(clip)
+                                            android.widget.Toast.makeText(context, R.string.notify_track_info_copied, android.widget.Toast.LENGTH_SHORT).show()
+                                        }
+                                    } catch (t: Throwable) {
+                                        android.util.Log.w("Dialogs", "Failed to copy track info to clipboard", t)
+                                    }
+                                    onDismiss()
+                                },
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                        )
+                    }
+                    item(key = "share") {
+                        ListItem(
+                            headlineContent = {
+                                Text(
+                                    text = stringResource(R.string.detail_share),
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            },
+                            leadingContent = {
+                                Icon(
+                                    Icons.Default.Share,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            },
+                            modifier = Modifier.clickable(role = Role.Button) {
+                                try {
+                                    val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                                        type = "text/plain"
+                                        putExtra(Intent.EXTRA_TEXT, cleanQuery)
+                                    }
+                                    val chooser = Intent.createChooser(shareIntent, null).apply {
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    }
+                                    context.startActivity(chooser)
+                                } catch (t: Throwable) {
+                                    android.util.Log.w("Dialogs", "Failed to share track info", t)
+                                }
+                                onDismiss()
+                            },
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                        )
+                    }
+                    item(key = "web_search") {
+                        ListItem(
+                            headlineContent = {
+                                Text(
+                                    text = stringResource(R.string.track_search_web),
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            },
+                            leadingContent = {
+                                Icon(
+                                    Icons.Default.Search,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            },
+                            modifier = Modifier.clickable(role = Role.Button) {
+                                openWebSearch()
+                                onDismiss()
+                            },
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                        )
+                    }
+
+                    serviceGroups.forEach { (groupTitleRes, services) ->
+                        item(key = "group_$groupTitleRes") {
+                            Column(modifier = Modifier.fillMaxWidth()) {
+                                HorizontalDivider(
+                                    color = MaterialTheme.colorScheme.outline,
+                                    modifier = Modifier.padding(vertical = 4.dp)
+                                )
+                                Text(
+                                    text = stringResource(groupTitleRes),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+                                )
                             }
-                        } catch (t: Throwable) {
-                            android.util.Log.w("Dialogs", "Failed to copy track info to clipboard", t)
                         }
-                        onDismiss()
-                    },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                        services.forEach { (labelRes, icon, url) ->
+                            val isLast = labelRes == lastServiceLabelRes
+                            item(key = "service_$labelRes") {
+                                ListItem(
+                                    headlineContent = {
+                                        Text(
+                                            text = stringResource(labelRes),
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+                                    },
+                                    leadingContent = {
+                                        Icon(
+                                            imageVector = icon,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    },
+                                    modifier = Modifier
+                                        .then(
+                                            if (isLast) {
+                                                Modifier
+                                                    .focusRequester(lastItemFocusRequester)
+                                                    .focusable()
+                                            } else {
+                                                Modifier
+                                            }
+                                        )
+                                        .clickable(role = Role.Button) {
+                                            if (labelRes == R.string.track_search_spotify) {
+                                                openSpotifySearch()
+                                            } else {
+                                                openExternalUrl(url)
+                                            }
+                                            onDismiss()
+                                        },
+                                    colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                                )
+                            }
+                        }
+                    }
+                }
+
+                DialogScrollNavigationRow(
+                    listState = listState,
+                    firstItemFocusRequester = firstItemFocusRequester,
+                    lastItemFocusRequester = lastItemFocusRequester
                 )
             }
         },

@@ -9,6 +9,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -216,7 +217,7 @@ fun FullPlayer(
     val uiState by playerViewModel.uiState.collectAsStateWithLifecycle()
     val tracks = trackHistoryViewModel.allHistoryPaged.collectAsLazyPagingItems()
     val context = LocalContext.current
-    var trackWithOptions by remember { mutableStateOf<TrackHistoryEntry?>(null) }
+    var trackInfoWithOptions by remember { mutableStateOf<String?>(null) }
     var showRemoveFavoriteDialog by remember { mutableStateOf(false) }
     var showCoverArtDialog by remember { mutableStateOf(false) }
     
@@ -225,6 +226,15 @@ fun FullPlayer(
     
     val songTitle = if (liveInfo.track.isNotEmpty()) liveInfo.track else if (liveInfo.title.isNotEmpty()) liveInfo.title else ""
     val artistName = if (liveInfo.track.isNotEmpty()) liveInfo.artist else ""
+    val currentTrackInfo = remember(liveInfo.artist, liveInfo.track, liveInfo.title) {
+        when {
+            liveInfo.artist.isNotBlank() && liveInfo.track.isNotBlank() ->
+                "${liveInfo.artist.trim()} - ${liveInfo.track.trim()}"
+            liveInfo.title.isNotBlank() -> liveInfo.title.trim()
+            liveInfo.track.isNotBlank() -> liveInfo.track.trim()
+            else -> ""
+        }
+    }
     val activeArtUrl = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) {
         liveInfo.artUrl.ifBlank { null }
     } else null
@@ -277,12 +287,30 @@ fun FullPlayer(
             horizontalAlignment = Alignment.Start
         ) {
             // Header Layout: Row with Icon Left (Top Aligned) and Text Right
+            val trackMenuClickLabel = stringResource(R.string.accessibility_menu)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.Top
             ) {
                 // Track Album Art or Station Icon (top-aligned, same size as in station list: 52.dp)
-                Box(modifier = Modifier.size(52.dp).padding(top = 2.dp), contentAlignment = Alignment.TopCenter) {
+                Box(
+                    modifier = Modifier
+                        .size(52.dp)
+                        .padding(top = 2.dp)
+                        .then(
+                            if (currentTrackInfo.isNotEmpty()) {
+                                Modifier
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .clickable(
+                                        role = Role.Button,
+                                        onClickLabel = trackMenuClickLabel
+                                    ) { trackInfoWithOptions = currentTrackInfo }
+                            } else {
+                                Modifier
+                            }
+                        ),
+                    contentAlignment = Alignment.TopCenter
+                ) {
                     TrackOrStationArtwork(
                         artUrl = activeArtUrl,
                         stationName = station?.Name ?: "",
@@ -296,46 +324,90 @@ fun FullPlayer(
 
                 // Left-aligned Text Info with identical titleLarge typography across all lines
                 Column(modifier = Modifier.weight(1f)) {
-                    // Row 1: Station Name
+                    // Row 1: Station Name + top-aligned Track Options button
                     val fullStationName = station?.Name ?: ""
-                    Text(
-                        text = fullStationName.ifBlank { " " },
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = AmaradioAmber,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Start,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .then(if (fullStationName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        Text(
+                            text = fullStationName.ifBlank { " " },
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = AmaradioAmber,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Start,
+                            modifier = Modifier
+                                .weight(1f)
+                                .then(if (fullStationName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
+                        )
+                        if (currentTrackInfo.isNotEmpty()) {
+                            Box(
+                                modifier = Modifier
+                                    .padding(start = 4.dp)
+                                    .size(28.dp)
+                                    .clip(CircleShape)
+                                    .clickable(
+                                        role = Role.Button,
+                                        onClickLabel = trackMenuClickLabel
+                                    ) { trackInfoWithOptions = currentTrackInfo }
+                                    .clearAndSetSemantics {
+                                        contentDescription = "$trackMenuClickLabel: $currentTrackInfo"
+                                    },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                BoldMoreVertIcon(
+                                    tint = AmaradioAmber,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                            }
+                        }
+                    }
 
-                    // Row 2: Song Title
-                    Text(
-                        text = songTitle.ifBlank { " " },
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Start,
+                    // Row 2 & 3: Song Title + Artist (also tappable to open track options menu)
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .then(if (songTitle.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
-                    )
+                            .then(
+                                if (currentTrackInfo.isNotEmpty()) {
+                                    Modifier
+                                        .clip(RoundedCornerShape(6.dp))
+                                        .clickable(
+                                            role = Role.Button,
+                                            onClickLabel = trackMenuClickLabel
+                                        ) { trackInfoWithOptions = currentTrackInfo }
+                                } else {
+                                    Modifier
+                                }
+                            )
+                    ) {
+                        // Row 2: Song Title
+                        Text(
+                            text = songTitle.ifBlank { " " },
+                            style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Start,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .then(if (songTitle.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
+                        )
 
-                    // Row 3: Artist
-                    Text(
-                        text = artistName.ifBlank { " " },
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Start,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .then(if (artistName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
-                    )
+                        // Row 3: Artist
+                        Text(
+                            text = artistName.ifBlank { " " },
+                            style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Start,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .then(if (artistName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
+                        )
+                    }
 
                     // Row 4: Status / Metadata
                     Box(modifier = Modifier.wrapContentHeight().padding(top = 2.dp), contentAlignment = Alignment.CenterStart) {
@@ -477,7 +549,7 @@ fun FullPlayer(
                     TrackList(
                         tracks = tracks,
                         onTrackClick = onTrackClick,
-                        onTrackLongClick = { trackWithOptions = it },
+                        onTrackLongClick = { trackInfoWithOptions = formatTrackInfo(it) },
                         modifier = Modifier.fillMaxSize()
                     )
                 }
@@ -490,6 +562,11 @@ fun FullPlayer(
                         contentAlignment = Alignment.Center
                     ) {
                         val isCoverArtOff = coverArtProvider == CoverArtProvider.OFF
+                        val trackOptionsButtonDesc = if (currentTrackInfo.isNotEmpty()) {
+                            "${stringResource(R.string.accessibility_menu)}: $currentTrackInfo"
+                        } else {
+                            stringResource(R.string.accessibility_menu)
+                        }
                         if (isCoverArtOff) {
                             val availableArtHeight = (maxHeight - 92.dp).coerceAtLeast(100.dp)
                             val artSize = minOf(maxWidth, availableArtHeight).coerceIn(100.dp, 300.dp)
@@ -499,20 +576,60 @@ fun FullPlayer(
                                 verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
                             ) {
                                 Surface(
-                                    modifier = Modifier.size(artSize),
+                                    modifier = Modifier
+                                        .size(artSize)
+                                        .then(
+                                            if (currentTrackInfo.isNotEmpty()) {
+                                                Modifier
+                                                    .clip(RoundedCornerShape(12.dp))
+                                                    .clickable(
+                                                        role = Role.Button,
+                                                        onClickLabel = stringResource(R.string.accessibility_menu)
+                                                    ) { trackInfoWithOptions = currentTrackInfo }
+                                                    .clearAndSetSemantics {
+                                                        contentDescription = trackOptionsButtonDesc
+                                                    }
+                                            } else {
+                                                Modifier
+                                            }
+                                        ),
                                     shape = RoundedCornerShape(12.dp),
                                     color = MaterialTheme.colorScheme.surface,
                                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                                     tonalElevation = 0.dp
                                 ) {
-                                    TrackOrStationArtwork(
-                                        artUrl = activeArtUrl,
-                                        stationName = station?.Name ?: "",
-                                        stationUuid = station?.StationUuid ?: "",
-                                        stationIconUrl = station?.IconUrl,
-                                        cornerRadius = 12.dp,
-                                        modifier = Modifier.fillMaxSize()
-                                    )
+                                    Box(modifier = Modifier.fillMaxSize()) {
+                                        TrackOrStationArtwork(
+                                            artUrl = activeArtUrl,
+                                            stationName = station?.Name ?: "",
+                                            stationUuid = station?.StationUuid ?: "",
+                                            stationIconUrl = station?.IconUrl,
+                                            cornerRadius = 12.dp,
+                                            modifier = Modifier.fillMaxSize()
+                                        )
+                                        if (currentTrackInfo.isNotEmpty()) {
+                                            Surface(
+                                                modifier = Modifier
+                                                    .align(Alignment.TopEnd)
+                                                    .padding(8.dp)
+                                                    .size(48.dp),
+                                                shape = CircleShape,
+                                                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
+                                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                                tonalElevation = 0.dp
+                                            ) {
+                                                Box(
+                                                    modifier = Modifier.fillMaxSize(),
+                                                    contentAlignment = Alignment.Center
+                                                ) {
+                                                    BoldMoreVertIcon(
+                                                        tint = AmaradioAmber,
+                                                        modifier = Modifier.size(26.dp)
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                                 Surface(
                                     modifier = Modifier
@@ -553,20 +670,60 @@ fun FullPlayer(
                         } else {
                             val artSize = minOf(maxWidth, maxHeight).coerceIn(140.dp, 360.dp)
                             Surface(
-                                modifier = Modifier.size(artSize),
+                                modifier = Modifier
+                                    .size(artSize)
+                                    .then(
+                                        if (currentTrackInfo.isNotEmpty()) {
+                                            Modifier
+                                                .clip(RoundedCornerShape(12.dp))
+                                                .clickable(
+                                                    role = Role.Button,
+                                                    onClickLabel = stringResource(R.string.accessibility_menu)
+                                                ) { trackInfoWithOptions = currentTrackInfo }
+                                                .clearAndSetSemantics {
+                                                    contentDescription = trackOptionsButtonDesc
+                                                }
+                                        } else {
+                                            Modifier
+                                        }
+                                    ),
                                 shape = RoundedCornerShape(12.dp),
                                 color = MaterialTheme.colorScheme.surface,
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                                 tonalElevation = 0.dp
                             ) {
-                                TrackOrStationArtwork(
-                                    artUrl = activeArtUrl,
-                                    stationName = station?.Name ?: "",
-                                    stationUuid = station?.StationUuid ?: "",
-                                    stationIconUrl = station?.IconUrl,
-                                    cornerRadius = 12.dp,
-                                    modifier = Modifier.fillMaxSize()
-                                )
+                                Box(modifier = Modifier.fillMaxSize()) {
+                                    TrackOrStationArtwork(
+                                        artUrl = activeArtUrl,
+                                        stationName = station?.Name ?: "",
+                                        stationUuid = station?.StationUuid ?: "",
+                                        stationIconUrl = station?.IconUrl,
+                                        cornerRadius = 12.dp,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                    if (currentTrackInfo.isNotEmpty()) {
+                                        Surface(
+                                            modifier = Modifier
+                                                .align(Alignment.TopEnd)
+                                                .padding(8.dp)
+                                                .size(48.dp),
+                                            shape = CircleShape,
+                                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
+                                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                            tonalElevation = 0.dp
+                                        ) {
+                                            Box(
+                                                modifier = Modifier.fillMaxSize(),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                BoldMoreVertIcon(
+                                                    tint = AmaradioAmber,
+                                                    modifier = Modifier.size(26.dp)
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -707,10 +864,10 @@ fun FullPlayer(
         )
     }
 
-    trackWithOptions?.let { track ->
+    trackInfoWithOptions?.let { info ->
         TrackOptionsDialog(
-            track = track,
-            onDismiss = { trackWithOptions = null }
+            trackInfo = info,
+            onDismiss = { trackInfoWithOptions = null }
         )
     }
 
@@ -734,13 +891,22 @@ fun SidePanelPlayer(
     val uiState by playerViewModel.uiState.collectAsStateWithLifecycle()
     val historyFlow = remember(trackHistoryViewModel) { trackHistoryViewModel.allHistoryPaged }
     val tracks = historyFlow.collectAsLazyPagingItems()
-    var trackWithOptions by remember { mutableStateOf<TrackHistoryEntry?>(null) }
+    var trackInfoWithOptions by remember { mutableStateOf<String?>(null) }
     var showRemoveFavoriteDialog by remember { mutableStateOf(false) }
 
     val station = uiState.currentStation
     val liveInfo = uiState.liveInfo
     val songTitle = if (liveInfo.track.isNotEmpty()) liveInfo.track else if (liveInfo.title.isNotEmpty()) liveInfo.title else ""
     val artistName = if (liveInfo.track.isNotEmpty()) liveInfo.artist else ""
+    val currentTrackInfo = remember(liveInfo.artist, liveInfo.track, liveInfo.title) {
+        when {
+            liveInfo.artist.isNotBlank() && liveInfo.track.isNotBlank() ->
+                "${liveInfo.artist.trim()} - ${liveInfo.track.trim()}"
+            liveInfo.title.isNotBlank() -> liveInfo.title.trim()
+            liveInfo.track.isNotBlank() -> liveInfo.track.trim()
+            else -> ""
+        }
+    }
     val isPlaying = uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying
 
     BoxWithConstraints(modifier = modifier.background(MaterialTheme.colorScheme.surfaceVariant)) {
@@ -756,12 +922,29 @@ fun SidePanelPlayer(
                 horizontalAlignment = Alignment.Start,
                 verticalArrangement = if (showTrackList) Arrangement.Top else Arrangement.Center
             ) {
+                val sideTrackMenuClickLabel = stringResource(R.string.accessibility_menu)
                 Box(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.CenterStart
                 ) {
                     val activeArtUrl = if (isPlaying) liveInfo.artUrl.ifBlank { null } else null
-                    Box(modifier = Modifier.size(iconSize), contentAlignment = Alignment.Center) {
+                    Box(
+                        modifier = Modifier
+                            .size(iconSize)
+                            .then(
+                                if (currentTrackInfo.isNotEmpty()) {
+                                    Modifier
+                                        .clip(RoundedCornerShape(6.dp))
+                                        .clickable(
+                                            role = Role.Button,
+                                            onClickLabel = sideTrackMenuClickLabel
+                                        ) { trackInfoWithOptions = currentTrackInfo }
+                                } else {
+                                    Modifier
+                                }
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
                         TrackOrStationArtwork(
                             artUrl = activeArtUrl,
                             stationName = station?.Name ?: "",
@@ -776,41 +959,84 @@ fun SidePanelPlayer(
 
                 // Left-aligned text with titleLarge typography across all lines in landscape side player
                 val sideStationName = station?.Name ?: ""
-                Text(
-                    text = sideStationName.ifBlank { " " },
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = AmaradioAmber,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Start,
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.Top
+                ) {
+                    Text(
+                        text = sideStationName.ifBlank { " " },
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = AmaradioAmber,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Start,
+                        modifier = Modifier
+                            .weight(1f)
+                            .then(if (sideStationName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
+                    )
+                    if (currentTrackInfo.isNotEmpty()) {
+                        Box(
+                            modifier = Modifier
+                                .padding(start = 4.dp)
+                                .size(28.dp)
+                                .clip(CircleShape)
+                                .clickable(
+                                    role = Role.Button,
+                                    onClickLabel = sideTrackMenuClickLabel
+                                ) { trackInfoWithOptions = currentTrackInfo }
+                                .clearAndSetSemantics {
+                                    contentDescription = "$sideTrackMenuClickLabel: $currentTrackInfo"
+                                },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            BoldMoreVertIcon(
+                                tint = AmaradioAmber,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    }
+                }
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .then(if (sideStationName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
-                )
-                Text(
-                    text = songTitle.ifBlank { " " },
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    minLines = if (showTrackList) 2 else 1,
-                    maxLines = if (showTrackList) 2 else 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Start,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .then(if (songTitle.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
-                )
-                Text(
-                    text = artistName.ifBlank { " " },
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Start,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .then(if (artistName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
-                )
+                        .then(
+                            if (currentTrackInfo.isNotEmpty()) {
+                                Modifier
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .clickable(
+                                        role = Role.Button,
+                                        onClickLabel = sideTrackMenuClickLabel
+                                    ) { trackInfoWithOptions = currentTrackInfo }
+                            } else {
+                                Modifier
+                            }
+                        )
+                ) {
+                    Text(
+                        text = songTitle.ifBlank { " " },
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        minLines = if (showTrackList) 2 else 1,
+                        maxLines = if (showTrackList) 2 else 1,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Start,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .then(if (songTitle.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
+                    )
+                    Text(
+                        text = artistName.ifBlank { " " },
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Start,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .then(if (artistName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
+                    )
+                }
                 Box(modifier = Modifier.padding(top = 4.dp), contentAlignment = Alignment.CenterStart) {
                     PlayerStatusRow(
                         playState = uiState.playState,
@@ -832,7 +1058,7 @@ fun SidePanelPlayer(
                     TrackList(
                         tracks = tracks,
                         onTrackClick = { },
-                        onTrackLongClick = { trackWithOptions = it },
+                        onTrackLongClick = { trackInfoWithOptions = formatTrackInfo(it) },
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -968,11 +1194,28 @@ fun SidePanelPlayer(
         )
     }
 
-    trackWithOptions?.let { track ->
+    trackInfoWithOptions?.let { info ->
         TrackOptionsDialog(
-            track = track,
-            onDismiss = { trackWithOptions = null }
+            trackInfo = info,
+            onDismiss = { trackInfoWithOptions = null }
         )
+    }
+}
+
+@Composable
+private fun BoldMoreVertIcon(
+    tint: Color,
+    modifier: Modifier = Modifier
+) {
+    androidx.compose.foundation.Canvas(modifier = modifier) {
+        val radius = size.minDimension * (2.9f / 24f)
+        val cx = size.width / 2f
+        val topY = size.height * (4.5f / 24f)
+        val midY = size.height * 0.5f
+        val botY = size.height * (19.5f / 24f)
+        drawCircle(color = tint, radius = radius, center = androidx.compose.ui.geometry.Offset(cx, topY))
+        drawCircle(color = tint, radius = radius, center = androidx.compose.ui.geometry.Offset(cx, midY))
+        drawCircle(color = tint, radius = radius, center = androidx.compose.ui.geometry.Offset(cx, botY))
     }
 }
 

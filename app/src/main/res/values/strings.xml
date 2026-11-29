@@ -528,6 +528,23 @@
     <string name="accessibility_playlist_delete">Delete %1$s</string>
     <string name="accessibility_playlist_edit_stations">Edit stations in %1$s</string>
 
+    <string name="track_search_web">Web search</string>
+    <string name="track_search_group_free">Free / No login</string>
+    <string name="track_search_group_open">Open / Catalog databases</string>
+    <string name="track_search_group_commercial">Commercial / Account or subscription</string>
+    <string name="track_search_youtube" translatable="false">YouTube</string>
+    <string name="track_search_youtube_music" translatable="false">YouTube Music</string>
+    <string name="track_search_bandcamp" translatable="false">Bandcamp</string>
+    <string name="track_search_soundcloud" translatable="false">SoundCloud</string>
+    <string name="track_search_musicbrainz" translatable="false">MusicBrainz</string>
+    <string name="track_search_discogs" translatable="false">Discogs</string>
+    <string name="track_search_spotify" translatable="false">Spotify</string>
+    <string name="track_search_apple_music" translatable="false">Apple Music</string>
+    <string name="track_search_deezer" translatable="false">Deezer</string>
+    <string name="track_search_tidal" translatable="false">TIDAL</string>
+    <string name="track_search_amazon_music" translatable="false">Amazon Music</string>
+    <string name="track_search_qobuz" translatable="false">Qobuz</string>
+
     <string name="settings_ignore_battery_optimization_summary_on" translatable="false">settings_ignore_battery_optimization_summary_on</string>
     <string name="settings_ignore_battery_optimization_summary_off" translatable="false">settings_ignore_battery_optimization_summary_off</string>
 
