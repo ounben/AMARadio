@@ -327,19 +327,20 @@ private fun FCastConnectedDialog(
     onDisconnect: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    var sliderValue by remember(device.id) { mutableFloatStateOf(volume.coerceIn(0f, 1f)) }
+    val initialVolume = if (volume.isFinite()) volume.coerceIn(0f, 1f) else 1f
+    var sliderValue by remember(device.id) { mutableFloatStateOf(initialVolume) }
     var isDragging by remember(device.id) { mutableStateOf(false) }
     var lastSentTimeMs by remember(device.id) { mutableLongStateOf(0L) }
-    var lastSentVolume by remember(device.id) { mutableFloatStateOf(volume.coerceIn(0f, 1f)) }
+    var lastSentVolume by remember(device.id) { mutableFloatStateOf(initialVolume) }
     var pendingEchoUntilMs by remember(device.id) { mutableLongStateOf(0L) }
 
     LaunchedEffect(volume, isDragging) {
-        if (isDragging) return@LaunchedEffect
+        if (isDragging || !volume.isFinite()) return@LaunchedEffect
         val remaining = pendingEchoUntilMs - SystemClock.elapsedRealtime()
         if (remaining > 0L) {
             delay(remaining.milliseconds)
         }
-        if (!isDragging) {
+        if (!isDragging && volume.isFinite()) {
             sliderValue = volume.coerceIn(0f, 1f)
         }
     }
@@ -398,16 +399,18 @@ private fun FCastConnectedDialog(
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(22.dp)
                     )
+                    val safeDisplayVolume = if (sliderValue.isFinite()) sliderValue.coerceIn(0f, 1f) else 1f
                     Text(
-                        text = "${(sliderValue * 100f).roundToInt()}%",
+                        text = "${(safeDisplayVolume * 100f).roundToInt()}%",
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 }
                 AmaradioSlider(
-                    value = sliderValue,
+                    value = if (sliderValue.isFinite()) sliderValue.coerceIn(0f, 1f) else 1f,
                     onValueChange = { newValue ->
+                        if (!newValue.isFinite()) return@AmaradioSlider
                         val clamped = newValue.coerceIn(0f, 1f)
                         sliderValue = clamped
                         val now = SystemClock.elapsedRealtime()
@@ -421,6 +424,7 @@ private fun FCastConnectedDialog(
                         }
                     },
                     onValueChangeFinished = {
+                        if (!sliderValue.isFinite()) return@AmaradioSlider
                         val finalValue = sliderValue.coerceIn(0f, 1f)
                         val now = SystemClock.elapsedRealtime()
                         pendingEchoUntilMs = now + VOLUME_ECHO_SETTLE_MS

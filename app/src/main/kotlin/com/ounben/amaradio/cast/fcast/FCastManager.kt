@@ -57,15 +57,28 @@ class FCastManager private constructor(context: Context) {
     }
 
     fun getLastManualHost(): String {
-        return sharedPref.getString(PREF_LAST_MANUAL_HOST, "") ?: ""
+        return try {
+            sharedPref.getString(PREF_LAST_MANUAL_HOST, "") ?: ""
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to read last manual FCast host", e)
+            ""
+        }
     }
 
     fun startDiscovery() {
-        discovery.startDiscovery()
+        try {
+            discovery.startDiscovery()
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to start FCast discovery", e)
+        }
     }
 
     fun stopDiscovery() {
-        discovery.stopDiscovery()
+        try {
+            discovery.stopDiscovery()
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to stop FCast discovery", e)
+        }
     }
 
     fun clearError() {
@@ -75,84 +88,124 @@ class FCastManager private constructor(context: Context) {
     }
 
     fun connectManual(rawInput: String): Boolean {
-        val parsed = FCastProtocol.parseManualEndpoint(rawInput) ?: return false
-        val (host, port) = parsed
-        val trimmed = rawInput.trim()
-        sharedPref.edit { putString(PREF_LAST_MANUAL_HOST, trimmed) }
-        val device = FCastDevice(
-            id = "$host:$port",
-            name = host,
-            host = host,
-            port = port,
-            isManual = true
-        )
-        connect(device)
-        return true
+        return try {
+            val parsed = FCastProtocol.parseManualEndpoint(rawInput) ?: return false
+            val (host, port) = parsed
+            val trimmed = rawInput.trim()
+            try {
+                sharedPref.edit { putString(PREF_LAST_MANUAL_HOST, trimmed) }
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to persist last manual FCast host", e)
+            }
+            val device = FCastDevice(
+                id = "$host:$port",
+                name = host,
+                host = host,
+                port = port,
+                isManual = true
+            )
+            connect(device)
+            true
+        } catch (e: Exception) {
+            Log.e(TAG, "connectManual failed for input='$rawInput'", e)
+            false
+        }
     }
 
     fun connect(device: FCastDevice) {
         synchronized(this) {
-            activeClient?.disconnect(sendStop = false)
-            activeClient = null
-            _isCasting.value = false
-            _connectedDevice.value = null
-            _playbackState.value = FCastPlaybackState.IDLE
-            _connectionState.value = FCastConnectionState.Connecting(device)
+            try {
+                try {
+                    activeClient?.disconnect(sendStop = false)
+                } catch (e: Exception) {
+                    Log.w(TAG, "Error disconnecting previous FCast client", e)
+                }
+                activeClient = null
+                _isCasting.value = false
+                _connectedDevice.value = null
+                _playbackState.value = FCastPlaybackState.IDLE
+                _connectionState.value = FCastConnectionState.Connecting(device)
 
-            val appVersion = try {
-                appContext.getString(R.string.version_name)
-            } catch (_: Exception) {
-                "1.0"
-            }
+                val appVersion = try {
+                    appContext.getString(R.string.version_name)
+                } catch (_: Exception) {
+                    "1.0"
+                }
 
-            lateinit var client: FCastClient
-            client = FCastClient(
-                device = device,
-                appVersion = appVersion,
-                listener = object : FCastClient.Listener {
-                    override fun onConnected(device: FCastDevice) {
-                        if (activeClient !== client) return
-                        Log.d(TAG, "Connected to FCast device: ${device.name} (${device.endpoint})")
-                        _connectedDevice.value = device
-                        _connectionState.value = FCastConnectionState.Connected(device)
-                        _isCasting.value = true
-                        discovery.stopDiscovery()
-                    }
+                lateinit var client: FCastClient
+                client = FCastClient(
+                    device = device,
+                    appVersion = appVersion,
+                    listener = object : FCastClient.Listener {
+                        override fun onConnected(device: FCastDevice) {
+                            if (activeClient !== client) return
+                            Log.d(TAG, "Connected to FCast device: ${device.name} (${device.endpoint})")
+                            _connectedDevice.value = device
+                            _connectionState.value = FCastConnectionState.Connected(device)
+                            _isCasting.value = true
+                            try {
+                                discovery.stopDiscovery()
+                            } catch (e: Exception) {
+                                Log.w(TAG, "Error stopping discovery on connect", e)
+                            }
+                        }
 
-                    override fun onPlaybackUpdate(state: FCastPlaybackState) {
-                        if (activeClient !== client) return
-                        _playbackState.value = state
-                        playbackCallback?.onPlaybackStateChanged(state)
-                    }
+                        override fun onPlaybackUpdate(state: FCastPlaybackState) {
+                            if (activeClient !== client) return
+                            _playbackState.value = state
+                            try {
+                                playbackCallback?.onPlaybackStateChanged(state)
+                            } catch (e: Exception) {
+                                Log.e(TAG, "Error in playbackCallback.onPlaybackStateChanged", e)
+                            }
+                        }
 
-                    override fun onVolumeUpdate(volume: Float) {
-                        if (activeClient !== client) return
-                        _volume.value = volume
-                        playbackCallback?.onVolumeChanged(volume)
-                    }
+                        override fun onVolumeUpdate(volume: Float) {
+                            if (activeClient !== client) return
+                            if (!volume.isFinite()) return
+                            val clamped = volume.coerceIn(0f, 1f)
+                            _volume.value = clamped
+                            try {
+                                playbackCallback?.onVolumeChanged(clamped)
+                            } catch (e: Exception) {
+                                Log.e(TAG, "Error in playbackCallback.onVolumeChanged", e)
+                            }
+                        }
 
-                    override fun onPlaybackError(message: String) {
-                        if (activeClient !== client) return
-                        playbackCallback?.onPlaybackError(message)
-                    }
+                        override fun onPlaybackError(message: String) {
+                            if (activeClient !== client) return
+                            try {
+                                playbackCallback?.onPlaybackError(message)
+                            } catch (e: Exception) {
+                                Log.e(TAG, "Error in playbackCallback.onPlaybackError", e)
+                            }
+                        }
 
-                    override fun onDisconnected(errorMessage: String?) {
-                        if (activeClient !== client) return
-                        Log.d(TAG, "Disconnected from FCast device (error=$errorMessage)")
-                        activeClient = null
-                        _isCasting.value = false
-                        _connectedDevice.value = null
-                        _playbackState.value = FCastPlaybackState.IDLE
-                        _connectionState.value = if (!errorMessage.isNullOrBlank()) {
-                            FCastConnectionState.Error(errorMessage)
-                        } else {
-                            FCastConnectionState.Disconnected
+                        override fun onDisconnected(errorMessage: String?) {
+                            if (activeClient !== client) return
+                            Log.d(TAG, "Disconnected from FCast device (error=$errorMessage)")
+                            activeClient = null
+                            _isCasting.value = false
+                            _connectedDevice.value = null
+                            _playbackState.value = FCastPlaybackState.IDLE
+                            _connectionState.value = if (!errorMessage.isNullOrBlank()) {
+                                FCastConnectionState.Error(errorMessage)
+                            } else {
+                                FCastConnectionState.Disconnected
+                            }
                         }
                     }
-                }
-            )
-            activeClient = client
-            client.connect()
+                )
+                activeClient = client
+                client.connect()
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to initiate FCast connection to ${device.endpoint}", e)
+                activeClient = null
+                _isCasting.value = false
+                _connectedDevice.value = null
+                _playbackState.value = FCastPlaybackState.IDLE
+                _connectionState.value = FCastConnectionState.Error(e.message ?: "Connection failed")
+            }
         }
     }
 
@@ -164,7 +217,11 @@ class FCastManager private constructor(context: Context) {
             _connectedDevice.value = null
             _playbackState.value = FCastPlaybackState.IDLE
             _connectionState.value = FCastConnectionState.Disconnected
-            client?.disconnect(sendStop = stopPlayback)
+            try {
+                client?.disconnect(sendStop = stopPlayback)
+            } catch (e: Exception) {
+                Log.w(TAG, "Error during FCast disconnect", e)
+            }
         }
     }
 
@@ -174,31 +231,53 @@ class FCastManager private constructor(context: Context) {
         title: String? = null,
         thumbnailUrl: String? = null
     ) {
-        activeClient?.play(
-            url = url,
-            container = container,
-            title = title,
-            thumbnailUrl = thumbnailUrl,
-            volume = _volume.value.toDouble()
-        )
+        try {
+            val currentVol = _volume.value.takeIf { it.isFinite() }?.coerceIn(0f, 1f) ?: 1f
+            activeClient?.play(
+                url = url,
+                container = container,
+                title = title,
+                thumbnailUrl = thumbnailUrl,
+                volume = currentVol.toDouble()
+            )
+        } catch (e: Exception) {
+            Log.e(TAG, "Error sending FCast play", e)
+        }
     }
 
     fun pause() {
-        activeClient?.pause()
+        try {
+            activeClient?.pause()
+        } catch (e: Exception) {
+            Log.w(TAG, "Error sending FCast pause", e)
+        }
     }
 
     fun resume() {
-        activeClient?.resume()
+        try {
+            activeClient?.resume()
+        } catch (e: Exception) {
+            Log.w(TAG, "Error sending FCast resume", e)
+        }
     }
 
     fun stop() {
-        activeClient?.stop()
+        try {
+            activeClient?.stop()
+        } catch (e: Exception) {
+            Log.w(TAG, "Error sending FCast stop", e)
+        }
     }
 
     fun setVolume(volume: Float) {
-        val clamped = volume.coerceIn(0f, 1f)
-        _volume.value = clamped
-        activeClient?.setVolume(clamped.toDouble())
+        if (!volume.isFinite()) return
+        try {
+            val clamped = volume.coerceIn(0f, 1f)
+            _volume.value = clamped
+            activeClient?.setVolume(clamped.toDouble())
+        } catch (e: Exception) {
+            Log.w(TAG, "Error sending FCast setVolume", e)
+        }
     }
 
     companion object {

@@ -18,8 +18,11 @@ import java.util.concurrent.Executors
 class FCastDiscovery(context: Context) {
 
     private val appContext = context.applicationContext
-    private val nsdManager: NsdManager? =
+    private val nsdManager: NsdManager? = runCatching {
         appContext.getSystemService(Context.NSD_SERVICE) as? NsdManager
+    }.onFailure {
+        Log.w(TAG, "Failed to obtain NsdManager", it)
+    }.getOrNull()
     private val callbackExecutor = Executors.newSingleThreadExecutor()
 
     private val _discoveredDevices = MutableStateFlow<List<FCastDevice>>(emptyList())
@@ -58,43 +61,67 @@ class FCastDiscovery(context: Context) {
 
             val listener = object : NsdManager.DiscoveryListener {
                 override fun onDiscoveryStarted(serviceType: String) {
-                    Log.d(TAG, "FCast mDNS discovery started for $serviceType")
-                    _isScanning.value = true
+                    try {
+                        Log.d(TAG, "FCast mDNS discovery started for $serviceType")
+                        _isScanning.value = true
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Error in onDiscoveryStarted", e)
+                    }
                 }
 
                 override fun onServiceFound(serviceInfo: NsdServiceInfo) {
-                    Log.d(TAG, "FCast service found: ${serviceInfo.serviceName} (${serviceInfo.serviceType})")
-                    resolveDiscoveredService(serviceInfo)
+                    try {
+                        Log.d(TAG, "FCast service found: ${serviceInfo.serviceName} (${serviceInfo.serviceType})")
+                        resolveDiscoveredService(serviceInfo)
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Error in onServiceFound", e)
+                    }
                 }
 
                 override fun onServiceLost(serviceInfo: NsdServiceInfo) {
-                    Log.d(TAG, "FCast service lost: ${serviceInfo.serviceName}")
-                    val name = serviceInfo.serviceName
-                    devicesByServiceName.remove(name)
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                        activeServiceCallbacks.remove(name)?.let { cb ->
-                            try {
-                                manager.unregisterServiceInfoCallback(cb)
-                            } catch (_: Exception) {}
+                    try {
+                        val name = serviceInfo.serviceName?.takeIf { it.isNotBlank() } ?: return
+                        Log.d(TAG, "FCast service lost: $name")
+                        devicesByServiceName.remove(name)
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                            activeServiceCallbacks.remove(name)?.let { cb ->
+                                try {
+                                    manager.unregisterServiceInfoCallback(cb)
+                                } catch (_: Exception) {}
+                            }
                         }
+                        publishDevices()
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Error in onServiceLost", e)
                     }
-                    publishDevices()
                 }
 
                 override fun onDiscoveryStopped(serviceType: String) {
-                    Log.d(TAG, "FCast mDNS discovery stopped")
-                    _isScanning.value = false
+                    try {
+                        Log.d(TAG, "FCast mDNS discovery stopped")
+                        _isScanning.value = false
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Error in onDiscoveryStopped", e)
+                    }
                 }
 
                 override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) {
-                    Log.e(TAG, "FCast discovery start failed: errorCode=$errorCode")
-                    _isScanning.value = false
-                    stopDiscovery()
+                    try {
+                        Log.e(TAG, "FCast discovery start failed: errorCode=$errorCode")
+                        _isScanning.value = false
+                        stopDiscovery()
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Error in onStartDiscoveryFailed", e)
+                    }
                 }
 
                 override fun onStopDiscoveryFailed(serviceType: String, errorCode: Int) {
-                    Log.e(TAG, "FCast discovery stop failed: errorCode=$errorCode")
-                    _isScanning.value = false
+                    try {
+                        Log.e(TAG, "FCast discovery stop failed: errorCode=$errorCode")
+                        _isScanning.value = false
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Error in onStopDiscoveryFailed", e)
+                    }
                 }
             }
             discoveryListener = listener
@@ -145,34 +172,51 @@ class FCastDiscovery(context: Context) {
     private fun resolveDiscoveredService(serviceInfo: NsdServiceInfo) {
         val manager = nsdManager ?: return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            val name = serviceInfo.serviceName
+            val name = serviceInfo.serviceName?.takeIf { it.isNotBlank() } ?: return
             if (activeServiceCallbacks.containsKey(name)) return
             val callback = object : NsdManager.ServiceInfoCallback {
                 override fun onServiceInfoCallbackRegistrationFailed(errorCode: Int) {
-                    Log.w(TAG, "ServiceInfoCallback registration failed for $name: $errorCode")
-                    activeServiceCallbacks.remove(name)
+                    try {
+                        Log.w(TAG, "ServiceInfoCallback registration failed for $name: $errorCode")
+                        activeServiceCallbacks.remove(name)
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Error in onServiceInfoCallbackRegistrationFailed", e)
+                    }
                 }
 
                 override fun onServiceUpdated(updatedInfo: NsdServiceInfo) {
-                    val host = pickPreferredHostAddress(updatedInfo.hostAddresses) ?: return
-                    val port = updatedInfo.port.takeIf { it > 0 } ?: FCastProtocol.DEFAULT_PORT
-                    val device = FCastDevice(
-                        id = "$host:$port",
-                        name = updatedInfo.serviceName.ifBlank { host },
-                        host = host,
-                        port = port
-                    )
-                    devicesByServiceName[updatedInfo.serviceName] = device
-                    publishDevices()
+                    try {
+                        val host = pickPreferredHostAddress(updatedInfo.hostAddresses) ?: return
+                        val port = updatedInfo.port.takeIf { it > 0 } ?: FCastProtocol.DEFAULT_PORT
+                        val resolvedName = updatedInfo.serviceName?.takeIf { it.isNotBlank() } ?: name
+                        val device = FCastDevice(
+                            id = "$host:$port",
+                            name = resolvedName.ifBlank { host },
+                            host = host,
+                            port = port
+                        )
+                        devicesByServiceName[resolvedName] = device
+                        publishDevices()
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Error in onServiceUpdated for $name", e)
+                    }
                 }
 
                 override fun onServiceLost() {
-                    devicesByServiceName.remove(name)
-                    publishDevices()
+                    try {
+                        devicesByServiceName.remove(name)
+                        publishDevices()
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Error in ServiceInfoCallback.onServiceLost for $name", e)
+                    }
                 }
 
                 override fun onServiceInfoCallbackUnregistered() {
-                    activeServiceCallbacks.remove(name)
+                    try {
+                        activeServiceCallbacks.remove(name)
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Error in onServiceInfoCallbackUnregistered for $name", e)
+                    }
                 }
             }
             activeServiceCallbacks[name] = callback
@@ -206,24 +250,36 @@ class FCastDiscovery(context: Context) {
         try {
             manager.resolveService(next, object : NsdManager.ResolveListener {
                 override fun onResolveFailed(serviceInfo: NsdServiceInfo, errorCode: Int) {
-                    Log.w(TAG, "Legacy resolve failed for ${serviceInfo.serviceName}: $errorCode")
-                    resolveNextLegacy()
+                    try {
+                        Log.w(TAG, "Legacy resolve failed for ${serviceInfo.serviceName}: $errorCode")
+                    } catch (_: Exception) {
+                    } finally {
+                        resolveNextLegacy()
+                    }
                 }
 
                 override fun onServiceResolved(resolved: NsdServiceInfo) {
-                    val host = resolved.host?.hostAddress
-                    val port = resolved.port.takeIf { it > 0 } ?: FCastProtocol.DEFAULT_PORT
-                    if (!host.isNullOrBlank()) {
-                        val device = FCastDevice(
-                            id = "$host:$port",
-                            name = resolved.serviceName.ifBlank { host },
-                            host = host,
-                            port = port
-                        )
-                        devicesByServiceName[resolved.serviceName] = device
-                        publishDevices()
+                    try {
+                        val host = resolved.host?.hostAddress
+                        val port = resolved.port.takeIf { it > 0 } ?: FCastProtocol.DEFAULT_PORT
+                        if (!host.isNullOrBlank()) {
+                            val key = resolved.serviceName?.takeIf { it.isNotBlank() }
+                                ?: next.serviceName?.takeIf { it.isNotBlank() }
+                                ?: host
+                            val device = FCastDevice(
+                                id = "$host:$port",
+                                name = key,
+                                host = host,
+                                port = port
+                            )
+                            devicesByServiceName[key] = device
+                            publishDevices()
+                        }
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Error in legacy onServiceResolved", e)
+                    } finally {
+                        resolveNextLegacy()
                     }
-                    resolveNextLegacy()
                 }
             })
         } catch (e: Exception) {
@@ -232,18 +288,27 @@ class FCastDiscovery(context: Context) {
         }
     }
 
-    private fun pickPreferredHostAddress(addresses: List<InetAddress>): String? {
-        if (addresses.isEmpty()) return null
-        val ipv4 = addresses.firstOrNull { it is Inet4Address && !it.isLoopbackAddress }
-        val nonLinkLocal = addresses.firstOrNull { !it.isLoopbackAddress && !it.isLinkLocalAddress }
-        return (ipv4 ?: nonLinkLocal ?: addresses.first()).hostAddress?.substringBefore('%')
+    private fun pickPreferredHostAddress(addresses: List<InetAddress>?): String? {
+        return try {
+            if (addresses.isNullOrEmpty()) return null
+            val ipv4 = addresses.firstOrNull { it is Inet4Address && !it.isLoopbackAddress }
+            val nonLinkLocal = addresses.firstOrNull { !it.isLoopbackAddress && !it.isLinkLocalAddress }
+            (ipv4 ?: nonLinkLocal ?: addresses.first()).hostAddress?.substringBefore('%')
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to pick host address", e)
+            null
+        }
     }
 
     private fun publishDevices() {
-        val deduped = devicesByServiceName.values
-            .distinctBy { it.endpoint }
-            .sortedBy { it.name.lowercase() }
-        _discoveredDevices.value = deduped
+        try {
+            val deduped = devicesByServiceName.values
+                .distinctBy { it.endpoint }
+                .sortedBy { it.name.lowercase() }
+            _discoveredDevices.value = deduped
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to publish discovered devices", e)
+        }
     }
 
     private fun acquireMulticastLock() {

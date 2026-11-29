@@ -2,7 +2,9 @@ package com.ounben.amaradio.cast.fcast
 
 import android.os.Build
 import android.util.Log
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -34,7 +36,14 @@ class FCastClient(
         fun onDisconnected(errorMessage: String?)
     }
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val exceptionHandler = CoroutineExceptionHandler { _, throwable ->
+        Log.e(TAG, "Uncaught exception in FCastClient coroutine", throwable)
+        if (!closed.get()) {
+            cleanupAndNotify(throwable.message ?: "Connection error")
+        }
+    }
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + exceptionHandler)
     private val writeMutex = Mutex()
     private val closed = AtomicBoolean(false)
 
@@ -88,8 +97,14 @@ class FCastClient(
                 }
                 if (closed.get()) return@launch
 
-                listener.onConnected(device)
+                try {
+                    listener.onConnected(device)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Error in onConnected listener", e)
+                }
                 startKeepAliveLoop()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to connect to ${device.endpoint}: ${e.message}", e)
                 cleanupAndNotify(e.message ?: "Connection failed")
@@ -106,6 +121,8 @@ class FCastClient(
                     val packet = FCastProtocol.readPacket(input) ?: break
                     handleIncomingPacket(packet)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: IOException) {
                 if (!closed.get()) {
                     Log.w(TAG, "FCast read loop ended: ${e.message}")
@@ -129,6 +146,8 @@ class FCastClient(
                 if (!isConnected) break
                 try {
                     sendRaw(FCastProtocol.encodePacket(FCastOpcode.PING))
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     if (!closed.get()) {
                         Log.w(TAG, "FCast keepalive ping failed: ${e.message}")
@@ -181,7 +200,11 @@ class FCastClient(
                 if (msg != null) {
                     val state = FCastPlaybackState.fromCode(msg.state)
                     Log.d(TAG, "FCast PlaybackUpdate: state=$state")
-                    listener.onPlaybackUpdate(state)
+                    try {
+                        listener.onPlaybackUpdate(state)
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Error in onPlaybackUpdate listener", e)
+                    }
                 }
             }
 
@@ -189,10 +212,14 @@ class FCastClient(
                 val msg = packet.body?.let {
                     runCatching { FCastProtocol.json.decodeFromString<FCastVolumeUpdateMessage>(it) }.getOrNull()
                 }
-                if (msg != null) {
+                if (msg != null && msg.volume.isFinite()) {
                     val vol = msg.volume.toFloat().coerceIn(0f, 1f)
                     Log.d(TAG, "FCast VolumeUpdate: volume=$vol")
-                    listener.onVolumeUpdate(vol)
+                    try {
+                        listener.onVolumeUpdate(vol)
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Error in onVolumeUpdate listener", e)
+                    }
                 }
             }
 
@@ -202,7 +229,11 @@ class FCastClient(
                 }
                 val errorText = msg?.message.orEmpty()
                 Log.e(TAG, "FCast PlaybackError: $errorText")
-                listener.onPlaybackError(errorText)
+                try {
+                    listener.onPlaybackError(errorText)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Error in onPlaybackError listener", e)
+                }
             }
 
             FCastOpcode.INITIAL, FCastOpcode.PLAY_UPDATE -> {
@@ -223,85 +254,118 @@ class FCastClient(
         volume: Double? = null
     ) {
         scope.launch {
-            val resolvedThumbnail = thumbnailUrl?.trim()?.takeIf {
-                it.startsWith("http://", ignoreCase = true) ||
-                    it.startsWith("https://", ignoreCase = true)
-            }
-            val metadata = if (negotiatedVersion >= 3 && (!title.isNullOrBlank() || resolvedThumbnail != null)) {
-                FCastGenericMetadata(
-                    type = 0,
-                    title = title?.takeIf { it.isNotBlank() },
-                    thumbnailUrl = resolvedThumbnail
+            sendEncodedPacketSafe("PLAY") {
+                val resolvedThumbnail = thumbnailUrl?.trim()?.takeIf {
+                    it.startsWith("http://", ignoreCase = true) ||
+                        it.startsWith("https://", ignoreCase = true)
+                }
+                val metadata = if (negotiatedVersion >= 3 && (!title.isNullOrBlank() || resolvedThumbnail != null)) {
+                    FCastGenericMetadata(
+                        type = 0,
+                        title = title?.takeIf { it.isNotBlank() },
+                        thumbnailUrl = resolvedThumbnail
+                    )
+                } else {
+                    null
+                }
+                val safeVolume = volume?.takeIf { it.isFinite() }?.coerceIn(0.0, 1.0)
+                val message = FCastPlayMessage(
+                    container = container,
+                    url = url,
+                    volume = if (negotiatedVersion >= 3) safeVolume else null,
+                    speed = if (negotiatedVersion >= 2) 1.0 else null,
+                    metadata = metadata
                 )
-            } else {
-                null
+                Log.d(TAG, "Sending FCast PLAY: url=$url, container=$container, title=$title, thumbnailUrl=$resolvedThumbnail")
+                FCastProtocol.encodeJsonPacket(FCastOpcode.PLAY, message)
             }
-            val message = FCastPlayMessage(
-                container = container,
-                url = url,
-                volume = if (negotiatedVersion >= 3) volume?.coerceIn(0.0, 1.0) else null,
-                speed = if (negotiatedVersion >= 2) 1.0 else null,
-                metadata = metadata
-            )
-            Log.d(TAG, "Sending FCast PLAY: url=$url, container=$container, title=$title, thumbnailUrl=$resolvedThumbnail")
-            sendPacketSafe(FCastProtocol.encodeJsonPacket(FCastOpcode.PLAY, message))
         }
     }
 
     fun pause() {
         scope.launch {
-            Log.d(TAG, "Sending FCast PAUSE")
-            sendPacketSafe(FCastProtocol.encodePacket(FCastOpcode.PAUSE))
+            sendEncodedPacketSafe("PAUSE") {
+                Log.d(TAG, "Sending FCast PAUSE")
+                FCastProtocol.encodePacket(FCastOpcode.PAUSE)
+            }
         }
     }
 
     fun resume() {
         scope.launch {
-            Log.d(TAG, "Sending FCast RESUME")
-            sendPacketSafe(FCastProtocol.encodePacket(FCastOpcode.RESUME))
+            sendEncodedPacketSafe("RESUME") {
+                Log.d(TAG, "Sending FCast RESUME")
+                FCastProtocol.encodePacket(FCastOpcode.RESUME)
+            }
         }
     }
 
     fun stop() {
         scope.launch {
-            Log.d(TAG, "Sending FCast STOP")
-            sendPacketSafe(FCastProtocol.encodePacket(FCastOpcode.STOP))
+            sendEncodedPacketSafe("STOP") {
+                Log.d(TAG, "Sending FCast STOP")
+                FCastProtocol.encodePacket(FCastOpcode.STOP)
+            }
         }
     }
 
     fun setVolume(volume: Double) {
+        if (!volume.isFinite()) return
         scope.launch {
-            val clamped = volume.coerceIn(0.0, 1.0)
-            Log.d(TAG, "Sending FCast SET_VOLUME: $clamped")
-            sendPacketSafe(
+            sendEncodedPacketSafe("SET_VOLUME") {
+                val clamped = volume.coerceIn(0.0, 1.0)
+                Log.d(TAG, "Sending FCast SET_VOLUME: $clamped")
                 FCastProtocol.encodeJsonPacket(
                     FCastOpcode.SET_VOLUME,
                     FCastSetVolumeMessage(clamped)
                 )
-            )
+            }
         }
     }
 
     fun disconnect(sendStop: Boolean = true) {
         if (!closed.compareAndSet(false, true)) return
+        handshakeCompleted.complete(Unit)
         scope.launch {
-            if (sendStop) {
+            try {
+                if (sendStop) {
+                    try {
+                        sendRaw(FCastProtocol.encodePacket(FCastOpcode.STOP))
+                    } catch (_: Exception) {}
+                }
+            } finally {
+                closeSocketQuietly()
+                keepAliveJob?.cancel()
+                readerJob?.cancel()
                 try {
-                    sendRaw(FCastProtocol.encodePacket(FCastOpcode.STOP))
-                } catch (_: Exception) {}
+                    listener.onDisconnected(null)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Error in onDisconnected listener during disconnect", e)
+                }
+                scope.cancel()
             }
-            closeSocketQuietly()
-            keepAliveJob?.cancel()
-            readerJob?.cancel()
-            listener.onDisconnected(null)
-            scope.cancel()
         }
+    }
+
+    private suspend fun sendEncodedPacketSafe(actionName: String, encode: () -> ByteArray) {
+        if (closed.get()) return
+        val bytes = try {
+            encode()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to encode FCast $actionName packet: ${e.message}", e)
+            return
+        }
+        sendPacketSafe(bytes)
     }
 
     private suspend fun sendPacketSafe(bytes: ByteArray) {
         if (closed.get()) return
         try {
             sendRaw(bytes)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             if (!closed.get()) {
                 Log.e(TAG, "FCast send failed: ${e.message}", e)
@@ -338,7 +402,11 @@ class FCastClient(
         handshakeCompleted.complete(Unit)
         closeSocketQuietly()
         keepAliveJob?.cancel()
-        listener.onDisconnected(errorMessage)
+        try {
+            listener.onDisconnected(errorMessage)
+        } catch (e: Exception) {
+            Log.e(TAG, "Error in onDisconnected listener", e)
+        }
         scope.cancel()
     }
 

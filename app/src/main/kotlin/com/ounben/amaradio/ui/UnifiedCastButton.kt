@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.size
@@ -165,14 +166,24 @@ private fun FCastButton(modifier: Modifier = Modifier) {
                         showExplanation = false
                         showSettings = false
                         if (openSettings) {
-                            context.startActivity(
-                                Intent(
-                                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                    Uri.parse("package:${context.packageName}")
+                            try {
+                                context.startActivity(
+                                    Intent(
+                                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                        Uri.parse("package:${context.packageName}")
+                                    )
                                 )
-                            )
+                            } catch (e: Exception) {
+                                Log.w("ama_fcast_ui", "Failed to open app details settings", e)
+                            }
                         } else {
-                            requiredPermission?.let { permissionLauncher.launch(it) }
+                            requiredPermission?.let {
+                                try {
+                                    permissionLauncher.launch(it)
+                                } catch (e: Exception) {
+                                    Log.w("ama_fcast_ui", "Failed to launch local network permission request", e)
+                                }
+                            }
                         }
                     },
                     colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
