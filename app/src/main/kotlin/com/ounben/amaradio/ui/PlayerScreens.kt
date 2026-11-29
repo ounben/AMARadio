@@ -548,7 +548,10 @@ fun FullPlayer(
                 0 -> {
                     TrackList(
                         tracks = tracks,
-                        onTrackClick = onTrackClick,
+                        onTrackClick = {
+                            onTrackClick(it)
+                            trackInfoWithOptions = formatTrackInfo(it)
+                        },
                         onTrackLongClick = { trackInfoWithOptions = formatTrackInfo(it) },
                         modifier = Modifier.fillMaxSize()
                     )
@@ -1057,7 +1060,7 @@ fun SidePanelPlayer(
                     )
                     TrackList(
                         tracks = tracks,
-                        onTrackClick = { },
+                        onTrackClick = { trackInfoWithOptions = formatTrackInfo(it) },
                         onTrackLongClick = { trackInfoWithOptions = formatTrackInfo(it) },
                         modifier = Modifier.fillMaxWidth()
                     )

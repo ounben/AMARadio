@@ -545,6 +545,7 @@ fun TrackListItem(
             .fillMaxWidth()
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .combinedClickable(
+                onClickLabel = stringResource(R.string.detail_share),
                 onClick = onClick,
                 onLongClick = onLongClick
             )

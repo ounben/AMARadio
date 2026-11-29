@@ -118,7 +118,10 @@ fun HistoryScreen(
                         1 -> {
                             TrackList(
                                 tracks = tracks,
-                                onTrackClick = onTrackClick,
+                                onTrackClick = {
+                                    onTrackClick(it)
+                                    trackWithOptions = it
+                                },
                                 onTrackLongClick = { trackWithOptions = it }
                             )
                         }
