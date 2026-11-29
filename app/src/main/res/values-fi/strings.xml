@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Säädä tämän aseman äänenvoimakkuutta (toimii automaattisen normalisoinnin kanssa tai ilman)</string>
     <string name="fcast_volume">Äänenvoimakkuus</string>
     <string name="settings_android_auto_layout">Android Auto -asemanäkymä</string>
+    <string name="tab_player_cover">Kansi</string>
+    <string name="track_search_group_commercial">Kaupallinen / Tili tai tilaus</string>
+    <string name="track_search_group_free">Ilmainen / Ei kirjautumista</string>
+    <string name="track_search_group_open">Avoimet / Luettelotietokannat</string>
+    <string name="track_search_web">Verkkohaku</string>
 </resources>

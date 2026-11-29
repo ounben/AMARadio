@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Reguleeri selle jaama helitugevust (töötab automaatse normaliseerimisega või ilma)</string>
     <string name="fcast_volume">Helitugevus</string>
     <string name="settings_android_auto_layout">Android Auto jaamavaade</string>
+    <string name="tab_player_cover">Kaanepilt</string>
+    <string name="track_search_group_commercial">Kommerts / Konto või tellimus</string>
+    <string name="track_search_group_free">Tasuta / Sisselogimiseta</string>
+    <string name="track_search_group_open">Avatud / Kataloogi andmebaasid</string>
+    <string name="track_search_web">Veebiotsing</string>
 </resources>

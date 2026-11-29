@@ -502,4 +502,9 @@
     <string name="station_gain_desc">이 방송국의 음량을 조절합니다 (자동 정규화 사용 여부와 관계없이 작동)</string>
     <string name="fcast_volume">볼륨</string>
     <string name="settings_android_auto_layout">Android Auto 방송국 보기</string>
+    <string name="tab_player_cover">커버</string>
+    <string name="track_search_group_commercial">상업용 / 계정 또는 구독</string>
+    <string name="track_search_group_free">무료 / 로그인 불필요</string>
+    <string name="track_search_group_open">개방형 / 카탈로그 데이터베이스</string>
+    <string name="track_search_web">웹 검색</string>
 </resources>

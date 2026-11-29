@@ -504,4 +504,9 @@
     <string name="station_gain_desc">د دې سټېشن لپاره غږ تنظیم کړئ (له اتومات متوازن کولو سره یا پرته کار کوي)</string>
     <string name="fcast_volume">غږ</string>
     <string name="settings_android_auto_layout">د Android Auto سټېشن لید</string>
+    <string name="tab_player_cover">پوښ</string>
+    <string name="track_search_group_commercial">سوداګریز / حساب یا ګډون</string>
+    <string name="track_search_group_free">وړیا / بې ننوتلو</string>
+    <string name="track_search_group_open">خلاص / د کتلاګ ډیټابیسونه</string>
+    <string name="track_search_web">د ویب لټون</string>
 </resources>

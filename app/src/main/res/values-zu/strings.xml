@@ -503,4 +503,9 @@
     <string name="station_gain_desc">Lungisa umsindo walesi siteshi (kusebenza noma ukulinganisa okuzenzakalelayo kuvuliwe noma kuvaliwe)</string>
     <string name="fcast_volume">Ivolumu</string>
     <string name="settings_android_auto_layout">Ukubukwa kwesiteshi kwe-Android Auto</string>
+    <string name="tab_player_cover">Ikhava</string>
+    <string name="track_search_group_commercial">Ezohwebo / I-akhawunti noma ukubhalisa</string>
+    <string name="track_search_group_free">Mahhala / Ngaphandle kokungena</string>
+    <string name="track_search_group_open">Vulekile / Izizinda zedatha zekhathalogi</string>
+    <string name="track_search_web">Usesho lwewebhu</string>
 </resources>

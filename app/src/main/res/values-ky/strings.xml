@@ -504,4 +504,9 @@
     <string name="station_gain_desc">Бул станция үчүн үн деңгээлин тууралоо (автоматтык нормалдаштыруу менен же ансыз иштейт)</string>
     <string name="fcast_volume">Үн деңгээли</string>
     <string name="settings_android_auto_layout">Android Auto станциясынын көрүнүшү</string>
+    <string name="tab_player_cover">Мукаба</string>
+    <string name="track_search_group_commercial">Коммерциялык / Аккаунт же жазылуу</string>
+    <string name="track_search_group_free">Акысыз / Кирүүсүз</string>
+    <string name="track_search_group_open">Ачык / Каталог маалымат базалары</string>
+    <string name="track_search_web">Веб издөө</string>
 </resources>

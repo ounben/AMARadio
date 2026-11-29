@@ -504,4 +504,9 @@
     <string name="station_gain_desc">এই ষ্টেচনৰ বাবে শব্দৰ মাত্ৰা মিলাওক (স্বয়ংক্ৰিয় নৰ্মেলাইজেচনৰ সৈতে বা অবিহনে কাম কৰে)</string>
     <string name="fcast_volume">ভলিউম</string>
     <string name="settings_android_auto_layout">Android Auto ষ্টেচন দৃশ্য</string>
+    <string name="tab_player_cover">কভাৰ</string>
+    <string name="track_search_group_commercial">বাণিজ্যিক / একাউণ্ট বা চাবস্ক্ৰিপচন</string>
+    <string name="track_search_group_free">বিনামূলীয়া / লগইন অবিহনে</string>
+    <string name="track_search_group_open">মুক্ত / কেটেলগ ডাটাবেছসমূহ</string>
+    <string name="track_search_web">ৱেব সন্ধান</string>
 </resources>

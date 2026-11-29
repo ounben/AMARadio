@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Volume voor deze zender aanpassen (werkt met of zonder automatische normalisatie)</string>
     <string name="fcast_volume">Volume</string>
     <string name="settings_android_auto_layout">Android Auto-zenderweergave</string>
+    <string name="tab_player_cover">Hoes</string>
+    <string name="track_search_group_commercial">Commercieel / Account of abonnement</string>
+    <string name="track_search_group_free">Gratis / Geen login</string>
+    <string name="track_search_group_open">Open / Catalogusdatabases</string>
+    <string name="track_search_web">Zoeken op internet</string>
 </resources>

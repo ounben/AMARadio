@@ -502,4 +502,9 @@
     <string name="station_gain_desc">この放送局の音量を調整します（自動正規化の有無に関わらず動作）</string>
     <string name="fcast_volume">音量</string>
     <string name="settings_android_auto_layout">Android Auto 放送局ビュー</string>
+    <string name="tab_player_cover">カバー</string>
+    <string name="track_search_group_commercial">商用 / アカウントまたはサブスクリプション</string>
+    <string name="track_search_group_free">無料 / ログイン不要</string>
+    <string name="track_search_group_open">オープン / カタログデータベース</string>
+    <string name="track_search_web">ウェブ検索</string>
 </resources>

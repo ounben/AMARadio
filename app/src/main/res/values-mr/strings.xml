@@ -502,4 +502,9 @@
     <string name="station_gain_desc">या स्टेशनसाठी आवाज समायोजित करा (स्वयं सामान्यीकरणासह किंवा त्याशिवाय कार्य करते)</string>
     <string name="fcast_volume">आवाज</string>
     <string name="settings_android_auto_layout">Android Auto स्टेशन दृश्य</string>
+    <string name="tab_player_cover">कव्हर</string>
+    <string name="track_search_group_commercial">व्यावसायिक / खाते किंवा सदस्यता</string>
+    <string name="track_search_group_free">मोफत / लॉगिनशिवाय</string>
+    <string name="track_search_group_open">खुले / कॅटलॉग डेटाबेस</string>
+    <string name="track_search_web">वेब शोध</string>
 </resources>

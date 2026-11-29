@@ -502,4 +502,9 @@
     <string name="station_gain_desc">இந்த நிலையத்தின் ஒலி அளவை சரிசெய் (தானியங்கு சமநிலையுடன் அல்லது இல்லாமல் செயல்படும்)</string>
     <string name="fcast_volume">ஒலி அளவு</string>
     <string name="settings_android_auto_layout">Android Auto நிலையக் காட்சி</string>
+    <string name="tab_player_cover">அட்டை</string>
+    <string name="track_search_group_commercial">வணிகம் / கணக்கு அல்லது சந்தா</string>
+    <string name="track_search_group_free">இலவசம் / உள்நுழைவு இன்றி</string>
+    <string name="track_search_group_open">திறந்த / பட்டியல் தரவுத்தளங்கள்</string>
+    <string name="track_search_web">இணையத் தேடல்</string>
 </resources>

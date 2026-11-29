@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Stilla hljóðstyrk fyrir þessa stöð (virkar með eða án sjálfvirkrar jöfnunar)</string>
     <string name="fcast_volume">Hljóðstyrkur</string>
     <string name="settings_android_auto_layout">Android Auto stöðvasýn</string>
+    <string name="tab_player_cover">Umslag</string>
+    <string name="track_search_group_commercial">Auglýsinga / Reikningur eða áskrift</string>
+    <string name="track_search_group_free">Ókeypis / Engin innskráning</string>
+    <string name="track_search_group_open">Opnir / Vörulista gagnagrunnar</string>
+    <string name="track_search_web">Vefleit</string>
 </resources>

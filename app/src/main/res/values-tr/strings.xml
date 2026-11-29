@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Bu istasyon için ses yüksekliğini ayarla (otomatik normalleştirme ile veya olmadan çalışır)</string>
     <string name="fcast_volume">Ses seviyesi</string>
     <string name="settings_android_auto_layout">Android Auto istasyon görünümü</string>
+    <string name="tab_player_cover">Kapak</string>
+    <string name="track_search_group_commercial">Ticari / Hesap veya abonelik</string>
+    <string name="track_search_group_free">Ücretsiz / Girişsiz</string>
+    <string name="track_search_group_open">Açık / Katalog veritabanları</string>
+    <string name="track_search_web">Web araması</string>
 </resources>

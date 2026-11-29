@@ -502,4 +502,9 @@
     <string name="station_gain_desc">تنظیم بلندی صدا برای این ایستگاه (با یا بدون متعادل‌سازی خودکار کار می‌کند)</string>
     <string name="fcast_volume">میزان صدا</string>
     <string name="settings_android_auto_layout">نمای ایستگاه Android Auto</string>
+    <string name="tab_player_cover">کاور</string>
+    <string name="track_search_group_commercial">تجاری / حساب یا اشتراک</string>
+    <string name="track_search_group_free">رایگان / بدون ورود</string>
+    <string name="track_search_group_open">باز / پایگاه‌های داده فهرست</string>
+    <string name="track_search_web">جستجوی وب</string>
 </resources>

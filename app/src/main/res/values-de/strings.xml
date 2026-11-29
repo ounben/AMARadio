@@ -504,4 +504,9 @@
     <string name="station_gain_desc">Lautstärke für diesen Sender anpassen (funktioniert mit oder ohne automatische Normalisierung)</string>
     <string name="fcast_volume">Lautstärke</string>
     <string name="settings_android_auto_layout">Android Auto-Senderansicht</string>
+    <string name="tab_player_cover">Cover</string>
+    <string name="track_search_group_commercial">Kommerziell / Konto oder Abonnement</string>
+    <string name="track_search_group_free">Kostenlos / Kein Login</string>
+    <string name="track_search_group_open">Offene / Katalog-Datenbanken</string>
+    <string name="track_search_web">Websuche</string>
 </resources>

@@ -502,4 +502,9 @@
     <string name="station_gain_desc">កែតម្រូវកម្រិតសំឡេងសម្រាប់ស្ថានីយនេះ (ដំណើរការជាមួយ ឬគ្មានការធ្វើឱ្យស្មើគ្នាដោយស្វ័យប្រវត្តិ)</string>
     <string name="fcast_volume">កម្រិតសំឡេង</string>
     <string name="settings_android_auto_layout">ទិដ្ឋភាពស្ថានីយ Android Auto</string>
+    <string name="tab_player_cover">គម្រប</string>
+    <string name="track_search_group_commercial">ពាណិជ្ជកម្ម / គណនី ឬការជាវ</string>
+    <string name="track_search_group_free">ឥតគិតថ្លៃ / គ្មានការចូល</string>
+    <string name="track_search_group_open">បើកចំហ / មូលដ្ឋានទិន្នន័យកាតាឡុក</string>
+    <string name="track_search_web">ស្វែងរកលើបណ្តាញ</string>
 </resources>

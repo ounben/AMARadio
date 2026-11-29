@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Ajustează volumul pentru acest post (funcționează cu sau fără normalizare automată)</string>
     <string name="fcast_volume">Volum</string>
     <string name="settings_android_auto_layout">Vizualizare post Android Auto</string>
+    <string name="tab_player_cover">Copertă</string>
+    <string name="track_search_group_commercial">Comercial / Cont sau abonament</string>
+    <string name="track_search_group_free">Gratuit / Fără autentificare</string>
+    <string name="track_search_group_open">Deschise / Baze de date catalog</string>
+    <string name="track_search_web">Căutare web</string>
 </resources>

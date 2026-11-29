@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Aġġusta l-volum għal dan l-istazzjon (jaħdem bi jew mingħajr normalizzazzjoni awtomatika)</string>
     <string name="fcast_volume">Volum</string>
     <string name="settings_android_auto_layout">Dehra tal-istazzjon fuq Android Auto</string>
+    <string name="tab_player_cover">Qoxra</string>
+    <string name="track_search_group_commercial">Kummerċjali / Kont jew abbonament</string>
+    <string name="track_search_group_free">B\'xejn / Mingħajr login</string>
+    <string name="track_search_group_open">Miftuħa / Databases tal-katalgu</string>
+    <string name="track_search_web">Tfittxija fuq il-web</string>
 </resources>

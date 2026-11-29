@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Juster lydstyrken for denne stasjonen (fungerer med eller uten automatisk normalisering)</string>
     <string name="fcast_volume">Volum</string>
     <string name="settings_android_auto_layout">Android Auto-stasjonsvisning</string>
+    <string name="tab_player_cover">Cover</string>
+    <string name="track_search_group_commercial">Kommersiell / Konto eller abonnement</string>
+    <string name="track_search_group_free">Gratis / Ingen pålogging</string>
+    <string name="track_search_group_open">Åpne / Katalogdatabaser</string>
+    <string name="track_search_web">Nettsøk</string>
 </resources>

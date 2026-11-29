@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Осы станция үшін дыбыс деңгейін реттеу (автоматты қалыпқа келтірумен немесе онсыз жұмыс істейді)</string>
     <string name="fcast_volume">Дыбыс</string>
     <string name="settings_android_auto_layout">Android Auto станциясының көрінісі</string>
+    <string name="tab_player_cover">Мұқаба</string>
+    <string name="track_search_group_commercial">Коммерциялық / Тіркелгі немесе жазылым</string>
+    <string name="track_search_group_free">Тегін / Кірусіз</string>
+    <string name="track_search_group_open">Ашық / Каталог дерекқорлары</string>
+    <string name="track_search_web">Веб-іздеу</string>
 </resources>

@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Rekebisha sauti ya kituo hiki (inafanya kazi na au bila usawazishaji wa kiotomatiki)</string>
     <string name="fcast_volume">Sauti</string>
     <string name="settings_android_auto_layout">Mwonekano wa kituo cha Android Auto</string>
+    <string name="tab_player_cover">Jalada</string>
+    <string name="track_search_group_commercial">Kibiashara / Akaunti au usajili</string>
+    <string name="track_search_group_free">Bure / Bila kuingia</string>
+    <string name="track_search_group_open">Wazi / Hifadhidata za katalogi</string>
+    <string name="track_search_web">Utafutaji wa wavuti</string>
 </resources>

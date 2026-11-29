@@ -502,4 +502,9 @@
     <string name="station_gain_desc">დაარეგულირეთ ხმა ამ სადგურისთვის (მუშაობს ავტომატური ნორმალიზაციით ან მის გარეშე)</string>
     <string name="fcast_volume">ხმა</string>
     <string name="settings_android_auto_layout">Android Auto სადგურის ხედი</string>
+    <string name="tab_player_cover">ყდა</string>
+    <string name="track_search_group_commercial">კომერციული / ანგარიში ან გამოწერა</string>
+    <string name="track_search_group_free">უფასო / შესვლის გარეშე</string>
+    <string name="track_search_group_open">ღია / კატალოგის მონაცემთა ბაზები</string>
+    <string name="track_search_web">ვებძიება</string>
 </resources>

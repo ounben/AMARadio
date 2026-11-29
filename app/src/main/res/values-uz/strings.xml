@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Ushbu stansiya uchun ovoz balandligini sozlash (avtomatik normallashtirish bilan yoki usiz ishlaydi)</string>
     <string name="fcast_volume">Ovoz balandligi</string>
     <string name="settings_android_auto_layout">Android Auto stansiya ko‘rinishi</string>
+    <string name="tab_player_cover">Muqova</string>
+    <string name="track_search_group_commercial">Tijoriy / Hisob yoki obuna</string>
+    <string name="track_search_group_free">Bepul / Kirishsiz</string>
+    <string name="track_search_group_open">Ochiq / Katalog ma\'lumotlar bazalari</string>
+    <string name="track_search_web">Veb-qidiruv</string>
 </resources>

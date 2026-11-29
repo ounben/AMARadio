@@ -502,4 +502,9 @@
     <string name="station_gain_desc">এই স্টেশনের জন্য শব্দের মাত্রা সমন্বয় করুন (স্বয়ংক্রিয় নর্মালাইজেশন সহ বা ছাড়াই কাজ করে)</string>
     <string name="fcast_volume">ভলিউম</string>
     <string name="settings_android_auto_layout">Android Auto স্টেশন ভিউ</string>
+    <string name="tab_player_cover">কভার</string>
+    <string name="track_search_group_commercial">বাণিজ্যিক / অ্যাকাউন্ট বা সাবস্ক্রিপশন</string>
+    <string name="track_search_group_free">বিনামূল্যে / লগইন ছাড়া</string>
+    <string name="track_search_group_open">উন্মুক্ত / ক্যাটালগ ডেটাবেস</string>
+    <string name="track_search_web">ওয়েব অনুসন্ধান</string>
 </resources>

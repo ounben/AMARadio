@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Ajuster le volume pour cette station (fonctionne avec ou sans normalisation automatique)</string>
     <string name="fcast_volume">Volume</string>
     <string name="settings_android_auto_layout">Vue de la station Android Auto</string>
+    <string name="tab_player_cover">Pochette</string>
+    <string name="track_search_group_commercial">Commercial / Compte ou abonnement</string>
+    <string name="track_search_group_free">Gratuit / Sans connexion</string>
+    <string name="track_search_group_open">Ouvertes / Bases de données catalogue</string>
+    <string name="track_search_web">Recherche web</string>
 </resources>

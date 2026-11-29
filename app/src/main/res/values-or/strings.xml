@@ -504,4 +504,9 @@
     <string name="station_gain_desc">ଏହି ଷ୍ଟେସନ୍ ପାଇଁ ଶବ୍ଦ ସ୍ତର ଆଡଜଷ୍ଟ କରନ୍ତୁ (ଅଟୋ ନର୍ମାଲାଇଜେସନ୍ ସହିତ କିମ୍ବା ବିନା କାମ କରେ)</string>
     <string name="fcast_volume">ଭଲ୍ୟୁମ୍</string>
     <string name="settings_android_auto_layout">Android Auto ଷ୍ଟେସନ୍ ଦୃଶ୍ୟ</string>
+    <string name="tab_player_cover">କଭର୍</string>
+    <string name="track_search_group_commercial">ବାଣିଜ୍ୟିକ / ଖାତା କିମ୍ବା ସଦସ୍ୟତା</string>
+    <string name="track_search_group_free">ମାଗଣା / ଲଗଇନ୍ ବିନା</string>
+    <string name="track_search_group_open">ଖୋଲା / କେଟେଲଗ୍ ଡାଟାବେସ୍</string>
+    <string name="track_search_web">ୱେବ୍ ସନ୍ଧାନ</string>
 </resources>

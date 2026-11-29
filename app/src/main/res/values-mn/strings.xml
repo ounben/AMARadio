@@ -504,4 +504,9 @@
     <string name="station_gain_desc">Энэ станцын дууны түвшинг тохируулах (автомат тэнцвэржүүлэлттэй эсвэл түүнгүйгээр ажиллана)</string>
     <string name="fcast_volume">Дууны түвшин</string>
     <string name="settings_android_auto_layout">Android Auto станцын харагдац</string>
+    <string name="tab_player_cover">Хавтас</string>
+    <string name="track_search_group_commercial">Арилжааны / Бүртгэл эсвэл захиалга</string>
+    <string name="track_search_group_free">Үнэгүй / Нэвтрэлтгүй</string>
+    <string name="track_search_group_open">Нээлттэй / Каталогийн мэдээллийн сан</string>
+    <string name="track_search_web">Вэб хайлт</string>
 </resources>

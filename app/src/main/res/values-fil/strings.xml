@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Isaayos ang lakas ng tunog para sa istasyong ito (gumagana nang mayroon o walang auto normalization)</string>
     <string name="fcast_volume">Volume</string>
     <string name="settings_android_auto_layout">View ng istasyon ng Android Auto</string>
+    <string name="tab_player_cover">Cover</string>
+    <string name="track_search_group_commercial">Komersyal / Account o subscription</string>
+    <string name="track_search_group_free">Libre / Walang login</string>
+    <string name="track_search_group_open">Buksan / Catalog database</string>
+    <string name="track_search_web">Paghahanap sa web</string>
 </resources>

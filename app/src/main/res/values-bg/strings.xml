@@ -503,4 +503,9 @@
     <string name="station_gain_desc">Регулиране на силата на звука за тази станция (работи със или без автоматично нормализиране)</string>
     <string name="fcast_volume">Сила на звука</string>
     <string name="settings_android_auto_layout">Изглед за станция в Android Auto</string>
+    <string name="tab_player_cover">Обложка</string>
+    <string name="track_search_group_commercial">Търговски / Акаунт или абонамент</string>
+    <string name="track_search_group_free">Безплатно / Без вход</string>
+    <string name="track_search_group_open">Отворени / Каталожни бази данни</string>
+    <string name="track_search_web">Уеб търсене</string>
 </resources>

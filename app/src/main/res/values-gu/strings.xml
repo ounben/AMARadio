@@ -502,4 +502,9 @@
     <string name="station_gain_desc">આ સ્ટેશન માટે અવાજનું સ્તર એડજસ્ટ કરો (ઓટો નોર્મલાઇઝેશન સાથે અથવા વગર કામ કરે છે)</string>
     <string name="fcast_volume">વોલ્યુમ</string>
     <string name="settings_android_auto_layout">Android Auto સ્ટેશન વ્યૂ</string>
+    <string name="tab_player_cover">કવર</string>
+    <string name="track_search_group_commercial">વાણિજ્યિક / એકાઉન્ટ અથવા સબ્સ્ક્રિપ્શન</string>
+    <string name="track_search_group_free">મફત / લૉગિન વગર</string>
+    <string name="track_search_group_open">ખુલ્લા / કેટલોગ ડેટાબેઝ</string>
+    <string name="track_search_web">વેબ શોધ</string>
 </resources>

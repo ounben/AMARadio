@@ -504,4 +504,9 @@
     <string name="station_gain_desc">Daidaita ƙarar sauti don wannan tasha (yana aiki tare da ko ba tare da daidaitawa ta atomatik ba)</string>
     <string name="fcast_volume">Ƙarar sauti</string>
     <string name="settings_android_auto_layout">Duban tasha na Android Auto</string>
+    <string name="tab_player_cover">Murfi</string>
+    <string name="track_search_group_commercial">Kasuwanci / Asusu ko biyan kuɗi</string>
+    <string name="track_search_group_free">Kyauta / Babu shiga</string>
+    <string name="track_search_group_open">Buɗaɗɗu / Bayanan kundin bayanai</string>
+    <string name="track_search_web">Binciken yanar gizo</string>
 </resources>

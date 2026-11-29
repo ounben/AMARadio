@@ -503,4 +503,9 @@
     <string name="station_gain_desc">Podesi glasnoću za ovu stanicu (radi sa ili bez automatske normalizacije)</string>
     <string name="fcast_volume">Jačina zvuka</string>
     <string name="settings_android_auto_layout">Prikaz stanice za Android Auto</string>
+    <string name="tab_player_cover">Omot</string>
+    <string name="track_search_group_commercial">Komercijalno / Nalog ili pretplata</string>
+    <string name="track_search_group_free">Besplatno / Bez prijave</string>
+    <string name="track_search_group_open">Otvorene / Katalog baze podataka</string>
+    <string name="track_search_web">Web pretraga</string>
 </resources>

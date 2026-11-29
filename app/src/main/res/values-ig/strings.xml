@@ -504,4 +504,9 @@
     <string name="station_gain_desc">Gbanwee ụda maka ọdụ a (na-arụ ọrụ ma ọ bụ na-enweghị nhazi akpaaka)</string>
     <string name="fcast_volume">Olu</string>
     <string name="settings_android_auto_layout">Nlele ọdụ Android Auto</string>
+    <string name="tab_player_cover">Mkpuchi</string>
+    <string name="track_search_group_commercial">Azụmahịa / Akaụntụ ma ọ bụ ndenye aha</string>
+    <string name="track_search_group_free">N\'efu / Enweghị nbanye</string>
+    <string name="track_search_group_open">Meghere emeghe / Katọlọgụ ọdụ data</string>
+    <string name="track_search_web">Ọchụchọ webụ</string>
 </resources>

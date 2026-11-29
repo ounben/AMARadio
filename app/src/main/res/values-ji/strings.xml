@@ -504,4 +504,9 @@
     <string name="station_gain_desc">צופּאַסן הילכיקייט פֿאַר דער סטאַנציע (אַרבעט מיט אָדער אָן אויטאָמאַטישער נאָרמאַליזאַציע)</string>
     <string name="fcast_volume">הילכיקייט</string>
     <string name="settings_android_auto_layout">Android Auto סטאַנציע מיינונג</string>
+    <string name="tab_player_cover">דעקל</string>
+    <string name="track_search_group_commercial">געשעפטלעך / קאָנטע אָדער אַבאָנעמענט</string>
+    <string name="track_search_group_free">פֿרײַ / אָן לאָגין</string>
+    <string name="track_search_group_open">אָפֿענע / קאַטאַלאָג דאַטאַבאַסעס</string>
+    <string name="track_search_web">וועב-זוכן</string>
 </resources>

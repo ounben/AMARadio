@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Prilagodi glasnost za to postajo (deluje s samodejno normalizacijo ali brez nje)</string>
     <string name="fcast_volume">Glasnost</string>
     <string name="settings_android_auto_layout">Pogled postaje za Android Auto</string>
+    <string name="tab_player_cover">Naslovnica</string>
+    <string name="track_search_group_commercial">Komercialno / Račun ali naročnina</string>
+    <string name="track_search_group_free">Brezplačno / Brez prijave</string>
+    <string name="track_search_group_open">Odprte / Kataloške baze podatkov</string>
+    <string name="track_search_web">Spletno iskanje</string>
 </resources>

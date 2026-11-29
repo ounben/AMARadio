@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Laraskan kelantangan untuk stesen ini (berfungsi dengan atau tanpa penormalan automatik)</string>
     <string name="fcast_volume">Kelantangan</string>
     <string name="settings_android_auto_layout">Paparan stesen Android Auto</string>
+    <string name="tab_player_cover">Kulit</string>
+    <string name="track_search_group_commercial">Komersial / Akaun atau langganan</string>
+    <string name="track_search_group_free">Percuma / Tanpa log masuk</string>
+    <string name="track_search_group_open">Terbuka / Pangkalan data katalog</string>
+    <string name="track_search_web">Carian web</string>
 </resources>

@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Állítsa be az állomás hangerejét (automatikus normalizálással és anélkül is működik)</string>
     <string name="fcast_volume">Hangerő</string>
     <string name="settings_android_auto_layout">Android Auto állomásnézet</string>
+    <string name="tab_player_cover">Borító</string>
+    <string name="track_search_group_commercial">Kereskedelmi / Fiók vagy előfizetés</string>
+    <string name="track_search_group_free">Ingyenes / Bejelentkezés nélkül</string>
+    <string name="track_search_group_open">Nyílt / Katalógus-adatbázisok</string>
+    <string name="track_search_web">Webes keresés</string>
 </resources>

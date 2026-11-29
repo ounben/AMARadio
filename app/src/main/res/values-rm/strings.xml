@@ -501,4 +501,9 @@
     <string name="station_gain_desc">Adattar il volum per quest emettur (funcziunescha cun u senza normalisaziun automatica)</string>
     <string name="fcast_volume">Volum</string>
     <string name="settings_android_auto_layout">Vista da l\'emettur per Android Auto</string>
+    <string name="tab_player_cover">Cover</string>
+    <string name="track_search_group_commercial">Cumercial / Conto u abunament</string>
+    <string name="track_search_group_free">Gratuit / Senza s\'annunziar</string>
+    <string name="track_search_group_open">Avieutas / Bancas da datas da catalog</string>
+    <string name="track_search_web">Tschertga en il web</string>
 </resources>

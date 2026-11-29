@@ -506,4 +506,9 @@
     <string name="station_gain_desc">Pas die volume vir hierdie stasie aan (werk met of sonder outonormalisering)</string>
     <string name="fcast_volume">Volume</string>
     <string name="settings_android_auto_layout">Android Auto-stasieaansig</string>
+    <string name="tab_player_cover">Cover</string>
+    <string name="track_search_group_commercial">Kommersieel / Rekening of intekening</string>
+    <string name="track_search_group_free">Gratis / Geen aanmelding</string>
+    <string name="track_search_group_open">Oop / Katalogusdatabasisse</string>
+    <string name="track_search_web">Websoektog</string>
 </resources>

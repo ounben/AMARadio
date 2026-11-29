@@ -502,4 +502,9 @@
     <string name="station_gain_desc">调整此电台的响度（无论是否开启自动音量均衡均有效）</string>
     <string name="fcast_volume">音量</string>
     <string name="settings_android_auto_layout">Android Auto 电台视图</string>
+    <string name="tab_player_cover">封面</string>
+    <string name="track_search_group_commercial">商业 / 账户或订阅</string>
+    <string name="track_search_group_free">免费 / 无需登录</string>
+    <string name="track_search_group_open">开放 / 目录数据库</string>
+    <string name="track_search_web">网页搜索</string>
 </resources>

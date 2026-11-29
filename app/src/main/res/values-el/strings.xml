@@ -504,4 +504,9 @@
     <string name="station_gain_desc">Προσαρμογή έντασης για αυτόν τον σταθμό (λειτουργεί με ή χωρίς αυτόματη κανονικοποίηση)</string>
     <string name="fcast_volume">Ένταση</string>
     <string name="settings_android_auto_layout">Προβολή σταθμού Android Auto</string>
+    <string name="tab_player_cover">Εξώφυλλο</string>
+    <string name="track_search_group_commercial">Εμπορική / Λογαριασμός ή συνδρομή</string>
+    <string name="track_search_group_free">Δωρεάν / Χωρίς σύνδεση</string>
+    <string name="track_search_group_open">Ανοιχτές / Βάσεις δεδομένων καταλόγου</string>
+    <string name="track_search_web">Αναζήτηση στο web</string>
 </resources>

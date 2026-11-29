@@ -502,4 +502,9 @@
     <string name="station_gain_desc">ಈ ನಿಲ್ದಾಣದ ಧ್ವನಿ ಮಟ್ಟವನ್ನು ಹೊಂದಿಸಿ (ಸ್ವಯಂ ಸಾಮಾನ್ಯೀಕರಣದೊಂದಿಗೆ ಅಥವಾ ಇಲ್ಲದೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ)</string>
     <string name="fcast_volume">ಧ್ವನಿ ಮಟ್ಟ</string>
     <string name="settings_android_auto_layout">Android Auto ನಿಲ್ದಾಣದ ನೋಟ</string>
+    <string name="tab_player_cover">ಕವರ್</string>
+    <string name="track_search_group_commercial">ವಾಣಿಜ್ಯ / ಖಾತೆ ಅಥವಾ ಚಂದಾದಾರಿಕೆ</string>
+    <string name="track_search_group_free">ಉಚಿತ / ಲಾಗಿನ್ ಇಲ್ಲದೆ</string>
+    <string name="track_search_group_open">ತೆರೆದ / ಕ್ಯಾಟಲಾಗ್ ಡೇಟಾಬೇಸ್‌ಗಳು</string>
+    <string name="track_search_web">ವೆಬ್ ಹುಡುಕಾಟ</string>
 </resources>

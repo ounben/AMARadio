@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Điều chỉnh âm lượng cho đài này (hoạt động dù bật hay tắt chuẩn hóa tự động)</string>
     <string name="fcast_volume">Âm lượng</string>
     <string name="settings_android_auto_layout">Chế độ xem đài Android Auto</string>
+    <string name="tab_player_cover">Bìa</string>
+    <string name="track_search_group_commercial">Thương mại / Tài khoản hoặc đăng ký</string>
+    <string name="track_search_group_free">Miễn phí / Không cần đăng nhập</string>
+    <string name="track_search_group_open">Mở / Cơ sở dữ liệu danh mục</string>
+    <string name="track_search_web">Tìm kiếm web</string>
 </resources>

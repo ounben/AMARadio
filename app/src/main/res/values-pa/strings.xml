@@ -504,4 +504,9 @@
     <string name="station_gain_desc">ਇਸ ਸਟੇਸ਼ਨ ਲਈ ਆਵਾਜ਼ ਦਾ ਪੱਧਰ ਵਿਵਸਥਿਤ ਕਰੋ (ਆਟੋ ਸਧਾਰਣਕਰਨ ਦੇ ਨਾਲ ਜਾਂ ਬਿਨਾਂ ਕੰਮ ਕਰਦਾ ਹੈ)</string>
     <string name="fcast_volume">ਵਾਲੀਅਮ</string>
     <string name="settings_android_auto_layout">Android Auto ਸਟੇਸ਼ਨ ਦ੍ਰਿਸ਼</string>
+    <string name="tab_player_cover">ਕਵਰ</string>
+    <string name="track_search_group_commercial">ਵਪਾਰਕ / ਖਾਤਾ ਜਾਂ ਗਾਹਕੀ</string>
+    <string name="track_search_group_free">ਮੁਫ਼ਤ / ਲੌਗਇਨ ਤੋਂ ਬਿਨਾਂ</string>
+    <string name="track_search_group_open">ਖੁੱਲ੍ਹੇ / ਕੈਟਾਲਾਗ ਡਾਟਾਬੇਸ</string>
+    <string name="track_search_web">ਵੈੱਬ ਖੋਜ</string>
 </resources>

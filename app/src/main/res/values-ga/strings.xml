@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Coigeartaigh airde fuaime don stáisiún seo (oibríonn sé le nó gan normalú uathoibríoch)</string>
     <string name="fcast_volume">Airde fuaime</string>
     <string name="settings_android_auto_layout">Amharc stáisiúin Android Auto</string>
+    <string name="tab_player_cover">Clúdach</string>
+    <string name="track_search_group_commercial">Tráchtálach / Cuntas nó síntiús</string>
+    <string name="track_search_group_free">Saor / Gan logáil isteach</string>
+    <string name="track_search_group_open">Oscailte / Bunachair shonraí catalóige</string>
+    <string name="track_search_web">Cuardach gréasáin</string>
 </resources>

@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Doitu bolumena irrati honetarako (normalizazio automatikoarekin edo gabe funtzionatzen du)</string>
     <string name="fcast_volume">Bolumena</string>
     <string name="settings_android_auto_layout">Android Auto irrati-ikuspegia</string>
+    <string name="tab_player_cover">Azala</string>
+    <string name="track_search_group_commercial">Merkataritza / Kontua edo harpidetza</string>
+    <string name="track_search_group_free">Doan / Saioa hasi gabe</string>
+    <string name="track_search_group_open">Irekiko / Katalogo datu-baseak</string>
+    <string name="track_search_web">Web-bilaketa</string>
 </resources>

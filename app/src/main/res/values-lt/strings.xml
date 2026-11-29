@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Reguliuoti šios stoties garsumą (veikia su automatiniu normalizavimu arba be jo)</string>
     <string name="fcast_volume">Garsumas</string>
     <string name="settings_android_auto_layout">Android Auto stoties rodinys</string>
+    <string name="tab_player_cover">Viršelis</string>
+    <string name="track_search_group_commercial">Komercinė / Paskyra arba prenumerata</string>
+    <string name="track_search_group_free">Nemokama / Be prisijungimo</string>
+    <string name="track_search_group_open">Atviros / Katalogo duomenų bazės</string>
+    <string name="track_search_web">Paieška internete</string>
 </resources>

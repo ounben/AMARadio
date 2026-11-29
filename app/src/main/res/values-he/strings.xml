@@ -502,4 +502,9 @@
     <string name="station_gain_desc">התאם עוצמת קול עבור תחנה זו (עובד עם או בלי נורמליזציה אוטומטית)</string>
     <string name="fcast_volume">עוצמת קול</string>
     <string name="settings_android_auto_layout">תצוגת תחנה ב-Android Auto</string>
+    <string name="tab_player_cover">עטיפה</string>
+    <string name="track_search_group_commercial">מסחרי / חשבון או מנוי</string>
+    <string name="track_search_group_free">חינם / ללא התחברות</string>
+    <string name="track_search_group_open">פתוחים / מסדי נתונים קטלוגיים</string>
+    <string name="track_search_web">חיפוש ברשת</string>
 </resources>

@@ -502,4 +502,9 @@
     <string name="station_gain_desc">මෙම නාලිකාවේ ශබ්ද මට්ටම සකසන්න (ස්වයංක්‍රීය සාමාන්‍යකරණය සමඟ හෝ නැතිව ක්‍රියා කරයි)</string>
     <string name="fcast_volume">ශබ්ද මට්ටම</string>
     <string name="settings_android_auto_layout">Android Auto නාලිකා දර්ශනය</string>
+    <string name="tab_player_cover">කවරය</string>
+    <string name="track_search_group_commercial">වාණිජ / ගිණුම හෝ දායකත්වය</string>
+    <string name="track_search_group_free">නොමිලේ / පිවිසුමකින් තොරව</string>
+    <string name="track_search_group_open">විවෘත / නාමාවලි දත්ත සමුදා</string>
+    <string name="track_search_web">වෙබ් සෙවුම</string>
 </resources>

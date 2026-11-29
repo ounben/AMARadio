@@ -504,4 +504,9 @@
     <string name="station_gain_desc">ضبط مستوى الصوت لهذه المحطة (يعمل مع أو بدون الموازنة التلقائية)</string>
     <string name="fcast_volume">مستوى الصوت</string>
     <string name="settings_android_auto_layout">عرض محطة Android Auto</string>
+    <string name="tab_player_cover">الغلاف</string>
+    <string name="track_search_group_commercial">تجاري / حساب أو اشتراك</string>
+    <string name="track_search_group_free">مجاني / بدون تسجيل دخول</string>
+    <string name="track_search_group_open">مفتوحة / قواعد بيانات الفهرس</string>
+    <string name="track_search_web">بحث الويب</string>
 </resources>

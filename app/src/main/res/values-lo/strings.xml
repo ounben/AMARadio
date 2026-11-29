@@ -504,4 +504,9 @@
     <string name="station_gain_desc">ປັບຄວາມດັງສຳລັບສະຖານີນີ້ (ໃຊ້ໄດ້ທັງມີ ຫຼື ບໍ່ມີການປັບອັດຕະໂນມັດ)</string>
     <string name="fcast_volume">ລະດັບສຽງ</string>
     <string name="settings_android_auto_layout">ມຸມມອງສະຖານີ Android Auto</string>
+    <string name="tab_player_cover">ປົກ</string>
+    <string name="track_search_group_commercial">ການຄ້າ / ບັນຊີ ຫຼື ການສະໝັກໃຊ້</string>
+    <string name="track_search_group_free">ຟຣີ / ບໍ່ຕ້ອງເຂົ້າສູ່ລະບົບ</string>
+    <string name="track_search_group_open">ເປີດ / ຖານຂໍ້ມູນລາຍການ</string>
+    <string name="track_search_web">ຄົ້ນຫາເວັບ</string>
 </resources>

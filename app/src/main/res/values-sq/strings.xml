@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Rregullo volumin për këtë stacion (punon me ose pa normalizim automatik)</string>
     <string name="fcast_volume">Volumi</string>
     <string name="settings_android_auto_layout">Pamja e stacionit në Android Auto</string>
+    <string name="tab_player_cover">Kopertina</string>
+    <string name="track_search_group_commercial">Komerciale / Llogari ose abonim</string>
+    <string name="track_search_group_free">Falas / Pa hyrje</string>
+    <string name="track_search_group_open">Të hapura / Bazat e të dhënave të katalogut</string>
+    <string name="track_search_web">Kërkim në ueb</string>
 </resources>

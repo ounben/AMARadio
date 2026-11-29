@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Sesuaikan volume untuk stasiun ini (berfungsi dengan atau tanpa normalisasi otomatis)</string>
     <string name="fcast_volume">Volume</string>
     <string name="settings_android_auto_layout">Tampilan stasiun Android Auto</string>
+    <string name="tab_player_cover">Sampul</string>
+    <string name="track_search_group_commercial">Komersial / Akun atau langganan</string>
+    <string name="track_search_group_free">Gratis / Tanpa login</string>
+    <string name="track_search_group_open">Terbuka / Basis data katalog</string>
+    <string name="track_search_web">Pencarian web</string>
 </resources>

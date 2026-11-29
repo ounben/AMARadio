@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Подеси гласноћу за ову станицу (ради са или без аутоматске нормализације)</string>
     <string name="fcast_volume">Јачина звука</string>
     <string name="settings_android_auto_layout">Приказ станице за Android Auto</string>
+    <string name="tab_player_cover">Омот</string>
+    <string name="track_search_group_commercial">Комерцијално / Налог или претплата</string>
+    <string name="track_search_group_free">Бесплатно / Без пријаве</string>
+    <string name="track_search_group_open">Отворене / Каталошке базе података</string>
+    <string name="track_search_web">Веб претрага</string>
 </resources>

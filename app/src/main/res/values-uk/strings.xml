@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Налаштувати гучність для цієї станції (працює з автоматичною нормалізацією або без неї)</string>
     <string name="fcast_volume">Гучність</string>
     <string name="settings_android_auto_layout">Вигляд станції в Android Auto</string>
+    <string name="tab_player_cover">Обкладинка</string>
+    <string name="track_search_group_commercial">Комерційний / Обліковий запис або підписка</string>
+    <string name="track_search_group_free">Безкоштовно / Без входу</string>
+    <string name="track_search_group_open">Відкриті / Каталог баз даних</string>
+    <string name="track_search_web">Вебпошук</string>
 </resources>

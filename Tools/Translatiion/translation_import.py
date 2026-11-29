@@ -3,360 +3,627 @@ import re
 
 translations_data = """
 [values-af]
-<string name="fcast_volume">Volume</string>
-<string name="settings_android_auto_layout">Android Auto-stasieaansig</string>
+<string name="tab_player_cover">Cover</string>
+<string name="track_search_group_commercial">Kommersieel / Rekening of intekening</string>
+<string name="track_search_group_free">Gratis / Geen aanmelding</string>
+<string name="track_search_group_open">Oop / Katalogusdatabasisse</string>
+<string name="track_search_web">Websoektog</string>
 
 [values-am]
-<string name="fcast_volume">ድምጽ</string>
-<string name="settings_android_auto_layout">የAndroid Auto ጣቢያ እይታ</string>
+<string name="tab_player_cover">ሽፋን</string>
+<string name="track_search_group_commercial">የንግድ / መለያ ወይም የደንበኝነት ምዝገባ</string>
+<string name="track_search_group_free">ነጻ / ያለ መግቢያ</string>
+<string name="track_search_group_open">ክፍት / የካታሎግ ዳታቤዞች</string>
+<string name="track_search_web">የድር ፍለጋ</string>
 
 [values-ar]
-<string name="fcast_volume">مستوى الصوت</string>
-<string name="settings_android_auto_layout">عرض محطة Android Auto</string>
+<string name="tab_player_cover">الغلاف</string>
+<string name="track_search_group_commercial">تجاري / حساب أو اشتراك</string>
+<string name="track_search_group_free">مجاني / بدون تسجيل دخول</string>
+<string name="track_search_group_open">مفتوحة / قواعد بيانات الفهرس</string>
+<string name="track_search_web">بحث الويب</string>
 
 [values-as]
-<string name="fcast_volume">ভলিউম</string>
-<string name="settings_android_auto_layout">Android Auto ষ্টেচন দৃশ্য</string>
+<string name="tab_player_cover">কভাৰ</string>
+<string name="track_search_group_commercial">বাণিজ্যিক / একাউণ্ট বা চাবস্ক্ৰিপচন</string>
+<string name="track_search_group_free">বিনামূলীয়া / লগইন অবিহনে</string>
+<string name="track_search_group_open">মুক্ত / কেটেলগ ডাটাবেছসমূহ</string>
+<string name="track_search_web">ৱেব সন্ধান</string>
 
 [values-az]
-<string name="fcast_volume">Səs səviyyəsi</string>
-<string name="settings_android_auto_layout">Android Auto stansiya görünüşü</string>
+<string name="tab_player_cover">Üzlük</string>
+<string name="track_search_group_commercial">Kommersiya / Hesab və ya abunəlik</string>
+<string name="track_search_group_free">Pulsuz / Girişsiz</string>
+<string name="track_search_group_open">Açıq / Kataloq verilənlər bazaları</string>
+<string name="track_search_web">Veb axtarışı</string>
 
 [values-be]
-<string name="fcast_volume">Гучнасць</string>
-<string name="settings_android_auto_layout">Выгляд станцыі Android Auto</string>
+<string name="tab_player_cover">Вокладка</string>
+<string name="track_search_group_commercial">Камерцыйны / Уліковы запіс або падпіска</string>
+<string name="track_search_group_free">Бясплатна / Без уваходу</string>
+<string name="track_search_group_open">Адкрытыя / Каталог баз даных</string>
+<string name="track_search_web">Вэб-пошук</string>
 
 [values-bg]
-<string name="fcast_volume">Сила на звука</string>
-<string name="settings_android_auto_layout">Изглед за станция в Android Auto</string>
+<string name="tab_player_cover">Обложка</string>
+<string name="track_search_group_commercial">Търговски / Акаунт или абонамент</string>
+<string name="track_search_group_free">Безплатно / Без вход</string>
+<string name="track_search_group_open">Отворени / Каталожни бази данни</string>
+<string name="track_search_web">Уеб търсене</string>
 
 [values-bn]
-<string name="fcast_volume">ভলিউম</string>
-<string name="settings_android_auto_layout">Android Auto স্টেশন ভিউ</string>
+<string name="tab_player_cover">কভার</string>
+<string name="track_search_group_commercial">বাণিজ্যিক / অ্যাকাউন্ট বা সাবস্ক্রিপশন</string>
+<string name="track_search_group_free">বিনামূল্যে / লগইন ছাড়া</string>
+<string name="track_search_group_open">উন্মুক্ত / ক্যাটালগ ডেটাবেস</string>
+<string name="track_search_web">ওয়েব অনুসন্ধান</string>
 
 [values-bs]
-<string name="fcast_volume">Jačina zvuka</string>
-<string name="settings_android_auto_layout">Prikaz stanice za Android Auto</string>
+<string name="tab_player_cover">Omot</string>
+<string name="track_search_group_commercial">Komercijalno / Nalog ili pretplata</string>
+<string name="track_search_group_free">Besplatno / Bez prijave</string>
+<string name="track_search_group_open">Otvorene / Katalog baze podataka</string>
+<string name="track_search_web">Web pretraga</string>
 
 [values-ca]
-<string name="fcast_volume">Volum</string>
-<string name="settings_android_auto_layout">Vista d\'emissora d\'Android Auto</string>
+<string name="tab_player_cover">Portada</string>
+<string name="track_search_group_commercial">Comercial / Compte o subscripció</string>
+<string name="track_search_group_free">Gratuït / Sense inici de sessió</string>
+<string name="track_search_group_open">Obertes / Bases de dades de catàleg</string>
+<string name="track_search_web">Cerca web</string>
 
 [values-cs]
-<string name="fcast_volume">Hlasitost</string>
-<string name="settings_android_auto_layout">Zobrazení stanice pro Android Auto</string>
+<string name="tab_player_cover">Obal</string>
+<string name="track_search_group_commercial">Komerční / Účet nebo předplatné</string>
+<string name="track_search_group_free">Zdarma / Bez přihlášení</string>
+<string name="track_search_group_open">Otevřené / Katalogové databáze</string>
+<string name="track_search_web">Vyhledávání na webu</string>
 
 [values-da]
-<string name="fcast_volume">Lydstyrke</string>
-<string name="settings_android_auto_layout">Android Auto-stationsvisning</string>
+<string name="tab_player_cover">Cover</string>
+<string name="track_search_group_commercial">Kommerciel / Konto eller abonnement</string>
+<string name="track_search_group_free">Gratis / Intet login</string>
+<string name="track_search_group_open">Åbne / Katalogdatabaser</string>
+<string name="track_search_web">Websøgning</string>
 
 [values-de]
-<string name="fcast_volume">Lautstärke</string>
-<string name="settings_android_auto_layout">Android Auto-Senderansicht</string>
+<string name="tab_player_cover">Cover</string>
+<string name="track_search_group_commercial">Kommerziell / Konto oder Abonnement</string>
+<string name="track_search_group_free">Kostenlos / Kein Login</string>
+<string name="track_search_group_open">Offene / Katalog-Datenbanken</string>
+<string name="track_search_web">Websuche</string>
 
 [values-el]
-<string name="fcast_volume">Ένταση</string>
-<string name="settings_android_auto_layout">Προβολή σταθμού Android Auto</string>
+<string name="tab_player_cover">Εξώφυλλο</string>
+<string name="track_search_group_commercial">Εμπορική / Λογαριασμός ή συνδρομή</string>
+<string name="track_search_group_free">Δωρεάν / Χωρίς σύνδεση</string>
+<string name="track_search_group_open">Ανοιχτές / Βάσεις δεδομένων καταλόγου</string>
+<string name="track_search_web">Αναζήτηση στο web</string>
 
 [values-es]
-<string name="fcast_volume">Volumen</string>
-<string name="settings_android_auto_layout">Vista de emisora de Android Auto</string>
+<string name="tab_player_cover">Portada</string>
+<string name="track_search_group_commercial">Comercial / Cuenta o suscripción</string>
+<string name="track_search_group_free">Gratis / Sin iniciar sesión</string>
+<string name="track_search_group_open">Abiertas / Bases de datos de catálogo</string>
+<string name="track_search_web">Búsqueda web</string>
 
 [values-et]
-<string name="fcast_volume">Helitugevus</string>
-<string name="settings_android_auto_layout">Android Auto jaamavaade</string>
+<string name="tab_player_cover">Kaanepilt</string>
+<string name="track_search_group_commercial">Kommerts / Konto või tellimus</string>
+<string name="track_search_group_free">Tasuta / Sisselogimiseta</string>
+<string name="track_search_group_open">Avatud / Kataloogi andmebaasid</string>
+<string name="track_search_web">Veebiotsing</string>
 
 [values-eu]
-<string name="fcast_volume">Bolumena</string>
-<string name="settings_android_auto_layout">Android Auto irrati-ikuspegia</string>
+<string name="tab_player_cover">Azala</string>
+<string name="track_search_group_commercial">Merkataritza / Kontua edo harpidetza</string>
+<string name="track_search_group_free">Doan / Saioa hasi gabe</string>
+<string name="track_search_group_open">Irekiko / Katalogo datu-baseak</string>
+<string name="track_search_web">Web-bilaketa</string>
 
 [values-fa]
-<string name="fcast_volume">میزان صدا</string>
-<string name="settings_android_auto_layout">نمای ایستگاه Android Auto</string>
+<string name="tab_player_cover">کاور</string>
+<string name="track_search_group_commercial">تجاری / حساب یا اشتراک</string>
+<string name="track_search_group_free">رایگان / بدون ورود</string>
+<string name="track_search_group_open">باز / پایگاه‌های داده فهرست</string>
+<string name="track_search_web">جستجوی وب</string>
 
 [values-fi]
-<string name="fcast_volume">Äänenvoimakkuus</string>
-<string name="settings_android_auto_layout">Android Auto -asemanäkymä</string>
+<string name="tab_player_cover">Kansi</string>
+<string name="track_search_group_commercial">Kaupallinen / Tili tai tilaus</string>
+<string name="track_search_group_free">Ilmainen / Ei kirjautumista</string>
+<string name="track_search_group_open">Avoimet / Luettelotietokannat</string>
+<string name="track_search_web">Verkkohaku</string>
 
 [values-fil]
-<string name="fcast_volume">Volume</string>
-<string name="settings_android_auto_layout">View ng istasyon ng Android Auto</string>
+<string name="tab_player_cover">Cover</string>
+<string name="track_search_group_commercial">Komersyal / Account o subscription</string>
+<string name="track_search_group_free">Libre / Walang login</string>
+<string name="track_search_group_open">Buksan / Catalog database</string>
+<string name="track_search_web">Paghahanap sa web</string>
 
 [values-fr]
-<string name="fcast_volume">Volume</string>
-<string name="settings_android_auto_layout">Vue de la station Android Auto</string>
+<string name="tab_player_cover">Pochette</string>
+<string name="track_search_group_commercial">Commercial / Compte ou abonnement</string>
+<string name="track_search_group_free">Gratuit / Sans connexion</string>
+<string name="track_search_group_open">Ouvertes / Bases de données catalogue</string>
+<string name="track_search_web">Recherche web</string>
 
 [values-ga]
-<string name="fcast_volume">Airde fuaime</string>
-<string name="settings_android_auto_layout">Amharc stáisiúin Android Auto</string>
+<string name="tab_player_cover">Clúdach</string>
+<string name="track_search_group_commercial">Tráchtálach / Cuntas nó síntiús</string>
+<string name="track_search_group_free">Saor / Gan logáil isteach</string>
+<string name="track_search_group_open">Oscailte / Bunachair shonraí catalóige</string>
+<string name="track_search_web">Cuardach gréasáin</string>
 
 [values-gl]
-<string name="fcast_volume">Volume</string>
-<string name="settings_android_auto_layout">Vista de emisora de Android Auto</string>
+<string name="tab_player_cover">Portada</string>
+<string name="track_search_group_commercial">Comercial / Conta ou subscrición</string>
+<string name="track_search_group_free">Gratuíto / Sen inicio de sesión</string>
+<string name="track_search_group_open">Abertas / Bases de datos de catálogo</string>
+<string name="track_search_web">Busca web</string>
 
 [values-gu]
-<string name="fcast_volume">વોલ્યુમ</string>
-<string name="settings_android_auto_layout">Android Auto સ્ટેશન વ્યૂ</string>
+<string name="tab_player_cover">કવર</string>
+<string name="track_search_group_commercial">વાણિજ્યિક / એકાઉન્ટ અથવા સબ્સ્ક્રિપ્શન</string>
+<string name="track_search_group_free">મફત / લૉગિન વગર</string>
+<string name="track_search_group_open">ખુલ્લા / કેટલોગ ડેટાબેઝ</string>
+<string name="track_search_web">વેબ શોધ</string>
 
 [values-ha]
-<string name="fcast_volume">Ƙarar sauti</string>
-<string name="settings_android_auto_layout">Duban tasha na Android Auto</string>
+<string name="tab_player_cover">Murfi</string>
+<string name="track_search_group_commercial">Kasuwanci / Asusu ko biyan kuɗi</string>
+<string name="track_search_group_free">Kyauta / Babu shiga</string>
+<string name="track_search_group_open">Buɗaɗɗu / Bayanan kundin bayanai</string>
+<string name="track_search_web">Binciken yanar gizo</string>
 
 [values-he]
-<string name="fcast_volume">עוצמת קול</string>
-<string name="settings_android_auto_layout">תצוגת תחנה ב-Android Auto</string>
+<string name="tab_player_cover">עטיפה</string>
+<string name="track_search_group_commercial">מסחרי / חשבון או מנוי</string>
+<string name="track_search_group_free">חינם / ללא התחברות</string>
+<string name="track_search_group_open">פתוחים / מסדי נתונים קטלוגיים</string>
+<string name="track_search_web">חיפוש ברשת</string>
 
 [values-hi]
-<string name="fcast_volume">वॉल्यूम</string>
-<string name="settings_android_auto_layout">Android Auto स्टेशन दृश्य</string>
+<string name="tab_player_cover">कवर</string>
+<string name="track_search_group_commercial">वाणिज्यिक / खाता या सदस्यता</string>
+<string name="track_search_group_free">निःशुल्क / लॉगिन के बिना</string>
+<string name="track_search_group_open">खुले / कैटलॉग डेटाबेस</string>
+<string name="track_search_web">वेब खोज</string>
 
 [values-hr]
-<string name="fcast_volume">Glasnoća</string>
-<string name="settings_android_auto_layout">Prikaz stanice za Android Auto</string>
+<string name="tab_player_cover">Omot</string>
+<string name="track_search_group_commercial">Komercijalno / Račun ili pretplata</string>
+<string name="track_search_group_free">Besplatno / Bez prijave</string>
+<string name="track_search_group_open">Otvorene / Kataloške baze podataka</string>
+<string name="track_search_web">Web pretraživanje</string>
 
 [values-hu]
-<string name="fcast_volume">Hangerő</string>
-<string name="settings_android_auto_layout">Android Auto állomásnézet</string>
+<string name="tab_player_cover">Borító</string>
+<string name="track_search_group_commercial">Kereskedelmi / Fiók vagy előfizetés</string>
+<string name="track_search_group_free">Ingyenes / Bejelentkezés nélkül</string>
+<string name="track_search_group_open">Nyílt / Katalógus-adatbázisok</string>
+<string name="track_search_web">Webes keresés</string>
 
 [values-hy]
-<string name="fcast_volume">Ձայնի բարձրությունը</string>
-<string name="settings_android_auto_layout">Android Auto կայանի տեսք</string>
+<string name="tab_player_cover">Շապիկ</string>
+<string name="track_search_group_commercial">Առևտրային / Հաշիվ կամ բաժանորդագրություն</string>
+<string name="track_search_group_free">Անվճար / Առանց մուտքի</string>
+<string name="track_search_group_open">Բաց / Կատալոգի տվյալների բազաներ</string>
+<string name="track_search_web">Վեբ որոնում</string>
 
 [values-id]
-<string name="fcast_volume">Volume</string>
-<string name="settings_android_auto_layout">Tampilan stasiun Android Auto</string>
+<string name="tab_player_cover">Sampul</string>
+<string name="track_search_group_commercial">Komersial / Akun atau langganan</string>
+<string name="track_search_group_free">Gratis / Tanpa login</string>
+<string name="track_search_group_open">Terbuka / Basis data katalog</string>
+<string name="track_search_web">Pencarian web</string>
 
 [values-ig]
-<string name="fcast_volume">Olu</string>
-<string name="settings_android_auto_layout">Nlele ọdụ Android Auto</string>
+<string name="tab_player_cover">Mkpuchi</string>
+<string name="track_search_group_commercial">Azụmahịa / Akaụntụ ma ọ bụ ndenye aha</string>
+<string name="track_search_group_free">N\'efu / Enweghị nbanye</string>
+<string name="track_search_group_open">Meghere emeghe / Katọlọgụ ọdụ data</string>
+<string name="track_search_web">Ọchụchọ webụ</string>
 
 [values-in]
-<string name="fcast_volume">Volume</string>
-<string name="settings_android_auto_layout">Tampilan stasiun Android Auto</string>
+<string name="tab_player_cover">Sampul</string>
+<string name="track_search_group_commercial">Komersial / Akun atau langganan</string>
+<string name="track_search_group_free">Gratis / Tanpa login</string>
+<string name="track_search_group_open">Terbuka / Basis data katalog</string>
+<string name="track_search_web">Pencarian web</string>
 
 [values-is]
-<string name="fcast_volume">Hljóðstyrkur</string>
-<string name="settings_android_auto_layout">Android Auto stöðvasýn</string>
+<string name="tab_player_cover">Umslag</string>
+<string name="track_search_group_commercial">Auglýsinga / Reikningur eða áskrift</string>
+<string name="track_search_group_free">Ókeypis / Engin innskráning</string>
+<string name="track_search_group_open">Opnir / Vörulista gagnagrunnar</string>
+<string name="track_search_web">Vefleit</string>
 
 [values-it]
-<string name="fcast_volume">Volume</string>
-<string name="settings_android_auto_layout">Visualizzazione stazione Android Auto</string>
+<string name="tab_player_cover">Copertina</string>
+<string name="track_search_group_commercial">Commerciale / Account o abbonamento</string>
+<string name="track_search_group_free">Gratuito / Nessun accesso</string>
+<string name="track_search_group_open">Aperte / Database catalogo</string>
+<string name="track_search_web">Ricerca web</string>
 
 [values-iw]
-<string name="fcast_volume">עוצמת קול</string>
-<string name="settings_android_auto_layout">תצוגת תחנה ב-Android Auto</string>
+<string name="tab_player_cover">עטיפה</string>
+<string name="track_search_group_commercial">מסחרי / חשבון או מנוי</string>
+<string name="track_search_group_free">חינם / ללא התחברות</string>
+<string name="track_search_group_open">פתוחים / מסדי נתונים קטלוגיים</string>
+<string name="track_search_web">חיפוש ברשת</string>
 
 [values-ja]
-<string name="fcast_volume">音量</string>
-<string name="settings_android_auto_layout">Android Auto 放送局ビュー</string>
+<string name="tab_player_cover">カバー</string>
+<string name="track_search_group_commercial">商用 / アカウントまたはサブスクリプション</string>
+<string name="track_search_group_free">無料 / ログイン不要</string>
+<string name="track_search_group_open">オープン / カタログデータベース</string>
+<string name="track_search_web">ウェブ検索</string>
 
 [values-ji]
-<string name="fcast_volume">הילכיקייט</string>
-<string name="settings_android_auto_layout">Android Auto סטאַנציע מיינונג</string>
+<string name="tab_player_cover">דעקל</string>
+<string name="track_search_group_commercial">געשעפטלעך / קאָנטע אָדער אַבאָנעמענט</string>
+<string name="track_search_group_free">פֿרײַ / אָן לאָגין</string>
+<string name="track_search_group_open">אָפֿענע / קאַטאַלאָג דאַטאַבאַסעס</string>
+<string name="track_search_web">וועב-זוכן</string>
 
 [values-ka]
-<string name="fcast_volume">ხმა</string>
-<string name="settings_android_auto_layout">Android Auto სადგურის ხედი</string>
+<string name="tab_player_cover">ყდა</string>
+<string name="track_search_group_commercial">კომერციული / ანგარიში ან გამოწერა</string>
+<string name="track_search_group_free">უფასო / შესვლის გარეშე</string>
+<string name="track_search_group_open">ღია / კატალოგის მონაცემთა ბაზები</string>
+<string name="track_search_web">ვებძიება</string>
 
 [values-kk]
-<string name="fcast_volume">Дыбыс</string>
-<string name="settings_android_auto_layout">Android Auto станциясының көрінісі</string>
+<string name="tab_player_cover">Мұқаба</string>
+<string name="track_search_group_commercial">Коммерциялық / Тіркелгі немесе жазылым</string>
+<string name="track_search_group_free">Тегін / Кірусіз</string>
+<string name="track_search_group_open">Ашық / Каталог дерекқорлары</string>
+<string name="track_search_web">Веб-іздеу</string>
 
 [values-km]
-<string name="fcast_volume">កម្រិតសំឡេង</string>
-<string name="settings_android_auto_layout">ទិដ្ឋភាពស្ថានីយ Android Auto</string>
+<string name="tab_player_cover">គម្រប</string>
+<string name="track_search_group_commercial">ពាណិជ្ជកម្ម / គណនី ឬការជាវ</string>
+<string name="track_search_group_free">ឥតគិតថ្លៃ / គ្មានការចូល</string>
+<string name="track_search_group_open">បើកចំហ / មូលដ្ឋានទិន្នន័យកាតាឡុក</string>
+<string name="track_search_web">ស្វែងរកលើបណ្តាញ</string>
 
 [values-kn]
-<string name="fcast_volume">ಧ್ವನಿ ಮಟ್ಟ</string>
-<string name="settings_android_auto_layout">Android Auto ನಿಲ್ದಾಣದ ನೋಟ</string>
+<string name="tab_player_cover">ಕವರ್</string>
+<string name="track_search_group_commercial">ವಾಣಿಜ್ಯ / ಖಾತೆ ಅಥವಾ ಚಂದಾದಾರಿಕೆ</string>
+<string name="track_search_group_free">ಉಚಿತ / ಲಾಗಿನ್ ಇಲ್ಲದೆ</string>
+<string name="track_search_group_open">ತೆರೆದ / ಕ್ಯಾಟಲಾಗ್ ಡೇಟಾಬೇಸ್‌ಗಳು</string>
+<string name="track_search_web">ವೆಬ್ ಹುಡುಕಾಟ</string>
 
 [values-ko]
-<string name="fcast_volume">볼륨</string>
-<string name="settings_android_auto_layout">Android Auto 방송국 보기</string>
+<string name="tab_player_cover">커버</string>
+<string name="track_search_group_commercial">상업용 / 계정 또는 구독</string>
+<string name="track_search_group_free">무료 / 로그인 불필요</string>
+<string name="track_search_group_open">개방형 / 카탈로그 데이터베이스</string>
+<string name="track_search_web">웹 검색</string>
 
 [values-ky]
-<string name="fcast_volume">Үн деңгээли</string>
-<string name="settings_android_auto_layout">Android Auto станциясынын көрүнүшү</string>
+<string name="tab_player_cover">Мукаба</string>
+<string name="track_search_group_commercial">Коммерциялык / Аккаунт же жазылуу</string>
+<string name="track_search_group_free">Акысыз / Кирүүсүз</string>
+<string name="track_search_group_open">Ачык / Каталог маалымат базалары</string>
+<string name="track_search_web">Веб издөө</string>
 
 [values-lo]
-<string name="fcast_volume">ລະດັບສຽງ</string>
-<string name="settings_android_auto_layout">ມຸມມອງສະຖານີ Android Auto</string>
+<string name="tab_player_cover">ປົກ</string>
+<string name="track_search_group_commercial">ການຄ້າ / ບັນຊີ ຫຼື ການສະໝັກໃຊ້</string>
+<string name="track_search_group_free">ຟຣີ / ບໍ່ຕ້ອງເຂົ້າສູ່ລະບົບ</string>
+<string name="track_search_group_open">ເປີດ / ຖານຂໍ້ມູນລາຍການ</string>
+<string name="track_search_web">ຄົ້ນຫາເວັບ</string>
 
 [values-lt]
-<string name="fcast_volume">Garsumas</string>
-<string name="settings_android_auto_layout">Android Auto stoties rodinys</string>
+<string name="tab_player_cover">Viršelis</string>
+<string name="track_search_group_commercial">Komercinė / Paskyra arba prenumerata</string>
+<string name="track_search_group_free">Nemokama / Be prisijungimo</string>
+<string name="track_search_group_open">Atviros / Katalogo duomenų bazės</string>
+<string name="track_search_web">Paieška internete</string>
 
 [values-lv]
-<string name="fcast_volume">Skaļums</string>
-<string name="settings_android_auto_layout">Android Auto stacijas skats</string>
+<string name="tab_player_cover">Vāks</string>
+<string name="track_search_group_commercial">Komerciāls / Konts vai abonements</string>
+<string name="track_search_group_free">Bezmaksas / Bez pieteikšanās</string>
+<string name="track_search_group_open">Atvērtas / Kataloga datubāzes</string>
+<string name="track_search_web">Tīmekļa meklēšana</string>
 
 [values-mk]
-<string name="fcast_volume">Јачина на звук</string>
-<string name="settings_android_auto_layout">Приказ на станица за Android Auto</string>
+<string name="tab_player_cover">Омот</string>
+<string name="track_search_group_commercial">Комерцијално / Сметка или претплата</string>
+<string name="track_search_group_free">Бесплатно / Без најава</string>
+<string name="track_search_group_open">Отворени / Каталог бази на податоци</string>
+<string name="track_search_web">Веб-пребарување</string>
 
 [values-ml]
-<string name="fcast_volume">ശബ്ദം</string>
-<string name="settings_android_auto_layout">Android Auto സ്റ്റേഷൻ കാഴ്ച</string>
+<string name="tab_player_cover">കവർ</string>
+<string name="track_search_group_commercial">വാണിജ്യം / അക്കൗണ്ട് അല്ലെങ്കിൽ സബ്സ്ക്രിപ്ഷൻ</string>
+<string name="track_search_group_free">സൗജന്യം / ലോഗിൻ ഇല്ലാതെ</string>
+<string name="track_search_group_open">തുറന്ന / കാറ്റലോഗ് ഡാറ്റാബേസുകൾ</string>
+<string name="track_search_web">വെബ് തിരയൽ</string>
 
 [values-mn]
-<string name="fcast_volume">Дууны түвшин</string>
-<string name="settings_android_auto_layout">Android Auto станцын харагдац</string>
+<string name="tab_player_cover">Хавтас</string>
+<string name="track_search_group_commercial">Арилжааны / Бүртгэл эсвэл захиалга</string>
+<string name="track_search_group_free">Үнэгүй / Нэвтрэлтгүй</string>
+<string name="track_search_group_open">Нээлттэй / Каталогийн мэдээллийн сан</string>
+<string name="track_search_web">Вэб хайлт</string>
 
 [values-mr]
-<string name="fcast_volume">आवाज</string>
-<string name="settings_android_auto_layout">Android Auto स्टेशन दृश्य</string>
+<string name="tab_player_cover">कव्हर</string>
+<string name="track_search_group_commercial">व्यावसायिक / खाते किंवा सदस्यता</string>
+<string name="track_search_group_free">मोफत / लॉगिनशिवाय</string>
+<string name="track_search_group_open">खुले / कॅटलॉग डेटाबेस</string>
+<string name="track_search_web">वेब शोध</string>
 
 [values-ms]
-<string name="fcast_volume">Kelantangan</string>
-<string name="settings_android_auto_layout">Paparan stesen Android Auto</string>
+<string name="tab_player_cover">Kulit</string>
+<string name="track_search_group_commercial">Komersial / Akaun atau langganan</string>
+<string name="track_search_group_free">Percuma / Tanpa log masuk</string>
+<string name="track_search_group_open">Terbuka / Pangkalan data katalog</string>
+<string name="track_search_web">Carian web</string>
 
 [values-mt]
-<string name="fcast_volume">Volum</string>
-<string name="settings_android_auto_layout">Dehra tal-istazzjon fuq Android Auto</string>
+<string name="tab_player_cover">Qoxra</string>
+<string name="track_search_group_commercial">Kummerċjali / Kont jew abbonament</string>
+<string name="track_search_group_free">B\'xejn / Mingħajr login</string>
+<string name="track_search_group_open">Miftuħa / Databases tal-katalgu</string>
+<string name="track_search_web">Tfittxija fuq il-web</string>
 
 [values-my]
-<string name="fcast_volume">အသံအတိုးအကျယ်</string>
-<string name="settings_android_auto_layout">Android Auto ဌာနမြင်ကွင်း</string>
+<string name="tab_player_cover">ကာဗာ</string>
+<string name="track_search_group_commercial">စီးပွားဖြစ် / အကောင့် သို့မဟုတ် စာရင်းသွင်းမှု</string>
+<string name="track_search_group_free">အခမဲ့ / ဝင်ရောက်ရန်မလို</string>
+<string name="track_search_group_open">ဖွင့်လှစ်ထားသော / ကက်တလောက်ဒေတာဘေ့စ်များ</string>
+<string name="track_search_web">ဝဘ်ရှာဖွေမှု</string>
 
 [values-nb]
-<string name="fcast_volume">Volum</string>
-<string name="settings_android_auto_layout">Android Auto-stasjonsvisning</string>
+<string name="tab_player_cover">Cover</string>
+<string name="track_search_group_commercial">Kommersiell / Konto eller abonnement</string>
+<string name="track_search_group_free">Gratis / Ingen pålogging</string>
+<string name="track_search_group_open">Åpne / Katalogdatabaser</string>
+<string name="track_search_web">Nettsøk</string>
 
 [values-ne]
-<string name="fcast_volume">भोल्युम</string>
-<string name="settings_android_auto_layout">Android Auto स्टेसन दृश्य</string>
+<string name="tab_player_cover">कभर</string>
+<string name="track_search_group_commercial">व्यावसायिक / खाता वा सदस्यता</string>
+<string name="track_search_group_free">निःशुल्क / लगइन बिना</string>
+<string name="track_search_group_open">खुला / क्याटलग डाटाबेसहरू</string>
+<string name="track_search_web">वेब खोज</string>
 
 [values-nl]
-<string name="fcast_volume">Volume</string>
-<string name="settings_android_auto_layout">Android Auto-zenderweergave</string>
+<string name="tab_player_cover">Hoes</string>
+<string name="track_search_group_commercial">Commercieel / Account of abonnement</string>
+<string name="track_search_group_free">Gratis / Geen login</string>
+<string name="track_search_group_open">Open / Catalogusdatabases</string>
+<string name="track_search_web">Zoeken op internet</string>
 
 [values-nn]
-<string name="fcast_volume">Volum</string>
-<string name="settings_android_auto_layout">Android Auto-stasjonsvising</string>
+<string name="tab_player_cover">Cover</string>
+<string name="track_search_group_commercial">Kommersiell / Konto eller abonnement</string>
+<string name="track_search_group_free">Gratis / Inga pålogging</string>
+<string name="track_search_group_open">Opne / Katalogdatabasar</string>
+<string name="track_search_web">Nettsøk</string>
 
 [values-or]
-<string name="fcast_volume">ଭଲ୍ୟୁମ୍</string>
-<string name="settings_android_auto_layout">Android Auto ଷ୍ଟେସନ୍ ଦୃଶ୍ୟ</string>
+<string name="tab_player_cover">କଭର୍</string>
+<string name="track_search_group_commercial">ବାଣିଜ୍ୟିକ / ଖାତା କିମ୍ବା ସଦସ୍ୟତା</string>
+<string name="track_search_group_free">ମାଗଣା / ଲଗଇନ୍ ବିନା</string>
+<string name="track_search_group_open">ଖୋଲା / କେଟେଲଗ୍ ଡାଟାବେସ୍</string>
+<string name="track_search_web">ୱେବ୍ ସନ୍ଧାନ</string>
 
 [values-pa]
-<string name="fcast_volume">ਵਾਲੀਅਮ</string>
-<string name="settings_android_auto_layout">Android Auto ਸਟੇਸ਼ਨ ਦ੍ਰਿਸ਼</string>
+<string name="tab_player_cover">ਕਵਰ</string>
+<string name="track_search_group_commercial">ਵਪਾਰਕ / ਖਾਤਾ ਜਾਂ ਗਾਹਕੀ</string>
+<string name="track_search_group_free">ਮੁਫ਼ਤ / ਲੌਗਇਨ ਤੋਂ ਬਿਨਾਂ</string>
+<string name="track_search_group_open">ਖੁੱਲ੍ਹੇ / ਕੈਟਾਲਾਗ ਡਾਟਾਬੇਸ</string>
+<string name="track_search_web">ਵੈੱਬ ਖੋਜ</string>
 
 [values-pl]
-<string name="fcast_volume">Głośność</string>
-<string name="settings_android_auto_layout">Widok stacji w Android Auto</string>
+<string name="tab_player_cover">Okładka</string>
+<string name="track_search_group_commercial">Komercyjne / Konto lub subskrypcja</string>
+<string name="track_search_group_free">Bezpłatnie / Bez logowania</string>
+<string name="track_search_group_open">Otwarte / Katalog baz danych</string>
+<string name="track_search_web">Wyszukiwanie w sieci</string>
 
 [values-ps]
-<string name="fcast_volume">غږ</string>
-<string name="settings_android_auto_layout">د Android Auto سټېشن لید</string>
+<string name="tab_player_cover">پوښ</string>
+<string name="track_search_group_commercial">سوداګریز / حساب یا ګډون</string>
+<string name="track_search_group_free">وړیا / بې ننوتلو</string>
+<string name="track_search_group_open">خلاص / د کتلاګ ډیټابیسونه</string>
+<string name="track_search_web">د ویب لټون</string>
 
 [values-pt]
-<string name="fcast_volume">Volume</string>
-<string name="settings_android_auto_layout">Vista da estação no Android Auto</string>
+<string name="tab_player_cover">Capa</string>
+<string name="track_search_group_commercial">Comercial / Conta ou subscrição</string>
+<string name="track_search_group_free">Gratuito / Sem início de sessão</string>
+<string name="track_search_group_open">Abertas / Bases de dados de catálogo</string>
+<string name="track_search_web">Pesquisa web</string>
 
 [values-pt-rBR]
-<string name="fcast_volume">Volume</string>
-<string name="settings_android_auto_layout">Visualização da estação no Android Auto</string>
+<string name="tab_player_cover">Capa</string>
+<string name="track_search_group_commercial">Comercial / Conta ou assinatura</string>
+<string name="track_search_group_free">Gratuito / Sem login</string>
+<string name="track_search_group_open">Abertas / Bases de dados de catálogo</string>
+<string name="track_search_web">Pesquisa web</string>
 
 [values-rm]
-<string name="fcast_volume">Volum</string>
-<string name="settings_android_auto_layout">Vista da l\'emettur per Android Auto</string>
+<string name="tab_player_cover">Cover</string>
+<string name="track_search_group_commercial">Cumercial / Conto u abunament</string>
+<string name="track_search_group_free">Gratuit / Senza s\'annunziar</string>
+<string name="track_search_group_open">Avieutas / Bancas da datas da catalog</string>
+<string name="track_search_web">Tschertga en il web</string>
 
 [values-ro]
-<string name="fcast_volume">Volum</string>
-<string name="settings_android_auto_layout">Vizualizare post Android Auto</string>
+<string name="tab_player_cover">Copertă</string>
+<string name="track_search_group_commercial">Comercial / Cont sau abonament</string>
+<string name="track_search_group_free">Gratuit / Fără autentificare</string>
+<string name="track_search_group_open">Deschise / Baze de date catalog</string>
+<string name="track_search_web">Căutare web</string>
 
 [values-ru]
-<string name="fcast_volume">Громкость</string>
-<string name="settings_android_auto_layout">Вид станции в Android Auto</string>
+<string name="tab_player_cover">Обложка</string>
+<string name="track_search_group_commercial">Коммерческий / Аккаунт или подписка</string>
+<string name="track_search_group_free">Бесплатно / Без входа</string>
+<string name="track_search_group_open">Открытые / Каталог баз данных</string>
+<string name="track_search_web">Веб-поиск</string>
 
 [values-si]
-<string name="fcast_volume">ශබ්ද මට්ටම</string>
-<string name="settings_android_auto_layout">Android Auto නාලිකා දර්ශනය</string>
+<string name="tab_player_cover">කවරය</string>
+<string name="track_search_group_commercial">වාණිජ / ගිණුම හෝ දායකත්වය</string>
+<string name="track_search_group_free">නොමිලේ / පිවිසුමකින් තොරව</string>
+<string name="track_search_group_open">විවෘත / නාමාවලි දත්ත සමුදා</string>
+<string name="track_search_web">වෙබ් සෙවුම</string>
 
 [values-sk]
-<string name="fcast_volume">Hlasitosť</string>
-<string name="settings_android_auto_layout">Zobrazenie stanice pre Android Auto</string>
+<string name="tab_player_cover">Obal</string>
+<string name="track_search_group_commercial">Komerčné / Účet alebo predplatné</string>
+<string name="track_search_group_free">Zadarmo / Bez prihlásenia</string>
+<string name="track_search_group_open">Otvorené / Katalógové databázy</string>
+<string name="track_search_web">Vyhľadávanie na webe</string>
 
 [values-sl]
-<string name="fcast_volume">Glasnost</string>
-<string name="settings_android_auto_layout">Pogled postaje za Android Auto</string>
+<string name="tab_player_cover">Naslovnica</string>
+<string name="track_search_group_commercial">Komercialno / Račun ali naročnina</string>
+<string name="track_search_group_free">Brezplačno / Brez prijave</string>
+<string name="track_search_group_open">Odprte / Kataloške baze podatkov</string>
+<string name="track_search_web">Spletno iskanje</string>
 
 [values-sq]
-<string name="fcast_volume">Volumi</string>
-<string name="settings_android_auto_layout">Pamja e stacionit në Android Auto</string>
+<string name="tab_player_cover">Kopertina</string>
+<string name="track_search_group_commercial">Komerciale / Llogari ose abonim</string>
+<string name="track_search_group_free">Falas / Pa hyrje</string>
+<string name="track_search_group_open">Të hapura / Bazat e të dhënave të katalogut</string>
+<string name="track_search_web">Kërkim në ueb</string>
 
 [values-sr]
-<string name="fcast_volume">Јачина звука</string>
-<string name="settings_android_auto_layout">Приказ станице за Android Auto</string>
+<string name="tab_player_cover">Омот</string>
+<string name="track_search_group_commercial">Комерцијално / Налог или претплата</string>
+<string name="track_search_group_free">Бесплатно / Без пријаве</string>
+<string name="track_search_group_open">Отворене / Каталошке базе података</string>
+<string name="track_search_web">Веб претрага</string>
 
 [values-sv]
-<string name="fcast_volume">Volym</string>
-<string name="settings_android_auto_layout">Android Auto-stationsvy</string>
+<string name="tab_player_cover">Omslag</string>
+<string name="track_search_group_commercial">Kommersiell / Konto eller prenumeration</string>
+<string name="track_search_group_free">Gratis / Ingen inloggning</string>
+<string name="track_search_group_open">Öppna / Katalogdatabaser</string>
+<string name="track_search_web">Webbsökning</string>
 
 [values-sw]
-<string name="fcast_volume">Sauti</string>
-<string name="settings_android_auto_layout">Mwonekano wa kituo cha Android Auto</string>
+<string name="tab_player_cover">Jalada</string>
+<string name="track_search_group_commercial">Kibiashara / Akaunti au usajili</string>
+<string name="track_search_group_free">Bure / Bila kuingia</string>
+<string name="track_search_group_open">Wazi / Hifadhidata za katalogi</string>
+<string name="track_search_web">Utafutaji wa wavuti</string>
 
 [values-ta]
-<string name="fcast_volume">ஒலி அளவு</string>
-<string name="settings_android_auto_layout">Android Auto நிலையக் காட்சி</string>
+<string name="tab_player_cover">அட்டை</string>
+<string name="track_search_group_commercial">வணிகம் / கணக்கு அல்லது சந்தா</string>
+<string name="track_search_group_free">இலவசம் / உள்நுழைவு இன்றி</string>
+<string name="track_search_group_open">திறந்த / பட்டியல் தரவுத்தளங்கள்</string>
+<string name="track_search_web">இணையத் தேடல்</string>
 
 [values-te]
-<string name="fcast_volume">వాల్యూమ్</string>
-<string name="settings_android_auto_layout">Android Auto స్టేషన్ వీక్షణ</string>
+<string name="tab_player_cover">కవర్</string>
+<string name="track_search_group_commercial">వాణిజ్య / ఖాతా లేదా సభ్యత్వం</string>
+<string name="track_search_group_free">ఉచితం / లాగిన్ లేకుండా</string>
+<string name="track_search_group_open">తెరిచిన / కేటలాగ్ డేటాబేస్‌లు</string>
+<string name="track_search_web">వెబ్ శోధన</string>
 
 [values-th]
-<string name="fcast_volume">ระดับเสียง</string>
-<string name="settings_android_auto_layout">มุมมองสถานี Android Auto</string>
+<string name="tab_player_cover">ปก</string>
+<string name="track_search_group_commercial">เชิงพาณิชย์ / บัญชีหรือการสมัครสมาชิก</string>
+<string name="track_search_group_free">ฟรี / ไม่ต้องเข้าสู่ระบบ</string>
+<string name="track_search_group_open">เปิด / ฐานข้อมูลแค็ตตาล็อก</string>
+<string name="track_search_web">ค้นหาเว็บ</string>
 
 [values-tr]
-<string name="fcast_volume">Ses seviyesi</string>
-<string name="settings_android_auto_layout">Android Auto istasyon görünümü</string>
+<string name="tab_player_cover">Kapak</string>
+<string name="track_search_group_commercial">Ticari / Hesap veya abonelik</string>
+<string name="track_search_group_free">Ücretsiz / Girişsiz</string>
+<string name="track_search_group_open">Açık / Katalog veritabanları</string>
+<string name="track_search_web">Web araması</string>
 
 [values-uk]
-<string name="fcast_volume">Гучність</string>
-<string name="settings_android_auto_layout">Вигляд станції в Android Auto</string>
+<string name="tab_player_cover">Обкладинка</string>
+<string name="track_search_group_commercial">Комерційний / Обліковий запис або підписка</string>
+<string name="track_search_group_free">Безкоштовно / Без входу</string>
+<string name="track_search_group_open">Відкриті / Каталог баз даних</string>
+<string name="track_search_web">Вебпошук</string>
 
 [values-ur]
-<string name="fcast_volume">والیوم</string>
-<string name="settings_android_auto_layout">Android Auto اسٹیشن منظر</string>
+<string name="tab_player_cover">کور</string>
+<string name="track_search_group_commercial">تجارتی / اکاؤنٹ یا سبسکرپشن</string>
+<string name="track_search_group_free">مفت / لاگ ان کے بغیر</string>
+<string name="track_search_group_open">کھلے / کیٹلاگ ڈیٹا بیسز</string>
+<string name="track_search_web">ویب تلاش</string>
 
 [values-uz]
-<string name="fcast_volume">Ovoz balandligi</string>
-<string name="settings_android_auto_layout">Android Auto stansiya ko‘rinishi</string>
+<string name="tab_player_cover">Muqova</string>
+<string name="track_search_group_commercial">Tijoriy / Hisob yoki obuna</string>
+<string name="track_search_group_free">Bepul / Kirishsiz</string>
+<string name="track_search_group_open">Ochiq / Katalog ma\'lumotlar bazalari</string>
+<string name="track_search_web">Veb-qidiruv</string>
 
 [values-vi]
-<string name="fcast_volume">Âm lượng</string>
-<string name="settings_android_auto_layout">Chế độ xem đài Android Auto</string>
+<string name="tab_player_cover">Bìa</string>
+<string name="track_search_group_commercial">Thương mại / Tài khoản hoặc đăng ký</string>
+<string name="track_search_group_free">Miễn phí / Không cần đăng nhập</string>
+<string name="track_search_group_open">Mở / Cơ sở dữ liệu danh mục</string>
+<string name="track_search_web">Tìm kiếm web</string>
 
 [values-xh]
-<string name="fcast_volume">Ivolumu</string>
-<string name="settings_android_auto_layout">Imboniselo yesitishi ye-Android Auto</string>
+<string name="tab_player_cover">Ikhava</string>
+<string name="track_search_group_commercial">Ezorhwebo / I-akhawunti okanye umrhumo</string>
+<string name="track_search_group_free">Simahla / Akukho kungena</string>
+<string name="track_search_group_open">Vulekileyo / Iikhathalogu zogcino-lwazi</string>
+<string name="track_search_web">Uphendlo lwewebhu</string>
 
 [values-yi]
-<string name="fcast_volume">הילכיקייט</string>
-<string name="settings_android_auto_layout">Android Auto סטאַנציע מיינונג</string>
+<string name="tab_player_cover">דעקל</string>
+<string name="track_search_group_commercial">געשעפטלעך / קאָנטע אָדער אַבאָנעמענט</string>
+<string name="track_search_group_free">פֿרײַ / אָן לאָגין</string>
+<string name="track_search_group_open">אָפֿענע / קאַטאַלאָג דאַטאַבאַסעס</string>
+<string name="track_search_web">וועב-זוכן</string>
 
 [values-yo]
-<string name="fcast_volume">Ìwọ̀n ohùn</string>
-<string name="settings_android_auto_layout">Ìwò ibùdó Android Auto</string>
+<string name="tab_player_cover">Ideri</string>
+<string name="track_search_group_commercial">Iṣowo / Àkọọlẹ tàbí ìforúkọsílẹ̀</string>
+<string name="track_search_group_free">Ọ̀fẹ́ / Láìsí iwọlé</string>
+<string name="track_search_group_open">Ṣíṣí / Àwọn ibi ìpamọ́ dátà àkójọ</string>
+<string name="track_search_web">Ìwádìí wẹ́ẹ̀bù</string>
 
 [values-zh-rCN]
-<string name="fcast_volume">音量</string>
-<string name="settings_android_auto_layout">Android Auto 电台视图</string>
+<string name="tab_player_cover">封面</string>
+<string name="track_search_group_commercial">商业 / 账户或订阅</string>
+<string name="track_search_group_free">免费 / 无需登录</string>
+<string name="track_search_group_open">开放 / 目录数据库</string>
+<string name="track_search_web">网页搜索</string>
 
 [values-zh-rHK]
-<string name="fcast_volume">音量</string>
-<string name="settings_android_auto_layout">Android Auto 電台視圖</string>
+<string name="tab_player_cover">封面</string>
+<string name="track_search_group_commercial">商業 / 帳戶或訂閱</string>
+<string name="track_search_group_free">免費 / 無需登入</string>
+<string name="track_search_group_open">開放 / 目錄資料庫</string>
+<string name="track_search_web">網頁搜尋</string>
 
 [values-zh-rTW]
-<string name="fcast_volume">音量</string>
-<string name="settings_android_auto_layout">Android Auto 電台視圖</string>
+<string name="tab_player_cover">封面</string>
+<string name="track_search_group_commercial">商業 / 帳戶或訂閱</string>
+<string name="track_search_group_free">免費 / 無需登入</string>
+<string name="track_search_group_open">開放 / 目錄資料庫</string>
+<string name="track_search_web">網頁搜尋</string>
 
 [values-zu]
-<string name="fcast_volume">Ivolumu</string>
-<string name="settings_android_auto_layout">Ukubukwa kwesiteshi kwe-Android Auto</string>
+<string name="tab_player_cover">Ikhava</string>
+<string name="track_search_group_commercial">Ezohwebo / I-akhawunti noma ukubhalisa</string>
+<string name="track_search_group_free">Mahhala / Ngaphandle kokungena</string>
+<string name="track_search_group_open">Vulekile / Izizinda zedatha zekhathalogi</string>
+<string name="track_search_web">Usesho lwewebhu</string>
 """
 
 root_dir = "C:/Users/bou/StudioProjects/AMARadio/app/src/main/res"

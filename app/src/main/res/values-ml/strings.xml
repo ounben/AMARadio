@@ -502,4 +502,9 @@
     <string name="station_gain_desc">ഈ സ്റ്റേഷന്റെ ശബ്ദം ക്രമീകരിക്കുക (ഓട്ടോ നോർമലൈസേഷനൊപ്പമോ അല്ലാതെയോ പ്രവർത്തിക്കുന്നു)</string>
     <string name="fcast_volume">ശബ്ദം</string>
     <string name="settings_android_auto_layout">Android Auto സ്റ്റേഷൻ കാഴ്ച</string>
+    <string name="tab_player_cover">കവർ</string>
+    <string name="track_search_group_commercial">വാണിജ്യം / അക്കൗണ്ട് അല്ലെങ്കിൽ സബ്സ്ക്രിപ്ഷൻ</string>
+    <string name="track_search_group_free">സൗജന്യം / ലോഗിൻ ഇല്ലാതെ</string>
+    <string name="track_search_group_open">തുറന്ന / കാറ്റലോഗ് ഡാറ്റാബേസുകൾ</string>
+    <string name="track_search_web">വെബ് തിരയൽ</string>
 </resources>

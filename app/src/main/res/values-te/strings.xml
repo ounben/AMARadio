@@ -502,4 +502,9 @@
     <string name="station_gain_desc">ఈ స్టేషన్ కోసం శబ్దాన్ని సర్దుబాటు చేయి (ఆటో నార్మలైజేషన్‌తో లేదా లేకుండా పని చేస్తుంది)</string>
     <string name="fcast_volume">వాల్యూమ్</string>
     <string name="settings_android_auto_layout">Android Auto స్టేషన్ వీక్షణ</string>
+    <string name="tab_player_cover">కవర్</string>
+    <string name="track_search_group_commercial">వాణిజ్య / ఖాతా లేదా సభ్యత్వం</string>
+    <string name="track_search_group_free">ఉచితం / లాగిన్ లేకుండా</string>
+    <string name="track_search_group_open">తెరిచిన / కేటలాగ్ డేటాబేస్‌లు</string>
+    <string name="track_search_web">వెబ్ శోధన</string>
 </resources>

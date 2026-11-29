@@ -502,4 +502,9 @@
     <string name="station_gain_desc">ဤဌာနအတွက် အသံအတိုးအကျယ်ကို ချိန်ညှိပါ (အလိုအလျောက်ညှိနှိုင်းမှု ရှိသည်ဖြစ်စေ မရှိသည်ဖြစ်စေ အလုပ်လုပ်သည်)</string>
     <string name="fcast_volume">အသံအတိုးအကျယ်</string>
     <string name="settings_android_auto_layout">Android Auto ဌာနမြင်ကွင်း</string>
+    <string name="tab_player_cover">ကာဗာ</string>
+    <string name="track_search_group_commercial">စီးပွားဖြစ် / အကောင့် သို့မဟုတ် စာရင်းသွင်းမှု</string>
+    <string name="track_search_group_free">အခမဲ့ / ဝင်ရောက်ရန်မလို</string>
+    <string name="track_search_group_open">ဖွင့်လှစ်ထားသော / ကက်တလောက်ဒေတာဘေ့စ်များ</string>
+    <string name="track_search_web">ဝဘ်ရှာဖွေမှု</string>
 </resources>

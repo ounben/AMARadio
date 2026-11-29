@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Upravit hlasitost pro tuto stanici (funguje s automatickou normalizací i bez ní)</string>
     <string name="fcast_volume">Hlasitost</string>
     <string name="settings_android_auto_layout">Zobrazení stanice pro Android Auto</string>
+    <string name="tab_player_cover">Obal</string>
+    <string name="track_search_group_commercial">Komerční / Účet nebo předplatné</string>
+    <string name="track_search_group_free">Zdarma / Bez přihlášení</string>
+    <string name="track_search_group_open">Otevřené / Katalogové databáze</string>
+    <string name="track_search_web">Vyhledávání na webu</string>
 </resources>

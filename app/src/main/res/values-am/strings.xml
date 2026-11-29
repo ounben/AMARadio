@@ -503,4 +503,9 @@
     <string name="station_gain_desc">ለዚህ ጣቢያ ድምጽን ያስተካክሉ (ከራስ-ሰር ማመጣጠን ጋር ወይም ያለሱ ይሰራል)</string>
     <string name="fcast_volume">ድምጽ</string>
     <string name="settings_android_auto_layout">የAndroid Auto ጣቢያ እይታ</string>
+    <string name="tab_player_cover">ሽፋን</string>
+    <string name="track_search_group_commercial">የንግድ / መለያ ወይም የደንበኝነት ምዝገባ</string>
+    <string name="track_search_group_free">ነጻ / ያለ መግቢያ</string>
+    <string name="track_search_group_open">ክፍት / የካታሎግ ዳታቤዞች</string>
+    <string name="track_search_web">የድር ፍለጋ</string>
 </resources>

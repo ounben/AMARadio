@@ -502,4 +502,9 @@
     <string name="station_gain_desc">اس اسٹیشن کے لیے آواز کی سطح ایڈجسٹ کریں (آٹو نارملائزیشن کے ساتھ یا اس کے بغیر کام کرتا ہے)</string>
     <string name="fcast_volume">والیوم</string>
     <string name="settings_android_auto_layout">Android Auto اسٹیشن منظر</string>
+    <string name="tab_player_cover">کور</string>
+    <string name="track_search_group_commercial">تجارتی / اکاؤنٹ یا سبسکرپشن</string>
+    <string name="track_search_group_free">مفت / لاگ ان کے بغیر</string>
+    <string name="track_search_group_open">کھلے / کیٹلاگ ڈیٹا بیسز</string>
+    <string name="track_search_web">ویب تلاش</string>
 </resources>

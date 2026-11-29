@@ -504,4 +504,9 @@
     <string name="station_gain_desc">Ṣàtúnṣe ìwọ̀n ohùn fún ibùdó yìí (ń ṣiṣẹ́ pẹ̀lú tàbí láìsí ìdọ́gba aládàáṣe)</string>
     <string name="fcast_volume">Ìwọ̀n ohùn</string>
     <string name="settings_android_auto_layout">Ìwò ibùdó Android Auto</string>
+    <string name="tab_player_cover">Ideri</string>
+    <string name="track_search_group_commercial">Iṣowo / Àkọọlẹ tàbí ìforúkọsílẹ̀</string>
+    <string name="track_search_group_free">Ọ̀fẹ́ / Láìsí iwọlé</string>
+    <string name="track_search_group_open">Ṣíṣí / Àwọn ibi ìpamọ́ dátà àkójọ</string>
+    <string name="track_search_web">Ìwádìí wẹ́ẹ̀bù</string>
 </resources>

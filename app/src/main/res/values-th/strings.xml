@@ -502,4 +502,9 @@
     <string name="station_gain_desc">ปรับความดังสำหรับสถานีนี้ (ใช้งานได้ทั้งแบบเปิดและปิดการปรับระดับเสียงอัตโนมัติ)</string>
     <string name="fcast_volume">ระดับเสียง</string>
     <string name="settings_android_auto_layout">มุมมองสถานี Android Auto</string>
+    <string name="tab_player_cover">ปก</string>
+    <string name="track_search_group_commercial">เชิงพาณิชย์ / บัญชีหรือการสมัครสมาชิก</string>
+    <string name="track_search_group_free">ฟรี / ไม่ต้องเข้าสู่ระบบ</string>
+    <string name="track_search_group_open">เปิด / ฐานข้อมูลแค็ตตาล็อก</string>
+    <string name="track_search_web">ค้นหาเว็บ</string>
 </resources>

@@ -503,4 +503,9 @@
     <string name="station_gain_desc">Bu stansiya üçün səs səviyyəsini tənzimlə (avtomatik normallaşdırma ilə və ya olmadan işləyir)</string>
     <string name="fcast_volume">Səs səviyyəsi</string>
     <string name="settings_android_auto_layout">Android Auto stansiya görünüşü</string>
+    <string name="tab_player_cover">Üzlük</string>
+    <string name="track_search_group_commercial">Kommersiya / Hesab və ya abunəlik</string>
+    <string name="track_search_group_free">Pulsuz / Girişsiz</string>
+    <string name="track_search_group_open">Açıq / Kataloq verilənlər bazaları</string>
+    <string name="track_search_web">Veb axtarışı</string>
 </resources>

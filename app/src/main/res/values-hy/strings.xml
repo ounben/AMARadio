@@ -502,4 +502,9 @@
     <string name="station_gain_desc">Կարգավորել ձայնի բարձրությունը այս կայանի համար (աշխատում է ավտոմատ նորմալացմամբ կամ առանց դրա)</string>
     <string name="fcast_volume">Ձայնի բարձրությունը</string>
     <string name="settings_android_auto_layout">Android Auto կայանի տեսք</string>
+    <string name="tab_player_cover">Շապիկ</string>
+    <string name="track_search_group_commercial">Առևտրային / Հաշիվ կամ բաժանորդագրություն</string>
+    <string name="track_search_group_free">Անվճար / Առանց մուտքի</string>
+    <string name="track_search_group_open">Բաց / Կատալոգի տվյալների բազաներ</string>
+    <string name="track_search_web">Վեբ որոնում</string>
 </resources>

@@ -502,4 +502,9 @@
     <string name="station_gain_desc">यस स्टेसनका लागि ध्वनि स्तर मिलाउनुहोस् (स्वचालित सामान्यीकरण सहित वा बिना काम गर्छ)</string>
     <string name="fcast_volume">भोल्युम</string>
     <string name="settings_android_auto_layout">Android Auto स्टेसन दृश्य</string>
+    <string name="tab_player_cover">कभर</string>
+    <string name="track_search_group_commercial">व्यावसायिक / खाता वा सदस्यता</string>
+    <string name="track_search_group_free">निःशुल्क / लगइन बिना</string>
+    <string name="track_search_group_open">खुला / क्याटलग डाटाबेसहरू</string>
+    <string name="track_search_web">वेब खोज</string>
 </resources>

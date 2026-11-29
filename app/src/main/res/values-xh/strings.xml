@@ -504,4 +504,9 @@
     <string name="station_gain_desc">Lungisa isandi sesi sitishi (sisebenza nokuba ulungelelwaniso oluzenzekelayo luvuliwe okanye lucinyiwe)</string>
     <string name="fcast_volume">Ivolumu</string>
     <string name="settings_android_auto_layout">Imboniselo yesitishi ye-Android Auto</string>
+    <string name="tab_player_cover">Ikhava</string>
+    <string name="track_search_group_commercial">Ezorhwebo / I-akhawunti okanye umrhumo</string>
+    <string name="track_search_group_free">Simahla / Akukho kungena</string>
+    <string name="track_search_group_open">Vulekileyo / Iikhathalogu zogcino-lwazi</string>
+    <string name="track_search_web">Uphendlo lwewebhu</string>
 </resources>
