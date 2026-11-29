@@ -1,12 +1,14 @@
 package com.ounben.amaradio.cast
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
-import android.content.Context
 import android.util.Log
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
+import androidx.fragment.app.FragmentManager
 import androidx.media3.cast.CastPlayer
 import androidx.mediarouter.app.MediaRouteChooserDialogFragment
 import androidx.mediarouter.media.MediaRouter
@@ -23,9 +25,9 @@ class LiveCastMediaItemConverter : androidx.media3.cast.MediaItemConverter {
         val uri = mediaItem.localConfiguration?.uri?.toString() ?: ""
 
         val stationTitle = mediaItem.mediaMetadata.title?.toString()
-            .takeIf { !it.isNullOrEmpty() } 
+            .takeIf { !it.isNullOrEmpty() }
             ?: mediaItem.mediaMetadata.station?.toString()
-            .takeIf { !it.isNullOrEmpty() } 
+                .takeIf { !it.isNullOrEmpty() }
             ?: "AMARadio Live"
 
         val castMetadata = com.google.android.gms.cast.MediaMetadata(
@@ -53,19 +55,28 @@ class LiveCastMediaItemConverter : androidx.media3.cast.MediaItemConverter {
 
         try {
             val rawQueueJson = queueItem.toJson().toString()
-            Log.d("ama_cast_castmanager", "RAW MediaQueueItem JSON: $rawQueueJson")
+            Log.d(TAG, "RAW MediaQueueItem JSON: $rawQueueJson")
         } catch (e: Exception) {
-            Log.e("ama_cast_castmanager", "Failed to print raw JSON", e)
+            Log.e(TAG, "Failed to print raw JSON", e)
         }
 
         return queueItem
     }
 
     override fun toMediaItem(mediaQueueItem: com.google.android.gms.cast.MediaQueueItem): androidx.media3.common.MediaItem {
-        val uriString = mediaQueueItem.media?.contentId ?: ""
+        val uriString = try {
+            mediaQueueItem.media?.contentId ?: ""
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to read MediaQueueItem contentId", e)
+            ""
+        }
         return androidx.media3.common.MediaItem.Builder()
             .setUri(uriString)
             .build()
+    }
+
+    companion object {
+        private const val TAG = "ama_cast_castmanager"
     }
 }
 
@@ -74,7 +85,7 @@ class CastManager private constructor(context: Context) {
     private val appContext = context.applicationContext
     private val executor = Executors.newSingleThreadExecutor()
     @Volatile private var initializing = false
-    
+
     private var _castPlayer: CastPlayer? = null
     val castPlayer: CastPlayer? get() = _castPlayer
 
@@ -85,11 +96,22 @@ class CastManager private constructor(context: Context) {
     private var castContext: CastContext? = null
 
     val remoteMediaClient: com.google.android.gms.cast.framework.media.RemoteMediaClient?
-        get() = castContext?.sessionManager?.currentCastSession?.remoteMediaClient
+        get() = try {
+            castContext?.sessionManager?.currentCastSession?.remoteMediaClient
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to read remoteMediaClient", e)
+            null
+        }
 
     @Volatile
     private var currentSessionId: String? = null
-    val activeSessionId: String? get() = currentSessionId ?: castContext?.sessionManager?.currentCastSession?.sessionId
+    val activeSessionId: String?
+        get() = currentSessionId ?: try {
+            castContext?.sessionManager?.currentCastSession?.sessionId
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to read activeSessionId", e)
+            null
+        }
 
     @Volatile
     private var discoveryMulticastLock: android.net.wifi.WifiManager.MulticastLock? = null
@@ -105,11 +127,11 @@ class CastManager private constructor(context: Context) {
                 }
                 if (discoveryMulticastLock?.isHeld == false) {
                     discoveryMulticastLock?.acquire()
-                    Log.d("ama_cast_castmanager", "Discovery MulticastLock acquired")
+                    Log.d(TAG, "Discovery MulticastLock acquired")
                 }
             }
         } catch (e: Exception) {
-            Log.e("ama_cast_castmanager", "Failed to acquire discovery MulticastLock", e)
+            Log.e(TAG, "Failed to acquire discovery MulticastLock", e)
         }
     }
 
@@ -117,104 +139,149 @@ class CastManager private constructor(context: Context) {
         try {
             if (discoveryMulticastLock?.isHeld == true) {
                 discoveryMulticastLock?.release()
-                Log.d("ama_cast_castmanager", "Discovery MulticastLock released")
+                Log.d(TAG, "Discovery MulticastLock released")
             }
         } catch (e: Exception) {
-            Log.e("ama_cast_castmanager", "Failed to release discovery MulticastLock", e)
+            Log.e(TAG, "Failed to release discovery MulticastLock", e)
         }
     }
 
     private val sessionManagerListener = object : SessionManagerListener<CastSession> {
         override fun onSessionStarting(session: CastSession) {}
+
         override fun onSessionStarted(session: CastSession, sessionId: String) {
-            Log.d("ama_cast_castmanager", "Cast session started: $sessionId")
-            currentSessionId = sessionId
-            _isCasting.value = true
-            releaseDiscoveryLock()
-        }
-        override fun onSessionStartFailed(session: CastSession, error: Int) {
-            currentSessionId = null
-            _isCasting.value = false
-            releaseDiscoveryLock()
-        }
-        override fun onSessionEnding(session: CastSession) {}
-        override fun onSessionEnded(session: CastSession, error: Int) {
-            Log.d("ama_cast_castmanager", "Cast session ended")
-            currentSessionId = null
-            _isCasting.value = false
-            releaseDiscoveryLock()
             try {
-                _castPlayer?.stop()
+                Log.d(TAG, "Cast session started: $sessionId")
+                currentSessionId = sessionId
+                _isCasting.value = true
+                releaseDiscoveryLock()
             } catch (e: Exception) {
-                Log.e("ama_cast_castmanager", "Error stopping CastPlayer on session ended", e)
+                Log.e(TAG, "Error in onSessionStarted", e)
             }
         }
+
+        override fun onSessionStartFailed(session: CastSession, error: Int) {
+            try {
+                currentSessionId = null
+                _isCasting.value = false
+                releaseDiscoveryLock()
+            } catch (e: Exception) {
+                Log.e(TAG, "Error in onSessionStartFailed", e)
+            }
+        }
+
+        override fun onSessionEnding(session: CastSession) {}
+
+        override fun onSessionEnded(session: CastSession, error: Int) {
+            try {
+                Log.d(TAG, "Cast session ended")
+                currentSessionId = null
+                _isCasting.value = false
+                releaseDiscoveryLock()
+                try {
+                    _castPlayer?.stop()
+                } catch (e: Exception) {
+                    Log.e(TAG, "Error stopping CastPlayer on session ended", e)
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Error in onSessionEnded", e)
+            }
+        }
+
         override fun onSessionResuming(session: CastSession, sessionId: String) {}
+
         override fun onSessionResumed(session: CastSession, wasSuspended: Boolean) {
-            val sessionId = session.sessionId
-            Log.d("ama_cast_castmanager", "Cast session resumed: $sessionId")
-            currentSessionId = sessionId
-            _isCasting.value = true
+            try {
+                val sessionId = session.sessionId
+                Log.d(TAG, "Cast session resumed: $sessionId")
+                currentSessionId = sessionId
+                _isCasting.value = true
+            } catch (e: Exception) {
+                Log.e(TAG, "Error in onSessionResumed", e)
+            }
         }
+
         override fun onSessionResumeFailed(session: CastSession, error: Int) {
-            currentSessionId = null
-            _isCasting.value = false
+            try {
+                currentSessionId = null
+                _isCasting.value = false
+            } catch (e: Exception) {
+                Log.e(TAG, "Error in onSessionResumeFailed", e)
+            }
         }
+
         override fun onSessionSuspended(session: CastSession, reason: Int) {
-            _isCasting.value = false
+            try {
+                _isCasting.value = false
+            } catch (e: Exception) {
+                Log.e(TAG, "Error in onSessionSuspended", e)
+            }
         }
     }
 
     fun ensureInitializedAsync(context: Context, onInitialized: ((CastContext) -> Unit)? = null) {
-        if (Build.VERSION.SDK_INT >= 37 &&
-            ContextCompat.checkSelfPermission(appContext, Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED) {
-            Log.d("ama_cast_castmanager", "Cast initialization deferred until local network access is granted")
-            return
-        }
-        val existingContext = castContext
-        if (existingContext != null) {
-            onInitialized?.invoke(existingContext)
-            return
-        }
-
-        if (initializing) return
-        initializing = true
-        val mainExecutor = ContextCompat.getMainExecutor(context)
-        CastContext.getSharedInstance(context, executor)
-            .addOnSuccessListener(mainExecutor) { contextInstance ->
-                initializing = false
+        try {
+            if (Build.VERSION.SDK_INT >= 37 &&
+                ContextCompat.checkSelfPermission(appContext, Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED
+            ) {
+                Log.d(TAG, "Cast initialization deferred until local network access is granted")
+                return
+            }
+            val existingContext = castContext
+            if (existingContext != null) {
                 try {
-                    castContext = contextInstance
-                    _castPlayer = CastPlayer(contextInstance, LiveCastMediaItemConverter())
-                    contextInstance.sessionManager.addSessionManagerListener(sessionManagerListener, CastSession::class.java)
-                    _isCasting.value = contextInstance.sessionManager.currentCastSession?.isConnected == true
-                    onInitialized?.invoke(contextInstance)
+                    onInitialized?.invoke(existingContext)
                 } catch (e: Exception) {
-                    Log.e("ama_cast_castmanager", "Failed to setup CastPlayer after sharedInstance success", e)
+                    Log.e(TAG, "Error in onInitialized callback", e)
                 }
+                return
             }
-            .addOnFailureListener(mainExecutor) { e ->
-                initializing = false
-                Log.e("ama_cast_castmanager", "Failed to initialize CastContext asynchronously", e)
-            }
+
+            if (initializing) return
+            initializing = true
+            val mainExecutor = ContextCompat.getMainExecutor(context)
+            CastContext.getSharedInstance(context, executor)
+                .addOnSuccessListener(mainExecutor) { contextInstance ->
+                    initializing = false
+                    try {
+                        castContext = contextInstance
+                        _castPlayer = CastPlayer(contextInstance, LiveCastMediaItemConverter())
+                        contextInstance.sessionManager.addSessionManagerListener(
+                            sessionManagerListener,
+                            CastSession::class.java
+                        )
+                        _isCasting.value = contextInstance.sessionManager.currentCastSession?.isConnected == true
+                        onInitialized?.invoke(contextInstance)
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Failed to setup CastPlayer after sharedInstance success", e)
+                    }
+                }
+                .addOnFailureListener(mainExecutor) { e ->
+                    initializing = false
+                    Log.e(TAG, "Failed to initialize CastContext asynchronously", e)
+                }
+        } catch (t: Throwable) {
+            initializing = false
+            Log.e(TAG, "Failed to start CastContext initialization", t)
+        }
     }
 
     fun stopAndDisconnectCastSession(stopCasting: Boolean = true) {
-        Log.d("ama_cast_castmanager", "stopAndDisconnectCastSession called, stopCasting=$stopCasting")
+        Log.d(TAG, "stopAndDisconnectCastSession called, stopCasting=$stopCasting")
         currentSessionId = null
         _isCasting.value = false
-        
+
         try {
-            Log.d("ama_cast_castmanager", "Sending STOP / DISCONNECT command to CastSession")
+            Log.d(TAG, "Sending STOP / DISCONNECT command to CastSession")
             _castPlayer?.stop()
         } catch (e: Exception) {
-            Log.e("ama_cast_castmanager", "Error stopping CastPlayer during disconnect", e)
+            Log.e(TAG, "Error stopping CastPlayer during disconnect", e)
         }
 
         try {
             castContext?.sessionManager?.endCurrentSession(stopCasting)
         } catch (e: Exception) {
-            Log.e("ama_cast_castmanager", "Error ending current CastSession", e)
+            Log.e(TAG, "Error ending current CastSession", e)
         }
     }
 
@@ -222,32 +289,45 @@ class CastManager private constructor(context: Context) {
         acquireDiscoveryLock()
         ensureInitializedAsync(activity) { ctx ->
             try {
-                val selector = ctx.mergedSelector
-                if (selector != null) {
-                    val mediaRouter = MediaRouter.getInstance(activity)
-                    val callback = object : MediaRouter.Callback() {}
-                    val activeDiscoveryFlags = MediaRouter.CALLBACK_FLAG_PERFORM_ACTIVE_SCAN or MediaRouter.CALLBACK_FLAG_REQUEST_DISCOVERY
-                    mediaRouter.addCallback(
-                        selector,
-                        callback,
-                        activeDiscoveryFlags
-                    )
-
-                    val fragment = object : MediaRouteChooserDialogFragment() {
-                        override fun onStop() {
-                            super.onStop()
-                            try {
-                                mediaRouter.removeCallback(callback)
-                            } catch (_: Exception) {}
-                            releaseDiscoveryLock()
-                        }
-                    }
-                    fragment.routeSelector = selector
-                    fragment.show(activity.supportFragmentManager, "MediaRouteChooserDialogFragment")
+                if (activity.isFinishing || activity.isDestroyed || activity.supportFragmentManager.isStateSaved) {
+                    releaseDiscoveryLock()
+                    return@ensureInitializedAsync
                 }
+                val selector = ctx.mergedSelector
+                if (selector == null) {
+                    releaseDiscoveryLock()
+                    return@ensureInitializedAsync
+                }
+                val mediaRouter = MediaRouter.getInstance(activity)
+                val callback = object : MediaRouter.Callback() {}
+                val activeDiscoveryFlags =
+                    MediaRouter.CALLBACK_FLAG_PERFORM_ACTIVE_SCAN or MediaRouter.CALLBACK_FLAG_REQUEST_DISCOVERY
+                mediaRouter.addCallback(selector, callback, activeDiscoveryFlags)
+
+                val fragment = MediaRouteChooserDialogFragment().apply {
+                    routeSelector = selector
+                }
+                val fm = activity.supportFragmentManager
+                fm.registerFragmentLifecycleCallbacks(
+                    object : FragmentManager.FragmentLifecycleCallbacks() {
+                        override fun onFragmentStopped(fm: FragmentManager, f: Fragment) {
+                            if (f === fragment) {
+                                try {
+                                    mediaRouter.removeCallback(callback)
+                                } catch (_: Exception) {}
+                                releaseDiscoveryLock()
+                                try {
+                                    fm.unregisterFragmentLifecycleCallbacks(this)
+                                } catch (_: Exception) {}
+                            }
+                        }
+                    },
+                    false
+                )
+                fragment.show(fm, "MediaRouteChooserDialogFragment")
             } catch (e: Exception) {
                 releaseDiscoveryLock()
-                Log.e("ama_cast_castmanager", "Error opening MediaRouteChooserDialogFragment", e)
+                Log.e(TAG, "Error opening MediaRouteChooserDialogFragment", e)
             }
         }
     }

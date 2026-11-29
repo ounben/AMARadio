@@ -118,9 +118,25 @@ fun CastButtonWithPermission(modifier: Modifier = Modifier) {
                         showExplanation = false
                         showSettings = false
                         if (openSettings) {
-                            context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                Uri.parse("package:${context.packageName}")))
-                        } else requiredPermission?.let { permissionLauncher.launch(it) }
+                            try {
+                                context.startActivity(
+                                    Intent(
+                                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                        Uri.parse("package:${context.packageName}")
+                                    )
+                                )
+                            } catch (e: Exception) {
+                                android.util.Log.w(TAG, "Failed to open app details settings", e)
+                            }
+                        } else {
+                            requiredPermission?.let {
+                                try {
+                                    permissionLauncher.launch(it)
+                                } catch (e: Exception) {
+                                    android.util.Log.w(TAG, "Failed to launch local network permission request", e)
+                                }
+                            }
+                        }
                     },
                     colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
                 ) {

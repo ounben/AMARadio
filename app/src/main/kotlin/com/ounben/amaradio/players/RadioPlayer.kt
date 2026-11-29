@@ -110,7 +110,10 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
         // Observe Google Cast & FCast states
         val fcastManager = FCastManager.getInstance(mainContext)
         val googleCastFlow = CastManager.getInstance()?.isCasting
-        castObserverJob = CoroutineScope(Dispatchers.Main).launch {
+        val castObserverExceptionHandler = kotlinx.coroutines.CoroutineExceptionHandler { _, throwable ->
+            Log.e(castTag, "Uncaught exception in cast observer coroutine", throwable)
+        }
+        castObserverJob = CoroutineScope(Dispatchers.Main + castObserverExceptionHandler).launch {
             if (googleCastFlow != null) {
                 combine(googleCastFlow, fcastManager.isCasting) { isGoogleCasting, isFCasting ->
                     when {
@@ -119,18 +122,26 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
                         else -> RemoteTarget.LOCAL
                     }
                 }.distinctUntilChanged().collectLatest { target ->
-                    when (target) {
-                        RemoteTarget.GOOGLE_CAST -> switchToCast()
-                        RemoteTarget.FCAST -> switchToFCast()
-                        RemoteTarget.LOCAL -> switchToLocal()
+                    try {
+                        when (target) {
+                            RemoteTarget.GOOGLE_CAST -> switchToCast()
+                            RemoteTarget.FCAST -> switchToFCast()
+                            RemoteTarget.LOCAL -> switchToLocal()
+                        }
+                    } catch (e: Exception) {
+                        Log.e(castTag, "Error switching playback target to $target", e)
                     }
                 }
             } else {
                 fcastManager.isCasting.collectLatest { isFCasting ->
-                    if (isFCasting) {
-                        switchToFCast()
-                    } else {
-                        switchToLocal()
+                    try {
+                        if (isFCasting) {
+                            switchToFCast()
+                        } else {
+                            switchToLocal()
+                        }
+                    } catch (e: Exception) {
+                        Log.e(castTag, "Error switching FCast state (isFCasting=$isFCasting)", e)
                     }
                 }
             }
@@ -141,22 +152,29 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
 
     private fun switchToCast() {
         Log.d(castTag, "switchToCast: switching playback engine to CastPlayer")
-        val manager = CastManager.getInstance() ?: return
-        val player = manager.castPlayer ?: return
+        try {
+            val manager = CastManager.getInstance() ?: return
+            val player = manager.castPlayer ?: return
 
-        if (castPlayer == null) {
-            castPlayer = CastPlayerWrapper(player).apply { setStateListener(this@RadioPlayer) }
+            val target = castPlayer ?: CastPlayerWrapper(player).apply {
+                setStateListener(this@RadioPlayer)
+            }.also { castPlayer = it }
+            switchToRemote(target)
+        } catch (e: Exception) {
+            Log.e(castTag, "switchToCast failed", e)
         }
-        switchToRemote(castPlayer!!)
     }
 
     private fun switchToFCast() {
         Log.d(castTag, "switchToFCast: switching playback engine to FCastPlayerWrapper")
-        if (fcastPlayer == null) {
-            val fcastManager = FCastManager.getInstance(mainContext)
-            fcastPlayer = FCastPlayerWrapper(fcastManager).apply { setStateListener(this@RadioPlayer) }
+        try {
+            val target = fcastPlayer ?: FCastPlayerWrapper(FCastManager.getInstance(mainContext)).apply {
+                setStateListener(this@RadioPlayer)
+            }.also { fcastPlayer = it }
+            switchToRemote(target)
+        } catch (e: Exception) {
+            Log.e(castTag, "switchToFCast failed", e)
         }
-        switchToRemote(fcastPlayer!!)
     }
 
     private fun switchToRemote(targetPlayer: PlayerWrapper) {
@@ -165,13 +183,17 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
             val stationToTransfer = currentStation
 
             playerThreadHandler.removeCallbacks(bufferCheckRunnable)
-            currentPlayer.stop()
+            try {
+                currentPlayer.stop()
+            } catch (e: Exception) {
+                Log.w(castTag, "Error stopping current player before switching to remote", e)
+            }
             cachedAudioSessionId = 0
             (mainContext.applicationContext as? AMARadioApp)?.inAppEqualizerManager?.releaseSession()
             currentPlayer = targetPlayer
 
             // Re-apply state to notify listeners (Service) about the new player instance
-            playerListener?.onPlayerCreated(currentPlayer.player!!)
+            currentPlayer.player?.let { playerListener?.onPlayerCreated(it) }
 
             if (wasPlaying && stationToTransfer != null) {
                 currentStationUuid = null
@@ -184,13 +206,17 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
         Log.d(castTag, "switchToLocal: switching playback engine back to Local ExoPlayer")
         if (currentPlayer != localPlayer) {
             playerThreadHandler.removeCallbacks(bufferCheckRunnable)
-            currentPlayer.stop()
+            try {
+                currentPlayer.stop()
+            } catch (e: Exception) {
+                Log.w(castTag, "Error stopping remote player before switching to local", e)
+            }
             cachedAudioSessionId = 0
             currentPlayer = localPlayer
-            
+
             // Re-apply state to notify listeners (Service) about the new player instance
-            playerListener?.onPlayerCreated(currentPlayer.player!!)
-            
+            currentPlayer.player?.let { playerListener?.onPlayerCreated(it) }
+
             userWantPlaying = false
             isPausing = false
             setState(PlayState.Idle, 0)
