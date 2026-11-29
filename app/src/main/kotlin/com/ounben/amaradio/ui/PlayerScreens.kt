@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -27,6 +28,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -218,7 +220,7 @@ fun FullPlayer(
     val tracks = trackHistoryViewModel.allHistoryPaged.collectAsLazyPagingItems()
     val context = LocalContext.current
     var trackInfoWithOptions by remember { mutableStateOf<String?>(null) }
-    var selectedTag by remember { mutableStateOf<String?>(null) }
+    var selectedChipFilter by remember { mutableStateOf<QuickStationFilter?>(null) }
     var showRemoveFavoriteDialog by remember { mutableStateOf(false) }
     var showCoverArtDialog by remember { mutableStateOf(false) }
     
@@ -435,64 +437,140 @@ fun FullPlayer(
                 }
             }
 
-            // Tags + bottom-right Track Share button above the tab bar
-            val hasTags = station != null && station.TagsAll.isNotEmpty()
-            if (hasTags || currentTrackInfo.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(8.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.Bottom
-                ) {
-                    Box(modifier = Modifier.weight(1f)) {
-                        if (hasTags) {
-                            val tags = remember(station.TagsAll) {
-                                station.TagsAll.split(",").map { it.trim() }.filter { it.isNotEmpty() }
-                            }
+            val stationFlagEmoji = remember(station?.CountryCode) {
+                station?.CountryCode?.let { EmojiUtils.getFlagEmoji(it) } ?: ""
+            }
+            val stationCountryName = remember(station?.CountryCode, station?.Country) {
+                val rawCode = station?.CountryCode?.trim()?.uppercase(java.util.Locale.ROOT).orEmpty()
+                val normalizedCode = if (rawCode == "UK") "GB" else rawCode
+                if (normalizedCode.length == 2 && normalizedCode[0] in 'A'..'Z' && normalizedCode[1] in 'A'..'Z') {
+                    val loc = try { java.util.Locale.Builder().setRegion(normalizedCode).build() } catch (_: Exception) { null }
+                    val displayCountry = loc?.getDisplayCountry(java.util.Locale.getDefault()) ?: ""
+                    if (displayCountry.isNotEmpty() && !displayCountry.equals(normalizedCode, ignoreCase = true)) {
+                        return@remember displayCountry
+                    }
+                }
+                station?.Country.orEmpty()
+            }
 
-                            val tagSearchLabel = stringResource(R.string.action_search)
-                            FlowRow(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.Start
-                            ) {
-                                tags.take(8).forEach { tag ->
-                                    Surface(
+            // Country + Tags (fixed 2-row area, max 2 lines) + static bottom-right Track Share button above the tab bar
+            val hasCountryChip = station != null && stationFlagEmoji.isNotEmpty() && station.CountryCode.isNotBlank()
+            val hasTags = station != null && station.TagsAll.isNotEmpty()
+            val hasTrackInfo = currentTrackInfo.isNotEmpty()
+            val density = LocalDensity.current
+            val chipTextStyle = MaterialTheme.typography.labelSmall
+            val chipLineHeight = if (chipTextStyle.lineHeight.isSp) chipTextStyle.lineHeight else 16.sp
+            val chipVerticalPadding = 4.dp
+            val chipSpacing = 6.dp
+            val chipRowHeight = with(density) { chipLineHeight.toDp() } + (chipVerticalPadding * 2) + 2.dp
+            val twoChipRowsHeight = ((chipRowHeight * 2) + chipSpacing).coerceAtLeast(48.dp)
+
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(twoChipRowsHeight),
+                verticalAlignment = Alignment.Bottom
+            ) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clipToBounds(),
+                    contentAlignment = Alignment.TopStart
+                ) {
+                    if (hasCountryChip || hasTags) {
+                        val tags = remember(station.TagsAll) {
+                            station.TagsAll.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+                        }
+
+                        val tagSearchLabel = stringResource(R.string.action_search)
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(chipSpacing, Alignment.Start),
+                            verticalArrangement = Arrangement.spacedBy(chipSpacing, Alignment.Top),
+                            maxLines = 2
+                        ) {
+                            if (hasCountryChip) {
+                                val countryCode = station.CountryCode.trim()
+                                val countryLabel = stationCountryName.ifBlank { countryCode }
+                                Surface(
+                                    modifier = Modifier
+                                        .clip(MaterialTheme.shapes.small)
+                                        .clickable(
+                                            role = Role.Button,
+                                            onClickLabel = tagSearchLabel
+                                        ) {
+                                            selectedChipFilter = QuickStationFilter.Country(
+                                                countryCode = countryCode,
+                                                displayName = countryLabel,
+                                                flagEmoji = stationFlagEmoji
+                                            )
+                                        }
+                                        .semantics {
+                                            contentDescription = countryLabel
+                                        },
+                                    shape = MaterialTheme.shapes.small,
+                                    color = MaterialTheme.colorScheme.surface,
+                                    contentColor = MaterialTheme.colorScheme.onSurface,
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                                ) {
+                                    Text(
+                                        text = stationFlagEmoji,
                                         modifier = Modifier
-                                            .padding(end = 6.dp, bottom = 6.dp)
-                                            .clip(MaterialTheme.shapes.small)
-                                            .clickable(
-                                                role = Role.Button,
-                                                onClickLabel = tagSearchLabel
-                                            ) { selectedTag = tag },
-                                        shape = MaterialTheme.shapes.small,
-                                        color = MaterialTheme.colorScheme.surface,
-                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                                    ) {
-                                        Text(
-                                            text = tag,
-                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
+                                            .padding(horizontal = 8.dp, vertical = chipVerticalPadding)
+                                            .clearAndSetSemantics {},
+                                        style = chipTextStyle,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1
+                                    )
+                                }
+                            }
+                            tags.forEach { tag ->
+                                Surface(
+                                    modifier = Modifier
+                                        .clip(MaterialTheme.shapes.small)
+                                        .clickable(
+                                            role = Role.Button,
+                                            onClickLabel = tagSearchLabel
+                                        ) { selectedChipFilter = QuickStationFilter.Tag(tag) },
+                                    shape = MaterialTheme.shapes.small,
+                                    color = MaterialTheme.colorScheme.surface,
+                                    contentColor = MaterialTheme.colorScheme.onSurface,
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                                ) {
+                                    Text(
+                                        text = tag,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = chipVerticalPadding),
+                                        style = chipTextStyle,
+                                        fontWeight = FontWeight.Medium,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
                                 }
                             }
                         }
                     }
-                    if (currentTrackInfo.isNotEmpty()) {
-                        IconButton(
-                            onClick = { trackInfoWithOptions = currentTrackInfo },
-                            modifier = Modifier
-                                .size(48.dp)
-                                .clearAndSetSemantics { contentDescription = trackShareLabel }
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Share,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(24.dp)
-                            )
-                        }
-                    }
+                }
+                Spacer(modifier = Modifier.width(6.dp))
+                IconButton(
+                    onClick = { if (hasTrackInfo) trackInfoWithOptions = currentTrackInfo },
+                    enabled = hasTrackInfo,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics { contentDescription = trackShareLabel }
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Share,
+                        contentDescription = null,
+                        tint = if (hasTrackInfo) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                        },
+                        modifier = Modifier.size(24.dp)
+                    )
                 }
             }
         }
@@ -821,12 +899,12 @@ fun FullPlayer(
         )
     }
 
-    selectedTag?.let { tag ->
+    selectedChipFilter?.let { filter ->
         TagStationsDialog(
-            tag = tag,
+            filter = filter,
             currentStationUuid = station?.StationUuid,
             onStationClick = onStationClick,
-            onDismiss = { selectedTag = null }
+            onDismiss = { selectedChipFilter = null }
         )
     }
 
@@ -968,9 +1046,11 @@ fun SidePanelPlayer(
                             .then(if (artistName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
                     )
                 }
+                val sideHasTrackInfo = currentTrackInfo.isNotEmpty()
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .heightIn(min = 48.dp)
                         .padding(top = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -983,20 +1063,23 @@ fun SidePanelPlayer(
                             maxLines = 2
                         )
                     }
-                    if (currentTrackInfo.isNotEmpty()) {
-                        IconButton(
-                            onClick = { trackInfoWithOptions = currentTrackInfo },
-                            modifier = Modifier
-                                .size(48.dp)
-                                .clearAndSetSemantics { contentDescription = sideTrackShareLabel }
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Share,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(24.dp)
-                            )
-                        }
+                    IconButton(
+                        onClick = { if (sideHasTrackInfo) trackInfoWithOptions = currentTrackInfo },
+                        enabled = sideHasTrackInfo,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .semantics { contentDescription = sideTrackShareLabel }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Share,
+                            contentDescription = null,
+                            tint = if (sideHasTrackInfo) {
+                                MaterialTheme.colorScheme.onSurface
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                            },
+                            modifier = Modifier.size(24.dp)
+                        )
                     }
                 }
 

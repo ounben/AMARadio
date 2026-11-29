@@ -1157,9 +1157,34 @@ fun BatteryOptimizationDialog(
     )
 }
 
+sealed interface QuickStationFilter {
+    val title: String
+    val spokenTitle: String get() = title
+
+    data class Tag(val tag: String) : QuickStationFilter {
+        override val title: String get() = tag
+    }
+
+    data class Country(
+        val countryCode: String,
+        val displayName: String,
+        val flagEmoji: String
+    ) : QuickStationFilter {
+        override val title: String
+            get() = when {
+                flagEmoji.isNotEmpty() && displayName.isNotEmpty() -> "$flagEmoji $displayName"
+                displayName.isNotEmpty() -> displayName
+                else -> countryCode
+            }
+
+        override val spokenTitle: String
+            get() = displayName.ifEmpty { countryCode }
+    }
+}
+
 @Composable
 fun TagStationsDialog(
-    tag: String,
+    filter: QuickStationFilter,
     currentStationUuid: String?,
     onStationClick: (DataRadioStation) -> Unit,
     onDismiss: () -> Unit
@@ -1169,23 +1194,38 @@ fun TagStationsDialog(
     val favoriteStations by app.favouriteManager.stationsFlow.collectAsStateWithLifecycle()
     val favoriteIds = remember(favoriteStations) { favoriteStations.map { it.StationUuid }.toSet() }
 
-    var stations by remember(tag) { mutableStateOf<List<DataRadioStation>>(emptyList()) }
-    var isLoading by remember(tag) { mutableStateOf(true) }
+    var stations by remember(filter) { mutableStateOf<List<DataRadioStation>>(emptyList()) }
+    var isLoading by remember(filter) { mutableStateOf(true) }
     var stationWithOptions by remember { mutableStateOf<DataRadioStation?>(null) }
 
-    LaunchedEffect(tag) {
+    LaunchedEffect(filter) {
         isLoading = true
         stations = withContext(Dispatchers.IO) {
             try {
+                val countryCodeParam = when (filter) {
+                    is QuickStationFilter.Country -> {
+                        val upper = filter.countryCode.trim().uppercase(Locale.ROOT)
+                        when (upper) {
+                            "" -> null
+                            "UK", "GB" -> "GB,UK"
+                            else -> upper
+                        }
+                    }
+                    is QuickStationFilter.Tag -> null
+                }
+                val tagParam = when (filter) {
+                    is QuickStationFilter.Tag -> filter.tag
+                    is QuickStationFilter.Country -> null
+                }
                 AMARadioDatabase.getDatabase(context).stationDao().getStationsFiltered(
                     w1 = null, w2 = null, w3 = null,
-                    countryCode = null, language = null,
-                    tag1 = tag, tag2 = null, tag3 = null, tagOperator = "AND",
+                    countryCode = countryCodeParam, language = null,
+                    tag1 = tagParam, tag2 = null, tag3 = null, tagOperator = "AND",
                     codec = null, bitrate = 0, bitrateOperator = ">=",
                     orderBy = "clickcount", reverse = 1
                 ).map { it.toDataStation() }
             } catch (t: Throwable) {
-                android.util.Log.w("Dialogs", "Failed to query stations for tag: $tag", t)
+                android.util.Log.w("Dialogs", "Failed to query stations for filter: $filter", t)
                 emptyList()
             }
         }
@@ -1212,6 +1252,8 @@ fun TagStationsDialog(
                 .fillMaxHeight(0.85f)
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
+                val displayTitle = if (!isLoading && stations.isNotEmpty()) "${filter.title} (${stations.size})" else filter.title
+                val spokenHeaderTitle = if (!isLoading && stations.isNotEmpty()) "${filter.spokenTitle} (${stations.size})" else filter.spokenTitle
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -1220,13 +1262,15 @@ fun TagStationsDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = if (!isLoading && stations.isNotEmpty()) "$tag (${stations.size})" else tag,
+                        text = displayTitle,
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier
+                            .weight(1f)
+                            .clearAndSetSemantics { contentDescription = spokenHeaderTitle }
                     )
                     IconButton(
                         onClick = onDismiss,
