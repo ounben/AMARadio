@@ -5,19 +5,24 @@ import android.util.Log
 import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.RadioBrowserServerManager
 import com.ounben.amaradio.station.DataRadioStation
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.IOException
 
-class DatabaseLoader(private val context: Context) {
+class DatabaseLoader(context: Context) {
 
-    private val app = context.applicationContext as AMARadioApp
-    private val client: OkHttpClient = app.httpClient
+    companion object {
+        private const val TAG = "DatabaseLoader"
+    }
+
+    private val appContext = context.applicationContext ?: context
+    private val app = appContext as? AMARadioApp
+    private val client: OkHttpClient? get() = app?.httpClient
 
     private val json = Json {
         ignoreUnknownKeys = true
@@ -32,10 +37,9 @@ class DatabaseLoader(private val context: Context) {
         val responseBody = executeWithRetryAndFailover(endpoint) ?: return null
         return try {
             val jsonElement = json.parseToJsonElement(responseBody)
-            val stationsCount = jsonElement.jsonObject["stations"]?.jsonPrimitive?.int
-            stationsCount
-        } catch (e: Exception) {
-            Log.e("DatabaseLoader", "Error parsing stats JSON", e)
+            jsonElement.jsonObject["stations"]?.jsonPrimitive?.content?.toIntOrNull()
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error parsing stats JSON", t)
             null
         }
     }
@@ -61,8 +65,8 @@ class DatabaseLoader(private val context: Context) {
     private fun parseStationsJson(jsonString: String): List<DataRadioStation>? {
         return try {
             DataRadioStation.DecodeJson(jsonString)?.toList()
-        } catch (e: Exception) {
-            Log.e("DatabaseLoader", "Error decoding stations JSON chunk", e)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error decoding stations JSON chunk", t)
             null
         }
     }
@@ -72,42 +76,62 @@ class DatabaseLoader(private val context: Context) {
      * and automatically switches mid-stream to backup server radiobrowser.ounben.com if primary fails.
      */
     private suspend fun executeWithRetryAndFailover(relativeEndpoint: String): String? {
+        val httpClient = client
+        if (httpClient == null) {
+            Log.e(TAG, "HTTP client unavailable for endpoint: $relativeEndpoint")
+            return null
+        }
+
         val servers = mutableListOf<String>()
-        
+
         // 1. Primary server
-        val primary = RadioBrowserServerManager.getCurrentServer() ?: "de1.api.radio-browser.info"
+        val primary = try {
+            RadioBrowserServerManager.getCurrentServer() ?: "de1.api.radio-browser.info"
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to resolve primary RadioBrowser server, using fallback", t)
+            "de1.api.radio-browser.info"
+        }
         servers.add(primary)
 
         // 2. Backup / Mirror server
-        val mirror = RadioBrowserServerManager.getMirrorServer() // radiobrowser.ounben.com
-        if (!servers.contains(mirror)) {
+        val mirror = try {
+            RadioBrowserServerManager.getMirrorServer() // radiobrowser.ounben.com
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to resolve mirror RadioBrowser server", t)
+            null
+        }
+        if (!mirror.isNullOrBlank() && !servers.contains(mirror)) {
             servers.add(mirror)
         }
 
         for (server in servers) {
             var backoffMs = 1000L
             for (attempt in 1..3) {
-                val url = RadioBrowserServerManager.constructEndpoint(server, relativeEndpoint)
-                val userAgent = com.ounben.amaradio.Utils.getUserAgent(context)
-                val request = Request.Builder()
-                    .url(url)
-                    .header("User-Agent", userAgent)
-                    .build()
-
                 try {
-                    val response = client.newCall(request).execute()
-                    response.use { res ->
+                    val url = RadioBrowserServerManager.constructEndpoint(server, relativeEndpoint)
+                    val userAgent = com.ounben.amaradio.Utils.getUserAgent(appContext)
+                    val request = Request.Builder()
+                        .url(url)
+                        .header("User-Agent", userAgent)
+                        .build()
+
+                    httpClient.newCall(request).execute().use { res ->
                         if (res.isSuccessful) {
                             val body = res.body?.string()
                             if (!body.isNullOrBlank()) {
                                 return body
                             }
-                        } else if (res.code == 503 || res.code == 500) {
-                            Log.w("DatabaseLoader", "Server $server returned ${res.code} (Attempt $attempt/3)")
+                            Log.w(TAG, "Server $server returned empty body for $relativeEndpoint (Attempt $attempt/3)")
+                        } else {
+                            Log.w(TAG, "Server $server returned HTTP ${res.code} for $relativeEndpoint (Attempt $attempt/3)")
                         }
                     }
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: IOException) {
-                    Log.w("DatabaseLoader", "Network IOException for $server (Attempt $attempt/3): ${e.message}")
+                    Log.w(TAG, "Network IOException for $server (Attempt $attempt/3): ${e.message}")
+                } catch (t: Throwable) {
+                    Log.e(TAG, "Unexpected error calling $server for $relativeEndpoint (Attempt $attempt/3)", t)
                 }
 
                 if (attempt < 3) {
@@ -115,10 +139,10 @@ class DatabaseLoader(private val context: Context) {
                     backoffMs *= 2 // 1s, 2s, 4s
                 }
             }
-            Log.w("DatabaseLoader", "Primary server $server failed. Switching mid-stream to next mirror/backup server...")
+            Log.w(TAG, "Server $server failed for $relativeEndpoint. Switching to next server...")
         }
 
-        Log.e("DatabaseLoader", "All servers failed for endpoint: $relativeEndpoint")
+        Log.e(TAG, "All servers failed for endpoint: $relativeEndpoint")
         return null
     }
 }

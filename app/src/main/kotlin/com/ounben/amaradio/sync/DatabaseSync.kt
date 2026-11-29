@@ -11,10 +11,7 @@ import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.database.AMARadioDatabase
 import com.ounben.amaradio.database.toEntity
 import com.ounben.amaradio.station.DataRadioStation
-import okhttp3.Request
-import java.io.IOException
-import java.io.InputStream
-import java.util.zip.GZIPInputStream
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -27,10 +24,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import okhttp3.Request
+import java.io.InputStream
 import java.text.DecimalFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.zip.GZIPInputStream
 
 sealed class DatabaseSyncState {
     object Idle : DatabaseSyncState()
@@ -44,26 +44,33 @@ sealed class DatabaseSyncState {
     data class Error(val message: String) : DatabaseSyncState()
 }
 
-class DatabaseSync(private val context: Context) {
+class DatabaseSync(context: Context) {
 
-    private val app = context.applicationContext as AMARadioApp
-    private val loader = DatabaseLoader(context)
-    private val database = AMARadioDatabase.getDatabase(app)
-    private val prefs = PreferenceManager.getDefaultSharedPreferences(app)
+    private val appContext = context.applicationContext ?: context
+    private val app = appContext as? AMARadioApp
+    private val loader = DatabaseLoader(appContext)
+    private val database by lazy { AMARadioDatabase.getDatabase(appContext) }
+    private val prefs by lazy { PreferenceManager.getDefaultSharedPreferences(appContext) }
 
     private val numberFormat = DecimalFormat("#,###")
 
     companion object {
+        private const val TAG = "DatabaseSync"
         private val syncMutex = Mutex()
         private val _progressFlow = MutableStateFlow<DatabaseSyncState>(DatabaseSyncState.Idle)
         val progressFlow: StateFlow<DatabaseSyncState> = _progressFlow.asStateFlow()
     }
 
     fun isNetworkAvailable(): Boolean {
-        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
-        val network = cm.activeNetwork ?: return false
-        val caps = cm.getNetworkCapabilities(network) ?: return false
-        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        return try {
+            val cm = appContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
+            val network = cm.activeNetwork ?: return false
+            val caps = cm.getNetworkCapabilities(network) ?: return false
+            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to inspect network capabilities", t)
+            false
+        }
     }
 
     suspend fun syncDatabase(
@@ -71,34 +78,36 @@ class DatabaseSync(private val context: Context) {
         onProgress: (current: Int, total: Int, formattedText: String) -> Unit = { _, _, _ -> }
     ): Boolean = withContext(Dispatchers.IO) {
         if (syncMutex.isLocked) {
-            Log.w("DatabaseSync", "A database sync is already in progress. Skipping duplicate execution.")
+            Log.w(TAG, "A database sync is already in progress. Skipping duplicate execution.")
             return@withContext true
         }
 
         syncMutex.withLock {
             if (!isNetworkAvailable()) {
-                val errorMsg = app.getString(com.ounben.amaradio.R.string.database_error_no_connection)
+                val errorMsg = getStringSafe(com.ounben.amaradio.R.string.database_error_no_connection, "No internet connection")
+                Log.w(TAG, "Skipping sync (mode=$mode): no internet connection")
                 _progressFlow.value = DatabaseSyncState.Error(errorMsg)
                 return@withLock false
             }
 
             try {
-                if (mode == "background") {
-                    performBackgroundSync(onProgress)
-                } else if (mode == "incremental") {
-                    performIncrementalSync(onProgress)
-                } else {
-                    performFullSync(onProgress)
+                when (mode) {
+                    "background" -> performBackgroundSync(onProgress)
+                    "incremental" -> performIncrementalSync(onProgress)
+                    else -> performFullSync(onProgress)
                 }
+            } catch (e: CancellationException) {
+                Log.i(TAG, "Database sync cancelled (mode=$mode)")
+                _progressFlow.value = DatabaseSyncState.Idle
+                throw e
             } catch (e: SQLiteFullException) {
-                Log.e("DatabaseSync", "Disk full during sync", e)
-                val errorMsg = app.getString(com.ounben.amaradio.R.string.database_error_no_space)
+                Log.e(TAG, "Disk full during sync (mode=$mode)", e)
+                val errorMsg = getStringSafe(com.ounben.amaradio.R.string.database_error_no_space, "Not enough storage space")
                 _progressFlow.value = DatabaseSyncState.Error(errorMsg)
                 false
-            } catch (e: Exception) {
-                coroutineContext.ensureActive()
-                Log.e("DatabaseSync", "Sync failed: ${e.message}", e)
-                val errorMsg = e.localizedMessage ?: app.getString(com.ounben.amaradio.R.string.database_error_failed)
+            } catch (t: Throwable) {
+                Log.e(TAG, "Sync failed (mode=$mode): ${t.message}", t)
+                val errorMsg = t.localizedMessage ?: getStringSafe(com.ounben.amaradio.R.string.database_error_failed, "Database sync failed")
                 _progressFlow.value = DatabaseSyncState.Error(errorMsg)
                 false
             }
@@ -112,14 +121,17 @@ class DatabaseSync(private val context: Context) {
         try {
             val snapshotSuccess = performSnapshotSync(onProgress)
             if (snapshotSuccess) return@coroutineScope true
-            else Log.w("DatabaseSync", "Background snapshot import returned false. Fallback to last 1000 changes...")
+            else Log.w(TAG, "Background snapshot import returned false. Fallback to last 1000 changes...")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: SQLiteFullException) {
+            throw e
         } catch (t: Throwable) {
-            coroutineContext.ensureActive()
-            Log.w("DatabaseSync", "Background snapshot import failed: ${t.message}. Fallback to last 1000 changes...", t)
+            Log.w(TAG, "Background snapshot import failed: ${t.message}. Fallback to last 1000 changes...", t)
         }
 
         // 2. Fallback bei Fehler im Hintergrund: Die letzten 1000 geänderten Sender laden
-        Log.i("DatabaseSync", "Background snapshot failed -> Loading last 1,000 changed stations...")
+        Log.i(TAG, "Background snapshot failed -> Loading last 1,000 changed stations...")
         performIncrementalSync(onProgress)
     }
 
@@ -130,14 +142,17 @@ class DatabaseSync(private val context: Context) {
         try {
             val snapshotSuccess = performSnapshotSync(onProgress)
             if (snapshotSuccess) return@coroutineScope true
-            else Log.w("DatabaseSync", "Snapshot import returned false. Fallback to full API pagination...")
+            else Log.w(TAG, "Snapshot import returned false. Fallback to full API pagination...")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: SQLiteFullException) {
+            throw e
         } catch (t: Throwable) {
-            coroutineContext.ensureActive()
-            Log.w("DatabaseSync", "Snapshot import failed: ${t.message}. Fallback to full API pagination...", t)
+            Log.w(TAG, "Snapshot import failed: ${t.message}. Fallback to full API pagination...", t)
         }
 
         // 2. Fallback bei Fehler: Vollständige Paginierung aller ~48.000 Sender über die Radio-Browser API
-        Log.i("DatabaseSync", "Snapshot failed -> Starting full API paginated sync...")
+        Log.i(TAG, "Snapshot failed -> Starting full API paginated sync...")
         performApiFullSync(onProgress)
     }
 
@@ -154,14 +169,14 @@ class DatabaseSync(private val context: Context) {
         while (totalCount == 0 || currentLoaded < totalCount) {
             coroutineContext.ensureActive()
 
-            val tasks = (0 until parallelBatches).map { batchIdx ->
+            val tasks = (0 until parallelBatches).mapNotNull { batchIdx ->
                 val offset = currentLoaded + (batchIdx * chunkSize)
                 if (totalCount == 0 || offset < totalCount) {
                     async(Dispatchers.IO) {
                         loader.getStationsChunk(offset = offset, limit = chunkSize)
                     }
                 } else null
-            }.filterNotNull()
+            }
 
             val results = tasks.awaitAll()
             var batchCount = 0
@@ -186,17 +201,31 @@ class DatabaseSync(private val context: Context) {
             delay(200)
         }
 
+        if (currentLoaded == 0) {
+            Log.e(TAG, "Full API sync failed: 0 stations received from all endpoints")
+            val errorMsg = getStringSafe(com.ounben.amaradio.R.string.database_error_failed, "Database sync failed")
+            _progressFlow.value = DatabaseSyncState.Error(errorMsg)
+            return@coroutineScope false
+        }
+
         saveLastSyncTimestamp()
-        val finalSyncTime = prefs.getString("last_db_sync_time", "Just now") ?: "Just now"
+        val finalSyncTime = readLastSyncTimestamp()
         _progressFlow.value = DatabaseSyncState.Success("Full sync completed", finalSyncTime)
+        Log.i(TAG, "Full API sync completed with $currentLoaded stations")
         true
     }
 
     private suspend fun performSnapshotSync(
         onProgress: (current: Int, total: Int, formattedText: String) -> Unit
     ): Boolean = withContext(Dispatchers.IO) {
+        val httpClient = app?.httpClient
+        if (httpClient == null) {
+            Log.e(TAG, "Snapshot import aborted: AMARadioApp/httpClient unavailable")
+            return@withContext false
+        }
+
         val snapshotUrl = "https://radiobrowser-cdn.ounben.com/stations.json.gz"
-        Log.i("DatabaseSync", "Starting snapshot download from $snapshotUrl...")
+        Log.i(TAG, "Starting snapshot download from $snapshotUrl...")
 
         reportProgress(0, 0, mode = "full", onProgress = onProgress)
 
@@ -207,64 +236,68 @@ class DatabaseSync(private val context: Context) {
                 .header("Accept-Encoding", "gzip")
                 .build()
 
-            val response = app.httpClient.newCall(request).execute()
-            Log.i("DatabaseSync", "Snapshot HTTP response code: ${response.code}")
-
-            if (!response.isSuccessful) {
-                Log.e("DatabaseSync", "Snapshot HTTP response failed with code ${response.code}")
-                return@withContext false
-            }
-
-            val body = response.body
-            val rawStream = body.byteStream()
-
-            // 2. GZIP Dekomprimierung
-            val isGzip = response.header("Content-Encoding")?.contains("gzip", ignoreCase = true) == true ||
-                         snapshotUrl.endsWith(".gz")
-
-            val decompressedStream: InputStream = if (isGzip) GZIPInputStream(rawStream) else rawStream
-
-            Log.i("DatabaseSync", "Streaming and decoding stations JSON directly from GZIP stream in 5,000-item chunks...")
-            
             var totalProcessed = 0
             val chunkSize = 5000
 
-            // 3. Echte Sequence-Streaming & Chunked Room DB-Inserts mit 200ms Pause zwischen den Blöcken
-            decompressedStream.use { stream ->
-                val stationSequence = DataRadioStation.DecodeJsonSequence(stream)
-                
-                stationSequence.chunked(chunkSize).forEach { chunk ->
-                    coroutineContext.ensureActive()
+            httpClient.newCall(request).execute().use { response ->
+                Log.i(TAG, "Snapshot HTTP response code: ${response.code}")
 
-                    database.withTransaction {
-                        val entities = chunk.map { it.toEntity() }
-                        database.stationDao().insertAllInternal(entities)
+                if (!response.isSuccessful) {
+                    Log.e(TAG, "Snapshot HTTP response failed with code ${response.code}")
+                    return@withContext false
+                }
+
+                val body = response.body
+                val rawStream = body.byteStream()
+
+                // 2. GZIP Dekomprimierung
+                val isGzip = response.header("Content-Encoding")?.contains("gzip", ignoreCase = true) == true ||
+                    snapshotUrl.endsWith(".gz")
+
+                val decompressedStream: InputStream = if (isGzip) GZIPInputStream(rawStream) else rawStream
+
+                Log.i(TAG, "Streaming and decoding stations JSON directly from GZIP stream in 5,000-item chunks...")
+
+                // 3. Echte Sequence-Streaming & Chunked Room DB-Inserts mit 200ms Pause zwischen den Blöcken
+                decompressedStream.use { stream ->
+                    val stationSequence = DataRadioStation.DecodeJsonSequence(stream)
+
+                    stationSequence.chunked(chunkSize).forEach { chunk ->
+                        coroutineContext.ensureActive()
+
+                        database.withTransaction {
+                            val entities = chunk.map { it.toEntity() }
+                            database.stationDao().insertAllInternal(entities)
+                        }
+
+                        totalProcessed += chunk.size
+                        reportProgress(totalProcessed, 0, mode = "full", onProgress = onProgress)
+
+                        // 200 ms Pause nach jedem 5.000er-Chunk: SQLite-Locks freigeben,
+                        // eMMC-Schreibpuffer entlasten und CPU-/GC-Spitzen vermeiden.
+                        delay(200)
                     }
-
-                    totalProcessed += chunk.size
-                    reportProgress(totalProcessed, 0, mode = "full", onProgress = onProgress)
-
-                    // 200 ms Pause nach jedem 5.000er-Chunk: SQLite-Locks freigeben,
-                    // eMMC-Schreibpuffer entlasten und CPU-/GC-Spitzen vermeiden.
-                    delay(200)
                 }
             }
 
             if (totalProcessed == 0) {
-                Log.e("DatabaseSync", "Snapshot stream returned 0 stations")
+                Log.e(TAG, "Snapshot stream returned 0 stations")
                 return@withContext false
             }
 
             reportProgress(totalProcessed, totalProcessed, mode = "full", onProgress = onProgress)
             saveLastSyncTimestamp()
 
-            val finalSyncTime = prefs.getString("last_db_sync_time", "Just now") ?: "Just now"
+            val finalSyncTime = readLastSyncTimestamp()
             _progressFlow.value = DatabaseSyncState.Success("Snapshot import completed successfully", finalSyncTime)
-            Log.i("DatabaseSync", "Snapshot import completed successfully with $totalProcessed stations.")
+            Log.i(TAG, "Snapshot import completed successfully with $totalProcessed stations.")
             true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: SQLiteFullException) {
+            throw e
         } catch (t: Throwable) {
-            coroutineContext.ensureActive()
-            Log.e("DatabaseSync", "Snapshot import failed: ${t.message}", t)
+            Log.e(TAG, "Snapshot import failed: ${t.message}", t)
             false
         }
     }
@@ -279,7 +312,14 @@ class DatabaseSync(private val context: Context) {
         coroutineContext.ensureActive()
 
         val changed = loader.getStationsLastChange(offset = 0, limit = maxIncrementalLimit)
-        if (!changed.isNullOrEmpty()) {
+        if (changed == null) {
+            Log.e(TAG, "Incremental sync failed: could not load changes from any server")
+            val errorMsg = getStringSafe(com.ounben.amaradio.R.string.database_error_failed, "Database sync failed")
+            _progressFlow.value = DatabaseSyncState.Error(errorMsg)
+            return@coroutineScope false
+        }
+
+        if (changed.isNotEmpty()) {
             val entities = changed.map { it.toEntity() }
             database.stationDao().syncBatch(entities)
 
@@ -289,8 +329,9 @@ class DatabaseSync(private val context: Context) {
         }
 
         saveLastSyncTimestamp()
-        val finalSyncTime = prefs.getString("last_db_sync_time", "Just now") ?: "Just now"
+        val finalSyncTime = readLastSyncTimestamp()
         _progressFlow.value = DatabaseSyncState.Success("Incremental sync completed", finalSyncTime)
+        Log.i(TAG, "Incremental sync completed (${changed.size} stations updated)")
         true
     }
 
@@ -300,14 +341,19 @@ class DatabaseSync(private val context: Context) {
         mode: String,
         onProgress: (current: Int, total: Int, formattedText: String) -> Unit
     ) {
-        val formattedCurrent = numberFormat.format(current)
-        val text = if (total > 0 && current > 0) {
-            val formattedTotal = numberFormat.format(total)
-            app.getString(com.ounben.amaradio.R.string.database_progress_format, formattedCurrent, formattedTotal)
-        } else if (current > 0) {
-            app.getString(com.ounben.amaradio.R.string.database_stations_loaded, formattedCurrent)
-        } else {
-            app.getString(com.ounben.amaradio.R.string.database_downloading)
+        val text = try {
+            val formattedCurrent = numberFormat.format(current)
+            if (total > 0 && current > 0) {
+                val formattedTotal = numberFormat.format(total)
+                appContext.getString(com.ounben.amaradio.R.string.database_progress_format, formattedCurrent, formattedTotal)
+            } else if (current > 0) {
+                appContext.getString(com.ounben.amaradio.R.string.database_stations_loaded, formattedCurrent)
+            } else {
+                appContext.getString(com.ounben.amaradio.R.string.database_downloading)
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to format sync progress text", t)
+            "$current"
         }
 
         _progressFlow.value = DatabaseSyncState.Running(
@@ -316,11 +362,37 @@ class DatabaseSync(private val context: Context) {
             formattedProgress = text,
             mode = mode
         )
-        onProgress(current, total, text)
+        try {
+            onProgress(current, total, text)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Progress callback failed", t)
+        }
     }
 
     private fun saveLastSyncTimestamp() {
-        val nowStr = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
-        prefs.edit().putString("last_db_sync_time", nowStr).apply()
+        try {
+            val nowStr = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
+            prefs.edit().putString("last_db_sync_time", nowStr).apply()
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to persist last_db_sync_time", t)
+        }
+    }
+
+    private fun readLastSyncTimestamp(): String {
+        return try {
+            prefs.getString("last_db_sync_time", "Just now") ?: "Just now"
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read last_db_sync_time", t)
+            "Just now"
+        }
+    }
+
+    private fun getStringSafe(resId: Int, fallback: String): String {
+        return try {
+            appContext.getString(resId)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to resolve string resource $resId", t)
+            fallback
+        }
     }
 }

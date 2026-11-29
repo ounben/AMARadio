@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -14,6 +15,7 @@ class DatabaseUpdate(
 ) : CoroutineWorker(appContext, workerParams) {
 
     companion object {
+        private const val TAG = "DatabaseUpdate"
         private val syncMutex = Mutex()
         const val KEY_MODE = "mode"
         const val KEY_CURRENT = "current"
@@ -25,18 +27,19 @@ class DatabaseUpdate(
         val mode = inputData.getString(KEY_MODE) ?: "full"
 
         if (syncMutex.isLocked) {
-            Log.w("DatabaseUpdate", "A sync is already in progress. Skipping.")
+            Log.w(TAG, "A sync is already in progress. Skipping.")
             return Result.success()
         }
 
         return syncMutex.withLock {
-            val sync = DatabaseSync(applicationContext)
-
-            if (!sync.isNetworkAvailable()) {
-                return@withLock Result.failure(workDataOf("error" to "No internet connection"))
-            }
-
             try {
+                val sync = DatabaseSync(applicationContext)
+
+                if (!sync.isNetworkAvailable()) {
+                    Log.w(TAG, "Skipping DatabaseUpdate (mode=$mode): no internet connection")
+                    return@withLock Result.failure(workDataOf("error" to "No internet connection"))
+                }
+
                 val success = sync.syncDatabase(mode = mode) { current, total, formattedText ->
                     try {
                         // Update progress in WorkManager
@@ -47,19 +50,23 @@ class DatabaseUpdate(
                                 KEY_FORMATTED to formattedText
                             )
                         )
-                    } catch (e: Exception) {
-                        Log.w("DatabaseUpdate", "Failed to update progress", e)
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "Failed to update progress", t)
                     }
                 }
 
                 if (success) {
                     Result.success()
                 } else {
+                    Log.w(TAG, "DatabaseUpdate finished with failure (mode=$mode)")
                     Result.failure()
                 }
-            } catch (e: Exception) {
-                Log.e("DatabaseUpdate", "Error executing worker", e)
-                Result.failure(workDataOf("error" to (e.localizedMessage ?: "Sync error")))
+            } catch (e: CancellationException) {
+                Log.i(TAG, "DatabaseUpdate cancelled (mode=$mode)")
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Error executing worker (mode=$mode)", t)
+                Result.failure(workDataOf("error" to (t.localizedMessage ?: "Sync error")))
             }
         }
     }

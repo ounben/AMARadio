@@ -2,9 +2,11 @@ package com.ounben.amaradio.ui
 
 import android.app.Application
 import android.content.SharedPreferences
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.workDataOf
 import com.ounben.amaradio.AMARadioApp
@@ -17,6 +19,7 @@ import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.sync.DatabaseSync
 import com.ounben.amaradio.sync.DatabaseSyncState
 import com.ounben.amaradio.sync.DatabaseUpdate
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,6 +29,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class ServerInfoViewModel(application: Application) : AndroidViewModel(application) {
+
+    companion object {
+        private const val TAG = "ServerInfoViewModel"
+    }
 
     data class ServerInfoUiState(
         val statistics: List<DataStatistics> = emptyList(),
@@ -49,82 +56,130 @@ class ServerInfoViewModel(application: Application) : AndroidViewModel(applicati
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
         if (key == "last_db_sync_time") {
-            val lastSync = prefs.getString("last_db_sync_time", "Never") ?: "Never"
+            val lastSync = try {
+                prefs.getString("last_db_sync_time", "Never") ?: "Never"
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to read last_db_sync_time preference", t)
+                "Never"
+            }
             _uiState.update { it.copy(lastSyncTime = lastSync) }
             loadLocalDbInfo()
         }
     }
 
     init {
-        val autoFetch = app.resources.getBoolean(R.bool.auto_fetch_server_stats)
+        val autoFetch = try {
+            app.resources.getBoolean(R.bool.auto_fetch_server_stats)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read auto_fetch_server_stats resource", t)
+            false
+        }
         if (autoFetch) {
             loadStatistics()
         }
         loadLocalDbInfo()
-        
-        sharedPref.registerOnSharedPreferenceChangeListener(prefListener)
-        
+
+        try {
+            sharedPref.registerOnSharedPreferenceChangeListener(prefListener)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to register SharedPreferences listener", t)
+        }
+
         viewModelScope.launch {
-            app.favouriteManager.stationsFlow.collect { favorites ->
-                val ids = favorites.map { it.StationUuid }.toSet()
-                _uiState.update { it.copy(favoriteIds = ids) }
+            try {
+                app.favouriteManager.stationsFlow.collect { favorites ->
+                    val ids = favorites.map { it.StationUuid }.toSet()
+                    _uiState.update { it.copy(favoriteIds = ids) }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed observing favorites flow", t)
             }
         }
 
         // Observe live Sync Progress Flow
         viewModelScope.launch {
-            DatabaseSync.progressFlow.collect { state ->
-                when (state) {
-                    is DatabaseSyncState.Idle -> {
-                        _uiState.update { it.copy(isSyncing = false, syncProgressText = "") }
-                    }
-                    is DatabaseSyncState.Running -> {
-                        _uiState.update { it.copy(
-                            isSyncing = true,
-                            syncProgressText = state.formattedProgress,
-                            currentSyncMode = state.mode
-                        ) }
-                    }
-                    is DatabaseSyncState.Success -> {
-                        _uiState.update { it.copy(
-                            isSyncing = false,
-                            syncProgressText = "",
-                            lastSyncTime = state.lastSyncTime
-                        ) }
-                        loadLocalDbInfo()
-                    }
-                    is DatabaseSyncState.Error -> {
-                        _uiState.update { it.copy(
-                            isSyncing = false,
-                            syncProgressText = "",
-                            error = state.message
-                        ) }
+            try {
+                DatabaseSync.progressFlow.collect { state ->
+                    when (state) {
+                        is DatabaseSyncState.Idle -> {
+                            _uiState.update { it.copy(isSyncing = false, syncProgressText = "") }
+                        }
+                        is DatabaseSyncState.Running -> {
+                            _uiState.update {
+                                it.copy(
+                                    isSyncing = true,
+                                    syncProgressText = state.formattedProgress,
+                                    currentSyncMode = state.mode
+                                )
+                            }
+                        }
+                        is DatabaseSyncState.Success -> {
+                            _uiState.update {
+                                it.copy(
+                                    isSyncing = false,
+                                    syncProgressText = "",
+                                    lastSyncTime = state.lastSyncTime
+                                )
+                            }
+                            loadLocalDbInfo()
+                        }
+                        is DatabaseSyncState.Error -> {
+                            _uiState.update {
+                                it.copy(
+                                    isSyncing = false,
+                                    syncProgressText = "",
+                                    error = state.message
+                                )
+                            }
+                        }
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed observing DatabaseSync.progressFlow", t)
             }
         }
     }
 
     override fun onCleared() {
         super.onCleared()
-        sharedPref.unregisterOnSharedPreferenceChangeListener(prefListener)
+        try {
+            sharedPref.unregisterOnSharedPreferenceChangeListener(prefListener)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to unregister SharedPreferences listener", t)
+        }
     }
 
     fun loadStatistics(forceUpdate: Boolean = false) {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
-            
-            val result = withContext(Dispatchers.IO) {
-                Utils.downloadFeedRelative(app.httpClient, app, "json/stats", forceUpdate, null)
-            }
-
-            if (result != null) {
-                val items = withContext(Dispatchers.Default) {
-                    DataStatistics.DecodeJson(result).toList()
+            try {
+                val result = withContext(Dispatchers.IO) {
+                    Utils.downloadFeedRelative(app.httpClient, app, "json/stats", forceUpdate, null)
                 }
-                _uiState.update { it.copy(statistics = items, isLoading = false) }
-            } else {
-                _uiState.update { it.copy(isLoading = false, error = "Failed to load statistics") }
+
+                if (result != null) {
+                    val items = withContext(Dispatchers.Default) {
+                        DataStatistics.DecodeJson(result).toList()
+                    }
+                    _uiState.update { it.copy(statistics = items, isLoading = false) }
+                } else {
+                    Log.w(TAG, "Server statistics feed returned null")
+                    _uiState.update { it.copy(isLoading = false, error = "Failed to load statistics") }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to load server statistics", t)
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        error = t.localizedMessage ?: "Failed to load statistics"
+                    )
+                }
             }
         }
     }
@@ -133,17 +188,26 @@ class ServerInfoViewModel(application: Application) : AndroidViewModel(applicati
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val count = database.stationDao().getStationCount()
-                val lastSync = sharedPref.getString("last_db_sync_time", "Never") ?: "Never"
+                val lastSync = try {
+                    sharedPref.getString("last_db_sync_time", "Never") ?: "Never"
+                } catch (t: Throwable) {
+                    Log.w(TAG, "Failed to read last_db_sync_time", t)
+                    "Never"
+                }
                 val entities = database.stationDao().getRecentlyChangedStations()
                 val stations = entities.map { it.toDataStation() }
-                
-                _uiState.update { it.copy(
-                    localStationCount = count,
-                    lastSyncTime = lastSync,
-                    recentChanges = stations
-                ) }
-            } catch (e: Exception) {
-                android.util.Log.e("DB_ERROR", "Failed to load local DB info", e)
+
+                _uiState.update {
+                    it.copy(
+                        localStationCount = count,
+                        lastSyncTime = lastSync,
+                        recentChanges = stations
+                    )
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to load local DB info", t)
             }
         }
     }
@@ -162,35 +226,50 @@ class ServerInfoViewModel(application: Application) : AndroidViewModel(applicati
 
     private fun startSyncWorker(mode: String) {
         viewModelScope.launch {
-            if (!Utils.hasAnyConnection(app)) {
-                val errorMsg = app.getString(R.string.database_error_no_connection)
-                _uiState.update { it.copy(isSyncing = false, error = errorMsg) }
-                return@launch
-            }
+            try {
+                if (!Utils.hasAnyConnection(app)) {
+                    val errorMsg = app.getString(R.string.database_error_no_connection)
+                    Log.w(TAG, "Manual sync skipped (mode=$mode): no network connection")
+                    _uiState.update { it.copy(isSyncing = false, error = errorMsg) }
+                    return@launch
+                }
 
-            _uiState.update { it.copy(isSyncing = true, currentSyncMode = mode, error = null) }
-            
-            val syncRequest = OneTimeWorkRequestBuilder<DatabaseUpdate>()
-                .setInputData(workDataOf(DatabaseUpdate.KEY_MODE to mode))
-                .build()
-            
-            val workManager = WorkManager.getInstance(app)
-            workManager.enqueueUniqueWork(
-                "radio_database_sync_manual",
-                androidx.work.ExistingWorkPolicy.KEEP,
-                syncRequest
-            )
+                _uiState.update { it.copy(isSyncing = true, currentSyncMode = mode, error = null) }
 
-            workManager.getWorkInfoByIdFlow(syncRequest.id).collect { workInfo ->
-                if (workInfo != null) {
-                    if (workInfo.state.isFinished) {
-                        if (workInfo.state == androidx.work.WorkInfo.State.FAILED) {
-                            val errorText = workInfo.outputData.getString("error") 
-                                ?: app.getString(R.string.database_error_failed)
-                            _uiState.update { it.copy(isSyncing = false, error = errorText) }
+                val syncRequest = OneTimeWorkRequestBuilder<DatabaseUpdate>()
+                    .setInputData(workDataOf(DatabaseUpdate.KEY_MODE to mode))
+                    .build()
+
+                val workManager = WorkManager.getInstance(app)
+                workManager.enqueueUniqueWork(
+                    "radio_database_sync_manual",
+                    androidx.work.ExistingWorkPolicy.KEEP,
+                    syncRequest
+                )
+
+                workManager.getWorkInfoByIdFlow(syncRequest.id).collect { workInfo ->
+                    if (workInfo != null && workInfo.state.isFinished) {
+                        when (workInfo.state) {
+                            WorkInfo.State.FAILED -> {
+                                val errorText = workInfo.outputData.getString("error")
+                                    ?: app.getString(R.string.database_error_failed)
+                                Log.w(TAG, "Manual sync worker failed (mode=$mode): $errorText")
+                                _uiState.update { it.copy(isSyncing = false, error = errorText) }
+                            }
+                            WorkInfo.State.CANCELLED -> {
+                                Log.i(TAG, "Manual sync worker cancelled (mode=$mode)")
+                                _uiState.update { it.copy(isSyncing = false, syncProgressText = "") }
+                            }
+                            else -> Unit
                         }
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to start or observe sync worker (mode=$mode)", t)
+                val errorText = t.localizedMessage ?: app.getString(R.string.database_error_failed)
+                _uiState.update { it.copy(isSyncing = false, syncProgressText = "", error = errorText) }
             }
         }
     }
