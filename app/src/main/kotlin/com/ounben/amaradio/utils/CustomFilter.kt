@@ -1,15 +1,23 @@
 package com.ounben.amaradio.utils
 
-import com.ounben.amaradio.Utils
+import android.util.Log
 import kotlinx.coroutines.*
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.Duration.Companion.milliseconds
 
 abstract class CustomFilter {
+    companion object {
+        private const val TAG = "CustomFilter"
+    }
+
     private var mDelayer: Delayer? = null
     private val mLock = Any()
-    
-    private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+
+    private val scope = CoroutineScope(
+        Dispatchers.Main + SupervisorJob() + CoroutineExceptionHandler { _, throwable ->
+            Log.e(TAG, "Uncaught coroutine exception in CustomFilter", throwable)
+        }
+    )
     private var filterJob: Job? = null
     private val filterRequestId = AtomicInteger(0)
 
@@ -19,28 +27,49 @@ abstract class CustomFilter {
 
     fun filter(constraint: CharSequence?, listener: FilterListener?) {
         val delayValue = synchronized(mLock) {
-            mDelayer?.getPostingDelay(constraint) ?: 0
+            try {
+                (mDelayer?.getPostingDelay(constraint) ?: 0L).coerceAtLeast(0L)
+            } catch (t: Throwable) {
+                Log.w(TAG, "Delayer.getPostingDelay failed", t)
+                0L
+            }
         }
-        
+
         filterJob?.cancel()
         val requestId = filterRequestId.incrementAndGet()
-        
+
         filterJob = scope.launch {
-            if (delayValue > 0) delay(delayValue.milliseconds)
-            
-            val results = withContext(Dispatchers.IO) {
-                try {
-                    performFiltering(constraint)
-                } catch (e: Exception) {
-                    if (Utils.isDebug) e.printStackTrace()
-                    FilterResults()
+            try {
+                if (delayValue > 0L) delay(delayValue.milliseconds)
+
+                val results = withContext(Dispatchers.IO) {
+                    try {
+                        performFiltering(constraint)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "performFiltering failed", t)
+                        FilterResults()
+                    }
                 }
-            }
-            
-            // Check if this is still the latest request
-            if (requestId == filterRequestId.get()) {
-                publishResults(constraint, results)
-                listener?.onFilterComplete(results.count)
+
+                // Check if this is still the latest request
+                if (requestId == filterRequestId.get()) {
+                    try {
+                        publishResults(constraint, results)
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "publishResults failed", t)
+                    }
+                    try {
+                        listener?.onFilterComplete(results.count)
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "FilterListener.onFilterComplete failed", t)
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Filter execution failed", t)
             }
         }
     }

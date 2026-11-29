@@ -1,10 +1,12 @@
 package com.ounben.amaradio.utils
 
 import android.content.Context
+import android.util.Log
 import androidx.preference.PreferenceManager
 import kotlin.math.roundToInt
 
 object UiScaler {
+    private const val TAG = "UiScaler"
     const val PREF_KEY_UI_SCALE = "ui_scale_level"
 
     const val MIN_SCALE = 0.80f
@@ -49,7 +51,8 @@ object UiScaler {
         return try {
             val prefs = PreferenceManager.getDefaultSharedPreferences(context)
             parseScaleFactor(prefs.getString(PREF_KEY_UI_SCALE, "standard"))
-        } catch (_: Exception) {
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read UI scale preference, using standard scale", t)
             SCALE_STANDARD
         }
     }
@@ -62,8 +65,13 @@ object UiScaler {
     fun wrapContext(context: Context): Context = context
 
     fun scaleDimension(context: Context, dimenResId: Int): Int {
-        val original = context.resources.getDimensionPixelSize(dimenResId)
-        return (original * getScaleFactor(context)).toInt()
+        return try {
+            val original = context.resources.getDimensionPixelSize(dimenResId)
+            (original * getScaleFactor(context)).toInt()
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to scale dimension resId=$dimenResId", t)
+            0
+        }
     }
 
     fun scaleValue(context: Context, value: Int): Int {
@@ -75,10 +83,16 @@ object UiScaler {
     }
 
     fun getGridColumnCount(context: Context): Int {
-        val factor = getScaleFactor(context)
-        val displayMetrics = context.resources.displayMetrics
-        val screenWidthDp = displayMetrics.widthPixels / displayMetrics.density
-        val itemWidthDp = 100f * factor
-        return (screenWidthDp / itemWidthDp).toInt().coerceAtLeast(2)
+        return try {
+            val factor = getScaleFactor(context)
+            val displayMetrics = context.resources.displayMetrics
+            if (displayMetrics.density <= 0f || factor <= 0f) return 2
+            val screenWidthDp = displayMetrics.widthPixels / displayMetrics.density
+            val itemWidthDp = 100f * factor
+            (screenWidthDp / itemWidthDp).toInt().coerceAtLeast(2)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to compute grid column count", t)
+            2
+        }
     }
 }

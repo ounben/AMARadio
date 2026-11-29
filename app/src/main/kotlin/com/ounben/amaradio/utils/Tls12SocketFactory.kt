@@ -1,5 +1,6 @@
 package com.ounben.amaradio.utils
 
+import android.util.Log
 import java.io.IOException
 import java.net.InetAddress
 import java.net.Socket
@@ -48,12 +49,17 @@ class Tls12SocketFactory(private val delegate: SSLSocketFactory) : SSLSocketFact
 
     private fun patch(s: Socket): Socket {
         if (s is SSLSocket) {
-            s.enabledProtocols = TLS_V12_ONLY
+            try {
+                s.enabledProtocols = TLS_V12_ONLY
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to enforce TLSv1.2 protocol on SSLSocket", t)
+            }
         }
         return s
     }
 
     companion object {
+        private const val TAG = "Tls12SocketFactory"
         private val TLS_V12_ONLY = arrayOf("TLSv1.2")
     }
 }
