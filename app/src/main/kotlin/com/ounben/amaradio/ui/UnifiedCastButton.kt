@@ -45,11 +45,18 @@ import com.ounben.amaradio.cast.fcast.FCastManager
 @Composable
 fun CastButton(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val sharedPref = remember(context) { PreferenceManager.getDefaultSharedPreferences(context.applicationContext) }
+    val sharedPref = remember(context) {
+        try {
+            PreferenceManager.getDefaultSharedPreferences(context.applicationContext)
+        } catch (t: Throwable) {
+            Log.w("ama_fcast_ui", "Failed to access SharedPreferences in CastButton", t)
+            null
+        }
+    }
     var activeBackend by remember {
         mutableStateOf(
             CastBackend.resolve(
-                sharedPref.getString(CastBackend.PREF_KEY, null),
+                try { sharedPref?.getString(CastBackend.PREF_KEY, null) } catch (_: Throwable) { null },
                 CastManager.isGoogleCastSupported
             )
         )
@@ -59,14 +66,22 @@ fun CastButton(modifier: Modifier = Modifier) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
             if (key == CastBackend.PREF_KEY) {
                 activeBackend = CastBackend.resolve(
-                    prefs.getString(CastBackend.PREF_KEY, null),
+                    try { prefs.getString(CastBackend.PREF_KEY, null) } catch (_: Throwable) { null },
                     CastManager.isGoogleCastSupported
                 )
             }
         }
-        sharedPref.registerOnSharedPreferenceChangeListener(listener)
+        try {
+            sharedPref?.registerOnSharedPreferenceChangeListener(listener)
+        } catch (t: Throwable) {
+            Log.w("ama_fcast_ui", "Failed to register cast backend listener", t)
+        }
         onDispose {
-            sharedPref.unregisterOnSharedPreferenceChangeListener(listener)
+            try {
+                sharedPref?.unregisterOnSharedPreferenceChangeListener(listener)
+            } catch (t: Throwable) {
+                Log.w("ama_fcast_ui", "Failed to unregister cast backend listener", t)
+            }
         }
     }
 
@@ -87,8 +102,13 @@ private fun FCastButton(modifier: Modifier = Modifier) {
         Manifest.permission.ACCESS_LOCAL_NETWORK
     } else null
 
-    fun permissionGranted(): Boolean = requiredPermission == null ||
-        ContextCompat.checkSelfPermission(context, requiredPermission) == PackageManager.PERMISSION_GRANTED
+    fun permissionGranted(): Boolean = try {
+        requiredPermission == null ||
+            ContextCompat.checkSelfPermission(context, requiredPermission) == PackageManager.PERMISSION_GRANTED
+    } catch (t: Throwable) {
+        Log.w("ama_fcast_ui", "Failed checking local network permission", t)
+        false
+    }
 
     var hasPermission by remember { mutableStateOf(permissionGranted()) }
     var showDeviceDialog by remember { mutableStateOf(false) }
@@ -167,21 +187,20 @@ private fun FCastButton(modifier: Modifier = Modifier) {
                         showSettings = false
                         if (openSettings) {
                             try {
-                                context.startActivity(
-                                    Intent(
-                                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                        Uri.parse("package:${context.packageName}")
-                                    )
+                                val settingsIntent = Intent(
+                                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                    Uri.parse("package:${context.packageName}")
                                 )
-                            } catch (e: Exception) {
-                                Log.w("ama_fcast_ui", "Failed to open app details settings", e)
+                                com.ounben.amaradio.Utils.safeStartActivity(context, settingsIntent)
+                            } catch (t: Throwable) {
+                                Log.w("ama_fcast_ui", "Failed to open app details settings", t)
                             }
                         } else {
                             requiredPermission?.let {
                                 try {
                                     permissionLauncher.launch(it)
-                                } catch (e: Exception) {
-                                    Log.w("ama_fcast_ui", "Failed to launch local network permission request", e)
+                                } catch (t: Throwable) {
+                                    Log.w("ama_fcast_ui", "Failed to launch local network permission request", t)
                                 }
                             }
                         }

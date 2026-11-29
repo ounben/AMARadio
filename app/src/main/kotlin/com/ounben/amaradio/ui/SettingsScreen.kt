@@ -80,8 +80,13 @@ fun SettingsScreen(
 
     val context = LocalContext.current
     fun checkBatteryIgnoring(): Boolean {
-        val pm = context.applicationContext.getSystemService(Context.POWER_SERVICE) as? PowerManager
-        return pm?.isIgnoringBatteryOptimizations(context.packageName) == true
+        return try {
+            val pm = context.applicationContext.getSystemService(Context.POWER_SERVICE) as? PowerManager
+            pm?.isIgnoringBatteryOptimizations(context.packageName) == true
+        } catch (t: Throwable) {
+            android.util.Log.w("SettingsScreen", "Failed to check battery optimization status", t)
+            true
+        }
     }
     var isIgnoringBatteryOpt by remember { mutableStateOf(checkBatteryIgnoring()) }
 
@@ -101,18 +106,20 @@ fun SettingsScreen(
             if (!uiState.isReviewCompleted || !isIgnoringBatteryOpt) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     if (!uiState.isReviewCompleted) {
-                        val app = LocalContext.current.applicationContext as AMARadioApp
-                        SettingsClickable(
-                            title = stringResource(app.reviewManager.getLabelRes()),
-                            summary = stringResource(app.reviewManager.getSummaryRes()),
-                            icon = Icons.Default.Star,
-                            verticalPadding = 4.dp,
-                            onClick = onRateApp
-                        )
-                        HorizontalDivider(
-                            modifier = Modifier.padding(vertical = 4.dp),
-                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f)
-                        )
+                        val app = LocalContext.current.applicationContext as? AMARadioApp
+                        if (app != null) {
+                            SettingsClickable(
+                                title = stringResource(app.reviewManager.getLabelRes()),
+                                summary = stringResource(app.reviewManager.getSummaryRes()),
+                                icon = Icons.Default.Star,
+                                verticalPadding = 4.dp,
+                                onClick = onRateApp
+                            )
+                            HorizontalDivider(
+                                modifier = Modifier.padding(vertical = 4.dp),
+                                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f)
+                            )
+                        }
                     }
 
                     if (!isIgnoringBatteryOpt) {
@@ -175,9 +182,9 @@ fun SettingsScreen(
                         )
                     }
 
-                    if (serverInfoUiState.error != null) {
+                    serverInfoUiState.error?.let { errorText ->
                         Text(
-                            text = serverInfoUiState.error!!,
+                            text = errorText,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.error,
                             fontWeight = FontWeight.Bold
@@ -291,9 +298,8 @@ fun SettingsScreen(
                         val list = mutableListOf(
                             FilterViewModel.CategoryItem("SYSTEM", systemLabel, emoji = "🌐", count = 0)
                         )
-                        val app = context.applicationContext as AMARadioApp
                         try {
-                            val inputStream = app.resources.openRawResource(R.raw.countries)
+                            val inputStream = context.applicationContext.resources.openRawResource(R.raw.countries)
                             val jsonContent = inputStream.bufferedReader().use { it.readText() }
                             val json = Json { ignoreUnknownKeys = true }
                             val countries = json.decodeFromString<List<CountryJson>>(jsonContent)
@@ -305,8 +311,8 @@ fun SettingsScreen(
                                 FilterViewModel.CategoryItem(code, label, emoji = emoji, count = 0)
                             }.sortedBy { it.label }
                             list.addAll(categories)
-                        } catch (e: Exception) {
-                            android.util.Log.e("SettingsScreen", "Error parsing countries", e)
+                        } catch (t: Throwable) {
+                            android.util.Log.e("SettingsScreen", "Error parsing countries", t)
                         }
                         list
                     }

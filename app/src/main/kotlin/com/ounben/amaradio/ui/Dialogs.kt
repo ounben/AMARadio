@@ -823,11 +823,15 @@ fun TrackOptionsDialog(
                     },
                     leadingContent = { Icon(Icons.Default.ContentCopy, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
                     modifier = Modifier.clickable {
-                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                        if (clipboard != null) {
-                            val clip = ClipData.newPlainText("Track info", trackInfo)
-                            clipboard.setPrimaryClip(clip)
-                            android.widget.Toast.makeText(context, R.string.notify_track_info_copied, android.widget.Toast.LENGTH_SHORT).show()
+                        try {
+                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                            if (clipboard != null) {
+                                val clip = ClipData.newPlainText("Track info", trackInfo)
+                                clipboard.setPrimaryClip(clip)
+                                android.widget.Toast.makeText(context, R.string.notify_track_info_copied, android.widget.Toast.LENGTH_SHORT).show()
+                            }
+                        } catch (t: Throwable) {
+                            android.util.Log.w("Dialogs", "Failed to copy track info to clipboard", t)
                         }
                         onDismiss()
                     },

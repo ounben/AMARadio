@@ -11,6 +11,7 @@ import com.ounben.amaradio.Utils
 import com.ounben.amaradio.data.DataCategory
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.utils.EmojiUtils
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -111,115 +112,185 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
 
     private var isFirstTabsLoad = true
 
+    companion object {
+        private const val TAG = "FilterViewModel"
+    }
+
     init {
         viewModelScope.launch {
-            val userDb = AMARadioUserDatabase.getDatabase(app)
-            userDb.filterTabDao().getAllTabsFlow().collect { entities ->
-                val dbTabs = entities.map { it.toItem() }
-                val currentTabs = _uiState.value.tabs
-                
-                // SMART MERGE: Preserve stations in memory ONLY if criteria haven't changed
-                val mergedTabs = dbTabs.map { dbTab ->
-                    // Normalize sort keys for comparison
-                    val fixedSortBy = when (dbTab.sortBy) {
-                        "lastchange", "lastchangetime" -> "LastChangeTime"
-                        "name" -> "Name"
-                        "votes" -> "Votes"
-                        else -> dbTab.sortBy
-                    }
-                    val tab = if (fixedSortBy != dbTab.sortBy) dbTab.copy(sortBy = fixedSortBy) else dbTab
-                    
-                    val existing = currentTabs.find { it.id == tab.id }
-                    val criteriaChanged = existing != null && (
-                        existing.name != tab.name ||
-                        existing.countryCode != tab.countryCode ||
-                        existing.tag != tab.tag ||
-                        existing.languageCode != tab.languageCode ||
-                        existing.sortBy != tab.sortBy ||
-                        existing.reverse != tab.reverse
-                    )
+            try {
+                val userDb = AMARadioUserDatabase.getDatabase(app)
+                userDb.filterTabDao().getAllTabsFlow().collect { entities ->
+                    try {
+                        val dbTabs = entities.map { it.toItem() }
+                        val currentTabs = _uiState.value.tabs
 
-                    if (existing != null && existing.stations.isNotEmpty() && !criteriaChanged) {
-                        tab.copy(stations = existing.stations)
-                    } else {
-                        tab // Criteria changed or new tab: Drop old stations
-                    }
-                }
+                        // SMART MERGE: Preserve stations in memory ONLY if criteria haven't changed
+                        val mergedTabs = dbTabs.map { dbTab ->
+                            // Normalize sort keys for comparison
+                            val fixedSortBy = when (dbTab.sortBy) {
+                                "lastchange", "lastchangetime" -> "LastChangeTime"
+                                "name" -> "Name"
+                                "votes" -> "Votes"
+                                else -> dbTab.sortBy
+                            }
+                            val tab = if (fixedSortBy != dbTab.sortBy) dbTab.copy(sortBy = fixedSortBy) else dbTab
 
-                val savedIndex = sharedPref.getInt("filter_selected_index", 0)
-                
-                // FALLBACK: Only if confirmed empty
-                val finalTabs = if (mergedTabs.isEmpty()) {
-                    listOf(FilterTabItem(label = "Filter"))
-                } else {
-                    mergedTabs
-                }
+                            val existing = currentTabs.find { it.id == tab.id }
+                            val criteriaChanged = existing != null && (
+                                existing.name != tab.name ||
+                                existing.countryCode != tab.countryCode ||
+                                existing.tag != tab.tag ||
+                                existing.languageCode != tab.languageCode ||
+                                existing.sortBy != tab.sortBy ||
+                                existing.reverse != tab.reverse
+                            )
 
-                _uiState.update { it.copy(
-                    tabs = finalTabs, 
-                    selectedTabIndex = savedIndex.coerceIn(0, finalTabs.size - 1),
-                    isLoadedFromDb = true
-                ) }
-                
-                // Trigger initial search ONLY on first load
-                if (isFirstTabsLoad) {
-                    isFirstTabsLoad = false
-                    finalTabs.forEachIndexed { index, tab ->
-                        if (tab.stations.isEmpty() && (tab.name.isNotEmpty() || tab.countryCode.isNotEmpty() || tab.tag.isNotEmpty())) {
-                            performSearch(index)
+                            if (existing != null && existing.stations.isNotEmpty() && !criteriaChanged) {
+                                tab.copy(stations = existing.stations)
+                            } else {
+                                tab // Criteria changed or new tab: Drop old stations
+                            }
                         }
+
+                        val savedIndex = try {
+                            sharedPref.getInt("filter_selected_index", 0)
+                        } catch (t: Throwable) {
+                            Log.w(TAG, "Failed to read filter_selected_index", t)
+                            0
+                        }
+
+                        // FALLBACK: Only if confirmed empty
+                        val finalTabs = if (mergedTabs.isEmpty()) {
+                            listOf(FilterTabItem(label = "Filter"))
+                        } else {
+                            mergedTabs
+                        }
+
+                        _uiState.update {
+                            it.copy(
+                                tabs = finalTabs,
+                                selectedTabIndex = savedIndex.coerceIn(0, finalTabs.size - 1),
+                                isLoadedFromDb = true
+                            )
+                        }
+
+                        // Trigger initial search ONLY on first load
+                        if (isFirstTabsLoad) {
+                            isFirstTabsLoad = false
+                            finalTabs.forEachIndexed { index, tab ->
+                                if (tab.stations.isEmpty() && (tab.name.isNotEmpty() || tab.countryCode.isNotEmpty() || tab.tag.isNotEmpty())) {
+                                    performSearch(index)
+                                }
+                            }
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "Failed processing filter tabs update", t)
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Filter tabs flow collection failed", t)
             }
         }
-        
+
         // REAKTIVE DATEN: Nur für Tags und Sprachen (SQL-Tabellen)
         viewModelScope.launch {
-            val db = AMARadioDatabase.getDatabase(app)
-            
-            launch {
-                db.tagCacheDao().getAllTagsFlow().collect { entities ->
-                    if (entities.isNotEmpty()) {
-                        _uiState.update { it.copy(tags = entities.map { CategoryItem(it.tagName, it.tagName, count = it.stationCount ?: 0) }) }
-                    }
-                }
-            }
+            try {
+                val db = AMARadioDatabase.getDatabase(app)
 
-            launch {
-                db.languageCacheDao().getAllLanguagesFlow().collect { entities ->
-                    if (entities.isNotEmpty()) {
-                        _uiState.update { it.copy(languages = entities.map { 
-                            val label = it.languageName.replaceFirstChar { c -> if (c.isLowerCase()) c.titlecase(Locale.ROOT) else c.toString() }
-                            CategoryItem(it.languageName, label, count = it.stationCount ?: 0)
-                        }.sortedBy { it.label }) }
+                launch {
+                    try {
+                        db.tagCacheDao().getAllTagsFlow().collect { entities ->
+                            if (entities.isNotEmpty()) {
+                                _uiState.update { it.copy(tags = entities.map { CategoryItem(it.tagName, it.tagName, count = it.stationCount ?: 0) }) }
+                            }
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "Tag cache flow collection failed", t)
                     }
                 }
+
+                launch {
+                    try {
+                        db.languageCacheDao().getAllLanguagesFlow().collect { entities ->
+                            if (entities.isNotEmpty()) {
+                                _uiState.update {
+                                    it.copy(
+                                        languages = entities.map {
+                                            val label = it.languageName.replaceFirstChar { c -> if (c.isLowerCase()) c.titlecase(Locale.ROOT) else c.toString() }
+                                            CategoryItem(it.languageName, label, count = it.stationCount ?: 0)
+                                        }.sortedBy { it.label }
+                                    )
+                                }
+                            }
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "Language cache flow collection failed", t)
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed initializing tag/language cache observers", t)
             }
         }
 
         // Initiales Laden
         viewModelScope.launch {
-            delay(100.milliseconds)
-            fetchMetadata()
+            try {
+                delay(100.milliseconds)
+                fetchMetadata()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Initial fetchMetadata launch failed", t)
+            }
         }
-        
+
         viewModelScope.launch {
-            app.favouriteManager.stationsFlow.collect { favorites ->
-                val ids = favorites.map { it.StationUuid }.toSet()
-                _uiState.update { it.copy(favoriteIds = ids) }
+            try {
+                app.favouriteManager.stationsFlow.collect { favorites ->
+                    val ids = favorites.map { it.StationUuid }.toSet()
+                    _uiState.update { it.copy(favoriteIds = ids) }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Favorites flow collection failed", t)
             }
         }
 
         refreshGridMode()
-        sharedPref.registerOnSharedPreferenceChangeListener(prefListener)
+        try {
+            sharedPref.registerOnSharedPreferenceChangeListener(prefListener)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to register SharedPreferences listener", t)
+        }
     }
 
     override fun onCleared() {
-        sharedPref.unregisterOnSharedPreferenceChangeListener(prefListener)
+        try {
+            sharedPref.unregisterOnSharedPreferenceChangeListener(prefListener)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to unregister SharedPreferences listener", t)
+        }
     }
 
     fun refreshGridMode() {
-        val isGrid = sharedPref.getBoolean("icons_only_favorites_style", false)
+        val isGrid = try {
+            sharedPref.getBoolean("icons_only_favorites_style", false)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read grid mode preference", t)
+            false
+        }
         _uiState.update { it.copy(isGrid = isGrid) }
     }
 
@@ -228,28 +299,41 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
         if (!state.isLoadedFromDb) return
 
         viewModelScope.launch(Dispatchers.IO) {
-            val userDb = AMARadioUserDatabase.getDatabase(app)
-            val entities = state.tabs.mapIndexed { index, item -> item.toEntity(index) }
-            // ATOMIC UPDATE: Use the transaction method to prevent empty emission flickering
-            userDb.filterTabDao().updateAllTabs(entities)
-            
-            sharedPref.edit {
-                putInt("filter_selected_index", state.selectedTabIndex)
+            try {
+                val userDb = AMARadioUserDatabase.getDatabase(app)
+                val entities = state.tabs.mapIndexed { index, item -> item.toEntity(index) }
+                // ATOMIC UPDATE: Use the transaction method to prevent empty emission flickering
+                userDb.filterTabDao().updateAllTabs(entities)
+
+                sharedPref.edit {
+                    putInt("filter_selected_index", state.selectedTabIndex)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to save filter tabs", t)
             }
         }
     }
 
     // Tab Management
     fun selectTab(index: Int) {
-        _uiState.update { it.copy(selectedTabIndex = index) }
-        sharedPref.edit {
-            putInt("filter_selected_index", index)
+        val safeIndex = _uiState.value.tabs.let { tabs ->
+            if (tabs.isEmpty()) 0 else index.coerceIn(0, tabs.size - 1)
+        }
+        _uiState.update { it.copy(selectedTabIndex = safeIndex) }
+        try {
+            sharedPref.edit {
+                putInt("filter_selected_index", safeIndex)
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to persist selected filter tab index", t)
         }
     }
 
     fun addTab() {
         if (_uiState.value.tabs.size >= 5) return
-        _uiState.update { 
+        _uiState.update {
             val newTabs = it.tabs + FilterTabItem(label = "")
             it.copy(tabs = newTabs, selectedTabIndex = newTabs.size - 1)
         }
@@ -257,8 +341,10 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun removeTab(index: Int) {
-        if (_uiState.value.tabs.size <= 1) return
-        _uiState.update { 
+        val currentTabs = _uiState.value.tabs
+        if (currentTabs.size <= 1 || index !in currentTabs.indices) return
+        _uiState.update {
+            if (it.tabs.size <= 1 || index !in it.tabs.indices) return@update it
             val newTabs = it.tabs.toMutableList().apply { removeAt(index) }
             val newIndex = if (it.selectedTabIndex >= newTabs.size) newTabs.size - 1 else it.selectedTabIndex
             it.copy(tabs = newTabs, selectedTabIndex = newIndex)
@@ -398,42 +484,48 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
 
     fun fetchMetadata() {
         viewModelScope.launch {
-            val db = AMARadioDatabase.getDatabase(app)
-            
-            // 1. LÄNDER: Direkt aus R.raw.radio_browser_country_cache laden (100% offline, kein Netzwerkaufruf)
-            val countriesData = withContext(Dispatchers.IO) { loadRawResource(R.raw.radio_browser_country_cache) }
-            val processedCountries = withContext(Dispatchers.Default) {
-                countriesData.map { 
-                    val label = CountryCodeDictionary.instance.getCountryByCode(it.Name) ?: it.Name
-                    val emoji = EmojiUtils.getFlagEmoji(it.Name) ?: ""
-                    CategoryItem(it.Name, label, emoji, count = it.UsedCount)
-                }.sortedBy { it.label }
-            }
+            try {
+                val db = AMARadioDatabase.getDatabase(app)
 
-            // 2. TAGS & SPRACHEN: Direkt aus R.raw laden wenn DB leer ist (100% offline, kein Netzwerkaufruf)
-            val localTags = withContext(Dispatchers.IO) { db.tagCacheDao().getAllTags() }
-            val localLanguages = withContext(Dispatchers.IO) { db.languageCacheDao().getAllLanguages() }
+                // 1. LÄNDER: Direkt aus R.raw.radio_browser_country_cache laden (100% offline, kein Netzwerkaufruf)
+                val countriesData = withContext(Dispatchers.IO) { loadRawResource(R.raw.radio_browser_country_cache) }
+                val processedCountries = withContext(Dispatchers.Default) {
+                    countriesData.map {
+                        val label = CountryCodeDictionary.instance.getCountryByCode(it.Name) ?: it.Name
+                        val emoji = EmojiUtils.getFlagEmoji(it.Name) ?: ""
+                        CategoryItem(it.Name, label, emoji, count = it.UsedCount)
+                    }.sortedBy { it.label }
+                }
 
-            if (localTags.isEmpty()) {
-                val tagsData = withContext(Dispatchers.IO) { loadRawResource(R.raw.radio_browser_tag_cache) }
-                if (tagsData.isNotEmpty()) {
-                    withContext(Dispatchers.IO) {
-                        db.tagCacheDao().insertAll(tagsData.map { TagCacheEntity(it.Name, it.UsedCount, it.UsedCount) })
+                // 2. TAGS & SPRACHEN: Direkt aus R.raw laden wenn DB leer ist (100% offline, kein Netzwerkaufruf)
+                val localTags = withContext(Dispatchers.IO) { db.tagCacheDao().getAllTags() }
+                val localLanguages = withContext(Dispatchers.IO) { db.languageCacheDao().getAllLanguages() }
+
+                if (localTags.isEmpty()) {
+                    val tagsData = withContext(Dispatchers.IO) { loadRawResource(R.raw.radio_browser_tag_cache) }
+                    if (tagsData.isNotEmpty()) {
+                        withContext(Dispatchers.IO) {
+                            db.tagCacheDao().insertAll(tagsData.map { TagCacheEntity(it.Name, it.UsedCount, it.UsedCount) })
+                        }
                     }
                 }
-            }
 
-            if (localLanguages.isEmpty()) {
-                val languagesData = withContext(Dispatchers.IO) { loadRawResource(R.raw.radio_browser_language_cache) }
-                if (languagesData.isNotEmpty()) {
-                    withContext(Dispatchers.IO) {
-                        db.languageCacheDao().insertAll(languagesData.map { LanguageCacheEntity(it.Name, it.UsedCount, it.UsedCount) })
+                if (localLanguages.isEmpty()) {
+                    val languagesData = withContext(Dispatchers.IO) { loadRawResource(R.raw.radio_browser_language_cache) }
+                    if (languagesData.isNotEmpty()) {
+                        withContext(Dispatchers.IO) {
+                            db.languageCacheDao().insertAll(languagesData.map { LanguageCacheEntity(it.Name, it.UsedCount, it.UsedCount) })
+                        }
                     }
                 }
-            }
 
-            // UI-State nur für Länder sofort setzen (Tags/Sprachen kommen über Flows)
-            _uiState.update { it.copy(countries = processedCountries) }
+                // UI-State nur für Länder sofort setzen (Tags/Sprachen kommen über Flows)
+                _uiState.update { it.copy(countries = processedCountries) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "fetchMetadata() failed", t)
+            }
         }
     }
 
@@ -445,73 +537,88 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
                 if (root.containsKey("rows")) root["rows"]?.jsonArray?.toString() ?: "[]" else "[$content]"
             } else content
             DataCategory.DecodeJson(jsonToDecode).toList()
-        } catch (e: Exception) {
-            Log.e("FilterViewModel", "Error loading raw resource $resId", e)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error loading raw resource $resId", t)
             emptyList()
         }
     }
 
     fun performSearch(index: Int) {
         viewModelScope.launch {
-            // 1. Clear current stations immediately to force a full reload and show loading
-            updateTabAt(index) { it.copy(stations = emptyList()) }
-            _uiState.update { it.copy(isSearching = true, error = null) }
-            
-            val state = _uiState.value
-            val tab = state.tabs.getOrNull(index) ?: return@launch
-            val nameQuery = tab.name.trim()
-            val queryWords = nameQuery.split(Regex("\\s+")).filter { it.isNotBlank() }
-
-            // 2. Fetch from DB
-            val localResults = withContext(Dispatchers.IO) {
-                val dao = AMARadioDatabase.getDatabase(app).stationDao()
-                dao.getStationsFiltered(
-                    w1 = queryWords.getOrNull(0),
-                    w2 = queryWords.getOrNull(1),
-                    w3 = queryWords.getOrNull(2),
-                    countryCode = tab.countryCode.ifEmpty { null },
-                    language = tab.languageCode.ifEmpty { null },
-                    tag1 = tab.tag.ifEmpty { null },
-                    tag2 = tab.tag2.ifEmpty { null },
-                    tag3 = tab.tag3.ifEmpty { null },
-                    tagOperator = tab.tagOperator,
-                    codec = tab.codec.ifEmpty { null },
-                    bitrate = tab.bitrate,
-                    bitrateOperator = tab.bitrateOperator,
-                    orderBy = tab.sortBy,
-                    reverse = if (tab.reverse) 1 else 0
-                )
-            }
-
-            val decoded = withContext(Dispatchers.Default) {
-                val list = localResults.map { it.toDataStation() }
-                
-                // Define the primary comparator based on user preference
-                val baseComparator = when (tab.sortBy) {
-                    "Name" -> compareBy<DataRadioStation> { it.Name.trim().lowercase(Locale.ROOT) }
-                    "Votes" -> compareBy<DataRadioStation> { it.Votes }
-                    "clickcount" -> compareBy<DataRadioStation> { it.ClickCount }
-                    "LastChangeTime" -> compareBy<DataRadioStation> { it.LastChangeTime }
-                    else -> compareBy<DataRadioStation> { it.ClickCount }
-                }
-                
-                val userComparator = if (tab.reverse) baseComparator.reversed() else baseComparator
-
-                // PURE SORT: In Filter Tabs, we respect the user's sort choice strictly.
-                // We don't use Search relevance weighting here to avoid "jumping" items.
-                // Secondary sort is always 'clickcount' (if sorting by name) or 'Name' (otherwise).
-                val finalComparator = if (tab.sortBy == "Name") {
-                    userComparator.thenByDescending { it.ClickCount }
-                } else {
-                    userComparator.thenBy { it.Name.trim().lowercase(Locale.ROOT) }
+            try {
+                val tab = _uiState.value.tabs.getOrNull(index) ?: run {
+                    _uiState.update { it.copy(isSearching = false) }
+                    return@launch
                 }
 
-                list.sortedWith(finalComparator)
-            }
+                // 1. Clear current stations immediately to force a full reload and show loading
+                updateTabAt(index) { it.copy(stations = emptyList()) }
+                _uiState.update { it.copy(isSearching = true, error = null) }
 
-            // 3. Atomic update to ensure we don't overwrite other tab changes
-            updateTabAt(index) { it.copy(stations = decoded) }
-            _uiState.update { it.copy(isSearching = false) }
+                val nameQuery = tab.name.trim()
+                val queryWords = nameQuery.split(Regex("\\s+")).filter { it.isNotBlank() }
+
+                // 2. Fetch from DB
+                val localResults = withContext(Dispatchers.IO) {
+                    val dao = AMARadioDatabase.getDatabase(app).stationDao()
+                    dao.getStationsFiltered(
+                        w1 = queryWords.getOrNull(0),
+                        w2 = queryWords.getOrNull(1),
+                        w3 = queryWords.getOrNull(2),
+                        countryCode = tab.countryCode.ifEmpty { null },
+                        language = tab.languageCode.ifEmpty { null },
+                        tag1 = tab.tag.ifEmpty { null },
+                        tag2 = tab.tag2.ifEmpty { null },
+                        tag3 = tab.tag3.ifEmpty { null },
+                        tagOperator = tab.tagOperator,
+                        codec = tab.codec.ifEmpty { null },
+                        bitrate = tab.bitrate,
+                        bitrateOperator = tab.bitrateOperator,
+                        orderBy = tab.sortBy,
+                        reverse = if (tab.reverse) 1 else 0
+                    )
+                }
+
+                val decoded = withContext(Dispatchers.Default) {
+                    val list = localResults.map { it.toDataStation() }
+
+                    // Define the primary comparator based on user preference
+                    val baseComparator = when (tab.sortBy) {
+                        "Name" -> compareBy<DataRadioStation> { it.Name.trim().lowercase(Locale.ROOT) }
+                        "Votes" -> compareBy<DataRadioStation> { it.Votes }
+                        "clickcount" -> compareBy<DataRadioStation> { it.ClickCount }
+                        "LastChangeTime" -> compareBy<DataRadioStation> { it.LastChangeTime }
+                        else -> compareBy<DataRadioStation> { it.ClickCount }
+                    }
+
+                    val userComparator = if (tab.reverse) baseComparator.reversed() else baseComparator
+
+                    // PURE SORT: In Filter Tabs, we respect the user's sort choice strictly.
+                    // We don't use Search relevance weighting here to avoid "jumping" items.
+                    // Secondary sort is always 'clickcount' (if sorting by name) or 'Name' (otherwise).
+                    val finalComparator = if (tab.sortBy == "Name") {
+                        userComparator.thenByDescending { it.ClickCount }
+                    } else {
+                        userComparator.thenBy { it.Name.trim().lowercase(Locale.ROOT) }
+                    }
+
+                    list.sortedWith(finalComparator)
+                }
+
+                // 3. Atomic update to ensure we don't overwrite other tab changes
+                updateTabAt(index) { it.copy(stations = decoded) }
+                _uiState.update { it.copy(isSearching = false) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Filter search failed for tab index=$index", t)
+                _uiState.update {
+                    it.copy(
+                        isSearching = false,
+                        error = t.localizedMessage ?: "Search failed"
+                    )
+                }
+            }
         }
     }
 }

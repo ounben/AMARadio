@@ -95,8 +95,11 @@ import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.utils.EmojiUtils
 import com.ounben.amaradio.utils.StationIconProvider
 import com.ounben.amaradio.utils.StationPlaceholderUtils
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
@@ -115,6 +118,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
+private val stationIconCacheExceptionHandler = CoroutineExceptionHandler { _, throwable ->
+    Log.w("StationComposables", "Unhandled error caching station icon", throwable)
+}
+private val stationIconCacheScope = CoroutineScope(Dispatchers.IO + SupervisorJob() + stationIconCacheExceptionHandler)
+
 @Composable
 fun StationIcon(
     stationName: String,
@@ -126,48 +134,74 @@ fun StationIcon(
     val context = LocalContext.current
     val placeholderText = remember(stationName) { StationPlaceholderUtils.extractPlaceholderText(stationName) }
     val placeholderColor = remember(stationUuid) { Color(StationPlaceholderUtils.getPlaceholderColor(stationUuid)) }
-    
+
     val finalIconUri = remember(stationUuid, iconUrl) {
-        val iconDir = File(context.filesDir, "station_icons")
-        val iconFile = File(iconDir, "$stationUuid.jpg")
-        
-        if (!iconUrl.isNullOrBlank() && iconUrl.startsWith("file:/")) {
-            android.net.Uri.parse(iconUrl)
-        } else if (iconFile.exists()) {
-            StationIconProvider.getIconUri(stationUuid, stationName)
-        } else if (!iconUrl.isNullOrBlank() && iconUrl != "null" && iconUrl.startsWith("http")) {
-            android.net.Uri.parse(iconUrl)
-        } else {
+        try {
+            val iconDir = File(context.filesDir, "station_icons")
+            val iconFile = File(iconDir, "$stationUuid.jpg")
+
+            if (!iconUrl.isNullOrBlank() && iconUrl.startsWith("file:/")) {
+                android.net.Uri.parse(iconUrl)
+            } else if (iconFile.exists()) {
+                StationIconProvider.getIconUri(stationUuid, stationName)
+            } else if (!iconUrl.isNullOrBlank() && iconUrl != "null" && iconUrl.startsWith("http")) {
+                android.net.Uri.parse(iconUrl)
+            } else {
+                StationIconProvider.getIconUri(stationUuid, stationName)
+            }
+        } catch (t: Throwable) {
+            Log.w("StationComposables", "Failed to resolve icon URI for $stationUuid", t)
             StationIconProvider.getIconUri(stationUuid, stationName)
         }
     }
-    
+
     var isLoading by remember { mutableStateOf(true) }
     var isError by remember { mutableStateOf(false) }
 
     val imageRequest = remember(finalIconUri, stationUuid) {
         ImageRequest.Builder(context)
             .data(finalIconUri)
-            .size(512, 512) 
+            .size(512, 512)
             .allowHardware(false)
             .crossfade(true)
             .listener(
                 onSuccess = { _, result ->
-                    val iconDir = File(context.filesDir, "station_icons")
-                    val iconFile = File(iconDir, "$stationUuid.jpg")
                     if (stationUuid.isNotEmpty()) {
-                        CoroutineScope(Dispatchers.IO).launch {
+                        val appFilesDir = context.applicationContext.filesDir
+                        stationIconCacheScope.launch {
+                            var whiteBitmap: android.graphics.Bitmap? = null
+                            var generatedSource: android.graphics.Bitmap? = null
                             try {
+                                val iconDir = File(appFilesDir, "station_icons")
+                                val iconFile = File(iconDir, "$stationUuid.jpg")
                                 if (!iconDir.exists()) iconDir.mkdirs()
-                                val sourceBitmap = result.drawable.toBitmap(512, 512, android.graphics.Bitmap.Config.ARGB_8888)
-                                val whiteBitmap = android.graphics.Bitmap.createBitmap(512, 512, android.graphics.Bitmap.Config.ARGB_8888)
+                                val existingBitmap = (result.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
+                                    ?.takeUnless { it.isRecycled }
+                                val sourceBitmap = existingBitmap ?: result.drawable.toBitmap(
+                                    512,
+                                    512,
+                                    android.graphics.Bitmap.Config.ARGB_8888
+                                ).also { generatedSource = it }
+                                if (sourceBitmap.isRecycled) return@launch
+                                whiteBitmap = android.graphics.Bitmap.createBitmap(
+                                    sourceBitmap.width.coerceAtLeast(1),
+                                    sourceBitmap.height.coerceAtLeast(1),
+                                    android.graphics.Bitmap.Config.ARGB_8888
+                                )
                                 val canvas = android.graphics.Canvas(whiteBitmap)
                                 canvas.drawColor(android.graphics.Color.WHITE)
                                 canvas.drawBitmap(sourceBitmap, 0f, 0f, null)
                                 FileOutputStream(iconFile).use { out ->
                                     whiteBitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, out)
                                 }
-                            } catch (_: Exception) { }
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (t: Throwable) {
+                                Log.w("StationComposables", "Failed to cache station icon for $stationUuid", t)
+                            } finally {
+                                try { whiteBitmap?.recycle() } catch (_: Throwable) {}
+                                try { generatedSource?.recycle() } catch (_: Throwable) {}
+                            }
                         }
                     }
                 }

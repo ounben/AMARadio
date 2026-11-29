@@ -295,6 +295,13 @@ fun AddEditCustomStationDialog(
     ) { uri: Uri? ->
         iconUri = uri
     }
+    val launchPhotoPicker: () -> Unit = {
+        try {
+            photoPickerLauncher.launch("image/*")
+        } catch (t: Throwable) {
+            android.util.Log.w("CustomStationsTab", "Failed to launch image picker", t)
+        }
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -352,7 +359,7 @@ fun AddEditCustomStationDialog(
                                 .size(56.dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp))
-                                .clickable { photoPickerLauncher.launch("image/*") },
+                                .clickable { launchPhotoPicker() },
                             contentScale = ContentScale.Crop
                         )
                     } else {
@@ -361,7 +368,7 @@ fun AddEditCustomStationDialog(
                                 .size(56.dp)
                                 .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp))
                                 .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp))
-                                .clickable { photoPickerLauncher.launch("image/*") },
+                                .clickable { launchPhotoPicker() },
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -376,7 +383,7 @@ fun AddEditCustomStationDialog(
                     Spacer(modifier = Modifier.weight(1f))
 
                     TextButton(
-                        onClick = { photoPickerLauncher.launch("image/*") },
+                        onClick = { launchPhotoPicker() },
                         colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
                     ) {
                         Text(

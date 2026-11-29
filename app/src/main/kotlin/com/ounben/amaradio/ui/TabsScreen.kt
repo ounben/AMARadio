@@ -118,8 +118,13 @@ fun TabsScreen(
                             },
                             text = { 
                                 val manualCountry = remember {
-                                    val sp = androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
-                                    sp.getString("settings_manual_country_code", "SYSTEM") ?: "SYSTEM"
+                                    try {
+                                        val sp = androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
+                                        sp.getString("settings_manual_country_code", "SYSTEM") ?: "SYSTEM"
+                                    } catch (t: Throwable) {
+                                        android.util.Log.w("TabsScreen", "Failed to read settings_manual_country_code", t)
+                                        "SYSTEM"
+                                    }
                                 }
                                 val title = when (tab) {
                                     is MainTab.Local -> {

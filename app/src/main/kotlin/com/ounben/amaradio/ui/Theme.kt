@@ -1,9 +1,12 @@
 package com.ounben.amaradio.ui
 
 import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.SharedPreferences
+import android.util.Log
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
-import android.content.SharedPreferences
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -13,7 +16,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
@@ -105,13 +107,19 @@ val AmaradioLightColorScheme = lightColorScheme(
     surfaceTint = Color.Transparent
 )
 
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
 @Composable
 fun AMARadioTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
-    
+
     val useDarkTheme = when (Utils.getTheme(context)) {
         "dark" -> true
         "light" -> false
@@ -123,25 +131,42 @@ fun AMARadioTheme(
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
-            val window = (view.context as Activity).window
-            WindowCompat.getInsetsController(window, view).apply {
-                isAppearanceLightStatusBars = !useDarkTheme
-                isAppearanceLightNavigationBars = !useDarkTheme
+            try {
+                val window = view.context.findActivity()?.window ?: return@SideEffect
+                WindowCompat.getInsetsController(window, view).apply {
+                    isAppearanceLightStatusBars = !useDarkTheme
+                    isAppearanceLightNavigationBars = !useDarkTheme
+                }
+            } catch (t: Throwable) {
+                Log.w("AMARadioTheme", "Failed to update system bar appearance", t)
             }
         }
     }
 
     var scale by remember(context) { mutableFloatStateOf(UiScaler.getScaleFactor(context)) }
     DisposableEffect(context) {
-        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        val prefs = try {
+            PreferenceManager.getDefaultSharedPreferences(context)
+        } catch (t: Throwable) {
+            Log.w("AMARadioTheme", "Failed to access SharedPreferences for UI scale", t)
+            null
+        }
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (key == UiScaler.PREF_KEY_UI_SCALE) {
                 scale = UiScaler.getScaleFactor(context)
             }
         }
-        prefs.registerOnSharedPreferenceChangeListener(listener)
+        try {
+            prefs?.registerOnSharedPreferenceChangeListener(listener)
+        } catch (t: Throwable) {
+            Log.w("AMARadioTheme", "Failed to register UI scale preference listener", t)
+        }
         onDispose {
-            prefs.unregisterOnSharedPreferenceChangeListener(listener)
+            try {
+                prefs?.unregisterOnSharedPreferenceChangeListener(listener)
+            } catch (t: Throwable) {
+                Log.w("AMARadioTheme", "Failed to unregister UI scale preference listener", t)
+            }
         }
     }
 

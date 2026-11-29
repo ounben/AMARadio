@@ -40,7 +40,10 @@ fun AboutScreen(onBack: () -> Unit) {
                 @Suppress("DEPRECATION")
                 packageInfo.versionCode.toLong()
             }
-        } catch (_: Exception) { 169L }
+        } catch (t: Throwable) {
+            android.util.Log.w("AboutScreen", "Failed to read package versionCode", t)
+            169L
+        }
     }
     val fullVersion = "$version ($versionCode)"
 
@@ -154,7 +157,9 @@ fun AboutScreen(onBack: () -> Unit) {
                 modifier = Modifier.clickable {
                     try {
                         uriHandler.openUri(websiteUrl)
-                    } catch (_: Exception) {}
+                    } catch (t: Throwable) {
+                        android.util.Log.w("AboutScreen", "Failed to open website URL: $websiteUrl", t)
+                    }
                 }
             )
             
@@ -173,17 +178,21 @@ fun AboutScreen(onBack: () -> Unit) {
                             .firstOrNull()?.let { annotation ->
                                 try {
                                     uriHandler.openUri(annotation.item)
-                                } catch (_: Exception) {}
+                                } catch (t: Throwable) {
+                                    android.util.Log.w("AboutScreen", "Failed to open URL: ${annotation.item}", t)
+                                }
                             }
                         
                         annotatedString.getStringAnnotations(tag = "EMAIL", start = offset, end = offset)
                             .firstOrNull()?.let { annotation ->
-                                val intent = Intent(Intent.ACTION_SENDTO).apply {
-                                    data = Uri.parse("mailto:${annotation.item}")
-                                }
                                 try {
-                                    context.startActivity(intent)
-                                } catch (_: Exception) {}
+                                    val intent = Intent(Intent.ACTION_SENDTO).apply {
+                                        data = Uri.parse("mailto:${annotation.item}")
+                                    }
+                                    com.ounben.amaradio.Utils.safeStartActivity(context, intent, R.string.error_no_browser)
+                                } catch (t: Throwable) {
+                                    android.util.Log.w("AboutScreen", "Failed to open email intent", t)
+                                }
                             }
                     }
                 )

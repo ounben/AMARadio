@@ -90,7 +90,11 @@ fun MainScreen(
     // Observe player warnings
     LaunchedEffect(playerWarning) {
         playerWarning?.let { msgRes ->
-            android.widget.Toast.makeText(context, msgRes, android.widget.Toast.LENGTH_LONG).show()
+            try {
+                android.widget.Toast.makeText(context, msgRes, android.widget.Toast.LENGTH_LONG).show()
+            } catch (t: Throwable) {
+                android.util.Log.w("MainScreen", "Failed to display player warning toast", t)
+            }
             playerViewModel.clearWarning()
         }
     }
@@ -114,9 +118,16 @@ fun MainScreen(
     // 1. Determine Initial Route (Startup Action)
     val startRoute = remember(settingsUiState.startupAction) {
         val action = settingsUiState.startupAction
-        val sharedPref = PreferenceManager.getDefaultSharedPreferences(context)
-        val lastRoute = sharedPref.getString("last_view_route", Screen.Stations.route) ?: Screen.Stations.route
-        
+        val validStartRoutes = setOf(Screen.Stations.route, Screen.Favourites.route, Screen.History.route)
+        val lastRoute = try {
+            val sharedPref = PreferenceManager.getDefaultSharedPreferences(context)
+            val saved = sharedPref.getString("last_view_route", Screen.Stations.route) ?: Screen.Stations.route
+            if (saved in validStartRoutes) saved else Screen.Stations.route
+        } catch (t: Throwable) {
+            android.util.Log.w("MainScreen", "Failed to read last_view_route", t)
+            Screen.Stations.route
+        }
+
         when (action) {
             "history" -> Screen.History.route
             "favorites" -> Screen.Favourites.route
@@ -128,13 +139,17 @@ fun MainScreen(
 
     // 2. Save Last View Route
     LaunchedEffect(currentRoute) {
-        if (currentRoute != null && 
-            currentRoute != Screen.About.route && 
-            currentRoute != Screen.Statistics.route && 
+        if (currentRoute != null &&
+            currentRoute != Screen.About.route &&
+            currentRoute != Screen.Statistics.route &&
             currentRoute != Screen.Settings.route) {
-            val sharedPref = PreferenceManager.getDefaultSharedPreferences(context)
-            sharedPref.edit {
-                putString("last_view_route", currentRoute)
+            try {
+                val sharedPref = PreferenceManager.getDefaultSharedPreferences(context)
+                sharedPref.edit {
+                    putString("last_view_route", currentRoute)
+                }
+            } catch (t: Throwable) {
+                android.util.Log.w("MainScreen", "Failed to persist last_view_route", t)
             }
         }
     }
@@ -678,7 +693,8 @@ fun MainScreen(
 private fun sharedPrefHasExternalPlayer(context: Context): Boolean {
     return try {
         androidx.preference.PreferenceManager.getDefaultSharedPreferences(context).getBoolean("play_external", false)
-    } catch (_: Exception) {
+    } catch (t: Throwable) {
+        android.util.Log.w("MainScreen", "Failed to read play_external preference", t)
         false
     }
 }

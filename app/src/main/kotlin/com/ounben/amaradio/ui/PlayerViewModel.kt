@@ -3,6 +3,7 @@ package com.ounben.amaradio.ui
 import android.app.Application
 import android.content.Context
 import android.media.AudioManager
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.ounben.amaradio.AMARadioApp
@@ -15,6 +16,8 @@ import com.ounben.amaradio.service.PlayerService
 import com.ounben.amaradio.service.PlayerServiceUtil
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.station.live.StreamLiveInfo
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,7 +27,11 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class PlayerViewModel(application: Application) : AndroidViewModel(application) {
-    
+
+    companion object {
+        private const val TAG = "PlayerViewModel"
+    }
+
     data class PlayerUiState(
         val currentStation: DataRadioStation? = null,
         val playState: PlayState = PlayState.Idle,
@@ -50,69 +57,109 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
     init {
         updateState()
         viewModelScope.launch {
-            AppEventManager.events.collect { intent ->
-                when (intent.action) {
-                    PlayerService.PLAYER_SERVICE_STATE_CHANGE,
-                    PlayerService.PLAYER_SERVICE_META_UPDATE,
-                    PlayerService.PLAYER_SERVICE_BOUND -> updateState()
-                    PlayerService.PLAYER_SERVICE_TIMER_UPDATE -> updateSleepTimerState()
+            try {
+                AppEventManager.events.collect { intent ->
+                    try {
+                        when (intent.action) {
+                            PlayerService.PLAYER_SERVICE_STATE_CHANGE,
+                            PlayerService.PLAYER_SERVICE_META_UPDATE,
+                            PlayerService.PLAYER_SERVICE_BOUND -> updateState()
+                            PlayerService.PLAYER_SERVICE_TIMER_UPDATE -> updateSleepTimerState()
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "Failed handling player event action=${intent.action}", t)
+                    }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "AppEventManager.events collection failed", t)
             }
         }
-        
+
         val app = application as AMARadioApp
         viewModelScope.launch {
-            app.favouriteManager.stationsFlow.collect {
-                updateFavoriteState()
-                if (_uiState.value.currentStation == null) updateState()
+            try {
+                app.favouriteManager.stationsFlow.collect {
+                    try {
+                        updateFavoriteState()
+                        if (_uiState.value.currentStation == null) updateState()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "Failed reacting to favorites update", t)
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Favorites flow collection failed", t)
             }
         }
 
         viewModelScope.launch {
-            app.historyManager.stationsFlow.collect {
-                if (_uiState.value.currentStation == null) updateState()
+            try {
+                app.historyManager.stationsFlow.collect {
+                    try {
+                        if (_uiState.value.currentStation == null) updateState()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "Failed reacting to history update", t)
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "History flow collection failed", t)
             }
         }
     }
 
     private fun updateState() {
-        var state = PlayerServiceUtil.getPlayerState()
-        var station = PlayerServiceUtil.getCurrentStation()
-        
-        // Initial fallback chain: History -> Favorites
-        if (station == null) {
-            val app = getApplication<AMARadioApp>()
-            station = app.historyManager.first ?: app.favouriteManager.first
-            state = PlayState.Idle
-        }
+        try {
+            var state = PlayerServiceUtil.getPlayerState()
+            var station = PlayerServiceUtil.getCurrentStation()
 
-        val serviceErrorResId = if (state == PlayState.Error) {
-            PlayerServiceUtil.getLastErrorMessageId().takeIf { it > 0 }
-        } else {
-            null
-        }
-        val serviceWarningResId = if (state == PlayState.PrePlaying) {
-            PlayerServiceUtil.getLastWarningMessageId().takeIf { it > 0 }
-        } else {
-            null
-        }
+            // Initial fallback chain: History -> Favorites
+            if (station == null) {
+                val app = getApplication<AMARadioApp>()
+                station = app.historyManager.first ?: app.favouriteManager.first
+                state = PlayState.Idle
+            }
 
-        _uiState.update {
-            it.copy(
-                currentStation = station,
-                playState = state,
-                liveInfo = PlayerServiceUtil.getMetadataLive(),
-                isFavorite = station?.let { s -> (getApplication<AMARadioApp>()).favouriteManager.has(s.StationUuid) } ?: false,
-                sleepTimerRemainingMinutes = getSleepTimerRemainingMinutes(),
-                errorMessageResId = serviceErrorResId,
-                warningMessageResId = serviceWarningResId
-            )
-        }
-        
-        if (state == PlayState.Playing || state == PlayState.PrePlaying) {
-            startBandwidthTracking()
-        } else {
-            stopBandwidthTracking()
+            val serviceErrorResId = if (state == PlayState.Error) {
+                PlayerServiceUtil.getLastErrorMessageId().takeIf { it > 0 }
+            } else {
+                null
+            }
+            val serviceWarningResId = if (state == PlayState.PrePlaying) {
+                PlayerServiceUtil.getLastWarningMessageId().takeIf { it > 0 }
+            } else {
+                null
+            }
+
+            _uiState.update {
+                it.copy(
+                    currentStation = station,
+                    playState = state,
+                    liveInfo = PlayerServiceUtil.getMetadataLive(),
+                    isFavorite = station?.let { s -> (getApplication<AMARadioApp>()).favouriteManager.has(s.StationUuid) } ?: false,
+                    sleepTimerRemainingMinutes = getSleepTimerRemainingMinutes(),
+                    errorMessageResId = serviceErrorResId,
+                    warningMessageResId = serviceWarningResId
+                )
+            }
+
+            if (state == PlayState.Playing || state == PlayState.PrePlaying) {
+                startBandwidthTracking()
+            } else {
+                stopBandwidthTracking()
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "updateState() failed", t)
         }
     }
 
@@ -120,16 +167,23 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
         if (bandwidthJob?.isActive == true) return
         lastBytes = PlayerServiceUtil.getTransferredBytes()
         bandwidthJob = viewModelScope.launch {
-            while (true) {
-                delay(1000)
-                val currentBytes = PlayerServiceUtil.getTransferredBytes()
-                val diff = currentBytes - lastBytes
-                lastBytes = currentBytes
-                
-                val speedKBs = if (diff > 0) diff / 1024.0 else 0.0
-                val speedString = if (speedKBs > 0) "%.1f kB/s".format(speedKBs) else "0.0 kB/s"
-                
-                _bandwidth.value = speedString
+            try {
+                while (true) {
+                    delay(1000)
+                    val currentBytes = PlayerServiceUtil.getTransferredBytes()
+                    val diff = currentBytes - lastBytes
+                    lastBytes = currentBytes
+
+                    val speedKBs = if (diff > 0) diff / 1024.0 else 0.0
+                    val speedString = if (speedKBs > 0) "%.1f kB/s".format(speedKBs) else "0.0 kB/s"
+
+                    _bandwidth.value = speedString
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.w(TAG, "Bandwidth tracking failed", t)
+                _bandwidth.value = ""
             }
         }
     }
@@ -141,14 +195,23 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun updateFavoriteState() {
-        val station = _uiState.value.currentStation
-        val fav = station?.let { s -> (getApplication<AMARadioApp>()).favouriteManager.has(s.StationUuid) } ?: false
-        _uiState.update { it.copy(isFavorite = fav) }
+        try {
+            val station = _uiState.value.currentStation
+            val fav = station?.let { s -> (getApplication<AMARadioApp>()).favouriteManager.has(s.StationUuid) } ?: false
+            _uiState.update { it.copy(isFavorite = fav) }
+        } catch (t: Throwable) {
+            Log.w(TAG, "updateFavoriteState() failed", t)
+        }
     }
 
     private fun getSleepTimerRemainingMinutes(): Int {
-        val seconds = PlayerServiceUtil.getTimerSeconds()
-        return if (seconds > 0) ((seconds + 59) / 60).toInt() else 0
+        return try {
+            val seconds = PlayerServiceUtil.getTimerSeconds()
+            if (seconds > 0) ((seconds + 59) / 60).toInt() else 0
+        } catch (t: Throwable) {
+            Log.w(TAG, "getSleepTimerRemainingMinutes() failed", t)
+            0
+        }
     }
 
     private fun updateSleepTimerState() {
@@ -157,55 +220,65 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun togglePlayPause() {
-        if (PlayerServiceUtil.isPlaying()) {
-            PlayerServiceUtil.pause(PauseReason.USER)
-        } else {
-            val station = _uiState.value.currentStation ?: getApplication<AMARadioApp>().historyManager.first
-            if (station != null) {
-                play(station)
+        try {
+            if (PlayerServiceUtil.isPlaying()) {
+                PlayerServiceUtil.pause(PauseReason.USER)
+            } else {
+                val station = _uiState.value.currentStation ?: getApplication<AMARadioApp>().historyManager.first
+                if (station != null) {
+                    play(station)
+                }
             }
+        } catch (t: Throwable) {
+            Log.e(TAG, "togglePlayPause() failed", t)
         }
     }
 
     fun play(station: DataRadioStation) {
-        val app = getApplication<AMARadioApp>()
-        
-        // 1. Check Internet Connection
-        if (!Utils.hasAnyConnection(app)) {
-            _warningMessage.value = R.string.error_no_connection
+        try {
+            val app = getApplication<AMARadioApp>()
+
+            // 1. Check Internet Connection
+            if (!Utils.hasAnyConnection(app)) {
+                _warningMessage.value = R.string.error_no_connection
+                _uiState.update {
+                    it.copy(
+                        currentStation = station,
+                        playState = PlayState.Error,
+                        isFavorite = app.favouriteManager.has(station.StationUuid),
+                        errorMessageResId = R.string.error_no_connection,
+                        warningMessageResId = null
+                    )
+                }
+                return
+            }
+
+            // 2. Clear any stale offline/error message and start playback immediately (zero UI latency)
             _uiState.update {
                 it.copy(
-                    currentStation = station,
-                    playState = PlayState.Error,
-                    isFavorite = app.favouriteManager.has(station.StationUuid),
-                    errorMessageResId = R.string.error_no_connection,
+                    errorMessageResId = null,
                     warningMessageResId = null
                 )
             }
-            return
-        }
+            PlayerServiceUtil.play(station)
 
-        // 2. Clear any stale offline/error message and start playback immediately (zero UI latency)
-        _uiState.update {
-            it.copy(
-                errorMessageResId = null,
-                warningMessageResId = null
-            )
-        }
-        PlayerServiceUtil.play(station)
-
-        // 3. Check Volume asynchronously off the main thread to prevent Binder IPC ANR on OPlus/OPPO devices
-        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            try {
-                val attributedContext = Utils.getAttributedContext(app)
-                val audioManager = attributedContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-                val volume = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
-                if (volume == 0) {
-                    _warningMessage.value = R.string.warning_volume_zero
+            // 3. Check Volume asynchronously off the main thread to prevent Binder IPC ANR on OPlus/OPPO devices
+            viewModelScope.launch(Dispatchers.IO) {
+                try {
+                    val attributedContext = Utils.getAttributedContext(app)
+                    val audioManager = attributedContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+                    val volume = audioManager?.getStreamVolume(AudioManager.STREAM_MUSIC) ?: return@launch
+                    if (volume == 0) {
+                        _warningMessage.value = R.string.warning_volume_zero
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    Log.e(TAG, "Error checking volume", t)
                 }
-            } catch (e: Exception) {
-                android.util.Log.e("PlayerViewModel", "Error checking volume", e)
             }
+        } catch (t: Throwable) {
+            Log.e(TAG, "play(${station.StationUuid}) failed", t)
         }
     }
 
@@ -215,14 +288,18 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
 
     fun skipToNext() = PlayerServiceUtil.skipToNext()
     fun skipToPrevious() = PlayerServiceUtil.skipToPrevious()
-    
+
     fun toggleFavorite() {
-        val station = _uiState.value.currentStation ?: return
-        val app = getApplication<AMARadioApp>()
-        if (app.favouriteManager.has(station.StationUuid)) {
-            app.favouriteManager.remove(station.StationUuid)
-        } else {
-            app.favouriteManager.add(station)
+        try {
+            val station = _uiState.value.currentStation ?: return
+            val app = getApplication<AMARadioApp>()
+            if (app.favouriteManager.has(station.StationUuid)) {
+                app.favouriteManager.remove(station.StationUuid)
+            } else {
+                app.favouriteManager.add(station)
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "toggleFavorite() failed", t)
         }
     }
 }

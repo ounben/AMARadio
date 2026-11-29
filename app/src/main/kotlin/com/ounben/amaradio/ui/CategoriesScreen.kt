@@ -36,11 +36,12 @@ fun CategoriesScreen(
                 color = AmaradioAmber
             )
         } else if (uiState.error != null) {
+            val errorText = uiState.error ?: return@PullToRefreshBox
             Column(
                 modifier = Modifier.align(Alignment.Center),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(text = uiState.error!!, color = MaterialTheme.colorScheme.error)
+                Text(text = errorText, color = MaterialTheme.colorScheme.error)
                 Button(onClick = { url?.let { viewModel.loadCategories(it, searchStyle, singleUseFilter, forceUpdate = true) } }) {
                     Text("Retry")
                 }
