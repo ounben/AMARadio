@@ -103,6 +103,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     @Volatile
     private var openedAudioEffectSessionId: Int = 0
     private var coverArtJob: Job? = null
+    private val staticStreamArtTracker = com.ounben.amaradio.coverart.StaticStreamArtTracker()
     private var radioPlayer: RadioPlayer? = null
     private var currentForwardingPlayer: Player? = null
     private var audioManager: AudioManager? = null
@@ -1489,7 +1490,25 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         }
         if (provider == CoverArtProvider.OFF) return
 
-        val streamArtUrl = info.streamArtUrl.trim()
+        val rawStreamArtUrl = info.streamArtUrl.trim()
+        val streamArtUrl = if (rawStreamArtUrl.isNotEmpty() && staticStreamArtTracker.isStaticStreamArtUrl(
+                stationId = station.StationUuid,
+                streamArtUrl = rawStreamArtUrl,
+                stationIconUrl = station.IconUrl,
+                artist = info.artist,
+                title = info.title
+            )
+        ) {
+            if (Utils.isDebug) {
+                Log.d(
+                    CoverArtLookupService.TAG,
+                    "[PlayerService] Step 1 (Stream URL) skipped (station logo / static image): $rawStreamArtUrl"
+                )
+            }
+            ""
+        } else {
+            rawStreamArtUrl
+        }
         val hasLookupMetadata = info.hasArtistAndTrack() || info.hasArtistAndAlbum()
         if (streamArtUrl.isEmpty() && !hasLookupMetadata) {
             if (Utils.isDebug && info.title.isNotBlank()) {

@@ -76,6 +76,55 @@ class CoverArtLookupService(
         private val MULTI_SPACE_REGEX = Regex("""\s+""")
         private val DIACRITICS_REGEX = Regex("""\p{Mn}+""")
         private val ITUNES_SIZE_REGEX = Regex("""\d+x\d+bb""")
+        private val STATION_LOGO_PATH_REGEX = Regex(
+            """/(?:station[-_]?|channel[-_]?)?logos?(?:/|[-_.\d]|$)|""" +
+                """/favicons?(?:/|[-_.\d]|$)|""" +
+                """/(?:default|no|missing|blank|generic|fallback)[-_]?(?:cover|art|artwork|album|image|img|thumb)|""" +
+                """/(?:station|channel)[-_]?(?:icon|avatar|badge|banner|brand|img|image)|""" +
+                """placeholder""",
+            RegexOption.IGNORE_CASE
+        )
+
+        internal fun normalizeUrlForComparison(rawUrl: String, keepQuery: Boolean): String {
+            val trimmed = rawUrl.trim()
+            if (trimmed.isEmpty()) return ""
+            return try {
+                val uri = java.net.URI(trimmed)
+                val host = (uri.host ?: "").lowercase(Locale.ROOT).removePrefix("www.")
+                val path = (uri.rawPath ?: "").trimEnd('/')
+                val query = if (keepQuery && !uri.rawQuery.isNullOrEmpty()) "?${uri.rawQuery}" else ""
+                if (host.isNotEmpty()) "$host$path$query" else trimmed.lowercase(Locale.ROOT)
+            } catch (_: Exception) {
+                val withoutScheme = trimmed
+                    .replaceFirst(Regex("""^https?://""", RegexOption.IGNORE_CASE), "")
+                    .replaceFirst(Regex("""^www\.""", RegexOption.IGNORE_CASE), "")
+                    .substringBefore('#')
+                val normalized = if (keepQuery) withoutScheme else withoutScheme.substringBefore('?')
+                normalized.trimEnd('/').lowercase(Locale.ROOT)
+            }
+        }
+
+        internal fun isLikelyStationLogoUrl(streamArtUrl: String, stationIconUrl: String? = null): Boolean {
+            val candidate = streamArtUrl.trim()
+            if (candidate.isEmpty()) return false
+
+            if (!stationIconUrl.isNullOrBlank()) {
+                val normalizedCandidate = normalizeUrlForComparison(candidate, keepQuery = false)
+                val normalizedIcon = normalizeUrlForComparison(stationIconUrl, keepQuery = false)
+                if (normalizedCandidate.isNotEmpty() && normalizedCandidate == normalizedIcon) {
+                    return true
+                }
+            }
+
+            val path = try {
+                java.net.URI(candidate).rawPath ?: ""
+            } catch (_: Exception) {
+                val withoutScheme = candidate.replaceFirst(Regex("""^https?://""", RegexOption.IGNORE_CASE), "")
+                val slashIdx = withoutScheme.indexOf('/')
+                if (slashIdx >= 0) withoutScheme.substring(slashIdx).substringBefore('?').substringBefore('#') else ""
+            }
+            return path.isNotEmpty() && STATION_LOGO_PATH_REGEX.containsMatchIn(path)
+        }
 
         fun create(context: Context, baseClient: OkHttpClient): CoverArtLookupService {
             val version = try {
@@ -736,4 +785,86 @@ class CoverArtLookupService(
         val id: String? = null,
         val status: String? = null
     )
+}
+
+/**
+ * Detects stations whose ICY/HLS StreamUrl serves a static station logo instead of per-song
+ * album artwork, both via URL heuristics/station-icon matching and runtime repetition detection
+ * across distinct artists on the same station.
+ */
+class StaticStreamArtTracker(
+    private val maxStations: Int = 50,
+    private val maxUrlsPerStation: Int = 20
+) {
+    private val seenUrlToArtistByStation =
+        object : LinkedHashMap<String, LinkedHashMap<String, String>>(16, 0.75f, true) {
+            override fun removeEldestEntry(
+                eldest: MutableMap.MutableEntry<String, LinkedHashMap<String, String>>?
+            ): Boolean = size > maxStations
+        }
+
+    private val confirmedStaticUrlsByStation =
+        object : LinkedHashMap<String, MutableSet<String>>(16, 0.75f, true) {
+            override fun removeEldestEntry(
+                eldest: MutableMap.MutableEntry<String, MutableSet<String>>?
+            ): Boolean = size > maxStations
+        }
+
+    @Synchronized
+    fun isStaticStreamArtUrl(
+        stationId: String,
+        streamArtUrl: String,
+        stationIconUrl: String?,
+        artist: String,
+        title: String
+    ): Boolean {
+        val trimmedUrl = streamArtUrl.trim()
+        if (trimmedUrl.isEmpty()) return false
+
+        // 1. Immediate static check: matches station favicon or known logo/placeholder URL pattern
+        if (CoverArtLookupService.isLikelyStationLogoUrl(trimmedUrl, stationIconUrl)) {
+            return true
+        }
+
+        if (stationId.isBlank()) return false
+        val urlKey = CoverArtLookupService.normalizeUrlForComparison(trimmedUrl, keepQuery = true)
+        if (urlKey.isEmpty()) return false
+
+        // 2. Already confirmed static for this station on a previous song
+        if (confirmedStaticUrlsByStation[stationId]?.contains(urlKey) == true) {
+            return true
+        }
+
+        // 3. Dynamic repetition detection across different artists on the same station
+        val identityKey = CoverArtLookupService.canonicalizeForMatch(
+            CoverArtLookupService.normalizeArtist(artist)
+        ).ifBlank {
+            CoverArtLookupService.canonicalizeForMatch(title)
+        }
+        if (identityKey.length < 2) return false
+
+        val seenUrls = seenUrlToArtistByStation.getOrPut(stationId) {
+            object : LinkedHashMap<String, String>(16, 0.75f, true) {
+                override fun removeEldestEntry(
+                    eldest: MutableMap.MutableEntry<String, String>?
+                ): Boolean = size > maxUrlsPerStation
+            }
+        }
+        val firstIdentity = seenUrls[urlKey]
+        if (firstIdentity == null) {
+            seenUrls[urlKey] = identityKey
+            return false
+        }
+        if (firstIdentity != identityKey) {
+            confirmedStaticUrlsByStation.getOrPut(stationId) { mutableSetOf() }.add(urlKey)
+            return true
+        }
+        return false
+    }
+
+    @Synchronized
+    fun clear() {
+        seenUrlToArtistByStation.clear()
+        confirmedStaticUrlsByStation.clear()
+    }
 }

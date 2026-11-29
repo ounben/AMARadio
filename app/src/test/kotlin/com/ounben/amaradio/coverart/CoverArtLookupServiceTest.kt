@@ -418,4 +418,103 @@ class CoverArtLookupServiceTest {
         assertEquals("https://example.com/wap/600x600bb.jpg", cover)
         assertEquals(listOf("album"), entitiesQueried)
     }
+
+    @Test
+    fun isLikelyStationLogoUrl_detectsSomaFmLogosAndStationIconMatches() {
+        assertTrue(
+            CoverArtLookupService.isLikelyStationLogoUrl(
+                "https://somafm.com/logos/512/indiepop512.png"
+            )
+        )
+        assertTrue(
+            CoverArtLookupService.isLikelyStationLogoUrl(
+                "http://www.radio.example/images/channel_card.png?v=2",
+                stationIconUrl = "https://radio.example/images/channel_card.png"
+            )
+        )
+        assertTrue(
+            CoverArtLookupService.isLikelyStationLogoUrl("https://cdn.example.fm/img/default_cover.jpg")
+        )
+        assertTrue(
+            CoverArtLookupService.isLikelyStationLogoUrl("https://cdn.example.fm/favicons/radio.png")
+        )
+        assertFalse(
+            CoverArtLookupService.isLikelyStationLogoUrl(
+                "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/12/34/56/600x600bb.jpg"
+            )
+        )
+        assertFalse(
+            CoverArtLookupService.isLikelyStationLogoUrl(
+                "https://radio.example.com/api/station/1/art/track_98765.jpg",
+                stationIconUrl = "https://radio.example.com/static/brand.png"
+            )
+        )
+    }
+
+    @Test
+    fun staticStreamArtTracker_detectsRepeatedUrlAcrossDifferentArtistsOnly() {
+        val tracker = StaticStreamArtTracker()
+        val stationId = "station-1"
+        val ambiguousStaticUrl = "https://cdn.example.fm/img/indiepop512.png"
+
+        // First song with non-logo URL is allowed
+        assertFalse(
+            tracker.isStaticStreamArtUrl(
+                stationId = stationId,
+                streamArtUrl = ambiguousStaticUrl,
+                stationIconUrl = null,
+                artist = "Bibio",
+                title = "Bibio - A Tout A L'Heure"
+            )
+        )
+        // Second song by the SAME artist with the same URL (e.g. same album) is still allowed
+        assertFalse(
+            tracker.isStaticStreamArtUrl(
+                stationId = stationId,
+                streamArtUrl = ambiguousStaticUrl,
+                stationIconUrl = null,
+                artist = "Bibio",
+                title = "Bibio - Lovers' Carvings"
+            )
+        )
+        // Song by a DIFFERENT artist returning the exact same URL proves it is a static station image
+        assertTrue(
+            tracker.isStaticStreamArtUrl(
+                stationId = stationId,
+                streamArtUrl = ambiguousStaticUrl,
+                stationIconUrl = null,
+                artist = "The Shins",
+                title = "The Shins - New Slang"
+            )
+        )
+        // Subsequent songs (even back to the first artist) remain skipped
+        assertTrue(
+            tracker.isStaticStreamArtUrl(
+                stationId = stationId,
+                streamArtUrl = ambiguousStaticUrl,
+                stationIconUrl = null,
+                artist = "Bibio",
+                title = "Bibio - A Tout A L'Heure"
+            )
+        )
+        // Per-track URLs differentiated by query params remain allowed
+        assertFalse(
+            tracker.isStaticStreamArtUrl(
+                stationId = stationId,
+                streamArtUrl = "https://cdn.example.fm/cover.jpg?track=101",
+                stationIconUrl = null,
+                artist = "Artist A",
+                title = "Artist A - Song 1"
+            )
+        )
+        assertFalse(
+            tracker.isStaticStreamArtUrl(
+                stationId = stationId,
+                streamArtUrl = "https://cdn.example.fm/cover.jpg?track=102",
+                stationIconUrl = null,
+                artist = "Artist B",
+                title = "Artist B - Song 2"
+            )
+        )
+    }
 }
