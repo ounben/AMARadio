@@ -487,6 +487,13 @@ fun SettingsScreen(
 
             // Other
             SettingsCategory(title = stringResource(R.string.settings_other)) {
+                SettingsSwitch(
+                    title = stringResource(R.string.settings_station_click_counter),
+                    summary = stringResource(R.string.settings_station_click_counter_desc),
+                    checked = uiState.stationClickCounter,
+                    icon = Icons.Default.Analytics,
+                    onCheckedChange = { viewModel.updateBoolean("settings_station_click_counter", it) }
+                )
                 SettingsClickable(
                     title = stringResource(R.string.settings_statistics),
                     icon = Icons.Default.Poll,
@@ -496,14 +503,6 @@ fun SettingsScreen(
                     title = stringResource(R.string.settings_about),
                     icon = Icons.AutoMirrored.Filled.LiveHelp,
                     onClick = onOpenAbout
-                )
-
-                SettingsSwitch(
-                    title = stringResource(R.string.settings_station_click_counter),
-                    summary = stringResource(R.string.settings_station_click_counter_desc),
-                    checked = uiState.stationClickCounter,
-                    icon = Icons.Default.Analytics,
-                    onCheckedChange = { viewModel.updateBoolean("settings_station_click_counter", it) }
                 )
             }
         }
