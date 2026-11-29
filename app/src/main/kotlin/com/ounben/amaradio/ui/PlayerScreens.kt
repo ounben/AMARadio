@@ -609,7 +609,7 @@ fun FullPlayer(
                 onClick = { coroutineScope.launch { pagerState.animateScrollToPage(1) } },
                 text = {
                     Text(
-                        text = stringResource(R.string.tab_player_art),
+                        text = stringResource(R.string.tab_player_cover),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         fontWeight = if (safeSelectedIndex == 1) FontWeight.Bold else FontWeight.Normal,

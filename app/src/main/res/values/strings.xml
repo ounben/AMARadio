@@ -292,6 +292,7 @@
     <string name="player_info_transferred">Transferred data: %1$s</string>
 
     <string name="tab_player_art">Album art</string>
+    <string name="tab_player_cover">Cover</string>
     <string name="tab_player_info">Info</string>
     <string name="tab_player_history">Track history</string>
 
