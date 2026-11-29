@@ -327,8 +327,8 @@ class CoverArtLookupService(
                         album = if (hasValidAlbum) normAlbum else ""
                     )
                     CoverArtProvider.AUTO -> {
-                        val mbOutcome = try {
-                            lookupMusicBrainzCascaded(
+                        val itunesOutcome = try {
+                            lookupItunesCascaded(
                                 artist = normArtist,
                                 title = if (hasValidTrack) normTitle else "",
                                 album = if (hasValidAlbum) normAlbum else ""
@@ -337,30 +337,30 @@ class CoverArtLookupService(
                             throw e
                         } catch (t: Throwable) {
                             if (Utils.isDebug) {
-                                Log.d(TAG, "[AUTO] MusicBrainz unexpected error for '$normArtist' - '$normTitle': ${t.message}")
+                                Log.d(TAG, "[AUTO] iTunes unexpected error for '$normArtist' - '$normTitle': ${t.message}")
                             }
                             LookupOutcome.TransientError
                         }
-                        when (mbOutcome) {
-                            is LookupOutcome.Found -> mbOutcome
+                        when (itunesOutcome) {
+                            is LookupOutcome.Found -> itunesOutcome
                             is LookupOutcome.TransientError -> {
                                 if (Utils.isDebug) {
-                                    Log.d(TAG, "[AUTO] MusicBrainz failed/unavailable for '$normArtist' - '$normTitle', falling back to iTunes")
+                                    Log.d(TAG, "[AUTO] iTunes failed/unavailable for '$normArtist' - '$normTitle', falling back to MusicBrainz")
                                 }
-                                when (val itunesOutcome = lookupItunesCascaded(
+                                when (val mbOutcome = lookupMusicBrainzCascaded(
                                     artist = normArtist,
                                     title = if (hasValidTrack) normTitle else "",
                                     album = if (hasValidAlbum) normAlbum else ""
                                 )) {
-                                    is LookupOutcome.Found -> itunesOutcome
+                                    is LookupOutcome.Found -> mbOutcome
                                     else -> LookupOutcome.TransientError
                                 }
                             }
                             is LookupOutcome.NotFound -> {
                                 if (Utils.isDebug) {
-                                    Log.d(TAG, "[AUTO] MusicBrainz has no cover for '$normArtist' - '$normTitle', falling back to iTunes")
+                                    Log.d(TAG, "[AUTO] iTunes has no cover for '$normArtist' - '$normTitle', falling back to MusicBrainz")
                                 }
-                                lookupItunesCascaded(
+                                lookupMusicBrainzCascaded(
                                     artist = normArtist,
                                     title = if (hasValidTrack) normTitle else "",
                                     album = if (hasValidAlbum) normAlbum else ""
