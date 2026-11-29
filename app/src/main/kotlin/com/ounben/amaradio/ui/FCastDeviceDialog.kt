@@ -49,6 +49,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -389,7 +393,14 @@ private fun FCastConnectedDialog(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                val volumeLabel = stringResource(R.string.fcast_volume)
+                val safeDisplayVolume = if (sliderValue.isFinite()) sliderValue.coerceIn(0f, 1f) else 1f
+                val percentText = "${(safeDisplayVolume * 100f).roundToInt()}%"
+
                 Row(
+                    modifier = Modifier.clearAndSetSemantics {
+                        contentDescription = "$volumeLabel: $percentText"
+                    },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -399,16 +410,15 @@ private fun FCastConnectedDialog(
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(22.dp)
                     )
-                    val safeDisplayVolume = if (sliderValue.isFinite()) sliderValue.coerceIn(0f, 1f) else 1f
                     Text(
-                        text = "${(safeDisplayVolume * 100f).roundToInt()}%",
+                        text = percentText,
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 }
                 AmaradioSlider(
-                    value = if (sliderValue.isFinite()) sliderValue.coerceIn(0f, 1f) else 1f,
+                    value = safeDisplayVolume,
                     onValueChange = { newValue ->
                         if (!newValue.isFinite()) return@AmaradioSlider
                         val clamped = newValue.coerceIn(0f, 1f)
@@ -435,7 +445,11 @@ private fun FCastConnectedDialog(
                         }
                     },
                     onDragStateChanged = { isDragging = it },
-                    debugTag = "fcast_vol"
+                    debugTag = "fcast_vol",
+                    modifier = Modifier.semantics {
+                        contentDescription = volumeLabel
+                        stateDescription = percentText
+                    }
                 )
             }
 

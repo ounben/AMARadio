@@ -469,4 +469,5 @@
     <string name="favorite_list_name_hint">Playlist-Name</string>
     <string name="favorite_list_none_yet">Noch keine Playlists. Erstellen Sie eine, um Ihre Favoriten zu organisieren.</string>
     <string name="favorite_list_rename">Playlist umbenennen</string>
+    <string name="fcast_volume">Lautstärke</string>
 </resources>
