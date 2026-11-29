@@ -1,9 +1,11 @@
 package com.ounben.amaradio.data
 
+import android.util.Log
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 
 @Serializable
 class DataStatistics {
@@ -11,23 +13,44 @@ class DataStatistics {
     var Value: String = ""
 
     companion object {
-        private val jsonConfig = Json { ignoreUnknownKeys = true }
+        private const val TAG = "DataStatistics"
+        private val jsonConfig = Json {
+            ignoreUnknownKeys = true
+            isLenient = true
+        }
 
         @JvmStatic
         fun DecodeJson(result: String?): Array<DataStatistics> {
             if (result.isNullOrBlank()) return emptyArray()
             val aList = ArrayList<DataStatistics>()
             try {
-                val element = jsonConfig.parseToJsonElement(result)
-                val jsonObject = element.jsonObject
-                for (key in jsonObject.keys) {
+                val trimmed = result.trim()
+                if (trimmed.startsWith("<html", ignoreCase = true) ||
+                    trimmed.startsWith("<!DOCTYPE", ignoreCase = true)
+                ) {
+                    Log.w(TAG, "DecodeJson: Received HTML instead of JSON")
+                    return emptyArray()
+                }
+
+                val element = jsonConfig.parseToJsonElement(trimmed)
+                val jsonObject = element as? JsonObject
+                if (jsonObject == null) {
+                    Log.w(TAG, "DecodeJson: Expected JSON object, got ${element::class.simpleName}")
+                    return emptyArray()
+                }
+
+                for ((key, valueElement) in jsonObject) {
                     val aData = DataStatistics()
                     aData.Name = key
-                    aData.Value = jsonObject[key]?.jsonPrimitive?.content ?: ""
+                    aData.Value = when (valueElement) {
+                        is JsonNull -> ""
+                        is JsonPrimitive -> valueElement.content
+                        else -> valueElement.toString()
+                    }
                     aList.add(aData)
                 }
-            } catch (e: Exception) {
-                e.printStackTrace()
+            } catch (t: Throwable) {
+                Log.e(TAG, "DecodeJson error", t)
             }
             return aList.toTypedArray()
         }
