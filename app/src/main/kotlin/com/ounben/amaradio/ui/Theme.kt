@@ -19,6 +19,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.Density
 import androidx.core.view.WindowCompat
 import androidx.preference.PreferenceManager
@@ -107,6 +109,38 @@ val AmaradioLightColorScheme = lightColorScheme(
     surfaceTint = Color.Transparent
 )
 
+private val DefaultTypography = Typography()
+
+// Enable automatic locale-aware hyphenation and balanced heading line breaks globally
+// for headings and titles (including all Material3 AlertDialog and custom dialog titles)
+// so long compound words never orphan a single character onto a new line.
+val AmaradioTypography = DefaultTypography.copy(
+    headlineLarge = DefaultTypography.headlineLarge.copy(
+        hyphens = Hyphens.Auto,
+        lineBreak = LineBreak.Heading
+    ),
+    headlineMedium = DefaultTypography.headlineMedium.copy(
+        hyphens = Hyphens.Auto,
+        lineBreak = LineBreak.Heading
+    ),
+    headlineSmall = DefaultTypography.headlineSmall.copy(
+        hyphens = Hyphens.Auto,
+        lineBreak = LineBreak.Heading
+    ),
+    titleLarge = DefaultTypography.titleLarge.copy(
+        hyphens = Hyphens.Auto,
+        lineBreak = LineBreak.Heading
+    ),
+    titleMedium = DefaultTypography.titleMedium.copy(
+        hyphens = Hyphens.Auto,
+        lineBreak = LineBreak.Heading
+    ),
+    titleSmall = DefaultTypography.titleSmall.copy(
+        hyphens = Hyphens.Auto,
+        lineBreak = LineBreak.Heading
+    )
+)
+
 private tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.findActivity()
@@ -178,6 +212,7 @@ fun AMARadioTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
+        typography = AmaradioTypography,
         content = {
             CompositionLocalProvider(LocalDensity provides scaledDensity) {
                 Surface(
