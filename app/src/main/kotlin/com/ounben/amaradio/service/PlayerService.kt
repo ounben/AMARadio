@@ -1570,15 +1570,46 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     if (Utils.isDebug) {
                         Log.d(CoverArtLookupService.TAG, "[PlayerService] Downloading cover bitmap: $artUrl")
                     }
-                    val lookedUpBmp = withContext(Dispatchers.IO) { fetchCoverArtBitmap(artUrl) }
+                    var finalLookupUrl = artUrl
+                    var lookedUpBmp = withContext(Dispatchers.IO) { fetchCoverArtBitmap(artUrl) }
                     bmpElapsedMs = System.currentTimeMillis() - bmpStartMs
                     if (lookedUpBmp == null) {
                         if (Utils.isDebug) {
                             Log.d(CoverArtLookupService.TAG, "[PlayerService] Cover bitmap download FAILED in ${bmpElapsedMs}ms: $artUrl")
                         }
-                        return@launch
+                        if (provider == CoverArtProvider.AUTO) {
+                            val fallbackUrl = lookupService.lookupCoverArtUrl(
+                                provider = CoverArtProvider.ITUNES,
+                                rawArtist = artist,
+                                rawTitle = track,
+                                stationName = stationName,
+                                rawAlbum = album
+                            )
+                            if (fallbackUrl != null && fallbackUrl != artUrl) {
+                                if (itsCurrentStation?.StationUuid != expectedStationUuid || liveInfo.title != expectedTitle) {
+                                    if (Utils.isDebug) {
+                                        Log.d(CoverArtLookupService.TAG, "[PlayerService] Discarded stale iTunes fallback URL for '$expectedTitle' (now '${liveInfo.title}')")
+                                    }
+                                    return@launch
+                                }
+                                val fallbackStartMs = System.currentTimeMillis()
+                                if (Utils.isDebug) {
+                                    Log.d(CoverArtLookupService.TAG, "[PlayerService] Falling back to iTunes cover bitmap: $fallbackUrl")
+                                }
+                                lookedUpBmp = withContext(Dispatchers.IO) { fetchCoverArtBitmap(fallbackUrl) }
+                                bmpElapsedMs = System.currentTimeMillis() - fallbackStartMs
+                                if (lookedUpBmp != null) {
+                                    finalLookupUrl = fallbackUrl
+                                } else if (Utils.isDebug) {
+                                    Log.d(CoverArtLookupService.TAG, "[PlayerService] iTunes fallback bitmap download FAILED in ${bmpElapsedMs}ms: $fallbackUrl")
+                                }
+                            }
+                        }
+                        if (lookedUpBmp == null) {
+                            return@launch
+                        }
                     }
-                    resolvedArtUrl = artUrl
+                    resolvedArtUrl = finalLookupUrl
                     coverBitmap = lookedUpBmp
                 }
 

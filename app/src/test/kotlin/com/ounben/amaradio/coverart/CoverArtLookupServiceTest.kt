@@ -198,7 +198,7 @@ class CoverArtLookupServiceTest {
     }
 
     @Test
-    fun musicBrainz503_retriesAndDoesNotFallbackToItunes() = runBlocking {
+    fun musicBrainz503_retriesAndFallsBackToItunes() = runBlocking {
         var mbCalls = 0
         var itunesCalls = 0
         val mockClient = OkHttpClient.Builder()
@@ -217,6 +217,64 @@ class CoverArtLookupServiceTest {
                     }
                     "itunes.apple.com" -> {
                         itunesCalls++
+                        val body = """
+                            {
+                              "resultCount": 1,
+                              "results": [
+                                {
+                                  "artistName": "N-Joi",
+                                  "trackName": "Anthem",
+                                  "artworkUrl100": "https://example.com/njoi/100x100bb.jpg"
+                                }
+                              ]
+                            }
+                        """.trimIndent()
+                        Response.Builder()
+                            .request(chain.request())
+                            .protocol(Protocol.HTTP_1_1)
+                            .code(200)
+                            .message("OK")
+                            .body(body.toResponseBody("application/json".toMediaType()))
+                            .build()
+                    }
+                    else -> error("Unexpected host: $host")
+                }
+            }
+            .build()
+
+        val service = CoverArtLookupService(mockClient, "AMARadio/1.57 ( https://github.com/ounben/AMARadio )")
+        val result = service.lookupCoverArtUrl(CoverArtProvider.AUTO, "N-Joi", "Anthem")
+        assertEquals("https://example.com/njoi/600x600bb.jpg", result)
+        assertEquals(2, mbCalls) // initial + 1 retry after 503 backoff
+        assertEquals(1, itunesCalls) // falls back to iTunes after MusicBrainz 503
+
+        // Successful iTunes fallback result is cached
+        val cached = service.lookupCoverArtUrl(CoverArtProvider.AUTO, "N-Joi", "Anthem")
+        assertEquals("https://example.com/njoi/600x600bb.jpg", cached)
+        assertEquals(2, mbCalls)
+        assertEquals(1, itunesCalls)
+    }
+
+    @Test
+    fun musicBrainz503_andItunesMiss_doesNotCacheMiss() = runBlocking {
+        var mbCalls = 0
+        var itunesCalls = 0
+        val mockClient = OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                val host = chain.request().url.host
+                when (host) {
+                    "musicbrainz.org" -> {
+                        mbCalls++
+                        Response.Builder()
+                            .request(chain.request())
+                            .protocol(Protocol.HTTP_1_1)
+                            .code(503)
+                            .message("Service Temporarily Unavailable")
+                            .body("""{"error":"rate limit"}""".toResponseBody("application/json".toMediaType()))
+                            .build()
+                    }
+                    "itunes.apple.com" -> {
+                        itunesCalls++
                         Response.Builder()
                             .request(chain.request())
                             .protocol(Protocol.HTTP_1_1)
@@ -230,11 +288,135 @@ class CoverArtLookupServiceTest {
             }
             .build()
 
-        val service = CoverArtLookupService(mockClient, "AMARadio/1.57 ( https://github.com/ounben/AMARadio )")
-        val result = service.lookupCoverArtUrl(CoverArtProvider.AUTO, "N-Joi", "Anthem")
-        assertNull(result)
-        assertEquals(2, mbCalls) // initial + 1 retry after 503 backoff
-        assertEquals(0, itunesCalls) // must NOT fall back to iTunes on MusicBrainz 503
+        val service = CoverArtLookupService(mockClient, "AMARadio/1.60 (test)")
+        val first = service.lookupCoverArtUrl(CoverArtProvider.AUTO, "Glom", "Mirror")
+        assertNull(first)
+        assertEquals(2, mbCalls)
+        assertEquals(1, itunesCalls)
+
+        // Not cached because MusicBrainz failed transiently -> retries both on next lookup
+        val second = service.lookupCoverArtUrl(CoverArtProvider.AUTO, "Glom", "Mirror")
+        assertNull(second)
+        assertEquals(4, mbCalls)
+        assertEquals(2, itunesCalls)
+    }
+
+    @Test
+    fun musicBrainzNetworkError_fallsBackToItunes() = runBlocking {
+        var mbCalls = 0
+        var itunesCalls = 0
+        val mockClient = OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                val host = chain.request().url.host
+                when (host) {
+                    "musicbrainz.org" -> {
+                        mbCalls++
+                        throw java.io.IOException("Connection reset")
+                    }
+                    "itunes.apple.com" -> {
+                        itunesCalls++
+                        val body = """
+                            {
+                              "resultCount": 1,
+                              "results": [
+                                {
+                                  "artistName": "Wye Oak",
+                                  "trackName": "Warning",
+                                  "artworkUrl100": "https://example.com/wyeoak/100x100bb.jpg"
+                                }
+                              ]
+                            }
+                        """.trimIndent()
+                        Response.Builder()
+                            .request(chain.request())
+                            .protocol(Protocol.HTTP_1_1)
+                            .code(200)
+                            .message("OK")
+                            .body(body.toResponseBody("application/json".toMediaType()))
+                            .build()
+                    }
+                    else -> error("Unexpected host: $host")
+                }
+            }
+            .build()
+
+        val service = CoverArtLookupService(mockClient, "AMARadio/1.60 (test)")
+        val result = service.lookupCoverArtUrl(CoverArtProvider.AUTO, "Wye Oak", "Warning")
+        assertEquals("https://example.com/wyeoak/600x600bb.jpg", result)
+        assertEquals(1, mbCalls)
+        assertEquals(1, itunesCalls)
+    }
+
+    @Test
+    fun coverArtArchive503_fallsBackToItunes() = runBlocking {
+        var caaCalls = 0
+        var itunesCalls = 0
+        val mockClient = OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                val url = chain.request().url
+                when (url.host) {
+                    "musicbrainz.org" -> {
+                        val body = """
+                            {
+                              "recordings": [
+                                {
+                                  "title": "Mirror",
+                                  "artist-credit": [{"name": "Glom"}],
+                                  "releases": [{"id": "rel-999", "status": "Official"}]
+                                }
+                              ]
+                            }
+                        """.trimIndent()
+                        Response.Builder()
+                            .request(chain.request())
+                            .protocol(Protocol.HTTP_1_1)
+                            .code(200)
+                            .message("OK")
+                            .body(body.toResponseBody("application/json".toMediaType()))
+                            .build()
+                    }
+                    "coverartarchive.org" -> {
+                        caaCalls++
+                        Response.Builder()
+                            .request(chain.request())
+                            .protocol(Protocol.HTTP_1_1)
+                            .code(503)
+                            .message("Service Unavailable")
+                            .body("".toResponseBody("text/plain".toMediaType()))
+                            .build()
+                    }
+                    "itunes.apple.com" -> {
+                        itunesCalls++
+                        val body = """
+                            {
+                              "resultCount": 1,
+                              "results": [
+                                {
+                                  "artistName": "Glom",
+                                  "trackName": "Mirror",
+                                  "artworkUrl100": "https://example.com/glom/100x100bb.jpg"
+                                }
+                              ]
+                            }
+                        """.trimIndent()
+                        Response.Builder()
+                            .request(chain.request())
+                            .protocol(Protocol.HTTP_1_1)
+                            .code(200)
+                            .message("OK")
+                            .body(body.toResponseBody("application/json".toMediaType()))
+                            .build()
+                    }
+                    else -> error("Unexpected host: ${url.host}")
+                }
+            }
+            .build()
+
+        val service = CoverArtLookupService(mockClient, "AMARadio/1.60 (test)")
+        val result = service.lookupCoverArtUrl(CoverArtProvider.AUTO, "Glom", "Mirror")
+        assertEquals("https://example.com/glom/600x600bb.jpg", result)
+        assertEquals(1, caaCalls)
+        assertEquals(1, itunesCalls)
     }
 
     @Test

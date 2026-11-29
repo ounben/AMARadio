@@ -327,17 +327,34 @@ class CoverArtLookupService(
                         album = if (hasValidAlbum) normAlbum else ""
                     )
                     CoverArtProvider.AUTO -> {
-                        when (val mbOutcome = lookupMusicBrainzCascaded(
-                            artist = normArtist,
-                            title = if (hasValidTrack) normTitle else "",
-                            album = if (hasValidAlbum) normAlbum else ""
-                        )) {
+                        val mbOutcome = try {
+                            lookupMusicBrainzCascaded(
+                                artist = normArtist,
+                                title = if (hasValidTrack) normTitle else "",
+                                album = if (hasValidAlbum) normAlbum else ""
+                            )
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (t: Throwable) {
+                            if (Utils.isDebug) {
+                                Log.d(TAG, "[AUTO] MusicBrainz unexpected error for '$normArtist' - '$normTitle': ${t.message}")
+                            }
+                            LookupOutcome.TransientError
+                        }
+                        when (mbOutcome) {
                             is LookupOutcome.Found -> mbOutcome
                             is LookupOutcome.TransientError -> {
                                 if (Utils.isDebug) {
-                                    Log.d(TAG, "[AUTO] MusicBrainz rate-limited/unavailable for '$normArtist' - '$normTitle'; skipping iTunes fallback")
+                                    Log.d(TAG, "[AUTO] MusicBrainz failed/unavailable for '$normArtist' - '$normTitle', falling back to iTunes")
                                 }
-                                mbOutcome
+                                when (val itunesOutcome = lookupItunesCascaded(
+                                    artist = normArtist,
+                                    title = if (hasValidTrack) normTitle else "",
+                                    album = if (hasValidAlbum) normAlbum else ""
+                                )) {
+                                    is LookupOutcome.Found -> itunesOutcome
+                                    else -> LookupOutcome.TransientError
+                                }
                             }
                             is LookupOutcome.NotFound -> {
                                 if (Utils.isDebug) {
@@ -693,6 +710,7 @@ class CoverArtLookupService(
     }
 
     private fun probeCoverArtArchive(releaseIds: List<String>): LookupOutcome {
+        var hadTransientError = false
         for (releaseId in releaseIds) {
             val coverUrl = "https://coverartarchive.org/release/$releaseId/front-500"
             val caaStartMs = System.currentTimeMillis()
@@ -710,20 +728,26 @@ class CoverArtLookupService(
                             Log.d(TAG, "[CoverArtArchive] HEAD $coverUrl -> HTTP ${headResp.code} in ${caaElapsedMs}ms (finalUrl=$finalUrl)")
                         }
                         return LookupOutcome.Found(finalUrl)
-                    } else if (Utils.isDebug) {
-                        Log.d(TAG, "[CoverArtArchive] HEAD $coverUrl -> HTTP ${headResp.code} in ${caaElapsedMs}ms (no front art)")
+                    } else {
+                        if (headResp.code >= 500 || headResp.code == 429) {
+                            hadTransientError = true
+                        }
+                        if (Utils.isDebug) {
+                            Log.d(TAG, "[CoverArtArchive] HEAD $coverUrl -> HTTP ${headResp.code} in ${caaElapsedMs}ms (no front art)")
+                        }
                     }
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (t: Throwable) {
+                hadTransientError = true
                 if (Utils.isDebug) {
                     val caaElapsedMs = System.currentTimeMillis() - caaStartMs
                     Log.d(TAG, "[CoverArtArchive] HEAD $coverUrl FAILED in ${caaElapsedMs}ms: ${t.message}")
                 }
             }
         }
-        return LookupOutcome.NotFound
+        return if (hadTransientError) LookupOutcome.TransientError else LookupOutcome.NotFound
     }
 
     private fun escapeLucenePhrase(input: String): String {
