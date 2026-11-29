@@ -99,4 +99,24 @@ class AMARadioBrowserMediaIdTest {
         assertNull(AMARadioBrowser.listIdFromMediaId(AMARadioBrowser.MEDIA_ID_FILTER_PREFIX + "local"))
         assertNull(AMARadioBrowser.listIdFromMediaId(AMARadioBrowser.LEAF_PREFIX + "st_1"))
     }
+
+    @Test
+    fun `resolvePlayableContentStyle defaults to list and switches to grid when configured`() {
+        assertEquals(
+            androidx.media3.session.MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM,
+            AMARadioBrowser.resolvePlayableContentStyle(null)
+        )
+        assertEquals(
+            androidx.media3.session.MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM,
+            AMARadioBrowser.resolvePlayableContentStyle(AMARadioBrowser.ANDROID_AUTO_LAYOUT_LIST)
+        )
+        assertEquals(
+            androidx.media3.session.MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM,
+            AMARadioBrowser.resolvePlayableContentStyle("unknown")
+        )
+        assertEquals(
+            androidx.media3.session.MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM,
+            AMARadioBrowser.resolvePlayableContentStyle(AMARadioBrowser.ANDROID_AUTO_LAYOUT_GRID)
+        )
+    }
 }

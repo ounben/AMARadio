@@ -52,6 +52,16 @@ class AMARadioBrowser(private val app: AMARadioApp) {
     @androidx.annotation.OptIn(UnstableApi::class)
     fun onGetLibraryRoot(browser: MediaSession.ControllerInfo, params: LibraryParams?): ListenableFuture<LibraryResult<MediaItem>> {
         return try {
+            val playableStyle = try {
+                val sp = androidx.preference.PreferenceManager.getDefaultSharedPreferences(app)
+                resolvePlayableContentStyle(
+                    sp.getString(PREF_KEY_ANDROID_AUTO_LAYOUT, ANDROID_AUTO_LAYOUT_LIST)
+                )
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to read Android Auto layout preference, defaulting to list", t)
+                MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM
+            }
+
             val rootExtras = Bundle(params?.extras ?: Bundle.EMPTY).apply {
                 putBoolean("android.media.browse.CONTENT_STYLE_SUPPORTED", true)
                 putInt(
@@ -60,7 +70,7 @@ class AMARadioBrowser(private val app: AMARadioApp) {
                 )
                 putInt(
                     MediaConstants.EXTRAS_KEY_CONTENT_STYLE_PLAYABLE,
-                    MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM
+                    playableStyle
                 )
             }
             val rootParams = LibraryParams.Builder()
@@ -85,7 +95,7 @@ class AMARadioBrowser(private val app: AMARadioApp) {
                         )
                         putInt(
                             MediaConstants.EXTRAS_KEY_CONTENT_STYLE_PLAYABLE,
-                            MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM
+                            playableStyle
                         )
                     })
                     .build())
@@ -686,6 +696,9 @@ class AMARadioBrowser(private val app: AMARadioApp) {
 
     companion object {
         private const val TAG = "AMARadioBrowser"
+        const val PREF_KEY_ANDROID_AUTO_LAYOUT = "settings_android_auto_layout"
+        const val ANDROID_AUTO_LAYOUT_LIST = "list"
+        const val ANDROID_AUTO_LAYOUT_GRID = "grid"
         const val MEDIA_ID_ROOT = "root_id"
         const val MEDIA_ID_FILTERS_GROUP = "filters_group_id"
         const val MEDIA_ID_MUSICS_FAVORITE = "favorites_id"
@@ -699,6 +712,15 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         const val PLAYLIST_MEDIA_ID_SEPARATOR = "|"
         const val LIST_LEAF_PREFIX = "lststation_"
         const val LIST_MEDIA_ID_SEPARATOR = "|"
+
+        @JvmStatic
+        fun resolvePlayableContentStyle(prefValue: String?): Int {
+            return if (prefValue == ANDROID_AUTO_LAYOUT_GRID) {
+                MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM
+            } else {
+                MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM
+            }
+        }
 
         @JvmStatic
         fun buildPlaylistStationMediaId(playlistId: String, stationUuid: String): String {

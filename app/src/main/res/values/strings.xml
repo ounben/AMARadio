@@ -507,6 +507,7 @@
     <string name="fcast_connect">Connect</string>
     <string name="fcast_disconnect">Disconnect</string>
     <string name="fcast_volume">Volume</string>
+    <string name="settings_android_auto_layout">Android Auto station view</string>
     <string name="favorite_list_all">All</string>
     <string name="favorite_list_create">New playlist</string>
     <string name="favorite_list_rename">Rename playlist</string>

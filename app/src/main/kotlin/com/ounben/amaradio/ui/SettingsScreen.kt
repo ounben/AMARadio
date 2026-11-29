@@ -327,6 +327,28 @@ fun SettingsScreen(
                         onDismiss = { showCountryDialog = false }
                     )
                 }
+
+                val androidAutoLayoutEntries = arrayOf(
+                    stringResource(R.string.action_list_view),
+                    stringResource(R.string.action_grid_view)
+                )
+                val androidAutoLayoutValues = arrayOf(
+                    com.ounben.amaradio.service.AMARadioBrowser.ANDROID_AUTO_LAYOUT_LIST,
+                    com.ounben.amaradio.service.AMARadioBrowser.ANDROID_AUTO_LAYOUT_GRID
+                )
+                SettingsListPreference(
+                    title = stringResource(R.string.settings_android_auto_layout),
+                    currentValue = uiState.androidAutoLayout,
+                    entries = androidAutoLayoutEntries,
+                    entryValues = androidAutoLayoutValues,
+                    icon = Icons.Default.DirectionsCar,
+                    onValueChange = {
+                        viewModel.updateString(
+                            com.ounben.amaradio.service.AMARadioBrowser.PREF_KEY_ANDROID_AUTO_LAYOUT,
+                            it
+                        )
+                    }
+                )
             }
 
             // Startup Behaviour
