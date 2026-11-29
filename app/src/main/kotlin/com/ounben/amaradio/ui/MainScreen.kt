@@ -574,7 +574,11 @@ fun MainScreen(
                                 FullPlayer(
                                     playerViewModel = playerViewModel,
                                     trackHistoryViewModel = trackHistoryViewModel,
-                                    onTrackClick = { }
+                                    onTrackClick = { },
+                                    onStationClick = { station ->
+                                        if (sharedPrefHasExternalPlayer(context)) showPlayerSelectorDialog = station
+                                        else playerViewModel.play(station)
+                                    }
                                 )
                             }
                         } else {

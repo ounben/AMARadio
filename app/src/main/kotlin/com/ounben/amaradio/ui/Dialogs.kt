@@ -15,8 +15,10 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
@@ -32,19 +34,27 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CollectionInfo
+import androidx.compose.ui.semantics.CollectionItemInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.core.content.edit
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.preference.PreferenceManager
 import com.ounben.amaradio.R
 import com.ounben.amaradio.Utils
+import com.ounben.amaradio.database.AMARadioDatabase
+import com.ounben.amaradio.database.toDataStation
 import com.ounben.amaradio.favorites.AssignFavoriteListsDialog
 import com.ounben.amaradio.history.TrackHistoryEntry
 import com.ounben.amaradio.players.PlayStationTask
@@ -53,6 +63,8 @@ import com.ounben.amaradio.recorder.formatAccessibleDuration
 import com.ounben.amaradio.service.PlayerServiceUtil
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.station.StationActions
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.net.Proxy
 import java.net.URLEncoder
 import java.util.Locale
@@ -1143,4 +1155,219 @@ fun BatteryOptimizationDialog(
             }
         }
     )
+}
+
+@Composable
+fun TagStationsDialog(
+    tag: String,
+    currentStationUuid: String?,
+    onStationClick: (DataRadioStation) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    val app = remember(context) { context.applicationContext as com.ounben.amaradio.AMARadioApp }
+    val favoriteStations by app.favouriteManager.stationsFlow.collectAsStateWithLifecycle()
+    val favoriteIds = remember(favoriteStations) { favoriteStations.map { it.StationUuid }.toSet() }
+
+    var stations by remember(tag) { mutableStateOf<List<DataRadioStation>>(emptyList()) }
+    var isLoading by remember(tag) { mutableStateOf(true) }
+    var stationWithOptions by remember { mutableStateOf<DataRadioStation?>(null) }
+
+    LaunchedEffect(tag) {
+        isLoading = true
+        stations = withContext(Dispatchers.IO) {
+            try {
+                AMARadioDatabase.getDatabase(context).stationDao().getStationsFiltered(
+                    w1 = null, w2 = null, w3 = null,
+                    countryCode = null, language = null,
+                    tag1 = tag, tag2 = null, tag3 = null, tagOperator = "AND",
+                    codec = null, bitrate = 0, bitrateOperator = ">=",
+                    orderBy = "clickcount", reverse = 1
+                ).map { it.toDataStation() }
+            } catch (t: Throwable) {
+                android.util.Log.w("Dialogs", "Failed to query stations for tag: $tag", t)
+                emptyList()
+            }
+        }
+        isLoading = false
+    }
+
+    val activeQueue = remember(stations) {
+        com.ounben.amaradio.InMemoryStationQueue(context, stations)
+    }
+    val listState = rememberLazyListState()
+    val firstItemFocusRequester = remember { FocusRequester() }
+    val lastItemFocusRequester = remember { FocusRequester() }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 0.dp,
+            modifier = Modifier
+                .fillMaxWidth(0.94f)
+                .fillMaxHeight(0.85f)
+        ) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 4.dp, top = 12.dp, bottom = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = if (!isLoading && stations.isNotEmpty()) "$tag (${stations.size})" else tag,
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
+                    )
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = stringResource(R.string.action_cancel),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+
+                when {
+                    isLoading -> {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator(color = AmaradioAmber)
+                        }
+                    }
+                    stations.isEmpty() -> {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth()
+                                .padding(24.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = stringResource(R.string.searchpreference_no_results),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    else -> {
+                        BindListScrollRangeAccessibility(listState = listState, enabled = true)
+                        LazyColumn(
+                            state = listState,
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth()
+                                .verticalScrollbar(listState)
+                                .semantics {
+                                    collectionInfo = CollectionInfo(rowCount = stations.size, columnCount = 1)
+                                }
+                        ) {
+                            itemsIndexed(
+                                items = stations,
+                                key = { index, station -> "${station.StationUuid}_$index" },
+                                contentType = { _, _ -> "station" }
+                            ) { index, station ->
+                                val isFav = favoriteIds.contains(station.StationUuid)
+                                StationListItem(
+                                    station = station,
+                                    isFavorite = isFav,
+                                    isPlaying = station.StationUuid == currentStationUuid,
+                                    onClick = {
+                                        station.queue = activeQueue
+                                        onStationClick(station)
+                                        onDismiss()
+                                    },
+                                    onFavoriteClick = {
+                                        if (app.favouriteManager.has(station.StationUuid)) {
+                                            app.favouriteManager.remove(station.StationUuid)
+                                        } else {
+                                            app.favouriteManager.add(station)
+                                        }
+                                    },
+                                    onLongClick = { stationWithOptions = station },
+                                    focusRequester = when (index) {
+                                        0 -> firstItemFocusRequester
+                                        stations.lastIndex -> lastItemFocusRequester
+                                        else -> null
+                                    },
+                                    itemCollectionInfo = CollectionItemInfo(
+                                        rowIndex = index,
+                                        rowSpan = 1,
+                                        columnIndex = 0,
+                                        columnSpan = 1
+                                    )
+                                )
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(horizontal = 12.dp),
+                                    thickness = 0.5.dp,
+                                    color = MaterialTheme.colorScheme.outline
+                                )
+                            }
+                        }
+
+                        if (stations.size > 1) {
+                            DialogScrollNavigationRow(
+                                listState = listState,
+                                firstItemFocusRequester = firstItemFocusRequester,
+                                lastItemFocusRequester = lastItemFocusRequester,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+                }
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.End
+                ) {
+                    TextButton(
+                        onClick = onDismiss,
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.action_cancel),
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    stationWithOptions?.let { station ->
+        StationOptionsDialog(
+            station = station,
+            isFavorite = favoriteIds.contains(station.StationUuid),
+            onFavoriteClick = {
+                if (app.favouriteManager.has(station.StationUuid)) {
+                    app.favouriteManager.remove(station.StationUuid)
+                } else {
+                    app.favouriteManager.add(station)
+                }
+            },
+            onDismiss = { stationWithOptions = null }
+        )
+    }
 }

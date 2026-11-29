@@ -211,12 +211,14 @@ fun MiniPlayer(
 fun FullPlayer(
     playerViewModel: PlayerViewModel,
     trackHistoryViewModel: TrackHistoryViewModel,
-    onTrackClick: (TrackHistoryEntry) -> Unit
+    onTrackClick: (TrackHistoryEntry) -> Unit,
+    onStationClick: (com.ounben.amaradio.station.DataRadioStation) -> Unit = { playerViewModel.play(it) }
 ) {
     val uiState by playerViewModel.uiState.collectAsStateWithLifecycle()
     val tracks = trackHistoryViewModel.allHistoryPaged.collectAsLazyPagingItems()
     val context = LocalContext.current
     var trackInfoWithOptions by remember { mutableStateOf<String?>(null) }
+    var selectedTag by remember { mutableStateOf<String?>(null) }
     var showRemoveFavoriteDialog by remember { mutableStateOf(false) }
     var showCoverArtDialog by remember { mutableStateOf(false) }
     
@@ -447,20 +449,27 @@ fun FullPlayer(
                                 station.TagsAll.split(",").map { it.trim() }.filter { it.isNotEmpty() }
                             }
 
+                            val tagSearchLabel = stringResource(R.string.action_search)
                             FlowRow(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.Start
                             ) {
                                 tags.take(8).forEach { tag ->
                                     Surface(
-                                        modifier = Modifier.padding(end = 6.dp, bottom = 6.dp),
+                                        modifier = Modifier
+                                            .padding(end = 6.dp, bottom = 6.dp)
+                                            .clip(MaterialTheme.shapes.small)
+                                            .clickable(
+                                                role = Role.Button,
+                                                onClickLabel = tagSearchLabel
+                                            ) { selectedTag = tag },
                                         shape = MaterialTheme.shapes.small,
                                         color = MaterialTheme.colorScheme.surface,
                                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                                     ) {
                                         Text(
                                             text = tag,
-                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -809,6 +818,15 @@ fun FullPlayer(
         TrackOptionsDialog(
             trackInfo = info,
             onDismiss = { trackInfoWithOptions = null }
+        )
+    }
+
+    selectedTag?.let { tag ->
+        TagStationsDialog(
+            tag = tag,
+            currentStationUuid = station?.StationUuid,
+            onStationClick = onStationClick,
+            onDismiss = { selectedTag = null }
         )
     }
 
