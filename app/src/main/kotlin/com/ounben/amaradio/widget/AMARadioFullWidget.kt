@@ -32,11 +32,29 @@ import kotlinx.serialization.json.Json
 
 class AMARadioFullWidget : GlanceAppWidget() {
 
+    companion object {
+        private const val TAG = "AMARadioFullWidget"
+    }
+
     override val stateDefinition: GlanceStateDefinition<*> = PreferencesGlanceStateDefinition
 
-    private val json = Json { 
-        ignoreUnknownKeys = true 
+    private val json = Json {
+        ignoreUnknownKeys = true
         encodeDefaults = true
+    }
+
+    override fun onCompositionError(
+        context: Context,
+        glanceId: GlanceId,
+        appWidgetId: Int,
+        throwable: Throwable
+    ) {
+        Log.e(TAG, "Composition error for appWidgetId=$appWidgetId", throwable)
+        try {
+            super.onCompositionError(context, glanceId, appWidgetId, throwable)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Fallback error UI failed for appWidgetId=$appWidgetId", t)
+        }
     }
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
@@ -65,16 +83,16 @@ class AMARadioFullWidget : GlanceAppWidget() {
 
             val stations = try {
                 json.decodeFromString<List<DataRadioStation>>(jsonStr)
-            } catch (e: Exception) {
-                Log.e("FullWidget", "JSON decode error", e)
+            } catch (t: Throwable) {
+                Log.e(TAG, "JSON decode error for tab=$activeTab", t)
                 emptyList()
             }
 
             val playlistsJson = prefs[WidgetState.playlistsJsonKey] ?: "[]"
             val playlists = try {
                 json.decodeFromString<List<WidgetPlaylistSummary>>(playlistsJson)
-            } catch (e: Exception) {
-                Log.e("FullWidget", "Playlists JSON decode error", e)
+            } catch (t: Throwable) {
+                Log.e(TAG, "Playlists JSON decode error", t)
                 emptyList()
             }
 

@@ -24,7 +24,25 @@ import com.ounben.amaradio.R
 
 class AMARadioSmallWidget : GlanceAppWidget() {
 
+    companion object {
+        private const val TAG = "AMARadioSmallWidget"
+    }
+
     override val stateDefinition: GlanceStateDefinition<*> = PreferencesGlanceStateDefinition
+
+    override fun onCompositionError(
+        context: Context,
+        glanceId: GlanceId,
+        appWidgetId: Int,
+        throwable: Throwable
+    ) {
+        Log.e(TAG, "Composition error for appWidgetId=$appWidgetId", throwable)
+        try {
+            super.onCompositionError(context, glanceId, appWidgetId, throwable)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Fallback error UI failed for appWidgetId=$appWidgetId", t)
+        }
+    }
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         provideContent {
@@ -37,6 +55,7 @@ class AMARadioSmallWidget : GlanceAppWidget() {
             val isPlaying = prefs[WidgetState.isPlayingKey] ?: false
             
             // Observe the counter to ensure Glance recomposes
+            @Suppress("UNUSED_VARIABLE")
             val counter = prefs[WidgetState.updateCounterKey] ?: 0
 
             GlanceTheme(colors = WidgetTheme.colors(context)) {
