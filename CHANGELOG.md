@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.59] - 2026-11-29
+### Added
+- **FCast Open-Source Casting Support (#133)**: Implemented native FCast v3 TCP protocol support (`FCastProtocol`, `FCastClient`, `FCastManager`, `FCastPlayerWrapper`) available in both Play and FOSS builds, including `_fcast._tcp.` mDNS discovery via Android `NsdManager` (`FCastDiscovery`), manual host/IP:port connection with last-host persistence, remote play/stop and volume control (`FCastDeviceDialog`), station favicon `thumbnailUrl` forwarding, and Media3 `SimpleBasePlayer` integration for seamless notification, lockscreen, and MediaSession synchronization.
+- **Unified Cast Backend Selection (#133)**: Added `CastBackend` (`GOOGLE_CAST` / `FCAST`, selectable in `SettingsScreen` on Play builds and defaulting to FCast on FOSS builds) and `UnifiedCastButton` with Android 17+ `ACCESS_LOCAL_NETWORK` permission handling (moved into the shared main `AndroidManifest.xml`).
+- **FCast Protocol Unit Tests (#133)**: Added `FCastProtocolTest` covering little-endian packet framing, v3 `PlayMessage` metadata serialization, MIME type detection, manual endpoint parsing (IPv4/IPv6/hostnames), `CastBackend` resolution, and an end-to-end loopback TCP handshake/playback/volume/keepalive test.
+
+### Fixed
+- **FCast Remote Playback Polish (#133)**: Deduplicated periodic receiver `PlaybackUpdate` heartbeats and unchanged `VolumeUpdate` callbacks in `FCastPlayerWrapper`, throttled volume slider updates with echo-settle guarding in `FCastDeviceDialog`, skipped local buffer polling and `InAppEqualizerManager` / `AudioEffect` session updates while casting remotely (`!currentPlayer.isLocal`), and reset `cachedAudioSessionId` when switching between local and remote players in `RadioPlayer`.
+
 ## [1.58] - 2026-11-28
 ### Added
 - **Online Album Art Lookup & Stream Cover Extraction (#175)**: Added `CoverArtLookupService` supporting opt-in cover art lookup via MusicBrainz Cover Art Archive (with MusicBrainz-compliant `User-Agent` and `1.2s` rate limiting), iTunes Search API, or MusicBrainz + iTunes fallback, combined with a 3-step lookup cascade (stream-embedded `StreamUrl` artwork → album lookup → artist + title lookup), in-memory & disk caching, and live cover display in MiniPlayer, FullPlayer, SidePanelPlayer, MediaSession notifications, and Android Auto.
