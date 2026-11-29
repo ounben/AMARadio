@@ -1,6 +1,7 @@
 package com.ounben.amaradio.database.user
 
 import android.content.Context
+import android.util.Log
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -10,12 +11,14 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.ounben.amaradio.database.Converters
 import com.ounben.amaradio.history.TrackHistoryDao
 import com.ounben.amaradio.history.TrackHistoryEntry
+import java.util.concurrent.Executor
+import java.util.concurrent.Executors
 
 @Database(
     entities = [
-        FavoriteEntity::class, 
-        HistoryEntity::class, 
-        FilterTabEntity::class, 
+        FavoriteEntity::class,
+        HistoryEntity::class,
+        FilterTabEntity::class,
         TrackHistoryEntry::class,
         CustomStationEntity::class,
         RecordEntity::class,
@@ -23,7 +26,7 @@ import com.ounben.amaradio.history.TrackHistoryEntry
         FavoriteListEntity::class,
         FavoriteListItemEntity::class,
         StationAudioEntity::class
-    ], 
+    ],
     version = 11,
     exportSchema = false
 )
@@ -38,16 +41,74 @@ abstract class AMARadioUserDatabase : RoomDatabase() {
     abstract fun favoriteListDao(): FavoriteListDao
     abstract fun stationAudioDao(): StationAudioDao
 
-    val databaseExecutor: java.util.concurrent.Executor = java.util.concurrent.Executors.newSingleThreadExecutor { runnable -> 
-        Thread(runnable, "UserDatabase Executor") 
+    private val rawExecutor = Executors.newSingleThreadExecutor { runnable ->
+        Thread(runnable, "UserDatabase Executor")
+    }
+
+    val databaseExecutor: Executor = Executor { task ->
+        try {
+            rawExecutor.execute {
+                try {
+                    task.run()
+                } catch (t: Throwable) {
+                    Log.e(TAG, "Uncaught exception on UserDatabase Executor", t)
+                }
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to submit task to UserDatabase Executor", t)
+        }
     }
 
     companion object {
+        private const val TAG = "AMARadioUserDatabase"
+
         @Volatile
         private var INSTANCE: AMARadioUserDatabase? = null
 
+        private fun runMigration(startVersion: Int, endVersion: Int, block: () -> Unit) {
+            Log.i(TAG, "Running UserDatabase migration $startVersion -> $endVersion")
+            try {
+                block()
+                Log.i(TAG, "Completed UserDatabase migration $startVersion -> $endVersion")
+            } catch (t: Throwable) {
+                Log.e(TAG, "UserDatabase migration $startVersion -> $endVersion failed", t)
+                throw t
+            }
+        }
+
+        private fun hasColumn(db: SupportSQLiteDatabase, tableName: String, columnName: String): Boolean {
+            return try {
+                db.query("PRAGMA table_info(`$tableName`)").use { cursor ->
+                    val nameIdx = cursor.getColumnIndex("name")
+                    if (nameIdx == -1) return false
+                    while (cursor.moveToNext()) {
+                        if (cursor.getString(nameIdx).equals(columnName, ignoreCase = true)) {
+                            return true
+                        }
+                    }
+                    false
+                }
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to inspect columns for table '$tableName'", t)
+                false
+            }
+        }
+
+        private fun addColumnIfMissing(
+            db: SupportSQLiteDatabase,
+            tableName: String,
+            columnName: String,
+            columnDef: String
+        ) {
+            if (hasColumn(db, tableName, columnName)) {
+                Log.w(TAG, "Column '$columnName' already exists on '$tableName'; skipping ALTER TABLE")
+                return
+            }
+            db.execSQL("ALTER TABLE `$tableName` ADD COLUMN `$columnName` $columnDef")
+        }
+
         private val MIGRATION_1_2 = object : Migration(1, 2) {
-            override fun migrate(db: SupportSQLiteDatabase) {
+            override fun migrate(db: SupportSQLiteDatabase) = runMigration(1, 2) {
                 db.execSQL("""
                     CREATE TABLE IF NOT EXISTS `custom_station` (
                         `stationUuid` TEXT NOT NULL, 
@@ -69,10 +130,10 @@ abstract class AMARadioUserDatabase : RoomDatabase() {
         }
 
         private val MIGRATION_2_3 = object : Migration(2, 3) {
-            override fun migrate(db: SupportSQLiteDatabase) {
+            override fun migrate(db: SupportSQLiteDatabase) = runMigration(2, 3) {
                 // 1. Add displayOrder column to station_favourite
-                db.execSQL("ALTER TABLE `station_favourite` ADD COLUMN `displayOrder` INTEGER NOT NULL DEFAULT 0")
-                
+                addColumnIfMissing(db, "station_favourite", "displayOrder", "INTEGER NOT NULL DEFAULT 0")
+
                 // 2. Initialize displayOrder based on existing addedAt (DESC)
                 // This ensures the current visual order is preserved as the new base order.
                 db.execSQL("""
@@ -87,7 +148,7 @@ abstract class AMARadioUserDatabase : RoomDatabase() {
         }
 
         private val MIGRATION_3_4 = object : Migration(3, 4) {
-            override fun migrate(db: SupportSQLiteDatabase) {
+            override fun migrate(db: SupportSQLiteDatabase) = runMigration(3, 4) {
                 // Migration for station_favourite
                 db.execSQL("""
                     CREATE TABLE `station_favourite_new` (
@@ -164,23 +225,23 @@ abstract class AMARadioUserDatabase : RoomDatabase() {
         }
 
         private val MIGRATION_4_5 = object : Migration(4, 5) {
-            override fun migrate(db: SupportSQLiteDatabase) {
-                db.execSQL("ALTER TABLE `filter_tab` ADD COLUMN `tag2` TEXT NOT NULL DEFAULT ''")
-                db.execSQL("ALTER TABLE `filter_tab` ADD COLUMN `tag3` TEXT NOT NULL DEFAULT ''")
-                db.execSQL("ALTER TABLE `filter_tab` ADD COLUMN `tagOperator` TEXT NOT NULL DEFAULT 'AND'")
+            override fun migrate(db: SupportSQLiteDatabase) = runMigration(4, 5) {
+                addColumnIfMissing(db, "filter_tab", "tag2", "TEXT NOT NULL DEFAULT ''")
+                addColumnIfMissing(db, "filter_tab", "tag3", "TEXT NOT NULL DEFAULT ''")
+                addColumnIfMissing(db, "filter_tab", "tagOperator", "TEXT NOT NULL DEFAULT 'AND'")
             }
         }
 
         private val MIGRATION_5_6 = object : Migration(5, 6) {
-            override fun migrate(db: SupportSQLiteDatabase) {
-                db.execSQL("ALTER TABLE `filter_tab` ADD COLUMN `codec` TEXT NOT NULL DEFAULT ''")
-                db.execSQL("ALTER TABLE `filter_tab` ADD COLUMN `bitrate` INTEGER NOT NULL DEFAULT 0")
-                db.execSQL("ALTER TABLE `filter_tab` ADD COLUMN `bitrateOperator` TEXT NOT NULL DEFAULT '>='")
+            override fun migrate(db: SupportSQLiteDatabase) = runMigration(5, 6) {
+                addColumnIfMissing(db, "filter_tab", "codec", "TEXT NOT NULL DEFAULT ''")
+                addColumnIfMissing(db, "filter_tab", "bitrate", "INTEGER NOT NULL DEFAULT 0")
+                addColumnIfMissing(db, "filter_tab", "bitrateOperator", "TEXT NOT NULL DEFAULT '>='")
             }
         }
 
         private val MIGRATION_6_7 = object : Migration(6, 7) {
-            override fun migrate(db: SupportSQLiteDatabase) {
+            override fun migrate(db: SupportSQLiteDatabase) = runMigration(6, 7) {
                 db.execSQL("""
                     CREATE TABLE IF NOT EXISTS `recordings` (
                         `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, 
@@ -210,7 +271,7 @@ abstract class AMARadioUserDatabase : RoomDatabase() {
         }
 
         private val MIGRATION_7_8 = object : Migration(7, 8) {
-            override fun migrate(db: SupportSQLiteDatabase) {
+            override fun migrate(db: SupportSQLiteDatabase) = runMigration(7, 8) {
                 db.execSQL("DROP TABLE IF EXISTS `recordings`")
                 db.execSQL("""
                     CREATE TABLE IF NOT EXISTS `recordings` (
@@ -246,7 +307,7 @@ abstract class AMARadioUserDatabase : RoomDatabase() {
         }
 
         private val MIGRATION_8_9 = object : Migration(8, 9) {
-            override fun migrate(db: SupportSQLiteDatabase) {
+            override fun migrate(db: SupportSQLiteDatabase) = runMigration(8, 9) {
                 db.execSQL("""
                     CREATE TABLE IF NOT EXISTS `favorite_list` (
                         `id` TEXT NOT NULL,
@@ -274,7 +335,7 @@ abstract class AMARadioUserDatabase : RoomDatabase() {
         }
 
         private val MIGRATION_9_10 = object : Migration(9, 10) {
-            override fun migrate(db: SupportSQLiteDatabase) {
+            override fun migrate(db: SupportSQLiteDatabase) = runMigration(9, 10) {
                 db.execSQL("""
                     CREATE TABLE IF NOT EXISTS `station_audio_settings` (
                         `stationUuid` TEXT NOT NULL,
@@ -288,34 +349,59 @@ abstract class AMARadioUserDatabase : RoomDatabase() {
         }
 
         private val MIGRATION_10_11 = object : Migration(10, 11) {
-            override fun migrate(db: SupportSQLiteDatabase) {
-                db.execSQL("ALTER TABLE `station_audio_settings` ADD COLUMN `eqEnabled` INTEGER")
-                db.execSQL("ALTER TABLE `station_audio_settings` ADD COLUMN `eqPresetIndex` INTEGER")
-                db.execSQL("ALTER TABLE `station_audio_settings` ADD COLUMN `eqBands` TEXT")
+            override fun migrate(db: SupportSQLiteDatabase) = runMigration(10, 11) {
+                addColumnIfMissing(db, "station_audio_settings", "eqEnabled", "INTEGER")
+                addColumnIfMissing(db, "station_audio_settings", "eqPresetIndex", "INTEGER")
+                addColumnIfMissing(db, "station_audio_settings", "eqBands", "TEXT")
             }
         }
 
         fun getDatabase(context: Context): AMARadioUserDatabase {
             return INSTANCE ?: synchronized(this) {
-                val instance = Room.databaseBuilder(
-                    context.applicationContext,
-                    AMARadioUserDatabase::class.java,
-                    "user_data.db"
-                )
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11)
-                .fallbackToDestructiveMigrationFrom(true, 12) // Nur bei künftigen Fehlern ab v12 zerstörerisch
-                .addCallback(CALLBACK)
-                .build()
-                INSTANCE = instance
-                instance
+                INSTANCE ?: try {
+                    val appContext = context.applicationContext ?: context
+                    val instance = Room.databaseBuilder(
+                        appContext,
+                        AMARadioUserDatabase::class.java,
+                        "user_data.db"
+                    )
+                        .addMigrations(
+                            MIGRATION_1_2,
+                            MIGRATION_2_3,
+                            MIGRATION_3_4,
+                            MIGRATION_4_5,
+                            MIGRATION_5_6,
+                            MIGRATION_6_7,
+                            MIGRATION_7_8,
+                            MIGRATION_8_9,
+                            MIGRATION_9_10,
+                            MIGRATION_10_11
+                        )
+                        .fallbackToDestructiveMigrationFrom(true, 12) // Nur bei künftigen Fehlern ab v12 zerstörerisch
+                        .addCallback(CALLBACK)
+                        .build()
+                    INSTANCE = instance
+                    instance
+                } catch (t: Throwable) {
+                    Log.e(TAG, "Failed to initialize AMARadioUserDatabase", t)
+                    throw t
+                }
             }
         }
 
         private val CALLBACK: Callback = object : Callback() {
             override fun onOpen(db: SupportSQLiteDatabase) {
-                super.onOpen(db)
-                INSTANCE?.databaseExecutor?.execute {
-                    INSTANCE?.songHistoryDao()?.setLastHistoryItemEndTimeRelative(TrackHistoryEntry.MAX_UNKNOWN_TRACK_DURATION)
+                try {
+                    super.onOpen(db)
+                    INSTANCE?.databaseExecutor?.execute {
+                        try {
+                            INSTANCE?.songHistoryDao()?.setLastHistoryItemEndTimeRelative(TrackHistoryEntry.MAX_UNKNOWN_TRACK_DURATION)
+                        } catch (t: Throwable) {
+                            Log.e(TAG, "Failed to finalize last song history item end time on DB open", t)
+                        }
+                    }
+                } catch (t: Throwable) {
+                    Log.e(TAG, "onOpen callback failed", t)
                 }
             }
         }

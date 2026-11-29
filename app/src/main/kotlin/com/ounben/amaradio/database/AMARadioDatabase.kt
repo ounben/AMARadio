@@ -1,6 +1,7 @@
 package com.ounben.amaradio.database
 
 import android.content.Context
+import android.util.Log
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -8,9 +9,6 @@ import androidx.room.TypeConverters
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.history.TrackHistoryDao
-import com.ounben.amaradio.history.TrackHistoryEntry
-import java.util.concurrent.Executor
-import java.util.concurrent.Executors
 
 @Database(entities = [StationEntity::class, TagCacheEntity::class, LanguageCacheEntity::class], version = 7)
 @TypeConverters(Converters::class)
@@ -25,31 +23,43 @@ abstract class AMARadioDatabase : RoomDatabase() {
     }
 
     companion object {
+        private const val TAG = "AMARadioDatabase"
+
         @Volatile
         private var INSTANCE: AMARadioDatabase? = null
 
         @JvmStatic
         fun getDatabase(context: Context): AMARadioDatabase {
             return INSTANCE ?: synchronized(this) {
-                val instance = Room.databaseBuilder(
-                    context.applicationContext,
-                    AMARadioDatabase::class.java,
-                    "radio_browser_database"
-                )
-                    .createFromAsset("databases/radio_browser_database.db")
-                    .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
-                    .addCallback(CALLBACK)
-                    .fallbackToDestructiveMigration(true)
-                    .build()
-                INSTANCE = instance
-                instance
+                INSTANCE ?: try {
+                    val appContext = context.applicationContext ?: context
+                    val instance = Room.databaseBuilder(
+                        appContext,
+                        AMARadioDatabase::class.java,
+                        "radio_browser_database"
+                    )
+                        .createFromAsset("databases/radio_browser_database.db")
+                        .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
+                        .addCallback(CALLBACK)
+                        .fallbackToDestructiveMigration(true)
+                        .build()
+                    INSTANCE = instance
+                    instance
+                } catch (t: Throwable) {
+                    Log.e(TAG, "Failed to initialize AMARadioDatabase", t)
+                    throw t
+                }
             }
         }
 
         private val CALLBACK: Callback = object : Callback() {
             override fun onOpen(db: SupportSQLiteDatabase) {
-                super.onOpen(db)
-                // Cleanup logic moved to UserDatabase where the table now resides
+                try {
+                    super.onOpen(db)
+                    // Cleanup logic moved to UserDatabase where the table now resides
+                } catch (t: Throwable) {
+                    Log.e(TAG, "onOpen callback failed", t)
+                }
             }
         }
     }
