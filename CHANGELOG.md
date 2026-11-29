@@ -5,6 +5,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.60] - 2026-11-29
+### Added
+- **Android Auto Grid / List View Setting**: Added a dedicated `settings_android_auto_layout` preference in `SettingsScreen`, `SettingsViewModel`, and `AMARadioBrowser` (with unit tests in `AMARadioBrowserMediaIdTest`) allowing users to choose between Grid View and List View for playable station lists in Android Auto.
+- **Custom Slider & Bottom Sheet Audio/Cast Controls**: Introduced `AmaradioSlider` and migrated `StationGainDialog`, `InAppEqualizerDialog` (`AudioDialogs.kt`), and `FCastConnectedDialog` (`FCastDeviceDialog.kt`) to Material 3 `ModalBottomSheet`s with consistent slider interactions and accessible TalkBack volume announcements (`fcast_volume`, #168).
+- **Global Localization Audit & Sync**: Audited and synchronized all new UI, audio, album art, FCast, and Android Auto strings across all 89 language resource folders (`values-*/strings.xml`).
+
+### Changed
+- **App-Wide Resilience & Error Handling (#180)**: Hardened exception handling, null/IO guards, and safe fallbacks across all modules (`FCast`, `Google Cast`, `CoverArt`, `Recorder`, `Widget`, `Backup`, `DatabaseSync`, `Utils`, `Database`, `Audio`, `Data`, `TrackHistory`, `PlaylistParser`/M3U, `Service`, `Station`, `UI`, and core `App` classes).
+- **UI Scaling Refinement (#170)**: Refined `UiScaler` (`80%`–`125%` in `5%` steps) with an updated slider UI in `SettingsScreen`, proportional `LocalDensity` scaling in `Theme.kt` preserving system `fontScale`, and layout adjustments across `Dialogs.kt`, `RecordingPlayer.kt`, and `ActivityMain.kt`.
+- **Dialog Typography, Top Bar & Settings Polish**: Added `AmaradioTypography` (`Hyphens.Auto` + `LineBreak.Heading`) in `Theme.kt` to prevent single-character orphans in dialog titles across all languages, updated `MainTopBar` (`rememberTextMeasurer` + `BoxWithConstraints`) to automatically hide the `"AMARadio"` title text (retaining the cat icon with accessible `contentDescription`) when horizontal space is insufficient, removed the header album icon from `CoverArtSettingsDialog`, moved the RadioBrowser click counter option to the top of the **Other** section in `SettingsScreen`, and normalized line endings/EOF in `countries.json` (#171).
+
+### Fixed
+- **Cold-Start, FCast & Station-Switch Loud Audio Burst**: Eliminated transient loud playback bursts on cold start, FCast transitions, and station switches by adding a 60 ms priming mute and 150 ms quadratic fade-in ramp in `VolumeNormalizationAudioProcessor` (with unit tests in `VolumeNormalizationAudioProcessorTest`), pre-allocating `audioSessionId` synchronously with `StationAudioManager.onSettingsLoaded()`, preventing premature `PlayState.Playing` transitions in `ExoPlayerWrapper`, removing the forced `volume = 1.0` reset in `FCastManager.play()`, and offloading `Media3Utils` artwork decoding onto `Dispatchers.IO`.
+
 ## [1.59] - 2026-11-29
 ### Added
 - **FCast Open-Source Casting Support (#133)**: Implemented native FCast v3 TCP protocol support (`FCastProtocol`, `FCastClient`, `FCastManager`, `FCastPlayerWrapper`) available in both Play and FOSS builds, including `_fcast._tcp.` mDNS discovery via Android `NsdManager` (`FCastDiscovery`), manual host/IP:port connection with last-host persistence, remote play/stop and volume control (`FCastDeviceDialog`), station favicon `thumbnailUrl` forwarding, and Media3 `SimpleBasePlayer` integration for seamless notification, lockscreen, and MediaSession synchronization.
