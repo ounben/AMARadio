@@ -32,7 +32,17 @@ open class StationSaveManager(protected val context: Context) {
 
     private val initialLoadDone = CompletableDeferred<Unit>()
 
-    protected val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+    protected val scope = CoroutineScope(
+        Dispatchers.Main + SupervisorJob() + CoroutineExceptionHandler { _, throwable ->
+            Log.e(TAG, "Uncaught coroutine exception in StationSaveManager(${getSaveId()})", throwable)
+        }
+    )
+
+    companion object {
+        private const val TAG = "StationSaveManager"
+        private const val MAX_M3U_LINES = 50_000
+        private const val MAX_M3U_CHARS = 10_000_000L
+    }
 
     init {
         @Suppress("LeakingThis")
@@ -76,6 +86,10 @@ open class StationSaveManager(protected val context: Context) {
                         }
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to load stations from DB (${getSaveId()})", t)
             } finally {
                 initialLoadDone.complete(Unit)
             }
@@ -111,37 +125,55 @@ open class StationSaveManager(protected val context: Context) {
 
     private fun addInternal(station: DataRadioStation) {
         scope.launch(Dispatchers.IO) {
-            if (getSaveId() == "favourites") {
-                val maxOrder = userDb.favoriteDao().getMaxOrder() ?: -1
-                userDb.favoriteDao().insert(station.toFavoriteEntity(maxOrder + 1))
-            } else if (getSaveId() == "history") {
-                userDb.historyDao().addStation(station.toHistoryEntity())
-            } else if (getSaveId() == "custom") {
-                val maxOrder = userDb.customStationDao().getMaxOrder() ?: -1
-                userDb.customStationDao().insert(station.toCustomEntity(maxOrder + 1))
-            }
-            withContext(Dispatchers.Main) {
-                stationStatusListener?.onStationStatusChanged(station, favourite = true)
+            try {
+                if (getSaveId() == "favourites") {
+                    val maxOrder = userDb.favoriteDao().getMaxOrder() ?: -1
+                    userDb.favoriteDao().insert(station.toFavoriteEntity(maxOrder + 1))
+                } else if (getSaveId() == "history") {
+                    userDb.historyDao().addStation(station.toHistoryEntity())
+                } else if (getSaveId() == "custom") {
+                    val maxOrder = userDb.customStationDao().getMaxOrder() ?: -1
+                    userDb.customStationDao().insert(station.toCustomEntity(maxOrder + 1))
+                }
+                withContext(Dispatchers.Main) {
+                    stationStatusListener?.onStationStatusChanged(station, favourite = true)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to add station ${station.StationUuid} (${getSaveId()})", t)
             }
         }
     }
 
     open fun addMultiple(stations: List<DataRadioStation>) {
         scope.launch(Dispatchers.IO) {
-            var maxFavOrder = userDb.favoriteDao().getMaxOrder() ?: -1
-            var maxCustomOrder = userDb.customStationDao().getMaxOrder() ?: -1
+            try {
+                var maxFavOrder = userDb.favoriteDao().getMaxOrder() ?: -1
+                var maxCustomOrder = userDb.customStationDao().getMaxOrder() ?: -1
 
-            stations.forEach { station ->
-                if (station.queue == null) station.queue = this@StationSaveManager
-                if (getSaveId() == "favourites") {
-                    maxFavOrder++
-                    userDb.favoriteDao().insert(station.toFavoriteEntity(maxFavOrder))
-                } else if (getSaveId() == "history") {
-                    userDb.historyDao().insert(station.toHistoryEntity())
-                } else if (getSaveId() == "custom") {
-                    maxCustomOrder++
-                    userDb.customStationDao().insert(station.toCustomEntity(maxCustomOrder))
+                stations.forEach { station ->
+                    try {
+                        if (station.queue == null) station.queue = this@StationSaveManager
+                        if (getSaveId() == "favourites") {
+                            maxFavOrder++
+                            userDb.favoriteDao().insert(station.toFavoriteEntity(maxFavOrder))
+                        } else if (getSaveId() == "history") {
+                            userDb.historyDao().insert(station.toHistoryEntity())
+                        } else if (getSaveId() == "custom") {
+                            maxCustomOrder++
+                            userDb.customStationDao().insert(station.toCustomEntity(maxCustomOrder))
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "Failed to insert station ${station.StationUuid} in addMultiple (${getSaveId()})", t)
+                    }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "addMultiple failed (${getSaveId()})", t)
             }
         }
     }
@@ -237,24 +269,35 @@ open class StationSaveManager(protected val context: Context) {
             }
             writer.flush()
             true
-        } catch (e: Exception) {
-            Log.e("SAVE", "M3U Export failed: $e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "M3U export failed", t)
             false
         }
     }
 
     suspend fun importM3U(reader: Reader): List<DataRadioStation>? = withContext(Dispatchers.IO) {
         try {
-            val app = context.applicationContext as AMARadioApp
+            val app = context.applicationContext as? AMARadioApp
             val catalogDao = AMARadioDatabase.getDatabase(context).stationDao()
             val resultStations = mutableListOf<DataRadioStation>()
 
             var currentUuid: String? = null
             var currentTitle: String? = null
+            var lineCount = 0
+            var totalChars = 0L
 
-            reader.readLines().forEach { rawLine ->
+            val buffered = if (reader is java.io.BufferedReader) reader else java.io.BufferedReader(reader)
+            while (true) {
+                val rawLine = buffered.readLine() ?: break
+                lineCount++
+                totalChars += rawLine.length
+                if (lineCount > MAX_M3U_LINES || totalChars > MAX_M3U_CHARS) {
+                    Log.w(TAG, "M3U import truncated after reaching safety limit (lines=$lineCount, chars=$totalChars)")
+                    break
+                }
+
                 val line = rawLine.trim()
-                if (line.isEmpty()) return@forEach
+                if (line.isEmpty()) continue
 
                 if (line.startsWith("#RADIOBROWSERUUID:", ignoreCase = true)) {
                     val uuid = line.substringAfter("#RADIOBROWSERUUID:").trim()
@@ -273,57 +316,71 @@ open class StationSaveManager(protected val context: Context) {
                     // 1. If UUID is present, try local databases first
                     val uuid = currentUuid
                     if (!uuid.isNullOrEmpty()) {
-                        // Check local catalog DB
-                        val catalogEntity = catalogDao.getStationByUuid(uuid)
-                        if (catalogEntity != null) {
-                            station = catalogEntity.toDataStation()
-                        } else {
-                            // Check custom stations DB
-                            val customEntity = userDb.customStationDao().getByUuid(uuid)
-                            if (customEntity != null) {
-                                station = customEntity.toDataStation()
+                        try {
+                            // Check local catalog DB
+                            val catalogEntity = catalogDao.getStationByUuid(uuid)
+                            if (catalogEntity != null) {
+                                station = catalogEntity.toDataStation()
                             } else {
-                                // Check favorites DB
-                                val favEntity = userDb.favoriteDao().getByUuid(uuid)
-                                if (favEntity != null) {
-                                    station = favEntity.toDataStation()
+                                // Check custom stations DB
+                                val customEntity = userDb.customStationDao().getByUuid(uuid)
+                                if (customEntity != null) {
+                                    station = customEntity.toDataStation()
                                 } else {
-                                    // Check history DB
-                                    val histEntity = userDb.historyDao().getByUuid(uuid)
-                                    if (histEntity != null) {
-                                        station = histEntity.toDataStation()
+                                    // Check favorites DB
+                                    val favEntity = userDb.favoriteDao().getByUuid(uuid)
+                                    if (favEntity != null) {
+                                        station = favEntity.toDataStation()
                                     } else {
-                                        // Try online API for RadioBrowser UUIDs
-                                        try {
-                                            station = Utils.getStationByUuid(app.httpClient, context, uuid)
-                                        } catch (e: Exception) {
-                                            Log.w("StationSaveManager", "Failed to fetch station by UUID: $uuid", e)
+                                        // Check history DB
+                                        val histEntity = userDb.historyDao().getByUuid(uuid)
+                                        if (histEntity != null) {
+                                            station = histEntity.toDataStation()
+                                        } else if (app != null) {
+                                            // Try online API for RadioBrowser UUIDs
+                                            try {
+                                                station = Utils.getStationByUuid(app.httpClient, context, uuid)
+                                            } catch (e: CancellationException) {
+                                                throw e
+                                            } catch (t: Throwable) {
+                                                Log.w(TAG, "Failed to fetch station by UUID: $uuid", t)
+                                            }
                                         }
                                     }
                                 }
                             }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (t: Throwable) {
+                            Log.w(TAG, "UUID lookup failed during M3U import for uuid=$uuid", t)
                         }
                     }
 
                     // 2. If station not found by UUID, try lookup by Stream URL in local DB
                     if (station == null) {
-                        val catalogEntity = catalogDao.getStationByUrl(streamUrl)
-                        if (catalogEntity != null) {
-                            station = catalogEntity.toDataStation()
-                        } else {
-                            val customEntity = userDb.customStationDao().getByUrl(streamUrl)
-                            if (customEntity != null) {
-                                station = customEntity.toDataStation()
+                        try {
+                            val catalogEntity = catalogDao.getStationByUrl(streamUrl)
+                            if (catalogEntity != null) {
+                                station = catalogEntity.toDataStation()
+                            } else {
+                                val customEntity = userDb.customStationDao().getByUrl(streamUrl)
+                                if (customEntity != null) {
+                                    station = customEntity.toDataStation()
+                                }
                             }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (t: Throwable) {
+                            Log.w(TAG, "Stream URL lookup failed during M3U import", t)
                         }
                     }
 
                     // 3. Fallback: Create station object directly from M3U metadata
                     if (station == null) {
-                        val fallbackName = currentTitle?.ifBlank { null } 
+                        val fallbackName = currentTitle?.ifBlank { null }
                             ?: streamUrl.substringAfterLast("/").substringBefore("?").ifBlank { null }
                             ?: "Radio Station"
-                        val fallbackUuid = uuid?.ifBlank { null } 
+                        val fallbackUuid = uuid?.ifBlank { null }
                             ?: CustomStationManager.generateUuidFromUrl(streamUrl)
 
                         station = DataRadioStation(
@@ -342,8 +399,10 @@ open class StationSaveManager(protected val context: Context) {
             }
 
             resultStations
-        } catch (e: Exception) {
-            Log.e("LOAD", "M3U Import failed: $e")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "M3U import failed", t)
             null
         }
     }

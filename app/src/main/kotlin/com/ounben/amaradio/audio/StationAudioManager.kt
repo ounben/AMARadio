@@ -8,6 +8,8 @@ import androidx.preference.PreferenceManager
 import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import com.ounben.amaradio.database.user.StationAudioEntity
 import com.ounben.amaradio.players.exoplayer.VolumeNormalizationAudioProcessor
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -75,7 +77,11 @@ class StationAudioManager(context: Context) {
     private val appContext = context.applicationContext
     private val sharedPref = PreferenceManager.getDefaultSharedPreferences(appContext)
     private val dao = AMARadioUserDatabase.getDatabase(appContext).stationAudioDao()
-    private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+    private val scope = CoroutineScope(
+        Dispatchers.IO + SupervisorJob() + CoroutineExceptionHandler { _, throwable ->
+            Log.e(TAG, "Uncaught coroutine exception in StationAudioManager", throwable)
+        }
+    )
 
     private val cache = ConcurrentHashMap<String, StationAudioEntity>()
     private val listeners = CopyOnWriteArraySet<Listener>()
@@ -87,16 +93,32 @@ class StationAudioManager(context: Context) {
     val stationEqProfiles: StateFlow<Map<String, StationEqProfile>> = _stationEqProfiles.asStateFlow()
 
     private val _isAutoNormalizationEnabled = MutableStateFlow(
-        sharedPref.getBoolean(PREF_VOLUME_NORMALIZATION, false)
+        try {
+            sharedPref.getBoolean(PREF_VOLUME_NORMALIZATION, false)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read initial volume normalization preference", t)
+            false
+        }
     )
     val isAutoNormalizationEnabled: StateFlow<Boolean> = _isAutoNormalizationEnabled.asStateFlow()
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
         if (key == PREF_VOLUME_NORMALIZATION || key == null) {
-            val enabled = prefs.getBoolean(PREF_VOLUME_NORMALIZATION, false)
+            val enabled = try {
+                prefs.getBoolean(PREF_VOLUME_NORMALIZATION, false)
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to read volume normalization preference", t)
+                return@OnSharedPreferenceChangeListener
+            }
             if (_isAutoNormalizationEnabled.value != enabled) {
                 _isAutoNormalizationEnabled.value = enabled
-                listeners.forEach { it.onAutoNormalizationChanged(enabled) }
+                listeners.forEach { listener ->
+                    try {
+                        listener.onAutoNormalizationChanged(enabled)
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "Listener failed in onAutoNormalizationChanged", t)
+                    }
+                }
             }
         }
     }
@@ -124,8 +146,10 @@ class StationAudioManager(context: Context) {
                 }
                 _stationGains.value = manualMap
                 _stationEqProfiles.value = eqMap
-            } catch (e: Exception) {
-                Log.e(TAG, "Failed to load station audio settings", e)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to load station audio settings", t)
             }
         }
     }

@@ -20,6 +20,8 @@ import com.ounben.amaradio.ui.MainViewModel
 import com.ounben.amaradio.utils.LocaleUtils
 import com.ounben.amaradio.utils.UiScaler
 import com.ounben.amaradio.widget.WidgetUpdateHelper
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -30,25 +32,51 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
 
     private lateinit var mainViewModel: MainViewModel
     private var sharedPref: SharedPreferences? = null
-    private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+    private val scope = CoroutineScope(
+        Dispatchers.Main + SupervisorJob() + CoroutineExceptionHandler { _, throwable ->
+            Log.e("MAIN", "Uncaught coroutine exception in ActivityMain", throwable)
+        }
+    )
 
     private val saveM3ULauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
             result.data?.data?.let { uri ->
-                val app = application as AMARadioApp
+                val app = application as? AMARadioApp
+                if (app == null) {
+                    Log.e("MAIN", "M3U save failed: application is not AMARadioApp")
+                    return@let
+                }
                 scope.launch {
-                    val success = withContext(Dispatchers.IO) {
-                        try {
-                            contentResolver.openOutputStream(uri)?.use { os ->
-                                val writer = os.bufferedWriter(Charsets.UTF_8)
-                                app.favouriteManager.exportM3U(writer)
-                            } ?: false
-                        } catch (e: Exception) {
-                            Log.e("MAIN", "Save failed", e)
-                            false
+                    try {
+                        val success = withContext(Dispatchers.IO) {
+                            try {
+                                val os = contentResolver.openOutputStream(uri)
+                                if (os == null) {
+                                    Log.e("MAIN", "Failed to open output stream for M3U export: $uri")
+                                    false
+                                } else {
+                                    os.use { stream ->
+                                        val writer = stream.bufferedWriter(Charsets.UTF_8)
+                                        app.favouriteManager.exportM3U(writer)
+                                    }
+                                }
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (t: Throwable) {
+                                Log.e("MAIN", "M3U save failed", t)
+                                false
+                            }
                         }
+                        if (success) {
+                            Utils.showToast(this@ActivityMain, R.string.notify_save_playlist_ok)
+                        } else {
+                            Log.w("MAIN", "M3U export returned false for uri=$uri")
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("MAIN", "M3U save handler failed", t)
                     }
-                    if (success) Utils.showToast(this@ActivityMain, R.string.notify_save_playlist_ok)
                 }
             }
         }
@@ -57,26 +85,49 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
     private val loadM3ULauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
             result.data?.data?.let { uri ->
-                val app = application as AMARadioApp
+                val app = application as? AMARadioApp
+                if (app == null) {
+                    Log.e("MAIN", "M3U load failed: application is not AMARadioApp")
+                    return@let
+                }
                 scope.launch {
-                    val loadedStations = withContext(Dispatchers.IO) {
-                        try {
-                            contentResolver.openInputStream(uri)?.use { isStr ->
-                                app.favouriteManager.importM3U(isStr.bufferedReader(Charsets.UTF_8))
+                    try {
+                        val loadedStations = withContext(Dispatchers.IO) {
+                            try {
+                                val isStr = contentResolver.openInputStream(uri)
+                                if (isStr == null) {
+                                    Log.e("MAIN", "Failed to open input stream for M3U import: $uri")
+                                    null
+                                } else {
+                                    isStr.use { stream ->
+                                        app.favouriteManager.importM3U(stream.bufferedReader(Charsets.UTF_8))
+                                    }
+                                }
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (t: Throwable) {
+                                Log.e("MAIN", "M3U load failed", t)
+                                null
                             }
-                        } catch (e: Exception) {
-                            Log.e("MAIN", "Load failed", e)
-                            null
                         }
-                    }
-                    if (loadedStations != null && loadedStations.isNotEmpty()) {
-                        app.favouriteManager.addMultiple(loadedStations)
-                        Utils.showToast(
-                            this@ActivityMain,
-                            getString(R.string.notify_load_playlist_ok, loadedStations.size)
-                        )
-                    } else {
-                        Utils.showToast(this@ActivityMain, R.string.notify_load_playlist_nok)
+                        if (!loadedStations.isNullOrEmpty()) {
+                            app.favouriteManager.addMultiple(loadedStations)
+                            Utils.showToast(
+                                this@ActivityMain,
+                                getString(R.string.notify_load_playlist_ok, loadedStations.size)
+                            )
+                        } else {
+                            Utils.showToast(this@ActivityMain, R.string.notify_load_playlist_nok)
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("MAIN", "M3U load handler failed", t)
+                        try {
+                            Utils.showToast(this@ActivityMain, R.string.notify_load_playlist_nok)
+                        } catch (tt: Throwable) {
+                            Log.w("MAIN", "Failed to show M3U error toast", tt)
+                        }
                     }
                 }
             }
@@ -86,19 +137,39 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
     private val exportBackupLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
             result.data?.data?.let { uri ->
+                val appContext = applicationContext
                 scope.launch {
-                    val success = withContext(Dispatchers.IO) {
+                    try {
+                        val success = withContext(Dispatchers.IO) {
+                            try {
+                                val os = appContext.contentResolver.openOutputStream(uri)
+                                if (os == null) {
+                                    Log.e("MAIN", "Failed to open output stream for backup export: $uri")
+                                    false
+                                } else {
+                                    os.use { stream ->
+                                        com.ounben.amaradio.backup.BackupManager.exportBackup(appContext, stream)
+                                    }
+                                }
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (t: Throwable) {
+                                Log.e("MAIN", "Backup export failed", t)
+                                false
+                            }
+                        }
+                        if (success) Utils.showToast(this@ActivityMain, R.string.backup_export_success)
+                        else Utils.showToast(this@ActivityMain, R.string.backup_export_error)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("MAIN", "Backup export handler failed", t)
                         try {
-                            contentResolver.openOutputStream(uri)?.use { os ->
-                                com.ounben.amaradio.backup.BackupManager.exportBackup(this@ActivityMain, os)
-                            } ?: false
-                        } catch (e: Exception) {
-                            Log.e("MAIN", "Backup export failed", e)
-                            false
+                            Utils.showToast(this@ActivityMain, R.string.backup_export_error)
+                        } catch (tt: Throwable) {
+                            Log.w("MAIN", "Failed to show backup export error toast", tt)
                         }
                     }
-                    if (success) Utils.showToast(this@ActivityMain, R.string.backup_export_success)
-                    else Utils.showToast(this@ActivityMain, R.string.backup_export_error)
                 }
             }
         }
@@ -107,19 +178,39 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
     private val importBackupLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
             result.data?.data?.let { uri ->
+                val appContext = applicationContext
                 scope.launch {
-                    val success = withContext(Dispatchers.IO) {
+                    try {
+                        val success = withContext(Dispatchers.IO) {
+                            try {
+                                val isStr = appContext.contentResolver.openInputStream(uri)
+                                if (isStr == null) {
+                                    Log.e("MAIN", "Failed to open input stream for backup import: $uri")
+                                    false
+                                } else {
+                                    isStr.use { stream ->
+                                        com.ounben.amaradio.backup.BackupManager.importBackup(appContext, stream)
+                                    }
+                                }
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (t: Throwable) {
+                                Log.e("MAIN", "Backup import failed", t)
+                                false
+                            }
+                        }
+                        if (success) Utils.showToast(this@ActivityMain, R.string.backup_import_success)
+                        else Utils.showToast(this@ActivityMain, R.string.backup_import_error)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("MAIN", "Backup import handler failed", t)
                         try {
-                            contentResolver.openInputStream(uri)?.use { isStr ->
-                                com.ounben.amaradio.backup.BackupManager.importBackup(this@ActivityMain, isStr)
-                            } ?: false
-                        } catch (e: Exception) {
-                            Log.e("MAIN", "Backup import failed", e)
-                            false
+                            Utils.showToast(this@ActivityMain, R.string.backup_import_error)
+                        } catch (tt: Throwable) {
+                            Log.w("MAIN", "Failed to show backup import error toast", tt)
                         }
                     }
-                    if (success) Utils.showToast(this@ActivityMain, R.string.backup_import_success)
-                    else Utils.showToast(this@ActivityMain, R.string.backup_import_error)
                 }
             }
         }
@@ -198,8 +289,8 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                 putExtra(Intent.EXTRA_TITLE, "playlist.m3u")
             }
             saveM3ULauncher.launch(intent)
-        } catch (e: Exception) {
-            Log.e("MAIN", "Failed to launch document creator", e)
+        } catch (t: Throwable) {
+            Log.e("MAIN", "Failed to launch document creator", t)
             Utils.showToast(this, R.string.error_no_file_manager)
         }
     }
@@ -211,8 +302,8 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                 type = "audio/x-mpegurl"
             }
             loadM3ULauncher.launch(intent)
-        } catch (e: Exception) {
-            Log.e("MAIN", "Failed to launch document picker", e)
+        } catch (t: Throwable) {
+            Log.e("MAIN", "Failed to launch document picker", t)
             Utils.showToast(this, R.string.error_no_file_manager)
         }
     }
@@ -226,8 +317,8 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                 putExtra(Intent.EXTRA_TITLE, "AMARadio_Backup_$dateStr.zip")
             }
             exportBackupLauncher.launch(intent)
-        } catch (e: Exception) {
-            Log.e("MAIN", "Failed to launch backup creator", e)
+        } catch (t: Throwable) {
+            Log.e("MAIN", "Failed to launch backup creator", t)
             Utils.showToast(this, R.string.error_no_file_manager)
         }
     }
@@ -239,8 +330,8 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                 type = "*/*"
             }
             importBackupLauncher.launch(intent)
-        } catch (e: Exception) {
-            Log.e("MAIN", "Failed to launch backup picker", e)
+        } catch (t: Throwable) {
+            Log.e("MAIN", "Failed to launch backup picker", t)
             Utils.showToast(this, R.string.error_no_file_manager)
         }
     }
