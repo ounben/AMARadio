@@ -6,8 +6,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Equalizer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -31,6 +29,7 @@ import com.ounben.amaradio.station.DataRadioStation
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StationGainDialog(
     station: DataRadioStation,
@@ -53,31 +52,43 @@ fun StationGainDialog(
         stationAudioManager.setManualGainDb(station.StationUuid, normalized)
     }
 
-    AlertDialog(
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    ModalBottomSheet(
         onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        sheetGesturesEnabled = false,
+        dragHandle = null,
         containerColor = MaterialTheme.colorScheme.surface,
-        tonalElevation = 0.dp,
-        title = {
+        tonalElevation = 0.dp
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .padding(top = 20.dp, bottom = 16.dp)
+                .navigationBarsPadding(),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = stringResource(R.string.action_station_gain),
+                    style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = station.Name,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }
-        },
-        text = {
+
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -88,19 +99,15 @@ fun StationGainDialog(
                     color = if (abs(sliderValue) >= 0.01f) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                 )
 
-                Slider(
+                AmaradioSlider(
                     value = sliderValue,
                     onValueChange = { applyGain(it) },
                     valueRange = VolumeNormalizationAudioProcessor.MIN_MANUAL_GAIN_DB..VolumeNormalizationAudioProcessor.MAX_MANUAL_GAIN_DB,
                     steps = 47, // 0.5 dB steps from -12.0 to +12.0 dB
+                    debugTag = "station_gain",
                     modifier = Modifier.semantics {
                         stateDescription = formattedGain
-                    },
-                    colors = SliderDefaults.colors(
-                        thumbColor = AmaradioAmber,
-                        activeTrackColor = AmaradioAmber,
-                        inactiveTrackColor = MaterialTheme.colorScheme.outline
-                    )
+                    }
                 )
 
                 Row(
@@ -164,41 +171,48 @@ fun StationGainDialog(
                 Text(
                     text = stringResource(R.string.station_gain_desc),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = onDismiss,
-                colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = stringResource(R.string.action_ok),
-                    fontWeight = FontWeight.Bold,
-                    color = AmaradioAmber
-                )
-            }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = { applyGain(0f) },
-                enabled = abs(sliderValue) >= 0.01f,
-                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
-            ) {
-                Text(
-                    text = stringResource(R.string.action_reset),
-                    color = if (abs(sliderValue) >= 0.01f) {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    } else {
-                        MaterialTheme.colorScheme.outline
-                    }
-                )
+                TextButton(
+                    onClick = { applyGain(0f) },
+                    enabled = abs(sliderValue) >= 0.01f,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_reset),
+                        color = if (abs(sliderValue) >= 0.01f) {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        } else {
+                            MaterialTheme.colorScheme.outline
+                        }
+                    )
+                }
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_ok),
+                        fontWeight = FontWeight.Bold,
+                        color = AmaradioAmber
+                    )
+                }
             }
         }
-    )
+    }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InAppEqualizerDialog(
     station: DataRadioStation? = null,
@@ -218,44 +232,52 @@ fun InAppEqualizerDialog(
         }
     }
 
-    AlertDialog(
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    ModalBottomSheet(
         onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        sheetGesturesEnabled = false,
+        dragHandle = null,
         containerColor = MaterialTheme.colorScheme.surface,
-        tonalElevation = 0.dp,
-        title = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Equalizer,
-                    contentDescription = null,
-                    tint = AmaradioAmber
+        tonalElevation = 0.dp
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .padding(top = 20.dp, bottom = 16.dp)
+                .navigationBarsPadding(),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = stringResource(R.string.settings_equalizer),
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                if (station != null) {
                     Text(
-                        text = stringResource(R.string.settings_equalizer),
+                        text = station.Name,
+                        style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
                     )
-                    if (station != null) {
-                        Text(
-                            text = station.Name,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
                 }
             }
-        },
-        text = {
+
+            var activeDragCount by remember { mutableIntStateOf(0) }
+            val scrollState = rememberScrollState()
+
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                    .weight(1f, fill = false)
+                    .verticalScroll(scrollState, enabled = activeDragCount == 0),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 // Enable / Disable Switch (Global or Per-Station Override)
                 Row(
@@ -281,14 +303,6 @@ fun InAppEqualizerDialog(
                             checkedThumbColor = Color.Black,
                             checkedTrackColor = AmaradioAmber
                         )
-                    )
-                }
-
-                if (station != null && !uiState.enabled) {
-                    Text(
-                        text = stringResource(R.string.eq_using_global),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
 
@@ -365,98 +379,131 @@ fun InAppEqualizerDialog(
                         val freqLabel = remember(band.centerFreqHz) {
                             "${InAppEqualizerManager.formatFrequency(band.centerFreqHz)} Hz"
                         }
-                        val dbVal = (band.levelMb / 100f)
-                        val dbText = remember(band.levelMb) {
+                        var dragLevelMb by remember(band.index) {
+                            mutableFloatStateOf(band.levelMb.toFloat())
+                        }
+                        var isBandDragging by remember(band.index) {
+                            mutableStateOf(false)
+                        }
+                        LaunchedEffect(band.levelMb, isBandDragging) {
+                            if (!isBandDragging) {
+                                dragLevelMb = band.levelMb.toFloat()
+                            }
+                        }
+                        val bandSteps = remember(band.minMb, band.maxMb) {
+                            (((band.maxMb - band.minMb) / 100) - 1).coerceAtLeast(0)
+                        }
+                        val dbVal = (dragLevelMb / 100f)
+                        val dbText = remember(dragLevelMb) {
                             val rounded = dbVal.roundToInt()
-                            if (rounded > 0) "+${rounded} dB" else "${rounded} dB"
+                            if (rounded > 0) "+$rounded dB" else "$rounded dB"
                         }
 
-                        Row(
+                        Column(
                             modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
-                            Text(
-                                text = freqLabel,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.width(52.dp),
-                                maxLines = 1
-                            )
-                            Slider(
-                                value = band.levelMb.toFloat(),
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = freqLabel,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1
+                                )
+                                Text(
+                                    text = dbText,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (uiState.enabled && dragLevelMb.roundToInt() != 0) {
+                                        AmaradioAmber
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    },
+                                    maxLines = 1
+                                )
+                            }
+                            AmaradioSlider(
+                                value = dragLevelMb,
                                 onValueChange = { rawMb ->
+                                    dragLevelMb = rawMb
                                     val snapped = ((rawMb / 100f).roundToInt() * 100).toShort()
-                                    eqManager.setBandLevel(
-                                        bandIndex = band.index,
-                                        levelMb = snapped,
-                                        audioSessionId = PlayerServiceUtil.getAudioSessionId(),
-                                        stationUuid = stationUuid
-                                    )
+                                    if (snapped != band.levelMb) {
+                                        eqManager.setBandLevel(
+                                            bandIndex = band.index,
+                                            levelMb = snapped,
+                                            audioSessionId = PlayerServiceUtil.getAudioSessionId(),
+                                            stationUuid = stationUuid
+                                        )
+                                    }
                                 },
                                 enabled = uiState.enabled,
                                 valueRange = band.minMb.toFloat()..band.maxMb.toFloat(),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .semantics {
-                                        stateDescription = "$freqLabel $dbText"
-                                    },
-                                colors = SliderDefaults.colors(
-                                    thumbColor = AmaradioAmber,
-                                    activeTrackColor = AmaradioAmber,
-                                    inactiveTrackColor = MaterialTheme.colorScheme.outline
-                                )
-                            )
-                            Text(
-                                text = dbText,
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = if (uiState.enabled && band.levelMb != 0.toShort()) {
-                                    AmaradioAmber
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                steps = bandSteps,
+                                onDragStateChanged = { dragging ->
+                                    if (dragging != isBandDragging) {
+                                        isBandDragging = dragging
+                                        activeDragCount = (activeDragCount + if (dragging) 1 else -1).coerceAtLeast(0)
+                                    }
                                 },
-                                modifier = Modifier.width(44.dp),
-                                maxLines = 1
+                                debugTag = "eq_$freqLabel",
+                                modifier = Modifier.semantics {
+                                    stateDescription = "$freqLabel $dbText"
+                                }
                             )
                         }
                     }
 
-                    if (!uiState.isAttachedToSession && uiState.enabled) {
-                        Text(
-                            text = stringResource(R.string.eq_active_on_playback),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                    val statusText = when {
+                        station != null && !uiState.enabled -> stringResource(R.string.eq_using_global)
+                        !uiState.isAttachedToSession && uiState.enabled -> stringResource(R.string.eq_active_on_playback)
+                        else -> ""
                     }
+                    Text(
+                        text = statusText,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        minLines = 1,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
             }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = onDismiss,
-                colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = stringResource(R.string.action_ok),
-                    fontWeight = FontWeight.Bold,
-                    color = AmaradioAmber
-                )
-            }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = {
-                    eqManager.reset(PlayerServiceUtil.getAudioSessionId(), stationUuid)
-                },
-                enabled = uiState.enabled && uiState.bands.any { it.levelMb != 0.toShort() },
-                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
-            ) {
-                Text(
-                    text = stringResource(R.string.action_reset),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                TextButton(
+                    onClick = {
+                        eqManager.reset(PlayerServiceUtil.getAudioSessionId(), stationUuid)
+                    },
+                    enabled = uiState.enabled && uiState.bands.any { it.levelMb != 0.toShort() },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_reset),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_ok),
+                        fontWeight = FontWeight.Bold,
+                        color = AmaradioAmber
+                    )
+                }
             }
         }
-    )
+    }
 }
