@@ -58,6 +58,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
@@ -79,6 +81,7 @@ import com.ounben.amaradio.database.user.FavoriteListEntity
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.ui.AmaradioAmber
 import com.ounben.amaradio.ui.BindListScrollRangeAccessibility
+import com.ounben.amaradio.ui.DialogScrollNavigationRow
 import com.ounben.amaradio.ui.StationIcon
 import com.ounben.amaradio.ui.listItemSemantics
 import com.ounben.amaradio.ui.verticalScrollbar
@@ -524,6 +527,9 @@ fun ManageFavoriteListsDialog(
                             }
                         }
                     }
+                    if (listsLocal.size > 1) {
+                        DialogScrollNavigationRow(listState = lazyListState)
+                    }
                 }
             }
         },
@@ -592,6 +598,8 @@ fun PlaylistPositionPickerDialog(
 ) {
     val currentLabel = stringResource(R.string.label_current_position)
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = (currentIndex - 2).coerceAtLeast(0))
+    val firstItemFocusRequester = remember { FocusRequester() }
+    val lastItemFocusRequester = remember { FocusRequester() }
     BindListScrollRangeAccessibility(listState = listState, enabled = allLists.isNotEmpty())
 
     AlertDialog(
@@ -607,55 +615,72 @@ fun PlaylistPositionPickerDialog(
             )
         },
         text = {
-            LazyColumn(
-                state = listState,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 360.dp)
-                    .verticalScrollbar(listState),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                itemsIndexed(allLists) { idx, targetList ->
-                    val isCurrent = idx == currentIndex
-                    val itemText = "${idx + 1}. ${targetList.name}${if (isCurrent) " $currentLabel" else ""}"
+            Column(modifier = Modifier.fillMaxWidth()) {
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 360.dp)
+                        .verticalScrollbar(listState),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    itemsIndexed(allLists) { idx, targetList ->
+                        val isCurrent = idx == currentIndex
+                        val itemText = "${idx + 1}. ${targetList.name}${if (isCurrent) " $currentLabel" else ""}"
 
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .selectable(
-                                selected = isCurrent,
-                                role = Role.RadioButton,
-                                onClick = {
-                                    if (idx != currentIndex) {
-                                        onPositionSelected(idx)
-                                    } else {
-                                        onDismiss()
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .then(
+                                    when {
+                                        allLists.size <= 1 -> Modifier
+                                        idx == 0 -> Modifier.focusRequester(firstItemFocusRequester)
+                                        idx == allLists.lastIndex -> Modifier.focusRequester(lastItemFocusRequester)
+                                        else -> Modifier
                                     }
-                                }
+                                )
+                                .selectable(
+                                    selected = isCurrent,
+                                    role = Role.RadioButton,
+                                    onClick = {
+                                        if (idx != currentIndex) {
+                                            onPositionSelected(idx)
+                                        } else {
+                                            onDismiss()
+                                        }
+                                    }
+                                )
+                                .listItemSemantics(idx)
+                                .padding(horizontal = 12.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = isCurrent,
+                                onClick = null,
+                                colors = RadioButtonDefaults.colors(
+                                    selectedColor = AmaradioAmber,
+                                    unselectedColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             )
-                            .listItemSemantics(idx)
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        RadioButton(
-                            selected = isCurrent,
-                            onClick = null,
-                            colors = RadioButtonDefaults.colors(
-                                selectedColor = AmaradioAmber,
-                                unselectedColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                text = itemText,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Normal,
+                                color = if (isCurrent) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Text(
-                            text = itemText,
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Normal,
-                            color = if (isCurrent) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                        }
                     }
+                }
+                if (allLists.size > 1) {
+                    DialogScrollNavigationRow(
+                        listState = listState,
+                        firstItemFocusRequester = firstItemFocusRequester,
+                        lastItemFocusRequester = lastItemFocusRequester
+                    )
                 }
             }
         },
@@ -931,64 +956,83 @@ fun ManagePlaylistStationsDialog(
                 )
             } else {
                 val stationsListState = rememberLazyListState()
+                val firstStationFocusRequester = remember { FocusRequester() }
+                val lastStationFocusRequester = remember { FocusRequester() }
                 BindListScrollRangeAccessibility(listState = stationsListState, enabled = allFavorites.isNotEmpty())
-                LazyColumn(
-                    state = stationsListState,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 360.dp)
-                        .verticalScrollbar(stationsListState)
-                ) {
-                    itemsIndexed(allFavorites, key = { _, item -> item.StationUuid }) { index, station ->
-                        val isChecked = station.StationUuid in selectedUuids
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp)
-                                .toggleable(
-                                    value = isChecked,
-                                    role = Role.Checkbox,
-                                    onValueChange = { checked ->
-                                        selectedUuids = if (checked) {
-                                            selectedUuids + station.StationUuid
-                                        } else {
-                                            selectedUuids - station.StationUuid
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    LazyColumn(
+                        state = stationsListState,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 360.dp)
+                            .verticalScrollbar(stationsListState)
+                    ) {
+                        itemsIndexed(allFavorites, key = { _, item -> item.StationUuid }) { index, station ->
+                            val isChecked = station.StationUuid in selectedUuids
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 48.dp)
+                                    .then(
+                                        when {
+                                            allFavorites.size <= 1 -> Modifier
+                                            index == 0 -> Modifier.focusRequester(firstStationFocusRequester)
+                                            index == allFavorites.lastIndex -> Modifier.focusRequester(lastStationFocusRequester)
+                                            else -> Modifier
                                         }
-                                    }
+                                    )
+                                    .toggleable(
+                                        value = isChecked,
+                                        role = Role.Checkbox,
+                                        onValueChange = { checked ->
+                                            selectedUuids = if (checked) {
+                                                selectedUuids + station.StationUuid
+                                            } else {
+                                                selectedUuids - station.StationUuid
+                                            }
+                                        }
+                                    )
+                                    .listItemSemantics(index)
+                                    .padding(vertical = 6.dp, horizontal = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Checkbox(
+                                    checked = isChecked,
+                                    onCheckedChange = null,
+                                    colors = CheckboxDefaults.colors(
+                                        checkedColor = AmaradioAmber,
+                                        uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        checkmarkColor = Color.Black
+                                    )
                                 )
-                                .listItemSemantics(index)
-                                .padding(vertical = 6.dp, horizontal = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Checkbox(
-                                checked = isChecked,
-                                onCheckedChange = null,
-                                colors = CheckboxDefaults.colors(
-                                    checkedColor = AmaradioAmber,
-                                    uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    checkmarkColor = Color.Black
-                                )
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Box(modifier = Modifier.size(40.dp)) {
-                                StationIcon(
-                                    stationName = station.Name,
-                                    stationUuid = station.StationUuid,
-                                    iconUrl = station.IconUrl,
-                                    modifier = Modifier.size(40.dp)
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Box(modifier = Modifier.size(40.dp)) {
+                                    StationIcon(
+                                        stationName = station.Name,
+                                        stationUuid = station.StationUuid,
+                                        iconUrl = station.IconUrl,
+                                        modifier = Modifier.size(40.dp)
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Text(
+                                    text = station.Name,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f)
                                 )
                             }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Text(
-                                text = station.Name,
-                                style = MaterialTheme.typography.bodyLarge,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f)
-                            )
                         }
+                    }
+                    if (allFavorites.size > 1) {
+                        DialogScrollNavigationRow(
+                            listState = stationsListState,
+                            firstItemFocusRequester = firstStationFocusRequester,
+                            lastItemFocusRequester = lastStationFocusRequester
+                        )
                     }
                 }
             }

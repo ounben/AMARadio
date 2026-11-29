@@ -1083,17 +1083,23 @@ fun PlayerStatusRow(
         playState == PlayState.PrePlaying -> {
             val connectingText = stringResource(R.string.notify_pre_play)
             val bandwidth by bandwidthFlow.collectAsStateWithLifecycle()
-            val displayText = if (bandwidth.isNotEmpty() && bandwidth != "0.0 kB/s") {
+            val hasBandwidth = bandwidth.isNotEmpty() && bandwidth != "0.0 kB/s"
+            val displayText = if (hasBandwidth) {
                 "$connectingText · $bandwidth"
             } else {
                 connectingText
+            }
+            val spokenText = if (hasBandwidth) {
+                "$statusPrefix$connectingText, $bandwidth"
+            } else {
+                "$statusPrefix$connectingText"
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .wrapContentHeight()
                     .clearAndSetSemantics {
-                        contentDescription = "$statusPrefix$connectingText"
+                        contentDescription = spokenText
                     }
             ) {
                 Text(
@@ -1115,12 +1121,17 @@ fun PlayerStatusRow(
             } else {
                 playingText
             }
+            val spokenText = if (bandwidth.isNotEmpty()) {
+                "$statusPrefix$playingText, $bandwidth"
+            } else {
+                "$statusPrefix$playingText"
+            }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .wrapContentHeight()
                     .clearAndSetSemantics {
-                        contentDescription = "$statusPrefix$playingText"
+                        contentDescription = spokenText
                     }
             ) {
                 Text(

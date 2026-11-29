@@ -5,7 +5,10 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
@@ -24,8 +27,10 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -115,6 +120,58 @@ fun ScrollNavigationButtons(
             icon = Icons.Default.KeyboardArrowDown,
             contentDescription = stringResource(R.string.action_scroll_to_bottom),
             onClick = onScrollToBottom,
+        )
+    }
+}
+
+/**
+ * Compact horizontal Scroll-to-Top / Scroll-to-Bottom bar for scrollable dialog lists
+ * (such as reorder / position-picker dialogs), keeping full 48dp touch targets without
+ * overlapping list item text or trailing action icons.
+ */
+@Composable
+fun DialogScrollNavigationRow(
+    listState: LazyListState,
+    firstItemFocusRequester: FocusRequester? = null,
+    lastItemFocusRequester: FocusRequester? = null,
+    modifier: Modifier = Modifier,
+) {
+    val coroutineScope = rememberCoroutineScope()
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        ScrollEdgeButton(
+            icon = Icons.Default.KeyboardArrowUp,
+            contentDescription = stringResource(R.string.action_scroll_to_top),
+            onClick = {
+                coroutineScope.launch {
+                    listState.scrollToItem(0)
+                    withFrameNanos { }
+                    if (firstItemFocusRequester != null) {
+                        runCatching { firstItemFocusRequester.requestFocus() }
+                    }
+                }
+            },
+        )
+        ScrollEdgeButton(
+            icon = Icons.Default.KeyboardArrowDown,
+            contentDescription = stringResource(R.string.action_scroll_to_bottom),
+            onClick = {
+                coroutineScope.launch {
+                    val lastIndex = listState.layoutInfo.totalItemsCount - 1
+                    if (lastIndex >= 0) {
+                        listState.scrollToItem(lastIndex)
+                        withFrameNanos { }
+                        if (lastItemFocusRequester != null) {
+                            runCatching { lastItemFocusRequester.requestFocus() }
+                        }
+                    }
+                }
+            },
         )
     }
 }

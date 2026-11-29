@@ -1155,6 +1155,8 @@ fun PositionPickerDialog(
 ) {
     val currentLabel = stringResource(R.string.label_current_position)
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = (currentIndex - 2).coerceAtLeast(0))
+    val firstItemFocusRequester = remember { FocusRequester() }
+    val lastItemFocusRequester = remember { FocusRequester() }
     BindListScrollRangeAccessibility(listState = listState, enabled = allStations.isNotEmpty())
 
     AlertDialog(
@@ -1170,52 +1172,69 @@ fun PositionPickerDialog(
             )
         },
         text = {
-            LazyColumn(
-                state = listState,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 360.dp)
-                    .verticalScrollbar(listState),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                itemsIndexed(allStations) { idx, targetStation ->
-                    val isCurrent = idx == currentIndex
-                    val itemText = "${idx + 1}. ${targetStation.Name}${if (isCurrent) " $currentLabel" else ""}"
+            Column(modifier = Modifier.fillMaxWidth()) {
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 360.dp)
+                        .verticalScrollbar(listState),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    itemsIndexed(allStations) { idx, targetStation ->
+                        val isCurrent = idx == currentIndex
+                        val itemText = "${idx + 1}. ${targetStation.Name}${if (isCurrent) " $currentLabel" else ""}"
 
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .selectable(
-                                selected = isCurrent,
-                                role = Role.RadioButton,
-                                onClick = {
-                                    if (idx != currentIndex) {
-                                        onPositionSelected(idx)
-                                    } else {
-                                        onDismiss()
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .then(
+                                    when {
+                                        allStations.size <= 1 -> Modifier
+                                        idx == 0 -> Modifier.focusRequester(firstItemFocusRequester)
+                                        idx == allStations.lastIndex -> Modifier.focusRequester(lastItemFocusRequester)
+                                        else -> Modifier
                                     }
-                                }
+                                )
+                                .selectable(
+                                    selected = isCurrent,
+                                    role = Role.RadioButton,
+                                    onClick = {
+                                        if (idx != currentIndex) {
+                                            onPositionSelected(idx)
+                                        } else {
+                                            onDismiss()
+                                        }
+                                    }
+                                )
+                                .listItemSemantics(idx)
+                                .padding(horizontal = 12.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = isCurrent,
+                                onClick = null,
+                                colors = RadioButtonDefaults.colors(selectedColor = AmaradioAmber)
                             )
-                            .listItemSemantics(idx)
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        RadioButton(
-                            selected = isCurrent,
-                            onClick = null,
-                            colors = RadioButtonDefaults.colors(selectedColor = AmaradioAmber)
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Text(
-                            text = itemText,
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Normal,
-                            color = if (isCurrent) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                text = itemText,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Normal,
+                                color = if (isCurrent) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     }
+                }
+                if (allStations.size > 1) {
+                    DialogScrollNavigationRow(
+                        listState = listState,
+                        firstItemFocusRequester = firstItemFocusRequester,
+                        lastItemFocusRequester = lastItemFocusRequester
+                    )
                 }
             }
         },
