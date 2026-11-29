@@ -51,8 +51,6 @@ fun MainTopBar(
     onSearchToggle: (Boolean) -> Unit,
     onFilterClick: () -> Unit,
     onSleepTimerClick: () -> Unit,
-    onSaveClick: () -> Unit,
-    onLoadClick: () -> Unit,
     onDeleteClick: () -> Unit,
     onViewToggleClick: () -> Unit,
     isGridView: Boolean,
@@ -61,6 +59,8 @@ fun MainTopBar(
     deleteTitleRes: Int,
     currentStation: DataRadioStation? = null,
     onEqualizerClick: () -> Unit = {},
+    onExportPlaylist: () -> Unit = {},
+    onImportPlaylist: () -> Unit = {},
     onExportBackup: () -> Unit = {},
     onImportBackup: () -> Unit = {}
 ) {
@@ -310,18 +310,18 @@ fun MainTopBar(
                         )
                         HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp), color = MaterialTheme.colorScheme.outline)
                         DropdownMenuItem(
-                            text = { Text(stringResource(R.string.nav_item_save_playlist)) },
-                            leadingIcon = { Icon(Icons.Default.Save, contentDescription = null) },
+                            text = { Text(stringResource(R.string.favorite_list_export)) },
+                            leadingIcon = { Icon(Icons.Default.FileUpload, contentDescription = null) },
                             onClick = {
-                                onSaveClick()
+                                onExportPlaylist()
                                 showMenu = false
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text(stringResource(R.string.nav_item_load_playlist)) },
-                            leadingIcon = { Icon(Icons.Default.FileUpload, contentDescription = null) },
+                            text = { Text(stringResource(R.string.favorite_list_import)) },
+                            leadingIcon = { Icon(Icons.Default.FileDownload, contentDescription = null) },
                             onClick = {
-                                onLoadClick()
+                                onImportPlaylist()
                                 showMenu = false
                             }
                         )

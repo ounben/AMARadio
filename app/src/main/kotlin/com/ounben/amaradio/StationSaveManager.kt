@@ -40,8 +40,6 @@ open class StationSaveManager(protected val context: Context) {
 
     companion object {
         private const val TAG = "StationSaveManager"
-        private const val MAX_M3U_LINES = 50_000
-        private const val MAX_M3U_CHARS = 10_000_000L
     }
 
     init {
@@ -274,16 +272,27 @@ open class StationSaveManager(protected val context: Context) {
     open fun load() {}
     open fun save() {}
 
-    fun exportM3U(writer: Writer): Boolean {
-        val stations = getList()
+    data class ImportedM3UPlaylist(
+        val amaradioPlaylistId: String?,
+        val playlistName: String?,
+        val stations: List<DataRadioStation>
+    )
+
+    fun exportM3U(writer: Writer): Boolean = exportM3U(writer, getList())
+
+    fun exportM3U(
+        writer: Writer,
+        stations: List<DataRadioStation>,
+        playlistId: String? = null,
+        playlistName: String? = null
+    ): Boolean {
         return try {
-            writer.write("#EXTM3U\n")
-            stations.forEach {
-                writer.write("#RADIOBROWSERUUID:${it.StationUuid}\n")
-                writer.write("#EXTINF:-1,${it.Name}\n")
-                writer.write("${it.StreamUrl}\n\n")
-            }
-            writer.flush()
+            com.ounben.amaradio.favorites.FavoritePlaylistM3U.writeM3U(
+                writer = writer,
+                stations = stations,
+                playlistId = playlistId,
+                playlistName = playlistName
+            )
             true
         } catch (t: Throwable) {
             Log.e(TAG, "M3U export failed", t)
@@ -291,130 +300,101 @@ open class StationSaveManager(protected val context: Context) {
         }
     }
 
-    suspend fun importM3U(reader: Reader): List<DataRadioStation>? = withContext(Dispatchers.IO) {
+    suspend fun importM3U(reader: Reader): List<DataRadioStation>? =
+        importM3UWithMetadata(reader)?.stations
+
+    suspend fun importM3UWithMetadata(reader: Reader): ImportedM3UPlaylist? = withContext(Dispatchers.IO) {
         try {
             val app = context.applicationContext as? AMARadioApp
             val catalogDao = AMARadioDatabase.getDatabase(context).stationDao()
+            val parsed = com.ounben.amaradio.favorites.FavoritePlaylistM3U.parseM3U(reader)
             val resultStations = mutableListOf<DataRadioStation>()
 
-            var currentUuid: String? = null
-            var currentTitle: String? = null
-            var lineCount = 0
-            var totalChars = 0L
+            for (entry in parsed.entries) {
+                val streamUrl = entry.streamUrl
+                val uuid = entry.uuid
+                val currentTitle = entry.title
+                var station: DataRadioStation? = null
 
-            val buffered = if (reader is java.io.BufferedReader) reader else java.io.BufferedReader(reader)
-            while (true) {
-                val rawLine = buffered.readLine() ?: break
-                lineCount++
-                totalChars += rawLine.length
-                if (lineCount > MAX_M3U_LINES || totalChars > MAX_M3U_CHARS) {
-                    Log.w(TAG, "M3U import truncated after reaching safety limit (lines=$lineCount, chars=$totalChars)")
-                    break
-                }
-
-                val line = rawLine.trim()
-                if (line.isEmpty()) continue
-
-                if (line.startsWith("#RADIOBROWSERUUID:", ignoreCase = true)) {
-                    val uuid = line.substringAfter("#RADIOBROWSERUUID:").trim()
-                    if (uuid.isNotEmpty()) {
-                        currentUuid = uuid
-                    }
-                } else if (line.startsWith("#EXTINF:", ignoreCase = true)) {
-                    val commaIndex = line.indexOf(",")
-                    if (commaIndex != -1) {
-                        currentTitle = line.substring(commaIndex + 1).trim()
-                    }
-                } else if (!line.startsWith("#")) {
-                    val streamUrl = line
-                    var station: DataRadioStation? = null
-
-                    // 1. If UUID is present, try local databases first
-                    val uuid = currentUuid
-                    if (!uuid.isNullOrEmpty()) {
-                        try {
-                            // Check local catalog DB
-                            val catalogEntity = catalogDao.getStationByUuid(uuid)
-                            if (catalogEntity != null) {
-                                station = catalogEntity.toDataStation()
+                // 1. If UUID is present, try local databases first
+                if (!uuid.isNullOrEmpty()) {
+                    try {
+                        val catalogEntity = catalogDao.getStationByUuid(uuid)
+                        if (catalogEntity != null) {
+                            station = catalogEntity.toDataStation()
+                        } else {
+                            val customEntity = userDb.customStationDao().getByUuid(uuid)
+                            if (customEntity != null) {
+                                station = customEntity.toDataStation()
                             } else {
-                                // Check custom stations DB
-                                val customEntity = userDb.customStationDao().getByUuid(uuid)
-                                if (customEntity != null) {
-                                    station = customEntity.toDataStation()
+                                val favEntity = userDb.favoriteDao().getByUuid(uuid)
+                                if (favEntity != null) {
+                                    station = favEntity.toDataStation()
                                 } else {
-                                    // Check favorites DB
-                                    val favEntity = userDb.favoriteDao().getByUuid(uuid)
-                                    if (favEntity != null) {
-                                        station = favEntity.toDataStation()
-                                    } else {
-                                        // Check history DB
-                                        val histEntity = userDb.historyDao().getByUuid(uuid)
-                                        if (histEntity != null) {
-                                            station = histEntity.toDataStation()
-                                        } else if (app != null) {
-                                            // Try online API for RadioBrowser UUIDs
-                                            try {
-                                                station = Utils.getStationByUuid(app.httpClient, context, uuid)
-                                            } catch (e: CancellationException) {
-                                                throw e
-                                            } catch (t: Throwable) {
-                                                Log.w(TAG, "Failed to fetch station by UUID: $uuid", t)
-                                            }
+                                    val histEntity = userDb.historyDao().getByUuid(uuid)
+                                    if (histEntity != null) {
+                                        station = histEntity.toDataStation()
+                                    } else if (app != null) {
+                                        try {
+                                            station = Utils.getStationByUuid(app.httpClient, context, uuid)
+                                        } catch (e: CancellationException) {
+                                            throw e
+                                        } catch (t: Throwable) {
+                                            Log.w(TAG, "Failed to fetch station by UUID: $uuid", t)
                                         }
                                     }
                                 }
                             }
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (t: Throwable) {
-                            Log.w(TAG, "UUID lookup failed during M3U import for uuid=$uuid", t)
                         }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "UUID lookup failed during M3U import for uuid=$uuid", t)
                     }
-
-                    // 2. If station not found by UUID, try lookup by Stream URL in local DB
-                    if (station == null) {
-                        try {
-                            val catalogEntity = catalogDao.getStationByUrl(streamUrl)
-                            if (catalogEntity != null) {
-                                station = catalogEntity.toDataStation()
-                            } else {
-                                val customEntity = userDb.customStationDao().getByUrl(streamUrl)
-                                if (customEntity != null) {
-                                    station = customEntity.toDataStation()
-                                }
-                            }
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (t: Throwable) {
-                            Log.w(TAG, "Stream URL lookup failed during M3U import", t)
-                        }
-                    }
-
-                    // 3. Fallback: Create station object directly from M3U metadata
-                    if (station == null) {
-                        val fallbackName = currentTitle?.ifBlank { null }
-                            ?: streamUrl.substringAfterLast("/").substringBefore("?").ifBlank { null }
-                            ?: "Radio Station"
-                        val fallbackUuid = uuid?.ifBlank { null }
-                            ?: CustomStationManager.generateUuidFromUrl(streamUrl)
-
-                        station = DataRadioStation(
-                            Name = fallbackName,
-                            StationUuid = fallbackUuid,
-                            StreamUrl = streamUrl
-                        )
-                    }
-
-                    resultStations.add(station)
-
-                    // Reset for next entry
-                    currentUuid = null
-                    currentTitle = null
                 }
+
+                // 2. If station not found by UUID, try lookup by Stream URL in local DB
+                if (station == null) {
+                    try {
+                        val catalogEntity = catalogDao.getStationByUrl(streamUrl)
+                        if (catalogEntity != null) {
+                            station = catalogEntity.toDataStation()
+                        } else {
+                            val customEntity = userDb.customStationDao().getByUrl(streamUrl)
+                            if (customEntity != null) {
+                                station = customEntity.toDataStation()
+                            }
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "Stream URL lookup failed during M3U import", t)
+                    }
+                }
+
+                // 3. Fallback: Create station object directly from M3U metadata
+                if (station == null) {
+                    val fallbackName = currentTitle?.ifBlank { null }
+                        ?: streamUrl.substringAfterLast("/").substringBefore("?").ifBlank { null }
+                        ?: "Radio Station"
+                    val fallbackUuid = uuid?.ifBlank { null }
+                        ?: CustomStationManager.generateUuidFromUrl(streamUrl)
+
+                    station = DataRadioStation(
+                        Name = fallbackName,
+                        StationUuid = fallbackUuid,
+                        StreamUrl = streamUrl
+                    )
+                }
+
+                resultStations.add(station)
             }
 
-            resultStations
+            ImportedM3UPlaylist(
+                amaradioPlaylistId = parsed.amaradioPlaylistId,
+                playlistName = parsed.playlistName,
+                stations = resultStations.distinctBy { it.StationUuid }
+            )
         } catch (e: CancellationException) {
             throw e
         } catch (t: Throwable) {

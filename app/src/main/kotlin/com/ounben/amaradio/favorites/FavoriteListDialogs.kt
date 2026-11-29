@@ -1,5 +1,11 @@
 package com.ounben.amaradio.favorites
 
+import android.content.Context
+import android.net.Uri
+import android.provider.OpenableColumns
+import android.util.Log
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -28,6 +34,8 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.FileDownload
+import androidx.compose.material.icons.filled.FileUpload
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -77,6 +85,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.R
+import com.ounben.amaradio.Utils
 import com.ounben.amaradio.database.user.FavoriteListEntity
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.ui.AmaradioAmber
@@ -85,6 +94,10 @@ import com.ounben.amaradio.ui.DialogScrollNavigationRow
 import com.ounben.amaradio.ui.StationIcon
 import com.ounben.amaradio.ui.listItemSemantics
 import com.ounben.amaradio.ui.verticalScrollbar
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
@@ -96,6 +109,7 @@ fun FavoritePlaylistFilterBar(
     listItemCounts: Map<String, Int>,
     onSelectList: (String?) -> Unit,
     onCreateListClick: () -> Unit,
+    onImportListClick: () -> Unit = {},
     onManageListsClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -232,6 +246,26 @@ fun FavoritePlaylistFilterBar(
                             onCreateListClick()
                         }
                     )
+                    DropdownMenuItem(
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.FileDownload,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurface
+                            )
+                        },
+                        text = {
+                            Text(
+                                text = stringResource(R.string.favorite_list_import),
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        },
+                        onClick = {
+                            showDropdown = false
+                            onImportListClick()
+                        }
+                    )
                 }
             }
 
@@ -347,8 +381,10 @@ fun ManageFavoriteListsDialog(
     onReorder: (List<FavoriteListEntity>) -> Unit,
     onRename: (FavoriteListEntity) -> Unit,
     onEditStations: (FavoriteListEntity) -> Unit,
+    onExport: (FavoriteListEntity) -> Unit,
     onDelete: (FavoriteListEntity) -> Unit,
     onCreateNew: () -> Unit,
+    onImport: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val listsLocal = remember { mutableStateListOf<FavoriteListEntity>() }
@@ -488,6 +524,16 @@ fun ManageFavoriteListsDialog(
                                                 )
                                             }
                                             IconButton(
+                                                onClick = { onExport(list) },
+                                                modifier = Modifier.size(48.dp)
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Default.FileUpload,
+                                                    contentDescription = stringResource(R.string.accessibility_playlist_export, list.name),
+                                                    tint = MaterialTheme.colorScheme.onSurface
+                                                )
+                                            }
+                                            IconButton(
                                                 onClick = { onDelete(list) },
                                                 modifier = Modifier.size(48.dp)
                                             ) {
@@ -531,44 +577,68 @@ fun ManageFavoriteListsDialog(
                         DialogScrollNavigationRow(listState = lazyListState)
                     }
                 }
-            }
-        },
-        confirmButton = {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                TextButton(
-                    onClick = onCreateNew,
-                    modifier = Modifier.heightIn(min = 48.dp),
-                    contentPadding = PaddingValues(start = 0.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface)
+                HorizontalDivider(
+                    modifier = Modifier.padding(top = 8.dp),
+                    thickness = 0.5.dp,
+                    color = MaterialTheme.colorScheme.outline
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button, onClick = onCreateNew)
+                        .padding(horizontal = 4.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
                         imageVector = Icons.Default.Add,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(20.dp)
                     )
-                    Spacer(modifier = Modifier.width(4.dp))
+                    Spacer(modifier = Modifier.width(12.dp))
                     Text(
                         text = stringResource(R.string.favorite_list_create),
+                        style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 }
-                TextButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.heightIn(min = 48.dp),
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button, onClick = onImport)
+                        .padding(horizontal = 4.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
+                    Icon(
+                        imageVector = Icons.Default.FileDownload,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        text = stringResource(R.string.accessibility_close),
+                        text = stringResource(R.string.favorite_list_import),
+                        style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+            ) {
+                Text(
+                    text = stringResource(R.string.accessibility_close),
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     )
@@ -1059,4 +1129,586 @@ fun ManagePlaylistStationsDialog(
             }
         }
     )
+}
+
+@Composable
+fun PlaylistImportConflictDialog(
+    existingName: String,
+    onReplace: () -> Unit,
+    onImportAsCopy: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surface,
+        tonalElevation = 0.dp,
+        title = {
+            Text(
+                text = stringResource(R.string.favorite_list_import_exists_title),
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
+        text = {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.favorite_list_import_exists_message, existingName),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button, onClick = onReplace)
+                        .padding(horizontal = 4.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_replace),
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = AmaradioAmber
+                    )
+                }
+                HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button, onClick = onImportAsCopy)
+                        .padding(horizontal = 4.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.favorite_list_import_copy),
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+            ) {
+                Text(
+                    text = stringResource(R.string.action_cancel),
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    )
+}
+
+@Composable
+fun SelectPlaylistToExportDialog(
+    lists: List<FavoriteListEntity>,
+    totalFavoritesCount: Int,
+    listItemCounts: Map<String, Int>,
+    onSelectAll: () -> Unit,
+    onSelect: (FavoriteListEntity) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val allLabel = stringResource(R.string.favorite_list_all)
+    val listState = rememberLazyListState()
+    val firstItemFocusRequester = remember { FocusRequester() }
+    val lastItemFocusRequester = remember { FocusRequester() }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surface,
+        tonalElevation = 0.dp,
+        title = {
+            Text(
+                text = stringResource(R.string.favorite_list_export),
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
+        text = {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                BindListScrollRangeAccessibility(listState = listState, enabled = true)
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 360.dp)
+                        .verticalScrollbar(listState)
+                ) {
+                    item(key = "__all__") {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .focusRequester(firstItemFocusRequester)
+                                .clickable(role = Role.Button, onClick = onSelectAll)
+                                .listItemSemantics(0)
+                                .padding(horizontal = 4.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.FileUpload,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                text = "$allLabel ($totalFavoritesCount)",
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                        if (lists.isNotEmpty()) {
+                            HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
+                        }
+                    }
+
+                    itemsIndexed(lists, key = { _, item -> item.id }) { index, list ->
+                        val count = listItemCounts[list.id] ?: 0
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .then(
+                                    if (index == lists.lastIndex) {
+                                        Modifier.focusRequester(lastItemFocusRequester)
+                                    } else {
+                                        Modifier
+                                    }
+                                )
+                                .clickable(role = Role.Button) { onSelect(list) }
+                                .listItemSemantics(index + 1)
+                                .padding(horizontal = 4.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.PlaylistPlay,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                text = "${list.name} ($count)",
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                        if (index < lists.lastIndex) {
+                            HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
+                        }
+                    }
+                }
+                if (lists.isNotEmpty()) {
+                    DialogScrollNavigationRow(
+                        listState = listState,
+                        firstItemFocusRequester = firstItemFocusRequester,
+                        lastItemFocusRequester = lastItemFocusRequester
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+            ) {
+                Text(
+                    text = stringResource(R.string.action_cancel),
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    )
+}
+
+@Composable
+fun PlaylistImportTargetDialog(
+    stationCount: Int,
+    suggestedPlaylistName: String,
+    onImportToAll: () -> Unit,
+    onImportAsNewPlaylist: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surface,
+        tonalElevation = 0.dp,
+        title = {
+            Text(
+                text = stringResource(R.string.favorite_list_import),
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
+        text = {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.favorite_list_import_target_message, stationCount),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button, onClick = onImportToAll)
+                        .padding(horizontal = 4.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.favorite_list_all),
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = AmaradioAmber
+                    )
+                }
+                HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button, onClick = onImportAsNewPlaylist)
+                        .padding(horizontal = 4.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "${stringResource(R.string.favorite_list_create)}: $suggestedPlaylistName",
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+            ) {
+                Text(
+                    text = stringResource(R.string.action_cancel),
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    )
+}
+
+class PlaylistM3UActions(
+    val exportPlaylist: (FavoriteListEntity) -> Unit,
+    val importPlaylist: () -> Unit
+)
+
+private data class PendingPlaylistImport(
+    val existingList: FavoriteListEntity,
+    val requestedListId: String,
+    val playlistName: String,
+    val stations: List<DataRadioStation>
+)
+
+private data class PendingImportTarget(
+    val playlistName: String,
+    val stations: List<DataRadioStation>
+)
+
+private val M3U_IMPORT_MIME_TYPES = arrayOf(
+    "audio/x-mpegurl",
+    "audio/mpegurl",
+    "application/vnd.apple.mpegurl",
+    "application/x-mpegurl",
+    "text/plain",
+    "application/octet-stream",
+    "*/*"
+)
+
+@Composable
+fun rememberPlaylistM3UActions(
+    askTargetWhenNoPlaylistId: Boolean = false,
+    onPlaylistImported: ((String) -> Unit)? = null
+): PlaylistM3UActions {
+    val context = LocalContext.current
+    val defaultImportedPlaylistName = stringResource(R.string.favorite_list_imported_default_name)
+    val coroutineScope = androidx.compose.runtime.rememberCoroutineScope()
+
+    var listToExport by remember { mutableStateOf<FavoriteListEntity?>(null) }
+    var pendingImportConflict by remember { mutableStateOf<PendingPlaylistImport?>(null) }
+    var pendingImportTarget by remember { mutableStateOf<PendingImportTarget?>(null) }
+
+    val exportPlaylistLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("audio/x-mpegurl")
+    ) { uri: Uri? ->
+        val targetList = listToExport
+        listToExport = null
+        if (uri == null || targetList == null) return@rememberLauncherForActivityResult
+        val app = context.applicationContext as? AMARadioApp ?: return@rememberLauncherForActivityResult
+        val orderedStations = app.favoriteListManager.getOrderedStationsForListSync(
+            targetList.id,
+            app.favouriteManager.getList()
+        )
+        coroutineScope.launch {
+            val success = withContext(Dispatchers.IO) {
+                try {
+                    context.contentResolver.openOutputStream(uri)?.use { stream ->
+                        app.favouriteManager.exportM3U(
+                            writer = stream.bufferedWriter(Charsets.UTF_8),
+                            stations = orderedStations,
+                            playlistId = targetList.id,
+                            playlistName = targetList.name
+                        )
+                    } ?: false
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    Log.e("PlaylistM3UActions", "Playlist M3U export failed", t)
+                    false
+                }
+            }
+            Utils.showToast(
+                context,
+                if (success) R.string.notify_save_playlist_ok else R.string.notify_save_playlist_nok
+            )
+        }
+    }
+
+    val importPlaylistLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri: Uri? ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        val app = context.applicationContext as? AMARadioApp ?: return@rememberLauncherForActivityResult
+        coroutineScope.launch {
+            try {
+                val displayName = withContext(Dispatchers.IO) {
+                    queryDocumentDisplayName(context, uri)
+                }
+                val imported = withContext(Dispatchers.IO) {
+                    try {
+                        context.contentResolver.openInputStream(uri)?.use { stream ->
+                            app.favouriteManager.importM3UWithMetadata(stream.bufferedReader(Charsets.UTF_8))
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("PlaylistM3UActions", "Playlist M3U import failed", t)
+                        null
+                    }
+                }
+                if (imported == null || imported.stations.isEmpty()) {
+                    Utils.showToast(context, R.string.notify_load_playlist_nok)
+                    return@launch
+                }
+
+                val fallbackName = FavoritePlaylistM3U.extractPlaylistNameFromFilename(displayName)
+                    ?: defaultImportedPlaylistName
+                val resolvedName = imported.playlistName?.ifBlank { null } ?: fallbackName
+                val requestedId = imported.amaradioPlaylistId
+                val existingList = requestedId?.let { app.favoriteListManager.findListByIdSync(it) }
+
+                when {
+                    existingList != null -> {
+                        pendingImportConflict = PendingPlaylistImport(
+                            existingList = existingList,
+                            requestedListId = requestedId,
+                            playlistName = resolvedName,
+                            stations = imported.stations
+                        )
+                    }
+                    requestedId == null && askTargetWhenNoPlaylistId -> {
+                        pendingImportTarget = PendingImportTarget(
+                            playlistName = resolvedName,
+                            stations = imported.stations
+                        )
+                    }
+                    else -> {
+                        val (finalListId, finalName) = app.favoriteListManager.importPlaylist(
+                            requestedListId = requestedId,
+                            playlistName = resolvedName,
+                            stations = imported.stations,
+                            replaceExisting = false
+                        )
+                        onPlaylistImported?.invoke(finalListId)
+                        Utils.showToast(
+                            context,
+                            context.resources.getString(R.string.notify_playlist_imported, finalName, imported.stations.size)
+                        )
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e("PlaylistM3UActions", "Playlist M3U import handler failed", t)
+                Utils.showToast(context, R.string.notify_load_playlist_nok)
+            }
+        }
+    }
+
+    pendingImportTarget?.let { pending ->
+        PlaylistImportTargetDialog(
+            stationCount = pending.stations.size,
+            suggestedPlaylistName = pending.playlistName,
+            onImportToAll = {
+                pendingImportTarget = null
+                val app = context.applicationContext as? AMARadioApp ?: return@PlaylistImportTargetDialog
+                coroutineScope.launch {
+                    try {
+                        app.favoriteListManager.addStationsToFavoritesPreservingOrder(pending.stations)
+                        val msg = try {
+                            String.format(
+                                java.util.Locale.getDefault(),
+                                context.resources.getString(R.string.notify_load_playlist_ok),
+                                pending.stations.size,
+                                "",
+                                pending.playlistName
+                            )
+                        } catch (_: Throwable) {
+                            "${pending.stations.size}"
+                        }
+                        Utils.showToast(context, msg)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("PlaylistM3UActions", "Failed to import stations to All favorites", t)
+                        Utils.showToast(context, R.string.notify_load_playlist_nok)
+                    }
+                }
+            },
+            onImportAsNewPlaylist = {
+                pendingImportTarget = null
+                val app = context.applicationContext as? AMARadioApp ?: return@PlaylistImportTargetDialog
+                coroutineScope.launch {
+                    try {
+                        val (finalListId, finalName) = app.favoriteListManager.importPlaylist(
+                            requestedListId = null,
+                            playlistName = pending.playlistName,
+                            stations = pending.stations,
+                            replaceExisting = false
+                        )
+                        onPlaylistImported?.invoke(finalListId)
+                        Utils.showToast(
+                            context,
+                            context.resources.getString(R.string.notify_playlist_imported, finalName, pending.stations.size)
+                        )
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("PlaylistM3UActions", "Failed to import as new playlist", t)
+                        Utils.showToast(context, R.string.notify_load_playlist_nok)
+                    }
+                }
+            },
+            onDismiss = { pendingImportTarget = null }
+        )
+    }
+
+    pendingImportConflict?.let { pending ->
+        PlaylistImportConflictDialog(
+            existingName = pending.existingList.name,
+            onReplace = {
+                pendingImportConflict = null
+                val app = context.applicationContext as? AMARadioApp ?: return@PlaylistImportConflictDialog
+                coroutineScope.launch {
+                    try {
+                        val (finalListId, finalName) = app.favoriteListManager.importPlaylist(
+                            requestedListId = pending.requestedListId,
+                            playlistName = pending.playlistName,
+                            stations = pending.stations,
+                            replaceExisting = true
+                        )
+                        onPlaylistImported?.invoke(finalListId)
+                        Utils.showToast(
+                            context,
+                            context.resources.getString(R.string.notify_playlist_imported, finalName, pending.stations.size)
+                        )
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("PlaylistM3UActions", "Failed to replace imported playlist", t)
+                        Utils.showToast(context, R.string.notify_load_playlist_nok)
+                    }
+                }
+            },
+            onImportAsCopy = {
+                pendingImportConflict = null
+                val app = context.applicationContext as? AMARadioApp ?: return@PlaylistImportConflictDialog
+                coroutineScope.launch {
+                    try {
+                        val (finalListId, finalName) = app.favoriteListManager.importPlaylist(
+                            requestedListId = pending.requestedListId,
+                            playlistName = pending.playlistName,
+                            stations = pending.stations,
+                            replaceExisting = false
+                        )
+                        onPlaylistImported?.invoke(finalListId)
+                        Utils.showToast(
+                            context,
+                            context.resources.getString(R.string.notify_playlist_imported, finalName, pending.stations.size)
+                        )
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("PlaylistM3UActions", "Failed to import playlist as copy", t)
+                        Utils.showToast(context, R.string.notify_load_playlist_nok)
+                    }
+                }
+            },
+            onDismiss = { pendingImportConflict = null }
+        )
+    }
+
+    return remember(exportPlaylistLauncher, importPlaylistLauncher) {
+        PlaylistM3UActions(
+            exportPlaylist = { list ->
+                listToExport = list
+                exportPlaylistLauncher.launch(FavoritePlaylistM3U.suggestExportFilename(list.name))
+            },
+            importPlaylist = {
+                importPlaylistLauncher.launch(M3U_IMPORT_MIME_TYPES)
+            }
+        )
+    }
+}
+
+private fun queryDocumentDisplayName(context: Context, uri: Uri): String? {
+    return try {
+        context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+            if (cursor.moveToFirst()) {
+                val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                if (idx >= 0) cursor.getString(idx) else null
+            } else {
+                null
+            }
+        } ?: uri.lastPathSegment
+    } catch (_: Throwable) {
+        uri.lastPathSegment
+    }
 }

@@ -528,6 +528,16 @@
     <string name="accessibility_playlist_rename">Rename %1$s</string>
     <string name="accessibility_playlist_delete">Delete %1$s</string>
     <string name="accessibility_playlist_edit_stations">Edit stations in %1$s</string>
+    <string name="accessibility_playlist_export">Export %1$s</string>
+    <string name="favorite_list_export">Export playlist</string>
+    <string name="favorite_list_import">Import playlist</string>
+    <string name="favorite_list_import_exists_title">Playlist already exists</string>
+    <string name="favorite_list_import_exists_message">The playlist \"%1$s\" already exists. Do you want to replace it or import it as a new copy?</string>
+    <string name="action_replace">Replace</string>
+    <string name="favorite_list_import_copy">Import as copy</string>
+    <string name="favorite_list_import_target_message">%1$d stations found. Import into All favorites or as a new playlist?</string>
+    <string name="favorite_list_imported_default_name">Imported playlist</string>
+    <string name="notify_playlist_imported">Imported \"%1$s\" (%2$d stations)</string>
 
     <string name="track_search_web">Web search</string>
     <string name="track_search_group_free">Free / No login</string>

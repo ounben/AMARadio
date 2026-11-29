@@ -92,7 +92,7 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                 }
                 scope.launch {
                     try {
-                        val loadedStations = withContext(Dispatchers.IO) {
+                        val imported = withContext(Dispatchers.IO) {
                             try {
                                 val isStr = contentResolver.openInputStream(uri)
                                 if (isStr == null) {
@@ -100,7 +100,7 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                                     null
                                 } else {
                                     isStr.use { stream ->
-                                        app.favouriteManager.importM3U(stream.bufferedReader(Charsets.UTF_8))
+                                        app.favouriteManager.importM3UWithMetadata(stream.bufferedReader(Charsets.UTF_8))
                                     }
                                 }
                             } catch (e: CancellationException) {
@@ -110,22 +110,41 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                                 null
                             }
                         }
+                        val loadedStations = imported?.stations
                         if (!loadedStations.isNullOrEmpty()) {
-                            app.favouriteManager.addMultiple(loadedStations)
-                            val msg = try {
-                                val template = getString(R.string.notify_load_playlist_ok)
-                                String.format(
-                                    java.util.Locale.getDefault(),
-                                    template,
-                                    loadedStations.size,
-                                    "",
-                                    uri.lastPathSegment.orEmpty()
+                            val playlistId = imported.amaradioPlaylistId
+                            if (!playlistId.isNullOrBlank() && app.favoriteListManager.findListByIdSync(playlistId) == null) {
+                                val fallbackName = com.ounben.amaradio.favorites.FavoritePlaylistM3U
+                                    .extractPlaylistNameFromFilename(uri.lastPathSegment)
+                                    ?: getString(R.string.favorite_list_imported_default_name)
+                                val resolvedName = imported.playlistName?.ifBlank { null } ?: fallbackName
+                                val (_, finalName) = app.favoriteListManager.importPlaylist(
+                                    requestedListId = playlistId,
+                                    playlistName = resolvedName,
+                                    stations = loadedStations,
+                                    replaceExisting = false
                                 )
-                            } catch (t: Throwable) {
-                                Log.w("MAIN", "Failed to format notify_load_playlist_ok", t)
-                                "${loadedStations.size}"
+                                Utils.showToast(
+                                    this@ActivityMain,
+                                    getString(R.string.notify_playlist_imported, finalName, loadedStations.size)
+                                )
+                            } else {
+                                app.favouriteManager.addMultiple(loadedStations)
+                                val msg = try {
+                                    val template = getString(R.string.notify_load_playlist_ok)
+                                    String.format(
+                                        java.util.Locale.getDefault(),
+                                        template,
+                                        loadedStations.size,
+                                        "",
+                                        uri.lastPathSegment.orEmpty()
+                                    )
+                                } catch (t: Throwable) {
+                                    Log.w("MAIN", "Failed to format notify_load_playlist_ok", t)
+                                    "${loadedStations.size}"
+                                }
+                                Utils.showToast(this@ActivityMain, msg)
                             }
-                            Utils.showToast(this@ActivityMain, msg)
                         } else {
                             Utils.showToast(this@ActivityMain, R.string.notify_load_playlist_nok)
                         }

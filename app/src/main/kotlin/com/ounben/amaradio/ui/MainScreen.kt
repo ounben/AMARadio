@@ -102,11 +102,15 @@ fun MainScreen(
     var showSleepTimerDialog by remember { mutableStateOf(false) }
     var showProxyDialog by remember { mutableStateOf(false) }
     var showInAppEqualizerDialog by remember { mutableStateOf(false) }
+    var showExportPlaylistDialog by remember { mutableStateOf(false) }
     var showPlayerSelectorDialog by remember { mutableStateOf<DataRadioStation?>(null) }
     var showDeleteConfirmDialog by remember { mutableStateOf<Int?>(null) }
     var isPlayerExpanded by remember { mutableStateOf(false) }
     val scrollNavigationController = remember { ScrollNavigationController() }
     val coroutineScope = rememberCoroutineScope()
+    val playlistM3UActions = com.ounben.amaradio.favorites.rememberPlaylistM3UActions(
+        askTargetWhenNoPlaylistId = true
+    )
     
     val settingsViewModel: SettingsViewModel = viewModel()
     val settingsUiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
@@ -230,8 +234,6 @@ fun MainScreen(
                         navController.navigate(Screen.Stations.route)
                     },
                     onSleepTimerClick = { showSleepTimerDialog = true },
-                    onSaveClick = onSaveM3U,
-                    onLoadClick = onLoadM3U,
                     onDeleteClick = { 
                         showDeleteConfirmDialog = if (currentRoute == Screen.Favourites.route) R.string.alert_delete_favorites else R.string.alert_delete_history 
                     },
@@ -242,6 +244,8 @@ fun MainScreen(
                     deleteTitleRes = R.string.action_delete,
                     currentStation = playerUiState.currentStation,
                     onEqualizerClick = { showInAppEqualizerDialog = true },
+                    onExportPlaylist = { showExportPlaylistDialog = true },
+                    onImportPlaylist = { playlistM3UActions.importPlaylist() },
                     onExportBackup = onExportBackup,
                     onImportBackup = onImportBackup
                 )
@@ -627,6 +631,28 @@ fun MainScreen(
         InAppEqualizerDialog(
             station = null,
             onDismiss = { showInAppEqualizerDialog = false }
+        )
+    }
+    if (showExportPlaylistDialog) {
+        val favoriteLists by app.favoriteListManager.listsFlow.collectAsStateWithLifecycle()
+        val allListItems by app.favoriteListManager.allItemsFlow.collectAsStateWithLifecycle()
+        val allFavorites by app.favouriteManager.stationsFlow.collectAsStateWithLifecycle()
+        val listItemCounts = remember(allFavorites, allListItems) {
+            com.ounben.amaradio.favorites.FavoriteListHelper.computeListCounts(allFavorites, allListItems)
+        }
+        com.ounben.amaradio.favorites.SelectPlaylistToExportDialog(
+            lists = favoriteLists,
+            totalFavoritesCount = allFavorites.size,
+            listItemCounts = listItemCounts,
+            onSelectAll = {
+                showExportPlaylistDialog = false
+                onSaveM3U()
+            },
+            onSelect = { list ->
+                showExportPlaylistDialog = false
+                playlistM3UActions.exportPlaylist(list)
+            },
+            onDismiss = { showExportPlaylistDialog = false }
         )
     }
     showPlayerSelectorDialog?.let { station -> 

@@ -274,4 +274,116 @@ class FavoriteListManager(private val context: Context) {
             dao.replaceListItems(listId, items)
         }
     }
+
+    fun getOrderedStationsForListSync(listId: String, allFavorites: List<DataRadioStation>): List<DataRadioStation> {
+        return FavoriteListHelper.filterStationsForList(allFavorites, _allItemsFlow.value, listId)
+    }
+
+    fun findListByIdSync(listId: String): FavoriteListEntity? {
+        return _listsFlow.value.find { it.id == listId }
+    }
+
+    suspend fun addStationsToFavoritesPreservingOrder(stations: List<DataRadioStation>) =
+        kotlinx.coroutines.withContext(Dispatchers.IO) {
+            val distinctStations = stations.distinctBy { it.StationUuid }
+            val favDao = userDb.favoriteDao()
+            var maxFavOrder = favDao.getMaxOrder() ?: -1
+            for (station in distinctStations) {
+                if (favDao.getByUuid(station.StationUuid) == null) {
+                    maxFavOrder++
+                    favDao.insert(
+                        com.ounben.amaradio.database.user.FavoriteEntity(
+                            StationUuid = station.StationUuid,
+                            Name = station.Name,
+                            Url = station.StreamUrl,
+                            Favicon = station.IconUrl,
+                            Homepage = station.HomePageUrl,
+                            Country = station.Country,
+                            CountryCode = station.CountryCode,
+                            Tags = station.TagsAll,
+                            Language = station.Language,
+                            Codec = station.Codec,
+                            Bitrate = station.Bitrate,
+                            Votes = station.Votes,
+                            Subcountry = station.State,
+                            clickcount = station.ClickCount,
+                            ClickTrend = station.ClickTrend,
+                            LastChangeTime = station.LastChangeTime,
+                            Creation = station.Creation,
+                            ChangeUuid = station.ChangeUuid,
+                            LastCheckOkTime = station.LastCheckOkTime,
+                            displayOrder = maxFavOrder
+                        )
+                    )
+                }
+            }
+        }
+
+    /**
+     * Persists an imported playlist and ensures all referenced stations exist in Favorites
+     * (preserving the displayOrder of already-favorited stations).
+     *
+     * @param requestedListId AMARadio playlist UUID from M3U, or null to generate a new UUID.
+     * @param replaceExisting When true and [requestedListId] already exists in DB, updates that
+     *   playlist's name and replaces its items; when false, creates a new playlist with a fresh UUID.
+     * @return Pair of (finalListId, finalListName).
+     */
+    suspend fun importPlaylist(
+        requestedListId: String?,
+        playlistName: String,
+        stations: List<DataRadioStation>,
+        replaceExisting: Boolean
+    ): Pair<String, String> = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val cleanName = playlistName.trim().ifEmpty { "Playlist" }
+        val distinctStations = stations.distinctBy { it.StationUuid }
+
+        // 1. Ensure all stations exist in Favorites without changing the order of existing favorites
+        addStationsToFavoritesPreservingOrder(distinctStations)
+
+        // 2. Create or update the playlist entity
+        val existingList = if (!requestedListId.isNullOrBlank()) {
+            dao.getAllLists().find { it.id == requestedListId }
+        } else {
+            null
+        }
+
+        val now = System.currentTimeMillis()
+        val finalListId: String
+        val existingItemsByUuid: Map<String, FavoriteListItemEntity>
+
+        if (existingList != null && replaceExisting) {
+            finalListId = existingList.id
+            dao.renameList(finalListId, cleanName)
+            existingItemsByUuid = dao.getItemsForList(finalListId).associateBy { it.stationUuid }
+        } else {
+            finalListId = if (existingList == null && !requestedListId.isNullOrBlank()) {
+                requestedListId
+            } else {
+                UUID.randomUUID().toString()
+            }
+            val nextOrder = (dao.getMaxListOrder() ?: -1) + 1
+            dao.insertList(
+                FavoriteListEntity(
+                    id = finalListId,
+                    name = cleanName,
+                    displayOrder = nextOrder,
+                    createdAt = now
+                )
+            )
+            existingItemsByUuid = emptyMap()
+        }
+
+        // 3. Persist playlist station items in exact M3U order
+        val items = distinctStations.mapIndexed { index, station ->
+            FavoriteListItemEntity(
+                listId = finalListId,
+                stationUuid = station.StationUuid,
+                displayOrder = index,
+                addedAt = existingItemsByUuid[station.StationUuid]?.addedAt ?: now
+            )
+        }
+        dao.replaceListItems(finalListId, items)
+
+        finalListId to cleanName
+    }
 }

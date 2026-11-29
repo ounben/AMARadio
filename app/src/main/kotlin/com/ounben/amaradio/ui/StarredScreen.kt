@@ -26,6 +26,7 @@ import com.ounben.amaradio.favorites.DeleteFavoriteListConfirmDialog
 import com.ounben.amaradio.favorites.FavoritePlaylistFilterBar
 import com.ounben.amaradio.favorites.ManageFavoriteListsDialog
 import com.ounben.amaradio.favorites.ManagePlaylistStationsDialog
+import com.ounben.amaradio.favorites.rememberPlaylistM3UActions
 import com.ounben.amaradio.station.DataRadioStation
 import kotlinx.coroutines.launch
 
@@ -46,6 +47,10 @@ fun StarredScreen(
     var listToRename by remember { mutableStateOf<FavoriteListEntity?>(null) }
     var listToDelete by remember { mutableStateOf<FavoriteListEntity?>(null) }
     var listToEditStations by remember { mutableStateOf<FavoriteListEntity?>(null) }
+
+    val playlistM3UActions = rememberPlaylistM3UActions(
+        onPlaylistImported = { listId -> viewModel.selectFavoriteList(listId) }
+    )
 
     val favUiState by viewModel.uiState.collectAsStateWithLifecycle()
     val activePlaylist = remember(favUiState.favoriteLists, favUiState.selectedListId) {
@@ -95,17 +100,16 @@ fun StarredScreen(
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     if (pageIndex == 0) {
                         Column(modifier = Modifier.fillMaxSize()) {
-                            if (favUiState.stations.isNotEmpty() || favUiState.favoriteLists.isNotEmpty()) {
-                                FavoritePlaylistFilterBar(
-                                    lists = favUiState.favoriteLists,
-                                    selectedListId = favUiState.selectedListId,
-                                    totalFavoritesCount = favUiState.stations.size,
-                                    listItemCounts = favUiState.listItemCounts,
-                                    onSelectList = { viewModel.selectFavoriteList(it) },
-                                    onCreateListClick = { showCreateListDialog = true },
-                                    onManageListsClick = { showManageListsDialog = true }
-                                )
-                            }
+                            FavoritePlaylistFilterBar(
+                                lists = favUiState.favoriteLists,
+                                selectedListId = favUiState.selectedListId,
+                                totalFavoritesCount = favUiState.stations.size,
+                                listItemCounts = favUiState.listItemCounts,
+                                onSelectList = { viewModel.selectFavoriteList(it) },
+                                onCreateListClick = { showCreateListDialog = true },
+                                onImportListClick = { playlistM3UActions.importPlaylist() },
+                                onManageListsClick = { showManageListsDialog = true }
+                            )
 
                             if (favUiState.filteredStations.isEmpty()) {
                                 Box(
@@ -214,10 +218,15 @@ fun StarredScreen(
             onReorder = { viewModel.updateFavoriteListsOrder(it) },
             onRename = { listToRename = it },
             onEditStations = { listToEditStations = it },
+            onExport = { list -> playlistM3UActions.exportPlaylist(list) },
             onDelete = { listToDelete = it },
             onCreateNew = {
                 showManageListsDialog = false
                 showCreateListDialog = true
+            },
+            onImport = {
+                showManageListsDialog = false
+                playlistM3UActions.importPlaylist()
             },
             onDismiss = { showManageListsDialog = false }
         )
