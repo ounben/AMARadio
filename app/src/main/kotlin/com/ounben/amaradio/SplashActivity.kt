@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,49 +26,89 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
+import androidx.preference.PreferenceManager
 import com.ounben.amaradio.database.AMARadioDatabase
 import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import com.ounben.amaradio.ui.AMARadioTheme
 import com.ounben.amaradio.ui.AmaradioAmber
 import com.ounben.amaradio.utils.LocaleUtils
 import com.ounben.amaradio.utils.UiScaler
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.preference.PreferenceManager
 
 class SplashActivity : ComponentActivity() {
+    companion object {
+        private const val TAG = "SplashActivity"
+    }
+
     override fun attachBaseContext(newBase: Context) {
-        val sharedPref = PreferenceManager.getDefaultSharedPreferences(newBase)
-        val lang = sharedPref.getString("settings_language", "system") ?: "system"
-        val localeContext = LocaleUtils.wrapContext(newBase, lang)
-        super.attachBaseContext(UiScaler.wrapContext(localeContext))
+        val wrapped = try {
+            val sharedPref = PreferenceManager.getDefaultSharedPreferences(newBase)
+            val lang = sharedPref.getString("settings_language", "system") ?: "system"
+            val localeContext = LocaleUtils.wrapContext(newBase, lang)
+            UiScaler.wrapContext(localeContext)
+        } catch (t: Throwable) {
+            Log.w(TAG, "attachBaseContext wrapping failed, using base context", t)
+            newBase
+        }
+        super.attachBaseContext(wrapped)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        try {
+            enableEdgeToEdge()
+        } catch (t: Throwable) {
+            Log.w(TAG, "enableEdgeToEdge failed", t)
+        }
 
         // Asynchronous DB Unpacking & Initialization on Dispatchers.IO
         lifecycleScope.launch {
-            withContext(Dispatchers.IO) {
-                try {
+            try {
+                withContext(Dispatchers.IO) {
                     // Pre-warm and unpack Asset SQLite databases off the Main Thread
-                    val catalogDb = AMARadioDatabase.getDatabase(applicationContext)
-                    catalogDb.stationDao().getStationCount()
+                    try {
+                        val catalogDb = AMARadioDatabase.getDatabase(applicationContext)
+                        catalogDb.stationDao().getStationCount()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "Catalog database pre-warm on Dispatchers.IO failed", t)
+                    }
 
-                    val userDb = AMARadioUserDatabase.getDatabase(applicationContext)
-                    userDb.favoriteDao().getAllFavorites()
-                } catch (e: Exception) {
-                    Log.e("SplashActivity", "Database pre-warm on Dispatchers.IO failed", e)
+                    try {
+                        val userDb = AMARadioUserDatabase.getDatabase(applicationContext)
+                        userDb.favoriteDao().getAllFavorites()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "User database pre-warm on Dispatchers.IO failed", t)
+                    }
+                }
+
+                // Navigate to ActivityMain once I/O is finished
+                val intent = Intent(this@SplashActivity, ActivityMain::class.java)
+                try {
+                    getIntent()?.extras?.let { intent.putExtras(it) }
+                } catch (t: Throwable) {
+                    Log.w(TAG, "Failed to copy launch intent extras", t)
+                }
+                try {
+                    startActivity(intent)
+                } catch (t: Throwable) {
+                    Log.e(TAG, "Failed to start ActivityMain from SplashActivity", t)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "SplashActivity launch coroutine failed", t)
+            } finally {
+                if (!isFinishing) {
+                    finish()
                 }
             }
-
-            // Navigate to ActivityMain once I/O is finished
-            val intent = Intent(this@SplashActivity, ActivityMain::class.java)
-            getIntent()?.extras?.let { intent.putExtras(it) }
-            startActivity(intent)
-            finish()
         }
 
         setContent {

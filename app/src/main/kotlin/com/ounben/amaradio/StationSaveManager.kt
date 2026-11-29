@@ -106,7 +106,11 @@ open class StationSaveManager(protected val context: Context) {
         }
         _stationsFlow.value = listStations.toList()
         initialLoadDone.complete(Unit)
-        onDataChanged()
+        try {
+            onDataChanged()
+        } catch (t: Throwable) {
+            Log.w(TAG, "onDataChanged failed (${getSaveId()})", t)
+        }
     }
 
     protected open fun onDataChanged() {
@@ -206,16 +210,22 @@ open class StationSaveManager(protected val context: Context) {
         if (idx != -1) {
             val station = listStations[idx]
             scope.launch(Dispatchers.IO) {
-                if (getSaveId() == "favourites") {
-                    userDb.favoriteDao().deleteByUuid(id)
-                    userDb.favoriteListDao().removeStationFromAllLists(id)
-                } else if (getSaveId() == "history") {
-                    userDb.historyDao().deleteByUuid(id)
-                } else if (getSaveId() == "custom") {
-                    userDb.customStationDao().deleteByUuid(id)
-                }
-                withContext(Dispatchers.Main) {
-                    stationStatusListener?.onStationStatusChanged(station, favourite = false)
+                try {
+                    if (getSaveId() == "favourites") {
+                        userDb.favoriteDao().deleteByUuid(id)
+                        userDb.favoriteListDao().removeStationFromAllLists(id)
+                    } else if (getSaveId() == "history") {
+                        userDb.historyDao().deleteByUuid(id)
+                    } else if (getSaveId() == "custom") {
+                        userDb.customStationDao().deleteByUuid(id)
+                    }
+                    withContext(Dispatchers.Main) {
+                        stationStatusListener?.onStationStatusChanged(station, favourite = false)
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    Log.e(TAG, "Failed to remove station $id (${getSaveId()})", t)
                 }
             }
             return idx
@@ -237,14 +247,20 @@ open class StationSaveManager(protected val context: Context) {
 
     fun clear() {
         scope.launch(Dispatchers.IO) {
-            if (getSaveId() == "favourites") {
-                val list = userDb.favoriteDao().getAllFavorites()
-                list.forEach { userDb.favoriteDao().delete(it) }
-                userDb.favoriteListDao().deleteAllItems()
-            } else if (getSaveId() == "history") {
-                userDb.historyDao().clearAll()
-            } else if (getSaveId() == "custom") {
-                userDb.customStationDao().deleteAll()
+            try {
+                if (getSaveId() == "favourites") {
+                    val list = userDb.favoriteDao().getAllFavorites()
+                    list.forEach { userDb.favoriteDao().delete(it) }
+                    userDb.favoriteListDao().deleteAllItems()
+                } else if (getSaveId() == "history") {
+                    userDb.historyDao().clearAll()
+                } else if (getSaveId() == "custom") {
+                    userDb.customStationDao().deleteAll()
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to clear stations (${getSaveId()})", t)
             }
         }
     }

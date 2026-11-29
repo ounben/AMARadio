@@ -112,10 +112,20 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                         }
                         if (!loadedStations.isNullOrEmpty()) {
                             app.favouriteManager.addMultiple(loadedStations)
-                            Utils.showToast(
-                                this@ActivityMain,
-                                getString(R.string.notify_load_playlist_ok, loadedStations.size)
-                            )
+                            val msg = try {
+                                val template = getString(R.string.notify_load_playlist_ok)
+                                String.format(
+                                    java.util.Locale.getDefault(),
+                                    template,
+                                    loadedStations.size,
+                                    "",
+                                    uri.lastPathSegment.orEmpty()
+                                )
+                            } catch (t: Throwable) {
+                                Log.w("MAIN", "Failed to format notify_load_playlist_ok", t)
+                                "${loadedStations.size}"
+                            }
+                            Utils.showToast(this@ActivityMain, msg)
                         } else {
                             Utils.showToast(this@ActivityMain, R.string.notify_load_playlist_nok)
                         }
@@ -217,30 +227,55 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
     }
 
     override fun attachBaseContext(newBase: Context) {
-        val sharedPref = PreferenceManager.getDefaultSharedPreferences(newBase)
-        val lang = sharedPref.getString("settings_language", "system") ?: "system"
-        val localeContext = LocaleUtils.wrapContext(newBase, lang)
-        super.attachBaseContext(UiScaler.wrapContext(localeContext))
+        val wrapped = try {
+            val sharedPref = PreferenceManager.getDefaultSharedPreferences(newBase)
+            val lang = sharedPref.getString("settings_language", "system") ?: "system"
+            val localeContext = LocaleUtils.wrapContext(newBase, lang)
+            UiScaler.wrapContext(localeContext)
+        } catch (t: Throwable) {
+            Log.w("MAIN", "attachBaseContext wrapping failed, using base context", t)
+            newBase
+        }
+        super.attachBaseContext(wrapped)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        try {
+            enableEdgeToEdge()
+        } catch (t: Throwable) {
+            Log.w("MAIN", "enableEdgeToEdge failed", t)
+        }
         Log.d("MAIN", "onCreate started")
 
         try {
-            sharedPref = PreferenceManager.getDefaultSharedPreferences(applicationContext)
-            sharedPref?.registerOnSharedPreferenceChangeListener(this)
+            try {
+                sharedPref = PreferenceManager.getDefaultSharedPreferences(applicationContext)
+                sharedPref?.registerOnSharedPreferenceChangeListener(this)
+            } catch (t: Throwable) {
+                Log.w("MAIN", "Failed to register SharedPreferences listener", t)
+            }
             
             mainViewModel = ViewModelProvider(this).get(MainViewModel::class.java)
             
-            PlayerServiceUtil.startService(applicationContext)
+            try {
+                PlayerServiceUtil.startService(applicationContext)
+            } catch (t: Throwable) {
+                Log.w("MAIN", "Failed to start PlayerService from onCreate", t)
+            }
 
             // Eagerly initialize Google Cast background discovery on app launch
-            com.ounben.amaradio.cast.CastManager.getInstance(applicationContext)?.ensureInitializedAsync(applicationContext)
+            try {
+                com.ounben.amaradio.cast.CastManager.getInstance(applicationContext)?.ensureInitializedAsync(applicationContext)
+            } catch (t: Throwable) {
+                Log.w("MAIN", "CastManager eager initialization failed", t)
+            }
 
-            val app = application as AMARadioApp
-            app.reviewManager.maybeRequestReview(this)
+            try {
+                (application as? AMARadioApp)?.reviewManager?.maybeRequestReview(this)
+            } catch (t: Throwable) {
+                Log.w("MAIN", "ReviewManager.maybeRequestReview failed", t)
+            }
 
             setContent {
                 AMARadioTheme {
@@ -255,8 +290,8 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
             
             setupBroadcastReceiver()
             handleIntent(intent)
-        } catch (e: Exception) {
-            Log.e("MAIN", "onCreate failed", e)
+        } catch (t: Throwable) {
+            Log.e("MAIN", "onCreate failed", t)
         }
     }
 
@@ -268,16 +303,20 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
 
     private fun handleIntent(intent: Intent?) {
         if (intent == null) return
-        if (intent.action == MediaSessionCallback.ACTION_PLAY_STATION_BY_UUID) {
-            val uuid = intent.getStringExtra(MediaSessionCallback.EXTRA_STATION_UUID)
-            if (!uuid.isNullOrEmpty()) {
-                Log.d("MAIN", "Handling shortcut for station: $uuid")
-                val playIntent = Intent(this, PlayerService::class.java).apply {
-                    action = PlayerService.ACTION_PLAY_STATION
-                    putExtra(PlayerService.EXTRA_STATION_ID, uuid)
+        try {
+            if (intent.action == MediaSessionCallback.ACTION_PLAY_STATION_BY_UUID) {
+                val uuid = intent.getStringExtra(MediaSessionCallback.EXTRA_STATION_UUID)
+                if (!uuid.isNullOrEmpty()) {
+                    Log.d("MAIN", "Handling shortcut for station: $uuid")
+                    val playIntent = Intent(this, PlayerService::class.java).apply {
+                        action = PlayerService.ACTION_PLAY_STATION
+                        putExtra(PlayerService.EXTRA_STATION_ID, uuid)
+                    }
+                    startService(playIntent)
                 }
-                startService(playIntent)
             }
+        } catch (t: Throwable) {
+            Log.e("MAIN", "Failed to handle incoming intent: ${intent.action}", t)
         }
     }
 
@@ -338,26 +377,46 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
 
     private fun setupBroadcastReceiver() {
         scope.launch {
-            AppEventManager.events.collect { intent ->
-                when (intent.action) {
-                    ACTION_HIDE_LOADING -> if (this@ActivityMain::mainViewModel.isInitialized) mainViewModel.setLoading(false)
-                    ACTION_SHOW_LOADING -> if (this@ActivityMain::mainViewModel.isInitialized) mainViewModel.setLoading(true)
+            try {
+                AppEventManager.events.collect { intent ->
+                    try {
+                        when (intent.action) {
+                            ACTION_HIDE_LOADING -> if (this@ActivityMain::mainViewModel.isInitialized) mainViewModel.setLoading(false)
+                            ACTION_SHOW_LOADING -> if (this@ActivityMain::mainViewModel.isInitialized) mainViewModel.setLoading(true)
+                        }
+                    } catch (t: Throwable) {
+                        Log.w("MAIN", "Failed to process app event: ${intent.action}", t)
+                    }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e("MAIN", "AppEventManager collector failed", t)
             }
         }
     }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
         if (key == "theme_name" || key == "settings_language") {
-            WidgetUpdateHelper.refreshAllWidgets(applicationContext)
-        }
-        if (key == "theme_name" || key == "settings_language") {
-            recreate()
+            try {
+                WidgetUpdateHelper.refreshAllWidgets(applicationContext)
+            } catch (t: Throwable) {
+                Log.w("MAIN", "Failed to refresh widgets on preference change ($key)", t)
+            }
+            try {
+                recreate()
+            } catch (t: Throwable) {
+                Log.w("MAIN", "Failed to recreate ActivityMain on preference change ($key)", t)
+            }
         }
     }
 
     override fun onDestroy() {
-        sharedPref?.unregisterOnSharedPreferenceChangeListener(this)
+        try {
+            sharedPref?.unregisterOnSharedPreferenceChangeListener(this)
+        } catch (t: Throwable) {
+            Log.w("MAIN", "Failed to unregister SharedPreferences listener", t)
+        }
         super.onDestroy()
     }
 

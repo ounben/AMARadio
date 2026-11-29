@@ -2,7 +2,6 @@ package com.ounben.amaradio
 
 import android.app.Application
 import android.app.UiModeManager
-import android.content.Context
 import android.content.res.Configuration
 import android.os.Handler
 import android.os.HandlerThread
@@ -20,10 +19,12 @@ import com.ounben.amaradio.history.TrackHistoryRepository
 import com.ounben.amaradio.proxy.ProxySettings
 import com.ounben.amaradio.utils.LocaleUtils
 import com.ounben.amaradio.utils.TvChannelManager
-import kotlinx.coroutines.android.asCoroutineDispatcher
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.android.asCoroutineDispatcher
 import kotlinx.coroutines.launch
 import okhttp3.ConnectionPool
 import okhttp3.Interceptor
@@ -69,7 +70,7 @@ class AMARadioApp : Application(), ImageLoaderFactory, WorkConfiguration.Provide
             coverArtLookupService = created
             created
         } catch (t: Throwable) {
-            Log.w("APP", "Failed to lazily initialize CoverArtLookupService", t)
+            Log.w(TAG, "Failed to lazily initialize CoverArtLookupService", t)
             null
         }
     }
@@ -81,6 +82,7 @@ class AMARadioApp : Application(), ImageLoaderFactory, WorkConfiguration.Provide
         private set
 
     private lateinit var connectionPool: ConnectionPool
+    @Volatile
     private var _httpClient: OkHttpClient? = null
     val httpClient: OkHttpClient 
         get() = _httpClient ?: rebuildHttpClient()
@@ -91,91 +93,169 @@ class AMARadioApp : Application(), ImageLoaderFactory, WorkConfiguration.Provide
         @Throws(IOException::class)
         override fun intercept(chain: Interceptor.Chain): Response {
             val originalRequest = chain.request()
-            val requestWithUserAgent = originalRequest.newBuilder()
-                .header("User-Agent", userAgent)
-                .build()
+            val requestWithUserAgent = try {
+                originalRequest.newBuilder()
+                    .header("User-Agent", userAgent)
+                    .build()
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to attach User-Agent header, using original request", t)
+                originalRequest
+            }
             return chain.proceed(requestWithUserAgent)
         }
     }
 
     companion object {
+        private const val TAG = "APP"
+
         lateinit var instance: AMARadioApp
             private set
 
         init {
-            AppCompatDelegate.setCompatVectorFromResourcesEnabled(true)
+            try {
+                AppCompatDelegate.setCompatVectorFromResourcesEnabled(true)
+            } catch (t: Throwable) {
+                Log.w(TAG, "setCompatVectorFromResourcesEnabled failed", t)
+            }
         }
     }
 
     override fun onCreate() {
         instance = this
         super.onCreate()
-        Log.d("APP", "onCreate started")
+        Log.d(TAG, "onCreate started")
+
         try {
             Utils.init(this)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Utils.init failed", t)
+        }
 
-            // Apply selected language on startup
+        // Apply selected language on startup
+        try {
             val sharedPref = PreferenceManager.getDefaultSharedPreferences(this)
             val selectedLang = sharedPref.getString("settings_language", "system") ?: "system"
             LocaleUtils.applyLocale(selectedLang)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to apply saved locale on startup", t)
+        }
 
+        try {
             connectionPool = ConnectionPool()
-
             rebuildHttpClient()
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to initialize HTTP client", t)
+        }
 
+        try {
             CountryCodeDictionary.instance.load(this)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to load CountryCodeDictionary", t)
+        }
 
-            // TRIGGER USER DB MIGRATION BEFORE INITIALIZING MANAGERS
-            val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main + kotlinx.coroutines.SupervisorJob())
-            userDbMigrationJob = scope.launch {
-                com.ounben.amaradio.database.user.UserDatabaseMigration.migrateIfNeeded(this@AMARadioApp)
+        // TRIGGER USER DB MIGRATION BEFORE INITIALIZING MANAGERS
+        try {
+            val migrationScope = CoroutineScope(
+                Dispatchers.Main + SupervisorJob() + CoroutineExceptionHandler { _, throwable ->
+                    Log.e(TAG, "Uncaught exception during user DB migration", throwable)
+                }
+            )
+            userDbMigrationJob = migrationScope.launch {
+                try {
+                    com.ounben.amaradio.database.user.UserDatabaseMigration.migrateIfNeeded(this@AMARadioApp)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    Log.e(TAG, "User DB migration failed", t)
+                }
             }
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to launch user DB migration", t)
+        }
 
-            historyManager = HistoryManager(this)
-            favouriteManager = FavouriteManager(this)
-            favoriteListManager = FavoriteListManager(this)
-            customStationManager = CustomStationManager(this)
-            reviewManager = com.ounben.amaradio.utils.ReviewManager(this)
+        try { historyManager = HistoryManager(this) } catch (t: Throwable) { Log.e(TAG, "HistoryManager init failed", t) }
+        try { favouriteManager = FavouriteManager(this) } catch (t: Throwable) { Log.e(TAG, "FavouriteManager init failed", t) }
+        try { favoriteListManager = FavoriteListManager(this) } catch (t: Throwable) { Log.e(TAG, "FavoriteListManager init failed", t) }
+        try { customStationManager = CustomStationManager(this) } catch (t: Throwable) { Log.e(TAG, "CustomStationManager init failed", t) }
+        try { reviewManager = com.ounben.amaradio.utils.ReviewManager(this) } catch (t: Throwable) { Log.e(TAG, "ReviewManager init failed", t) }
 
+        try {
             val uiModeManager = getSystemService(UI_MODE_SERVICE) as? UiModeManager
             if (uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION) {
                 tvChannelManager = TvChannelManager(this)
             }
+        } catch (t: Throwable) {
+            Log.w(TAG, "TvChannelManager init failed", t)
+        }
 
-            trackHistoryRepository = TrackHistoryRepository(this)
-            stationAudioManager = StationAudioManager(this)
-            inAppEqualizerManager = InAppEqualizerManager(this, stationAudioManager)
-            // Build client without UserAgentInterceptor so CoverArtLookupService sends its
-            // exact MusicBrainz-compliant User-Agent header.
+        try { trackHistoryRepository = TrackHistoryRepository(this) } catch (t: Throwable) { Log.e(TAG, "TrackHistoryRepository init failed", t) }
+        try { stationAudioManager = StationAudioManager(this) } catch (t: Throwable) { Log.e(TAG, "StationAudioManager init failed", t) }
+        try {
+            if (::stationAudioManager.isInitialized) {
+                inAppEqualizerManager = InAppEqualizerManager(this, stationAudioManager)
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "InAppEqualizerManager init failed", t)
+        }
+
+        // Build client without UserAgentInterceptor so CoverArtLookupService sends its
+        // exact MusicBrainz-compliant User-Agent header.
+        try {
             coverArtLookupService = CoverArtLookupService.create(this, newHttpClient().build())
+        } catch (t: Throwable) {
+            Log.w(TAG, "CoverArtLookupService init failed (will retry lazily)", t)
+        }
 
+        try {
             com.ounben.amaradio.service.SyncWorker.enqueue(this)
+        } catch (t: Throwable) {
+            Log.w(TAG, "SyncWorker.enqueue failed", t)
+        }
 
+        try {
             val audioThread = HandlerThread("AudioThread", android.os.Process.THREAD_PRIORITY_URGENT_AUDIO)
             audioThread.start()
             val looper = audioThread.looper
             audioLooper = looper
             audioDispatcher = Handler(looper).asCoroutineDispatcher("AudioThread")
+        } catch (t: Throwable) {
+            Log.e(TAG, "AudioThread init failed", t)
+        }
 
-            // Prime Widgets and start reactive SQL observation
+        // Prime Widgets and start reactive SQL observation
+        try {
             com.ounben.amaradio.widget.WidgetUpdateHelper.startDatabaseObservation(this)
             com.ounben.amaradio.widget.WidgetUpdateHelper.updateAllWidgets(this, null, false)
-
-            Log.d("APP", "onCreate finished")
-        } catch (e: Exception) {
-            Log.e("APP", "onCreate failed", e)
+        } catch (t: Throwable) {
+            Log.w(TAG, "WidgetUpdateHelper initialization failed", t)
         }
+
+        Log.d(TAG, "onCreate finished")
     }
 
     fun rebuildHttpClient(): OkHttpClient {
-        val userAgent = Utils.getUserAgent(this)
-        val builder = newHttpClient()
-            .connectTimeout(10.seconds)
-            .writeTimeout(10.seconds)
-            .readTimeout(30.seconds)
-            .addInterceptor(UserAgentInterceptor(userAgent))
-
-        val client = builder.build()
+        val userAgent = try {
+            Utils.getUserAgent(this)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to resolve User-Agent, using fallback", t)
+            "AMARadio (Android)"
+        }
+        val client = try {
+            newHttpClient()
+                .connectTimeout(10.seconds)
+                .writeTimeout(10.seconds)
+                .readTimeout(30.seconds)
+                .addInterceptor(UserAgentInterceptor(userAgent))
+                .build()
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to build HTTP client with proxy, falling back without proxy", t)
+            newHttpClientWithoutProxy()
+                .connectTimeout(10.seconds)
+                .writeTimeout(10.seconds)
+                .readTimeout(30.seconds)
+                .addInterceptor(UserAgentInterceptor(userAgent))
+                .build()
+        }
         _httpClient = client
         return client
     }
@@ -189,7 +269,7 @@ class AMARadioApp : Application(), ImageLoaderFactory, WorkConfiguration.Provide
         }
 
         if (!setCurrentOkHttpProxy(builder)) {
-            Log.w("APP", "Proxy settings invalid")
+            Log.w(TAG, "Proxy settings invalid")
         }
         return Utils.enableTls12OnPreLollipop(builder)
     }
@@ -206,20 +286,24 @@ class AMARadioApp : Application(), ImageLoaderFactory, WorkConfiguration.Provide
     }
 
     fun setCurrentOkHttpProxy(builder: OkHttpClient.Builder): Boolean {
-        val sharedPref = PreferenceManager.getDefaultSharedPreferences(this)
-        val proxySettings = ProxySettings.fromPreferences(sharedPref)
-        if (proxySettings != null) {
-            if (!Utils.setOkHttpProxy(builder, proxySettings)) {
-                return false
+        return try {
+            val sharedPref = PreferenceManager.getDefaultSharedPreferences(this)
+            val proxySettings = ProxySettings.fromPreferences(sharedPref)
+            if (proxySettings != null) {
+                Utils.setOkHttpProxy(builder, proxySettings)
+            } else {
+                true
             }
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to apply OkHttp proxy settings", t)
+            false
         }
-        return true
     }
 
     override val workManagerConfiguration: WorkConfiguration
         get() = WorkConfiguration.Builder()
             .setInitializationExceptionHandler { throwable ->
-                Log.w("APP", "WorkManager initialization skipped/failed (e.g. Direct Boot)", throwable)
+                Log.w(TAG, "WorkManager initialization skipped/failed (e.g. Direct Boot)", throwable)
             }
             .build()
 

@@ -3,11 +3,12 @@ package com.ounben.amaradio
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.net.InetAddress
-import java.net.UnknownHostException
-import java.util.Random
+import kotlin.random.Random
 
 object RadioBrowserServerManager {
+    private const val TAG = "SRV"
+
+    @Volatile
     private var currentServer: String? = null
     private val defaultServers = arrayOf(
         "de1.api.radio-browser.info"
@@ -18,9 +19,9 @@ object RadioBrowserServerManager {
      */
     @JvmStatic
     suspend fun getCurrentServer(): String? = withContext(Dispatchers.Default) {
-        if (currentServer == null) {
+        if (currentServer.isNullOrBlank() && defaultServers.isNotEmpty()) {
             currentServer = defaultServers[0]
-            Log.d("SRV", "Selected initial server: $currentServer")
+            Log.d(TAG, "Selected initial server: $currentServer")
         }
         currentServer
     }
@@ -30,12 +31,12 @@ object RadioBrowserServerManager {
      */
     @JvmStatic
     fun getServerList(forceRefresh: Boolean): Array<String> {
-        return defaultServers
+        return defaultServers.copyOf()
     }
 
     @JvmStatic
     fun setCurrentServer(newServer: String?) {
-        currentServer = newServer
+        currentServer = newServer?.trim()?.ifEmpty { null }
     }
 
     /**
@@ -46,14 +47,14 @@ object RadioBrowserServerManager {
         val oldServer = currentServer
         val list = defaultServers
         if (list.size > 1) {
-            var nextServer = list[Random().nextInt(list.size)]
+            var nextServer = list[Random.nextInt(list.size)]
             var attempts = 0
             while (nextServer == oldServer && attempts < 10) {
-                nextServer = list[Random().nextInt(list.size)]
+                nextServer = list[Random.nextInt(list.size)]
                 attempts++
             }
             currentServer = nextServer
-            Log.d("SRV", "Rotated from $oldServer to $currentServer")
+            Log.d(TAG, "Rotated from $oldServer to $currentServer")
         }
     }
 
@@ -61,5 +62,9 @@ object RadioBrowserServerManager {
     fun getMirrorServer(): String = "radiobrowser.ounben.com"
 
     @JvmStatic
-    fun constructEndpoint(server: String, path: String): String = "https://$server/$path"
+    fun constructEndpoint(server: String, path: String): String {
+        val cleanServer = server.trim().trimEnd('/')
+        val cleanPath = path.trimStart('/')
+        return "https://$cleanServer/$cleanPath"
+    }
 }
