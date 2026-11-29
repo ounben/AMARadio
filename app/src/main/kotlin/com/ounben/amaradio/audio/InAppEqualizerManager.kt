@@ -1,6 +1,7 @@
 package com.ounben.amaradio.audio
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.media.audiofx.Equalizer
 import android.util.Log
 import androidx.core.content.edit
@@ -50,6 +51,8 @@ class InAppEqualizerManager(
         private val DEFAULT_CENTER_FREQS_HZ = listOf(60, 230, 910, 3600, 14000)
         private const val DEFAULT_MIN_MB: Short = -1500
         private const val DEFAULT_MAX_MB: Short = 1500
+        private const val MAX_SUPPORTED_BANDS = 64
+        private const val MAX_SUPPORTED_PRESETS = 128
 
         private val FALLBACK_PRESETS: List<Pair<String, List<Short>>> = listOf(
             "Flat" to listOf(0, 0, 0, 0, 0),
@@ -72,8 +75,13 @@ class InAppEqualizerManager(
         }
     }
 
-    private val appContext = context.applicationContext
-    private val sharedPref = PreferenceManager.getDefaultSharedPreferences(appContext)
+    private val appContext = context.applicationContext ?: context
+    private val sharedPref: SharedPreferences? = try {
+        PreferenceManager.getDefaultSharedPreferences(appContext)
+    } catch (t: Throwable) {
+        Log.e(TAG, "Failed to obtain default SharedPreferences", t)
+        null
+    }
     private val lock = Any()
 
     private var equalizer: Equalizer? = null
@@ -94,7 +102,12 @@ class InAppEqualizerManager(
     val uiState: StateFlow<EqualizerUiState> = _uiState.asStateFlow()
 
     val isGlobalEnabled: Boolean
-        get() = sharedPref.getBoolean(PREF_EQ_ENABLED, false)
+        get() = try {
+            sharedPref?.getBoolean(PREF_EQ_ENABLED, false) ?: false
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read global EQ enabled preference", t)
+            false
+        }
 
     fun getPresetDisplayName(presetIndex: Int): String? {
         synchronized(lock) {
@@ -107,19 +120,23 @@ class InAppEqualizerManager(
      */
     fun onPlaybackSessionActive(audioSessionId: Int, stationUuid: String?) {
         synchronized(lock) {
-            if (!stationUuid.isNullOrBlank()) {
-                activeStationUuid = stationUuid
-            }
-            if (audioSessionId <= 0) return
+            try {
+                if (!stationUuid.isNullOrBlank()) {
+                    activeStationUuid = stationUuid
+                }
+                if (audioSessionId <= 0) return
 
-            val needsHardware = isEffectiveEqEnabledLocked() || dialogOpen
-            if (needsHardware) {
-                ensureHardwareAttachedLocked(audioSessionId)
-                applyEffectiveProfileLocked()
-            } else if (attachedSessionId != 0) {
-                releaseHardwareLocked()
+                val needsHardware = isEffectiveEqEnabledLocked() || dialogOpen
+                if (needsHardware) {
+                    ensureHardwareAttachedLocked(audioSessionId)
+                    applyEffectiveProfileLocked()
+                } else if (attachedSessionId != 0) {
+                    releaseHardwareLocked()
+                }
+                refreshUiStateLocked()
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to handle active playback session $audioSessionId", t)
             }
-            refreshUiStateLocked()
         }
     }
 
@@ -128,18 +145,22 @@ class InAppEqualizerManager(
      */
     fun onStationChanged(stationUuid: String?, audioSessionId: Int) {
         synchronized(lock) {
-            activeStationUuid = stationUuid
-            val sessionId = if (audioSessionId > 0) audioSessionId else attachedSessionId
-            if (sessionId > 0) {
-                val needsHardware = isEffectiveEqEnabledLocked() || dialogOpen
-                if (needsHardware) {
-                    ensureHardwareAttachedLocked(sessionId)
-                    applyEffectiveProfileLocked()
-                } else if (attachedSessionId != 0) {
-                    releaseHardwareLocked()
+            try {
+                activeStationUuid = stationUuid
+                val sessionId = if (audioSessionId > 0) audioSessionId else attachedSessionId
+                if (sessionId > 0) {
+                    val needsHardware = isEffectiveEqEnabledLocked() || dialogOpen
+                    if (needsHardware) {
+                        ensureHardwareAttachedLocked(sessionId)
+                        applyEffectiveProfileLocked()
+                    } else if (attachedSessionId != 0) {
+                        releaseHardwareLocked()
+                    }
                 }
+                refreshUiStateLocked()
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to update equalizer on station change", t)
             }
-            refreshUiStateLocked()
         }
     }
 
@@ -148,8 +169,12 @@ class InAppEqualizerManager(
      */
     fun releaseSession() {
         synchronized(lock) {
-            releaseHardwareLocked()
-            refreshUiStateLocked()
+            try {
+                releaseHardwareLocked()
+                refreshUiStateLocked()
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to release equalizer session", t)
+            }
         }
     }
 
@@ -159,13 +184,17 @@ class InAppEqualizerManager(
      */
     fun onDialogOpened(audioSessionId: Int, stationUuid: String? = null) {
         synchronized(lock) {
-            dialogOpen = true
-            editingStationUuid = stationUuid
-            if (audioSessionId > 0) {
-                ensureHardwareAttachedLocked(audioSessionId)
-                applyEffectiveProfileLocked()
+            try {
+                dialogOpen = true
+                editingStationUuid = stationUuid
+                if (audioSessionId > 0) {
+                    ensureHardwareAttachedLocked(audioSessionId)
+                    applyEffectiveProfileLocked()
+                }
+                refreshUiStateLocked()
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed while opening equalizer dialog", t)
             }
-            refreshUiStateLocked()
         }
     }
 
@@ -174,78 +203,117 @@ class InAppEqualizerManager(
      */
     fun onDialogClosed() {
         synchronized(lock) {
-            dialogOpen = false
-            editingStationUuid = null
-            if (!isEffectiveEqEnabledLocked()) {
-                releaseHardwareLocked()
+            try {
+                dialogOpen = false
+                editingStationUuid = null
+                if (!isEffectiveEqEnabledLocked()) {
+                    releaseHardwareLocked()
+                }
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed while closing equalizer dialog", t)
             }
         }
     }
 
     fun setEnabled(enabled: Boolean, audioSessionId: Int, stationUuid: String? = null) {
         synchronized(lock) {
-            if (stationUuid == null) {
-                sharedPref.edit { putBoolean(PREF_EQ_ENABLED, enabled) }
-            } else {
-                if (enabled) {
-                    val existing = stationAudioManager.getStationEqProfile(stationUuid)
-                    val initialProfile = existing ?: StationEqProfile(
-                        presetIndex = sharedPref.getInt(PREF_EQ_PRESET, -1),
-                        bands = loadGlobalBandLevelsLocked().ifEmpty { List(cachedCenterFreqsHz.size) { 0.toShort() } }
-                    )
-                    stationAudioManager.setStationEqProfile(stationUuid, initialProfile)
+            try {
+                if (stationUuid == null) {
+                    try {
+                        sharedPref?.edit { putBoolean(PREF_EQ_ENABLED, enabled) }
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "Failed to persist global EQ enabled state", t)
+                    }
                 } else {
-                    stationAudioManager.setStationEqProfile(stationUuid, null)
+                    if (enabled) {
+                        val existing = stationAudioManager.getStationEqProfile(stationUuid)
+                        val initialProfile = existing ?: StationEqProfile(
+                            presetIndex = readGlobalPresetSafe(),
+                            bands = loadGlobalBandLevelsLocked().ifEmpty { List(cachedCenterFreqsHz.size) { 0.toShort() } }
+                        )
+                        stationAudioManager.setStationEqProfile(stationUuid, initialProfile)
+                    } else {
+                        stationAudioManager.setStationEqProfile(stationUuid, null)
+                    }
                 }
-            }
 
-            syncHardwareAfterEditLocked(audioSessionId)
-            refreshUiStateLocked()
+                syncHardwareAfterEditLocked(audioSessionId)
+                refreshUiStateLocked()
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to update equalizer enabled state", t)
+            }
         }
     }
 
     fun setBandLevel(bandIndex: Int, levelMb: Short, audioSessionId: Int, stationUuid: String? = null) {
         synchronized(lock) {
-            val bandCount = cachedCenterFreqsHz.size
-            if (bandIndex !in 0 until bandCount) return
-            val clamped = levelMb.coerceIn(cachedMinMb, cachedMaxMb)
+            try {
+                val bandCount = cachedCenterFreqsHz.size
+                if (bandIndex !in 0 until bandCount) return
+                val clamped = coerceBandLevelLocked(levelMb)
 
-            val currentLevels = loadTargetBandLevelsLocked(stationUuid).toMutableList()
-            while (currentLevels.size < bandCount) currentLevels.add(0)
-            currentLevels[bandIndex] = clamped
+                val currentLevels = loadTargetBandLevelsLocked(stationUuid).toMutableList()
+                while (currentLevels.size < bandCount) currentLevels.add(0)
+                currentLevels[bandIndex] = clamped
 
-            saveTargetProfileLocked(stationUuid, presetIndex = -1, bands = currentLevels)
-            syncHardwareAfterEditLocked(audioSessionId)
-            refreshUiStateLocked()
+                saveTargetProfileLocked(stationUuid, presetIndex = -1, bands = currentLevels)
+                syncHardwareAfterEditLocked(audioSessionId)
+                refreshUiStateLocked()
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to set band $bandIndex level to $levelMb", t)
+            }
         }
     }
 
     fun selectPreset(presetIndex: Int, audioSessionId: Int, stationUuid: String? = null) {
         synchronized(lock) {
-            if (presetIndex !in cachedPresetNames.indices) return
+            try {
+                if (presetIndex !in cachedPresetNames.indices) return
 
-            val eq = if (audioSessionId > 0) ensureHardwareAttachedLocked(audioSessionId) else equalizer
-            val resolvedLevels: List<Short> = if (eq != null && hasRealHardwareMetadata) {
-                resolveHardwarePresetLevelsLocked(eq, presetIndex)
-            } else {
-                FALLBACK_PRESETS.getOrNull(presetIndex)?.second?.map {
-                    it.coerceIn(cachedMinMb, cachedMaxMb)
-                } ?: List(cachedCenterFreqsHz.size) { 0.toShort() }
+                val eq = if (audioSessionId > 0) ensureHardwareAttachedLocked(audioSessionId) else equalizer
+                val resolvedLevels: List<Short> = if (eq != null && hasRealHardwareMetadata) {
+                    resolveHardwarePresetLevelsLocked(eq, presetIndex)
+                } else {
+                    FALLBACK_PRESETS.getOrNull(presetIndex)?.second?.map {
+                        coerceBandLevelLocked(it)
+                    } ?: List(cachedCenterFreqsHz.size) { 0.toShort() }
+                }
+
+                saveTargetProfileLocked(stationUuid, presetIndex = presetIndex, bands = resolvedLevels)
+                syncHardwareAfterEditLocked(audioSessionId)
+                refreshUiStateLocked()
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to select equalizer preset $presetIndex", t)
             }
-
-            saveTargetProfileLocked(stationUuid, presetIndex = presetIndex, bands = resolvedLevels)
-            syncHardwareAfterEditLocked(audioSessionId)
-            refreshUiStateLocked()
         }
     }
 
     fun reset(audioSessionId: Int, stationUuid: String? = null) {
         synchronized(lock) {
-            val zeroBands = List(cachedCenterFreqsHz.size) { 0.toShort() }
-            saveTargetProfileLocked(stationUuid, presetIndex = -1, bands = zeroBands)
-            syncHardwareAfterEditLocked(audioSessionId)
-            refreshUiStateLocked()
+            try {
+                val zeroBands = List(cachedCenterFreqsHz.size) { 0.toShort() }
+                saveTargetProfileLocked(stationUuid, presetIndex = -1, bands = zeroBands)
+                syncHardwareAfterEditLocked(audioSessionId)
+                refreshUiStateLocked()
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to reset equalizer profile", t)
+            }
         }
+    }
+
+    private fun readGlobalPresetSafe(): Int {
+        return try {
+            sharedPref?.getInt(PREF_EQ_PRESET, -1) ?: -1
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read global EQ preset preference", t)
+            -1
+        }
+    }
+
+    private fun coerceBandLevelLocked(levelMb: Short): Short {
+        val min = if (cachedMinMb < cachedMaxMb) cachedMinMb else DEFAULT_MIN_MB
+        val max = if (cachedMinMb < cachedMaxMb) cachedMaxMb else DEFAULT_MAX_MB
+        return levelMb.coerceIn(min, max)
     }
 
     private fun isEffectiveEqEnabledLocked(): Boolean {
@@ -281,8 +349,8 @@ class InAppEqualizerManager(
             hardwareSupported = true
             captureHardwareMetadataLocked(eq)
             eq
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to initialize Android Equalizer for session $audioSessionId", e)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to initialize Android Equalizer for session $audioSessionId", t)
             equalizer = null
             attachedSessionId = 0
             hardwareSupported = false
@@ -293,23 +361,45 @@ class InAppEqualizerManager(
     private fun captureHardwareMetadataLocked(eq: Equalizer) {
         try {
             val bandCount = eq.numberOfBands.toInt()
-            if (bandCount > 0) {
-                val range = eq.bandLevelRange
-                cachedMinMb = range.getOrElse(0) { DEFAULT_MIN_MB }
-                cachedMaxMb = range.getOrElse(1) { DEFAULT_MAX_MB }
-                cachedCenterFreqsHz = (0 until bandCount).map { idx ->
-                    (eq.getCenterFreq(idx.toShort()) / 1000).coerceAtLeast(1)
-                }
-                val presetCount = eq.numberOfPresets.toInt()
-                if (presetCount > 0) {
-                    cachedPresetNames = (0 until presetCount).map { idx ->
-                        eq.getPresetName(idx.toShort()) ?: "Preset ${idx + 1}"
-                    }
-                }
-                hasRealHardwareMetadata = true
+            if (bandCount !in 1..MAX_SUPPORTED_BANDS) {
+                Log.w(TAG, "Ignoring unsupported hardware EQ band count: $bandCount")
+                return
             }
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to read hardware EQ metadata", e)
+            val range = eq.bandLevelRange
+            val rawMin = range?.getOrNull(0) ?: DEFAULT_MIN_MB
+            val rawMax = range?.getOrNull(1) ?: DEFAULT_MAX_MB
+            val validMin: Short
+            val validMax: Short
+            if (rawMin < rawMax) {
+                validMin = rawMin
+                validMax = rawMax
+            } else {
+                Log.w(TAG, "Invalid hardware EQ band level range [$rawMin, $rawMax], using defaults")
+                validMin = DEFAULT_MIN_MB
+                validMax = DEFAULT_MAX_MB
+            }
+
+            val freqs = (0 until bandCount).map { idx ->
+                (eq.getCenterFreq(idx.toShort()) / 1000).coerceAtLeast(1)
+            }
+            val presetCount = eq.numberOfPresets.toInt()
+            val presets = if (presetCount in 1..MAX_SUPPORTED_PRESETS) {
+                (0 until presetCount).map { idx ->
+                    eq.getPresetName(idx.toShort())?.takeIf { it.isNotBlank() } ?: "Preset ${idx + 1}"
+                }
+            } else {
+                null
+            }
+
+            cachedMinMb = validMin
+            cachedMaxMb = validMax
+            cachedCenterFreqsHz = freqs
+            if (presets != null) {
+                cachedPresetNames = presets
+            }
+            hasRealHardwareMetadata = true
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read hardware EQ metadata", t)
         }
     }
 
@@ -320,50 +410,55 @@ class InAppEqualizerManager(
     private fun resolveHardwarePresetLevelsLocked(eq: Equalizer, presetIndex: Int): List<Short> {
         return try {
             val presetCount = eq.numberOfPresets.toInt()
-            if (presetIndex in 0 until presetCount) {
+            val bandCount = eq.numberOfBands.toInt()
+            if (presetIndex in 0 until presetCount && bandCount in 1..MAX_SUPPORTED_BANDS) {
                 eq.usePreset(presetIndex.toShort())
-                val bandCount = eq.numberOfBands.toInt()
-                (0 until bandCount).map { idx -> eq.getBandLevel(idx.toShort()) }
+                (0 until bandCount).map { idx -> coerceBandLevelLocked(eq.getBandLevel(idx.toShort())) }
             } else {
                 List(cachedCenterFreqsHz.size) { 0.toShort() }
             }
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to resolve hardware preset $presetIndex", e)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to resolve hardware preset $presetIndex", t)
             List(cachedCenterFreqsHz.size) { 0.toShort() }
         }
     }
 
     private fun applyEffectiveProfileLocked() {
         val eq = equalizer ?: return
-        val stationOverride = stationAudioManager.getStationEqProfile(activeStationUuid)
-        val effectiveEnabled = stationOverride != null || isGlobalEnabled
-        val effectivePreset = stationOverride?.presetIndex ?: sharedPref.getInt(PREF_EQ_PRESET, -1)
-        val effectiveBands = stationOverride?.bands ?: loadGlobalBandLevelsLocked()
-
         try {
+            val stationOverride = stationAudioManager.getStationEqProfile(activeStationUuid)
+            val effectiveEnabled = stationOverride != null || isGlobalEnabled
+            val effectivePreset = stationOverride?.presetIndex ?: readGlobalPresetSafe()
+            val effectiveBands = stationOverride?.bands ?: loadGlobalBandLevelsLocked()
+
             if (!effectiveEnabled) {
                 eq.enabled = false
                 return
             }
 
-            val bandCount = eq.numberOfBands.toInt()
-            val presetCount = eq.numberOfPresets.toInt()
+            val bandCount = eq.numberOfBands.toInt().coerceAtLeast(0)
+            val presetCount = eq.numberOfPresets.toInt().coerceAtLeast(0)
             if (effectivePreset in 0 until presetCount) {
                 eq.usePreset(effectivePreset.toShort())
             } else {
                 for (i in 0 until bandCount) {
-                    val lvl = effectiveBands.getOrElse(i) { 0.toShort() }.coerceIn(cachedMinMb, cachedMaxMb)
+                    val lvl = coerceBandLevelLocked(effectiveBands.getOrElse(i) { 0.toShort() })
                     eq.setBandLevel(i.toShort(), lvl)
                 }
             }
             eq.enabled = true
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to apply effective EQ profile", e)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to apply effective EQ profile", t)
         }
     }
 
     private fun loadGlobalBandLevelsLocked(): List<Short> {
-        val raw = sharedPref.getString(PREF_EQ_BANDS, "") ?: ""
+        val raw = try {
+            sharedPref?.getString(PREF_EQ_BANDS, "") ?: ""
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read global EQ bands preference", t)
+            ""
+        }
         return StationAudioManager.parseBands(raw)
     }
 
@@ -377,9 +472,13 @@ class InAppEqualizerManager(
 
     private fun saveTargetProfileLocked(stationUuid: String?, presetIndex: Int, bands: List<Short>) {
         if (stationUuid == null) {
-            sharedPref.edit {
-                putInt(PREF_EQ_PRESET, presetIndex)
-                putString(PREF_EQ_BANDS, StationAudioManager.serializeBands(bands))
+            try {
+                sharedPref?.edit {
+                    putInt(PREF_EQ_PRESET, presetIndex)
+                    putString(PREF_EQ_BANDS, StationAudioManager.serializeBands(bands))
+                }
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to persist global EQ profile", t)
             }
         } else {
             stationAudioManager.setStationEqProfile(
@@ -394,52 +493,68 @@ class InAppEqualizerManager(
     }
 
     private fun buildUiStateLocked(targetStationUuid: String?): EqualizerUiState {
-        val isEnabled: Boolean
-        val presetIndex: Int
-        val savedBands: List<Short>
+        return try {
+            val isEnabled: Boolean
+            val presetIndex: Int
+            val savedBands: List<Short>
 
-        if (targetStationUuid == null) {
-            isEnabled = isGlobalEnabled
-            presetIndex = sharedPref.getInt(PREF_EQ_PRESET, -1)
-            savedBands = loadGlobalBandLevelsLocked()
-        } else {
-            val override = stationAudioManager.getStationEqProfile(targetStationUuid)
-            isEnabled = override != null
-            presetIndex = override?.presetIndex ?: -1
-            savedBands = override?.bands ?: emptyList()
-        }
+            if (targetStationUuid == null) {
+                isEnabled = isGlobalEnabled
+                presetIndex = readGlobalPresetSafe()
+                savedBands = loadGlobalBandLevelsLocked()
+            } else {
+                val override = stationAudioManager.getStationEqProfile(targetStationUuid)
+                isEnabled = override != null
+                presetIndex = override?.presetIndex ?: -1
+                savedBands = override?.bands ?: emptyList()
+            }
 
-        val bands = cachedCenterFreqsHz.mapIndexed { idx, freq ->
-            val lvl = savedBands.getOrElse(idx) { 0.toShort() }.coerceIn(cachedMinMb, cachedMaxMb)
-            EqualizerBandInfo(
-                index = idx,
-                centerFreqHz = freq,
-                levelMb = lvl,
-                minMb = cachedMinMb,
-                maxMb = cachedMaxMb
+            val minMb = if (cachedMinMb < cachedMaxMb) cachedMinMb else DEFAULT_MIN_MB
+            val maxMb = if (cachedMinMb < cachedMaxMb) cachedMaxMb else DEFAULT_MAX_MB
+            val bands = cachedCenterFreqsHz.mapIndexed { idx, freq ->
+                val lvl = savedBands.getOrElse(idx) { 0.toShort() }.coerceIn(minMb, maxMb)
+                EqualizerBandInfo(
+                    index = idx,
+                    centerFreqHz = freq,
+                    levelMb = lvl,
+                    minMb = minMb,
+                    maxMb = maxMb
+                )
+            }
+            val validPreset = if (presetIndex in cachedPresetNames.indices) presetIndex else -1
+
+            EqualizerUiState(
+                enabled = isEnabled,
+                presetIndex = validPreset,
+                presetNames = cachedPresetNames,
+                bands = bands,
+                isAttachedToSession = equalizer != null && attachedSessionId > 0,
+                isSupported = hardwareSupported,
+                editingStationUuid = targetStationUuid
+            )
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to build equalizer UI state", t)
+            EqualizerUiState(
+                isSupported = hardwareSupported,
+                editingStationUuid = targetStationUuid
             )
         }
-        val validPreset = if (presetIndex in cachedPresetNames.indices) presetIndex else -1
-
-        return EqualizerUiState(
-            enabled = isEnabled,
-            presetIndex = validPreset,
-            presetNames = cachedPresetNames,
-            bands = bands,
-            isAttachedToSession = equalizer != null && attachedSessionId > 0,
-            isSupported = hardwareSupported,
-            editingStationUuid = targetStationUuid
-        )
     }
 
     private fun releaseHardwareLocked() {
-        try {
-            equalizer?.enabled = false
-        } catch (_: Exception) {}
-        try {
-            equalizer?.release()
-        } catch (_: Exception) {}
+        val eq = equalizer
         equalizer = null
         attachedSessionId = 0
+        if (eq == null) return
+        try {
+            eq.enabled = false
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to disable Equalizer during release", t)
+        }
+        try {
+            eq.release()
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to release Equalizer native resources", t)
+        }
     }
 }
