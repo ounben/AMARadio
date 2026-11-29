@@ -67,10 +67,16 @@ class TrackHistoryEntry {
     }
 
     fun getFormattedTime(context: Context): String {
-        return android.text.format.DateFormat.getTimeFormat(context).format(startTime)
+        return try {
+            android.text.format.DateFormat.getTimeFormat(context).format(startTime)
+        } catch (t: Throwable) {
+            android.util.Log.w(TAG, "Failed to format track start time", t)
+            ""
+        }
     }
 
     companion object {
+        private const val TAG = "TrackHistoryEntry"
         const val MAX_HISTORY_ITEMS_IN_TABLE = 200
         const val MAX_UNKNOWN_TRACK_DURATION = 3 * 60 * 1000 // 3 minutes
     }

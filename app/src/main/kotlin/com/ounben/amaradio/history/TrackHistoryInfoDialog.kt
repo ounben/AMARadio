@@ -5,6 +5,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.os.Bundle
 import android.text.format.DateUtils
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -76,11 +77,23 @@ class TrackHistoryInfoDialog(private val historyEntry: TrackHistoryEntry) : Bott
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            val dateStr = DateFormat.getDateInstance().format(entry.startTime)
-            val durationStr = if (entry.endTime.after(entry.startTime)) {
-                val elapsed = (entry.endTime.time - entry.startTime.time) / 1000
-                " • ${DateUtils.formatElapsedTime(elapsed)}"
-            } else ""
+            val dateStr = try {
+                DateFormat.getDateInstance().format(entry.startTime)
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to format track start date", t)
+                ""
+            }
+            val durationStr = try {
+                if (entry.endTime.after(entry.startTime)) {
+                    val elapsed = (entry.endTime.time - entry.startTime.time) / 1000
+                    " • ${DateUtils.formatElapsedTime(elapsed)}"
+                } else {
+                    ""
+                }
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to format track duration", t)
+                ""
+            }
 
             Text(
                 text = "$dateStr$durationStr",
@@ -100,18 +113,28 @@ class TrackHistoryInfoDialog(private val historyEntry: TrackHistoryEntry) : Bott
     }
 
     private fun copyToClipboard() {
-        val context = context ?: return
-        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-        if (clipboard != null) {
-            val info = "${historyEntry.artist} - ${historyEntry.track}"
-            val clip = ClipData.newPlainText("Track info", info)
-            clipboard.setPrimaryClip(clip)
-            Utils.showToast(context, R.string.notify_track_info_copied)
+        try {
+            val context = context ?: return
+            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+            if (clipboard != null) {
+                val info = "${historyEntry.artist} - ${historyEntry.track}"
+                val clip = ClipData.newPlainText("Track info", info)
+                clipboard.setPrimaryClip(clip)
+                Utils.showToast(context, R.string.notify_track_info_copied)
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to copy track info to clipboard", t)
+        } finally {
+            try {
+                dismissAllowingStateLoss()
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to dismiss TrackHistoryInfoDialog", t)
+            }
         }
-        dismiss()
     }
 
     companion object {
+        private const val TAG = "TrackHistoryInfoDialog"
         const val FRAGMENT_TAG = "tracks_history_info_dialog_fragment"
     }
 }

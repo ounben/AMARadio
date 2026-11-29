@@ -17,7 +17,9 @@ class TrackHistoryRepository(application: Application) {
 
     private val dao: TrackHistoryDao
     private val queryExecutor: Executor
-    val coverStorage: TrackCoverStorage = TrackCoverStorage(File(application.filesDir, TrackCoverStorage.DIR_NAME))
+    val coverStorage: TrackCoverStorage = TrackCoverStorage(
+        File(application.filesDir ?: application.cacheDir, TrackCoverStorage.DIR_NAME)
+    )
     val allHistoryPagedFlow: Flow<PagingData<TrackHistoryEntry>>
 
     private var insertsToTruncateLeft = TRUNCATE_FREQUENCY
@@ -25,7 +27,7 @@ class TrackHistoryRepository(application: Application) {
     init {
         val db = AMARadioUserDatabase.getDatabase(application)
         dao = db.songHistoryDao()
-        queryExecutor = db.databaseExecutor 
+        queryExecutor = db.databaseExecutor
         allHistoryPagedFlow = Pager(
             config = PagingConfig(
                 pageSize = HISTORY_PAGE_SIZE,
@@ -34,65 +36,60 @@ class TrackHistoryRepository(application: Application) {
             pagingSourceFactory = { dao.getAllHistoryPaged() }
         ).flow
 
-        queryExecutor.execute {
-            try {
-                dao.truncateHistory(TrackHistoryEntry.MAX_HISTORY_ITEMS_IN_TABLE)
-                coverStorage.pruneUnused(dao.getAllArtUrls())
-            } catch (t: Throwable) {
-                Log.w(TAG, "Initial track history prune failed", t)
-            }
+        runOnExecutor("Initial track history prune") {
+            dao.truncateHistory(TrackHistoryEntry.MAX_HISTORY_ITEMS_IN_TABLE)
+            coverStorage.pruneUnused(dao.getAllArtUrls())
         }
     }
 
     fun insert(historyEntry: TrackHistoryEntry) {
-        queryExecutor.execute {
-            try {
-                dao.insert(historyEntry)
-                if (insertsToTruncateLeft == 0) {
-                    insertsToTruncateLeft = TRUNCATE_FREQUENCY
-                    dao.truncateHistory(TrackHistoryEntry.MAX_HISTORY_ITEMS_IN_TABLE)
-                    coverStorage.pruneUnused(dao.getAllArtUrls())
-                } else {
-                    insertsToTruncateLeft--
-                }
-            } catch (t: Throwable) {
-                Log.w(TAG, "Track history insert/prune failed", t)
+        runOnExecutor("Track history insert/prune") {
+            dao.insert(historyEntry)
+            if (insertsToTruncateLeft == 0) {
+                insertsToTruncateLeft = TRUNCATE_FREQUENCY
+                dao.truncateHistory(TrackHistoryEntry.MAX_HISTORY_ITEMS_IN_TABLE)
+                coverStorage.pruneUnused(dao.getAllArtUrls())
+            } else {
+                insertsToTruncateLeft--
             }
         }
     }
 
     fun getLastInsertedHistoryItem(callback: GetItemCallback) {
-        queryExecutor.execute {
-            try {
-                val item = dao.getLastInsertedHistoryItem()
-                callback.onItemFetched(item, dao)
-            } catch (t: Throwable) {
-                Log.w(TAG, "Track history fetch last item failed", t)
-            }
+        runOnExecutor("Track history fetch last item") {
+            val item = dao.getLastInsertedHistoryItem()
+            callback.onItemFetched(item, dao)
         }
     }
 
     fun setTrackArtUrlForMatchingLatest(stationUuid: String, title: String, artUrl: String) {
-        queryExecutor.execute {
-            try {
-                val latest = dao.getLastInsertedHistoryItem()
-                if (latest != null && latest.stationUuid == stationUuid && latest.title == title) {
-                    dao.setTrackArtUrl(latest.uid, artUrl)
-                }
-            } catch (t: Throwable) {
-                Log.w(TAG, "Track history artUrl update failed", t)
+        if (artUrl.isBlank()) return
+        runOnExecutor("Track history artUrl update") {
+            val latest = dao.getLastInsertedHistoryItem()
+            if (latest != null && latest.stationUuid == stationUuid && latest.title == title) {
+                dao.setTrackArtUrl(latest.uid, artUrl)
             }
         }
     }
 
     fun deleteHistory() {
-        queryExecutor.execute {
-            try {
-                dao.deleteHistory()
-                coverStorage.clearAll()
-            } catch (t: Throwable) {
-                Log.w(TAG, "Track history delete/clear covers failed", t)
+        runOnExecutor("Track history delete/clear covers") {
+            dao.deleteHistory()
+            coverStorage.clearAll()
+        }
+    }
+
+    private fun runOnExecutor(operation: String, block: () -> Unit) {
+        try {
+            queryExecutor.execute {
+                try {
+                    block()
+                } catch (t: Throwable) {
+                    Log.w(TAG, "$operation failed", t)
+                }
             }
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to schedule $operation", t)
         }
     }
 
