@@ -15,22 +15,31 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Launch
 import androidx.compose.material.icons.automirrored.filled.LiveHelp
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -38,9 +47,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.R
+import com.ounben.amaradio.utils.UiScaler
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.util.Locale
+import kotlin.math.abs
 
 @Serializable
 private data class CountryJson(
@@ -216,14 +227,31 @@ fun SettingsScreen(
                     icon = Icons.Default.Monitor,
                     onValueChange = { viewModel.updateString("theme_name", it) }
                 )
-                SettingsListPreference(
+                var showUiScaleSheet by remember { mutableStateOf(false) }
+                val activeUiScale = remember(uiState.uiScaleLevel) {
+                    UiScaler.parseScaleFactor(uiState.uiScaleLevel)
+                }
+                val uiScaleSummary = if (abs(activeUiScale - UiScaler.SCALE_STANDARD) < 0.005f) {
+                    "${stringResource(R.string.ui_scale_standard)} (${UiScaler.formatPercent(activeUiScale)})"
+                } else {
+                    UiScaler.formatPercent(activeUiScale)
+                }
+                SettingsClickable(
                     title = stringResource(R.string.settings_ui_scale),
-                    currentValue = uiState.uiScaleLevel,
-                    entries = stringArrayResource(R.array.ui_scale_entries),
-                    entryValues = stringArrayResource(R.array.ui_scale_values),
+                    summary = uiScaleSummary,
                     icon = Icons.Default.FormatSize,
-                    onValueChange = { viewModel.updateString("ui_scale_level", it) }
+                    onClick = { showUiScaleSheet = true }
                 )
+                if (showUiScaleSheet) {
+                    UiScaleBottomSheet(
+                        activeScale = activeUiScale,
+                        onApply = { newScale ->
+                            viewModel.updateString(UiScaler.PREF_KEY_UI_SCALE, UiScaler.toPrefValue(newScale))
+                            showUiScaleSheet = false
+                        },
+                        onDismiss = { showUiScaleSheet = false }
+                    )
+                }
                 SettingsListPreference(
                     title = stringResource(R.string.settings_language),
                     currentValue = uiState.language,
@@ -677,5 +705,248 @@ fun SettingsListPreference(
                 }
             }
         )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun UiScaleBottomSheet(
+    activeScale: Float,
+    onApply: (Float) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var draftScale by remember(activeScale) { mutableFloatStateOf(activeScale) }
+    val percentText = remember(draftScale) { UiScaler.formatPercent(draftScale) }
+    val isModifiedFromDefault = abs(draftScale - UiScaler.SCALE_STANDARD) >= 0.005f
+
+    val currentDensity = LocalDensity.current
+    val previewDensity = remember(currentDensity, activeScale, draftScale) {
+        val safeActive = if (activeScale > 0f) activeScale else UiScaler.SCALE_STANDARD
+        val unscaledDensity = currentDensity.density / safeActive
+        Density(
+            density = unscaledDensity * draftScale,
+            fontScale = currentDensity.fontScale
+        )
+    }
+
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        sheetGesturesEnabled = false,
+        dragHandle = null,
+        containerColor = MaterialTheme.colorScheme.surface,
+        tonalElevation = 0.dp
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .padding(top = 20.dp, bottom = 16.dp)
+                .navigationBarsPadding(),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.settings_ui_scale),
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            // Live proportional preview of two station rows in a fixed-height container
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(148.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.background)
+                    .border(
+                        width = 1.dp,
+                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f),
+                        shape = RoundedCornerShape(12.dp)
+                    )
+            ) {
+                CompositionLocalProvider(LocalDensity provides previewDensity) {
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        UiScalePreviewStationRow(
+                            name = "AMARadio Lounge",
+                            details = "256 kbps | MP3 | 2117",
+                            tags = "chillout, lounge",
+                            isPlaying = true,
+                            isFavorite = true
+                        )
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 12.dp),
+                            thickness = 0.5.dp,
+                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+                        )
+                        UiScalePreviewStationRow(
+                            name = "Classic FM",
+                            details = "192 kbps | AAC | 1840",
+                            tags = "classical, acoustic",
+                            isPlaying = false,
+                            isFavorite = false
+                        )
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 12.dp),
+                            thickness = 0.5.dp,
+                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+                        )
+                        UiScalePreviewStationRow(
+                            name = "Jazz Radio",
+                            details = "128 kbps | MP3 | 960",
+                            tags = "jazz, smooth",
+                            isPlaying = false,
+                            isFavorite = false
+                        )
+                    }
+                }
+            }
+
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = percentText,
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isModifiedFromDefault) AmaradioAmber else MaterialTheme.colorScheme.onSurface
+                )
+
+                AmaradioSlider(
+                    value = draftScale,
+                    onValueChange = { draftScale = UiScaler.normalizeScaleFactor(it) },
+                    valueRange = UiScaler.MIN_SCALE..UiScaler.MAX_SCALE,
+                    steps = UiScaler.SLIDER_STEPS,
+                    debugTag = "ui_scale",
+                    modifier = Modifier.semantics {
+                        stateDescription = percentText
+                    }
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = UiScaler.formatPercent(UiScaler.MIN_SCALE),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = UiScaler.formatPercent(UiScaler.SCALE_STANDARD),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = UiScaler.formatPercent(UiScaler.MAX_SCALE),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TextButton(
+                    onClick = { draftScale = UiScaler.SCALE_STANDARD },
+                    enabled = isModifiedFromDefault,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_reset),
+                        color = if (isModifiedFromDefault) {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        } else {
+                            MaterialTheme.colorScheme.outline
+                        }
+                    )
+                }
+                TextButton(
+                    onClick = { onApply(draftScale) },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_ok),
+                        fontWeight = FontWeight.Bold,
+                        color = AmaradioAmber
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun UiScalePreviewStationRow(
+    name: String,
+    details: String,
+    tags: String,
+    isPlaying: Boolean,
+    isFavorite: Boolean
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp, horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(52.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Default.Radio,
+                contentDescription = null,
+                tint = if (isPlaying) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(26.dp)
+            )
+        }
+        Spacer(modifier = Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = name,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                color = if (isPlaying) AmaradioAmber else MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = details,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = tags,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Box(
+            modifier = Modifier.size(48.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                contentDescription = null,
+                tint = if (isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
+            )
+        }
     }
 }

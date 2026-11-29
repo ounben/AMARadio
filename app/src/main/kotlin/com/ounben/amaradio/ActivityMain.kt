@@ -260,7 +260,7 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
         if (key == "theme_name" || key == "settings_language") {
             WidgetUpdateHelper.refreshAllWidgets(applicationContext)
         }
-        if (key == "theme_name" || key == UiScaler.PREF_KEY_UI_SCALE || key == "settings_language") {
+        if (key == "theme_name" || key == "settings_language") {
             recreate()
         }
     }

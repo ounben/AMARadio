@@ -3,9 +3,15 @@ package com.ounben.amaradio.ui
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
+import android.content.SharedPreferences
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
@@ -13,6 +19,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Density
 import androidx.core.view.WindowCompat
+import androidx.preference.PreferenceManager
 import com.ounben.amaradio.Utils
 import com.ounben.amaradio.utils.UiScaler
 
@@ -124,11 +131,24 @@ fun AMARadioTheme(
         }
     }
 
-    val scale = UiScaler.getScaleFactor(context)
+    var scale by remember(context) { mutableFloatStateOf(UiScaler.getScaleFactor(context)) }
+    DisposableEffect(context) {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == UiScaler.PREF_KEY_UI_SCALE) {
+                scale = UiScaler.getScaleFactor(context)
+            }
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose {
+            prefs.unregisterOnSharedPreferenceChangeListener(listener)
+        }
+    }
+
     val currentDensity = LocalDensity.current
     val scaledDensity = Density(
         density = currentDensity.density * scale,
-        fontScale = currentDensity.fontScale * scale
+        fontScale = currentDensity.fontScale
     )
 
     MaterialTheme(

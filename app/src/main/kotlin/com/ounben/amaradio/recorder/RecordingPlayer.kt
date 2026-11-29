@@ -45,6 +45,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import com.ounben.amaradio.R
 import com.ounben.amaradio.database.user.RecordEntity
 import com.ounben.amaradio.ui.AmaradioAmber
+import com.ounben.amaradio.ui.AmaradioSlider
 import com.ounben.amaradio.ui.SolidRedError
 import com.ounben.amaradio.ui.StationIcon
 import kotlinx.coroutines.delay
@@ -386,7 +387,7 @@ fun RecordingPlayerDialog(
                             }
                         }
                 ) {
-                    Slider(
+                    AmaradioSlider(
                         value = displayPosition.toFloat(),
                         onValueChange = {
                             isSeeking = true
@@ -397,11 +398,6 @@ fun RecordingPlayerDialog(
                             isSeeking = false
                         },
                         valueRange = 0f..maxDuration.toFloat(),
-                        colors = SliderDefaults.colors(
-                            thumbColor = AmaradioAmber,
-                            activeTrackColor = AmaradioAmber,
-                            inactiveTrackColor = MaterialTheme.colorScheme.outline
-                        ),
                         modifier = Modifier
                             .fillMaxWidth()
                             .clearAndSetSemantics { }

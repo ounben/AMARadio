@@ -98,19 +98,14 @@ fun SleepTimerDialog(onDismiss: () -> Unit) {
                     }
                 )
                 Spacer(modifier = Modifier.height(12.dp))
-                Slider(
+                AmaradioSlider(
                     value = sliderValue,
                     onValueChange = { sliderValue = it.roundToInt().toFloat() },
                     valueRange = minMinutes.toFloat()..maxMinutes.toFloat(),
                     steps = (maxMinutes - minMinutes - 1).coerceAtLeast(0),
                     modifier = Modifier.semantics {
                         stateDescription = spokenMinutes
-                    },
-                    colors = SliderDefaults.colors(
-                        thumbColor = AmaradioAmber,
-                        activeTrackColor = AmaradioAmber,
-                        inactiveTrackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
-                    )
+                    }
                 )
                 Spacer(modifier = Modifier.height(12.dp))
 
