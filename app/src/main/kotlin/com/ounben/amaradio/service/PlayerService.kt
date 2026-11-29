@@ -145,7 +145,10 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     private val NOTIFICATION_THROTTLE_MS = 1200L 
     private val pendingIntentFlag = PendingIntent.FLAG_IMMUTABLE
     internal lateinit var amaradioBrowser: AMARadioBrowser
-    private val serviceScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+    private val serviceScopeExceptionHandler = CoroutineExceptionHandler { _, throwable ->
+        Log.e(tag, "Unhandled coroutine exception in PlayerService", throwable)
+    }
+    private val serviceScope = CoroutineScope(Dispatchers.Main + SupervisorJob() + serviceScopeExceptionHandler)
 
     fun launchInServiceScope(block: suspend CoroutineScope.() -> Unit) {
         serviceScope.launch(block = block)
@@ -1131,58 +1134,82 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
     private val coverArtPrefListener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
         if (key == CoverArtLookupService.PREF_COVER_ART_PROVIDER) {
-            val provider = CoverArtProvider.fromPrefValue(
-                prefs.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
-            )
-            handler?.post {
-                if (provider == CoverArtProvider.OFF) {
-                    clearTrackCoverArt()
-                    if (liveInfo.artUrl.isNotEmpty()) {
-                        liveInfo = liveInfo.copy(artUrl = "")
-                        sendBroadCast(PLAYER_SERVICE_META_UPDATE)
-                    }
-                    updateMetadata(forceArtworkRefresh = true)
-                } else {
-                    val station = itsCurrentStation
-                    if (station != null && radioPlayer?.isPlaying() == true &&
-                        (liveInfo.streamArtUrl.isNotBlank() || liveInfo.hasArtistAndTrack() || liveInfo.hasArtistAndAlbum())
-                    ) {
-                        clearTrackCoverArt()
-                        if (liveInfo.artUrl.isNotEmpty()) {
-                            liveInfo = liveInfo.copy(artUrl = "")
-                            sendBroadCast(PLAYER_SERVICE_META_UPDATE)
+            try {
+                val provider = CoverArtProvider.fromPrefValue(
+                    prefs.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
+                )
+                handler?.post {
+                    try {
+                        if (provider == CoverArtProvider.OFF) {
+                            clearTrackCoverArt()
+                            if (liveInfo.artUrl.isNotEmpty()) {
+                                liveInfo = liveInfo.copy(artUrl = "")
+                                sendBroadCast(PLAYER_SERVICE_META_UPDATE)
+                            }
+                            updateMetadata(forceArtworkRefresh = true)
+                        } else {
+                            val station = itsCurrentStation
+                            if (station != null && radioPlayer?.isPlaying() == true &&
+                                (liveInfo.streamArtUrl.isNotBlank() || liveInfo.hasArtistAndTrack() || liveInfo.hasArtistAndAlbum())
+                            ) {
+                                clearTrackCoverArt()
+                                if (liveInfo.artUrl.isNotEmpty()) {
+                                    liveInfo = liveInfo.copy(artUrl = "")
+                                    sendBroadCast(PLAYER_SERVICE_META_UPDATE)
+                                }
+                                fetchTrackCoverArtIfEnabled(station, liveInfo)
+                            }
                         }
-                        fetchTrackCoverArtIfEnabled(station, liveInfo)
+                    } catch (t: Throwable) {
+                        Log.w(CoverArtLookupService.TAG, "[PlayerService] coverArtPrefListener UI update failed", t)
                     }
                 }
+            } catch (t: Throwable) {
+                Log.w(CoverArtLookupService.TAG, "[PlayerService] coverArtPrefListener failed", t)
             }
         }
     }
 
     private fun clearTrackCoverArt() {
-        coverArtJob?.cancel()
+        try {
+            coverArtJob?.cancel()
+        } catch (_: Exception) {}
         coverArtJob = null
         currentCoverArtUrl = null
         currentCoverArtBitmap = null
     }
 
     private fun getActiveArtworkBitmap(): Bitmap? {
-        return if (radioPlayer?.isPlaying() == true || isTransitioning) {
-            currentCoverArtBitmap ?: currentStationBitmap
-        } else {
-            currentStationBitmap
+        return try {
+            val coverBmp = currentCoverArtBitmap?.takeUnless { it.isRecycled }
+            val stationBmp = currentStationBitmap?.takeUnless { it.isRecycled }
+            if (radioPlayer?.isPlaying() == true || isTransitioning) {
+                coverBmp ?: stationBmp
+            } else {
+                stationBmp
+            }
+        } catch (_: Exception) {
+            null
         }
     }
 
     private fun getActiveCoverArtUri(): Uri? {
         if (radioPlayer?.isPlaying() != true && !isTransitioning) return null
-        return currentCoverArtUrl?.takeIf { it.isNotBlank() }?.let { Uri.parse(it) }
+        return try {
+            currentCoverArtUrl?.takeIf { it.isNotBlank() }?.let { Uri.parse(it) }
+        } catch (_: Exception) {
+            null
+        }
     }
 
     private fun fetchTrackCoverArtIfEnabled(station: DataRadioStation, info: StreamLiveInfo) {
-        val provider = CoverArtProvider.fromPrefValue(
-            sharedPref?.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
-        )
+        val provider = try {
+            CoverArtProvider.fromPrefValue(
+                sharedPref?.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
+            )
+        } catch (_: Exception) {
+            CoverArtProvider.OFF
+        }
         if (provider == CoverArtProvider.OFF) return
 
         val streamArtUrl = info.streamArtUrl.trim()
@@ -1204,84 +1231,91 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
         coverArtJob?.cancel()
         coverArtJob = serviceScope.launch {
-            var resolvedArtUrl: String? = null
-            var coverBitmap: Bitmap? = null
-            var bmpElapsedMs = 0L
+            try {
+                var resolvedArtUrl: String? = null
+                var coverBitmap: Bitmap? = null
+                var bmpElapsedMs = 0L
 
-            // Step 1: Direct artwork URL from stream metadata (ICY StreamUrl/StreamArt or HLS artworkUri)
-            if (streamArtUrl.isNotEmpty()) {
-                val bmpStartMs = System.currentTimeMillis()
-                if (Utils.isDebug) {
-                    Log.d(CoverArtLookupService.TAG, "[PlayerService] Step 1 (Stream URL): downloading $streamArtUrl")
+                // Step 1: Direct artwork URL from stream metadata (ICY StreamUrl/StreamArt or HLS artworkUri)
+                if (streamArtUrl.isNotEmpty()) {
+                    val bmpStartMs = System.currentTimeMillis()
+                    if (Utils.isDebug) {
+                        Log.d(CoverArtLookupService.TAG, "[PlayerService] Step 1 (Stream URL): downloading $streamArtUrl")
+                    }
+                    val streamBmp = withContext(Dispatchers.IO) { fetchCoverArtBitmap(streamArtUrl) }
+                    bmpElapsedMs = System.currentTimeMillis() - bmpStartMs
+                    if (streamBmp != null) {
+                        resolvedArtUrl = streamArtUrl
+                        coverBitmap = streamBmp
+                    } else if (Utils.isDebug) {
+                        Log.d(CoverArtLookupService.TAG, "[PlayerService] Step 1 (Stream URL) failed in ${bmpElapsedMs}ms, falling back to metadata lookup")
+                    }
                 }
-                val streamBmp = withContext(Dispatchers.IO) { fetchCoverArtBitmap(streamArtUrl) }
-                bmpElapsedMs = System.currentTimeMillis() - bmpStartMs
-                if (streamBmp != null) {
-                    resolvedArtUrl = streamArtUrl
-                    coverBitmap = streamBmp
-                } else if (Utils.isDebug) {
-                    Log.d(CoverArtLookupService.TAG, "[PlayerService] Step 1 (Stream URL) failed in ${bmpElapsedMs}ms, falling back to metadata lookup")
-                }
-            }
 
-            // Step 2 (Album) -> Step 3 (Artist + Title) via online lookup
-            if (coverBitmap == null && hasLookupMetadata) {
-                val artUrl = app.coverArtLookupService.lookupCoverArtUrl(
-                    provider = provider,
-                    rawArtist = artist,
-                    rawTitle = track,
-                    stationName = stationName,
-                    rawAlbum = album
-                ) ?: return@launch
+                // Step 2 (Album) -> Step 3 (Artist + Title) via online lookup
+                if (coverBitmap == null && hasLookupMetadata) {
+                    val lookupService = app.getCoverArtLookupServiceOrNull() ?: return@launch
+                    val artUrl = lookupService.lookupCoverArtUrl(
+                        provider = provider,
+                        rawArtist = artist,
+                        rawTitle = track,
+                        stationName = stationName,
+                        rawAlbum = album
+                    ) ?: return@launch
+
+                    if (itsCurrentStation?.StationUuid != expectedStationUuid || liveInfo.title != expectedTitle) {
+                        if (Utils.isDebug) {
+                            Log.d(CoverArtLookupService.TAG, "[PlayerService] Discarded stale cover URL for '$expectedTitle' (now '${liveInfo.title}')")
+                        }
+                        return@launch
+                    }
+
+                    val bmpStartMs = System.currentTimeMillis()
+                    if (Utils.isDebug) {
+                        Log.d(CoverArtLookupService.TAG, "[PlayerService] Downloading cover bitmap: $artUrl")
+                    }
+                    val lookedUpBmp = withContext(Dispatchers.IO) { fetchCoverArtBitmap(artUrl) }
+                    bmpElapsedMs = System.currentTimeMillis() - bmpStartMs
+                    if (lookedUpBmp == null) {
+                        if (Utils.isDebug) {
+                            Log.d(CoverArtLookupService.TAG, "[PlayerService] Cover bitmap download FAILED in ${bmpElapsedMs}ms: $artUrl")
+                        }
+                        return@launch
+                    }
+                    resolvedArtUrl = artUrl
+                    coverBitmap = lookedUpBmp
+                }
+
+                val finalArtUrl = resolvedArtUrl ?: return@launch
+                val finalBitmap = coverBitmap?.takeUnless { it.isRecycled } ?: return@launch
 
                 if (itsCurrentStation?.StationUuid != expectedStationUuid || liveInfo.title != expectedTitle) {
                     if (Utils.isDebug) {
-                        Log.d(CoverArtLookupService.TAG, "[PlayerService] Discarded stale cover URL for '$expectedTitle' (now '${liveInfo.title}')")
+                        Log.d(CoverArtLookupService.TAG, "[PlayerService] Discarded stale cover bitmap for '$expectedTitle' (now '${liveInfo.title}')")
                     }
                     return@launch
                 }
 
-                val bmpStartMs = System.currentTimeMillis()
+                val persistedArtUrl = withContext(Dispatchers.IO) {
+                    trackHistoryRepository?.coverStorage?.saveCoverBitmap(finalArtUrl, finalBitmap)
+                } ?: finalArtUrl
+
+                currentCoverArtUrl = finalArtUrl
+                currentCoverArtBitmap = finalBitmap
+                liveInfo = liveInfo.copy(artUrl = persistedArtUrl)
+                trackHistoryRepository?.setTrackArtUrlForMatchingLatest(expectedStationUuid, expectedTitle, persistedArtUrl)
+                sendBroadCast(PLAYER_SERVICE_META_UPDATE)
+                updateMetadata(station, expectedTitle, forceArtworkRefresh = true)
                 if (Utils.isDebug) {
-                    Log.d(CoverArtLookupService.TAG, "[PlayerService] Downloading cover bitmap: $artUrl")
+                    Log.d(
+                        CoverArtLookupService.TAG,
+                        "[PlayerService] Cover applied in ${bmpElapsedMs}ms (${finalBitmap.width}x${finalBitmap.height}) for '$expectedTitle' -> $persistedArtUrl"
+                    )
                 }
-                val lookedUpBmp = withContext(Dispatchers.IO) { fetchCoverArtBitmap(artUrl) }
-                bmpElapsedMs = System.currentTimeMillis() - bmpStartMs
-                if (lookedUpBmp == null) {
-                    if (Utils.isDebug) {
-                        Log.d(CoverArtLookupService.TAG, "[PlayerService] Cover bitmap download FAILED in ${bmpElapsedMs}ms: $artUrl")
-                    }
-                    return@launch
-                }
-                resolvedArtUrl = artUrl
-                coverBitmap = lookedUpBmp
-            }
-
-            val finalArtUrl = resolvedArtUrl ?: return@launch
-            val finalBitmap = coverBitmap ?: return@launch
-
-            if (itsCurrentStation?.StationUuid != expectedStationUuid || liveInfo.title != expectedTitle) {
-                if (Utils.isDebug) {
-                    Log.d(CoverArtLookupService.TAG, "[PlayerService] Discarded stale cover bitmap for '$expectedTitle' (now '${liveInfo.title}')")
-                }
-                return@launch
-            }
-
-            val persistedArtUrl = withContext(Dispatchers.IO) {
-                trackHistoryRepository?.coverStorage?.saveCoverBitmap(finalArtUrl, finalBitmap)
-            } ?: finalArtUrl
-
-            currentCoverArtUrl = finalArtUrl
-            currentCoverArtBitmap = finalBitmap
-            liveInfo = liveInfo.copy(artUrl = persistedArtUrl)
-            trackHistoryRepository?.setTrackArtUrlForMatchingLatest(expectedStationUuid, expectedTitle, persistedArtUrl)
-            sendBroadCast(PLAYER_SERVICE_META_UPDATE)
-            updateMetadata(station, expectedTitle, forceArtworkRefresh = true)
-            if (Utils.isDebug) {
-                Log.d(
-                    CoverArtLookupService.TAG,
-                    "[PlayerService] Cover applied in ${bmpElapsedMs}ms (${finalBitmap.width}x${finalBitmap.height}) for '$expectedTitle' -> $persistedArtUrl"
-                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.w(CoverArtLookupService.TAG, "[PlayerService] Cover art job failed for '$expectedTitle': ${t.message}", t)
             }
         }
     }
@@ -1297,10 +1331,11 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     .build()
                 val cachedResult = imageLoader.execute(cachedRequest)
                 if (cachedResult is SuccessResult) {
-                    return (cachedResult.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
+                    val cachedBmp = (cachedResult.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
                         ?: cachedResult.drawable.toBitmap(512, 512, Bitmap.Config.ARGB_8888)
+                    return cachedBmp.takeUnless { it.isRecycled }
                 } else {
-                    localFile.delete()
+                    try { localFile.delete() } catch (_: Exception) {}
                 }
             }
             val request = ImageRequest.Builder(this)
@@ -1310,14 +1345,17 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 .build()
             val result = imageLoader.execute(request)
             if (result is SuccessResult) {
-                (result.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
+                val bmp = (result.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
                     ?: result.drawable.toBitmap(512, 512, Bitmap.Config.ARGB_8888)
+                bmp.takeUnless { it.isRecycled }
             } else {
                 null
             }
-        } catch (e: Exception) {
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
             if (Utils.isDebug) {
-                Log.d(CoverArtLookupService.TAG, "[PlayerService] fetchCoverArtBitmap exception for $artUrl: ${e.message}")
+                Log.d(CoverArtLookupService.TAG, "[PlayerService] fetchCoverArtBitmap failed for $artUrl: ${t.message}")
             }
             null
         }
@@ -1336,57 +1374,74 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         }
 
         serviceScope.launch {
-            if (stationChanged) {
-                currentStationBitmap = null
-            }
+            try {
+                if (stationChanged) {
+                    currentStationBitmap = null
+                }
 
-            val stationBitmap = currentStationBitmap ?: withContext(Dispatchers.IO) { fetchStationBitmap(station) }
+                val stationBitmap = currentStationBitmap?.takeUnless { it.isRecycled }
+                    ?: withContext(Dispatchers.IO) { fetchStationBitmap(station) }
 
-            if (itsCurrentStation?.StationUuid == stationUuid) {
-                currentStationBitmap = stationBitmap
-                lastPushedLiveTitle = liveTitle
-                lastPushedStationUuid = stationUuid
+                if (itsCurrentStation?.StationUuid == stationUuid) {
+                    currentStationBitmap = stationBitmap
+                    lastPushedLiveTitle = liveTitle
+                    lastPushedStationUuid = stationUuid
 
-                val activeBitmap = getActiveArtworkBitmap() ?: stationBitmap
-                val metadata = Media3Utils.buildMetadata(
-                    station,
-                    liveTitle,
-                    activeBitmap,
-                    coverArtUri = getActiveCoverArtUri()
-                )
+                    val activeBitmap = getActiveArtworkBitmap() ?: stationBitmap
+                    val metadata = Media3Utils.buildMetadata(
+                        station,
+                        liveTitle,
+                        activeBitmap,
+                        coverArtUri = getActiveCoverArtUri()
+                    )
 
-                radioPlayer?.player?.let { player ->
-                    if (radioPlayer?.isLocal == true) {
-                        player.playlistMetadata = metadata
-                        val itemIndex = player.currentMediaItemIndex.coerceAtLeast(0)
-                        if (player.mediaItemCount > itemIndex) {
-                            val currentItem = player.getMediaItemAt(itemIndex)
-                            val updatedItem = currentItem.buildUpon()
-                                .setMediaMetadata(metadata)
-                                .build()
-                            player.replaceMediaItem(itemIndex, updatedItem)
+                    radioPlayer?.player?.let { player ->
+                        if (radioPlayer?.isLocal == true) {
+                            try {
+                                player.playlistMetadata = metadata
+                                val itemIndex = player.currentMediaItemIndex.coerceAtLeast(0)
+                                if (player.mediaItemCount > itemIndex) {
+                                    val currentItem = player.getMediaItemAt(itemIndex)
+                                    val updatedItem = currentItem.buildUpon()
+                                        .setMediaMetadata(metadata)
+                                        .build()
+                                    player.replaceMediaItem(itemIndex, updatedItem)
+                                }
+                            } catch (e: Exception) {
+                                if (Utils.isDebug) {
+                                    Log.w("METADATA_SYNC", "Player metadata update skipped: ${e.message}")
+                                }
+                            }
                         }
                     }
-                }
 
-                mediaSession?.setCustomLayout(listOf())
-                val notifPlayState = when {
-                    radioPlayer?.playState == PlayState.PrePlaying -> PlayState.PrePlaying
-                    radioPlayer?.isPlaying() == true -> PlayState.Playing
-                    else -> PlayState.Paused
-                }
-                updateNotification(notifPlayState, force = forceArtworkRefresh)
+                    try { mediaSession?.setCustomLayout(listOf()) } catch (_: Exception) {}
+                    val notifPlayState = when {
+                        radioPlayer?.playState == PlayState.PrePlaying -> PlayState.PrePlaying
+                        radioPlayer?.isPlaying() == true -> PlayState.Playing
+                        else -> PlayState.Paused
+                    }
+                    updateNotification(notifPlayState, force = forceArtworkRefresh)
 
-                if (Utils.isDebug) {
-                    Log.d("METADATA_SYNC", "Metadata synced. Station: ${station.Name}, Title: $liveTitle, CoverArt: ${currentCoverArtUrl != null}")
+                    if (Utils.isDebug) {
+                        Log.d("METADATA_SYNC", "Metadata synced. Station: ${station.Name}, Title: $liveTitle, CoverArt: ${currentCoverArtUrl != null}")
+                    }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.w("METADATA_SYNC", "updateMetadata failed: ${t.message}", t)
             }
         }
     }
 
-    private suspend fun fetchStationBitmap(station: DataRadioStation): Bitmap {
-        val iconDir = File(filesDir, "station_icons").apply { if (!exists()) mkdirs() }
-        val iconFile = File(iconDir, "${station.StationUuid}.jpg")
+    private suspend fun fetchStationBitmap(station: DataRadioStation): Bitmap? {
+        val iconFile = try {
+            val iconDir = File(filesDir, "station_icons").apply { if (!exists()) mkdirs() }
+            File(iconDir, "${station.StationUuid}.jpg")
+        } catch (_: Throwable) {
+            null
+        }
 
         // 1. CHECK: If IconUrl is a local file, prioritize it
         if (station.IconUrl.startsWith("file:/")) {
@@ -1403,14 +1458,17 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     val result = imageLoader.execute(request)
                     if (result is SuccessResult) {
                         val bitmap = (result.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
+                            ?.takeUnless { it.isRecycled }
                         if (bitmap != null) return bitmap
                     }
                 }
-            } catch (_: Exception) {}
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Throwable) {}
         }
 
         // 2. STRIKT: Im UUID-basierten Cache nachsehen (den die Liste befüllt)
-        if (iconFile.exists()) {
+        if (iconFile != null && iconFile.exists()) {
             try {
                 val request = ImageRequest.Builder(this)
                     .data(iconFile)
@@ -1420,9 +1478,12 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 val result = imageLoader.execute(request)
                 if (result is SuccessResult) {
                     val bitmap = (result.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
+                        ?.takeUnless { it.isRecycled }
                     if (bitmap != null) return bitmap
                 }
-            } catch (_: Exception) {}
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Throwable) {}
         }
 
         // 3. STRIKT: Über URL laden (falls vorhanden)
@@ -1436,31 +1497,44 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 val result = imageLoader.execute(request)
                 if (result is SuccessResult) {
                     val bitmap = result.drawable.toBitmap(320, 320, Bitmap.Config.ARGB_8888)
-                    saveBitmapToFile(bitmap, iconFile)
-                    return bitmap
+                    if (!bitmap.isRecycled) {
+                        if (iconFile != null) saveBitmapToFile(bitmap, iconFile)
+                        return bitmap
+                    }
                 }
-            } catch (_: Exception) {}
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Throwable) {}
         }
 
         // 4. FALLBACK: Platzhalter generieren und speichern (Wichtig für Android Auto/Notifications)
-        val placeholder = StationPlaceholderUtils.createPlaceholderBitmap(station.Name, station.StationUuid)
-        saveBitmapToFile(placeholder, iconFile)
-        return placeholder
+        return try {
+            val placeholder = StationPlaceholderUtils.createPlaceholderBitmap(station.Name, station.StationUuid)
+            if (iconFile != null) saveBitmapToFile(placeholder, iconFile)
+            placeholder
+        } catch (t: Throwable) {
+            if (Utils.isDebug) Log.w(tag, "Placeholder bitmap creation failed", t)
+            null
+        }
     }
 
     private fun saveBitmapToFile(bitmap: Bitmap, file: File) {
+        if (bitmap.isRecycled) return
+        var whiteBitmap: Bitmap? = null
         try {
-            val whiteBitmap = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
+            whiteBitmap = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
             val canvas = android.graphics.Canvas(whiteBitmap)
             canvas.drawColor(android.graphics.Color.WHITE)
             canvas.drawBitmap(bitmap, 0f, 0f, null)
             FileOutputStream(file).use { out ->
                 whiteBitmap.compress(Bitmap.CompressFormat.JPEG, 90, out)
             }
-        } catch (e: Exception) {
+        } catch (t: Throwable) {
             if (Utils.isDebug) {
-                Log.e(tag, "Save bitmap failed", e)
+                Log.e(tag, "Save bitmap failed", t)
             }
+        } finally {
+            try { whiteBitmap?.recycle() } catch (_: Exception) {}
         }
     }
 
@@ -1880,47 +1954,59 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         sendBroadCast(PLAYER_SERVICE_META_UPDATE)
     }
     override fun foundLiveStreamInfo(liveInfo: StreamLiveInfo) {
-        val oldTitle = this.liveInfo.title
-        val existingArtUrl = this.liveInfo.artUrl.ifEmpty { currentCoverArtUrl.orEmpty() }
-        this.liveInfo = if (oldTitle == liveInfo.title && liveInfo.artUrl.isEmpty() && existingArtUrl.isNotEmpty()) {
-            liveInfo.copy(artUrl = existingArtUrl)
-        } else {
-            liveInfo
-        }
-        
-        if (oldTitle != this.liveInfo.title) {
-            if (Utils.isDebug) {
-                Log.d(tag, "New metadata received: ${liveInfo.title}")
+        try {
+            val oldTitle = this.liveInfo.title
+            val existingArtUrl = this.liveInfo.artUrl.ifEmpty { currentCoverArtUrl.orEmpty() }
+            this.liveInfo = if (oldTitle == liveInfo.title && liveInfo.artUrl.isEmpty() && existingArtUrl.isNotEmpty()) {
+                liveInfo.copy(artUrl = existingArtUrl)
+            } else {
+                liveInfo
             }
-            clearTrackCoverArt()
-            sendBroadCast(PLAYER_SERVICE_META_UPDATE)
-            updateMetadata() 
-            
-            val currentTime = Calendar.getInstance().time
-            trackHistoryRepository?.getLastInsertedHistoryItem { entry, dao ->
-                if ((entry != null) && (entry.title == this.liveInfo.title)) {
-                    entry.endTime = Date(0)
-                    dao.update(entry)
-                } else {
-                    dao.setCurrentPlayingTrackEndTime(currentTime)
-                    val newEntry = TrackHistoryEntry().apply {
-                        stationUuid = itsCurrentStation?.StationUuid ?: ""
-                        stationName = itsCurrentStation?.Name ?: ""
-                        artist = this@PlayerService.liveInfo.artist
-                        title = this@PlayerService.liveInfo.title
-                        track = this@PlayerService.liveInfo.track
-                        stationIconUrl = itsCurrentStation?.IconUrl ?: ""
-                        startTime = currentTime
-                        endTime = Date(0)
-                    }
-                    trackHistoryRepository?.insert(newEntry)
+
+            if (oldTitle != this.liveInfo.title) {
+                if (Utils.isDebug) {
+                    Log.d(tag, "New metadata received: ${liveInfo.title}")
                 }
+                clearTrackCoverArt()
+                sendBroadCast(PLAYER_SERVICE_META_UPDATE)
+                updateMetadata()
+
+                val currentTime = Calendar.getInstance().time
+                val capturedLiveInfo = this.liveInfo
+                val capturedStation = itsCurrentStation
+                trackHistoryRepository?.getLastInsertedHistoryItem { entry, dao ->
+                    try {
+                        if ((entry != null) && (entry.title == capturedLiveInfo.title)) {
+                            entry.endTime = Date(0)
+                            dao.update(entry)
+                        } else {
+                            dao.setCurrentPlayingTrackEndTime(currentTime)
+                            val newEntry = TrackHistoryEntry().apply {
+                                stationUuid = capturedStation?.StationUuid ?: ""
+                                stationName = capturedStation?.Name ?: ""
+                                artist = capturedLiveInfo.artist
+                                title = capturedLiveInfo.title
+                                track = capturedLiveInfo.track
+                                stationIconUrl = capturedStation?.IconUrl ?: ""
+                                startTime = currentTime
+                                endTime = Date(0)
+                            }
+                            trackHistoryRepository?.insert(newEntry)
+                        }
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to update track history for live metadata", t)
+                    }
+                }
+                capturedStation?.let { station ->
+                    fetchTrackCoverArtIfEnabled(station, capturedLiveInfo)
+                }
+                // Widget Update bei Track-Wechsel
+                try {
+                    WidgetUpdateHelper.updateAllWidgets(this, capturedStation, radioPlayer?.isPlaying() ?: false, getCurrentTrackInfo())
+                } catch (_: Exception) {}
             }
-            itsCurrentStation?.let { station ->
-                fetchTrackCoverArtIfEnabled(station, this.liveInfo)
-            }
-            // Widget Update bei Track-Wechsel
-            WidgetUpdateHelper.updateAllWidgets(this, itsCurrentStation, radioPlayer?.isPlaying() ?: false, getCurrentTrackInfo())
+        } catch (t: Throwable) {
+            Log.w(tag, "foundLiveStreamInfo failed", t)
         }
     }
 

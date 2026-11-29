@@ -233,24 +233,38 @@ fun FullPlayer(
     val coroutineScope = rememberCoroutineScope()
     val safeSelectedIndex = pagerState.currentPage.coerceIn(0, 1)
 
-    val sharedPrefs = remember(context) { PreferenceManager.getDefaultSharedPreferences(context) }
+    val sharedPrefs = remember(context) {
+        try {
+            PreferenceManager.getDefaultSharedPreferences(context)
+        } catch (_: Exception) {
+            null
+        }
+    }
     var coverArtProvider by remember(sharedPrefs) {
         mutableStateOf(
-            CoverArtProvider.fromPrefValue(
-                sharedPrefs.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
-            )
+            try {
+                CoverArtProvider.fromPrefValue(
+                    sharedPrefs?.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
+                )
+            } catch (_: Exception) {
+                CoverArtProvider.OFF
+            }
         )
     }
     DisposableEffect(sharedPrefs) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
             if (key == CoverArtLookupService.PREF_COVER_ART_PROVIDER) {
-                coverArtProvider = CoverArtProvider.fromPrefValue(
-                    prefs.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
-                )
+                try {
+                    coverArtProvider = CoverArtProvider.fromPrefValue(
+                        prefs.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
+                    )
+                } catch (_: Exception) {}
             }
         }
-        sharedPrefs.registerOnSharedPreferenceChangeListener(listener)
-        onDispose { sharedPrefs.unregisterOnSharedPreferenceChangeListener(listener) }
+        try { sharedPrefs?.registerOnSharedPreferenceChangeListener(listener) } catch (_: Exception) {}
+        onDispose {
+            try { sharedPrefs?.unregisterOnSharedPreferenceChangeListener(listener) } catch (_: Exception) {}
+        }
     }
 
     Column(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceVariant)) {

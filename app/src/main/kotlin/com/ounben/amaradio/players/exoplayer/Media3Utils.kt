@@ -49,9 +49,18 @@ object Media3Utils {
             .setIsBrowsable(false)
             .setIsPlayable(true)
             
-        val artworkUri = coverArtUri ?: StationIconProvider.getIconUri(station.StationUuid, station.Name, station.IconUrl)
+        val artworkUri = coverArtUri ?: try {
+            StationIconProvider.getIconUri(station.StationUuid, station.Name, station.IconUrl)
+        } catch (_: Exception) {
+            null
+        }
+        val safeBitmap = try {
+            bitmap?.takeUnless { it.isRecycled }
+        } catch (_: Exception) {
+            null
+        }
         
-        if (bitmap == null) {
+        if (safeBitmap == null && artworkUri != null) {
             builder.setArtworkUri(artworkUri)
         }
 
@@ -66,18 +75,25 @@ object Media3Utils {
                 putString(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_GROUP_TITLE, groupTitle)
             }
             
-            if (bitmap == null) {
+            if (safeBitmap == null && artworkUri != null) {
                 putString("android.media.metadata.DISPLAY_ICON_URI", artworkUri.toString())
             }
         }
         
-        if (bitmap != null) {
+        if (safeBitmap != null) {
             try {
                 val byteStream = ByteArrayOutputStream()
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 70, byteStream)
+                safeBitmap.compress(Bitmap.CompressFormat.JPEG, 70, byteStream)
                 builder.setArtworkData(byteStream.toByteArray(), MediaMetadata.PICTURE_TYPE_FRONT_COVER)
-                extras.putParcelable("android.media.metadata.DISPLAY_ICON", bitmap)
-            } catch (e: Exception) { /* ignore */ }
+                if (!safeBitmap.isRecycled) {
+                    extras.putParcelable("android.media.metadata.DISPLAY_ICON", safeBitmap)
+                }
+            } catch (_: Throwable) {
+                if (artworkUri != null) {
+                    builder.setArtworkUri(artworkUri)
+                    extras.putString("android.media.metadata.DISPLAY_ICON_URI", artworkUri.toString())
+                }
+            }
         }
         
         builder.setExtras(extras)

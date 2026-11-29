@@ -66,16 +66,30 @@ fun CoverArtSettingsDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-    val sharedPrefs = remember(context) { PreferenceManager.getDefaultSharedPreferences(context) }
+    val sharedPrefs = remember(context) {
+        try {
+            PreferenceManager.getDefaultSharedPreferences(context)
+        } catch (_: Exception) {
+            null
+        }
+    }
 
-    fun readCurrentProvider(): CoverArtProvider = CoverArtProvider.fromPrefValue(
-        sharedPrefs.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
-    )
+    fun readCurrentProvider(): CoverArtProvider = try {
+        CoverArtProvider.fromPrefValue(
+            sharedPrefs?.getString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, CoverArtProvider.OFF.prefValue)
+        )
+    } catch (_: Exception) {
+        CoverArtProvider.OFF
+    }
 
     fun readLastActiveProvider(): CoverArtProvider {
-        val saved = CoverArtProvider.fromPrefValue(
-            sharedPrefs.getString(PREF_LAST_ACTIVE_COVER_ART_PROVIDER, CoverArtProvider.AUTO.prefValue)
-        )
+        val saved = try {
+            CoverArtProvider.fromPrefValue(
+                sharedPrefs?.getString(PREF_LAST_ACTIVE_COVER_ART_PROVIDER, CoverArtProvider.AUTO.prefValue)
+            )
+        } catch (_: Exception) {
+            CoverArtProvider.AUTO
+        }
         return if (saved == CoverArtProvider.OFF) CoverArtProvider.AUTO else saved
     }
 
@@ -88,15 +102,19 @@ fun CoverArtSettingsDialog(
     DisposableEffect(sharedPrefs) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (key == CoverArtLookupService.PREF_COVER_ART_PROVIDER) {
-                val updated = readCurrentProvider()
-                currentProvider = updated
-                if (updated != CoverArtProvider.OFF) {
-                    lastActiveProvider = updated
-                }
+                try {
+                    val updated = readCurrentProvider()
+                    currentProvider = updated
+                    if (updated != CoverArtProvider.OFF) {
+                        lastActiveProvider = updated
+                    }
+                } catch (_: Exception) {}
             }
         }
-        sharedPrefs.registerOnSharedPreferenceChangeListener(listener)
-        onDispose { sharedPrefs.unregisterOnSharedPreferenceChangeListener(listener) }
+        try { sharedPrefs?.registerOnSharedPreferenceChangeListener(listener) } catch (_: Exception) {}
+        onDispose {
+            try { sharedPrefs?.unregisterOnSharedPreferenceChangeListener(listener) } catch (_: Exception) {}
+        }
     }
 
     val isEnabled = currentProvider != CoverArtProvider.OFF
@@ -107,12 +125,14 @@ fun CoverArtSettingsDialog(
         if (provider != CoverArtProvider.OFF) {
             lastActiveProvider = provider
         }
-        sharedPrefs.edit {
-            putString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, provider.prefValue)
-            if (provider != CoverArtProvider.OFF) {
-                putString(PREF_LAST_ACTIVE_COVER_ART_PROVIDER, provider.prefValue)
+        try {
+            sharedPrefs?.edit {
+                putString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, provider.prefValue)
+                if (provider != CoverArtProvider.OFF) {
+                    putString(PREF_LAST_ACTIVE_COVER_ART_PROVIDER, provider.prefValue)
+                }
             }
-        }
+        } catch (_: Exception) {}
     }
 
     val providerOptions = listOf(

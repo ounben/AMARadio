@@ -1,6 +1,7 @@
 package com.ounben.amaradio.history
 
 import android.app.Application
+import android.util.Log
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
@@ -34,48 +35,69 @@ class TrackHistoryRepository(application: Application) {
         ).flow
 
         queryExecutor.execute {
-            dao.truncateHistory(TrackHistoryEntry.MAX_HISTORY_ITEMS_IN_TABLE)
-            coverStorage.pruneUnused(dao.getAllArtUrls())
+            try {
+                dao.truncateHistory(TrackHistoryEntry.MAX_HISTORY_ITEMS_IN_TABLE)
+                coverStorage.pruneUnused(dao.getAllArtUrls())
+            } catch (t: Throwable) {
+                Log.w(TAG, "Initial track history prune failed", t)
+            }
         }
     }
 
     fun insert(historyEntry: TrackHistoryEntry) {
         queryExecutor.execute {
-            dao.insert(historyEntry)
-            if (insertsToTruncateLeft == 0) {
-                insertsToTruncateLeft = TRUNCATE_FREQUENCY
-                dao.truncateHistory(TrackHistoryEntry.MAX_HISTORY_ITEMS_IN_TABLE)
-                coverStorage.pruneUnused(dao.getAllArtUrls())
-            } else {
-                insertsToTruncateLeft--
+            try {
+                dao.insert(historyEntry)
+                if (insertsToTruncateLeft == 0) {
+                    insertsToTruncateLeft = TRUNCATE_FREQUENCY
+                    dao.truncateHistory(TrackHistoryEntry.MAX_HISTORY_ITEMS_IN_TABLE)
+                    coverStorage.pruneUnused(dao.getAllArtUrls())
+                } else {
+                    insertsToTruncateLeft--
+                }
+            } catch (t: Throwable) {
+                Log.w(TAG, "Track history insert/prune failed", t)
             }
         }
     }
 
     fun getLastInsertedHistoryItem(callback: GetItemCallback) {
         queryExecutor.execute {
-            val item = dao.getLastInsertedHistoryItem()
-            callback.onItemFetched(item, dao)
+            try {
+                val item = dao.getLastInsertedHistoryItem()
+                callback.onItemFetched(item, dao)
+            } catch (t: Throwable) {
+                Log.w(TAG, "Track history fetch last item failed", t)
+            }
         }
     }
 
     fun setTrackArtUrlForMatchingLatest(stationUuid: String, title: String, artUrl: String) {
         queryExecutor.execute {
-            val latest = dao.getLastInsertedHistoryItem()
-            if (latest != null && latest.stationUuid == stationUuid && latest.title == title) {
-                dao.setTrackArtUrl(latest.uid, artUrl)
+            try {
+                val latest = dao.getLastInsertedHistoryItem()
+                if (latest != null && latest.stationUuid == stationUuid && latest.title == title) {
+                    dao.setTrackArtUrl(latest.uid, artUrl)
+                }
+            } catch (t: Throwable) {
+                Log.w(TAG, "Track history artUrl update failed", t)
             }
         }
     }
 
     fun deleteHistory() {
         queryExecutor.execute {
-            dao.deleteHistory()
-            coverStorage.clearAll()
+            try {
+                dao.deleteHistory()
+                coverStorage.clearAll()
+            } catch (t: Throwable) {
+                Log.w(TAG, "Track history delete/clear covers failed", t)
+            }
         }
     }
 
     companion object {
+        private const val TAG = "TrackHistoryRepository"
         private const val HISTORY_PAGE_SIZE = 15
         private const val TRUNCATE_FREQUENCY = 20
     }

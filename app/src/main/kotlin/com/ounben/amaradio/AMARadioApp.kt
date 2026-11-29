@@ -62,6 +62,18 @@ class AMARadioApp : Application(), ImageLoaderFactory, WorkConfiguration.Provide
     lateinit var coverArtLookupService: CoverArtLookupService
         private set
 
+    fun getCoverArtLookupServiceOrNull(): CoverArtLookupService? {
+        if (::coverArtLookupService.isInitialized) return coverArtLookupService
+        return try {
+            val created = CoverArtLookupService.create(this, newHttpClient().build())
+            coverArtLookupService = created
+            created
+        } catch (t: Throwable) {
+            Log.w("APP", "Failed to lazily initialize CoverArtLookupService", t)
+            null
+        }
+    }
+
     lateinit var audioDispatcher: kotlinx.coroutines.CoroutineDispatcher
         private set
     

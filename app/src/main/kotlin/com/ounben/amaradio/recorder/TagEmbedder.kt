@@ -14,11 +14,11 @@ import java.io.File
 object TagEmbedder {
 
     fun createId3v2CoverArtTag(context: Context, stationUuid: String, stationName: String): ByteArray? {
-        val jpegBytes = getStationJpegBytes(context, stationUuid, stationName) ?: return null
         return try {
+            val jpegBytes = getStationJpegBytes(context, stationUuid, stationName) ?: return null
             createId3v2Tag(jpegBytes, stationName)
-        } catch (e: Exception) {
-            Log.e("TagEmbedder", "Error creating ID3 tag", e)
+        } catch (t: Throwable) {
+            Log.e("TagEmbedder", "Error creating ID3 tag", t)
             null
         }
     }
@@ -33,31 +33,32 @@ object TagEmbedder {
                     (bytes[i] == 'I'.code.toByte() && bytes[i + 1] == 'n'.code.toByte() && bytes[i + 2] == 'f'.code.toByte() && bytes[i + 3] == 'o'.code.toByte())
                 ) {
                     val raf = java.io.RandomAccessFile(mp3File, "rw")
-                    raf.seek(i.toLong())
-                    raf.write(byteArrayOf(0, 0, 0, 0))
-                    raf.close()
+                    raf.use {
+                        it.seek(i.toLong())
+                        it.write(byteArrayOf(0, 0, 0, 0))
+                    }
                     Log.i("TagEmbedder", "Sanitized Xing/Info header in MP3 file at offset $i")
                     break
                 }
             }
-        } catch (e: Exception) {
-            Log.e("TagEmbedder", "Error sanitizing MP3 file header", e)
+        } catch (t: Throwable) {
+            Log.e("TagEmbedder", "Error sanitizing MP3 file header", t)
         }
     }
 
     fun embedM4aCoverArt(m4aFile: File, context: Context, stationUuid: String, stationName: String): Boolean {
-        if (!m4aFile.exists() || m4aFile.length() > 64L * 1024L * 1024L) {
-            // Skip in-memory rewrite for very large files to avoid OOM
-            return false
-        }
-        val jpegBytes = getStationJpegBytes(context, stationUuid, stationName) ?: return false
         return try {
+            if (!m4aFile.exists() || m4aFile.length() > 64L * 1024L * 1024L) {
+                // Skip in-memory rewrite for very large files to avoid OOM
+                return false
+            }
+            val jpegBytes = getStationJpegBytes(context, stationUuid, stationName) ?: return false
             val fileBytes = m4aFile.readBytes()
             val updatedBytes = embedM4aMetadataBytes(fileBytes, jpegBytes, stationName) ?: return false
             m4aFile.writeBytes(updatedBytes)
             true
-        } catch (e: Exception) {
-            Log.e("TagEmbedder", "Error embedding M4A cover art & album metadata", e)
+        } catch (t: Throwable) {
+            Log.e("TagEmbedder", "Error embedding M4A cover art & album metadata", t)
             false
         }
     }
@@ -331,25 +332,26 @@ object TagEmbedder {
     }
 
     private fun getStationJpegBytes(context: Context, stationUuid: String, stationName: String): ByteArray? {
-        val iconDir = File(context.filesDir, "station_icons")
-        val iconFile = File(iconDir, "$stationUuid.jpg")
-
-        if (iconFile.exists()) {
-            return try {
-                iconFile.readBytes()
-            } catch (e: Exception) {
-                Log.w("TagEmbedder", "Failed to read icon bytes for $stationUuid", e)
-                null
-            }
-        }
-
         return try {
+            val iconDir = File(context.filesDir, "station_icons")
+            val iconFile = File(iconDir, "$stationUuid.jpg")
+
+            if (iconFile.exists()) {
+                return try {
+                    iconFile.readBytes()
+                } catch (t: Throwable) {
+                    Log.w("TagEmbedder", "Failed to read icon bytes for $stationUuid", t)
+                    null
+                }
+            }
+
             val bitmap = StationPlaceholderUtils.createPlaceholderBitmap(stationName, stationUuid)
+            if (bitmap.isRecycled) return null
             val baos = ByteArrayOutputStream()
             bitmap.compress(Bitmap.CompressFormat.JPEG, 90, baos)
             baos.toByteArray()
-        } catch (e: Exception) {
-            Log.w("TagEmbedder", "Failed to create placeholder bitmap for $stationUuid", e)
+        } catch (t: Throwable) {
+            Log.w("TagEmbedder", "Failed to create placeholder bitmap for $stationUuid", t)
             null
         }
     }
