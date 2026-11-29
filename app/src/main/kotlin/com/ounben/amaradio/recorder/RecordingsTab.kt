@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Environment
 import android.provider.DocumentsContract
 import android.text.format.Formatter
+import android.util.Log
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
@@ -51,12 +52,15 @@ import com.ounben.amaradio.ui.SolidRedError
 import com.ounben.amaradio.ui.StationIcon
 import com.ounben.amaradio.ui.listItemCollectionInfo
 import com.ounben.amaradio.ui.verticalScrollbar
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+
+private const val TAG = "RecordingsTab"
 
 @Composable
 fun RecordingsTab() {
@@ -83,13 +87,25 @@ fun RecordingsTab() {
 
     // Auto-reconcile database with physical storage (cleans up externally deleted files)
     LaunchedEffect(allRecordings) {
-        withContext(Dispatchers.IO) {
-            allRecordings.forEach { record ->
-                if (!isRecordingFileExists(context, record.fileUri)) {
-                    android.util.Log.d("RecordingsTab", "Cleaning up externally deleted recording: ${record.fileUri}")
-                    db.recordDao().deleteRecord(record.id)
+        try {
+            withContext(Dispatchers.IO) {
+                allRecordings.forEach { record ->
+                    try {
+                        if (!isRecordingFileExists(context, record.fileUri)) {
+                            Log.d(TAG, "Cleaning up externally deleted recording: ${record.fileUri}")
+                            db.recordDao().deleteRecord(record.id)
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "Failed reconciling recording id=${record.id}: ${t.message}", t)
+                    }
                 }
             }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.w(TAG, "Auto-reconcile recordings failed", t)
         }
     }
 
@@ -204,10 +220,17 @@ fun RecordingsTab() {
                     onClick = {
                         coroutineScope.launch(Dispatchers.IO) {
                             try {
-                                context.contentResolver.delete(Uri.parse(record.fileUri), null, null)
-                            } catch (_: Exception) {}
-                            db.recordDao().deleteRecord(record.id)
-                            withContext(Dispatchers.Main) { recordingToDelete = null }
+                                try {
+                                    context.contentResolver.delete(Uri.parse(record.fileUri), null, null)
+                                } catch (t: Throwable) {
+                                    Log.w(TAG, "Failed to delete recording file ${record.fileUri}", t)
+                                }
+                                db.recordDao().deleteRecord(record.id)
+                            } catch (t: Throwable) {
+                                Log.e(TAG, "Failed to delete recording DB entry id=${record.id}", t)
+                            } finally {
+                                withContext(Dispatchers.Main) { recordingToDelete = null }
+                            }
                         }
                     },
                     colors = ButtonDefaults.textButtonColors(contentColor = SolidRedError)
@@ -542,24 +565,28 @@ fun RecordingFilterHeader(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        val selected = datePickerState.selectedDateMillis
-                        if (selected != null) {
-                            val localDate = java.time.Instant.ofEpochMilli(selected)
-                                .atZone(java.time.ZoneOffset.UTC)
-                                .toLocalDate()
-                            val startOfDayMs = localDate.atStartOfDay(java.time.ZoneId.systemDefault())
-                                .toInstant().toEpochMilli()
-                            val endOfDayMs = localDate.atTime(java.time.LocalTime.MAX)
-                                .atZone(java.time.ZoneId.systemDefault())
-                                .toInstant().toEpochMilli()
+                        try {
+                            val selected = datePickerState.selectedDateMillis
+                            if (selected != null) {
+                                val localDate = java.time.Instant.ofEpochMilli(selected)
+                                    .atZone(java.time.ZoneOffset.UTC)
+                                    .toLocalDate()
+                                val startOfDayMs = localDate.atStartOfDay(java.time.ZoneId.systemDefault())
+                                    .toInstant().toEpochMilli()
+                                val endOfDayMs = localDate.atTime(java.time.LocalTime.MAX)
+                                    .atZone(java.time.ZoneId.systemDefault())
+                                    .toInstant().toEpochMilli()
 
-                            if (isStart) {
-                                val newEnd = if (endDateMs > 0L && endDateMs < startOfDayMs) endOfDayMs else endDateMs
-                                onDateRangeSelected(startOfDayMs, newEnd)
-                            } else {
-                                val newStart = if (startDateMs > 0L && startDateMs > endOfDayMs) startOfDayMs else startDateMs
-                                onDateRangeSelected(newStart, endOfDayMs)
+                                if (isStart) {
+                                    val newEnd = if (endDateMs > 0L && endDateMs < startOfDayMs) endOfDayMs else endDateMs
+                                    onDateRangeSelected(startOfDayMs, newEnd)
+                                } else {
+                                    val newStart = if (startDateMs > 0L && startDateMs > endOfDayMs) startOfDayMs else startDateMs
+                                    onDateRangeSelected(newStart, endOfDayMs)
+                                }
                             }
+                        } catch (t: Throwable) {
+                            Log.w(TAG, "Failed applying selected recording filter date", t)
                         }
                         activeDatePicker = null
                     },
@@ -812,8 +839,11 @@ private fun openRecordingFile(context: Context, fileUriStr: String) {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         context.startActivity(intent)
-    } catch (_: Exception) {
-        Toast.makeText(context, context.getString(R.string.error_cannot_open_file), Toast.LENGTH_SHORT).show()
+    } catch (t: Throwable) {
+        Log.w(TAG, "Failed to open recording externally ($fileUriStr): ${t.message}")
+        try {
+            Toast.makeText(context, context.getString(R.string.error_cannot_open_file), Toast.LENGTH_SHORT).show()
+        } catch (_: Exception) {}
     }
 }
 
@@ -833,7 +863,9 @@ private fun openRecordingFolder(context: Context, record: RecordEntity) {
         }
         context.startActivity(intent)
         return
-    } catch (_: Exception) {}
+    } catch (e: Exception) {
+        Log.d(TAG, "Primary folder intent failed: ${e.message}")
+    }
 
     // 2. Fallback: System Documents Provider (vnd.android.document/directory)
     try {
@@ -843,7 +875,9 @@ private fun openRecordingFolder(context: Context, record: RecordEntity) {
         }
         context.startActivity(intent)
         return
-    } catch (_: Exception) {}
+    } catch (e: Exception) {
+        Log.d(TAG, "Documents provider folder intent failed: ${e.message}")
+    }
 
     // 3. Fallback: OEM File Manager Intent (resource/folder)
     try {
@@ -853,9 +887,13 @@ private fun openRecordingFolder(context: Context, record: RecordEntity) {
         }
         context.startActivity(intent)
         return
-    } catch (_: Exception) {}
+    } catch (e: Exception) {
+        Log.w(TAG, "All folder intents failed for $folderPath: ${e.message}")
+    }
 
-    Toast.makeText(context, context.getString(R.string.error_no_file_manager), Toast.LENGTH_SHORT).show()
+    try {
+        Toast.makeText(context, context.getString(R.string.error_no_file_manager), Toast.LENGTH_SHORT).show()
+    } catch (_: Exception) {}
 }
 
 private fun shareRecordingFile(context: Context, record: RecordEntity) {
@@ -870,8 +908,11 @@ private fun shareRecordingFile(context: Context, record: RecordEntity) {
         }
         val chooser = Intent.createChooser(shareIntent, context.getString(R.string.action_station_share))
         context.startActivity(chooser)
-    } catch (_: Exception) {
-        Toast.makeText(context, context.getString(R.string.error_sharing), Toast.LENGTH_SHORT).show()
+    } catch (t: Throwable) {
+        Log.w(TAG, "Failed to share recording (${record.fileUri}): ${t.message}", t)
+        try {
+            Toast.makeText(context, context.getString(R.string.error_sharing), Toast.LENGTH_SHORT).show()
+        } catch (_: Exception) {}
     }
 }
 
@@ -886,12 +927,9 @@ private fun formatDuration(ms: Long): String {
 private fun isRecordingFileExists(context: Context, fileUriStr: String): Boolean {
     return try {
         val uri = Uri.parse(fileUriStr)
-        val pfd = context.contentResolver.openFileDescriptor(uri, "r")
-        if (pfd != null) {
-            pfd.close()
-            true
-        } else false
-    } catch (_: Exception) {
+        context.contentResolver.openFileDescriptor(uri, "r")?.use { true } ?: false
+    } catch (e: Exception) {
+        Log.d(TAG, "Recording file check returned false for $fileUriStr: ${e.message}")
         false
     }
 }

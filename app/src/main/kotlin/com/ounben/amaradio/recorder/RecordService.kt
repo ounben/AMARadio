@@ -10,12 +10,17 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.ounben.amaradio.ActivityMain
 import com.ounben.amaradio.R
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
@@ -25,53 +30,76 @@ import kotlinx.coroutines.launch
  */
 class RecordService : Service() {
 
+    private val scopeExceptionHandler = CoroutineExceptionHandler { _, throwable ->
+        Log.e(TAG, "Unhandled coroutine exception in RecordService", throwable)
+    }
+    private val serviceScope = CoroutineScope(Dispatchers.Main + SupervisorJob() + scopeExceptionHandler)
     private var updateJob: Job? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val action = intent?.action
-        if (action == ACTION_STOP) {
-            RecordManager.getInstance(applicationContext).stopRecording()
-            stopSelf()
-            return START_NOT_STICKY
+        return try {
+            val action = intent?.action
+            if (action == ACTION_STOP) {
+                try {
+                    RecordManager.getInstance(applicationContext).stopRecording()
+                } catch (t: Throwable) {
+                    Log.e(TAG, "Failed to stop recording from notification action", t)
+                }
+                stopSelf()
+                return START_NOT_STICKY
+            }
+
+            val stationName = intent?.getStringExtra(EXTRA_STATION_NAME) ?: "Radio"
+            createNotificationChannel()
+
+            val notification = buildNotification(stationName, "00:00", "0 KB")
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+            } else {
+                startForeground(NOTIFICATION_ID, notification)
+            }
+
+            startNotificationUpdates(stationName)
+            START_STICKY
+        } catch (t: Throwable) {
+            Log.e(TAG, "onStartCommand failed (e.g. foreground service start restricted)", t)
+            try { stopSelf() } catch (_: Exception) {}
+            START_NOT_STICKY
         }
-
-        val stationName = intent?.getStringExtra(EXTRA_STATION_NAME) ?: "Radio"
-        createNotificationChannel()
-
-        val notification = buildNotification(stationName, "00:00", "0 KB")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
-        } else {
-            startForeground(NOTIFICATION_ID, notification)
-        }
-
-        startNotificationUpdates(stationName)
-
-        return START_STICKY
     }
 
     private fun startNotificationUpdates(stationName: String) {
         updateJob?.cancel()
-        updateJob = CoroutineScope(Dispatchers.Main).launch {
-            var lastNotificationTime = 0L
-            RecordManager.getInstance(applicationContext).recordingState.collectLatest { state ->
-                if (!state.isRecording) {
-                    stopSelf()
-                    return@collectLatest
-                }
+        updateJob = serviceScope.launch {
+            try {
+                var lastNotificationTime = 0L
+                RecordManager.getInstance(applicationContext).recordingState.collectLatest { state ->
+                    if (!state.isRecording) {
+                        try { stopSelf() } catch (e: Exception) { Log.w(TAG, "stopSelf failed", e) }
+                        return@collectLatest
+                    }
 
-                val now = System.currentTimeMillis()
-                if (now - lastNotificationTime >= 1000L) {
-                    lastNotificationTime = now
-                    val durationStr = formatDuration(state.durationMs)
-                    val sizeStr = formatFileSize(state.fileSizeBytes)
-                    val activeStationName = state.stationName.ifBlank { stationName }
-                    val notification = buildNotification(activeStationName, durationStr, sizeStr)
-                    val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-                    nm.notify(NOTIFICATION_ID, notification)
+                    val now = System.currentTimeMillis()
+                    if (now - lastNotificationTime >= 1000L) {
+                        lastNotificationTime = now
+                        try {
+                            val durationStr = formatDuration(state.durationMs)
+                            val sizeStr = formatFileSize(state.fileSizeBytes)
+                            val activeStationName = state.stationName.ifBlank { stationName }
+                            val notification = buildNotification(activeStationName, durationStr, sizeStr)
+                            val nm = getSystemService(NOTIFICATION_SERVICE) as? NotificationManager
+                            nm?.notify(NOTIFICATION_ID, notification)
+                        } catch (t: Throwable) {
+                            Log.w(TAG, "Failed to update recording notification", t)
+                        }
+                    }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Notification updates loop failed", t)
             }
         }
     }
@@ -110,24 +138,29 @@ class RecordService : Service() {
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                CHANNEL_ID,
-                "Radio Recorder",
-                NotificationManager.IMPORTANCE_LOW
-            ).apply {
-                description = "Active Radio Recording Progress"
-                setShowBadge(true)
-                setSound(null, null)
-                enableVibration(false)
-                lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+            try {
+                val channel = NotificationChannel(
+                    CHANNEL_ID,
+                    "Radio Recorder",
+                    NotificationManager.IMPORTANCE_LOW
+                ).apply {
+                    description = "Active Radio Recording Progress"
+                    setShowBadge(true)
+                    setSound(null, null)
+                    enableVibration(false)
+                    lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+                }
+                val nm = getSystemService(NOTIFICATION_SERVICE) as? NotificationManager
+                nm?.createNotificationChannel(channel)
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to create recording notification channel", t)
             }
-            val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-            nm.createNotificationChannel(channel)
         }
     }
 
     override fun onDestroy() {
-        updateJob?.cancel()
+        try { updateJob?.cancel() } catch (e: Exception) { Log.w(TAG, "Failed to cancel updateJob", e) }
+        try { serviceScope.cancel() } catch (e: Exception) { Log.w(TAG, "Failed to cancel serviceScope", e) }
         super.onDestroy()
     }
 
@@ -146,25 +179,34 @@ class RecordService : Service() {
     }
 
     companion object {
+        private const val TAG = "RecordService"
         private const val NOTIFICATION_ID = 3001
         private const val CHANNEL_ID = "record_service_channel"
         const val ACTION_STOP = "com.ounben.amaradio.recorder.ACTION_STOP"
         const val EXTRA_STATION_NAME = "extra_station_name"
 
         fun startService(context: Context, stationName: String) {
-            val intent = Intent(context, RecordService::class.java).apply {
-                putExtra(EXTRA_STATION_NAME, stationName)
-            }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                context.startForegroundService(intent)
-            } else {
-                context.startService(intent)
+            try {
+                val intent = Intent(context, RecordService::class.java).apply {
+                    putExtra(EXTRA_STATION_NAME, stationName)
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    context.startForegroundService(intent)
+                } else {
+                    context.startService(intent)
+                }
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to start RecordService for $stationName", t)
             }
         }
 
         fun stopService(context: Context) {
-            val intent = Intent(context, RecordService::class.java)
-            context.stopService(intent)
+            try {
+                val intent = Intent(context, RecordService::class.java)
+                context.stopService(intent)
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to stop RecordService", t)
+            }
         }
     }
 }

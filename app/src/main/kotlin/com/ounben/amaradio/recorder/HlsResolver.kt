@@ -52,17 +52,20 @@ object HlsResolver {
                     .header("User-Agent", userAgent)
                     .build()
 
-                val response = httpClient.newCall(request).execute()
-                if (!response.isSuccessful) {
-                    response.close()
+                val pair = httpClient.newCall(request).execute().use { response ->
+                    if (!response.isSuccessful) {
+                        Log.w(TAG, "HLS playlist poll returned HTTP ${response.code} for $currentPlaylistUrl")
+                        null
+                    } else {
+                        // Use the final redirected URL as base for relative segment/variant URIs
+                        response.request.url.toString() to response.body.string()
+                    }
+                }
+                if (pair == null) {
                     try { Thread.sleep(2500) } catch (_: InterruptedException) { break }
                     continue
                 }
-
-                // Use the final redirected URL as base for relative segment/variant URIs
-                val effectivePlaylistUrl = response.request.url.toString()
-                val bodyStr = response.body.string()
-                response.close()
+                val (effectivePlaylistUrl, bodyStr) = pair
 
                 val baseUri = URI.create(effectivePlaylistUrl)
                 val lines = bodyStr.lines()
@@ -176,9 +179,9 @@ object HlsResolver {
 
                 val sleepMs = ((targetDurationSec * 500.0).toLong()).coerceIn(1500L, 4000L)
                 try { Thread.sleep(sleepMs) } catch (_: InterruptedException) { break }
-            } catch (e: Exception) {
+            } catch (t: Throwable) {
                 if (!isRecording()) break
-                Log.w(TAG, "HLS poll error", e)
+                Log.w(TAG, "HLS poll error for $currentPlaylistUrl: ${t.message}", t)
                 try { Thread.sleep(2500) } catch (_: InterruptedException) { break }
             }
         }
@@ -284,7 +287,8 @@ object HlsResolver {
     private fun resolveSafeUri(baseUri: URI, relativeOrAbsolute: String): String {
         return try {
             baseUri.resolve(relativeOrAbsolute).toString()
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to resolve HLS URI '$relativeOrAbsolute' against '$baseUri': ${e.message}")
             relativeOrAbsolute
         }
     }
@@ -322,10 +326,15 @@ object HlsResolver {
                 .header("User-Agent", userAgent)
                 .build()
             httpClient.newCall(req).execute().use { resp ->
-                if (resp.isSuccessful) resp.body.bytes() else null
+                if (resp.isSuccessful) {
+                    resp.body.bytes()
+                } else {
+                    Log.w(TAG, "HLS resource returned HTTP ${resp.code}: $url")
+                    null
+                }
             }
-        } catch (e: Exception) {
-            Log.e(TAG, "Error downloading HLS resource: $url", e)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error downloading HLS resource: $url", t)
             null
         }
     }
@@ -359,20 +368,24 @@ object HlsResolver {
             val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
             cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(keyBytes, "AES"), IvParameterSpec(ivBytes))
             cipher.doFinal(encrypted)
-        } catch (e: Exception) {
-            Log.e(TAG, "Error decrypting AES-128 HLS segment", e)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error decrypting AES-128 HLS segment", t)
             null
         }
     }
 
     private fun parseHexIv(ivStr: String): ByteArray? {
         val hex = ivStr.removePrefix("0x").removePrefix("0X").padStart(32, '0')
-        if (hex.length != 32) return null
+        if (hex.length != 32) {
+            Log.w(TAG, "Invalid HLS AES-128 IV length: '$ivStr'")
+            return null
+        }
         return try {
             ByteArray(16) { idx ->
                 hex.substring(idx * 2, idx * 2 + 2).toInt(16).toByte()
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to parse HLS AES-128 IV '$ivStr': ${e.message}")
             null
         }
     }

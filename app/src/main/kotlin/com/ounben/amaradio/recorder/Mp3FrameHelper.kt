@@ -297,8 +297,8 @@ object Mp3FrameHelper {
                     pos += header.frameSize
                 }
             }
-        } catch (e: Exception) {
-            Log.e(TAG, "Error analyzing MP3 file", e)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error analyzing MP3 file ${file.name}", t)
         }
 
         val sr = firstFrame?.sampleRate ?: 0
@@ -339,62 +339,67 @@ object Mp3FrameHelper {
      * Returns null if the stream is not Layer III or has no frames.
      */
     fun buildXingHeaderFrame(analysis: Mp3Analysis): ByteArray? {
-        val first = analysis.firstFrame ?: return null
-        if (!first.isLayer3 || analysis.totalAudioFrames <= 0 || analysis.totalAudioBytes <= 0L) {
-            return null
+        return try {
+            val first = analysis.firstFrame ?: return null
+            if (!first.isLayer3 || analysis.totalAudioFrames <= 0 || analysis.totalAudioBytes <= 0L) {
+                return null
+            }
+
+            // Choose a bitrate index guaranteed to yield a frame >= 4 + sideInfoSize + 116 bytes
+            val bitrateIdx = if (first.isMpeg1) 9 else 12 // 128 kbps in both MPEG1 and MPEG2/2.5
+            val sampleRateIdx = when (first.sampleRate) {
+                44100, 22050, 11025 -> 0
+                48000, 24000, 12000 -> 1
+                32000, 16000, 8000 -> 2
+                else -> return null
+            }
+
+            val factor = if (first.isMpeg1) 144 else 72
+            val xingFrameSize = (factor * 128 * 1000) / first.sampleRate
+            val xingOffset = 4 + first.sideInfoSize
+            if (xingFrameSize < xingOffset + 120) return null
+
+            val frame = ByteArray(xingFrameSize)
+            // 4-byte MPEG Audio header: sync=0xFFE, version, layer=01 (L3), protection=1 (no CRC)
+            frame[0] = 0xFF.toByte()
+            frame[1] = (0xE0 or (first.versionBits shl 3) or (first.layerBits shl 1) or 0x01).toByte()
+            frame[2] = ((bitrateIdx shl 4) or (sampleRateIdx shl 2)).toByte()
+            frame[3] = (first.channelMode shl 6).toByte()
+
+            val tag = if (analysis.isVbr) "Xing" else "Info"
+            frame[xingOffset] = tag[0].code.toByte()
+            frame[xingOffset + 1] = tag[1].code.toByte()
+            frame[xingOffset + 2] = tag[2].code.toByte()
+            frame[xingOffset + 3] = tag[3].code.toByte()
+
+            // Flags: 0x07 = Frames (0x01) | Bytes (0x02) | TOC (0x04)
+            writeInt32BE(frame, xingOffset + 4, 0x00000007)
+
+            // Frame count: exact number of audio frames (ExoPlayer XingSeeker multiplies by samplesPerFrame)
+            writeInt32BE(frame, xingOffset + 8, analysis.totalAudioFrames)
+
+            // Byte count: total bytes from start of Xing frame to end of last audio frame
+            val totalBytesWithXing = (analysis.totalAudioBytes + xingFrameSize)
+                .coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+            writeInt32BE(frame, xingOffset + 12, totalBytesWithXing)
+
+            // 100-entry TOC (percent 0..99 mapped to 0..255 byte fraction)
+            val tocOffset = xingOffset + 16
+            val frameOffsets = analysis.frameOffsets
+            val frameCount = frameOffsets.size
+            frame[tocOffset] = 0
+            for (percent in 1 until 100) {
+                val frameIdx = ((percent.toLong() * frameCount) / 100L).toInt().coerceIn(0, frameCount - 1)
+                val bytePos = frameOffsets[frameIdx] + xingFrameSize
+                val scaled = ((bytePos * 256L) / totalBytesWithXing.coerceAtLeast(1)).toInt().coerceIn(0, 255)
+                frame[tocOffset + percent] = scaled.toByte()
+            }
+
+            frame
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error building Xing/Info header frame", t)
+            null
         }
-
-        // Choose a bitrate index guaranteed to yield a frame >= 4 + sideInfoSize + 116 bytes
-        val bitrateIdx = if (first.isMpeg1) 9 else 12 // 128 kbps in both MPEG1 and MPEG2/2.5
-        val sampleRateIdx = when (first.sampleRate) {
-            44100, 22050, 11025 -> 0
-            48000, 24000, 12000 -> 1
-            32000, 16000, 8000 -> 2
-            else -> return null
-        }
-
-        val factor = if (first.isMpeg1) 144 else 72
-        val xingFrameSize = (factor * 128 * 1000) / first.sampleRate
-        val xingOffset = 4 + first.sideInfoSize
-        if (xingFrameSize < xingOffset + 120) return null
-
-        val frame = ByteArray(xingFrameSize)
-        // 4-byte MPEG Audio header: sync=0xFFE, version, layer=01 (L3), protection=1 (no CRC)
-        frame[0] = 0xFF.toByte()
-        frame[1] = (0xE0 or (first.versionBits shl 3) or (first.layerBits shl 1) or 0x01).toByte()
-        frame[2] = ((bitrateIdx shl 4) or (sampleRateIdx shl 2)).toByte()
-        frame[3] = (first.channelMode shl 6).toByte()
-
-        val tag = if (analysis.isVbr) "Xing" else "Info"
-        frame[xingOffset] = tag[0].code.toByte()
-        frame[xingOffset + 1] = tag[1].code.toByte()
-        frame[xingOffset + 2] = tag[2].code.toByte()
-        frame[xingOffset + 3] = tag[3].code.toByte()
-
-        // Flags: 0x07 = Frames (0x01) | Bytes (0x02) | TOC (0x04)
-        writeInt32BE(frame, xingOffset + 4, 0x00000007)
-
-        // Frame count: exact number of audio frames (ExoPlayer XingSeeker multiplies by samplesPerFrame)
-        writeInt32BE(frame, xingOffset + 8, analysis.totalAudioFrames)
-
-        // Byte count: total bytes from start of Xing frame to end of last audio frame
-        val totalBytesWithXing = (analysis.totalAudioBytes + xingFrameSize)
-            .coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
-        writeInt32BE(frame, xingOffset + 12, totalBytesWithXing)
-
-        // 100-entry TOC (percent 0..99 mapped to 0..255 byte fraction)
-        val tocOffset = xingOffset + 16
-        val frameOffsets = analysis.frameOffsets
-        val frameCount = frameOffsets.size
-        frame[tocOffset] = 0
-        for (percent in 1 until 100) {
-            val frameIdx = ((percent.toLong() * frameCount) / 100L).toInt().coerceIn(0, frameCount - 1)
-            val bytePos = frameOffsets[frameIdx] + xingFrameSize
-            val scaled = ((bytePos * 256L) / totalBytesWithXing.coerceAtLeast(1)).toInt().coerceIn(0, 255)
-            frame[tocOffset + percent] = scaled.toByte()
-        }
-
-        return frame
     }
 
     /**
@@ -408,44 +413,49 @@ object Mp3FrameHelper {
         id3Tag: ByteArray?,
         outputStream: OutputStream
     ): Long {
-        var totalWritten = 0L
-        val bos = BufferedOutputStream(outputStream, 64 * 1024)
+        return try {
+            var totalWritten = 0L
+            val bos = BufferedOutputStream(outputStream, 64 * 1024)
 
-        if (id3Tag != null && id3Tag.isNotEmpty()) {
-            bos.write(id3Tag)
-            totalWritten += id3Tag.size
-        }
-
-        val xingFrame = buildXingHeaderFrame(analysis)
-        if (xingFrame != null) {
-            bos.write(xingFrame)
-            totalWritten += xingFrame.size
-        }
-
-        FileInputStream(rawFile).use { fis ->
-            val skipTarget = analysis.firstAudioOffset
-            var skipped = 0L
-            while (skipped < skipTarget) {
-                val s = fis.skip(skipTarget - skipped)
-                if (s <= 0) break
-                skipped += s
+            if (id3Tag != null && id3Tag.isNotEmpty()) {
+                bos.write(id3Tag)
+                totalWritten += id3Tag.size
             }
 
-            val bis = BufferedInputStream(fis, 64 * 1024)
-            val buffer = ByteArray(64 * 1024)
-            var remaining = if (analysis.totalAudioBytes > 0L) analysis.totalAudioBytes else Long.MAX_VALUE
-            while (remaining > 0L) {
-                val toRead = minOf(buffer.size.toLong(), remaining).toInt()
-                val read = bis.read(buffer, 0, toRead)
-                if (read <= 0) break
-                bos.write(buffer, 0, read)
-                totalWritten += read
-                remaining -= read
+            val xingFrame = buildXingHeaderFrame(analysis)
+            if (xingFrame != null) {
+                bos.write(xingFrame)
+                totalWritten += xingFrame.size
             }
-        }
 
-        bos.flush()
-        return totalWritten
+            FileInputStream(rawFile).use { fis ->
+                val skipTarget = analysis.firstAudioOffset
+                var skipped = 0L
+                while (skipped < skipTarget) {
+                    val s = fis.skip(skipTarget - skipped)
+                    if (s <= 0) break
+                    skipped += s
+                }
+
+                val bis = BufferedInputStream(fis, 64 * 1024)
+                val buffer = ByteArray(64 * 1024)
+                var remaining = if (analysis.totalAudioBytes > 0L) analysis.totalAudioBytes else Long.MAX_VALUE
+                while (remaining > 0L) {
+                    val toRead = minOf(buffer.size.toLong(), remaining).toInt()
+                    val read = bis.read(buffer, 0, toRead)
+                    if (read <= 0) break
+                    bos.write(buffer, 0, read)
+                    totalWritten += read
+                    remaining -= read
+                }
+            }
+
+            bos.flush()
+            totalWritten
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error writing finalized MP3 from ${rawFile.name}", t)
+            throw t
+        }
     }
 
     private fun writeInt32BE(data: ByteArray, offset: Int, value: Int) {

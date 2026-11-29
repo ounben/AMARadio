@@ -52,6 +52,7 @@ import kotlinx.coroutines.delay
 import java.util.Locale
 import kotlin.math.abs
 
+private const val TAG = "RecordingPlayer"
 private const val SEEK_JUMP_MS = 15_000L
 internal val PLAYBACK_SPEEDS = listOf(1.0f, 1.25f, 1.5f, 2.0f, 2.5f, 3.0f)
 
@@ -76,75 +77,91 @@ fun RecordingPlayerDialog(
     var playbackSpeed by remember(record.fileUri) { mutableFloatStateOf(1.0f) }
     var playerErrorRes by remember { mutableStateOf<Int?>(null) }
 
-    val exoPlayer = remember(record.fileUri) {
-        val extractorsFactory = androidx.media3.extractor.DefaultExtractorsFactory().apply {
-            // Xing/Info/VBRI headers are automatically prioritized by Mp3Extractor;
-            // FLAG_ENABLE_CONSTANT_BITRATE_SEEKING provides instant duration & seeking
-            // fallback for legacy MP3 recordings without a Xing header.
-            setMp3ExtractorFlags(
-                androidx.media3.extractor.mp3.Mp3Extractor.FLAG_ENABLE_CONSTANT_BITRATE_SEEKING or
-                androidx.media3.extractor.mp3.Mp3Extractor.FLAG_DISABLE_ID3_METADATA
-            )
-            setAdtsExtractorFlags(
-                androidx.media3.extractor.ts.AdtsExtractor.FLAG_ENABLE_CONSTANT_BITRATE_SEEKING
-            )
-            setConstantBitrateSeekingAlwaysEnabled(false)
-        }
-        val mediaSourceFactory = androidx.media3.exoplayer.source.ProgressiveMediaSource.Factory(
-            androidx.media3.datasource.DefaultDataSource.Factory(context),
-            extractorsFactory
-        )
-
-        val renderersFactory = object : androidx.media3.exoplayer.DefaultRenderersFactory(context) {
-            override fun buildAudioSink(
-                ctx: android.content.Context,
-                enableFloatOutput: Boolean,
-                enableAudioTrackPlaybackParams: Boolean
-            ): androidx.media3.exoplayer.audio.AudioSink {
-                return androidx.media3.exoplayer.audio.DefaultAudioSink.Builder(ctx)
-                    .setEnableFloatOutput(false)
-                    .build()
+    val exoPlayer: ExoPlayer? = remember(record.fileUri) {
+        try {
+            val extractorsFactory = androidx.media3.extractor.DefaultExtractorsFactory().apply {
+                // Xing/Info/VBRI headers are automatically prioritized by Mp3Extractor;
+                // FLAG_ENABLE_CONSTANT_BITRATE_SEEKING provides instant duration & seeking
+                // fallback for legacy MP3 recordings without a Xing header.
+                setMp3ExtractorFlags(
+                    androidx.media3.extractor.mp3.Mp3Extractor.FLAG_ENABLE_CONSTANT_BITRATE_SEEKING or
+                    androidx.media3.extractor.mp3.Mp3Extractor.FLAG_DISABLE_ID3_METADATA
+                )
+                setAdtsExtractorFlags(
+                    androidx.media3.extractor.ts.AdtsExtractor.FLAG_ENABLE_CONSTANT_BITRATE_SEEKING
+                )
+                setConstantBitrateSeekingAlwaysEnabled(false)
             }
-        }.apply {
-            setEnableDecoderFallback(true)
-        }
+            val mediaSourceFactory = androidx.media3.exoplayer.source.ProgressiveMediaSource.Factory(
+                androidx.media3.datasource.DefaultDataSource.Factory(context),
+                extractorsFactory
+            )
 
-        ExoPlayer.Builder(context, renderersFactory)
-            .setLooper(android.os.Looper.getMainLooper())
-            .setMediaSourceFactory(mediaSourceFactory)
-            .build().apply {
-                setMediaItem(MediaItem.fromUri(Uri.parse(record.fileUri)))
-                setPlaybackSpeed(1.0f)
-                prepare()
-                playWhenReady = true
+            val renderersFactory = object : androidx.media3.exoplayer.DefaultRenderersFactory(context) {
+                override fun buildAudioSink(
+                    ctx: android.content.Context,
+                    enableFloatOutput: Boolean,
+                    enableAudioTrackPlaybackParams: Boolean
+                ): androidx.media3.exoplayer.audio.AudioSink {
+                    return androidx.media3.exoplayer.audio.DefaultAudioSink.Builder(ctx)
+                        .setEnableFloatOutput(false)
+                        .build()
+                }
+            }.apply {
+                setEnableDecoderFallback(true)
             }
+
+            ExoPlayer.Builder(context, renderersFactory)
+                .setLooper(android.os.Looper.getMainLooper())
+                .setMediaSourceFactory(mediaSourceFactory)
+                .build().apply {
+                    setMediaItem(MediaItem.fromUri(Uri.parse(record.fileUri)))
+                    setPlaybackSpeed(1.0f)
+                    prepare()
+                    playWhenReady = true
+                }
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to initialize ExoPlayer for ${record.fileUri}", t)
+            null
+        }
+    }
+
+    LaunchedEffect(exoPlayer) {
+        if (exoPlayer == null) {
+            playerErrorRes = R.string.error_cannot_open_file
+        }
     }
 
     fun applyPlaybackSpeed(newSpeed: Float) {
         playbackSpeed = newSpeed
         try {
-            exoPlayer.setPlaybackSpeed(newSpeed)
-        } catch (e: Exception) {
-            Log.e("RecordingPlayer", "Failed to set playback speed $newSpeed", e)
+            exoPlayer?.setPlaybackSpeed(newSpeed)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to set playback speed $newSpeed", t)
         }
     }
 
     fun syncDurationFromPlayer() {
-        val exDuration = exoPlayer.duration
-        if (exDuration == C.TIME_UNSET || exDuration <= 0L) return
+        val player = exoPlayer ?: return
+        try {
+            val exDuration = player.duration
+            if (exDuration == C.TIME_UNSET || exDuration <= 0L) return
 
-        // Protect against legacy OGG files recorded before full page-buffered granulepos normalization
-        // (which can report multi-hour live server timestamps instead of the clip's duration).
-        val isOggFormat = record.format.equals("ogg", ignoreCase = true) ||
-            record.format.equals("oga", ignoreCase = true)
-        val isSuspiciousLegacyOggDuration = isOggFormat &&
-            record.durationMs > 0L &&
-            exDuration > maxOf(record.durationMs * 3L, record.durationMs + 60_000L)
+            // Protect against legacy OGG files recorded before full page-buffered granulepos normalization
+            // (which can report multi-hour live server timestamps instead of the clip's duration).
+            val isOggFormat = record.format.equals("ogg", ignoreCase = true) ||
+                record.format.equals("oga", ignoreCase = true)
+            val isSuspiciousLegacyOggDuration = isOggFormat &&
+                record.durationMs > 0L &&
+                exDuration > maxOf(record.durationMs * 3L, record.durationMs + 60_000L)
 
-        if (!isSuspiciousLegacyOggDuration) {
-            durationMs = exDuration
-        } else if (durationMs <= 0L) {
-            durationMs = record.durationMs
+            if (!isSuspiciousLegacyOggDuration) {
+                durationMs = exDuration
+            } else if (durationMs <= 0L) {
+                durationMs = record.durationMs
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to sync duration from ExoPlayer", t)
         }
     }
 
@@ -153,74 +170,96 @@ fun RecordingPlayerDialog(
             val clamped = targetMs.coerceIn(0L, maxDuration)
             currentPositionMs = clamped
             sliderPositionMs = clamped.toFloat()
-            exoPlayer.seekTo(clamped)
-        } catch (_: Exception) {}
+            exoPlayer?.seekTo(clamped)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to seek recording to ${targetMs}ms", t)
+        }
     }
 
     DisposableEffect(exoPlayer) {
-        val listener = object : Player.Listener {
-            override fun onIsPlayingChanged(playing: Boolean) {
-                isPlaying = playing
-            }
+        val player = exoPlayer
+        if (player == null) {
+            onDispose { }
+        } else {
+            val listener = object : Player.Listener {
+                override fun onIsPlayingChanged(playing: Boolean) {
+                    isPlaying = playing
+                }
 
-            override fun onTimelineChanged(timeline: Timeline, reason: Int) {
-                syncDurationFromPlayer()
-            }
+                override fun onTimelineChanged(timeline: Timeline, reason: Int) {
+                    syncDurationFromPlayer()
+                }
 
-            override fun onPositionDiscontinuity(
-                oldPosition: Player.PositionInfo,
-                newPosition: Player.PositionInfo,
-                reason: Int
-            ) {
-                if (!isSeeking) {
-                    val pos = newPosition.positionMs.coerceAtLeast(0L)
+                override fun onPositionDiscontinuity(
+                    oldPosition: Player.PositionInfo,
+                    newPosition: Player.PositionInfo,
+                    reason: Int
+                ) {
+                    if (!isSeeking) {
+                        val pos = newPosition.positionMs.coerceAtLeast(0L)
+                        currentPositionMs = pos
+                        if (pos > durationMs) {
+                            durationMs = pos
+                        }
+                    }
+                }
+
+                override fun onPlaybackStateChanged(state: Int) {
+                    try {
+                        if (state == Player.STATE_READY) {
+                            syncDurationFromPlayer()
+                        } else if (state == Player.STATE_ENDED) {
+                            isPlaying = false
+                            isSeeking = false
+                            player.playWhenReady = false
+                            player.seekTo(0L)
+                            currentPositionMs = 0L
+                            sliderPositionMs = 0f
+                        }
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "onPlaybackStateChanged handling failed (state=$state)", t)
+                    }
+                }
+
+                override fun onPlayerError(error: PlaybackException) {
+                    Log.e(TAG, "ExoPlayer playback error for ${record.fileUri}", error)
+                    playerErrorRes = R.string.error_cannot_open_file
+                    isPlaying = false
+                    isSeeking = false
+                }
+            }
+            try {
+                player.addListener(listener)
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to attach Player.Listener", t)
+            }
+            onDispose {
+                try {
+                    player.removeListener(listener)
+                    player.playWhenReady = false
+                    player.stop()
+                    player.clearMediaItems()
+                    player.release()
+                } catch (t: Throwable) {
+                    Log.w(TAG, "Failed to release ExoPlayer on dispose", t)
+                }
+            }
+        }
+    }
+
+    LaunchedEffect(isPlaying, exoPlayer) {
+        val player = exoPlayer ?: return@LaunchedEffect
+        while (isPlaying) {
+            syncDurationFromPlayer()
+            if (!isSeeking) {
+                try {
+                    val pos = player.currentPosition.coerceAtLeast(0L)
                     currentPositionMs = pos
                     if (pos > durationMs) {
                         durationMs = pos
                     }
-                }
-            }
-
-            override fun onPlaybackStateChanged(state: Int) {
-                if (state == Player.STATE_READY) {
-                    syncDurationFromPlayer()
-                } else if (state == Player.STATE_ENDED) {
-                    isPlaying = false
-                    isSeeking = false
-                    exoPlayer.playWhenReady = false
-                    exoPlayer.seekTo(0L)
-                    currentPositionMs = 0L
-                    sliderPositionMs = 0f
-                }
-            }
-
-            override fun onPlayerError(error: PlaybackException) {
-                Log.e("RecordingPlayer", "ExoPlayer playback error for ${record.fileUri}", error)
-                playerErrorRes = R.string.error_cannot_open_file
-                isPlaying = false
-                isSeeking = false
-            }
-        }
-        exoPlayer.addListener(listener)
-        onDispose {
-            try {
-                exoPlayer.removeListener(listener)
-                exoPlayer.playWhenReady = false
-                exoPlayer.stop()
-                exoPlayer.clearMediaItems()
-                exoPlayer.release()
-            } catch (_: Exception) {}
-        }
-    }
-
-    LaunchedEffect(isPlaying) {
-        while (isPlaying) {
-            syncDurationFromPlayer()
-            if (!isSeeking) {
-                val pos = exoPlayer.currentPosition.coerceAtLeast(0L)
-                currentPositionMs = pos
-                if (pos > durationMs) {
-                    durationMs = pos
+                } catch (t: Throwable) {
+                    Log.w(TAG, "Failed to poll ExoPlayer position", t)
                 }
             }
             delay(100)
@@ -230,8 +269,10 @@ fun RecordingPlayerDialog(
     AlertDialog(
         onDismissRequest = {
             try {
-                exoPlayer.stop()
-            } catch (_: Exception) {}
+                exoPlayer?.stop()
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to stop ExoPlayer on dismiss", t)
+            }
             onDismiss()
         },
         containerColor = MaterialTheme.colorScheme.surface,
@@ -262,8 +303,10 @@ fun RecordingPlayerDialog(
                     IconButton(
                         onClick = {
                             try {
-                                exoPlayer.stop()
-                            } catch (_: Exception) {}
+                                exoPlayer?.stop()
+                            } catch (t: Throwable) {
+                                Log.w(TAG, "Failed to stop ExoPlayer on close", t)
+                            }
                             onDismiss()
                         }
                     ) {
@@ -449,20 +492,21 @@ fun RecordingPlayerDialog(
 
                     IconButton(
                         onClick = {
+                            val player = exoPlayer ?: return@IconButton
                             try {
-                                if (exoPlayer.playbackState == Player.STATE_ENDED ||
+                                if (player.playbackState == Player.STATE_ENDED ||
                                     (durationMs > 0L && currentPositionMs >= durationMs)
                                 ) {
                                     isSeeking = false
                                     seekToClamped(0L, maxDuration)
-                                    exoPlayer.play()
+                                    player.play()
                                 } else if (isPlaying) {
-                                    exoPlayer.pause()
+                                    player.pause()
                                 } else {
-                                    exoPlayer.play()
+                                    player.play()
                                 }
-                            } catch (e: Exception) {
-                                e.printStackTrace()
+                            } catch (t: Throwable) {
+                                Log.e(TAG, "Play/Pause toggle failed", t)
                                 isSeeking = false
                             }
                         },

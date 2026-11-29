@@ -41,6 +41,7 @@ object AacMuxer {
 
     private const val TAG = "AacMuxer"
     private const val TS_PROBE_MAX_BYTES = 2 * 1024 * 1024L
+    private const val MAX_SAMPLE_BUFFER_BYTES = 16 * 1024 * 1024
 
     data class MuxResult(
         val success: Boolean,
@@ -104,11 +105,11 @@ object AacMuxer {
 
             extractor.selectTrack(audioTrackIndex)
             return muxSelectedTrackToM4a(extractor, format, audioMime, m4aOutputFile)
-        } catch (e: Exception) {
-            Log.e(TAG, "Error extracting audio from container ${inputFile.name}", e)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error extracting audio from container ${inputFile.name}", t)
             return MuxResult(success = false)
         } finally {
-            try { extractor?.release() } catch (_: Exception) {}
+            try { extractor?.release() } catch (e: Exception) { Log.w(TAG, "Failed to release MediaExtractor", e) }
         }
     }
 
@@ -122,7 +123,8 @@ object AacMuxer {
             val header = ByteArray(2048)
             val readLen = FileInputStream(inputFile).use { fis -> fis.read(header) }
             if (readLen <= 0) -1 else FormatParser.findMpegTsSyncOffset(header, readLen)
-        } catch (_: Exception) {
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to detect MPEG-TS sync offset for ${inputFile.name}: ${t.message}")
             -1
         }
     }
@@ -367,11 +369,17 @@ object AacMuxer {
                     if (isMuxerStarted) {
                         muxer?.stop()
                     }
-                } catch (_: Exception) {}
-                try { muxer?.release() } catch (_: Exception) {}
+                } catch (e: Exception) {
+                    Log.w(TAG, "Failed to stop TsExtractor MediaMuxer in finally", e)
+                }
+                try {
+                    muxer?.release()
+                } catch (e: Exception) {
+                    Log.w(TAG, "Failed to release TsExtractor MediaMuxer", e)
+                }
             }
-        } catch (e: Exception) {
-            Log.e(TAG, "Error demuxing MPEG-TS via Media3 TsExtractor for ${inputFile.name}", e)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error demuxing MPEG-TS via Media3 TsExtractor for ${inputFile.name}", t)
             MuxResult(success = false)
         }
     }
@@ -519,11 +527,15 @@ object AacMuxer {
 
         private fun ensureCapacity(required: Int) {
             if (required <= buffer.size) return
-            var newSize = buffer.size * 2
-            while (newSize < required) {
-                newSize *= 2
+            if (required > MAX_SAMPLE_BUFFER_BYTES) {
+                throw IllegalStateException("Sample buffer exceeded max limit ($required > $MAX_SAMPLE_BUFFER_BYTES)")
             }
-            buffer = buffer.copyOf(newSize)
+            var newSize = buffer.size
+            while (newSize < required) {
+                newSize = minOf(newSize * 2, MAX_SAMPLE_BUFFER_BYTES)
+                if (newSize == MAX_SAMPLE_BUFFER_BYTES) break
+            }
+            buffer = buffer.copyOf(maxOf(newSize, required))
         }
     }
 
@@ -597,11 +609,18 @@ object AacMuxer {
 
             while (true) {
                 buffer.clear()
-                val sampleSize = try {
-                    extractor.readSampleData(buffer, 0)
-                } catch (_: IllegalArgumentException) {
-                    buffer = ByteBuffer.allocate(buffer.capacity() * 2)
-                    extractor.readSampleData(buffer, 0)
+                var sampleSize: Int
+                while (true) {
+                    try {
+                        sampleSize = extractor.readSampleData(buffer, 0)
+                        break
+                    } catch (e: IllegalArgumentException) {
+                        val nextCap = buffer.capacity() * 2
+                        if (nextCap <= 0 || nextCap > MAX_SAMPLE_BUFFER_BYTES) {
+                            throw IllegalStateException("Audio sample exceeds max buffer size", e)
+                        }
+                        buffer = ByteBuffer.allocate(nextCap)
+                    }
                 }
                 if (sampleSize < 0) break
 
@@ -666,16 +685,22 @@ object AacMuxer {
                 audioMime = audioMime,
                 outputFormat = FormatParser.AudioFormat.M4A
             )
-        } catch (e: Exception) {
-            Log.e(TAG, "Error muxing audio ($audioMime) to M4A", e)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error muxing audio ($audioMime) to M4A", t)
             return MuxResult(success = false)
         } finally {
             try {
                 if (isMuxerStarted) {
                     muxer?.stop()
                 }
-            } catch (_: Exception) {}
-            try { muxer?.release() } catch (_: Exception) {}
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to stop MediaMuxer in finally", e)
+            }
+            try {
+                muxer?.release()
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to release MediaMuxer", e)
+            }
         }
     }
 
@@ -699,12 +724,19 @@ object AacMuxer {
             BufferedOutputStream(FileOutputStream(outputFile), 64 * 1024).use { bos ->
                 while (true) {
                     buffer.clear()
-                    val sampleSize = try {
-                        extractor.readSampleData(buffer, 0)
-                    } catch (_: IllegalArgumentException) {
-                        buffer = ByteBuffer.allocate(buffer.capacity() * 2)
-                        byteArr = ByteArray(buffer.capacity())
-                        extractor.readSampleData(buffer, 0)
+                    var sampleSize: Int
+                    while (true) {
+                        try {
+                            sampleSize = extractor.readSampleData(buffer, 0)
+                            break
+                        } catch (e: IllegalArgumentException) {
+                            val nextCap = buffer.capacity() * 2
+                            if (nextCap <= 0 || nextCap > MAX_SAMPLE_BUFFER_BYTES) {
+                                throw IllegalStateException("Elementary sample exceeds max buffer size", e)
+                            }
+                            buffer = ByteBuffer.allocate(nextCap)
+                            byteArr = ByteArray(buffer.capacity())
+                        }
                     }
                     if (sampleSize < 0) break
 
@@ -729,8 +761,8 @@ object AacMuxer {
                     outputFormat = outputFormat
                 )
             }
-        } catch (e: Exception) {
-            Log.e(TAG, "Error extracting elementary stream ($audioMime)", e)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error extracting elementary stream ($audioMime)", t)
             MuxResult(success = false)
         }
     }

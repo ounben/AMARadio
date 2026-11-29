@@ -1,5 +1,6 @@
 package com.ounben.amaradio.recorder
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -59,7 +60,8 @@ fun RecordingStatusBar(
     val showRecorder = remember(context) {
         try {
             context.resources.getBoolean(R.bool.show_recorder_button)
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w("RecordingStatusBar", "Failed reading show_recorder_button resource", e)
             false
         }
     }
@@ -164,7 +166,13 @@ fun RecordingStatusBar(
             }
 
             IconButton(
-                onClick = { recordManager.stopRecording() },
+                onClick = {
+                    try {
+                        recordManager.stopRecording()
+                    } catch (t: Throwable) {
+                        Log.e("RecordingStatusBar", "Failed to stop recording from status bar", t)
+                    }
+                },
                 modifier = Modifier.size(48.dp)
             ) {
                 Icon(

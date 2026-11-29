@@ -72,8 +72,8 @@ class MediaWriter(
             outputStream = BufferedOutputStream(FileOutputStream(tmpFile), 64 * 1024)
             Log.i(TAG, "Opened temp recording stream: ${tmpFile.absolutePath} (format=$format, isHls=$isHls)")
             true
-        } catch (e: Exception) {
-            Log.e(TAG, "Error creating temp recording file", e)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error creating temp recording file", t)
             false
         }
     }
@@ -135,9 +135,9 @@ class MediaWriter(
             }
             os.write(data, 0, length)
             totalAudioBytesWritten += length
-        } catch (e: Exception) {
-            Log.e(TAG, "Error writing audio bytes", e)
-            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error writing audio bytes", t)
+            throw t
         }
     }
 
@@ -153,14 +153,15 @@ class MediaWriter(
             }
             outputStream?.flush()
             outputStream?.close()
-        } catch (e: Exception) {
-            Log.e(TAG, "Error closing temp output stream", e)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error closing temp output stream", t)
         } finally {
             outputStream = null
         }
 
         if (!partFile.exists() || partFile.length() == 0L) {
-            partFile.delete()
+            try { partFile.delete() } catch (e: Exception) { Log.w(TAG, "Failed to delete empty part file", e) }
+            tempPartFile = null
             return null
         }
 
@@ -297,13 +298,13 @@ class MediaWriter(
                     )
                 }
             }
-        } catch (e: Exception) {
-            Log.e(TAG, "Error finalizing recording file", e)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error finalizing recording file $baseFileName", t)
             return null
         } finally {
-            try { partFile.delete() } catch (_: Exception) {}
-            try { muxedM4aFile?.delete() } catch (_: Exception) {}
-            try { extractedMp3File?.delete() } catch (_: Exception) {}
+            try { partFile.delete() } catch (e: Exception) { Log.w(TAG, "Failed to delete temp part file", e) }
+            try { muxedM4aFile?.delete() } catch (e: Exception) { Log.w(TAG, "Failed to delete temp M4A file", e) }
+            try { extractedMp3File?.delete() } catch (e: Exception) { Log.w(TAG, "Failed to delete temp MP3 file", e) }
             tempPartFile = null
         }
     }
@@ -339,8 +340,8 @@ class MediaWriter(
                 val musicDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC)
                 val targetDir = File(musicDir, "AMARadio/$sanitizedStation")
                 if (!targetDir.exists()) targetDir.mkdirs()
-            } catch (e: Exception) {
-                Log.e(TAG, "Error creating target directory for $sanitizedStation", e)
+            } catch (t: Throwable) {
+                Log.e(TAG, "Error creating target directory for $sanitizedStation", t)
             }
         }
 
@@ -362,7 +363,24 @@ class MediaWriter(
             MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
         }
 
-        return context.contentResolver.insert(collection, contentValues)
+        return try {
+            context.contentResolver.insert(collection, contentValues).also { inserted ->
+                if (inserted == null) {
+                    Log.e(TAG, "MediaStore insert returned null for $finalFileName")
+                }
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error inserting MediaStore entry for $finalFileName", t)
+            null
+        }
+    }
+
+    private fun deleteOrphanedMediaStoreEntry(uri: Uri) {
+        try {
+            context.contentResolver.delete(uri, null, null)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to clean up orphaned MediaStore entry $uri", t)
+        }
     }
 
     private fun finishMediaStoreEntry(uri: Uri, finalFileName: String, durationMs: Long, totalBytes: Long) {
@@ -376,8 +394,8 @@ class MediaWriter(
         try {
             val count = context.contentResolver.update(uri, updateValues, null, null)
             Log.i(TAG, "Finalized MediaStore entry (IS_PENDING=0, DURATION=${durationMs}ms, updated=$count) for $finalFileName ($totalBytes bytes)")
-        } catch (e: Exception) {
-            Log.e(TAG, "Error finalizing MediaStore entry", e)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error finalizing MediaStore entry for $finalFileName", t)
         }
     }
 
@@ -391,9 +409,19 @@ class MediaWriter(
         val finalFileName = "$baseFileName.${finalFormat.extension}"
         val uri = createMediaStoreEntry(finalFileName, finalFormat) ?: return null
 
-        val bytesWritten = context.contentResolver.openOutputStream(uri)?.use { os ->
-            Mp3FrameHelper.writeFinalizedMp3(rawPartFile, analysis, id3Tag, os)
-        } ?: return null
+        val bytesWritten = try {
+            context.contentResolver.openOutputStream(uri)?.use { os ->
+                Mp3FrameHelper.writeFinalizedMp3(rawPartFile, analysis, id3Tag, os)
+            } ?: run {
+                Log.e(TAG, "openOutputStream returned null for MP3 MediaStore URI $uri")
+                deleteOrphanedMediaStoreEntry(uri)
+                return null
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed writing finalized MP3 to MediaStore ($finalFileName)", t)
+            deleteOrphanedMediaStoreEntry(uri)
+            return null
+        }
 
         finishMediaStoreEntry(uri, finalFileName, durationMs, bytesWritten)
 
@@ -415,20 +443,32 @@ class MediaWriter(
         val uri = createMediaStoreEntry(finalFileName, finalFormat) ?: return null
 
         var bytesWritten = 0L
-        context.contentResolver.openOutputStream(uri)?.use { rawOs ->
-            BufferedOutputStream(rawOs, 64 * 1024).use { bos ->
-                BufferedInputStream(FileInputStream(sourceFile), 64 * 1024).use { bis ->
-                    val buf = ByteArray(64 * 1024)
-                    while (true) {
-                        val r = bis.read(buf)
-                        if (r <= 0) break
-                        bos.write(buf, 0, r)
-                        bytesWritten += r
+        try {
+            val opened = context.contentResolver.openOutputStream(uri)?.use { rawOs ->
+                BufferedOutputStream(rawOs, 64 * 1024).use { bos ->
+                    BufferedInputStream(FileInputStream(sourceFile), 64 * 1024).use { bis ->
+                        val buf = ByteArray(64 * 1024)
+                        while (true) {
+                            val r = bis.read(buf)
+                            if (r <= 0) break
+                            bos.write(buf, 0, r)
+                            bytesWritten += r
+                        }
+                        bos.flush()
                     }
-                    bos.flush()
                 }
+                true
+            } ?: false
+            if (!opened) {
+                Log.e(TAG, "openOutputStream returned null for MediaStore URI $uri")
+                deleteOrphanedMediaStoreEntry(uri)
+                return null
             }
-        } ?: return null
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed writing recording to MediaStore ($finalFileName)", t)
+            deleteOrphanedMediaStoreEntry(uri)
+            return null
+        }
 
         finishMediaStoreEntry(uri, finalFileName, durationMs, bytesWritten)
 
@@ -442,15 +482,17 @@ class MediaWriter(
     }
 
     private fun getFileDurationMs(file: File): Long {
-        val retriever = MediaMetadataRetriever()
+        var retriever: MediaMetadataRetriever? = null
         return try {
+            retriever = MediaMetadataRetriever()
             retriever.setDataSource(file.absolutePath)
             val durationStr = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
             durationStr?.toLongOrNull() ?: 0L
-        } catch (_: Exception) {
+        } catch (t: Throwable) {
+            Log.w(TAG, "MediaMetadataRetriever failed to read duration for ${file.name}: ${t.message}")
             0L
         } finally {
-            try { retriever.release() } catch (_: Exception) {}
+            try { retriever?.release() } catch (e: Exception) { Log.w(TAG, "Failed to release MediaMetadataRetriever", e) }
         }
     }
 

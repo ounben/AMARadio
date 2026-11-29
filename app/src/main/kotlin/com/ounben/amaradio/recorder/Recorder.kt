@@ -4,9 +4,12 @@ import android.content.Context
 import android.util.Log
 import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.station.DataRadioStation
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,6 +25,10 @@ class Recorder(
     private val context: Context,
     private val station: DataRadioStation
 ) {
+    companion object {
+        private const val TAG = "Recorder"
+    }
+
     data class RecorderState(
         val isRecording: Boolean = false,
         val currentTrackTitle: String = "",
@@ -32,6 +39,11 @@ class Recorder(
 
     private val _state = MutableStateFlow(RecorderState())
     val state: StateFlow<RecorderState> = _state.asStateFlow()
+
+    private val scopeExceptionHandler = CoroutineExceptionHandler { _, throwable ->
+        Log.e(TAG, "Unhandled coroutine exception in Recorder", throwable)
+    }
+    private val recorderScope = CoroutineScope(Dispatchers.IO + SupervisorJob() + scopeExceptionHandler)
 
     private var recordJob: Job? = null
     private var icyFilter: IcyFilter? = null
@@ -46,25 +58,31 @@ class Recorder(
 
         val trackChapters = mutableListOf<Pair<String, Long>>()
 
-        recordJob = CoroutineScope(Dispatchers.IO).launch {
-            val app = context.applicationContext as AMARadioApp
-            val httpClient = app.newHttpClientWithoutProxy()
-                .connectTimeout(15, TimeUnit.SECONDS)
-                .readTimeout(0, TimeUnit.MILLISECONDS)
-                .build()
-
-            val userAgent = com.ounben.amaradio.Utils.getUserAgent(context)
-
-            val streamUrl = station.StreamUrl
-            val request = Request.Builder()
-                .url(streamUrl)
-                .header("Icy-MetaData", "1")
-                .header("User-Agent", userAgent)
-                .build()
-
+        recordJob = recorderScope.launch {
             try {
+                val app = context.applicationContext as? AMARadioApp ?: run {
+                    Log.e(TAG, "Application context is not AMARadioApp")
+                    _state.value = _state.value.copy(isRecording = false, error = "Invalid application context")
+                    onFinished(null, emptyList())
+                    return@launch
+                }
+                val httpClient = app.newHttpClientWithoutProxy()
+                    .connectTimeout(15, TimeUnit.SECONDS)
+                    .readTimeout(0, TimeUnit.MILLISECONDS)
+                    .build()
+
+                val userAgent = com.ounben.amaradio.Utils.getUserAgent(context)
+
+                val streamUrl = station.StreamUrl
+                val request = Request.Builder()
+                    .url(streamUrl)
+                    .header("Icy-MetaData", "1")
+                    .header("User-Agent", userAgent)
+                    .build()
+
                 httpClient.newCall(request).execute().use { response ->
                     if (!response.isSuccessful) {
+                        Log.w(TAG, "Recording HTTP error ${response.code} for ${station.Name}")
                         _state.value = _state.value.copy(isRecording = false, error = "HTTP ${response.code}")
                         onFinished(null, emptyList())
                         return@use
@@ -74,6 +92,7 @@ class Recorder(
                     val metaInt = response.header("icy-metaint")?.toIntOrNull() ?: 0
 
                     val rawStream: InputStream = response.body?.byteStream() ?: run {
+                        Log.w(TAG, "Empty stream body for ${station.Name}")
                         _state.value = _state.value.copy(isRecording = false, error = "Empty stream body")
                         onFinished(null, emptyList())
                         return@use
@@ -91,6 +110,7 @@ class Recorder(
                     mediaWriter = MediaWriter(context, station.Name, detectedFormat)
 
                     if (mediaWriter?.openStream() != true) {
+                        Log.e(TAG, "Failed to create recording file for ${station.Name}")
                         _state.value = _state.value.copy(isRecording = false, error = "Failed to create recording file")
                         onFinished(null, emptyList())
                         return@use
@@ -124,17 +144,29 @@ class Recorder(
                     _state.value = _state.value.copy(isRecording = false)
                     onFinished(result, trackChapters)
                 }
-            } catch (e: Exception) {
-                Log.e("Recorder", "Recording error", e)
-                val result = mediaWriter?.finalizeFile(station.StationUuid)
-                _state.value = _state.value.copy(isRecording = false, error = e.localizedMessage)
-                onFinished(result, trackChapters)
+            } catch (e: CancellationException) {
+                Log.d(TAG, "Recording cancelled for ${station.Name}")
+                val result = try { mediaWriter?.finalizeFile(station.StationUuid) } catch (t: Throwable) {
+                    Log.e(TAG, "Error finalizing cancelled recording", t)
+                    null
+                }
+                _state.value = _state.value.copy(isRecording = false)
+                try { onFinished(result, trackChapters) } catch (t: Throwable) { Log.e(TAG, "onFinished callback failed", t) }
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Recording error for ${station.Name}", t)
+                val result = try { mediaWriter?.finalizeFile(station.StationUuid) } catch (ft: Throwable) {
+                    Log.e(TAG, "Error finalizing recording after failure", ft)
+                    null
+                }
+                _state.value = _state.value.copy(isRecording = false, error = t.localizedMessage)
+                try { onFinished(result, trackChapters) } catch (ct: Throwable) { Log.e(TAG, "onFinished callback failed", ct) }
             }
         }
     }
 
     fun stopRecording() {
-        icyFilter?.stop()
-        recordJob?.cancel()
+        try { icyFilter?.stop() } catch (e: Exception) { Log.w(TAG, "Failed to stop IcyFilter", e) }
+        try { recordJob?.cancel() } catch (e: Exception) { Log.w(TAG, "Failed to cancel recordJob", e) }
     }
 }

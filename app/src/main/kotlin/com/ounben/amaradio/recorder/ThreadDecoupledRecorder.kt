@@ -40,10 +40,15 @@ class ThreadDecoupledRecorder(
                     }
                 } catch (_: InterruptedException) {
                     break
-                } catch (e: Exception) {
-                    Log.e("DecoupledRecorder", "Consumer disk write error (e.g. disk full)", e)
+                } catch (t: Throwable) {
+                    Log.e("DecoupledRecorder", "Consumer disk write error (e.g. disk full)", t)
                     isRunning = false
-                    onDiskError(e)
+                    val err = (t as? Exception) ?: RuntimeException(t)
+                    try {
+                        onDiskError(err)
+                    } catch (cbErr: Throwable) {
+                        Log.e("DecoupledRecorder", "onDiskError callback failed", cbErr)
+                    }
                     break
                 }
             }
@@ -67,11 +72,11 @@ class ThreadDecoupledRecorder(
                     }
                 } catch (_: InterruptedException) {
                     break
-                } catch (e: Exception) {
-                    if (isRunning && e !is java.io.InterruptedIOException && e !is java.net.SocketException) {
-                        Log.e("DecoupledRecorder", "Producer network read error", e)
+                } catch (t: Throwable) {
+                    if (isRunning && t !is java.io.InterruptedIOException && t !is java.net.SocketException) {
+                        Log.e("DecoupledRecorder", "Producer network read error", t)
                     } else {
-                        Log.d("DecoupledRecorder", "Producer network stream stopped cleanly by user")
+                        Log.d("DecoupledRecorder", "Producer network stream stopped cleanly")
                     }
                     break
                 }
@@ -86,12 +91,14 @@ class ThreadDecoupledRecorder(
         try {
             producerThread?.join()
             consumerThread?.join()
-        } catch (_: InterruptedException) {}
+        } catch (_: InterruptedException) {
+            Log.d("DecoupledRecorder", "Interrupted while joining producer/consumer threads")
+        }
     }
 
     fun stop() {
         isRunning = false
-        producerThread?.interrupt()
-        consumerThread?.interrupt()
+        try { producerThread?.interrupt() } catch (e: Exception) { Log.w("DecoupledRecorder", "Failed to interrupt producer", e) }
+        try { consumerThread?.interrupt() } catch (e: Exception) { Log.w("DecoupledRecorder", "Failed to interrupt consumer", e) }
     }
 }

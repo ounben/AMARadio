@@ -2,6 +2,7 @@ package com.ounben.amaradio.recorder
 
 import android.content.Context
 import android.os.Build
+import android.util.Log
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -39,7 +40,8 @@ fun RecordButtonWithTimer(
     val showRecorder = remember(context) {
         try {
             context.resources.getBoolean(R.bool.show_recorder_button)
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w("RecordButtonWithTimer", "Failed reading show_recorder_button resource", e)
             false
         }
     }
@@ -60,11 +62,15 @@ fun RecordButtonWithTimer(
     Box(modifier = modifier) {
         IconButton(
             onClick = {
-                when {
-                    isThisStationRecording -> recordManager.stopRecording()
-                    isOtherStationRecording -> showTimerMenu = true
-                    currentStation != null -> showTimerMenu = true
-                    else -> Toast.makeText(context, noStationMsg, Toast.LENGTH_SHORT).show()
+                try {
+                    when {
+                        isThisStationRecording -> recordManager.stopRecording()
+                        isOtherStationRecording -> showTimerMenu = true
+                        currentStation != null -> showTimerMenu = true
+                        else -> Toast.makeText(context, noStationMsg, Toast.LENGTH_SHORT).show()
+                    }
+                } catch (t: Throwable) {
+                    Log.e("RecordButtonWithTimer", "Record button click failed", t)
                 }
             }
         ) {
@@ -101,7 +107,11 @@ fun RecordButtonWithTimer(
                     },
                     onClick = {
                         showTimerMenu = false
-                        recordManager.stopRecording()
+                        try {
+                            recordManager.stopRecording()
+                        } catch (t: Throwable) {
+                            Log.e("RecordButtonWithTimer", "Stop active recording failed", t)
+                        }
                     }
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
@@ -147,13 +157,17 @@ fun RecordButtonWithTimer(
                     leadingIcon = { Icon(Icons.Default.Timer, contentDescription = null, tint = AmaradioAmber) },
                     onClick = {
                         showTimerMenu = false
-                        val station = currentStation ?: return@DropdownMenuItem
-                        val liveState = recordManager.recordingState.value
-                        if (liveState.isRecording && liveState.stationUuid != station.StationUuid) {
-                            pendingReplaceRequest = Pair(durationMs, liveState.stationName)
-                        } else if (!liveState.isRecording) {
-                            requestRecordingNotificationPermissionIfNeeded(context)
-                            recordManager.startRecording(station, durationMs)
+                        try {
+                            val station = currentStation ?: return@DropdownMenuItem
+                            val liveState = recordManager.recordingState.value
+                            if (liveState.isRecording && liveState.stationUuid != station.StationUuid) {
+                                pendingReplaceRequest = Pair(durationMs, liveState.stationName)
+                            } else if (!liveState.isRecording) {
+                                requestRecordingNotificationPermissionIfNeeded(context)
+                                recordManager.startRecording(station, durationMs)
+                            }
+                        } catch (t: Throwable) {
+                            Log.e("RecordButtonWithTimer", "Starting recording failed", t)
                         }
                     }
                 )
@@ -168,8 +182,12 @@ fun RecordButtonWithTimer(
                 newStationName = targetStation.Name,
                 onConfirm = {
                     pendingReplaceRequest = null
-                    requestRecordingNotificationPermissionIfNeeded(context)
-                    recordManager.replaceRecording(targetStation, durationMs)
+                    try {
+                        requestRecordingNotificationPermissionIfNeeded(context)
+                        recordManager.replaceRecording(targetStation, durationMs)
+                    } catch (t: Throwable) {
+                        Log.e("RecordButtonWithTimer", "Replacing recording failed", t)
+                    }
                 },
                 onDismiss = {
                     pendingReplaceRequest = null
@@ -229,19 +247,23 @@ fun ReplaceRecordingWarningDialog(
 }
 
 internal fun requestRecordingNotificationPermissionIfNeeded(context: Context) {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        if (androidx.core.content.ContextCompat.checkSelfPermission(
-                context,
-                android.Manifest.permission.POST_NOTIFICATIONS
-            ) != android.content.pm.PackageManager.PERMISSION_GRANTED
-        ) {
-            (context as? android.app.Activity)?.let { activity ->
-                androidx.core.app.ActivityCompat.requestPermissions(
-                    activity,
-                    arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
-                    101
-                )
+    try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (androidx.core.content.ContextCompat.checkSelfPermission(
+                    context,
+                    android.Manifest.permission.POST_NOTIFICATIONS
+                ) != android.content.pm.PackageManager.PERMISSION_GRANTED
+            ) {
+                (context as? android.app.Activity)?.let { activity ->
+                    androidx.core.app.ActivityCompat.requestPermissions(
+                        activity,
+                        arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
+                        101
+                    )
+                }
             }
         }
+    } catch (t: Throwable) {
+        Log.w("RecordButtonWithTimer", "Failed requesting POST_NOTIFICATIONS permission", t)
     }
 }

@@ -30,90 +30,97 @@ class OggStreamHandler {
 
     fun processOggChunk(buffer: ByteArray, length: Int): ByteArray {
         if (length <= 0) return ByteArray(0)
-
-        // Append incoming bytes to pending buffer
-        val combined = ByteArray(pending.size + length)
-        if (pending.isNotEmpty()) {
-            System.arraycopy(pending, 0, combined, 0, pending.size)
-        }
-        System.arraycopy(buffer, 0, combined, pending.size, length)
-
-        var offset = 0
-        val totalLen = combined.size
-
-        // 1. Synchronize to initial OggS page (preferring BOS page with headerType & 0x02)
-        if (!hasSyncedBos) {
-            val foundOffset = findInitialOggPage(combined, totalLen)
-            if (foundOffset < 0) {
-                // Keep last 3 bytes in case "OggS" straddles the chunk boundary
-                val keep = minOf(3, totalLen)
-                discardedLeadingBytes += (totalLen - keep)
-                pending = combined.copyOfRange(totalLen - keep, totalLen)
-                return ByteArray(0)
+        return try {
+            val safeLen = minOf(length, buffer.size)
+            // Append incoming bytes to pending buffer
+            val combined = ByteArray(pending.size + safeLen)
+            if (pending.isNotEmpty()) {
+                System.arraycopy(pending, 0, combined, 0, pending.size)
             }
-            discardedLeadingBytes += foundOffset
-            hasSyncedBos = true
-            offset = foundOffset
-        }
+            System.arraycopy(buffer, 0, combined, pending.size, safeLen)
 
-        val out = ByteArrayOutputStream(totalLen)
+            var offset = 0
+            val totalLen = combined.size
 
-        // 2. Process all COMPLETE Ogg pages currently in the buffer
-        while (offset <= totalLen - 27) {
-            if (!isOggCapture(combined, offset)) {
-                val nextSync = findNextOggCapture(combined, offset + 1, totalLen)
-                if (nextSync < 0) {
-                    val keep = minOf(3, totalLen - offset)
-                    offset = totalLen - keep
+            // 1. Synchronize to initial OggS page (preferring BOS page with headerType & 0x02)
+            if (!hasSyncedBos) {
+                val foundOffset = findInitialOggPage(combined, totalLen)
+                if (foundOffset < 0) {
+                    // Keep last 3 bytes in case "OggS" straddles the chunk boundary
+                    val keep = minOf(3, totalLen)
+                    discardedLeadingBytes += (totalLen - keep)
+                    pending = combined.copyOfRange(totalLen - keep, totalLen)
+                    return ByteArray(0)
+                }
+                discardedLeadingBytes += foundOffset
+                hasSyncedBos = true
+                offset = foundOffset
+            }
+
+            val out = ByteArrayOutputStream(totalLen)
+
+            // 2. Process all COMPLETE Ogg pages currently in the buffer
+            while (offset <= totalLen - 27) {
+                if (!isOggCapture(combined, offset)) {
+                    val nextSync = findNextOggCapture(combined, offset + 1, totalLen)
+                    if (nextSync < 0) {
+                        val keep = minOf(3, totalLen - offset)
+                        offset = totalLen - keep
+                        break
+                    }
+                    offset = nextSync
+                    if (offset > totalLen - 27) break
+                }
+
+                val version = combined[offset + 4].toInt() and 0xFF
+                if (version != 0) {
+                    offset++
+                    continue
+                }
+
+                val pageSegments = combined[offset + 26].toInt() and 0xFF
+                val pageHeaderSize = 27 + pageSegments
+                if (offset + pageHeaderSize > totalLen) {
+                    // Incomplete page header -> wait for more bytes
                     break
                 }
-                offset = nextSync
-                if (offset > totalLen - 27) break
+
+                var payloadSize = 0
+                for (s in 0 until pageSegments) {
+                    payloadSize += combined[offset + 27 + s].toInt() and 0xFF
+                }
+                val totalPageSize = pageHeaderSize + payloadSize
+                if (offset + totalPageSize > totalLen) {
+                    // Incomplete page payload -> wait for more bytes
+                    break
+                }
+
+                val page = combined.copyOfRange(offset, offset + totalPageSize)
+                processCompletePage(page, pageHeaderSize)
+                out.write(page)
+                offset += totalPageSize
             }
 
-            val version = combined[offset + 4].toInt() and 0xFF
-            if (version != 0) {
-                offset++
-                continue
-            }
-
-            val pageSegments = combined[offset + 26].toInt() and 0xFF
-            val pageHeaderSize = 27 + pageSegments
-            if (offset + pageHeaderSize > totalLen) {
-                // Incomplete page header -> wait for more bytes
-                break
-            }
-
-            var payloadSize = 0
-            for (s in 0 until pageSegments) {
-                payloadSize += combined[offset + 27 + s].toInt() and 0xFF
-            }
-            val totalPageSize = pageHeaderSize + payloadSize
-            if (offset + totalPageSize > totalLen) {
-                // Incomplete page payload -> wait for more bytes
-                break
-            }
-
-            val page = combined.copyOfRange(offset, offset + totalPageSize)
-            processCompletePage(page, pageHeaderSize)
-            out.write(page)
-            offset += totalPageSize
-        }
-
-        // Preserve remaining incomplete bytes for the next chunk
-        pending = if (offset < totalLen) {
-            val remLen = totalLen - offset
-            if (remLen > MAX_PENDING_BYTES) {
-                // Safety valve against malformed non-Ogg streams
-                ByteArray(0)
+            // Preserve remaining incomplete bytes for the next chunk
+            pending = if (offset < totalLen) {
+                val remLen = totalLen - offset
+                if (remLen > MAX_PENDING_BYTES) {
+                    // Safety valve against malformed non-Ogg streams
+                    Log.w(TAG, "Pending OGG buffer exceeded $MAX_PENDING_BYTES bytes ($remLen), resetting buffer")
+                    ByteArray(0)
+                } else {
+                    combined.copyOfRange(offset, totalLen)
+                }
             } else {
-                combined.copyOfRange(offset, totalLen)
+                ByteArray(0)
             }
-        } else {
+
+            out.toByteArray()
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error processing OGG chunk (len=$length, pending=${pending.size})", t)
+            pending = ByteArray(0)
             ByteArray(0)
         }
-
-        return out.toByteArray()
     }
 
     /**

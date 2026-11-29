@@ -8,9 +8,12 @@ import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import com.ounben.amaradio.database.user.RecordEntity
 import com.ounben.amaradio.database.user.RecordTrackEntity
 import com.ounben.amaradio.station.DataRadioStation
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -57,6 +60,11 @@ class RecordManager private constructor(private val context: Context) {
     private val _recordingState = MutableStateFlow(RecordingState())
     val recordingState: StateFlow<RecordingState> = _recordingState.asStateFlow()
 
+    private val scopeExceptionHandler = CoroutineExceptionHandler { _, throwable ->
+        Log.e(TAG, "Unhandled coroutine exception in RecordManager", throwable)
+    }
+    private val recordScope = CoroutineScope(Dispatchers.IO + SupervisorJob() + scopeExceptionHandler)
+
     private val sessionLock = Any()
     private val sessionIdGenerator = AtomicLong(0L)
     @Volatile
@@ -99,22 +107,37 @@ class RecordManager private constructor(private val context: Context) {
             startTimeMs = session.startTimeMs
         )
 
-        RecordService.startService(context, station.Name)
+        try {
+            RecordService.startService(context, station.Name)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to start RecordService for ${station.Name}", t)
+        }
 
         // Schedule auto-stop timer if duration is specified (> 0)
         if (timerDurationMs > 0) {
-            session.autoStopJob = CoroutineScope(Dispatchers.IO).launch {
-                kotlinx.coroutines.delay(timerDurationMs)
-                if (session.isActive) {
-                    Log.d("RecordManager", "Auto-stop recording timer expired for ${station.Name}")
-                    stopSession(session)
+            session.autoStopJob = recordScope.launch {
+                try {
+                    kotlinx.coroutines.delay(timerDurationMs)
+                    if (session.isActive) {
+                        Log.d(TAG, "Auto-stop recording timer expired for ${station.Name}")
+                        stopSession(session)
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    Log.e(TAG, "Auto-stop recording timer failed for ${station.Name}", t)
                 }
             }
         }
 
         // Start independent background recording stream on dedicated MAX_PRIORITY thread
         session.recordingThread = Thread({
-            startIndependentRecordingStream(session)
+            try {
+                startIndependentRecordingStream(session)
+            } catch (t: Throwable) {
+                Log.e(TAG, "Fatal error in recording thread for ${station.Name}", t)
+                stopSession(session)
+            }
         }, "AMARadio-Recorder-Thread-${session.id}").apply {
             priority = Thread.MAX_PRIORITY
             start()
@@ -134,15 +157,26 @@ class RecordManager private constructor(private val context: Context) {
 
     private fun startIndependentRecordingStream(session: RecordingSession) {
         val station = session.station
-        val isolatedClient = okhttp3.OkHttpClient.Builder()
-            .connectionPool(okhttp3.ConnectionPool(2, 5, TimeUnit.MINUTES))
-            .dispatcher(okhttp3.Dispatcher().apply { maxRequestsPerHost = 2 })
-            .connectTimeout(15, TimeUnit.SECONDS)
-            .readTimeout(0, TimeUnit.MILLISECONDS)
-            .build()
+        val isolatedClient = try {
+            okhttp3.OkHttpClient.Builder()
+                .connectionPool(okhttp3.ConnectionPool(2, 5, TimeUnit.MINUTES))
+                .dispatcher(okhttp3.Dispatcher().apply { maxRequestsPerHost = 2 })
+                .connectTimeout(15, TimeUnit.SECONDS)
+                .readTimeout(0, TimeUnit.MILLISECONDS)
+                .build()
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to create OkHttpClient for ${station.Name}", t)
+            stopSession(session)
+            return
+        }
         session.httpClient = isolatedClient
 
-        val userAgent = com.ounben.amaradio.Utils.getUserAgent(context)
+        val userAgent = try {
+            com.ounben.amaradio.Utils.getUserAgent(context)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to resolve User-Agent, using fallback", t)
+            "AMARadio"
+        }
 
         if (station.StreamUrl.lowercase().contains(".m3u8") || station.Hls == 1) {
             recordViaHls(session, isolatedClient, station.StreamUrl, userAgent)
@@ -153,14 +187,19 @@ class RecordManager private constructor(private val context: Context) {
         var reconnectAttempts = 0
 
         while (session.isActive) {
-            val request = okhttp3.Request.Builder()
-                .url(currentStreamUrl)
-                .header("User-Agent", userAgent)
-                .build()
-
             var detectedHlsUrl: String? = null
 
             try {
+                val request = try {
+                    okhttp3.Request.Builder()
+                        .url(currentStreamUrl)
+                        .header("User-Agent", userAgent)
+                        .build()
+                } catch (e: IllegalArgumentException) {
+                    Log.e(TAG, "Invalid stream URL for ${station.Name}: '$currentStreamUrl'", e)
+                    stopSession(session)
+                    break
+                }
                 isolatedClient.newCall(request).execute().use { response ->
                     if (!session.isActive) return
                     if (!response.isSuccessful) {
@@ -251,11 +290,14 @@ class RecordManager private constructor(private val context: Context) {
                             }
                         },
                         onDiskError = { e ->
-                            Log.e("RecordManager", "Storage full or disk write failed", e)
+                            Log.e(TAG, "Storage full or disk write failed", e)
+                            val errMsg = try {
+                                context.getString(com.ounben.amaradio.R.string.database_error_no_space)
+                            } catch (_: Exception) {
+                                e.localizedMessage ?: "Disk write failed"
+                            }
                             updateStateIfActive(session) {
-                                it.copy(
-                                    error = context.getString(com.ounben.amaradio.R.string.database_error_no_space)
-                                )
+                                it.copy(error = errMsg)
                             }
                             stopSession(session)
                         }
@@ -276,16 +318,16 @@ class RecordManager private constructor(private val context: Context) {
                     recordViaHls(session, isolatedClient, hlsUrl, userAgent)
                     return
                 }
-            } catch (e: Exception) {
+            } catch (t: Throwable) {
                 if (!session.isActive) break
-                Log.w("RecordManager", "Recording stream disconnected: ${e.message}. Reconnecting in 2s...")
+                Log.w(TAG, "Recording stream disconnected: ${t.message}. Reconnecting in 2s...", t)
                 reconnectAttempts++
                 if (reconnectAttempts > 5) {
-                    Log.e("RecordManager", "Max reconnect attempts reached")
+                    Log.e(TAG, "Max reconnect attempts reached for ${station.Name}")
                     stopSession(session)
                     break
                 }
-                try { Thread.sleep(2000) } catch (_: Exception) {}
+                try { Thread.sleep(2000) } catch (_: InterruptedException) { break }
             }
         }
     }
@@ -297,34 +339,55 @@ class RecordManager private constructor(private val context: Context) {
         userAgent: String
     ) {
         val station = session.station
-        HlsResolver.recordHlsStream(
-            httpClient = httpClient,
-            m3u8Url = hlsUrl,
-            userAgent = userAgent,
-            isRecording = { session.isActive },
-            onAudioData = { data, len ->
-                if (!session.isActive) return@recordHlsStream
-                if (!session.initialFormatDetected) {
-                    val detectedFormat = FormatParser.detectFormat(station.Codec, "audio/aac", data.copyOf(minOf(len, 16384)))
-                    val writer = MediaWriter(context, station.Name, detectedFormat, isHls = true)
-                    if (writer.openStream(station.StationUuid)) {
-                        session.mediaWriter = writer
-                        session.initialFormatDetected = true
-                        updateStateIfActive(session) {
-                            it.copy(formatExtension = FormatParser.AudioFormat.M4A.extension)
+        try {
+            HlsResolver.recordHlsStream(
+                httpClient = httpClient,
+                m3u8Url = hlsUrl,
+                userAgent = userAgent,
+                isRecording = { session.isActive },
+                onAudioData = { data, len ->
+                    if (!session.isActive) return@recordHlsStream
+                    if (!session.initialFormatDetected) {
+                        val detectedFormat = FormatParser.detectFormat(station.Codec, "audio/aac", data.copyOf(minOf(len, 16384)))
+                        val writer = MediaWriter(context, station.Name, detectedFormat, isHls = true)
+                        if (writer.openStream(station.StationUuid)) {
+                            session.mediaWriter = writer
+                            session.initialFormatDetected = true
+                            updateStateIfActive(session) {
+                                it.copy(formatExtension = FormatParser.AudioFormat.M4A.extension)
+                            }
+                        } else {
+                            Log.e(TAG, "Failed to open HLS MediaWriter stream for ${station.Name}")
+                            stopSession(session)
+                            return@recordHlsStream
                         }
                     }
+                    try {
+                        session.mediaWriter?.write(data, len)
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "HLS disk write failed for ${station.Name}", t)
+                        val errMsg = try {
+                            context.getString(com.ounben.amaradio.R.string.database_error_no_space)
+                        } catch (_: Exception) {
+                            t.localizedMessage ?: "Disk write failed"
+                        }
+                        updateStateIfActive(session) { it.copy(error = errMsg) }
+                        stopSession(session)
+                        return@recordHlsStream
+                    }
+                    val elapsed = System.currentTimeMillis() - session.startTimeMs
+                    updateStateIfActive(session) {
+                        it.copy(
+                            durationMs = elapsed,
+                            fileSizeBytes = it.fileSizeBytes + len
+                        )
+                    }
                 }
-                session.mediaWriter?.write(data, len)
-                val elapsed = System.currentTimeMillis() - session.startTimeMs
-                updateStateIfActive(session) {
-                    it.copy(
-                        durationMs = elapsed,
-                        fileSizeBytes = it.fileSizeBytes + len
-                    )
-                }
-            }
-        )
+            )
+        } catch (t: Throwable) {
+            Log.e(TAG, "HLS recording loop failed for ${station.Name}", t)
+            stopSession(session)
+        }
     }
 
     private fun resolvePlaylistStreamUrl(
@@ -334,36 +397,47 @@ class RecordManager private constructor(private val context: Context) {
         contentType: String?,
         sampleBytes: ByteArray
     ): String? {
-        val isPlsOrM3u = url.lowercase().endsWith(".pls") ||
-            url.lowercase().endsWith(".m3u") ||
-            (contentType != null && (contentType.contains("scpls") || contentType.contains("mpegurl") || contentType.contains("playlist")))
+        return try {
+            val isPlsOrM3u = url.lowercase().endsWith(".pls") ||
+                url.lowercase().endsWith(".m3u") ||
+                (contentType != null && (contentType.contains("scpls") || contentType.contains("mpegurl") || contentType.contains("playlist")))
 
-        val text = String(sampleBytes, Charsets.UTF_8)
-        // Do not treat HLS playlists as simple M3U redirect lists
-        if (text.contains("#EXT-X-", ignoreCase = true)) return null
+            val text = String(sampleBytes, Charsets.UTF_8)
+            // Do not treat HLS playlists as simple M3U redirect lists
+            if (text.contains("#EXT-X-", ignoreCase = true)) return null
 
-        if (text.contains("[playlist]") || text.contains("File1=", ignoreCase = true)) {
-            val fileMatch = Regex("""File1\s*=\s*(https?://[^\s\r\n]+)""", RegexOption.IGNORE_CASE).find(text)
-            if (fileMatch != null) return fileMatch.groupValues[1].trim()
-        } else if (text.contains("#EXTM3U") || text.lines().any { it.trim().startsWith("http") }) {
-            val line = text.lines().firstOrNull { it.trim().startsWith("http") }
-            if (line != null) return line.trim()
-        }
+            if (text.contains("[playlist]") || text.contains("File1=", ignoreCase = true)) {
+                val fileMatch = Regex("""File1\s*=\s*(https?://[^\s\r\n]+)""", RegexOption.IGNORE_CASE).find(text)
+                if (fileMatch != null) return fileMatch.groupValues[1].trim()
+            } else if (text.contains("#EXTM3U") || text.lines().any { it.trim().startsWith("http") }) {
+                val line = text.lines().firstOrNull { it.trim().startsWith("http") }
+                if (line != null) return line.trim()
+            }
 
-        if (isPlsOrM3u) {
-            try {
-                val req = okhttp3.Request.Builder().url(url).header("User-Agent", userAgent).build()
-                client.newCall(req).execute().use { res ->
-                    val bodyText = res.body?.string() ?: ""
-                    val fileMatch = Regex("""File1\s*=\s*(https?://[^\s\r\n]+)""", RegexOption.IGNORE_CASE).find(bodyText)
-                    if (fileMatch != null) return fileMatch.groupValues[1].trim()
-                    val line = bodyText.lines().firstOrNull { it.trim().startsWith("http") }
-                    if (line != null) return line.trim()
+            if (isPlsOrM3u) {
+                try {
+                    val req = okhttp3.Request.Builder().url(url).header("User-Agent", userAgent).build()
+                    client.newCall(req).execute().use { res ->
+                        if (!res.isSuccessful) {
+                            Log.w(TAG, "Playlist fetch returned HTTP ${res.code} for $url")
+                            return null
+                        }
+                        val bodyText = res.body?.string() ?: ""
+                        val fileMatch = Regex("""File1\s*=\s*(https?://[^\s\r\n]+)""", RegexOption.IGNORE_CASE).find(bodyText)
+                        if (fileMatch != null) return fileMatch.groupValues[1].trim()
+                        val line = bodyText.lines().firstOrNull { it.trim().startsWith("http") }
+                        if (line != null) return line.trim()
+                    }
+                } catch (t: Throwable) {
+                    Log.w(TAG, "Failed to fetch playlist $url: ${t.message}", t)
                 }
-            } catch (_: Exception) {}
-        }
+            }
 
-        return null
+            null
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to resolve playlist URL $url: ${t.message}", t)
+            null
+        }
     }
 
     fun stopRecording() {
@@ -385,35 +459,49 @@ class RecordManager private constructor(private val context: Context) {
         val session = activeSession ?: return null
         activeSession = null
         session.isActive = false
-        session.autoStopJob?.cancel()
+        try { session.autoStopJob?.cancel() } catch (e: Exception) { Log.w(TAG, "Failed to cancel autoStopJob", e) }
         session.autoStopJob = null
-        session.activeDecoupledRecorder?.stop()
-        session.httpClient?.dispatcher?.cancelAll()
-        session.recordingThread?.interrupt()
+        try { session.activeDecoupledRecorder?.stop() } catch (e: Exception) { Log.w(TAG, "Failed to stop decoupledRecorder", e) }
+        try { session.httpClient?.dispatcher?.cancelAll() } catch (e: Exception) { Log.w(TAG, "Failed to cancel OkHttp calls", e) }
+        try { session.recordingThread?.interrupt() } catch (e: Exception) { Log.w(TAG, "Failed to interrupt recordingThread", e) }
 
         if (stopForegroundService) {
             _recordingState.value = RecordingState(isRecording = false)
-            RecordService.stopService(context)
+            try {
+                RecordService.stopService(context)
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to stop RecordService", t)
+            }
         }
         return session
     }
 
     private fun finalizeDetachedSessionAsync(session: RecordingSession) {
-        CoroutineScope(Dispatchers.IO).launch {
-            val thread = session.recordingThread
-            if (thread != null && thread !== Thread.currentThread()) {
-                try {
-                    thread.join(3000L)
-                } catch (_: InterruptedException) {}
-            }
-            val writer = session.mediaWriter
-            val chapters = synchronized(session.trackChapters) { session.trackChapters.toList() }
-            session.mediaWriter = null
-            if (writer != null) {
-                val result = writer.finalizeFile(session.station.StationUuid)
-                if (result != null) {
-                    saveRecordingToDatabase(session.station, session.startTimeMs, result, chapters)
+        recordScope.launch {
+            try {
+                val thread = session.recordingThread
+                if (thread != null && thread !== Thread.currentThread()) {
+                    try {
+                        thread.join(3000L)
+                    } catch (_: InterruptedException) {
+                        Log.d(TAG, "Interrupted while waiting for recording thread ${session.id}")
+                    }
                 }
+                val writer = session.mediaWriter
+                val chapters = synchronized(session.trackChapters) { session.trackChapters.toList() }
+                session.mediaWriter = null
+                if (writer != null) {
+                    val result = writer.finalizeFile(session.station.StationUuid)
+                    if (result != null) {
+                        saveRecordingToDatabase(session.station, session.startTimeMs, result, chapters)
+                    } else {
+                        Log.w(TAG, "Finalizing recording produced no output for ${session.station.Name}")
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to finalize recording session for ${session.station.Name}", t)
             }
         }
     }
@@ -424,7 +512,7 @@ class RecordManager private constructor(private val context: Context) {
         result: MediaWriter.RecordingResult,
         chapters: List<Pair<String, Long>>
     ) {
-        CoroutineScope(Dispatchers.IO).launch {
+        recordScope.launch {
             try {
                 val userDb = AMARadioUserDatabase.getDatabase(context)
                 val recordDao = userDb.recordDao()
@@ -472,17 +560,25 @@ class RecordManager private constructor(private val context: Context) {
                         recordDao.insertTracks(trackEntities)
                     }
                     withContext(Dispatchers.Main) {
-                        Utils.showToast(context, com.ounben.amaradio.R.string.notify_recording_saved)
+                        try {
+                            Utils.showToast(context, com.ounben.amaradio.R.string.notify_recording_saved)
+                        } catch (t: Throwable) {
+                            Log.w(TAG, "Failed to show recording saved toast", t)
+                        }
                         Unit
                     }
                 }
-            } catch (e: Exception) {
-                Log.e("RecordManager", "Error saving recording to DB", e)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Error saving recording to DB", t)
             }
         }
     }
 
     companion object {
+        private const val TAG = "RecordManager"
+
         @Volatile
         private var instance: RecordManager? = null
 
