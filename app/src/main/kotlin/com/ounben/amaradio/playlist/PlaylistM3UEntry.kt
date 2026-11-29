@@ -25,31 +25,35 @@ class PlaylistM3UEntry {
 
     private fun decode() {
         val h = header ?: return
-        if (h.startsWith(EXTINF)) {
-            if (Utils.isDebug) Log.d(TAG, "found EXTINF:$h")
-            val attributes = h.substring(EXTINF.length)
-            val sep = attributes.indexOf(",")
-            if (sep != -1) {
-                val timeStr = attributes.substring(0, sep).trim()
-                length = timeStr.toIntOrNull() ?: -1
-                title = attributes.substring(sep + 1)
-            }
-        } else if (h.startsWith(STREAMINF)) {
-            if (Utils.isDebug) Log.d(TAG, "found STREAMINFO:$h")
-            isStreamInformation = true
-            val attributes = h.substring(STREAMINF.length)
-            val attributesList = attributes.split(",")
-            for (attr in attributesList) {
-                val trimmedAttr = attr.trim()
-                if (trimmedAttr.startsWith(STREAMINF_BANDWIDTH)) {
-                    val paramStr = trimmedAttr.substring(STREAMINF_BANDWIDTH.length)
-                    bitrate = paramStr.toIntOrNull() ?: -1
+        try {
+            if (h.startsWith(EXTINF)) {
+                if (Utils.isDebug) Log.d(TAG, "found EXTINF:$h")
+                val attributes = h.substring(EXTINF.length)
+                val sep = attributes.indexOf(",")
+                if (sep != -1) {
+                    val timeStr = attributes.substring(0, sep).trim()
+                    length = timeStr.toIntOrNull() ?: -1
+                    title = attributes.substring(sep + 1)
                 }
-                if (trimmedAttr.startsWith(STREAMINF_PROGRAM)) {
-                    val paramStr = trimmedAttr.substring(STREAMINF_PROGRAM.length)
-                    programId = paramStr.toIntOrNull() ?: -1
+            } else if (h.startsWith(STREAMINF)) {
+                if (Utils.isDebug) Log.d(TAG, "found STREAMINFO:$h")
+                isStreamInformation = true
+                val attributes = h.substring(STREAMINF.length)
+                val attributesList = attributes.split(",")
+                for (attr in attributesList) {
+                    val trimmedAttr = attr.trim()
+                    if (trimmedAttr.startsWith(STREAMINF_BANDWIDTH)) {
+                        val paramStr = trimmedAttr.substring(STREAMINF_BANDWIDTH.length)
+                        bitrate = paramStr.toIntOrNull() ?: -1
+                    }
+                    if (trimmedAttr.startsWith(STREAMINF_PROGRAM)) {
+                        val paramStr = trimmedAttr.substring(STREAMINF_PROGRAM.length)
+                        programId = paramStr.toIntOrNull() ?: -1
+                    }
                 }
             }
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to decode M3U entry header: $h", t)
         }
     }
 

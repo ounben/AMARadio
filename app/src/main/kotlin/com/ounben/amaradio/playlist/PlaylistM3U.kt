@@ -1,7 +1,7 @@
 package com.ounben.amaradio.playlist
 
+import android.util.Log
 import java.io.BufferedReader
-import java.io.IOException
 import java.io.StringReader
 import java.net.MalformedURLException
 import java.net.URL
@@ -21,54 +21,50 @@ class PlaylistM3U(private val path: URL, private val fullText: String) {
         for (line in lines) {
             try {
                 decodeLine(line)
-            } catch (e: MalformedURLException) {
-                // Ignore
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to decode M3U line", t)
             }
         }
     }
 
     @Throws(MalformedURLException::class)
     private fun resolveToBase(file: String): URL {
-        val oldPath = path.path
-        val filePath = getBasePath(oldPath) + "/" + file
-        return URL(path.protocol, path.host, path.port, filePath)
+        return URL(path, file)
     }
 
     @Throws(MalformedURLException::class)
     private fun decodeLine(line: String) {
-        if (line.startsWith(EXTENDED)) {
+        val trimmed = line.trim().removePrefix("\uFEFF")
+        if (trimmed.isEmpty()) return
+
+        if (trimmed.startsWith(EXTENDED)) {
             extended = true
-        } else if (line.startsWith(COMMENTMARKER)) {
+        } else if (trimmed.startsWith(COMMENTMARKER)) {
             if (extended) {
-                header = line
+                header = trimmed
             }
         } else {
-            val lineLower = line.lowercase(Locale.ROOT)
+            val lineLower = trimmed.lowercase(Locale.ROOT)
             if (lineLower.startsWith("http://") || lineLower.startsWith("https://")) {
-                entries.add(PlaylistM3UEntry(header, line))
+                entries.add(PlaylistM3UEntry(header, trimmed))
             } else {
-                entries.add(PlaylistM3UEntry(header, resolveToBase(line).toString()))
+                entries.add(PlaylistM3UEntry(header, resolveToBase(trimmed).toString()))
             }
             header = null
         }
     }
 
-    private fun getBasePath(fullPath: String): String {
-        val sep = fullPath.lastIndexOf('/')
-        return if (sep != -1) fullPath.substring(0, sep) else ""
-    }
-
     private fun getLines(): Array<String> {
-        val r = StringReader(fullText)
-        val br = BufferedReader(r)
         val list = ArrayList<String>()
         try {
-            var line: String?
-            while (br.readLine().also { line = it } != null) {
-                list.add(line!!)
+            BufferedReader(StringReader(fullText)).use { br ->
+                var line: String?
+                while (br.readLine().also { line = it } != null) {
+                    list.add(line ?: continue)
+                }
             }
-        } catch (e: IOException) {
-            // Ignore
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read M3U playlist lines", t)
         }
         return list.toTypedArray()
     }
@@ -78,6 +74,7 @@ class PlaylistM3U(private val path: URL, private val fullText: String) {
     }
 
     companion object {
+        private const val TAG = "PlaylistM3U"
         const val COMMENTMARKER = "#"
         const val EXTENDED = "#EXTM3U"
     }
