@@ -20,6 +20,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -29,6 +30,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.media3.common.util.UnstableApi
 import androidx.compose.ui.text.intl.Locale
@@ -109,32 +111,58 @@ fun MainTopBar(
                         keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() })
                     )
                 } else {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_cat_face),
-                            contentDescription = null,
-                            modifier = Modifier
-                                .size(28.dp)
-                                .clip(RoundedCornerShape(6.dp)),
-                            tint = Color.Unspecified
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = stringResource(R.string.app_name),
-                            color = AmaradioAmber,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 18.sp,
+                    val titleText = stringResource(R.string.app_name)
+                    val titleStyle = LocalTextStyle.current.copy(
+                        color = AmaradioAmber,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp
+                    )
+                    val textMeasurer = rememberTextMeasurer()
+                    val textWidthPx = remember(titleText, titleStyle, textMeasurer) {
+                        textMeasurer.measure(
+                            text = titleText,
+                            style = titleStyle,
                             maxLines = 1,
-                            softWrap = false,
-                            overflow = TextOverflow.Clip
-                        )
-                        if (isLoading) {
-                            Spacer(modifier = Modifier.width(6.dp))
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(16.dp),
-                                strokeWidth = 2.dp,
-                                color = AmaradioAmber
+                            softWrap = false
+                        ).size.width
+                    }
+
+                    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                        val requiredWidthPx = with(LocalDensity.current) {
+                            28.dp.roundToPx() +
+                                6.dp.roundToPx() +
+                                textWidthPx +
+                                if (isLoading) (6.dp + 16.dp).roundToPx() else 0
+                        }
+                        val showTitleText = requiredWidthPx <= constraints.maxWidth
+
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_cat_face),
+                                contentDescription = if (showTitleText) null else titleText,
+                                modifier = Modifier
+                                    .size(28.dp)
+                                    .clip(RoundedCornerShape(6.dp)),
+                                tint = Color.Unspecified
                             )
+                            if (showTitleText) {
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = titleText,
+                                    style = titleStyle,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Clip
+                                )
+                            }
+                            if (isLoading) {
+                                Spacer(modifier = Modifier.width(6.dp))
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(16.dp),
+                                    strokeWidth = 2.dp,
+                                    color = AmaradioAmber
+                                )
+                            }
                         }
                     }
                 }
