@@ -15,8 +15,11 @@ import com.ounben.amaradio.CountryCodeDictionary
 import com.ounben.amaradio.R
 import com.ounben.amaradio.StationSaveManager
 import com.ounben.amaradio.Utils
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.parcelize.IgnoredOnParcel
@@ -80,10 +83,18 @@ data class DataRadioStation(
             list.add(Codec)
         }
         if (ClickCount > 0) {
-            list.add(context.getString(R.string.station_details_clicks, ClickCount))
+            try {
+                list.add(context.getString(R.string.station_details_clicks, ClickCount))
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to format click count", t)
+            }
         }
         if (Votes > 0) {
-            list.add(context.getString(R.string.station_details_votes, Votes))
+            try {
+                list.add(context.getString(R.string.station_details_votes, Votes))
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to format vote count", t)
+            }
         }
         val result = TextUtils.join(" | ", list)
         shortDetailsCache = result
@@ -103,13 +114,26 @@ data class DataRadioStation(
             list.add(Codec)
         }
         if (ClickCount > 0) {
-            list.add(context.getString(R.string.station_details_clicks, ClickCount))
+            try {
+                list.add(context.getString(R.string.station_details_clicks, ClickCount))
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to format click count", t)
+            }
         }
         if (Votes > 0) {
-            list.add(context.getString(R.string.station_details_votes, Votes))
+            try {
+                list.add(context.getString(R.string.station_details_votes, Votes))
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to format vote count", t)
+            }
         }
         if (!TextUtils.isEmpty(CountryCode)) {
-            val localizedCountry = CountryCodeDictionary.instance.getCountryByCode(CountryCode)
+            val localizedCountry = try {
+                CountryCodeDictionary.instance.getCountryByCode(CountryCode)
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to resolve country code '$CountryCode'", t)
+                null
+            }
             if (!localizedCountry.isNullOrEmpty()) {
                 list.add(localizedCountry)
             } else if (!TextUtils.isEmpty(Country)) {
@@ -131,14 +155,23 @@ data class DataRadioStation(
     }
 
     suspend fun refresh(httpClient: OkHttpClient, context: Context): Boolean {
+        if (StationUuid.isBlank()) return false
         RefreshRetryCount++
-        val result = Utils.getStationByUuid(httpClient, context, StationUuid)
-        if (result != null) {
-            copyPropertiesFrom(result)
-            RefreshRetryCount = 0
-            return true
+        return try {
+            val result = Utils.getStationByUuid(httpClient, context, StationUuid)
+            if (result != null) {
+                copyPropertiesFrom(result)
+                RefreshRetryCount = 0
+                true
+            } else {
+                false
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to refresh station $StationUuid", t)
+            false
         }
-        return false
     }
 
     fun hasValidUuid(): Boolean {
@@ -188,29 +221,42 @@ data class DataRadioStation(
     }
 
     fun prepareShortcut(context: Context, cb: ShortcutReadyListener) {
-        val url = if (!hasIcon()) {
-            Utils.resourceToUri(context.resources, R.mipmap.ic_elgato_launcher).toString()
-        } else {
-            IconUrl
-        }
+        if (Name.isBlank() || StationUuid.isBlank()) return
+        val appContext = context.applicationContext ?: context
+        shortcutScope.launch {
+            try {
+                val url = if (!hasIcon()) {
+                    Utils.resourceToUri(appContext.resources, R.mipmap.ic_elgato_launcher).toString()
+                } else {
+                    IconUrl
+                }
 
-        CoroutineScope(Dispatchers.IO).launch {
-            val request = ImageRequest.Builder(context)
-                .data(url)
-                .error(R.mipmap.ic_elgato_launcher)
-                .size(128, 128)
-                .transformations(RoundedCornersTransformation(12f))
-                .build()
-            
-            val imageResult = context.imageLoader.execute(request)
-            if (imageResult is SuccessResult) {
-                val bitmap = (imageResult.drawable as? BitmapDrawable)?.bitmap
-                if (bitmap != null && Build.VERSION.SDK_INT >= 25) {
-                    val shortcut = Utils.createShortcut(context, this@DataRadioStation, bitmap)
-                    withContext(Dispatchers.Main) {
-                        cb.onShortcutReadyListener(shortcut)
+                val request = ImageRequest.Builder(appContext)
+                    .data(url)
+                    .error(R.mipmap.ic_elgato_launcher)
+                    .size(128, 128)
+                    .transformations(RoundedCornersTransformation(12f))
+                    .build()
+
+                val imageResult = appContext.imageLoader.execute(request)
+                if (imageResult is SuccessResult) {
+                    val bitmap = (imageResult.drawable as? BitmapDrawable)?.bitmap
+                        ?.takeUnless { it.isRecycled }
+                    if (bitmap != null && Build.VERSION.SDK_INT >= 25) {
+                        val shortcut = Utils.createShortcut(appContext, this@DataRadioStation, bitmap)
+                        withContext(Dispatchers.Main) {
+                            try {
+                                cb.onShortcutReadyListener(shortcut)
+                            } catch (t: Throwable) {
+                                Log.w(TAG, "ShortcutReadyListener callback failed for '$Name'", t)
+                            }
+                        }
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to prepare shortcut for '$Name' ($StationUuid)", t)
             }
         }
     }
@@ -221,8 +267,13 @@ data class DataRadioStation(
         const val RADIO_STATION_LOCAL_INFO_CHAGED = "com.ounben.amaradio.radiostation.changed"
         const val RADIO_STATION_UUID = "UUID"
 
-        private val jsonConfig = Json { 
-            ignoreUnknownKeys = true 
+        private val shortcutExceptionHandler = CoroutineExceptionHandler { _, throwable ->
+            Log.e(TAG, "Unhandled coroutine error in DataRadioStation shortcutScope", throwable)
+        }
+        private val shortcutScope = CoroutineScope(Dispatchers.IO + SupervisorJob() + shortcutExceptionHandler)
+
+        private val jsonConfig = Json {
+            ignoreUnknownKeys = true
             coerceInputValues = true
             encodeDefaults = true
         }
@@ -241,8 +292,8 @@ data class DataRadioStation(
         fun DecodeJsonStream(stream: java.io.InputStream): List<DataRadioStation>? {
             return try {
                 jsonConfig.decodeFromStream<List<DataRadioStation>>(stream)
-            } catch (e: Exception) {
-                Log.e(TAG, "DecodeJsonStream exception: ", e)
+            } catch (t: Throwable) {
+                Log.e(TAG, "DecodeJsonStream exception: ", t)
                 null
             }
         }
@@ -261,8 +312,8 @@ data class DataRadioStation(
             }
             return try {
                 jsonConfig.decodeFromString<List<DataRadioStation>>(trimmedJson)
-            } catch (e: Exception) {
-                Log.e(TAG, "DecodeJson exception: ", e)
+            } catch (t: Throwable) {
+                Log.e(TAG, "DecodeJson exception: ", t)
                 null
             }
         }
