@@ -21,11 +21,13 @@ import com.ounben.amaradio.database.toDataStation
 import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import com.ounben.amaradio.favorites.FavoriteListHelper
 import com.ounben.amaradio.station.DataRadioStation
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.guava.future
-import kotlinx.coroutines.withContext
+import java.util.Locale
 
 class AMARadioBrowser(private val app: AMARadioApp) {
     private val stationIdToStation = java.util.concurrent.ConcurrentHashMap<String, DataRadioStation>()
@@ -37,124 +39,153 @@ class AMARadioBrowser(private val app: AMARadioApp) {
                 }
             }
         )
-    private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-    
+    private val scope = CoroutineScope(
+        Dispatchers.IO + SupervisorJob() + CoroutineExceptionHandler { _, throwable ->
+            Log.e(TAG, "Uncaught coroutine exception in AMARadioBrowser", throwable)
+        }
+    )
+
     // Lazy init databases to prevent blocking service startup
     private val stationDao by lazy { AMARadioDatabase.getDatabase(app).stationDao() }
     private val userDb by lazy { AMARadioUserDatabase.getDatabase(app) }
 
     @androidx.annotation.OptIn(UnstableApi::class)
     fun onGetLibraryRoot(browser: MediaSession.ControllerInfo, params: LibraryParams?): ListenableFuture<LibraryResult<MediaItem>> {
-        val rootExtras = Bundle(params?.extras ?: Bundle.EMPTY).apply {
-            putBoolean("android.media.browse.CONTENT_STYLE_SUPPORTED", true)
-            putInt(
-                MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE,
-                MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_CATEGORY_LIST_ITEM
-            )
-            putInt(
-                MediaConstants.EXTRAS_KEY_CONTENT_STYLE_PLAYABLE,
-                MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM
-            )
-        }
-        val rootParams = LibraryParams.Builder()
-            .setRecent(params?.isRecent ?: false)
-            .setOffline(params?.isOffline ?: false)
-            .setSuggested(params?.isSuggested ?: false)
-            .setExtras(rootExtras)
-            .build()
+        return try {
+            val rootExtras = Bundle(params?.extras ?: Bundle.EMPTY).apply {
+                putBoolean("android.media.browse.CONTENT_STYLE_SUPPORTED", true)
+                putInt(
+                    MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE,
+                    MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_CATEGORY_LIST_ITEM
+                )
+                putInt(
+                    MediaConstants.EXTRAS_KEY_CONTENT_STYLE_PLAYABLE,
+                    MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM
+                )
+            }
+            val rootParams = LibraryParams.Builder()
+                .setRecent(params?.isRecent ?: false)
+                .setOffline(params?.isOffline ?: false)
+                .setSuggested(params?.isSuggested ?: false)
+                .setExtras(rootExtras)
+                .build()
 
-        val rootItem = MediaItem.Builder()
-            .setMediaId(MEDIA_ID_ROOT)
-            .setMediaMetadata(MediaMetadata.Builder()
-                .setIsBrowsable(true)
-                .setIsPlayable(false)
-                .setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC)
-                .setTitle(app.resources.getString(R.string.app_name))
-                .setExtras(Bundle().apply {
-                    putInt("androidx.media.utils.extras.CONTENT_TYPE", 1) // Music
-                    putInt(
-                        MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE,
-                        MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_CATEGORY_LIST_ITEM
-                    )
-                    putInt(
-                        MediaConstants.EXTRAS_KEY_CONTENT_STYLE_PLAYABLE,
-                        MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM
-                    )
-                })
-                .build())
-            .build()
-        return Futures.immediateFuture(LibraryResult.ofItem(rootItem, rootParams))
+            val rootItem = MediaItem.Builder()
+                .setMediaId(MEDIA_ID_ROOT)
+                .setMediaMetadata(MediaMetadata.Builder()
+                    .setIsBrowsable(true)
+                    .setIsPlayable(false)
+                    .setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC)
+                    .setTitle(app.resources.getString(R.string.app_name))
+                    .setExtras(Bundle().apply {
+                        putInt("androidx.media.utils.extras.CONTENT_TYPE", 1) // Music
+                        putInt(
+                            MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE,
+                            MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_CATEGORY_LIST_ITEM
+                        )
+                        putInt(
+                            MediaConstants.EXTRAS_KEY_CONTENT_STYLE_PLAYABLE,
+                            MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM
+                        )
+                    })
+                    .build())
+                .build()
+            Futures.immediateFuture(LibraryResult.ofItem(rootItem, rootParams))
+        } catch (t: Throwable) {
+            Log.e(TAG, "onGetLibraryRoot failed", t)
+            Futures.immediateFuture(LibraryResult.ofError(SessionError.ERROR_UNKNOWN))
+        }
     }
 
     fun onGetChildren(browser: MediaSession.ControllerInfo, parentId: String, page: Int, pageSize: Int, params: LibraryParams?): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
-        Log.d("BROWSER", "onGetChildren for: $parentId, page: $page, size: $pageSize")
-        
+        Log.d(TAG, "onGetChildren for: $parentId, page: $page, size: $pageSize")
+
         return when (parentId) {
             MEDIA_ID_ROOT -> {
-                val rootChildren = createBrowsableMediaItemsForRoot()
-                Futures.immediateFuture(LibraryResult.ofItemList(paginate(rootChildren, page, pageSize), params))
+                try {
+                    val rootChildren = createBrowsableMediaItemsForRoot()
+                    Futures.immediateFuture(LibraryResult.ofItemList(paginate(rootChildren, page, pageSize), params))
+                } catch (t: Throwable) {
+                    Log.e(TAG, "onGetChildren failed for root", t)
+                    Futures.immediateFuture(LibraryResult.ofError(SessionError.ERROR_UNKNOWN))
+                }
             }
             MEDIA_ID_FILTERS_GROUP -> {
-                scope.future {
-                    val filterGroups = createFilterGroupMediaItems()
-                    LibraryResult.ofItemList(paginate(filterGroups, page, pageSize), params)
+                safeChildrenFuture(parentId, page, pageSize, params) {
+                    createFilterGroupMediaItems()
                 }
             }
             MEDIA_ID_MUSICS_FAVORITE -> {
-                scope.future {
-                    val mediaItems = createFavoriteAndPlaylistMediaItems()
-                    LibraryResult.ofItemList(paginate(mediaItems, page, pageSize), params)
+                safeChildrenFuture(parentId, page, pageSize, params) {
+                    createFavoriteAndPlaylistMediaItems()
                 }
             }
             MEDIA_ID_MUSICS_HISTORY -> {
-                scope.future {
+                safeChildrenFuture(parentId, page, pageSize, params) {
                     val stations = app.historyManager.getList()
-                    val mediaItems = createMediaItemsFromStations(stations, listId = MEDIA_ID_MUSICS_HISTORY)
-                    LibraryResult.ofItemList(paginate(mediaItems, page, pageSize), params)
+                    createMediaItemsFromStations(stations, listId = MEDIA_ID_MUSICS_HISTORY)
                 }
             }
             MEDIA_ID_MUSICS_CUSTOM -> {
-                scope.future {
+                safeChildrenFuture(parentId, page, pageSize, params) {
                     val stations = app.customStationManager.getList()
-                    val mediaItems = createMediaItemsFromStations(stations, listId = MEDIA_ID_MUSICS_CUSTOM)
-                    LibraryResult.ofItemList(paginate(mediaItems, page, pageSize), params)
+                    createMediaItemsFromStations(stations, listId = MEDIA_ID_MUSICS_CUSTOM)
                 }
             }
             else -> {
                 if (parentId.startsWith(MEDIA_ID_PLAYLIST_PREFIX)) {
                     val playlistId = parentId.substring(MEDIA_ID_PLAYLIST_PREFIX.length)
-                    scope.future {
+                    safeChildrenFuture(parentId, page, pageSize, params) {
                         val stations = fetchStationsForPlaylist(playlistId)
-                        val mediaItems = createMediaItemsFromStations(stations, playlistId = playlistId)
-                        LibraryResult.ofItemList(paginate(mediaItems, page, pageSize), params)
+                        createMediaItemsFromStations(stations, playlistId = playlistId)
                     }
                 } else if (parentId.startsWith(MEDIA_ID_FILTER_PREFIX)) {
                     val filterId = parentId.substring(MEDIA_ID_FILTER_PREFIX.length)
-                    scope.future {
+                    safeChildrenFuture(parentId, page, pageSize, params) {
                         val stations = if (filterId == "local") fetchLocalStations() else fetchStationsForFilter(filterId)
-                        val mediaItems = createMediaItemsFromStations(stations, listId = parentId)
-                        LibraryResult.ofItemList(paginate(mediaItems, page, pageSize), params)
+                        createMediaItemsFromStations(stations, listId = parentId)
                     }
                 } else {
-                    scope.future {
+                    safeChildrenFuture(parentId, page, pageSize, params) {
                         val results = fetchStationsForQuery(parentId)
-                        val mediaItems = createMediaItemsFromStations(
+                        createMediaItemsFromStations(
                             results,
                             listId = MEDIA_ID_SEARCH_PREFIX + parentId.trim()
                         )
-                        LibraryResult.ofItemList(paginate(mediaItems, page, pageSize), params)
                     }
                 }
             }
         }
     }
 
+    private fun safeChildrenFuture(
+        parentId: String,
+        page: Int,
+        pageSize: Int,
+        params: LibraryParams?,
+        loader: suspend () -> List<MediaItem>
+    ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
+        return scope.future {
+            try {
+                val items = loader()
+                LibraryResult.ofItemList(paginate(items, page, pageSize), params)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "onGetChildren failed for parentId=$parentId", t)
+                LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
+            }
+        }
+    }
+
     private fun paginate(items: List<MediaItem>, page: Int, pageSize: Int): ImmutableList<MediaItem> {
+        if (page < 0) return ImmutableList.of()
         if (pageSize <= 0 || pageSize == Int.MAX_VALUE) return ImmutableList.copyOf(items)
-        val startIndex = (page * pageSize).coerceAtMost(items.size)
-        val endIndex = (startIndex + pageSize).coerceAtMost(items.size)
-        return if (startIndex < endIndex) {
-            ImmutableList.copyOf(items.subList(startIndex, endIndex))
+        val sizeLong = items.size.toLong()
+        val startLong = (page.toLong() * pageSize.toLong()).coerceAtMost(sizeLong)
+        val endLong = (startLong + pageSize.toLong()).coerceAtMost(sizeLong)
+        return if (startLong < endLong) {
+            ImmutableList.copyOf(items.subList(startLong.toInt(), endLong.toInt()))
         } else {
             ImmutableList.of()
         }
@@ -171,20 +202,24 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         }
         val mediaItems = ArrayList<MediaItem>(stations.size)
         for (station in stations) {
-            stationIdToStation[station.StationUuid] = station
-            val metadata = com.ounben.amaradio.players.exoplayer.Media3Utils.buildMetadata(
-                station = station,
-                groupTitle = groupTitle
-            )
-            val mediaId = when {
-                !playlistId.isNullOrEmpty() -> buildPlaylistStationMediaId(playlistId, station.StationUuid)
-                !listId.isNullOrEmpty() -> buildListStationMediaId(listId, station.StationUuid)
-                else -> LEAF_PREFIX + station.StationUuid
+            try {
+                stationIdToStation[station.StationUuid] = station
+                val metadata = com.ounben.amaradio.players.exoplayer.Media3Utils.buildMetadata(
+                    station = station,
+                    groupTitle = groupTitle
+                )
+                val mediaId = when {
+                    !playlistId.isNullOrEmpty() -> buildPlaylistStationMediaId(playlistId, station.StationUuid)
+                    !listId.isNullOrEmpty() -> buildListStationMediaId(listId, station.StationUuid)
+                    else -> LEAF_PREFIX + station.StationUuid
+                }
+                mediaItems.add(MediaItem.Builder()
+                    .setMediaId(mediaId)
+                    .setMediaMetadata(metadata)
+                    .build())
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to build MediaItem for station ${station.StationUuid}", t)
             }
-            mediaItems.add(MediaItem.Builder()
-                .setMediaId(mediaId)
-                .setMediaMetadata(metadata)
-                .build())
         }
         return mediaItems
     }
@@ -194,12 +229,26 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         app.favouriteManager.awaitLoaded()
 
         val allFavorites = app.favouriteManager.getList()
-        val lists = userDb.favoriteListDao().getAllLists()
+        val lists = try {
+            userDb.favoriteListDao().getAllLists()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to load favorite playlists for browser", t)
+            emptyList()
+        }
         if (lists.isEmpty()) {
             return createMediaItemsFromStations(allFavorites, listId = MEDIA_ID_MUSICS_FAVORITE)
         }
 
-        val allItems = userDb.favoriteListDao().getAllItems()
+        val allItems = try {
+            userDb.favoriteListDao().getAllItems()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to load favorite playlist items for browser", t)
+            emptyList()
+        }
         val counts = FavoriteListHelper.computeListCounts(allFavorites, allItems)
         val playlistIconUri = Uri.parse("android.resource://${app.packageName}/drawable/ic_playlist_white_24dp")
 
@@ -232,96 +281,132 @@ class AMARadioBrowser(private val app: AMARadioApp) {
     }
 
     private suspend fun fetchStationsForPlaylist(playlistId: String): List<DataRadioStation> {
-        app.userDbMigrationJob?.join()
-        app.favouriteManager.awaitLoaded()
+        return try {
+            app.userDbMigrationJob?.join()
+            app.favouriteManager.awaitLoaded()
 
-        val allFavorites = app.favouriteManager.getList()
-        val allItems = userDb.favoriteListDao().getAllItems()
-        return FavoriteListHelper.filterStationsForList(allFavorites, allItems, playlistId)
+            val allFavorites = app.favouriteManager.getList()
+            val allItems = userDb.favoriteListDao().getAllItems()
+            FavoriteListHelper.filterStationsForList(allFavorites, allItems, playlistId)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to fetch stations for playlist $playlistId", t)
+            emptyList()
+        }
     }
 
     private suspend fun fetchStationsForFilter(filterId: String): List<DataRadioStation> {
-        val tab = userDb.filterTabDao().getAllTabs().find { it.id == filterId } ?: return emptyList()
-        val words = tab.name.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
-        val results = stationDao.getStationsFiltered(
-            w1 = words.getOrNull(0),
-            w2 = words.getOrNull(1),
-            w3 = words.getOrNull(2),
-            countryCode = tab.countryCode.ifEmpty { null },
-            language = tab.languageCode.ifEmpty { null },
-            tag1 = tab.tag.ifEmpty { null },
-            tag2 = tab.tag2.ifEmpty { null },
-            tag3 = tab.tag3.ifEmpty { null },
-            tagOperator = tab.tagOperator,
-            codec = tab.codec.ifEmpty { null },
-            bitrate = tab.bitrate,
-            bitrateOperator = tab.bitrateOperator,
-            orderBy = tab.sortBy,
-            reverse = if (tab.reverse) 1 else 0
-        )
-        return results.map { it.toDataStation() }
+        return try {
+            val tab = userDb.filterTabDao().getAllTabs().find { it.id == filterId } ?: return emptyList()
+            val words = tab.name.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+            val results = stationDao.getStationsFiltered(
+                w1 = words.getOrNull(0),
+                w2 = words.getOrNull(1),
+                w3 = words.getOrNull(2),
+                countryCode = tab.countryCode.ifEmpty { null },
+                language = tab.languageCode.ifEmpty { null },
+                tag1 = tab.tag.ifEmpty { null },
+                tag2 = tab.tag2.ifEmpty { null },
+                tag3 = tab.tag3.ifEmpty { null },
+                tagOperator = tab.tagOperator,
+                codec = tab.codec.ifEmpty { null },
+                bitrate = tab.bitrate,
+                bitrateOperator = tab.bitrateOperator,
+                orderBy = tab.sortBy,
+                reverse = if (tab.reverse) 1 else 0
+            )
+            results.map { it.toDataStation() }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to fetch stations for filter $filterId", t)
+            emptyList()
+        }
     }
 
     private suspend fun fetchLocalStations(): List<DataRadioStation> {
-        val countryCode = com.ounben.amaradio.Utils.getCountryCode(app)?.uppercase() ?: return emptyList()
-        val results = stationDao.getStationsByCountryCode(countryCode)
-        return results.map { it.toDataStation() }
+        return try {
+            val countryCode = com.ounben.amaradio.Utils.getCountryCode(app).uppercase(Locale.ROOT)
+            if (countryCode.isBlank()) return emptyList()
+            val results = stationDao.getStationsByCountryCode(countryCode)
+            results.map { it.toDataStation() }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to fetch local stations", t)
+            emptyList()
+        }
     }
 
     private suspend fun fetchStationsForQuery(query: String): List<DataRadioStation> {
-        val words = query.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
-        return stationDao.getStationsFiltered(
-            w1 = words.getOrNull(0),
-            w2 = words.getOrNull(1),
-            w3 = words.getOrNull(2),
-            countryCode = null,
-            language = null,
-            tag1 = null,
-            tag2 = null,
-            tag3 = null,
-            tagOperator = "AND",
-            codec = null,
-            bitrate = 0,
-            bitrateOperator = ">=",
-            orderBy = "Name",
-            reverse = 0
-        ).map { it.toDataStation() }
+        return try {
+            val words = query.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+            stationDao.getStationsFiltered(
+                w1 = words.getOrNull(0),
+                w2 = words.getOrNull(1),
+                w3 = words.getOrNull(2),
+                countryCode = null,
+                language = null,
+                tag1 = null,
+                tag2 = null,
+                tag3 = null,
+                tagOperator = "AND",
+                codec = null,
+                bitrate = 0,
+                bitrateOperator = ">=",
+                orderBy = "Name",
+                reverse = 0
+            ).map { it.toDataStation() }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to fetch stations for query '$query'", t)
+            emptyList()
+        }
     }
 
     suspend fun getStationsForList(listId: String): List<DataRadioStation> {
-        return when {
-            listId == MEDIA_ID_MUSICS_FAVORITE -> {
-                app.userDbMigrationJob?.join()
-                app.favouriteManager.awaitLoaded()
-                app.favouriteManager.getList()
-            }
-            listId == MEDIA_ID_MUSICS_HISTORY -> app.historyManager.getList()
-            listId == MEDIA_ID_MUSICS_CUSTOM -> app.customStationManager.getList()
-            listId.startsWith(MEDIA_ID_PLAYLIST_PREFIX) -> {
-                val playlistId = listId.substring(MEDIA_ID_PLAYLIST_PREFIX.length)
-                fetchStationsForPlaylist(playlistId)
-            }
-            listId.startsWith(MEDIA_ID_FILTER_PREFIX) -> {
-                listIdToStations[listId]?.takeIf { it.isNotEmpty() } ?: run {
-                    val filterId = listId.substring(MEDIA_ID_FILTER_PREFIX.length)
-                    val loaded = if (filterId == "local") fetchLocalStations() else fetchStationsForFilter(filterId)
-                    if (loaded.isNotEmpty()) {
-                        listIdToStations[listId] = loaded
-                    }
-                    loaded
+        return try {
+            when {
+                listId == MEDIA_ID_MUSICS_FAVORITE -> {
+                    app.userDbMigrationJob?.join()
+                    app.favouriteManager.awaitLoaded()
+                    app.favouriteManager.getList()
                 }
-            }
-            listId.startsWith(MEDIA_ID_SEARCH_PREFIX) -> {
-                listIdToStations[listId]?.takeIf { it.isNotEmpty() } ?: run {
-                    val query = listId.substring(MEDIA_ID_SEARCH_PREFIX.length)
-                    val loaded = fetchStationsForQuery(query)
-                    if (loaded.isNotEmpty()) {
-                        listIdToStations[listId] = loaded
-                    }
-                    loaded
+                listId == MEDIA_ID_MUSICS_HISTORY -> app.historyManager.getList()
+                listId == MEDIA_ID_MUSICS_CUSTOM -> app.customStationManager.getList()
+                listId.startsWith(MEDIA_ID_PLAYLIST_PREFIX) -> {
+                    val playlistId = listId.substring(MEDIA_ID_PLAYLIST_PREFIX.length)
+                    fetchStationsForPlaylist(playlistId)
                 }
+                listId.startsWith(MEDIA_ID_FILTER_PREFIX) -> {
+                    listIdToStations[listId]?.takeIf { it.isNotEmpty() } ?: run {
+                        val filterId = listId.substring(MEDIA_ID_FILTER_PREFIX.length)
+                        val loaded = if (filterId == "local") fetchLocalStations() else fetchStationsForFilter(filterId)
+                        if (loaded.isNotEmpty()) {
+                            listIdToStations[listId] = loaded
+                        }
+                        loaded
+                    }
+                }
+                listId.startsWith(MEDIA_ID_SEARCH_PREFIX) -> {
+                    listIdToStations[listId]?.takeIf { it.isNotEmpty() } ?: run {
+                        val query = listId.substring(MEDIA_ID_SEARCH_PREFIX.length)
+                        val loaded = fetchStationsForQuery(query)
+                        if (loaded.isNotEmpty()) {
+                            listIdToStations[listId] = loaded
+                        }
+                        loaded
+                    }
+                }
+                else -> listIdToStations[listId].orEmpty()
             }
-            else -> listIdToStations[listId].orEmpty()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "getStationsForList failed for listId=$listId", t)
+            emptyList()
         }
     }
 
@@ -329,48 +414,68 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         if (mediaId.startsWith(MEDIA_ID_PLAYLIST_PREFIX)) {
             val playlistId = mediaId.substring(MEDIA_ID_PLAYLIST_PREFIX.length)
             return scope.future {
-                val list = userDb.favoriteListDao().getAllLists().find { it.id == playlistId }
-                    ?: return@future LibraryResult.ofError(SessionError.ERROR_BAD_VALUE)
-                val allFavorites = app.favouriteManager.getList()
-                val allItems = userDb.favoriteListDao().getAllItems()
-                val count = FavoriteListHelper.computeListCounts(allFavorites, allItems)[list.id] ?: 0
-                val playlistIconUri = Uri.parse("android.resource://${app.packageName}/drawable/ic_playlist_white_24dp")
-                val item = MediaItem.Builder()
-                    .setMediaId(mediaId)
-                    .setMediaMetadata(
-                        com.ounben.amaradio.players.exoplayer.Media3Utils.buildFolderMetadata(
-                            title = "${list.name} ($count)",
-                            iconUri = playlistIconUri,
-                            mediaType = MediaMetadata.MEDIA_TYPE_PLAYLIST
+                try {
+                    val list = userDb.favoriteListDao().getAllLists().find { it.id == playlistId }
+                        ?: return@future LibraryResult.ofError(SessionError.ERROR_BAD_VALUE)
+                    val allFavorites = app.favouriteManager.getList()
+                    val allItems = userDb.favoriteListDao().getAllItems()
+                    val count = FavoriteListHelper.computeListCounts(allFavorites, allItems)[list.id] ?: 0
+                    val playlistIconUri = Uri.parse("android.resource://${app.packageName}/drawable/ic_playlist_white_24dp")
+                    val item = MediaItem.Builder()
+                        .setMediaId(mediaId)
+                        .setMediaMetadata(
+                            com.ounben.amaradio.players.exoplayer.Media3Utils.buildFolderMetadata(
+                                title = "${list.name} ($count)",
+                                iconUri = playlistIconUri,
+                                mediaType = MediaMetadata.MEDIA_TYPE_PLAYLIST
+                            )
                         )
-                    )
-                    .build()
-                LibraryResult.ofItem(item, null)
+                        .build()
+                    LibraryResult.ofItem(item, null)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    Log.e(TAG, "onGetItem failed for playlist mediaId=$mediaId", t)
+                    LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
+                }
             }
         }
 
-        val stationId = stationIdFromMediaId(mediaId)
-        val station = stationIdToStation[stationId] ?: app.favouriteManager.getById(stationId) ?: app.historyManager.getById(stationId) ?: app.customStationManager.getById(stationId)
-        
-        if (station != null) {
-            val metadata = com.ounben.amaradio.players.exoplayer.Media3Utils.buildMetadata(station)
-            val item = MediaItem.Builder()
-                .setMediaId(mediaId)
-                .setMediaMetadata(metadata)
-                .build()
-            return Futures.immediateFuture(LibraryResult.ofItem(item, null))
+        return try {
+            val stationId = stationIdFromMediaId(mediaId)
+            val station = getStationById(stationId)
+
+            if (station != null) {
+                val metadata = com.ounben.amaradio.players.exoplayer.Media3Utils.buildMetadata(station)
+                val item = MediaItem.Builder()
+                    .setMediaId(mediaId)
+                    .setMediaMetadata(metadata)
+                    .build()
+                Futures.immediateFuture(LibraryResult.ofItem(item, null))
+            } else {
+                Futures.immediateFuture(LibraryResult.ofError(SessionError.ERROR_BAD_VALUE))
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "onGetItem failed for mediaId=$mediaId", t)
+            Futures.immediateFuture(LibraryResult.ofError(SessionError.ERROR_UNKNOWN))
         }
-        return Futures.immediateFuture(LibraryResult.ofError<MediaItem>(SessionError.ERROR_BAD_VALUE))
     }
 
     fun onSearch(browser: MediaSession.ControllerInfo, query: String, params: LibraryParams?): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
         return scope.future {
-            val results = fetchStationsForQuery(query)
-            val listId = MEDIA_ID_SEARCH_PREFIX + query.trim()
-            LibraryResult.ofItemList(
-                ImmutableList.copyOf(createMediaItemsFromStations(results, listId = listId)),
-                params
-            )
+            try {
+                val results = fetchStationsForQuery(query)
+                val listId = MEDIA_ID_SEARCH_PREFIX + query.trim()
+                LibraryResult.ofItemList(
+                    ImmutableList.copyOf(createMediaItemsFromStations(results, listId = listId)),
+                    params
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "onSearch failed for query='$query'", t)
+                LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
+            }
         }
     }
 
@@ -383,77 +488,102 @@ class AMARadioBrowser(private val app: AMARadioApp) {
     suspend fun resolveStationByKeywords(query: String): String? = resolvePlaybackByKeywords(query)?.stationId
 
     suspend fun resolvePlaybackByKeywords(query: String): ResolvedMedia? {
-        val trimmed = query.trim()
-        val keywords = trimmed.lowercase().split(Regex("\\s+")).filter { it.isNotBlank() }
-        if (keywords.isEmpty()) return null
+        return try {
+            val trimmed = query.trim()
+            val keywords = trimmed.lowercase(Locale.ROOT).split(Regex("\\s+")).filter { it.isNotBlank() }
+            if (keywords.isEmpty()) return null
 
-        // 1. Exact favorite playlist name match (e.g. "Play Jazz on AMARadio")
-        val favoriteLists = userDb.favoriteListDao().getAllLists()
-        val exactPlaylist = favoriteLists.find { it.name.equals(trimmed, ignoreCase = true) }
-        if (exactPlaylist != null) {
-            val playlistStations = fetchStationsForPlaylist(exactPlaylist.id)
-            playlistStations.firstOrNull()?.let { first ->
-                stationIdToStation[first.StationUuid] = first
-                return ResolvedMedia(first.StationUuid, playlistId = exactPlaylist.id)
+            // 1. Exact favorite playlist name match (e.g. "Play Jazz on AMARadio")
+            val favoriteLists = try {
+                userDb.favoriteListDao().getAllLists()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to query favorite playlists during keyword resolution", t)
+                emptyList()
             }
-        }
-        
-        val favorites = app.favouriteManager.getList()
-        favorites.find { station ->
-            val name = station.Name.lowercase()
-            keywords.all { name.contains(it) }
-        }?.let { return ResolvedMedia(it.StationUuid, listId = MEDIA_ID_MUSICS_FAVORITE) }
-        
-        val history = app.historyManager.getList()
-        history.find { station ->
-            val name = station.Name.lowercase()
-            keywords.all { name.contains(it) }
-        }?.let { return ResolvedMedia(it.StationUuid, listId = MEDIA_ID_MUSICS_HISTORY) }
-
-        val customs = app.customStationManager.getList()
-        customs.find { station ->
-            val name = station.Name.lowercase()
-            keywords.all { name.contains(it) }
-        }?.let { return ResolvedMedia(it.StationUuid, listId = MEDIA_ID_MUSICS_CUSTOM) }
-
-        // 2. Partial favorite playlist keyword match before global station DB fallback
-        val keywordPlaylist = favoriteLists.find { list ->
-            val name = list.name.lowercase()
-            keywords.all { name.contains(it) }
-        }
-        if (keywordPlaylist != null) {
-            val playlistStations = fetchStationsForPlaylist(keywordPlaylist.id)
-            playlistStations.firstOrNull()?.let { first ->
-                stationIdToStation[first.StationUuid] = first
-                return ResolvedMedia(first.StationUuid, keywordPlaylist.id)
+            val exactPlaylist = favoriteLists.find { it.name.equals(trimmed, ignoreCase = true) }
+            if (exactPlaylist != null) {
+                val playlistStations = fetchStationsForPlaylist(exactPlaylist.id)
+                playlistStations.firstOrNull()?.let { first ->
+                    stationIdToStation[first.StationUuid] = first
+                    return ResolvedMedia(first.StationUuid, playlistId = exactPlaylist.id)
+                }
             }
+
+            val favorites = app.favouriteManager.getList()
+            favorites.find { station ->
+                val name = station.Name.lowercase(Locale.ROOT)
+                keywords.all { name.contains(it) }
+            }?.let { return ResolvedMedia(it.StationUuid, listId = MEDIA_ID_MUSICS_FAVORITE) }
+
+            val history = app.historyManager.getList()
+            history.find { station ->
+                val name = station.Name.lowercase(Locale.ROOT)
+                keywords.all { name.contains(it) }
+            }?.let { return ResolvedMedia(it.StationUuid, listId = MEDIA_ID_MUSICS_HISTORY) }
+
+            val customs = app.customStationManager.getList()
+            customs.find { station ->
+                val name = station.Name.lowercase(Locale.ROOT)
+                keywords.all { name.contains(it) }
+            }?.let { return ResolvedMedia(it.StationUuid, listId = MEDIA_ID_MUSICS_CUSTOM) }
+
+            // 2. Partial favorite playlist keyword match before global station DB fallback
+            val keywordPlaylist = favoriteLists.find { list ->
+                val name = list.name.lowercase(Locale.ROOT)
+                keywords.all { name.contains(it) }
+            }
+            if (keywordPlaylist != null) {
+                val playlistStations = fetchStationsForPlaylist(keywordPlaylist.id)
+                playlistStations.firstOrNull()?.let { first ->
+                    stationIdToStation[first.StationUuid] = first
+                    return ResolvedMedia(first.StationUuid, keywordPlaylist.id)
+                }
+            }
+
+            val results = stationDao.getStationsFiltered(
+                w1 = keywords.getOrNull(0),
+                w2 = keywords.getOrNull(1),
+                w3 = keywords.getOrNull(2),
+                countryCode = null,
+                language = null,
+                tag1 = null,
+                tag2 = null,
+                tag3 = null,
+                tagOperator = "AND",
+                codec = null,
+                bitrate = 0,
+                bitrateOperator = ">=",
+                orderBy = "Name",
+                reverse = 0
+            )
+            results.find { entity ->
+                val name = entity.name?.lowercase(Locale.ROOT) ?: ""
+                keywords.all { name.contains(it) }
+            }?.let { return ResolvedMedia(it.stationUuid) }
+
+            results.firstOrNull()?.stationUuid?.let { ResolvedMedia(it) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "resolvePlaybackByKeywords failed for query='$query'", t)
+            null
         }
-        
-        val results = stationDao.getStationsFiltered(
-            w1 = keywords.getOrNull(0), 
-            w2 = keywords.getOrNull(1), 
-            w3 = keywords.getOrNull(2), 
-            countryCode = null, 
-            language = null, 
-            tag1 = null,
-            tag2 = null,
-            tag3 = null,
-            tagOperator = "AND", 
-            codec = null,
-            bitrate = 0,
-            bitrateOperator = ">=",
-            orderBy = "Name", 
-            reverse = 0
-        )
-        results.find { entity ->
-            val name = entity.name?.lowercase() ?: ""
-            keywords.all { name.contains(it) }
-        }?.let { return ResolvedMedia(it.stationUuid) }
-        
-        return results.firstOrNull()?.stationUuid?.let { ResolvedMedia(it) }
     }
 
-    fun getStationById(stationId: String): DataRadioStation? = stationIdToStation[stationId] ?: app.favouriteManager.getById(stationId) ?: app.historyManager.getById(stationId) ?: app.customStationManager.getById(stationId)
+    fun getStationById(stationId: String): DataRadioStation? {
+        if (stationId.isEmpty()) return null
+        return try {
+            stationIdToStation[stationId]
+                ?: app.favouriteManager.getById(stationId)
+                ?: app.historyManager.getById(stationId)
+                ?: app.customStationManager.getById(stationId)
+        } catch (t: Throwable) {
+            Log.w(TAG, "getStationById failed for stationId=$stationId", t)
+            null
+        }
+    }
 
     private fun createBrowsableMediaItemsForRoot(): List<MediaItem> {
         val resources = app.resources
@@ -461,11 +591,17 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         val packageName = app.packageName
 
         // 1. Lokal (Matches the Local tab in AMARadio station list)
-        val sp = androidx.preference.PreferenceManager.getDefaultSharedPreferences(app)
-        val manualCountry = sp.getString("settings_manual_country_code", "SYSTEM")
+        val manualCountry = try {
+            val sp = androidx.preference.PreferenceManager.getDefaultSharedPreferences(app)
+            sp.getString("settings_manual_country_code", "SYSTEM")
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read manual country code preference", t)
+            "SYSTEM"
+        }
         val localTitle = if (!manualCountry.isNullOrEmpty() && manualCountry != "SYSTEM") {
-            val flag = com.ounben.amaradio.utils.EmojiUtils.getFlagEmoji(manualCountry.uppercase()) ?: ""
-            if (flag.isNotEmpty()) "$flag ${manualCountry.uppercase()}" else manualCountry.uppercase()
+            val upper = manualCountry.uppercase(Locale.ROOT)
+            val flag = com.ounben.amaradio.utils.EmojiUtils.getFlagEmoji(upper) ?: ""
+            if (flag.isNotEmpty()) "$flag $upper" else upper
         } else {
             resources.getString(R.string.action_local)
         }
@@ -508,7 +644,7 @@ class AMARadioBrowser(private val app: AMARadioApp) {
                 filterIconUri
             ))
             .build())
-        
+
         return mediaItems
     }
 
@@ -525,7 +661,14 @@ class AMARadioBrowser(private val app: AMARadioApp) {
             ))
             .build())
 
-        val tabs = userDb.filterTabDao().getAllTabs()
+        val tabs = try {
+            userDb.filterTabDao().getAllTabs()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to load filter tabs for browser", t)
+            emptyList()
+        }
         for (tab in tabs) {
             if (tab.label.isNotEmpty()) {
                 val tabIconUri = Uri.parse("android.resource://$packageName/drawable/ic_list_white_24dp")
@@ -542,6 +685,7 @@ class AMARadioBrowser(private val app: AMARadioApp) {
     }
 
     companion object {
+        private const val TAG = "AMARadioBrowser"
         const val MEDIA_ID_ROOT = "root_id"
         const val MEDIA_ID_FILTERS_GROUP = "filters_group_id"
         const val MEDIA_ID_MUSICS_FAVORITE = "favorites_id"

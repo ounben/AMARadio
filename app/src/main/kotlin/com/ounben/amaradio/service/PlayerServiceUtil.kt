@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
 import android.os.IBinder
-import android.os.RemoteException
 import android.util.Log
 import android.util.TypedValue
 import android.widget.ImageView
@@ -23,6 +22,8 @@ import com.ounben.amaradio.station.live.StreamLiveInfo
 
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 object PlayerServiceUtil {
+    private const val TAG = "PlayerServiceUtil"
+
     @android.annotation.SuppressLint("StaticFieldLeak")
     private var applicationContext: Context? = null
     private var mBound = false
@@ -31,39 +32,56 @@ object PlayerServiceUtil {
 
     @JvmStatic
     fun startService(context: Context) {
-        val appCtx = context.applicationContext
+        val appCtx = context.applicationContext ?: context
         applicationContext = appCtx
         val anIntent = Intent(appCtx, PlayerService::class.java)
-        
+
         // Use regular startService to avoid background-start restrictions during app launch.
         // The service will promote itself to foreground only when playback starts.
-        appCtx.startService(anIntent)
-
-        if (!mBound) {
-            serviceConnection = getServiceConnection()
-            appCtx.bindService(anIntent, serviceConnection!!, Context.BIND_AUTO_CREATE)
-            mBound = true
+        try {
+            appCtx.startService(anIntent)
+        } catch (t: Throwable) {
+            Log.w(TAG, "startService failed (falling back to bindService)", t)
         }
+
+        bindService(appCtx)
     }
 
     @JvmStatic
     fun bindService(context: Context) {
-        val appCtx = context.applicationContext
+        val appCtx = context.applicationContext ?: context
         applicationContext = appCtx
         if (mBound) return
-        serviceConnection = getServiceConnection()
-        val anIntent = Intent(appCtx, PlayerService::class.java)
-        appCtx.bindService(anIntent, serviceConnection!!, Context.BIND_AUTO_CREATE)
-        mBound = true
+        try {
+            val connection = getServiceConnection()
+            val anIntent = Intent(appCtx, PlayerService::class.java)
+            val bound = appCtx.bindService(anIntent, connection, Context.BIND_AUTO_CREATE)
+            if (bound) {
+                serviceConnection = connection
+                mBound = true
+            } else {
+                Log.w(TAG, "bindService returned false for PlayerService")
+                serviceConnection = null
+                mBound = false
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to bind PlayerService", t)
+            serviceConnection = null
+            mBound = false
+        }
     }
 
     private fun unBind(context: Context) {
-        try {
-            serviceConnection?.let { context.unbindService(it) }
-        } catch (_: Exception) {
-        }
+        val connection = serviceConnection
         serviceConnection = null
         mBound = false
+        if (connection != null) {
+            try {
+                context.unbindService(connection)
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to unbind PlayerService", t)
+            }
+        }
     }
 
     @JvmStatic
@@ -71,17 +89,17 @@ object PlayerServiceUtil {
         applicationContext?.let { context ->
             try {
                 if (Utils.isDebug) {
-                    Log.d("PlayerServiceUtil", "PlayerServiceUtil: shutdownService")
+                    Log.d(TAG, "shutdownService")
                 }
                 val anIntent = Intent(context, PlayerService::class.java)
                 unBind(context)
                 context.stopService(anIntent)
+            } catch (t: Throwable) {
+                Log.w(TAG, "shutdownService failed", t)
+            } finally {
                 itsPlayerService = null
                 serviceConnection = null
-            } catch (e: Exception) {
-                if (Utils.isDebug) {
-                    Log.d("PlayerServiceUtil", "PlayerServiceUtil: shutdownService E001:${e.message}")
-                }
+                mBound = false
             }
         }
     }
@@ -89,21 +107,29 @@ object PlayerServiceUtil {
     private fun getServiceConnection(): ServiceConnection {
         return object : ServiceConnection {
             override fun onServiceConnected(className: ComponentName, binder: IBinder) {
-                if (Utils.isDebug) {
-                    Log.d("PLAYER", "Service came online")
+                try {
+                    if (Utils.isDebug) {
+                        Log.d(TAG, "Service came online")
+                    }
+                    itsPlayerService = IPlayerService.Stub.asInterface(binder)
+                    val local = Intent()
+                    local.action = PlayerService.PLAYER_SERVICE_BOUND
+                    AppEventManager.sendEvent(local)
+                } catch (t: Throwable) {
+                    Log.e(TAG, "onServiceConnected failed", t)
                 }
-                itsPlayerService = IPlayerService.Stub.asInterface(binder)
-                val local = Intent()
-                local.action = PlayerService.PLAYER_SERVICE_BOUND
-                AppEventManager.sendEvent(local)
             }
 
             override fun onServiceDisconnected(className: ComponentName) {
-                if (Utils.isDebug) {
-                    Log.d("PLAYER", "Service offline")
+                try {
+                    if (Utils.isDebug) {
+                        Log.d(TAG, "Service offline")
+                    }
+                    applicationContext?.let { unBind(it) }
+                    itsPlayerService = null
+                } catch (t: Throwable) {
+                    Log.w(TAG, "onServiceDisconnected cleanup failed", t)
                 }
-                applicationContext?.let { unBind(it) }
-                itsPlayerService = null
             }
         }
     }
@@ -115,7 +141,8 @@ object PlayerServiceUtil {
     fun isPlaying(): Boolean {
         return try {
             itsPlayerService?.isPlaying ?: false
-        } catch (_: RemoteException) {
+        } catch (t: Throwable) {
+            Log.w(TAG, "isPlaying failed", t)
             false
         }
     }
@@ -124,7 +151,8 @@ object PlayerServiceUtil {
     fun getPlayerState(): PlayState {
         return try {
             itsPlayerService?.playerState ?: PlayState.Idle
-        } catch (_: RemoteException) {
+        } catch (t: Throwable) {
+            Log.w(TAG, "getPlayerState failed", t)
             PlayState.Idle
         }
     }
@@ -133,8 +161,8 @@ object PlayerServiceUtil {
     fun stop() {
         try {
             itsPlayerService?.Stop()
-        } catch (e: RemoteException) {
-            Log.e("", "$e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "stop failed", t)
         }
     }
 
@@ -151,8 +179,8 @@ object PlayerServiceUtil {
                 // so calling it.Play() here would start playback twice and bypass metered warnings.
                 it.SetStation(station.getLightweightCopy())
             }
-        } catch (e: RemoteException) {
-            Log.e("PLAYER", "RemoteException during play: $e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "play failed", t)
         }
     }
 
@@ -160,8 +188,8 @@ object PlayerServiceUtil {
     fun setStation(station: DataRadioStation) {
         try {
             itsPlayerService?.SetStation(station.getLightweightCopy())
-        } catch (e: RemoteException) {
-            Log.e("PLAYER", "RemoteException during setStation: $e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "setStation failed", t)
         }
     }
 
@@ -169,8 +197,8 @@ object PlayerServiceUtil {
     fun skipToNext() {
         try {
             itsPlayerService?.SkipToNext()
-        } catch (e: RemoteException) {
-            Log.e("", "$e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "skipToNext failed", t)
         }
     }
 
@@ -178,8 +206,8 @@ object PlayerServiceUtil {
     fun skipToPrevious() {
         try {
             itsPlayerService?.SkipToPrevious()
-        } catch (e: RemoteException) {
-            Log.e("", "$e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "skipToPrevious failed", t)
         }
     }
 
@@ -187,8 +215,8 @@ object PlayerServiceUtil {
     fun pause(pauseReason: PauseReason) {
         try {
             itsPlayerService?.Pause(pauseReason)
-        } catch (e: RemoteException) {
-            Log.e("", "$e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "pause failed", t)
         }
     }
 
@@ -196,8 +224,8 @@ object PlayerServiceUtil {
     fun clearTimer() {
         try {
             itsPlayerService?.clearTimer()
-        } catch (e: RemoteException) {
-            Log.e("", "$e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "clearTimer failed", t)
         }
     }
 
@@ -205,8 +233,8 @@ object PlayerServiceUtil {
     fun addTimer(secondsAdd: Int) {
         try {
             itsPlayerService?.addTimer(secondsAdd)
-        } catch (e: RemoteException) {
-            Log.e("", "$e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "addTimer failed", t)
         }
     }
 
@@ -214,8 +242,8 @@ object PlayerServiceUtil {
     fun getTimerSeconds(): Long {
         return try {
             itsPlayerService?.timerSeconds ?: 0
-        } catch (e: RemoteException) {
-            Log.e("", "$e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "getTimerSeconds failed", t)
             0
         }
     }
@@ -224,8 +252,8 @@ object PlayerServiceUtil {
     fun getMetadataLive(): StreamLiveInfo {
         return try {
             itsPlayerService?.metadataLive ?: StreamLiveInfo(null)
-        } catch (e: RemoteException) {
-            Log.e("", "$e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "getMetadataLive failed", t)
             StreamLiveInfo(null)
         }
     }
@@ -234,8 +262,8 @@ object PlayerServiceUtil {
     fun getStationId(): String? {
         return try {
             itsPlayerService?.currentStationID
-        } catch (e: RemoteException) {
-            Log.e("", "$e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "getStationId failed", t)
             null
         }
     }
@@ -244,8 +272,8 @@ object PlayerServiceUtil {
     fun getCurrentStation(): DataRadioStation? {
         return try {
             itsPlayerService?.currentStation
-        } catch (e: RemoteException) {
-            Log.e("", "$e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "getCurrentStation failed", t)
             null
         }
     }
@@ -254,34 +282,39 @@ object PlayerServiceUtil {
     fun getTransferredBytes(): Long {
         return try {
             itsPlayerService?.transferredBytes ?: 0
-        } catch (_: RemoteException) {
+        } catch (t: Throwable) {
+            Log.w(TAG, "getTransferredBytes failed", t)
             0
         }
     }
 
     @JvmStatic
     fun getStationIcon(holder: ImageView, fromUrl: String?) {
-        val context = applicationContext ?: holder.context
-        val r = context.resources
-        val px = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 70f, r.displayMetrics)
+        try {
+            val context = applicationContext ?: holder.context
+            val r = context.resources
+            val px = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 70f, r.displayMetrics)
 
-        if (fromUrl.isNullOrBlank() || fromUrl == "null") {
-            holder.load(R.drawable.ic_radio_white_24dp) {
-                size(px.toInt(), px.toInt())
+            if (fromUrl.isNullOrBlank() || fromUrl == "null") {
+                holder.load(R.drawable.ic_radio_white_24dp) {
+                    size(px.toInt(), px.toInt())
+                    crossfade(true)
+                }
+                return
+            }
+
+            holder.load(fromUrl) {
+                placeholder(R.drawable.ic_radio_white_24dp)
+                error(R.drawable.ic_radio_white_24dp)
+                if (px > 0) {
+                    size(px.toInt(), px.toInt())
+                }
                 crossfade(true)
+                diskCachePolicy(CachePolicy.ENABLED)
+                networkCachePolicy(CachePolicy.ENABLED)
             }
-            return
-        }
-
-        holder.load(fromUrl) {
-            placeholder(R.drawable.ic_radio_white_24dp)
-            error(R.drawable.ic_radio_white_24dp)
-            if (px > 0) {
-                size(px.toInt(), px.toInt())
-            }
-            crossfade(true)
-            diskCachePolicy(CachePolicy.ENABLED)
-            networkCachePolicy(CachePolicy.ENABLED)
+        } catch (t: Throwable) {
+            Log.w(TAG, "getStationIcon failed for url=$fromUrl", t)
         }
     }
 
@@ -289,8 +322,8 @@ object PlayerServiceUtil {
     fun getPauseReason(): PauseReason {
         return try {
             itsPlayerService?.getPauseReason() ?: PauseReason.NONE
-        } catch (e: RemoteException) {
-            Log.e("", "$e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "getPauseReason failed", t)
             PauseReason.NONE
         }
     }
@@ -299,8 +332,8 @@ object PlayerServiceUtil {
     fun warnAboutMeteredConnection(playerType: PlayerType) {
         try {
             itsPlayerService?.warnAboutMeteredConnection(playerType)
-        } catch (e: RemoteException) {
-            Log.e("", "$e")
+        } catch (t: Throwable) {
+            Log.e(TAG, "warnAboutMeteredConnection failed", t)
         }
     }
 
@@ -308,7 +341,8 @@ object PlayerServiceUtil {
     fun getAudioSessionId(): Int {
         return try {
             itsPlayerService?.audioSessionId ?: 0
-        } catch (_: RemoteException) {
+        } catch (t: Throwable) {
+            Log.w(TAG, "getAudioSessionId failed", t)
             0
         }
     }
@@ -317,7 +351,8 @@ object PlayerServiceUtil {
     fun getLastErrorMessageId(): Int {
         return try {
             itsPlayerService?.lastErrorMessageId ?: -1
-        } catch (_: RemoteException) {
+        } catch (t: Throwable) {
+            Log.w(TAG, "getLastErrorMessageId failed", t)
             -1
         }
     }
@@ -326,7 +361,8 @@ object PlayerServiceUtil {
     fun getLastWarningMessageId(): Int {
         return try {
             itsPlayerService?.lastWarningMessageId ?: -1
-        } catch (_: RemoteException) {
+        } catch (t: Throwable) {
+            Log.w(TAG, "getLastWarningMessageId failed", t)
             -1
         }
     }

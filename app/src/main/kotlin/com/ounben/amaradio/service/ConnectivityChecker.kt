@@ -5,6 +5,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.util.Log
 import com.ounben.amaradio.Utils
 
 class ConnectivityChecker {
@@ -27,27 +28,42 @@ class ConnectivityChecker {
         if (networkCallback != null) {
             return
         }
-        lastConnectionType = getCurrentConnectionType(context)
-        val attributedContext = Utils.getAttributedContext(context)
-        connectivityManager = attributedContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
-        if (connectivityManager != null) {
-            networkCallback = object : ConnectivityManager.NetworkCallback() {
-                override fun onCapabilitiesChanged(network: Network, networkCapabilities: NetworkCapabilities) {
-                    val connected = networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-                    val metered = !networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
-                    onConnectivityChanged(connected, if (metered) ConnectionType.METERED else ConnectionType.NOT_METERED)
+        try {
+            lastConnectionType = getCurrentConnectionType(context)
+            val attributedContext = Utils.getAttributedContext(context)
+            val cm = attributedContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+            connectivityManager = cm
+            if (cm != null) {
+                val callback = object : ConnectivityManager.NetworkCallback() {
+                    override fun onCapabilitiesChanged(network: Network, networkCapabilities: NetworkCapabilities) {
+                        try {
+                            val connected = networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                            val metered = !networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+                            onConnectivityChanged(connected, if (metered) ConnectionType.METERED else ConnectionType.NOT_METERED)
+                        } catch (t: Throwable) {
+                            Log.w(TAG, "Failed to process network capabilities change", t)
+                        }
+                    }
                 }
+                cm.registerNetworkCallback(NetworkRequest.Builder().build(), callback)
+                networkCallback = callback
             }
-            connectivityManager!!.registerNetworkCallback(NetworkRequest.Builder().build(), networkCallback!!)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to start connectivity listener", t)
+            networkCallback = null
         }
     }
 
     fun stopListening(context: Context) {
         connectivityCallback = null
-        if (networkCallback != null) {
-            val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-            connectivityManager.unregisterNetworkCallback(networkCallback!!)
-            networkCallback = null
+        val callback = networkCallback ?: return
+        networkCallback = null
+        try {
+            val cm = connectivityManager
+                ?: (context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager)
+            cm?.unregisterNetworkCallback(callback)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to unregister network callback", t)
         }
     }
 
@@ -56,15 +72,26 @@ class ConnectivityChecker {
             return
         }
         lastConnectionType = connectionType
-        connectivityCallback?.onConnectivityChanged(connected, connectionType)
+        try {
+            connectivityCallback?.onConnectivityChanged(connected, connectionType)
+        } catch (t: Throwable) {
+            Log.w(TAG, "ConnectivityCallback failed", t)
+        }
     }
 
     companion object {
+        private const val TAG = "ConnectivityChecker"
+
         @JvmStatic
         fun getCurrentConnectionType(context: Context): ConnectionType {
-            val attributedContext = Utils.getAttributedContext(context)
-            val connectivityManager = attributedContext.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-            return if (connectivityManager.isActiveNetworkMetered) ConnectionType.METERED else ConnectionType.NOT_METERED
+            return try {
+                val attributedContext = Utils.getAttributedContext(context)
+                val cm = attributedContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+                if (cm?.isActiveNetworkMetered == true) ConnectionType.METERED else ConnectionType.NOT_METERED
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to determine current connection type", t)
+                ConnectionType.NOT_METERED
+            }
         }
     }
 }

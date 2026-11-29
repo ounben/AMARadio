@@ -106,15 +106,21 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     private var wifiLock: WifiManager.WifiLock? = null
     private val becomingNoisyReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            if ((AudioManager.ACTION_AUDIO_BECOMING_NOISY == intent.action) && (radioPlayer?.isPlaying() == true)) {
-                val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-                if (prefs.getBoolean("pause_when_noisy", true)) {
-                    pause(PauseReason.BECAME_NOISY)
+            try {
+                if ((AudioManager.ACTION_AUDIO_BECOMING_NOISY == intent.action) && (radioPlayer?.isPlaying() == true)) {
+                    val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+                    if (prefs.getBoolean("pause_when_noisy", true)) {
+                        pause(PauseReason.BECAME_NOISY)
+                    }
                 }
+            } catch (t: Throwable) {
+                Log.w(tag, "becomingNoisyReceiver failed", t)
             }
         }
     }
     private val headsetConnectionReceiver = HeadsetConnectionReceiver()
+    private var headsetReceiverRegistered = false
+    private var noisyReceiverRegistered = false
     private val connectivityChecker = ConnectivityChecker()
     private var pauseReason = PauseReason.NONE
     @Volatile
@@ -199,82 +205,103 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
      * This allows us to maintain our custom notification logic while still being a MediaLibraryService.
      */
     override fun onUpdateNotification(session: MediaSession, startInForegroundRequired: Boolean) {
-        val logicalState = if (pauseReason == PauseReason.USER) PlayState.Paused else (radioPlayer?.playState ?: PlayState.Idle)
-        updateNotification(logicalState)
+        try {
+            val logicalState = if (pauseReason == PauseReason.USER) PlayState.Paused else (radioPlayer?.playState ?: PlayState.Idle)
+            updateNotification(logicalState)
+        } catch (t: Throwable) {
+            Log.w(tag, "onUpdateNotification failed", t)
+        }
     }
 
     private val afChangeListener = AudioManager.OnAudioFocusChangeListener { focusChange ->
-        if (radioPlayer?.isLocal == false) return@OnAudioFocusChangeListener
-        if (Utils.isDebug) {
-            Log.d(tag, "afChangeListener: focusChange=$focusChange")
-        }
-        when (focusChange) {
-            AudioManager.AUDIOFOCUS_GAIN -> {
-                if (Utils.isDebug) {
-                    Log.d(tag, "audio focus gain")
-                }
-                if (isAutoResumeAudioFocusEnabled() && pauseReason == PauseReason.FOCUS_LOSS_TRANSIENT) {
-                    resume()
-                }
-                radioPlayer?.setVolume(FULL_VOLUME)
+        try {
+            if (radioPlayer?.isLocal == false) return@OnAudioFocusChangeListener
+            if (Utils.isDebug) {
+                Log.d(tag, "afChangeListener: focusChange=$focusChange")
             }
-            AudioManager.AUDIOFOCUS_LOSS -> {
-                if (Utils.isDebug) {
-                    Log.d(tag, "audio focus loss")
+            when (focusChange) {
+                AudioManager.AUDIOFOCUS_GAIN -> {
+                    if (Utils.isDebug) {
+                        Log.d(tag, "audio focus gain")
+                    }
+                    if (isAutoResumeAudioFocusEnabled() && pauseReason == PauseReason.FOCUS_LOSS_TRANSIENT) {
+                        resume()
+                    }
+                    radioPlayer?.setVolume(FULL_VOLUME)
                 }
-                pause(PauseReason.FOCUS_LOSS)
-            }
-            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
-                if (Utils.isDebug) {
-                    Log.d(tag, "audio focus loss transient")
+                AudioManager.AUDIOFOCUS_LOSS -> {
+                    if (Utils.isDebug) {
+                        Log.d(tag, "audio focus loss")
+                    }
+                    pause(PauseReason.FOCUS_LOSS)
                 }
-                pause(PauseReason.FOCUS_LOSS_TRANSIENT)
-            }
-            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
-                if (Utils.isDebug) {
-                    Log.d(tag, "audio focus loss transient can duck")
+                AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
+                    if (Utils.isDebug) {
+                        Log.d(tag, "audio focus loss transient")
+                    }
+                    pause(PauseReason.FOCUS_LOSS_TRANSIENT)
                 }
-                radioPlayer?.setVolume(DUCK_VOLUME)
+                AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
+                    if (Utils.isDebug) {
+                        Log.d(tag, "audio focus loss transient can duck")
+                    }
+                    radioPlayer?.setVolume(DUCK_VOLUME)
+                }
             }
+        } catch (t: Throwable) {
+            Log.w(tag, "afChangeListener failed for focusChange=$focusChange", t)
         }
     }
 
     private val connectivityCallback = ConnectivityChecker.ConnectivityCallback { _, connectionType ->
-        if ((connectionType == ConnectivityChecker.ConnectionType.METERED) && (sharedPref!!.getBoolean(METERED_CONNECTION_WARNING_KEY, false))) {
-            warnAboutMeteredConnection(PlayerType.AMARadio)
+        try {
+            val warnMetered = sharedPref?.getBoolean(METERED_CONNECTION_WARNING_KEY, false) == true
+            if (connectionType == ConnectivityChecker.ConnectionType.METERED && warnMetered) {
+                warnAboutMeteredConnection(PlayerType.AMARadio)
+            }
+        } catch (t: Throwable) {
+            Log.w(tag, "connectivityCallback failed", t)
         }
     }
 
     private fun getTimerSeconds(): Long = seconds
 
     private fun clearTimer() {
-        timer?.cancel()
+        try {
+            timer?.cancel()
+        } catch (t: Throwable) {
+            Log.w(tag, "Failed to cancel sleep timer", t)
+        }
         timer = null
         seconds = 0
         sendBroadCast(PLAYER_SERVICE_TIMER_UPDATE)
     }
 
     private fun addTimer(secondsAdd: Int) {
-        timer?.cancel()
-        seconds += secondsAdd.toLong()
-        if (seconds <= 0) {
-            clearTimer()
-            return
+        try {
+            timer?.cancel()
+            seconds += secondsAdd.toLong()
+            if (seconds <= 0) {
+                clearTimer()
+                return
+            }
+            sendBroadCast(PLAYER_SERVICE_TIMER_UPDATE)
+            timer = object : CountDownTimer(seconds * 1000, 1000) {
+                override fun onTick(millisUntilFinished: Long) {
+                    seconds = millisUntilFinished / 1000
+                    if (Utils.isDebug) Log.d(tag, seconds.toString())
+                    sendBroadCast(PLAYER_SERVICE_TIMER_UPDATE)
+                }
+                override fun onFinish() {
+                    seconds = 0
+                    timer = null
+                    sendBroadCast(PLAYER_SERVICE_TIMER_UPDATE)
+                    stop()
+                }
+            }.start()
+        } catch (t: Throwable) {
+            Log.e(tag, "Failed to start sleep timer", t)
         }
-        sendBroadCast(PLAYER_SERVICE_TIMER_UPDATE)
-        timer = object : CountDownTimer(seconds * 1000, 1000) {
-            override fun onTick(millisUntilFinished: Long) {
-                seconds = millisUntilFinished / 1000
-                if (Utils.isDebug) Log.d(tag, seconds.toString())
-                sendBroadCast(PLAYER_SERVICE_TIMER_UPDATE)
-            }
-            override fun onFinish() {
-                seconds = 0
-                timer = null
-                sendBroadCast(PLAYER_SERVICE_TIMER_UPDATE)
-                stop()
-            }
-        }.start()
     }
 
     override fun onBind(intent: Intent?): IBinder {
@@ -290,17 +317,25 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
     override fun onCreate() {
         super.onCreate()
-        Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
-        
-        sharedPref = PreferenceManager.getDefaultSharedPreferences(this)
-        sharedPref?.registerOnSharedPreferenceChangeListener(coverArtPrefListener)
+        try {
+            Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
+        } catch (t: Throwable) {
+            Log.w(tag, "Failed to set audio thread priority", t)
+        }
+
+        try {
+            sharedPref = PreferenceManager.getDefaultSharedPreferences(this)
+            sharedPref?.registerOnSharedPreferenceChangeListener(coverArtPrefListener)
+        } catch (t: Throwable) {
+            Log.e(tag, "Failed to initialize SharedPreferences in PlayerService", t)
+        }
         handler = Handler(mainLooper)
-        
+
         itsContext = this
 
         powerManager = getSystemService(POWER_SERVICE) as? PowerManager
         audioManager = getSystemService(AUDIO_SERVICE) as? AudioManager
-        
+
         // 1. Initialize RadioPlayer & Pre-initialize station from History for Cold Starts (Android Auto MediaResume)
         radioPlayer = RadioPlayer(this).apply { setPlayerListener(this@PlayerService) }
         val resumeApp = applicationContext as? AMARadioApp
@@ -314,14 +349,22 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
         // 3. Create MediaSession with a unique ID to avoid IllegalStateException on rapid restarts
         val sessionId = "AMARadioSession_${System.currentTimeMillis()}"
-        val initialPlayer = currentForwardingPlayer ?: radioPlayer?.player!!
-        mediaSession = MediaLibrarySession.Builder(this, initialPlayer, MediaSessionCallback(this, amaradioBrowser))
-            .setId(sessionId)
-            .setSessionActivity(sessionActivityPendingIntent)
-            .setBitmapLoader(CoilBitmapLoader(this))
-            .setSessionExtras(Bundle().apply { putString("android.media.metadata.ATTRIBUTION_TAG", "player_service") })
-            .build()
-        
+        val initialPlayer = currentForwardingPlayer ?: radioPlayer?.player
+        if (initialPlayer != null) {
+            try {
+                mediaSession = MediaLibrarySession.Builder(this, initialPlayer, MediaSessionCallback(this, amaradioBrowser))
+                    .setId(sessionId)
+                    .setSessionActivity(sessionActivityPendingIntent)
+                    .setBitmapLoader(CoilBitmapLoader(this))
+                    .setSessionExtras(Bundle().apply { putString("android.media.metadata.ATTRIBUTION_TAG", "player_service") })
+                    .build()
+            } catch (t: Throwable) {
+                Log.e(tag, "Failed to build MediaLibrarySession", t)
+            }
+        } else {
+            Log.e(tag, "Skipping MediaLibrarySession creation: initial player is null")
+        }
+
         // 4. Load initial station to ensure non-empty state (wait for migration & user DB load before SQL fallback)
         val app = application as AMARadioApp
         val initialStation = app.historyManager.first
@@ -331,27 +374,33 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             setStation(initialStation)
         } else {
             serviceScope.launch {
-                app.userDbMigrationJob?.join()
-                app.historyManager.awaitLoaded()
-                app.favouriteManager.awaitLoaded()
-                app.customStationManager.awaitLoaded()
+                try {
+                    app.userDbMigrationJob?.join()
+                    app.historyManager.awaitLoaded()
+                    app.favouriteManager.awaitLoaded()
+                    app.customStationManager.awaitLoaded()
 
-                val restoredStation = app.historyManager.first
-                    ?: app.favouriteManager.first
-                    ?: app.customStationManager.first
+                    val restoredStation = app.historyManager.first
+                        ?: app.favouriteManager.first
+                        ?: app.customStationManager.first
 
-                val stationToSet = restoredStation ?: withContext(Dispatchers.IO) {
-                    val countryCode = com.ounben.amaradio.Utils.getCountryCode(this@PlayerService)
-                    val db = com.ounben.amaradio.database.AMARadioDatabase.getDatabase(this@PlayerService)
-                    db.stationDao().getStationsByCountryCode(countryCode.uppercase()).firstOrNull()?.toDataStation()
-                }
+                    val stationToSet = restoredStation ?: withContext(Dispatchers.IO) {
+                        val countryCode = com.ounben.amaradio.Utils.getCountryCode(this@PlayerService)
+                        val db = com.ounben.amaradio.database.AMARadioDatabase.getDatabase(this@PlayerService)
+                        db.stationDao().getStationsByCountryCode(countryCode.uppercase()).firstOrNull()?.toDataStation()
+                    }
 
-                stationToSet?.let { station ->
-                    withContext(Dispatchers.Main) {
-                        if (itsCurrentStation == null) {
-                            setStation(station)
+                    stationToSet?.let { station ->
+                        withContext(Dispatchers.Main) {
+                            if (itsCurrentStation == null) {
+                                setStation(station)
+                            }
                         }
                     }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    Log.e(tag, "Failed to restore initial station in PlayerService.onCreate", t)
                 }
             }
         }
@@ -362,44 +411,63 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             addAction(BluetoothHeadset.ACTION_CONNECTION_STATE_CHANGED)
             addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED)
         }
-        registerReceiver(headsetConnectionReceiver, headsetConnectionFilter)
-        registerReceiver(becomingNoisyReceiver, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
+        try {
+            registerReceiver(headsetConnectionReceiver, headsetConnectionFilter)
+            headsetReceiverRegistered = true
+        } catch (t: Throwable) {
+            Log.e(tag, "Failed to register headsetConnectionReceiver", t)
+        }
+        try {
+            registerReceiver(becomingNoisyReceiver, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
+            noisyReceiverRegistered = true
+        } catch (t: Throwable) {
+            Log.e(tag, "Failed to register becomingNoisyReceiver", t)
+        }
 
         serviceScope.launch {
             AppEventManager.events.collect { intent ->
-                if (intent.action == MediaSessionCallback.BROADCAST_PLAY_STATION_BY_ID) {
-                    val stationId = intent.getStringExtra(MediaSessionCallback.EXTRA_STATION_ID)
-                    val playlistId = intent.getStringExtra(MediaSessionCallback.EXTRA_PLAYLIST_ID)
-                    val listId = intent.getStringExtra(MediaSessionCallback.EXTRA_LIST_ID)
-                    if (!stationId.isNullOrEmpty()) {
-                        val baseStation = amaradioBrowser.getStationById(stationId)
-                            ?: app.favouriteManager.getById(stationId)
-                            ?: app.historyManager.getById(stationId)
-                        baseStation?.let { station ->
-                            val stationToPlay = when {
-                                !playlistId.isNullOrEmpty() -> buildPlaylistStationWithQueue(stationId, playlistId, station)
-                                !listId.isNullOrEmpty() -> buildListStationWithQueue(stationId, listId, station)
-                                else -> station
+                try {
+                    if (intent.action == MediaSessionCallback.BROADCAST_PLAY_STATION_BY_ID) {
+                        val stationId = intent.getStringExtra(MediaSessionCallback.EXTRA_STATION_ID)
+                        val playlistId = intent.getStringExtra(MediaSessionCallback.EXTRA_PLAYLIST_ID)
+                        val listId = intent.getStringExtra(MediaSessionCallback.EXTRA_LIST_ID)
+                        if (!stationId.isNullOrEmpty()) {
+                            val baseStation = amaradioBrowser.getStationById(stationId)
+                                ?: app.favouriteManager.getById(stationId)
+                                ?: app.historyManager.getById(stationId)
+                            baseStation?.let { station ->
+                                val stationToPlay = when {
+                                    !playlistId.isNullOrEmpty() -> buildPlaylistStationWithQueue(stationId, playlistId, station)
+                                    !listId.isNullOrEmpty() -> buildListStationWithQueue(stationId, listId, station)
+                                    else -> station
+                                }
+                                playWithoutWarnings(stationToPlay)
                             }
-                            playWithoutWarnings(stationToPlay)
                         }
+                    } else if (intent.action == ACTION_TOGGLE_PLAY_PAUSE) {
+                        if (radioPlayer?.isPlaying() == true) pause(PauseReason.USER) else resume()
                     }
-                } else if (intent.action == ACTION_TOGGLE_PLAY_PAUSE) {
-                    if (radioPlayer?.isPlaying() == true) pause(PauseReason.USER) else resume()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    Log.e(tag, "Error processing AppEventManager event action=${intent.action}", t)
                 }
             }
         }
 
-        val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-        val channel = NotificationChannel(NOTIFICATION_CHANNEL_ID, "AMARadio Player", NotificationManager.IMPORTANCE_LOW)
-        channel.description = "AMARadio Playback Controls"
-        channel.enableLights(false)
-        channel.enableVibration(false)
-        notificationManager.createNotificationChannel(channel)
+        try {
+            val notificationManager = getSystemService(NOTIFICATION_SERVICE) as? NotificationManager
+            val channel = NotificationChannel(NOTIFICATION_CHANNEL_ID, "AMARadio Player", NotificationManager.IMPORTANCE_LOW)
+            channel.description = "AMARadio Playback Controls"
+            channel.enableLights(false)
+            channel.enableVibration(false)
+            notificationManager?.createNotificationChannel(channel)
+        } catch (t: Throwable) {
+            Log.e(tag, "Failed to create player notification channel", t)
+        }
 
         // 5. Observe History, Favorites & Favorite Playlists for Media3 Library updates (Android Auto Sync)
         serviceScope.launch {
-            val app = application as AMARadioApp
             var knownPlaylistIds = emptySet<String>()
 
             combine(
@@ -412,25 +480,31 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             }
             .distinctUntilChanged()
             .collect { (_, playlistPair) ->
-                val lists = playlistPair.first
-                // Debounce to settle DB transactions
-                delay(500)
-                Log.d("PLAYER_SERVICE", "History, Favorites, or Playlists changed, notifying Android Auto.")
+                try {
+                    val lists = playlistPair.first
+                    // Debounce to settle DB transactions
+                    delay(500)
+                    Log.d("PLAYER_SERVICE", "History, Favorites, or Playlists changed, notifying Android Auto.")
 
-                val currentPlaylistIds = lists.mapTo(HashSet()) { it.id }
-                val affectedPlaylistIds = knownPlaylistIds + currentPlaylistIds
-                knownPlaylistIds = currentPlaylistIds
+                    val currentPlaylistIds = lists.mapTo(HashSet()) { it.id }
+                    val affectedPlaylistIds = knownPlaylistIds + currentPlaylistIds
+                    knownPlaylistIds = currentPlaylistIds
 
-                mediaSession?.let { session ->
-                    session.notifyChildrenChanged(AMARadioBrowser.MEDIA_ID_MUSICS_HISTORY, Int.MAX_VALUE, null)
-                    session.notifyChildrenChanged(AMARadioBrowser.MEDIA_ID_MUSICS_FAVORITE, Int.MAX_VALUE, null)
-                    affectedPlaylistIds.forEach { listId ->
-                        session.notifyChildrenChanged(AMARadioBrowser.MEDIA_ID_PLAYLIST_PREFIX + listId, Int.MAX_VALUE, null)
+                    mediaSession?.let { session ->
+                        session.notifyChildrenChanged(AMARadioBrowser.MEDIA_ID_MUSICS_HISTORY, Int.MAX_VALUE, null)
+                        session.notifyChildrenChanged(AMARadioBrowser.MEDIA_ID_MUSICS_FAVORITE, Int.MAX_VALUE, null)
+                        affectedPlaylistIds.forEach { listId ->
+                            session.notifyChildrenChanged(AMARadioBrowser.MEDIA_ID_PLAYLIST_PREFIX + listId, Int.MAX_VALUE, null)
+                        }
+                        session.notifyChildrenChanged(AMARadioBrowser.MEDIA_ID_ROOT, Int.MAX_VALUE, null)
                     }
-                    session.notifyChildrenChanged(AMARadioBrowser.MEDIA_ID_ROOT, Int.MAX_VALUE, null)
-                }
 
-                WidgetUpdateHelper.updateAllWidgets(this@PlayerService, itsCurrentStation, radioPlayer?.isPlaying() ?: false, getCurrentTrackInfo())
+                    WidgetUpdateHelper.updateAllWidgets(this@PlayerService, itsCurrentStation, radioPlayer?.isPlaying() ?: false, getCurrentTrackInfo())
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    Log.w(tag, "Failed to propagate library/widget update", t)
+                }
             }
         }
     }
@@ -461,49 +535,61 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 mediaSession = null
             }
             stopForeground(STOP_FOREGROUND_REMOVE)
-            val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-            manager.cancel(NOTIFY_ID)
+            val manager = getSystemService(NOTIFICATION_SERVICE) as? NotificationManager
+            manager?.cancel(NOTIFY_ID)
             notificationIsActive = false
             stopSelf()
-        } catch (e: Exception) {
-            if (Utils.isDebug) Log.e(tag, "Error in onTaskRemoved", e)
+        } catch (t: Throwable) {
+            Log.e(tag, "Error in onTaskRemoved", t)
         }
     }
 
     override fun onDestroy() {
         if (Utils.isDebug) Log.d(tag, "PlayService should be destroyed.")
-        sharedPref?.unregisterOnSharedPreferenceChangeListener(coverArtPrefListener)
+        try { sharedPref?.unregisterOnSharedPreferenceChangeListener(coverArtPrefListener) } catch (t: Throwable) { Log.w(tag, "Failed to unregister pref listener", t) }
         clearTrackCoverArt()
-        serviceScope.cancel()
-        stop()
-        mediaSession?.run {
-            release()
-            mediaSession = null
+        try { serviceScope.cancel() } catch (t: Throwable) { Log.w(tag, "Failed to cancel serviceScope", t) }
+        try { stop() } catch (t: Throwable) { Log.w(tag, "stop() failed during onDestroy", t) }
+        try {
+            mediaSession?.run {
+                release()
+                mediaSession = null
+            }
+        } catch (t: Throwable) {
+            Log.w(tag, "Failed to release mediaSession during onDestroy", t)
         }
-        (applicationContext as? AMARadioApp)?.inAppEqualizerManager?.releaseSession()
-        radioPlayer?.destroy()
-        unregisterReceiver(headsetConnectionReceiver)
-        unregisterReceiver(becomingNoisyReceiver)
+        try { (applicationContext as? AMARadioApp)?.inAppEqualizerManager?.releaseSession() } catch (t: Throwable) { Log.w(tag, "Failed to release EQ session during onDestroy", t) }
+        try { radioPlayer?.destroy() } catch (t: Throwable) { Log.w(tag, "Failed to destroy radioPlayer during onDestroy", t) }
+        if (headsetReceiverRegistered) {
+            headsetReceiverRegistered = false
+            try { unregisterReceiver(headsetConnectionReceiver) } catch (t: Throwable) { Log.w(tag, "Failed to unregister headsetConnectionReceiver", t) }
+        }
+        if (noisyReceiverRegistered) {
+            noisyReceiverRegistered = false
+            try { unregisterReceiver(becomingNoisyReceiver) } catch (t: Throwable) { Log.w(tag, "Failed to unregister becomingNoisyReceiver", t) }
+        }
         super.onDestroy()
     }
 
     private fun ensureForegroundStarted() {
         if (!notificationIsActive) {
-            val station = itsCurrentStation
-            val title = station?.Name ?: getString(R.string.app_name)
-            val subtitle = getDisplaySubtitle().ifEmpty { title }
-            val notification = buildNotificationObject(title, subtitle, title, PlayState.Idle)
             try {
+                val station = itsCurrentStation
+                val title = station?.Name ?: getString(R.string.app_name)
+                val subtitle = getDisplaySubtitle().ifEmpty { title }
+                val notification = buildNotificationObject(title, subtitle, title, PlayState.Idle)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     startForeground(NOTIFY_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
                 } else {
                     startForeground(NOTIFY_ID, notification)
                 }
                 notificationIsActive = true
-            } catch (e: android.app.ForegroundServiceStartNotAllowedException) {
-                if (Utils.isDebug) Log.w(tag, "ForegroundServiceStartNotAllowedException in ensureForegroundStarted: ${e.message}")
-            } catch (e: Exception) {
-                if (Utils.isDebug) Log.e(tag, "Failed to start foreground service in ensureForegroundStarted", e)
+            } catch (t: Throwable) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && t is android.app.ForegroundServiceStartNotAllowedException) {
+                    Log.w(tag, "ForegroundServiceStartNotAllowedException in ensureForegroundStarted: ${t.message}")
+                } else {
+                    Log.e(tag, "Failed to start foreground service in ensureForegroundStarted", t)
+                }
             }
         }
     }
@@ -515,58 +601,64 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             Log.d(tag, "onStartCommand: action=${intent?.action}")
         }
         if (itsCurrentStation == null) {
-            val app = application as AMARadioApp
-            itsCurrentStation = app.historyManager.first ?: app.favouriteManager.first
+            val app = application as? AMARadioApp
+            itsCurrentStation = app?.historyManager?.first ?: app?.favouriteManager?.first
         }
 
         // CRITICAL FAST-PATH: Always call ensureForegroundStarted() immediately to satisfy Android 12-16 5s FGS contract
         ensureForegroundStarted()
 
-        intent?.let {
-            it.action?.let { action ->
-                when (action) {
-                    ACTION_SKIP_TO_PREVIOUS -> previous()
-                    ACTION_SKIP_TO_NEXT -> next()
-                    ACTION_STOP -> { stop(); return START_NOT_STICKY }
-                    ACTION_PAUSE -> pause(PauseReason.USER)
-                    ACTION_RESUME -> resume()
-                    ACTION_TOGGLE_PLAY_PAUSE -> {
-                        if (radioPlayer?.isPlaying() == true) pause(PauseReason.USER) else resume()
-                    }
-                    ACTION_PLAY_STATION -> {
-                        val stationId = it.getStringExtra(EXTRA_STATION_ID)
-                        val playlistId = it.getStringExtra(EXTRA_PLAYLIST_ID)
-                        val listId = it.getStringExtra(EXTRA_LIST_ID)
-                        if (!stationId.isNullOrEmpty()) {
-                            val placeholderStation = DataRadioStation(StationUuid = stationId, Name = "Connecting...")
-                            if (itsCurrentStation == null) {
-                                itsCurrentStation = placeholderStation
-                            }
-                            updateNotification(PlayState.PrePlaying)
-
-                            serviceScope.launch {
-                                val app = application as AMARadioApp
-                                val station = amaradioBrowser.getStationById(stationId)
-                                                ?: app.favouriteManager.getById(stationId)
-                                                ?: app.historyManager.getById(stationId)
-                                                ?: placeholderStation
-
-                                val stationToPlay = when {
-                                    !playlistId.isNullOrEmpty() -> buildPlaylistStationWithQueue(stationId, playlistId, station)
-                                    !listId.isNullOrEmpty() -> buildListStationWithQueue(stationId, listId, station)
-                                    else -> station
+        try {
+            intent?.let {
+                it.action?.let { action ->
+                    when (action) {
+                        ACTION_SKIP_TO_PREVIOUS -> previous()
+                        ACTION_SKIP_TO_NEXT -> next()
+                        ACTION_STOP -> { stop(); return START_NOT_STICKY }
+                        ACTION_PAUSE -> pause(PauseReason.USER)
+                        ACTION_RESUME -> resume()
+                        ACTION_TOGGLE_PLAY_PAUSE -> {
+                            if (radioPlayer?.isPlaying() == true) pause(PauseReason.USER) else resume()
+                        }
+                        ACTION_PLAY_STATION -> {
+                            val stationId = it.getStringExtra(EXTRA_STATION_ID)
+                            val playlistId = it.getStringExtra(EXTRA_PLAYLIST_ID)
+                            val listId = it.getStringExtra(EXTRA_LIST_ID)
+                            if (!stationId.isNullOrEmpty()) {
+                                val placeholderStation = DataRadioStation(StationUuid = stationId, Name = "Connecting...")
+                                if (itsCurrentStation == null) {
+                                    itsCurrentStation = placeholderStation
                                 }
+                                updateNotification(PlayState.PrePlaying)
 
-                                withContext(Dispatchers.Main) {
-                                    playWithoutWarnings(stationToPlay)
+                                serviceScope.launch {
+                                    try {
+                                        val app = application as? AMARadioApp
+                                        val station = amaradioBrowser.getStationById(stationId)
+                                            ?: app?.favouriteManager?.getById(stationId)
+                                            ?: app?.historyManager?.getById(stationId)
+                                            ?: placeholderStation
+
+                                        val stationToPlay = when {
+                                            !playlistId.isNullOrEmpty() -> buildPlaylistStationWithQueue(stationId, playlistId, station)
+                                            !listId.isNullOrEmpty() -> buildListStationWithQueue(stationId, listId, station)
+                                            else -> station
+                                        }
+
+                                        withContext(Dispatchers.Main) {
+                                            playWithoutWarnings(stationToPlay)
+                                        }
+                                    } catch (e: CancellationException) {
+                                        throw e
+                                    } catch (t: Throwable) {
+                                        Log.e(tag, "Failed to start station $stationId from ACTION_PLAY_STATION", t)
+                                    }
                                 }
                             }
                         }
-                    }
-                    Intent.ACTION_MEDIA_BUTTON -> {
-                        val keyEvent = IntentCompat.getParcelableExtra(it, Intent.EXTRA_KEY_EVENT, KeyEvent::class.java)
-                        if (keyEvent != null && (keyEvent.action == KeyEvent.ACTION_UP || keyEvent.action == KeyEvent.ACTION_DOWN)) {
-                            if (keyEvent.action == KeyEvent.ACTION_UP) {
+                        Intent.ACTION_MEDIA_BUTTON -> {
+                            val keyEvent = IntentCompat.getParcelableExtra(it, Intent.EXTRA_KEY_EVENT, KeyEvent::class.java)
+                            if (keyEvent != null && keyEvent.action == KeyEvent.ACTION_UP) {
                                 when (keyEvent.keyCode) {
                                     KeyEvent.KEYCODE_HEADSETHOOK,
                                     KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> {
@@ -583,11 +675,17 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     }
                 }
             }
+        } catch (t: Throwable) {
+            Log.e(tag, "Error handling intent in onStartCommand (action=${intent?.action})", t)
         }
 
         if ((itsCurrentStation != null) && (radioPlayer?.playState != PlayState.Idle)) {
             updateNotification(radioPlayer?.playState ?: PlayState.Paused)
-            WidgetUpdateHelper.updateAllWidgets(this, itsCurrentStation, radioPlayer?.isPlaying() ?: false, getCurrentTrackInfo())
+            try {
+                WidgetUpdateHelper.updateAllWidgets(this, itsCurrentStation, radioPlayer?.isPlaying() ?: false, getCurrentTrackInfo())
+            } catch (t: Throwable) {
+                Log.w(tag, "Widget update failed in onStartCommand", t)
+            }
         }
 
         return START_STICKY
@@ -598,13 +696,20 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         playlistId: String,
         fallback: DataRadioStation
     ): DataRadioStation {
-        val playlistStations = withContext(Dispatchers.IO) {
-            val userDb = AMARadioUserDatabase.getDatabase(this@PlayerService)
-            val allFavorites = userDb.favoriteDao().getAllFavorites().map { entity -> entity.toDataStation() }
-            val allItems = userDb.favoriteListDao().getAllItems()
-            FavoriteListHelper.filterStationsForList(allFavorites, allItems, playlistId)
+        return try {
+            val playlistStations = withContext(Dispatchers.IO) {
+                val userDb = AMARadioUserDatabase.getDatabase(this@PlayerService)
+                val allFavorites = userDb.favoriteDao().getAllFavorites().map { entity -> entity.toDataStation() }
+                val allItems = userDb.favoriteListDao().getAllItems()
+                FavoriteListHelper.filterStationsForList(allFavorites, allItems, playlistId)
+            }
+            attachQueueToStation(stationId, playlistStations, fallback)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(tag, "Failed to build playlist queue for playlistId=$playlistId", t)
+            fallback
         }
-        return attachQueueToStation(stationId, playlistStations, fallback)
     }
 
     private suspend fun buildListStationWithQueue(
@@ -612,10 +717,17 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         listId: String,
         fallback: DataRadioStation
     ): DataRadioStation {
-        val listStations = withContext(Dispatchers.IO) {
-            amaradioBrowser.getStationsForList(listId)
+        return try {
+            val listStations = withContext(Dispatchers.IO) {
+                amaradioBrowser.getStationsForList(listId)
+            }
+            attachQueueToStation(stationId, listStations, fallback)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(tag, "Failed to build list queue for listId=$listId", t)
+            fallback
         }
-        return attachQueueToStation(stationId, listStations, fallback)
     }
 
     private fun attachQueueToStation(
@@ -689,66 +801,91 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
     fun setStation(station: DataRadioStation) {
         serviceScope.launch {
-            val fullStation = ensureFullStation(station)
-            
-            withContext(Dispatchers.Main) {
-                if (this@PlayerService.itsCurrentStation?.StationUuid != fullStation.StationUuid) {
-                    currentStationBitmap = null
-                    clearTrackCoverArt()
-                }
-                this@PlayerService.itsCurrentStation = fullStation
-                this@PlayerService.lastPlayStartTime = 0 // Reset time basis for new station to prevent AA sync issues
+            try {
+                val fullStation = ensureFullStation(station)
 
-                // Prepare full metadata in background
-                val bitmap = withContext(Dispatchers.IO) { fetchStationBitmap(fullStation) }
-                currentStationBitmap = bitmap
-                
-                // Initial metadata: Use current live title if available, else null (will fallback to tags)
-                val metadata = Media3Utils.buildMetadata(
-                    fullStation,
-                    liveInfo.title,
-                    getActiveArtworkBitmap() ?: bitmap,
-                    coverArtUri = getActiveCoverArtUri()
-                )
-                
-                // 1. Update Player Playlist Metadata
-                radioPlayer?.player?.let { player ->
-                    if (radioPlayer?.isLocal == true) {
-                        player.playlistMetadata = metadata
-                        val itemIndex = player.currentMediaItemIndex.coerceAtLeast(0)
-                        if (player.mediaItemCount > itemIndex) {
-                            val currentItem = player.getMediaItemAt(itemIndex)
-                            val updatedItem = currentItem.buildUpon()
-                                .setMediaMetadata(metadata)
-                                .build()
-                            player.replaceMediaItem(itemIndex, updatedItem)
+                withContext(Dispatchers.Main) {
+                    if (this@PlayerService.itsCurrentStation?.StationUuid != fullStation.StationUuid) {
+                        currentStationBitmap = null
+                        clearTrackCoverArt()
+                    }
+                    this@PlayerService.itsCurrentStation = fullStation
+                    this@PlayerService.lastPlayStartTime = 0 // Reset time basis for new station to prevent AA sync issues
+
+                    // Prepare full metadata in background
+                    val bitmap = withContext(Dispatchers.IO) { fetchStationBitmap(fullStation) }
+                    currentStationBitmap = bitmap
+
+                    // Initial metadata: Use current live title if available, else null (will fallback to tags)
+                    val metadata = Media3Utils.buildMetadata(
+                        fullStation,
+                        liveInfo.title,
+                        getActiveArtworkBitmap() ?: bitmap,
+                        coverArtUri = getActiveCoverArtUri()
+                    )
+
+                    // 1. Update Player Playlist Metadata
+                    radioPlayer?.player?.let { player ->
+                        if (radioPlayer?.isLocal == true) {
+                            try {
+                                player.playlistMetadata = metadata
+                                val itemIndex = player.currentMediaItemIndex.coerceAtLeast(0)
+                                if (player.mediaItemCount > itemIndex) {
+                                    val currentItem = player.getMediaItemAt(itemIndex)
+                                    val updatedItem = currentItem.buildUpon()
+                                        .setMediaMetadata(metadata)
+                                        .build()
+                                    player.replaceMediaItem(itemIndex, updatedItem)
+                                }
+                            } catch (t: Throwable) {
+                                Log.w(tag, "setStation player metadata update skipped", t)
+                            }
                         }
                     }
+
+                    // 2. Ensure MediaSession is aware of the changes
+                    try {
+                        mediaSession?.setCustomLayout(listOf())
+                    } catch (t: Throwable) {
+                        Log.w(tag, "setCustomLayout failed in setStation", t)
+                    }
+                    updateNotification(if (radioPlayer?.isPlaying() == true) PlayState.Playing else PlayState.Paused)
+
+                    if (Utils.isDebug) {
+                        Log.d(tag, "Station set: ${fullStation.Name}")
+                    }
+                    try {
+                        WidgetUpdateHelper.updateAllWidgets(this@PlayerService, fullStation, radioPlayer?.isPlaying() ?: false, getCurrentTrackInfo())
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Widget update failed in setStation", t)
+                    }
                 }
-                
-                // 2. Ensure MediaSession is aware of the changes
-                mediaSession?.setCustomLayout(listOf())
-                updateNotification(if (radioPlayer?.isPlaying() == true) PlayState.Playing else PlayState.Paused)
-                
-                if (Utils.isDebug) {
-                    Log.d(tag, "Station set: ${fullStation.Name}")
-                }
-                WidgetUpdateHelper.updateAllWidgets(this@PlayerService, fullStation, radioPlayer?.isPlaying() ?: false, getCurrentTrackInfo())
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(tag, "setStation failed for ${station.Name}", t)
             }
         }
     }
 
     private suspend fun ensureFullStation(station: DataRadioStation): DataRadioStation {
-        val app = application as AMARadioApp
+        val app = application as? AMARadioApp ?: return station
         val originalQueue = station.queue
-        val fullStation = app.favouriteManager.getById(station.StationUuid)
-            ?: app.historyManager.getById(station.StationUuid)
-            ?: app.customStationManager.getById(station.StationUuid)
-            ?: withContext(Dispatchers.IO) {
-                AMARadioDatabase.getDatabase(app)
-                    .stationDao().getStationByUuid(station.StationUuid)?.toDataStation()
-            }
-            ?: station
+        val fullStation = try {
+            app.favouriteManager.getById(station.StationUuid)
+                ?: app.historyManager.getById(station.StationUuid)
+                ?: app.customStationManager.getById(station.StationUuid)
+                ?: withContext(Dispatchers.IO) {
+                    AMARadioDatabase.getDatabase(app)
+                        .stationDao().getStationByUuid(station.StationUuid)?.toDataStation()
+                }
+                ?: station
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.w(tag, "ensureFullStation lookup failed for ${station.StationUuid}", t)
+            station
+        }
 
         val finalStation = fullStation.getLightweightCopy()
         finalStation.HomePageUrl = fullStation.HomePageUrl
@@ -782,56 +919,79 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     }
 
     private suspend fun startPlaybackForGeneration(generation: Long) {
-        val station = itsCurrentStation
-        if (station != null) {
-            // ALWAYS reset metadata & bitmap for a fresh start. NO "old" data.
-            clearTrackCoverArt()
-            liveInfo = StreamLiveInfo(null)
-            lastPushedLiveTitle = null
-            currentStationBitmap = null
+        try {
+            val station = itsCurrentStation
+            if (station != null) {
+                // ALWAYS reset metadata & bitmap for a fresh start. NO "old" data.
+                clearTrackCoverArt()
+                liveInfo = StreamLiveInfo(null)
+                lastPushedLiveTitle = null
+                currentStationBitmap = null
 
-            serviceScope.launch {
-                val bitmap = withContext(Dispatchers.IO) { fetchStationBitmap(station) }
-                if (itsCurrentStation?.StationUuid == station.StationUuid) {
-                    currentStationBitmap = bitmap
-                    updateNotification(if (radioPlayer?.isPlaying() == true) PlayState.Playing else PlayState.PrePlaying)
+                serviceScope.launch {
+                    try {
+                        val bitmap = withContext(Dispatchers.IO) { fetchStationBitmap(station) }
+                        if (itsCurrentStation?.StationUuid == station.StationUuid) {
+                            currentStationBitmap = bitmap
+                            updateNotification(if (radioPlayer?.isPlaying() == true) PlayState.Playing else PlayState.PrePlaying)
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to fetch station bitmap on playback start", t)
+                    }
+                }
+
+                updateMetadata() // Sync current state (clears subtitle)
+
+                if (Utils.isDebug) {
+                    Log.d(tag, "Playing station: ${station.Name}")
+                }
+                try {
+                    WidgetUpdateHelper.updateAllWidgets(this@PlayerService, station, radioPlayer?.isPlaying() ?: false, getCurrentTrackInfo())
+                } catch (t: Throwable) {
+                    Log.w(tag, "Widget update failed on playback start", t)
+                }
+
+                // Fire & Forget: Report click to official API for community ranking
+                try {
+                    val app = application as? AMARadioApp
+                    if (app != null) {
+                        Utils.reportClickToOfficialApi(this@PlayerService, app.httpClient, station.StationUuid)
+                    }
+                } catch (t: Throwable) {
+                    Log.w(tag, "Failed to report station click", t)
                 }
             }
 
-            updateMetadata() // Sync current state (clears subtitle)
-            
-            if (Utils.isDebug) {
-                Log.d(tag, "Playing station: ${station.Name}")
+            lastErrorFromPlayer = -1
+            lastWarningFromPlayer = -1
+            lastPlayStartTime = 0 // Reset timer for new playback
+            this.pauseReason = PauseReason.NONE
+            streamInfo = null
+            updateNotification(PlayState.PrePlaying)
+
+            val focusResult = acquireAudioFocusAsync(generation)
+            if (playbackGeneration.get() != generation || pauseReason != PauseReason.NONE) {
+                return
             }
-            WidgetUpdateHelper.updateAllWidgets(this@PlayerService, station, radioPlayer?.isPlaying() ?: false, getCurrentTrackInfo())
 
-            // Fire & Forget: Report click to official API for community ranking
-            val app = application as AMARadioApp
-            Utils.reportClickToOfficialApi(this@PlayerService, app.httpClient, station.StationUuid)
-        }
-        
-        lastErrorFromPlayer = -1
-        lastWarningFromPlayer = -1
-        lastPlayStartTime = 0 // Reset timer for new playback
-        this.pauseReason = PauseReason.NONE
-        streamInfo = null
-        updateNotification(PlayState.PrePlaying)
-
-        val focusResult = acquireAudioFocusAsync(generation)
-        if (playbackGeneration.get() != generation || pauseReason != PauseReason.NONE) {
-            return
-        }
-
-        if (focusResult == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
-            acquireWakeLockAndWifiLock()
-            radioPlayer?.setVolume(FULL_VOLUME)
-            station?.let { radioPlayer?.play(it) }
-        } else if (focusResult == AudioManager.AUDIOFOCUS_REQUEST_FAILED) {
-            Log.e(tag, "acquiring audio focus failed!")
-            toastOnUi(R.string.error_grant_audiofocus)
-            updateNotification(PlayState.Paused)
-        } else {
-            updateNotification(PlayState.Paused)
+            if (focusResult == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+                acquireWakeLockAndWifiLock()
+                radioPlayer?.setVolume(FULL_VOLUME)
+                station?.let { radioPlayer?.play(it) }
+            } else if (focusResult == AudioManager.AUDIOFOCUS_REQUEST_FAILED) {
+                Log.e(tag, "acquiring audio focus failed!")
+                toastOnUi(R.string.error_grant_audiofocus)
+                updateNotification(PlayState.Paused)
+            } else {
+                updateNotification(PlayState.Paused)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(tag, "startPlaybackForGeneration failed", t)
+            updateNotification(PlayState.Error)
         }
     }
 
@@ -850,76 +1010,96 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             releaseAudioFocus()
         }
         
-        radioPlayer?.pause()
-        
+        try {
+            radioPlayer?.pause()
+        } catch (t: Throwable) {
+            Log.e(tag, "radioPlayer.pause() failed", t)
+        }
+
         // Sync with MediaSession immediately on the Main thread
         // No heavy metadata replacement here to avoid disrupting the Pause transition
-        mediaSession?.setCustomLayout(listOf())
+        try {
+            mediaSession?.setCustomLayout(listOf())
+        } catch (t: Throwable) {
+            Log.w(tag, "setCustomLayout failed in pause", t)
+        }
     }
 
     fun next() {
-        if (Utils.isDebug) {
-            Log.d(tag, "next() called")
-        }
-        val station = itsCurrentStation ?: return
-        
-        // Fallback: If station has no queue (e.g. from search), try to use history or favorites
-        val queue = station.queue ?: run {
-            val app = application as AMARadioApp
-            if (!app.historyManager.isEmpty()) app.historyManager else app.favouriteManager
-        }
-
-        val nextStation = queue.getNextById(station.StationUuid) ?: run {
+        try {
             if (Utils.isDebug) {
-                Log.w(tag, "next() - no station found in queue")
+                Log.d(tag, "next() called")
             }
-            return
+            val station = itsCurrentStation ?: return
+
+            // Fallback: If station has no queue (e.g. from search), try to use history or favorites
+            val queue = station.queue ?: run {
+                val app = application as? AMARadioApp ?: return
+                if (!app.historyManager.isEmpty()) app.historyManager else app.favouriteManager
+            }
+
+            val nextStation = queue.getNextById(station.StationUuid) ?: run {
+                if (Utils.isDebug) {
+                    Log.w(tag, "next() - no station found in queue")
+                }
+                return
+            }
+
+            if (radioPlayer?.isPlaying() == true) playWithoutWarnings(nextStation) else playAndWarnIfMetered(nextStation)
+        } catch (t: Throwable) {
+            Log.e(tag, "next() failed", t)
         }
-        
-        if (radioPlayer?.isPlaying() == true) playWithoutWarnings(nextStation) else playAndWarnIfMetered(nextStation)
     }
 
     fun previous() {
-        if (Utils.isDebug) {
-            Log.d(tag, "previous() called")
-        }
-        val station = itsCurrentStation ?: return
-        
-        // Fallback: If station has no queue, try to use history or favorites
-        val queue = station.queue ?: run {
-            val app = application as AMARadioApp
-            if (!app.historyManager.isEmpty()) app.historyManager else app.favouriteManager
-        }
-
-        val prevStation = queue.getPreviousById(station.StationUuid) ?: run {
+        try {
             if (Utils.isDebug) {
-                Log.w(tag, "previous() - no station found in queue")
+                Log.d(tag, "previous() called")
             }
-            return
+            val station = itsCurrentStation ?: return
+
+            // Fallback: If station has no queue, try to use history or favorites
+            val queue = station.queue ?: run {
+                val app = application as? AMARadioApp ?: return
+                if (!app.historyManager.isEmpty()) app.historyManager else app.favouriteManager
+            }
+
+            val prevStation = queue.getPreviousById(station.StationUuid) ?: run {
+                if (Utils.isDebug) {
+                    Log.w(tag, "previous() - no station found in queue")
+                }
+                return
+            }
+
+            if (radioPlayer?.isPlaying() == true) playWithoutWarnings(prevStation) else playAndWarnIfMetered(prevStation)
+        } catch (t: Throwable) {
+            Log.e(tag, "previous() failed", t)
         }
-        
-        if (radioPlayer?.isPlaying() == true) playWithoutWarnings(prevStation) else playAndWarnIfMetered(prevStation)
     }
 
     fun resume() {
-        if (Utils.isDebug) Log.d(tag, "resuming playback.")
-        forceStopAudioWarning()
-        var bypass = false
-        if (pauseReason == PauseReason.METERED_CONNECTION) {
-            val delta = System.currentTimeMillis() - lastMeteredConnectionWarningTime
-            bypass = delta in (1 until METERED_CONNECTION_WARNING_COOLDOWN)
-        }
-        pauseReason = PauseReason.NONE
-        lastMeteredConnectionWarningTime = 0
-        val app = application as AMARadioApp
-        val station = itsCurrentStation ?: app.historyManager.first
-        if ((radioPlayer?.isPlaying() == false) && (station != null)) {
-            if (bypass) {
-                startMeteredConnectionListener()
-                playWithoutWarnings(station)
-            } else {
-                playAndWarnIfMetered(station)
+        try {
+            if (Utils.isDebug) Log.d(tag, "resuming playback.")
+            forceStopAudioWarning()
+            var bypass = false
+            if (pauseReason == PauseReason.METERED_CONNECTION) {
+                val delta = System.currentTimeMillis() - lastMeteredConnectionWarningTime
+                bypass = delta in (1 until METERED_CONNECTION_WARNING_COOLDOWN)
             }
+            pauseReason = PauseReason.NONE
+            lastMeteredConnectionWarningTime = 0
+            val app = application as? AMARadioApp
+            val station = itsCurrentStation ?: app?.historyManager?.first
+            if ((radioPlayer?.isPlaying() == false) && (station != null)) {
+                if (bypass) {
+                    startMeteredConnectionListener()
+                    playWithoutWarnings(station)
+                } else {
+                    playAndWarnIfMetered(station)
+                }
+            }
+        } catch (t: Throwable) {
+            Log.e(tag, "resume() failed", t)
         }
     }
 
@@ -939,15 +1119,31 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         streamInfo = null
         forceStopAudioWarning()
         releaseAudioFocus()
-        radioPlayer?.stop()
+        try {
+            radioPlayer?.stop()
+        } catch (t: Throwable) {
+            Log.e(tag, "radioPlayer.stop() failed", t)
+        }
         releaseWakeLockAndWifiLock()
         clearTimer()
-        stopForeground(STOP_FOREGROUND_REMOVE)
+        try {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+        } catch (t: Throwable) {
+            Log.w(tag, "stopForeground failed in stop()", t)
+        }
         stopMeteredConnectionListener()
-        
+
         // Final sync to show Play button instead of nothing in Android Media Player
-        mediaSession?.setCustomLayout(listOf())
-        WidgetUpdateHelper.updateAllWidgets(this, itsCurrentStation, false, null)
+        try {
+            mediaSession?.setCustomLayout(listOf())
+        } catch (t: Throwable) {
+            Log.w(tag, "setCustomLayout failed in stop()", t)
+        }
+        try {
+            WidgetUpdateHelper.updateAllWidgets(this, itsCurrentStation, false, null)
+        } catch (t: Throwable) {
+            Log.w(tag, "Widget update failed in stop()", t)
+        }
     }
 
     private suspend fun acquireAudioFocusAsync(generation: Long): Int = withContext(audioFocusDispatcher) {
@@ -956,41 +1152,50 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         }
         if (Utils.isDebug) Log.d(tag, "acquiring audio focus.")
         val am = audioManager ?: return@withContext AudioManager.AUDIOFOCUS_REQUEST_FAILED
-        val playbackAttributes = android.media.AudioAttributes.Builder()
-            .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
-            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC)
-            .build()
-        val builder = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
-            .setAudioAttributes(playbackAttributes)
-            .setAcceptsDelayedFocusGain(true)
-        val mainHandler = handler
-        if (mainHandler != null) {
-            builder.setOnAudioFocusChangeListener(afChangeListener, mainHandler)
-        } else {
-            builder.setOnAudioFocusChangeListener(afChangeListener)
-        }
-        val req = builder.build()
-        val result = try {
-            am.requestAudioFocus(req)
-        } catch (e: Exception) {
-            Log.e(tag, "requestAudioFocus threw exception", e)
+        try {
+            val playbackAttributes = android.media.AudioAttributes.Builder()
+                .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                .setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC)
+                .build()
+            val builder = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                .setAudioAttributes(playbackAttributes)
+                .setAcceptsDelayedFocusGain(true)
+            val mainHandler = handler
+            if (mainHandler != null) {
+                builder.setOnAudioFocusChangeListener(afChangeListener, mainHandler)
+            } else {
+                builder.setOnAudioFocusChangeListener(afChangeListener)
+            }
+            val req = builder.build()
+            val result = try {
+                am.requestAudioFocus(req)
+            } catch (t: Throwable) {
+                Log.e(tag, "requestAudioFocus threw exception", t)
+                AudioManager.AUDIOFOCUS_REQUEST_FAILED
+            }
+            if (Utils.isDebug) Log.d(tag, "audio focus result: $result")
+
+            if (playbackGeneration.get() != generation) {
+                if (result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED || result == AudioManager.AUDIOFOCUS_REQUEST_DELAYED) {
+                    try {
+                        am.abandonAudioFocusRequest(req)
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to abandon stale audio focus request", t)
+                    }
+                }
+                return@withContext AudioManager.AUDIOFOCUS_REQUEST_FAILED
+            }
+
+            if (result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED || result == AudioManager.AUDIOFOCUS_REQUEST_DELAYED) {
+                audioFocusRequest = req
+            }
+            result
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(tag, "acquireAudioFocusAsync failed", t)
             AudioManager.AUDIOFOCUS_REQUEST_FAILED
         }
-        if (Utils.isDebug) Log.d(tag, "audio focus result: $result")
-
-        if (playbackGeneration.get() != generation) {
-            if (result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED || result == AudioManager.AUDIOFOCUS_REQUEST_DELAYED) {
-                try {
-                    am.abandonAudioFocusRequest(req)
-                } catch (_: Exception) {}
-            }
-            return@withContext AudioManager.AUDIOFOCUS_REQUEST_FAILED
-        }
-
-        if (result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED || result == AudioManager.AUDIOFOCUS_REQUEST_DELAYED) {
-            audioFocusRequest = req
-        }
-        result
     }
 
     private fun releaseAudioFocus() {
@@ -998,11 +1203,11 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         val am = audioManager ?: return
         val req = audioFocusRequest ?: return
         audioFocusRequest = null
-        CoroutineScope(audioFocusDispatcher).launch {
+        CoroutineScope(audioFocusDispatcher + serviceScopeExceptionHandler).launch {
             try {
                 am.abandonAudioFocusRequest(req)
-            } catch (e: Exception) {
-                if (Utils.isDebug) Log.w(tag, "Failed to abandon audio focus", e)
+            } catch (t: Throwable) {
+                Log.w(tag, "Failed to abandon audio focus", t)
             }
         }
     }
@@ -1010,37 +1215,57 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     @Suppress("WakelockTimeout")
     fun acquireWakeLockAndWifiLock() {
         if (Utils.isDebug) Log.d(tag, "acquiring wake lock and wifi lock.")
-        val pm = powerManager ?: return
-        if (wakeLock == null) {
-            wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PlayerService:")
-        }
-        wakeLock?.let {
-            if (!it.isHeld) it.acquire()
+        try {
+            val pm = powerManager
+            if (pm != null) {
+                if (wakeLock == null) {
+                    wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PlayerService:")
+                }
+                wakeLock?.let {
+                    if (!it.isHeld) it.acquire()
+                }
+            }
+        } catch (t: Throwable) {
+            Log.w(tag, "Failed to acquire wake lock", t)
         }
 
-        val wm = itsContext?.getSystemService(WIFI_SERVICE) as? WifiManager
-        wm?.let {
-            if (wifiLock == null) {
-                val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    WifiManager.WIFI_MODE_FULL_LOW_LATENCY
-                } else {
-                    @Suppress("DEPRECATION")
-                    WifiManager.WIFI_MODE_FULL_HIGH_PERF
+        try {
+            val wm = itsContext?.getSystemService(WIFI_SERVICE) as? WifiManager
+            wm?.let {
+                if (wifiLock == null) {
+                    val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        WifiManager.WIFI_MODE_FULL_LOW_LATENCY
+                    } else {
+                        @Suppress("DEPRECATION")
+                        WifiManager.WIFI_MODE_FULL_HIGH_PERF
+                    }
+                    wifiLock = it.createWifiLock(mode, "PlayerService")
                 }
-                wifiLock = it.createWifiLock(mode, "PlayerService")
+                wifiLock?.let { wl ->
+                    if (!wl.isHeld) wl.acquire()
+                }
             }
-            wifiLock?.let { wl ->
-                if (!wl.isHeld) wl.acquire()
-            }
+        } catch (t: Throwable) {
+            Log.w(tag, "Failed to acquire wifi lock", t)
         }
     }
 
     private fun releaseWakeLockAndWifiLock() {
         if (Utils.isDebug) Log.d(tag, "releasing wake lock and wifi lock.")
-        wakeLock?.let { if (it.isHeld) it.release() }
-        wakeLock = null
-        wifiLock?.let { if (it.isHeld) it.release() }
-        wifiLock = null
+        try {
+            wakeLock?.let { if (it.isHeld) it.release() }
+        } catch (t: Throwable) {
+            Log.w(tag, "Failed to release wake lock", t)
+        } finally {
+            wakeLock = null
+        }
+        try {
+            wifiLock?.let { if (it.isHeld) it.release() }
+        } catch (t: Throwable) {
+            Log.w(tag, "Failed to release wifi lock", t)
+        } finally {
+            wifiLock = null
+        }
     }
 
     private fun buildNotificationObject(theTitle: String, theMessage: String, theTicker: String, playState: PlayState?): Notification {
@@ -1096,8 +1321,13 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     }
 
     private fun sendMessage(theTitle: String, theMessage: String, theTicker: String, playState: PlayState?) {
-        val notification = buildNotificationObject(theTitle, theMessage, theTicker, playState)
-        val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        val notification = try {
+            buildNotificationObject(theTitle, theMessage, theTicker, playState)
+        } catch (t: Throwable) {
+            Log.e(tag, "Failed to build notification object", t)
+            return
+        }
+        val manager = getSystemService(NOTIFICATION_SERVICE) as? NotificationManager
 
         try {
             val isPlayingOrPaused = (playState == PlayState.Playing || playState == PlayState.PrePlaying || playState == PlayState.Paused)
@@ -1114,19 +1344,27 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     stopForeground(STOP_FOREGROUND_REMOVE)
                     notificationIsActive = false
                 } else {
-                    manager.cancel(NOTIFY_ID)
+                    manager?.cancel(NOTIFY_ID)
                 }
             }
-        } catch (e: Exception) {
-            if (Utils.isDebug) {
-                Log.e(tag, "Foreground state update failed: ${e.message}")
+        } catch (t: Throwable) {
+            Log.w(tag, "Foreground state update failed: ${t.message}", t)
+            try {
+                manager?.notify(NOTIFY_ID, notification)
+            } catch (notifyErr: Throwable) {
+                Log.w(tag, "Fallback notification notify failed", notifyErr)
             }
-            try { manager.notify(NOTIFY_ID, notification) } catch (_: Exception) {}
         }
     }
 
     private fun toastOnUi(messageId: Int) {
-        handler?.post { Toast.makeText(this, resources.getString(messageId), Toast.LENGTH_SHORT).show() }
+        handler?.post {
+            try {
+                Toast.makeText(this, resources.getString(messageId), Toast.LENGTH_SHORT).show()
+            } catch (t: Throwable) {
+                Log.w(tag, "Failed to show toast for messageId=$messageId", t)
+            }
+        }
     }
 
     private var lastPushedLiveTitle: String? = null
@@ -1577,54 +1815,68 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         lastNotifiedCoverArtUrl = currentCoverUrl
 
         handler?.post {
-            // Force a refresh of the MediaSession state for system UI (Lockscreen/Quick Settings)
-            mediaSession?.setCustomLayout(listOf())
+            try {
+                // Force a refresh of the MediaSession state for system UI (Lockscreen/Quick Settings)
+                try { mediaSession?.setCustomLayout(listOf()) } catch (t: Throwable) { Log.w(tag, "setCustomLayout failed in updateNotification", t) }
 
-            when (logicalState) {
-                PlayState.Idle -> {
-                    // Only remove notification if logically stopped or user paused without activity.
-                    // Keep it during station-to-station transitions.
-                    if (pauseReason != PauseReason.USER && !radioPlayer!!.isPlaying() && !isTransitioning) {
-                        NotificationManagerCompat.from(this).cancel(NOTIFY_ID)
-                        notificationIsActive = false
+                when (logicalState) {
+                    PlayState.Idle -> {
+                        // Only remove notification if logically stopped or user paused without activity.
+                        // Keep it during station-to-station transitions.
+                        if (pauseReason != PauseReason.USER && radioPlayer?.isPlaying() != true && !isTransitioning) {
+                            NotificationManagerCompat.from(this).cancel(NOTIFY_ID)
+                            notificationIsActive = false
+                        }
+                    }
+                    PlayState.PrePlaying -> {
+                        // Only show "Connecting" ticker, keep subtitle clean or show title if already parsed
+                        val subtitle = getDisplaySubtitle()
+                        sendMessage(station?.Name ?: "", subtitle, resources.getString(R.string.notify_pre_play), logicalState)
+                    }
+                    PlayState.Playing -> {
+                        val subtitle = getDisplaySubtitle()
+                        sendMessage(station?.Name ?: "", subtitle, subtitle, logicalState)
+                    }
+                    PlayState.Paused -> {
+                        val subtitle = getDisplaySubtitle()
+                        sendMessage(station?.Name ?: "", subtitle, station?.Name ?: "", logicalState)
+                    }
+                    PlayState.Error -> {
+                        if (pauseReason != PauseReason.USER) {
+                            val errorRes = if (lastErrorFromPlayer != -1) lastErrorFromPlayer else R.string.error_station_load
+                            val errorText = try { resources.getString(errorRes) } catch (_: Throwable) { resources.getString(R.string.error_station_load) }
+                            sendMessage(station?.Name ?: "", errorText, station?.Name ?: "", logicalState)
+                        }
                     }
                 }
-                PlayState.PrePlaying -> {
-                    // Only show "Connecting" ticker, keep subtitle clean or show title if already parsed
-                    val subtitle = getDisplaySubtitle()
-                    sendMessage(station?.Name ?: "", subtitle, resources.getString(R.string.notify_pre_play), logicalState)
-                }
-                PlayState.Playing -> {
-                    val subtitle = getDisplaySubtitle()
-                    sendMessage(station?.Name ?: "", subtitle, subtitle, logicalState)
-                }
-                PlayState.Paused -> {
-                    val subtitle = getDisplaySubtitle()
-                    sendMessage(station?.Name ?: "", subtitle, station?.Name ?: "", logicalState)
-                }
-                PlayState.Error -> {
-                    if (pauseReason != PauseReason.USER) {
-                        val errorRes = if (lastErrorFromPlayer != -1) lastErrorFromPlayer else R.string.error_station_load
-                        val errorText = try { resources.getString(errorRes) } catch (_: Exception) { resources.getString(R.string.error_station_load) }
-                        sendMessage(station?.Name ?: "", errorText, station?.Name ?: "", logicalState)
-                    }
-                }
-            }
 
-            // Minimal Fix: Am Ende des MediaSession Updates die Notification löschen, wenn das Setting aktiv ist
-            val removeOnStop = sharedPref?.getBoolean("settings_remove_notification_on_stop", false) ?: false
-            if (removeOnStop && logicalState != PlayState.PrePlaying && logicalState != PlayState.Playing && radioPlayer?.isPlaying() != true && !isTransitioning) {
-                stopForeground(STOP_FOREGROUND_REMOVE)
-                NotificationManagerCompat.from(this@PlayerService).cancel(NOTIFY_ID)
-                notificationIsActive = false
+                // Minimal Fix: Am Ende des MediaSession Updates die Notification löschen, wenn das Setting aktiv ist
+                val removeOnStop = try {
+                    sharedPref?.getBoolean("settings_remove_notification_on_stop", false) ?: false
+                } catch (t: Throwable) {
+                    Log.w(tag, "Failed to read settings_remove_notification_on_stop", t)
+                    false
+                }
+                if (removeOnStop && logicalState != PlayState.PrePlaying && logicalState != PlayState.Playing && radioPlayer?.isPlaying() != true && !isTransitioning) {
+                    stopForeground(STOP_FOREGROUND_REMOVE)
+                    NotificationManagerCompat.from(this@PlayerService).cancel(NOTIFY_ID)
+                    notificationIsActive = false
+                }
+            } catch (t: Throwable) {
+                Log.w(tag, "updateNotification UI dispatch failed", t)
             }
         }
     }
 
     private fun isAutoResumeAudioFocusEnabled(): Boolean {
-        val removeOnStop = sharedPref?.getBoolean("settings_remove_notification_on_stop", false) ?: false
-        if (removeOnStop) return false
-        return sharedPref?.getBoolean("settings_auto_resume_audio_focus", true) ?: true
+        return try {
+            val removeOnStop = sharedPref?.getBoolean("settings_remove_notification_on_stop", false) ?: false
+            if (removeOnStop) return false
+            sharedPref?.getBoolean("settings_auto_resume_audio_focus", true) ?: true
+        } catch (t: Throwable) {
+            Log.w(tag, "Failed to read audio focus auto-resume preferences", t)
+            true
+        }
     }
 
     fun warnAboutMeteredConnection(playerType: PlayerType) {
@@ -1635,15 +1887,17 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 try {
                     toneGenerator = ToneGenerator(AudioManager.STREAM_MUSIC, 100)
                     toneGenerator?.startTone(ToneGenerator.TONE_SUP_RADIO_NOTAVAIL, AUDIO_WARNING_DURATION)
-                } catch (e: Exception) {
-                    Log.e(tag, "Error playing metered connection warning tone", e)
+                } catch (t: Throwable) {
+                    Log.e(tag, "Error playing metered connection warning tone", t)
                 }
             }
             val runnable = Runnable {
                 try {
                     toneGenerator?.stopTone()
                     toneGenerator?.release()
-                } catch (_: Exception) {}
+                } catch (t: Throwable) {
+                    Log.w(tag, "Failed to stop/release warning ToneGenerator", t)
+                }
                 toneGenerator = null
                 toneGeneratorStopRunnable = null
             }
@@ -1652,8 +1906,8 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             val broadcast = Intent(PLAYER_SERVICE_METERED_CONNECTION).apply { putExtra(PLAYER_SERVICE_METERED_CONNECTION_PLAYER_TYPE, playerType as Parcelable) }
             AppEventManager.sendEvent(broadcast)
             updateNotification(PlayState.Paused)
-        } catch (e: Exception) {
-            Log.e(tag, "Error in warnAboutMeteredConnection", e)
+        } catch (t: Throwable) {
+            Log.e(tag, "Error in warnAboutMeteredConnection", t)
         }
     }
 
@@ -1668,17 +1922,25 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     try {
                         tg.stopTone()
                         tg.release()
-                    } catch (_: Exception) {}
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to force-stop warning ToneGenerator", t)
+                    }
                 }
                 toneGenerator = null
             }
-        } catch (e: Exception) {
-            Log.e(tag, "Error in forceStopAudioWarning", e)
+        } catch (t: Throwable) {
+            Log.e(tag, "Error in forceStopAudioWarning", t)
         }
     }
 
     private fun startMeteredConnectionListener() {
-        if (sharedPref!!.getBoolean(METERED_CONNECTION_WARNING_KEY, false)) connectivityChecker.startListening(this, connectivityCallback)
+        try {
+            if (sharedPref?.getBoolean(METERED_CONNECTION_WARNING_KEY, false) == true) {
+                connectivityChecker.startListening(this, connectivityCallback)
+            }
+        } catch (t: Throwable) {
+            Log.w(tag, "Failed to start metered connection listener", t)
+        }
     }
 
     private fun stopMeteredConnectionListener() { connectivityChecker.stopListening(this) }
@@ -1695,83 +1957,104 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     }
 
     override fun onStateChanged(status: PlayState, audioSessionId: Int) {
-        if (status == PlayState.Playing || status == PlayState.Paused || status == PlayState.Error) {
-            // Only end transition once we are truly in a stable state
-            isTransitioning = false
-        }
-
-        // IMPORTANT: Sync system metadata. Force refresh on Playing so cached title/cover art
-        // that arrived during PrePlaying/transition is guaranteed to reach MediaSession & Notification.
-        updateMetadata(forceArtworkRefresh = (status == PlayState.Playing)) 
-        
-        if (status == PlayState.Idle && pauseReason == PauseReason.USER) {
-            // Keep the notification in Paused state even if engine stops
-            updateNotification(PlayState.Paused)
-            return
-        }
-        if (Utils.isDebug) {
-            Log.d(tag, "onStateChanged: state=$status, audioSessionId=$audioSessionId")
-        }
-        if (status != PlayState.Error) {
-            lastErrorFromPlayer = -1
-        }
-        if (status != PlayState.PrePlaying) {
-            lastWarningFromPlayer = -1
-        }
-        if (status == PlayState.Playing) {
-            if (lastPlayStartTime <= 0) {
-                lastPlayStartTime = android.os.SystemClock.elapsedRealtime()
+        try {
+            if (status == PlayState.Playing || status == PlayState.Paused || status == PlayState.Error) {
+                // Only end transition once we are truly in a stable state
+                isTransitioning = false
             }
-            if (audioSessionId > 0) {
-                val i = Intent(AudioEffect.ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION).apply {
-                    putExtra(AudioEffect.EXTRA_AUDIO_SESSION, audioSessionId)
-                    putExtra(AudioEffect.EXTRA_PACKAGE_NAME, packageName)
-                    putExtra(AudioEffect.EXTRA_CONTENT_TYPE, AudioEffect.CONTENT_TYPE_MUSIC)
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                        putExtra("android.intent.extra.ATTRIBUTION_TAG", "player_service")
+
+            // IMPORTANT: Sync system metadata. Force refresh on Playing so cached title/cover art
+            // that arrived during PrePlaying/transition is guaranteed to reach MediaSession & Notification.
+            updateMetadata(forceArtworkRefresh = (status == PlayState.Playing))
+
+            if (status == PlayState.Idle && pauseReason == PauseReason.USER) {
+                // Keep the notification in Paused state even if engine stops
+                updateNotification(PlayState.Paused)
+                return
+            }
+            if (Utils.isDebug) {
+                Log.d(tag, "onStateChanged: state=$status, audioSessionId=$audioSessionId")
+            }
+            if (status != PlayState.Error) {
+                lastErrorFromPlayer = -1
+            }
+            if (status != PlayState.PrePlaying) {
+                lastWarningFromPlayer = -1
+            }
+            if (status == PlayState.Playing) {
+                if (lastPlayStartTime <= 0) {
+                    lastPlayStartTime = android.os.SystemClock.elapsedRealtime()
+                }
+                if (audioSessionId > 0) {
+                    try {
+                        val i = Intent(AudioEffect.ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION).apply {
+                            putExtra(AudioEffect.EXTRA_AUDIO_SESSION, audioSessionId)
+                            putExtra(AudioEffect.EXTRA_PACKAGE_NAME, packageName)
+                            putExtra(AudioEffect.EXTRA_CONTENT_TYPE, AudioEffect.CONTENT_TYPE_MUSIC)
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                                putExtra("android.intent.extra.ATTRIBUTION_TAG", "player_service")
+                            }
+                        }
+                        sendBroadcast(i)
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to broadcast OPEN_AUDIO_EFFECT_CONTROL_SESSION", t)
+                    }
+                    (applicationContext as? AMARadioApp)?.inAppEqualizerManager?.onPlaybackSessionActive(
+                        audioSessionId,
+                        itsCurrentStation?.StationUuid
+                    )
+                }
+            } else {
+                if (audioSessionId > 0) {
+                    try {
+                        val i = Intent(AudioEffect.ACTION_CLOSE_AUDIO_EFFECT_CONTROL_SESSION).apply {
+                            putExtra(AudioEffect.EXTRA_AUDIO_SESSION, audioSessionId)
+                            putExtra(AudioEffect.EXTRA_PACKAGE_NAME, packageName)
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                                putExtra("android.intent.extra.ATTRIBUTION_TAG", "player_service")
+                            }
+                        }
+                        sendBroadcast(i)
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to broadcast CLOSE_AUDIO_EFFECT_CONTROL_SESSION", t)
                     }
                 }
-                sendBroadcast(i)
-                (applicationContext as? AMARadioApp)?.inAppEqualizerManager?.onPlaybackSessionActive(
-                    audioSessionId,
-                    itsCurrentStation?.StationUuid
-                )
-            }
-        } else {
-            if (audioSessionId > 0) {
-                val i = Intent(AudioEffect.ACTION_CLOSE_AUDIO_EFFECT_CONTROL_SESSION).apply {
-                    putExtra(AudioEffect.EXTRA_AUDIO_SESSION, audioSessionId)
-                    putExtra(AudioEffect.EXTRA_PACKAGE_NAME, packageName)
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                        putExtra("android.intent.extra.ATTRIBUTION_TAG", "player_service")
-                    }
+                if (status == PlayState.Idle || status == PlayState.Error) {
+                    (applicationContext as? AMARadioApp)?.inAppEqualizerManager?.releaseSession()
                 }
-                sendBroadcast(i)
             }
-            if (status == PlayState.Idle || status == PlayState.Error) {
-                (applicationContext as? AMARadioApp)?.inAppEqualizerManager?.releaseSession()
-            }
-        }
-        if ((status != PlayState.Paused) && (status != PlayState.Idle)) startMeteredConnectionListener() else stopMeteredConnectionListener()
-        updateNotification(status)
-        val intent = Intent(PLAYER_SERVICE_STATE_CHANGE).apply { putExtra(PLAYER_SERVICE_STATE_EXTRA_KEY, status as Parcelable) }
-        AppEventManager.sendEvent(intent)
+            if ((status != PlayState.Paused) && (status != PlayState.Idle)) startMeteredConnectionListener() else stopMeteredConnectionListener()
+            updateNotification(status)
+            val intent = Intent(PLAYER_SERVICE_STATE_CHANGE).apply { putExtra(PLAYER_SERVICE_STATE_EXTRA_KEY, status as Parcelable) }
+            AppEventManager.sendEvent(intent)
 
-        // Widget Update: Erkennt jetzt auch das Puffern (PrePlaying) als "Aktiv"
-        val isWidgetPlaying = (status == PlayState.Playing || status == PlayState.PrePlaying)
-        WidgetUpdateHelper.updateAllWidgets(this, itsCurrentStation, isWidgetPlaying, getCurrentTrackInfo())
+            // Widget Update: Erkennt jetzt auch das Puffern (PrePlaying) als "Aktiv"
+            val isWidgetPlaying = (status == PlayState.Playing || status == PlayState.PrePlaying)
+            try {
+                WidgetUpdateHelper.updateAllWidgets(this, itsCurrentStation, isWidgetPlaying, getCurrentTrackInfo())
+            } catch (t: Throwable) {
+                Log.w(tag, "Widget update failed in onStateChanged", t)
+            }
+        } catch (t: Throwable) {
+            Log.e(tag, "onStateChanged($status) failed", t)
+        }
     }
 
     override fun onPlayerWarning(messageId: Int) {
         lastWarningFromPlayer = messageId
         if (Utils.isDebug) {
-            Log.w(tag, "Player warning: ${resources.getString(messageId)}")
+            val warningText = try { resources.getString(messageId) } catch (_: Throwable) { "resId=$messageId" }
+            Log.w(tag, "Player warning: $warningText")
         }
         handler?.post {
-            val intent = Intent(PLAYER_SERVICE_STATE_CHANGE).apply {
-                putExtra(PLAYER_SERVICE_STATE_EXTRA_KEY, (radioPlayer?.playState ?: PlayState.PrePlaying) as Parcelable)
+            try {
+                val intent = Intent(PLAYER_SERVICE_STATE_CHANGE).apply {
+                    putExtra(PLAYER_SERVICE_STATE_EXTRA_KEY, (radioPlayer?.playState ?: PlayState.PrePlaying) as Parcelable)
+                }
+                AppEventManager.sendEvent(intent)
+            } catch (t: Throwable) {
+                Log.w(tag, "Failed to dispatch onPlayerWarning event", t)
             }
-            AppEventManager.sendEvent(intent)
         }
     }
 
@@ -1780,12 +2063,16 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         lastErrorFromPlayer = messageId
         lastWarningFromPlayer = -1
         handler?.post {
-            toastOnUi(messageId)
-            updateNotification(PlayState.Error)
-            val intent = Intent(PLAYER_SERVICE_STATE_CHANGE).apply {
-                putExtra(PLAYER_SERVICE_STATE_EXTRA_KEY, PlayState.Error as Parcelable)
+            try {
+                toastOnUi(messageId)
+                updateNotification(PlayState.Error)
+                val intent = Intent(PLAYER_SERVICE_STATE_CHANGE).apply {
+                    putExtra(PLAYER_SERVICE_STATE_EXTRA_KEY, PlayState.Error as Parcelable)
+                }
+                AppEventManager.sendEvent(intent)
+            } catch (t: Throwable) {
+                Log.w(tag, "Failed to dispatch onPlayerError update", t)
             }
-            AppEventManager.sendEvent(intent)
         }
     }
 
@@ -1800,10 +2087,10 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             override fun seekToPreviousMediaItem() { this@PlayerService.previous() }
             override fun hasNextMediaItem(): Boolean = true
             override fun hasPreviousMediaItem(): Boolean = true
-            override fun prepare() { 
+            override fun prepare() {
                 // Block automated prepare from system if logically paused by user
                 if (pauseReason != PauseReason.USER) {
-                    this@PlayerService.resume() 
+                    this@PlayerService.resume()
                 }
             }
 
@@ -1818,7 +2105,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
             override fun getPlaybackState(): Int {
                 if (isTransitioning) return STATE_BUFFERING
-                
+
                 val baseState = super.getPlaybackState()
                 // If we have a station loaded, we should appear as READY to the system 
                 // so the Play/Pause buttons work reliably and don't disappear.
@@ -1829,39 +2116,49 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             }
 
             override fun getPlaylistMetadata(): MediaMetadata {
-                val station = itsCurrentStation ?: return MediaMetadata.EMPTY
-                if (radioPlayer?.isLocal == false) {
-                    val liveTitle = liveInfo.title.ifEmpty { station.Name }
-                    return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+                return try {
+                    val station = itsCurrentStation ?: return MediaMetadata.EMPTY
+                    if (radioPlayer?.isLocal == false) {
+                        val liveTitle = liveInfo.title.ifEmpty { station.Name }
+                        return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+                    }
+                    val realMetadata = super.getPlaylistMetadata()
+
+                    // FORCE: If type is Radio Station (21) or title is missing, sanitize it to MUSIC (1).
+                    if (realMetadata.title == null || realMetadata.mediaType == MediaMetadata.MEDIA_TYPE_RADIO_STATION) {
+                        val liveTitle = liveInfo.title.ifEmpty { station.Name }
+                        return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+                    }
+                    realMetadata
+                } catch (t: Throwable) {
+                    Log.w(tag, "ForwardingPlayer.getPlaylistMetadata failed", t)
+                    MediaMetadata.EMPTY
                 }
-                val realMetadata = super.getPlaylistMetadata()
-                
-                // FORCE: If type is Radio Station (21) or title is missing, sanitize it to MUSIC (1).
-                if (realMetadata.title == null || realMetadata.mediaType == MediaMetadata.MEDIA_TYPE_RADIO_STATION) {
-                    val liveTitle = liveInfo.title.ifEmpty { station.Name }
-                    return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
-                }
-                return realMetadata
             }
 
             override fun getMediaMetadata(): MediaMetadata {
-                val station = itsCurrentStation ?: return MediaMetadata.EMPTY
-                val expectedSubtitle = getDisplaySubtitle()
-                if (radioPlayer?.isLocal == false) {
-                    val liveTitle = expectedSubtitle.ifEmpty { station.Name }
-                    return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
-                }
-                val realMetadata = super.getMediaMetadata()
-                val subtitleOutOfSync = expectedSubtitle.isNotEmpty() && realMetadata.artist?.toString() != expectedSubtitle
-                val artworkOutOfSync = (radioPlayer?.isPlaying() == true || isTransitioning) &&
-                    currentCoverArtBitmap != null && realMetadata.artworkData == null
+                return try {
+                    val station = itsCurrentStation ?: return MediaMetadata.EMPTY
+                    val expectedSubtitle = getDisplaySubtitle()
+                    if (radioPlayer?.isLocal == false) {
+                        val liveTitle = expectedSubtitle.ifEmpty { station.Name }
+                        return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+                    }
+                    val realMetadata = super.getMediaMetadata()
+                    val subtitleOutOfSync = expectedSubtitle.isNotEmpty() && realMetadata.artist?.toString() != expectedSubtitle
+                    val artworkOutOfSync = (radioPlayer?.isPlaying() == true || isTransitioning) &&
+                        currentCoverArtBitmap != null && realMetadata.artworkData == null
 
-                // FORCE: If transition is active or metadata is incomplete/out of sync, use our verified builder.
-                if (isTransitioning || subtitleOutOfSync || artworkOutOfSync || realMetadata.title == null || (realMetadata.artworkUri == null && realMetadata.artworkData == null) || realMetadata.mediaType == MediaMetadata.MEDIA_TYPE_RADIO_STATION) {
-                    val liveTitle = expectedSubtitle.ifEmpty { station.Name }
-                    return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+                    // FORCE: If transition is active or metadata is incomplete/out of sync, use our verified builder.
+                    if (isTransitioning || subtitleOutOfSync || artworkOutOfSync || realMetadata.title == null || (realMetadata.artworkUri == null && realMetadata.artworkData == null) || realMetadata.mediaType == MediaMetadata.MEDIA_TYPE_RADIO_STATION) {
+                        val liveTitle = expectedSubtitle.ifEmpty { station.Name }
+                        return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+                    }
+                    realMetadata
+                } catch (t: Throwable) {
+                    Log.w(tag, "ForwardingPlayer.getMediaMetadata failed", t)
+                    MediaMetadata.EMPTY
                 }
-                return realMetadata
             }
 
             override fun getPlayWhenReady(): Boolean {
@@ -1871,32 +2168,37 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             }
 
             override fun getCurrentMediaItem(): androidx.media3.common.MediaItem? {
-                val station = itsCurrentStation
-                if (radioPlayer?.isLocal == false && station != null) {
-                    val streamUrl = (if (!station.playableUrl.isNullOrEmpty()) station.playableUrl else station.StreamUrl) ?: ""
-                    val liveTitle = getDisplaySubtitle().ifEmpty { station.Name }
-                    val metadata = Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
-                    return Media3Utils.buildLiveMediaItem(
-                        android.net.Uri.parse(streamUrl), 
-                        metadata,
-                        station.StationUuid
-                    )
+                return try {
+                    val station = itsCurrentStation
+                    if (radioPlayer?.isLocal == false && station != null) {
+                        val streamUrl = (if (!station.playableUrl.isNullOrEmpty()) station.playableUrl else station.StreamUrl) ?: ""
+                        val liveTitle = getDisplaySubtitle().ifEmpty { station.Name }
+                        val metadata = Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+                        return Media3Utils.buildLiveMediaItem(
+                            android.net.Uri.parse(streamUrl),
+                            metadata,
+                            station.StationUuid
+                        )
+                    }
+                    val realItem = super.getCurrentMediaItem()
+                    // Force a valid item during transitions or if the engine reports null
+                    if ((realItem == null || isTransitioning) && station != null) {
+                        val streamUrl = (if (!station.playableUrl.isNullOrEmpty()) station.playableUrl else station.StreamUrl) ?: ""
+
+                        val liveTitle = getDisplaySubtitle().ifEmpty { station.Name }
+                        val metadata = Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+
+                        return Media3Utils.buildLiveMediaItem(
+                            android.net.Uri.parse(streamUrl),
+                            metadata,
+                            station.StationUuid
+                        )
+                    }
+                    realItem
+                } catch (t: Throwable) {
+                    Log.w(tag, "ForwardingPlayer.getCurrentMediaItem failed", t)
+                    null
                 }
-                val realItem = super.getCurrentMediaItem()
-                // Force a valid item during transitions or if the engine reports null
-                if ((realItem == null || isTransitioning) && station != null) {
-                    val streamUrl = (if (!station.playableUrl.isNullOrEmpty()) station.playableUrl else station.StreamUrl) ?: ""
-                    
-                    val liveTitle = getDisplaySubtitle().ifEmpty { station.Name }
-                    val metadata = Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
-                    
-                    return Media3Utils.buildLiveMediaItem(
-                        android.net.Uri.parse(streamUrl), 
-                        metadata,
-                        station.StationUuid
-                    )
-                }
-                return realItem
             }
 
             override fun getApplicationLooper(): Looper {
@@ -1943,11 +2245,15 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 }
             }
         }
-        
+
         // Notify the MediaSession about the player change (especially for CastPlayer)
-        mediaSession?.setPlayer(currentForwardingPlayer!!)
+        try {
+            currentForwardingPlayer?.let { mediaSession?.setPlayer(it) }
+        } catch (t: Throwable) {
+            Log.e(tag, "Failed to update MediaSession player", t)
+        }
     }
-    
+
     override fun onBufferedTimeUpdate(bufferedMs: Long) {}
     override fun foundShoutcastStream(bitrate: ShoutcastInfo?, isHls: Boolean) {
         this.streamInfo = bitrate; this.isHls = isHls
@@ -2003,7 +2309,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 // Widget Update bei Track-Wechsel
                 try {
                     WidgetUpdateHelper.updateAllWidgets(this, capturedStation, radioPlayer?.isPlaying() ?: false, getCurrentTrackInfo())
-                } catch (_: Exception) {}
+                } catch (t: Throwable) {
+                    Log.w(tag, "Widget update failed in foundLiveStreamInfo", t)
+                }
             }
         } catch (t: Throwable) {
             Log.w(tag, "foundLiveStreamInfo failed", t)
