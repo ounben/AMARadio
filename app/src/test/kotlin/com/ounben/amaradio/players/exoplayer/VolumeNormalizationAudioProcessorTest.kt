@@ -79,10 +79,58 @@ class VolumeNormalizationAudioProcessorTest {
     }
 
     @Test
+    fun streamStart_appliesShortFadeInToPreventClick() {
+        val processor = createConfiguredProcessor()
+        processor.setAutoNormalizationEnabled(false)
+        processor.setManualGainDb(0f)
+
+        // Constant DC block right after flush:
+        // - First 60ms (3 x 20ms) must be muted (0) to suppress decoder priming pops / HAL wake-up
+        // - Next 150ms ramps smoothly quadratically up to full scale
+        val frameCount = (sampleRate * 20) / 1000
+        fun makeDcBlock(): ByteBuffer {
+            val buf = ByteBuffer.allocate(frameCount * channels * 2).order(ByteOrder.LITTLE_ENDIAN)
+            repeat(frameCount * channels) { buf.putShort(20_000) }
+            buf.flip()
+            return buf
+        }
+
+        // First 60 ms -> all zeros (priming mute)
+        repeat(3) {
+            processor.queueInput(makeDcBlock())
+            assertEquals(0, measurePeakAbs(processor.output))
+        }
+
+        // Mid-ramp (~140 ms total = 80 ms into 150 ms fade-in -> ~28% of 20,000)
+        var midOut: ByteBuffer = ByteBuffer.allocate(0)
+        repeat(4) {
+            processor.queueInput(makeDcBlock())
+            midOut = processor.output
+        }
+        val midSample = midOut.duplicate().order(ByteOrder.LITTLE_ENDIAN).getShort((frameCount * channels - 1) * 2).toInt()
+        assertTrue("Expected smooth mid-ramp amplitude, got $midSample", midSample in 4_000..8_000)
+
+        // After 220 ms total -> full scale (20,000)
+        var endOut: ByteBuffer = ByteBuffer.allocate(0)
+        repeat(4) {
+            processor.queueInput(makeDcBlock())
+            endOut = processor.output
+        }
+        val endSample = endOut.duplicate().order(ByteOrder.LITTLE_ENDIAN).getShort((frameCount * channels - 1) * 2).toInt()
+        assertEquals(20_000, endSample)
+    }
+
+    @Test
     fun passthrough_whenDisabledAndManualGainZero_preservesSamplesExactly() {
         val processor = createConfiguredProcessor()
         processor.setAutoNormalizationEnabled(false)
         processor.setManualGainDb(0f)
+
+        // Advance past the 60 ms priming mute + 150 ms fade-in (220 ms = 11 x 20 ms)
+        repeat(11) {
+            processor.queueInput(generateSineBlock(amplitude = 0.5f, durationMs = 20))
+            processor.output
+        }
 
         val input = generateSineBlock(amplitude = 0.5f)
         val expected = input.duplicate()
@@ -102,8 +150,8 @@ class VolumeNormalizationAudioProcessorTest {
         processor.setManualGainDb(-6.0f)
 
         var lastOut: ByteBuffer = ByteBuffer.allocate(0)
-        // Run ~100ms so the 12ms gain ramp settles completely
-        repeat(5) {
+        // Run ~300ms so startup mute/fade-in (210ms) and 12ms gain ramp settle completely
+        repeat(15) {
             processor.queueInput(generateSineBlock(amplitude = 0.5f, durationMs = 20))
             lastOut = processor.output
         }
@@ -174,7 +222,7 @@ class VolumeNormalizationAudioProcessorTest {
         processor.setManualGainDb(12.0f)
 
         var lastOut: ByteBuffer = ByteBuffer.allocate(0)
-        repeat(5) {
+        repeat(15) {
             processor.queueInput(generateSineBlock(amplitude = 0.95f, durationMs = 20))
             lastOut = processor.output
         }

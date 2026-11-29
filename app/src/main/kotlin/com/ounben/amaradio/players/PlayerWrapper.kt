@@ -8,6 +8,7 @@ import okhttp3.OkHttpClient
 interface PlayerWrapper {
     interface PlayListener {
         fun onStateChanged(state: PlayState)
+        fun onAudioSessionIdChanged(audioSessionId: Int) {}
         fun onPlayerWarning(messageId: Int)
         fun onPlayerError(messageId: Int)
         @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)

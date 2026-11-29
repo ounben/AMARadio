@@ -93,9 +93,15 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     @Volatile
     private var currentStationBitmap: Bitmap? = null
     @Volatile
+    private var currentStationArtworkBytes: ByteArray? = null
+    @Volatile
     private var currentCoverArtBitmap: Bitmap? = null
     @Volatile
+    private var currentCoverArtBytes: ByteArray? = null
+    @Volatile
     private var currentCoverArtUrl: String? = null
+    @Volatile
+    private var openedAudioEffectSessionId: Int = 0
     private var coverArtJob: Job? = null
     private var radioPlayer: RadioPlayer? = null
     private var currentForwardingPlayer: Player? = null
@@ -559,6 +565,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             Log.w(tag, "Failed to release mediaSession during onDestroy", t)
         }
         try { (applicationContext as? AMARadioApp)?.inAppEqualizerManager?.releaseSession() } catch (t: Throwable) { Log.w(tag, "Failed to release EQ session during onDestroy", t) }
+        closeAudioEffectControlSession()
         try { radioPlayer?.destroy() } catch (t: Throwable) { Log.w(tag, "Failed to destroy radioPlayer during onDestroy", t) }
         if (headsetReceiverRegistered) {
             headsetReceiverRegistered = false
@@ -807,21 +814,24 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 withContext(Dispatchers.Main) {
                     if (this@PlayerService.itsCurrentStation?.StationUuid != fullStation.StationUuid) {
                         currentStationBitmap = null
+                        currentStationArtworkBytes = null
                         clearTrackCoverArt()
                     }
                     this@PlayerService.itsCurrentStation = fullStation
                     this@PlayerService.lastPlayStartTime = 0 // Reset time basis for new station to prevent AA sync issues
 
-                    // Prepare full metadata in background
-                    val bitmap = withContext(Dispatchers.IO) { fetchStationBitmap(fullStation) }
+                    // Prepare full metadata in background (including JPEG compression off Main Thread)
+                    val (bitmap, bitmapBytes) = withContext(Dispatchers.IO) { fetchStationArtwork(fullStation) }
                     currentStationBitmap = bitmap
+                    currentStationArtworkBytes = bitmapBytes
 
                     // Initial metadata: Use current live title if available, else null (will fallback to tags)
                     val metadata = Media3Utils.buildMetadata(
                         fullStation,
                         liveInfo.title,
                         getActiveArtworkBitmap() ?: bitmap,
-                        coverArtUri = getActiveCoverArtUri()
+                        coverArtUri = getActiveCoverArtUri(),
+                        artworkData = getActiveArtworkBytes() ?: bitmapBytes
                     )
 
                     // 1. Update Player Playlist Metadata
@@ -832,10 +842,12 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                                 val itemIndex = player.currentMediaItemIndex.coerceAtLeast(0)
                                 if (player.mediaItemCount > itemIndex) {
                                     val currentItem = player.getMediaItemAt(itemIndex)
-                                    val updatedItem = currentItem.buildUpon()
-                                        .setMediaMetadata(metadata)
-                                        .build()
-                                    player.replaceMediaItem(itemIndex, updatedItem)
+                                    if (currentItem.mediaMetadata != metadata) {
+                                        val updatedItem = currentItem.buildUpon()
+                                            .setMediaMetadata(metadata)
+                                            .build()
+                                        player.replaceMediaItem(itemIndex, updatedItem)
+                                    }
                                 }
                             } catch (t: Throwable) {
                                 Log.w(tag, "setStation player metadata update skipped", t)
@@ -927,12 +939,14 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 liveInfo = StreamLiveInfo(null)
                 lastPushedLiveTitle = null
                 currentStationBitmap = null
+                currentStationArtworkBytes = null
 
                 serviceScope.launch {
                     try {
-                        val bitmap = withContext(Dispatchers.IO) { fetchStationBitmap(station) }
+                        val (bitmap, bitmapBytes) = withContext(Dispatchers.IO) { fetchStationArtwork(station) }
                         if (itsCurrentStation?.StationUuid == station.StationUuid) {
                             currentStationBitmap = bitmap
+                            currentStationArtworkBytes = bitmapBytes
                             updateNotification(if (radioPlayer?.isPlaying() == true) PlayState.Playing else PlayState.PrePlaying)
                         }
                     } catch (e: CancellationException) {
@@ -978,6 +992,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
             if (focusResult == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
                 acquireWakeLockAndWifiLock()
+                if (radioPlayer?.isLocal == true) {
+                    openAudioEffectControlSessionIfNeeded(radioPlayer?.audioSessionId ?: 0)
+                }
                 radioPlayer?.setVolume(FULL_VOLUME)
                 station?.let { radioPlayer?.play(it) }
             } else if (focusResult == AudioManager.AUDIOFOCUS_REQUEST_FAILED) {
@@ -1119,6 +1136,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         streamInfo = null
         forceStopAudioWarning()
         releaseAudioFocus()
+        closeAudioEffectControlSession()
         try {
             radioPlayer?.stop()
         } catch (t: Throwable) {
@@ -1415,6 +1433,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         coverArtJob = null
         currentCoverArtUrl = null
         currentCoverArtBitmap = null
+        currentCoverArtBytes = null
     }
 
     private fun getActiveArtworkBitmap(): Bitmap? {
@@ -1429,6 +1448,26 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         } catch (_: Exception) {
             null
         }
+    }
+
+    private fun getActiveArtworkBytes(): ByteArray? {
+        return try {
+            val coverBmp = currentCoverArtBitmap?.takeUnless { it.isRecycled }
+            val stationBmp = currentStationBitmap?.takeUnless { it.isRecycled }
+            if (radioPlayer?.isPlaying() == true || isTransitioning) {
+                if (coverBmp != null) currentCoverArtBytes else if (stationBmp != null) currentStationArtworkBytes else null
+            } else {
+                if (stationBmp != null) currentStationArtworkBytes else null
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private suspend fun fetchStationArtwork(station: DataRadioStation): Pair<Bitmap?, ByteArray?> {
+        val bitmap = fetchStationBitmap(station)
+        val bytes = Media3Utils.compressBitmapToJpeg(bitmap)
+        return bitmap to bytes
     }
 
     private fun getActiveCoverArtUri(): Uri? {
@@ -1534,12 +1573,16 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     return@launch
                 }
 
-                val persistedArtUrl = withContext(Dispatchers.IO) {
-                    trackHistoryRepository?.coverStorage?.saveCoverBitmap(finalArtUrl, finalBitmap)
-                } ?: finalArtUrl
+                val (savedArtUrl, coverArtBytes) = withContext(Dispatchers.IO) {
+                    val saved = trackHistoryRepository?.coverStorage?.saveCoverBitmap(finalArtUrl, finalBitmap)
+                    val jpegBytes = Media3Utils.compressBitmapToJpeg(finalBitmap)
+                    saved to jpegBytes
+                }
+                val persistedArtUrl = savedArtUrl ?: finalArtUrl
 
                 currentCoverArtUrl = finalArtUrl
                 currentCoverArtBitmap = finalBitmap
+                currentCoverArtBytes = coverArtBytes
                 liveInfo = liveInfo.copy(artUrl = persistedArtUrl)
                 trackHistoryRepository?.setTrackArtUrlForMatchingLatest(expectedStationUuid, expectedTitle, persistedArtUrl)
                 sendBroadCast(PLAYER_SERVICE_META_UPDATE)
@@ -1615,22 +1658,31 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             try {
                 if (stationChanged) {
                     currentStationBitmap = null
+                    currentStationArtworkBytes = null
                 }
 
-                val stationBitmap = currentStationBitmap?.takeUnless { it.isRecycled }
-                    ?: withContext(Dispatchers.IO) { fetchStationBitmap(station) }
+                val existingBitmap = currentStationBitmap?.takeUnless { it.isRecycled }
+                val existingBytes = if (existingBitmap != null) currentStationArtworkBytes else null
+                val (stationBitmap, stationBytes) = if (existingBitmap != null && existingBytes != null) {
+                    existingBitmap to existingBytes
+                } else {
+                    withContext(Dispatchers.IO) { fetchStationArtwork(station) }
+                }
 
                 if (itsCurrentStation?.StationUuid == stationUuid) {
                     currentStationBitmap = stationBitmap
+                    currentStationArtworkBytes = stationBytes
                     lastPushedLiveTitle = liveTitle
                     lastPushedStationUuid = stationUuid
 
                     val activeBitmap = getActiveArtworkBitmap() ?: stationBitmap
+                    val activeArtworkBytes = getActiveArtworkBytes() ?: stationBytes
                     val metadata = Media3Utils.buildMetadata(
                         station,
                         liveTitle,
                         activeBitmap,
-                        coverArtUri = getActiveCoverArtUri()
+                        coverArtUri = getActiveCoverArtUri(),
+                        artworkData = activeArtworkBytes
                     )
 
                     radioPlayer?.player?.let { player ->
@@ -1640,10 +1692,12 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                                 val itemIndex = player.currentMediaItemIndex.coerceAtLeast(0)
                                 if (player.mediaItemCount > itemIndex) {
                                     val currentItem = player.getMediaItemAt(itemIndex)
-                                    val updatedItem = currentItem.buildUpon()
-                                        .setMediaMetadata(metadata)
-                                        .build()
-                                    player.replaceMediaItem(itemIndex, updatedItem)
+                                    if (currentItem.mediaMetadata != metadata) {
+                                        val updatedItem = currentItem.buildUpon()
+                                            .setMediaMetadata(metadata)
+                                            .build()
+                                        player.replaceMediaItem(itemIndex, updatedItem)
+                                    }
                                 }
                             } catch (e: Exception) {
                                 if (Utils.isDebug) {
@@ -1956,6 +2010,53 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         }
     }
 
+    private fun openAudioEffectControlSessionIfNeeded(audioSessionId: Int) {
+        if (audioSessionId <= 0 || openedAudioEffectSessionId == audioSessionId) return
+        if (openedAudioEffectSessionId > 0) {
+            closeAudioEffectControlSession()
+        }
+        try {
+            val i = Intent(AudioEffect.ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION).apply {
+                putExtra(AudioEffect.EXTRA_AUDIO_SESSION, audioSessionId)
+                putExtra(AudioEffect.EXTRA_PACKAGE_NAME, packageName)
+                putExtra(AudioEffect.EXTRA_CONTENT_TYPE, AudioEffect.CONTENT_TYPE_MUSIC)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    putExtra("android.intent.extra.ATTRIBUTION_TAG", "player_service")
+                }
+            }
+            sendBroadcast(i)
+            openedAudioEffectSessionId = audioSessionId
+        } catch (t: Throwable) {
+            Log.w(tag, "Failed to broadcast OPEN_AUDIO_EFFECT_CONTROL_SESSION", t)
+        }
+    }
+
+    private fun closeAudioEffectControlSession() {
+        val sessionId = openedAudioEffectSessionId
+        if (sessionId <= 0) return
+        openedAudioEffectSessionId = 0
+        try {
+            val i = Intent(AudioEffect.ACTION_CLOSE_AUDIO_EFFECT_CONTROL_SESSION).apply {
+                putExtra(AudioEffect.EXTRA_AUDIO_SESSION, sessionId)
+                putExtra(AudioEffect.EXTRA_PACKAGE_NAME, packageName)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    putExtra("android.intent.extra.ATTRIBUTION_TAG", "player_service")
+                }
+            }
+            sendBroadcast(i)
+        } catch (t: Throwable) {
+            Log.w(tag, "Failed to broadcast CLOSE_AUDIO_EFFECT_CONTROL_SESSION", t)
+        }
+    }
+
+    override fun onAudioSessionIdChanged(audioSessionId: Int) {
+        if (audioSessionId > 0 && radioPlayer?.isLocal == true &&
+            (isTransitioning || radioPlayer?.isPlaying() == true)
+        ) {
+            openAudioEffectControlSessionIfNeeded(audioSessionId)
+        }
+    }
+
     override fun onStateChanged(status: PlayState, audioSessionId: Int) {
         try {
             if (status == PlayState.Playing || status == PlayState.Paused || status == PlayState.Error) {
@@ -1968,6 +2069,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             updateMetadata(forceArtworkRefresh = (status == PlayState.Playing))
 
             if (status == PlayState.Idle && pauseReason == PauseReason.USER) {
+                if (!isTransitioning) {
+                    closeAudioEffectControlSession()
+                }
                 // Keep the notification in Paused state even if engine stops
                 updateNotification(PlayState.Paused)
                 return
@@ -1986,39 +2090,22 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     lastPlayStartTime = android.os.SystemClock.elapsedRealtime()
                 }
                 if (audioSessionId > 0) {
-                    try {
-                        val i = Intent(AudioEffect.ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION).apply {
-                            putExtra(AudioEffect.EXTRA_AUDIO_SESSION, audioSessionId)
-                            putExtra(AudioEffect.EXTRA_PACKAGE_NAME, packageName)
-                            putExtra(AudioEffect.EXTRA_CONTENT_TYPE, AudioEffect.CONTENT_TYPE_MUSIC)
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                                putExtra("android.intent.extra.ATTRIBUTION_TAG", "player_service")
-                            }
-                        }
-                        sendBroadcast(i)
-                    } catch (t: Throwable) {
-                        Log.w(tag, "Failed to broadcast OPEN_AUDIO_EFFECT_CONTROL_SESSION", t)
-                    }
+                    openAudioEffectControlSessionIfNeeded(audioSessionId)
                     (applicationContext as? AMARadioApp)?.inAppEqualizerManager?.onPlaybackSessionActive(
                         audioSessionId,
                         itsCurrentStation?.StationUuid
                     )
                 }
-            } else {
+            } else if (status == PlayState.PrePlaying) {
+                // Open the system AudioEffect session early while buffering so system DSPs/limiters
+                // attach BEFORE the first audio frame plays (prevents loud startup pops/bursts).
                 if (audioSessionId > 0) {
-                    try {
-                        val i = Intent(AudioEffect.ACTION_CLOSE_AUDIO_EFFECT_CONTROL_SESSION).apply {
-                            putExtra(AudioEffect.EXTRA_AUDIO_SESSION, audioSessionId)
-                            putExtra(AudioEffect.EXTRA_PACKAGE_NAME, packageName)
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                                putExtra("android.intent.extra.ATTRIBUTION_TAG", "player_service")
-                            }
-                        }
-                        sendBroadcast(i)
-                    } catch (t: Throwable) {
-                        Log.w(tag, "Failed to broadcast CLOSE_AUDIO_EFFECT_CONTROL_SESSION", t)
-                    }
+                    openAudioEffectControlSessionIfNeeded(audioSessionId)
                 }
+            } else if (!isTransitioning) {
+                // Only close AudioEffect / EQ sessions on real pause/stop/error, NOT during
+                // station transitions where ExoPlayer briefly enters Idle before the next stream.
+                closeAudioEffectControlSession()
                 if (status == PlayState.Idle || status == PlayState.Error) {
                     (applicationContext as? AMARadioApp)?.inAppEqualizerManager?.releaseSession()
                 }
@@ -2120,14 +2207,14 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     val station = itsCurrentStation ?: return MediaMetadata.EMPTY
                     if (radioPlayer?.isLocal == false) {
                         val liveTitle = liveInfo.title.ifEmpty { station.Name }
-                        return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+                        return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri(), artworkData = getActiveArtworkBytes())
                     }
                     val realMetadata = super.getPlaylistMetadata()
 
                     // FORCE: If type is Radio Station (21) or title is missing, sanitize it to MUSIC (1).
                     if (realMetadata.title == null || realMetadata.mediaType == MediaMetadata.MEDIA_TYPE_RADIO_STATION) {
                         val liveTitle = liveInfo.title.ifEmpty { station.Name }
-                        return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+                        return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri(), artworkData = getActiveArtworkBytes())
                     }
                     realMetadata
                 } catch (t: Throwable) {
@@ -2142,7 +2229,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     val expectedSubtitle = getDisplaySubtitle()
                     if (radioPlayer?.isLocal == false) {
                         val liveTitle = expectedSubtitle.ifEmpty { station.Name }
-                        return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+                        return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri(), artworkData = getActiveArtworkBytes())
                     }
                     val realMetadata = super.getMediaMetadata()
                     val subtitleOutOfSync = expectedSubtitle.isNotEmpty() && realMetadata.artist?.toString() != expectedSubtitle
@@ -2152,7 +2239,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     // FORCE: If transition is active or metadata is incomplete/out of sync, use our verified builder.
                     if (isTransitioning || subtitleOutOfSync || artworkOutOfSync || realMetadata.title == null || (realMetadata.artworkUri == null && realMetadata.artworkData == null) || realMetadata.mediaType == MediaMetadata.MEDIA_TYPE_RADIO_STATION) {
                         val liveTitle = expectedSubtitle.ifEmpty { station.Name }
-                        return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+                        return Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri(), artworkData = getActiveArtworkBytes())
                     }
                     realMetadata
                 } catch (t: Throwable) {
@@ -2173,7 +2260,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     if (radioPlayer?.isLocal == false && station != null) {
                         val streamUrl = (if (!station.playableUrl.isNullOrEmpty()) station.playableUrl else station.StreamUrl) ?: ""
                         val liveTitle = getDisplaySubtitle().ifEmpty { station.Name }
-                        val metadata = Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+                        val metadata = Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri(), artworkData = getActiveArtworkBytes())
                         return Media3Utils.buildLiveMediaItem(
                             android.net.Uri.parse(streamUrl),
                             metadata,
@@ -2186,7 +2273,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                         val streamUrl = (if (!station.playableUrl.isNullOrEmpty()) station.playableUrl else station.StreamUrl) ?: ""
 
                         val liveTitle = getDisplaySubtitle().ifEmpty { station.Name }
-                        val metadata = Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri())
+                        val metadata = Media3Utils.buildMetadata(station, liveTitle, getActiveArtworkBitmap(), coverArtUri = getActiveCoverArtUri(), artworkData = getActiveArtworkBytes())
 
                         return Media3Utils.buildLiveMediaItem(
                             android.net.Uri.parse(streamUrl),

@@ -232,13 +232,15 @@ class FCastManager private constructor(context: Context) {
         thumbnailUrl: String? = null
     ) {
         try {
-            val currentVol = _volume.value.takeIf { it.isFinite() }?.coerceIn(0f, 1f) ?: 1f
+            // Omit `volume` (null) on PLAY so the FCast receiver keeps its current volume
+            // instead of being slammed to 100% before VOLUME_UPDATE arrives.
+            // Explicit user volume changes are sent via setVolume().
             activeClient?.play(
                 url = url,
                 container = container,
                 title = title,
                 thumbnailUrl = thumbnailUrl,
-                volume = currentVol.toDouble()
+                volume = null
             )
         } catch (e: Exception) {
             Log.e(TAG, "Error sending FCast play", e)

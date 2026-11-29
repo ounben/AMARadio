@@ -46,6 +46,12 @@ class VolumeNormalizationAudioProcessor(
         // Per-sample linear gain smoothing (~12 ms) to avoid clicks/zipper noise during live changes.
         private const val GAIN_RAMP_TAU_SEC = 0.012f
 
+        // Short priming mute (60 ms) + smooth quadratic fade-in (150 ms) on every stream/station
+        // flush to suppress mid-bitstream MP3/AAC decoder priming pops and cold-start AudioTrack/DSP
+        // warm-up bursts. Once complete (~210 ms), disabled mode returns to bit-exact pass-through.
+        private const val START_MUTE_SEC = 0.060f
+        private const val START_FADE_IN_SEC = 0.150f
+
         // Soft limiter starts compressing gently at -1 dBFS (~0.891) and asymptotically approaches
         // 0.99 (-0.09 dBFS) to leave inter-sample true-peak headroom for DAC / Bluetooth resamplers.
         private const val LIMITER_THRESHOLD = 0.8912509f
@@ -91,6 +97,9 @@ class VolumeNormalizationAudioProcessor(
     private var rampCoeff: Float = 0.002f
     private var hpPrevIn: FloatArray = FloatArray(0)
     private var hpPrevOut: FloatArray = FloatArray(0)
+    private var muteRemainingFrames: Int = 0
+    private var fadeInTotalFrames: Int = 0
+    private var fadeInRemainingFrames: Int = 0
 
     // Learned gain reporting state (audio thread)
     private var activeAudioSeconds: Float = 0f
@@ -148,6 +157,9 @@ class VolumeNormalizationAudioProcessor(
 
         hpPrevIn = FloatArray(channels)
         hpPrevOut = FloatArray(channels)
+        muteRemainingFrames = (sampleRate * START_MUTE_SEC).roundToInt().coerceAtLeast(1)
+        fadeInTotalFrames = (sampleRate * START_FADE_IN_SEC).roundToInt().coerceAtLeast(1)
+        fadeInRemainingFrames = fadeInTotalFrames
 
         applyPendingStationResetIfAny()
         val initialTotalDb = computeTotalGainDb(autoNormalizationEnabled, autoGainDb, manualGainDb)
@@ -159,6 +171,9 @@ class VolumeNormalizationAudioProcessor(
         hpPrevIn = FloatArray(0)
         hpPrevOut = FloatArray(0)
         currentLinearGain = 1.0f
+        muteRemainingFrames = 0
+        fadeInTotalFrames = 0
+        fadeInRemainingFrames = 0
     }
 
     override fun queueInput(inputBuffer: ByteBuffer) {
@@ -181,8 +196,8 @@ class VolumeNormalizationAudioProcessor(
         val autoOn = autoNormalizationEnabled
         val manualDb = manualGainDb
 
-        // Fast zero-processing pass-through when disabled, neutral manual gain, and ramp settled.
-        if (!autoOn && abs(manualDb) < 0.01f && abs(currentLinearGain - 1.0f) < 0.0005f) {
+        // Fast zero-processing pass-through when disabled, neutral manual gain, and startup ramps settled.
+        if (muteRemainingFrames == 0 && fadeInRemainingFrames == 0 && !autoOn && abs(manualDb) < 0.01f && abs(currentLinearGain - 1.0f) < 0.0005f) {
             currentLinearGain = 1.0f
             val out = replaceOutputBuffer(remaining)
             out.put(inputBuffer)
@@ -233,20 +248,36 @@ class VolumeNormalizationAudioProcessor(
             }
         }
 
-        // 2. Apply smoothed combined gain + soft limiter to output PCM 16-bit buffer.
+        // 2. Apply smoothed combined gain + startup mute/fade-in + soft limiter to output PCM 16-bit buffer.
         val totalGainDb = computeTotalGainDb(autoOn, autoGainDb, manualDb)
         val targetLinearGain = dbToLinear(totalGainDb)
         var gain = currentLinearGain
         val smooth = rampCoeff
+        var muteRemaining = muteRemainingFrames
+        val fadeTotal = fadeInTotalFrames
+        var fadeRemaining = fadeInRemainingFrames
 
         val out = replaceOutputBuffer(remaining)
         var byteIndex = startPosition
         repeat(frameCount) {
             gain += (targetLinearGain - gain) * smooth
+            val startupScale = when {
+                muteRemaining > 0 -> {
+                    muteRemaining--
+                    0.0f
+                }
+                fadeRemaining > 0 && fadeTotal > 0 -> {
+                    val progress = 1.0f - (fadeRemaining.toFloat() / fadeTotal.toFloat())
+                    fadeRemaining--
+                    progress * progress
+                }
+                else -> 1.0f
+            }
+            val effectiveGain = gain * startupScale
             repeat(channels) {
                 val raw = inputBuffer.getShort(byteIndex).toFloat() / PCM16_SCALE
                 byteIndex += 2
-                val limited = softLimit(raw * gain)
+                val limited = softLimit(raw * effectiveGain)
                 val pcm16 = (limited * PCM16_SCALE)
                     .roundToInt()
                     .coerceIn(PCM16_MIN.toInt(), PCM16_MAX.toInt())
@@ -254,6 +285,8 @@ class VolumeNormalizationAudioProcessor(
                 out.putShort(pcm16)
             }
         }
+        muteRemainingFrames = muteRemaining
+        fadeInRemainingFrames = fadeRemaining
 
         // Copy any trailing partial-frame bytes verbatim (defensive).
         val processedBytes = frameCount * bytesPerFrame

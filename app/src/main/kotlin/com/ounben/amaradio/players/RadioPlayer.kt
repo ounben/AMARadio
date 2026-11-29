@@ -30,6 +30,7 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
 
     interface PlayerListener {
         fun onStateChanged(status: PlayState, audioSessionId: Int)
+        fun onAudioSessionIdChanged(audioSessionId: Int) {}
         fun onStationTransitionStarting()
         fun onPlayerWarning(messageId: Int)
         fun onPlayerError(messageId: Int)
@@ -105,6 +106,7 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
         
         localPlayer = ExoPlayerWrapper(mainContext, Looper.getMainLooper())
         currentPlayer = localPlayer
+        cachedAudioSessionId = localPlayer.audioSessionId.coerceAtLeast(0)
         currentPlayer.setStateListener(this)
 
         // Observe Google Cast & FCast states
@@ -211,8 +213,8 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
             } catch (e: Exception) {
                 Log.w(castTag, "Error stopping remote player before switching to local", e)
             }
-            cachedAudioSessionId = 0
             currentPlayer = localPlayer
+            cachedAudioSessionId = localPlayer.audioSessionId.coerceAtLeast(0)
 
             // Re-apply state to notify listeners (Service) about the new player instance
             currentPlayer.player?.let { playerListener?.onPlayerCreated(it) }
@@ -439,7 +441,7 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
         val resolvedSessionId = if (state == PlayState.Playing) {
             isPausing = false
             reconnectAttempts = 0
-            cachedAudioSessionId = if (isLocalPlayer) currentPlayer.audioSessionId else 0
+            cachedAudioSessionId = if (isLocalPlayer) currentPlayer.audioSessionId.takeIf { it > 0 } ?: cachedAudioSessionId else 0
             lastPlayingStateTime = System.currentTimeMillis()
             
             playerThreadHandler.removeCallbacks(bufferCheckRunnable)
@@ -449,11 +451,26 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
             } else {
                 0
             }
+        } else if (state == PlayState.PrePlaying) {
+            playerThreadHandler.removeCallbacks(bufferCheckRunnable)
+            if (isLocalPlayer) {
+                val liveSessionId = currentPlayer.audioSessionId
+                if (liveSessionId > 0) {
+                    cachedAudioSessionId = liveSessionId
+                }
+                if (audioSessionId > 0) audioSessionId else cachedAudioSessionId
+            } else {
+                0
+            }
         } else {
             playerThreadHandler.removeCallbacks(bufferCheckRunnable)
             // Critical: Only reset isPausing if we are logically stopping, not during a user-requested pause
             if (state == PlayState.Idle && userWantPlaying) isPausing = false
-            if (isLocalPlayer) audioSessionId else 0
+            if (isLocalPlayer) {
+                if (audioSessionId > 0) audioSessionId else cachedAudioSessionId
+            } else {
+                0
+            }
         }
 
         if (oldState != state) {
@@ -494,6 +511,13 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
         }
 
         setState(state, audioSessionId)
+    }
+
+    override fun onAudioSessionIdChanged(audioSessionId: Int) {
+        if (currentPlayer.isLocal && audioSessionId > 0) {
+            cachedAudioSessionId = audioSessionId
+            playerListener?.onAudioSessionIdChanged(audioSessionId)
+        }
     }
 
     override fun onPlayerWarning(messageId: Int) {

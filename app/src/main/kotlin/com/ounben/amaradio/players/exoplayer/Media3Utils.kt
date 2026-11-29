@@ -19,6 +19,26 @@ import java.io.ByteArrayOutputStream
 object Media3Utils {
     
     /**
+     * Compresses a Bitmap to JPEG bytes for MediaMetadata artworkData.
+     * Call this on a background dispatcher (Dispatchers.IO) and pass the result via `artworkData`
+     * to avoid blocking the Main Thread during playback or MediaSession queries.
+     */
+    fun compressBitmapToJpeg(bitmap: Bitmap?): ByteArray? {
+        val safeBitmap = try {
+            bitmap?.takeUnless { it.isRecycled }
+        } catch (_: Exception) {
+            null
+        } ?: return null
+        return try {
+            val byteStream = ByteArrayOutputStream()
+            safeBitmap.compress(Bitmap.CompressFormat.JPEG, 70, byteStream)
+            byteStream.toByteArray()
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
+    /**
      * Centralized metadata builder for Radio Stations.
      */
     fun buildMetadata(
@@ -26,7 +46,8 @@ object Media3Utils {
         liveTitle: String? = null,
         bitmap: Bitmap? = null,
         groupTitle: String? = null,
-        coverArtUri: Uri? = null
+        coverArtUri: Uri? = null,
+        artworkData: ByteArray? = null
     ): MediaMetadata {
         val stationName = station.Name
         
@@ -59,8 +80,9 @@ object Media3Utils {
         } catch (_: Exception) {
             null
         }
+        val hasInlineArtwork = (artworkData != null && artworkData.isNotEmpty()) || safeBitmap != null
         
-        if (safeBitmap == null && artworkUri != null) {
+        if (!hasInlineArtwork && artworkUri != null) {
             builder.setArtworkUri(artworkUri)
         }
 
@@ -75,24 +97,21 @@ object Media3Utils {
                 putString(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_GROUP_TITLE, groupTitle)
             }
             
-            if (safeBitmap == null && artworkUri != null) {
+            if (!hasInlineArtwork && artworkUri != null) {
                 putString("android.media.metadata.DISPLAY_ICON_URI", artworkUri.toString())
             }
         }
         
-        if (safeBitmap != null) {
-            try {
-                val byteStream = ByteArrayOutputStream()
-                safeBitmap.compress(Bitmap.CompressFormat.JPEG, 70, byteStream)
-                builder.setArtworkData(byteStream.toByteArray(), MediaMetadata.PICTURE_TYPE_FRONT_COVER)
-                if (!safeBitmap.isRecycled) {
+        if (hasInlineArtwork) {
+            val resolvedBytes = artworkData?.takeIf { it.isNotEmpty() } ?: compressBitmapToJpeg(safeBitmap)
+            if (resolvedBytes != null) {
+                builder.setArtworkData(resolvedBytes, MediaMetadata.PICTURE_TYPE_FRONT_COVER)
+                if (safeBitmap != null && !safeBitmap.isRecycled) {
                     extras.putParcelable("android.media.metadata.DISPLAY_ICON", safeBitmap)
                 }
-            } catch (_: Throwable) {
-                if (artworkUri != null) {
-                    builder.setArtworkUri(artworkUri)
-                    extras.putString("android.media.metadata.DISPLAY_ICON_URI", artworkUri.toString())
-                }
+            } else if (artworkUri != null) {
+                builder.setArtworkUri(artworkUri)
+                extras.putString("android.media.metadata.DISPLAY_ICON_URI", artworkUri.toString())
             }
         }
         
@@ -126,10 +145,6 @@ object Media3Utils {
                 putInt(
                     MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE,
                     MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_CATEGORY_LIST_ITEM
-                )
-                putInt(
-                    MediaConstants.EXTRAS_KEY_CONTENT_STYLE_PLAYABLE,
-                    MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM
                 )
                 if (!groupTitle.isNullOrEmpty()) {
                     putString(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_GROUP_TITLE, groupTitle)

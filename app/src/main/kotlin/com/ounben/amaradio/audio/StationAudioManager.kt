@@ -42,6 +42,7 @@ class StationAudioManager(context: Context) {
         fun onAutoNormalizationChanged(enabled: Boolean)
         fun onStationManualGainChanged(stationUuid: String, manualGainDb: Float)
         fun onStationEqChanged(stationUuid: String, profile: StationEqProfile?) {}
+        fun onSettingsLoaded() {}
     }
 
     companion object {
@@ -170,6 +171,9 @@ class StationAudioManager(context: Context) {
                 }
                 _stationGains.value = manualMap
                 _stationEqProfiles.value = eqMap
+                notifyListeners("onSettingsLoaded") {
+                    it.onSettingsLoaded()
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (t: Throwable) {

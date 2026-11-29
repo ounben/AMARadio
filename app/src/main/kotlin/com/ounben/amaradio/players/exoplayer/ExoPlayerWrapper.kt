@@ -1,6 +1,7 @@
 package com.ounben.amaradio.players.exoplayer
 
 import android.content.Context
+import android.media.AudioManager
 import android.net.ConnectivityManager
 import android.os.Handler
 import android.os.Looper
@@ -80,6 +81,11 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
                 volumeNormalizationProcessor.setManualGainDb(manualGainDb)
             }
         }
+
+        override fun onSettingsLoaded() {
+            val uuid = currentStationUuid ?: return
+            volumeNormalizationProcessor.setManualGainDb(stationAudioManager.getManualGainDb(uuid))
+        }
     }
 
     fun setCurrentStationUuid(stationUuid: String?) {
@@ -158,6 +164,19 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
             .setLoadControl(loadControl)
             .setMediaSourceFactory(strictMediaSourceFactory)
             .build()
+
+        // Pre-allocate a valid audioSessionId synchronously on init so PlayerService can
+        // broadcast ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION during PrePlaying before the
+        // very first AudioTrack starts outputting samples on cold start.
+        try {
+            val am = attributedContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+            val preAllocatedId = am?.generateAudioSessionId() ?: C.AUDIO_SESSION_ID_UNSET
+            if (preAllocatedId != C.AUDIO_SESSION_ID_UNSET && preAllocatedId > 0) {
+                internalPlayer.audioSessionId = preAllocatedId
+            }
+        } catch (t: Throwable) {
+            Log.w("ExoPlayerWrapper", "Failed to pre-allocate audioSessionId", t)
+        }
         
         internalPlayer.addListener(PlayerEventListener())
     }
@@ -406,11 +425,19 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
             }
         }
 
+        override fun onAudioSessionIdChanged(audioSessionId: Int) {
+            if (audioSessionId > 0) {
+                stateListener?.onAudioSessionIdChanged(audioSessionId)
+            }
+        }
+
         override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
             if (!playWhenReady) {
                 internalPlayer.stop()
+                stateListener?.onStateChanged(PlayState.Paused)
+            } else if (internalPlayer.playbackState == Player.STATE_READY) {
+                stateListener?.onStateChanged(PlayState.Playing)
             }
-            stateListener?.onStateChanged(if (playWhenReady) PlayState.Playing else PlayState.Paused)
         }
 
         override fun onPlayerError(error: PlaybackException) {
