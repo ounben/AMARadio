@@ -5,6 +5,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.61] - 2026-11-30
+### Added
+- **Playlist Import & Export (#118)**: Added M3U playlist import and export functionality (`FavoritePlaylistM3U`, `FavoriteListDialogs`, `FavoriteListManager`, `StationSaveManager`) allowing users to backup, restore, and share favorite station lists as `.m3u` files with unit tests in `FavoritePlaylistM3UTest`.
+- **Track & Station Share Dialog**: Introduced a unified `ShareDialog` (`Dialogs.kt`) supporting direct track sharing (Apple Music, YouTube Music, MusicBrainz lookup links, plain text) and station details, accessible directly from the player screens and by tapping entries in `TrackHistory`.
+- **Multi-Source Cover Art Fallbacks (#175)**: Enhanced `CoverArtLookupService` with iTunes and MusicBrainz fallback routing, along with static stream cover detection for station streams (e.g., SomaFM Indie Pop Rocks) to replace static logos with track artwork.
+- **Top & Bottom Scroll Navigation Buttons**: Added quick `ScrollNavigation` buttons (`StationComposables.kt`, `FavoriteListDialogs.kt`) to quickly scroll to the top or bottom of any long list across station lists and dialogs.
+- **Tag Search Chips & Country Flags in Fullscreen Player**: Added clickable tag chips to immediately search for stations with that tag, and added country flags directly in the Fullscreen Player views.
+- **TalkBack Toast Accessibility (#168)**: Implemented `ToastAnnouncementBus` to properly announce status and action messages to TalkBack screen readers with appropriate accessibility importance.
+
+### Changed
+- **Global Localization Audit & Sync**: Updated string resource translations across 89 supported language resource folders (`values-*/strings.xml`).
+
 ## [1.60] - 2026-11-29
 ### Added
 - **Android Auto Grid / List View Setting**: Added a dedicated `settings_android_auto_layout` preference in `SettingsScreen`, `SettingsViewModel`, and `AMARadioBrowser` (with unit tests in `AMARadioBrowserMediaIdTest`) allowing users to choose between Grid View and List View for playable station lists in Android Auto.

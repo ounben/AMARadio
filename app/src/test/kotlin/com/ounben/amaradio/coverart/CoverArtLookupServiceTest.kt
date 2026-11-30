@@ -235,7 +235,7 @@ class CoverArtLookupServiceTest {
             }
             .build()
 
-        val service = CoverArtLookupService(mockClient, "AMARadio/1.60 (test)")
+        val service = CoverArtLookupService(mockClient, "AMARadio/1.61 (test)")
         val result = service.lookupCoverArtUrl(CoverArtProvider.AUTO, "N-Joi", "Anthem")
         assertEquals("https://example.com/njoi/600x600bb.jpg", result)
         assertEquals(1, itunesCalls)
@@ -303,7 +303,7 @@ class CoverArtLookupServiceTest {
             }
             .build()
 
-        val service = CoverArtLookupService(mockClient, "AMARadio/1.60 (test)")
+        val service = CoverArtLookupService(mockClient, "AMARadio/1.61 (test)")
         val result = service.lookupCoverArtUrl(CoverArtProvider.AUTO, "Wye Oak", "Warning")
         assertEquals("https://coverartarchive.org/release/rel-42/front-500", result)
         assertEquals(1, itunesCalls)
@@ -363,7 +363,7 @@ class CoverArtLookupServiceTest {
             }
             .build()
 
-        val service = CoverArtLookupService(mockClient, "AMARadio/1.60 (test)")
+        val service = CoverArtLookupService(mockClient, "AMARadio/1.61 (test)")
         val result = service.lookupCoverArtUrl(CoverArtProvider.AUTO, "Glom", "Mirror")
         assertEquals("https://coverartarchive.org/release/rel-77/front-500", result)
         assertEquals(1, itunesCalls)
@@ -402,7 +402,7 @@ class CoverArtLookupServiceTest {
             }
             .build()
 
-        val service = CoverArtLookupService(mockClient, "AMARadio/1.60 (test)")
+        val service = CoverArtLookupService(mockClient, "AMARadio/1.61 (test)")
         val first = service.lookupCoverArtUrl(CoverArtProvider.AUTO, "Glom", "Mirror")
         assertNull(first)
         assertEquals(1, itunesCalls)
@@ -436,7 +436,7 @@ class CoverArtLookupServiceTest {
             }
             .build()
 
-        val service = CoverArtLookupService(mockClient, "AMARadio/1.60 (test)")
+        val service = CoverArtLookupService(mockClient, "AMARadio/1.61 (test)")
         val first = service.lookupCoverArtUrl(CoverArtProvider.MUSICBRAINZ, "N-Joi", "Anthem")
         assertNull(first)
         assertEquals(2, mbCalls) // initial + 1 retry after 503 backoff
@@ -487,7 +487,7 @@ class CoverArtLookupServiceTest {
             }
             .build()
 
-        val service = CoverArtLookupService(mockClient, "AMARadio/1.60 (test)")
+        val service = CoverArtLookupService(mockClient, "AMARadio/1.61 (test)")
         assertNull(service.lookupCoverArtUrl(CoverArtProvider.MUSICBRAINZ, "Glom", "Mirror"))
         assertEquals(1, caaCalls)
 

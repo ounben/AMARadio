@@ -1,0 +1,7 @@
+- Playlist Import & Export (M3U format support for custom favorite lists).
+- Track & Station Share Dialog (share current song or station details).
+- Track History: tap to share playing/past tracks directly.
+- Cover Art: iTunes & MusicBrainz fallbacks, fixed static stream artwork.
+- UI: Country flags, tag chips search, quick top/bottom scroll buttons.
+- Accessibility: Toast announcements for TalkBack screen reader (#168).
+- Updated translations across 89 languages.
