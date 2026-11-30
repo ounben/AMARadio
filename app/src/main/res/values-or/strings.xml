@@ -506,4 +506,14 @@
     <string name="track_search_group_free">ମାଗଣା / ଲଗଇନ୍ ବିନା</string>
     <string name="track_search_group_open">ଖୋଲା / କେଟେଲଗ୍ ଡାଟାବେସ୍</string>
     <string name="track_search_web">ୱେବ୍ ସନ୍ଧାନ</string>
+    <string name="accessibility_playlist_export">%1$s ରପ୍ତାନି କରନ୍ତୁ</string>
+    <string name="action_replace">ବଦଳାନ୍ତୁ</string>
+    <string name="favorite_list_export">ପ୍ଲେଲିଷ୍ଟ ରପ୍ତାନି କରନ୍ତୁ</string>
+    <string name="favorite_list_import">ପ୍ଲେଲିଷ୍ଟ ଆମଦାନୀ କରନ୍ତୁ</string>
+    <string name="favorite_list_import_copy">କପି ଭାବେ ଆମଦାନୀ କରନ୍ତୁ</string>
+    <string name="favorite_list_import_exists_message">ପ୍ଲେଲିଷ୍ଟ "%1$s" ପୂର୍ବରୁ ଅଛି। ଆପଣ ଏହାକୁ ବଦଳାଇବାକୁ କିମ୍ବା ନୂଆ କପି ଭାବେ ଆମଦାନୀ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?</string>
+    <string name="favorite_list_import_exists_title">ପ୍ଲେଲିଷ୍ଟ ପୂର୍ବରୁ ଅଛି</string>
+    <string name="favorite_list_import_target_message">%1$d ଷ୍ଟେସନ୍ ମିଳିଲା। ସମସ୍ତ ପସନ୍ଦରେ କିମ୍ବା ନୂଆ ପ୍ଲେଲିଷ୍ଟ ଭାବେ ଆମଦାନୀ କରିବେ?</string>
+    <string name="favorite_list_imported_default_name">ଆମଦାନୀ ହୋଇଥିବା ପ୍ଲେଲିଷ୍ଟ</string>
+    <string name="notify_playlist_imported">"%1$s" ଆମଦାନୀ ହେଲା (%2$d ଷ୍ଟେସନ୍)</string>
 </resources>

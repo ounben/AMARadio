@@ -506,4 +506,14 @@
     <string name="track_search_group_free">Үнэгүй / Нэвтрэлтгүй</string>
     <string name="track_search_group_open">Нээлттэй / Каталогийн мэдээллийн сан</string>
     <string name="track_search_web">Вэб хайлт</string>
+    <string name="accessibility_playlist_export">%1$s экспортлох</string>
+    <string name="action_replace">Солих</string>
+    <string name="favorite_list_export">Тоглуулах жагсаалт экспортлох</string>
+    <string name="favorite_list_import">Тоглуулах жагсаалт импортлох</string>
+    <string name="favorite_list_import_copy">Хуулбар болгон импортлох</string>
+    <string name="favorite_list_import_exists_message">"%1$s" тоглуулах жагсаалт аль хэдийн байна. Үүнийг солих уу эсвэл шинэ хуулбар болгон импортлох уу?</string>
+    <string name="favorite_list_import_exists_title">Тоглуулах жагсаалт аль хэдийн байна</string>
+    <string name="favorite_list_import_target_message">%1$d станц олдлоо. Бүх дуртайд эсвэл шинэ тоглуулах жагсаалт болгон импортлох уу?</string>
+    <string name="favorite_list_imported_default_name">Импортолсон тоглуулах жагсаалт</string>
+    <string name="notify_playlist_imported">"%1$s" импортоллоо (%2$d станц)</string>
 </resources>

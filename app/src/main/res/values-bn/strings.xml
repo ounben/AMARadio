@@ -504,4 +504,14 @@
     <string name="track_search_group_free">বিনামূল্যে / লগইন ছাড়া</string>
     <string name="track_search_group_open">উন্মুক্ত / ক্যাটালগ ডেটাবেস</string>
     <string name="track_search_web">ওয়েব অনুসন্ধান</string>
+    <string name="accessibility_playlist_export">%1$s রপ্তানি করুন</string>
+    <string name="action_replace">প্রতিস্থাপন করুন</string>
+    <string name="favorite_list_export">প্লেলিস্ট রপ্তানি করুন</string>
+    <string name="favorite_list_import">প্লেলিস্ট আমদানি করুন</string>
+    <string name="favorite_list_import_copy">কপি হিসেবে আমদানি করুন</string>
+    <string name="favorite_list_import_exists_message">"%1$s" প্লেলিস্ট ইতিমধ্যেই বিদ্যমান। আপনি কি এটি প্রতিস্থাপন করতে চান নাকি নতুন কপি হিসেবে আমদানি করতে চান?</string>
+    <string name="favorite_list_import_exists_title">প্লেলিস্ট ইতিমধ্যেই বিদ্যমান</string>
+    <string name="favorite_list_import_target_message">%1$dটি স্টেশন পাওয়া গেছে। সব পছন্দে নাকি নতুন প্লেলিস্ট হিসেবে আমদানি করবেন?</string>
+    <string name="favorite_list_imported_default_name">আমদানি করা প্লেলিস্ট</string>
+    <string name="notify_playlist_imported">"%1$s" আমদানি করা হয়েছে (%2$dটি স্টেশন)</string>
 </resources>

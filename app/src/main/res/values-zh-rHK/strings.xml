@@ -504,4 +504,14 @@
     <string name="track_search_group_free">免費 / 無需登入</string>
     <string name="track_search_group_open">開放 / 目錄資料庫</string>
     <string name="track_search_web">網頁搜尋</string>
+    <string name="accessibility_playlist_export">匯出 %1$s</string>
+    <string name="action_replace">取代</string>
+    <string name="favorite_list_export">匯出播放清單</string>
+    <string name="favorite_list_import">匯入播放清單</string>
+    <string name="favorite_list_import_copy">作為複本匯入</string>
+    <string name="favorite_list_import_exists_message">播放清單「%1$s」已存在。要取代它還是作為新複本匯入？</string>
+    <string name="favorite_list_import_exists_title">播放清單已存在</string>
+    <string name="favorite_list_import_target_message">找到 %1$d 個電台。匯入至全部最愛還是作為新播放清單？</string>
+    <string name="favorite_list_imported_default_name">已匯入的播放清單</string>
+    <string name="notify_playlist_imported">已匯入「%1$s」（%2$d 個電台）</string>
 </resources>

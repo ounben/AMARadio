@@ -504,4 +504,14 @@
     <string name="track_search_group_free">නොමිලේ / පිවිසුමකින් තොරව</string>
     <string name="track_search_group_open">විවෘත / නාමාවලි දත්ත සමුදා</string>
     <string name="track_search_web">වෙබ් සෙවුම</string>
+    <string name="accessibility_playlist_export">%1$s අපනයනය කරන්න</string>
+    <string name="action_replace">ප්‍රතිස්ථාපනය කරන්න</string>
+    <string name="favorite_list_export">ධාවන ලැයිස්තුව අපනයනය කරන්න</string>
+    <string name="favorite_list_import">ධාවන ලැයිස්තුව ආයාත කරන්න</string>
+    <string name="favorite_list_import_copy">පිටපතක් ලෙස ආයාත කරන්න</string>
+    <string name="favorite_list_import_exists_message">"%1$s" ධාවන ලැයිස්තුව දැනටමත් පවතී. එය ප්‍රතිස්ථාපනය කිරීමට හෝ නව පිටපතක් ලෙස ආයාත කිරීමට අවශ්‍යද?</string>
+    <string name="favorite_list_import_exists_title">ධාවන ලැයිස්තුව දැනටමත් පවතී</string>
+    <string name="favorite_list_import_target_message">නාලිකා %1$d ක් හමු විය. සියලුම ප්‍රියතමයන් වෙත හෝ නව ධාවන ලැයිස්තුවක් ලෙස ආයාත කරන්නද?</string>
+    <string name="favorite_list_imported_default_name">ආයාත කළ ධාවන ලැයිස්තුව</string>
+    <string name="notify_playlist_imported">"%1$s" ආයාත කෙරිණි (නාලිකා %2$d)</string>
 </resources>

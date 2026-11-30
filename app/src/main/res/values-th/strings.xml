@@ -504,4 +504,14 @@
     <string name="track_search_group_free">ฟรี / ไม่ต้องเข้าสู่ระบบ</string>
     <string name="track_search_group_open">เปิด / ฐานข้อมูลแค็ตตาล็อก</string>
     <string name="track_search_web">ค้นหาเว็บ</string>
+    <string name="accessibility_playlist_export">ส่งออก %1$s</string>
+    <string name="action_replace">แทนที่</string>
+    <string name="favorite_list_export">ส่งออกเพลย์ลิสต์</string>
+    <string name="favorite_list_import">นำเข้าเพลย์ลิสต์</string>
+    <string name="favorite_list_import_copy">นำเข้าเป็นสำเนา</string>
+    <string name="favorite_list_import_exists_message">มีเพลย์ลิสต์ "%1$s" อยู่แล้ว คุณต้องการแทนที่หรือนำเข้าเป็นสำเนาใหม่?</string>
+    <string name="favorite_list_import_exists_title">มีเพลย์ลิสต์อยู่แล้ว</string>
+    <string name="favorite_list_import_target_message">พบ %1$d สถานี นำเข้าสู่รายการโปรดทั้งหมดหรือเป็นเพลย์ลิสต์ใหม่?</string>
+    <string name="favorite_list_imported_default_name">เพลย์ลิสต์ที่นำเข้า</string>
+    <string name="notify_playlist_imported">นำเข้า "%1$s" แล้ว (%2$d สถานี)</string>
 </resources>

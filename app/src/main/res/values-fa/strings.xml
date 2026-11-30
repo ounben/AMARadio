@@ -504,4 +504,14 @@
     <string name="track_search_group_free">رایگان / بدون ورود</string>
     <string name="track_search_group_open">باز / پایگاه‌های داده فهرست</string>
     <string name="track_search_web">جستجوی وب</string>
+    <string name="accessibility_playlist_export">برون‌بری %1$s</string>
+    <string name="action_replace">جایگزین کردن</string>
+    <string name="favorite_list_export">برون‌بری لیست پخش</string>
+    <string name="favorite_list_import">درون‌ریزی لیست پخش</string>
+    <string name="favorite_list_import_copy">درون‌ریزی به عنوان نسخه کپی</string>
+    <string name="favorite_list_import_exists_message">لیست پخش «%1$s» از قبل وجود دارد. می‌خواهید جایگزین شود یا به عنوان یک نسخه جدید درون‌ریزی شود؟</string>
+    <string name="favorite_list_import_exists_title">لیست پخش از قبل وجود دارد</string>
+    <string name="favorite_list_import_target_message">%1$d ایستگاه پیدا شد. در همه علاقه‌مندی‌ها یا به عنوان لیست پخش جدید درون‌ریزی شود؟</string>
+    <string name="favorite_list_imported_default_name">لیست پخش درون‌ریزی‌شده</string>
+    <string name="notify_playlist_imported">«%1$s» درون‌ریزی شد (%2$d ایستگاه)</string>
 </resources>

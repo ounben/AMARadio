@@ -504,4 +504,14 @@
     <string name="track_search_group_free">ឥតគិតថ្លៃ / គ្មានការចូល</string>
     <string name="track_search_group_open">បើកចំហ / មូលដ្ឋានទិន្នន័យកាតាឡុក</string>
     <string name="track_search_web">ស្វែងរកលើបណ្តាញ</string>
+    <string name="accessibility_playlist_export">នាំចេញ %1$s</string>
+    <string name="action_replace">ជំនួស</string>
+    <string name="favorite_list_export">នាំចេញបញ្ជីចាក់</string>
+    <string name="favorite_list_import">នាំចូលបញ្ជីចាក់</string>
+    <string name="favorite_list_import_copy">នាំចូលជាច្បាប់ចម្លង</string>
+    <string name="favorite_list_import_exists_message">បញ្ជីចាក់ "%1$s" មានរួចហើយ។ តើអ្នកចង់ជំនួសវា ឬនាំចូលជាច្បាប់ចម្លងថ្មី?</string>
+    <string name="favorite_list_import_exists_title">បញ្ជីចាក់មានរួចហើយ</string>
+    <string name="favorite_list_import_target_message">រកឃើញស្ថានីយ %1$d ។ នាំចូលទៅក្នុងចំណូលចិត្តទាំងអស់ ឬជាបញ្ជីចាក់ថ្មី?</string>
+    <string name="favorite_list_imported_default_name">បញ្ជីចាក់ដែលបាននាំចូល</string>
+    <string name="notify_playlist_imported">បាននាំចូល "%1$s" (ស្ថានីយ %2$d)</string>
 </resources>

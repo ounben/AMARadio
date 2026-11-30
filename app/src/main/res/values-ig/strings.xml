@@ -506,4 +506,14 @@
     <string name="track_search_group_free">N\'efu / Enweghị nbanye</string>
     <string name="track_search_group_open">Meghere emeghe / Katọlọgụ ọdụ data</string>
     <string name="track_search_web">Ọchụchọ webụ</string>
+    <string name="accessibility_playlist_export">Mbupụ %1$s</string>
+    <string name="action_replace">Dochie</string>
+    <string name="favorite_list_export">Mbupụ ndepụta ọkpụkpọ</string>
+    <string name="favorite_list_import">Bubata ndepụta ọkpụkpọ</string>
+    <string name="favorite_list_import_copy">Bubata dị ka oyiri</string>
+    <string name="favorite_list_import_exists_message">Ndepụta ọkpụkpọ "%1$s" adịlarị. Ị chọrọ idochi ya ma ọ bụ bubata ya dị ka oyiri ọhụrụ?</string>
+    <string name="favorite_list_import_exists_title">Ndepụta ọkpụkpọ adịlarị</string>
+    <string name="favorite_list_import_target_message">Achọtara ọdụ %1$d. Bubata n\'ime Ọdụ niile a masịrị ma ọ bụ dị ka ndepụta ọkpụkpọ ọhụrụ?</string>
+    <string name="favorite_list_imported_default_name">Ndepụta ọkpụkpọ e bubatara</string>
+    <string name="notify_playlist_imported">E bubatara "%1$s" (ọdụ %2$d)</string>
 </resources>

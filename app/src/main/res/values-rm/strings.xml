@@ -503,4 +503,14 @@
     <string name="track_search_group_free">Gratuit / Senza s\'annunziar</string>
     <string name="track_search_group_open">Avieutas / Bancas da datas da catalog</string>
     <string name="track_search_web">Tschertga en il web</string>
+    <string name="accessibility_playlist_export">Exportar %1$s</string>
+    <string name="action_replace">Substituir</string>
+    <string name="favorite_list_export">Exportar la playlist</string>
+    <string name="favorite_list_import">Importar la playlist</string>
+    <string name="favorite_list_import_copy">Importar sco copia</string>
+    <string name="favorite_list_import_exists_message">La playlist «%1$s» exista gia. Vulais Vus substituir ella u importar sco copia nova?</string>
+    <string name="favorite_list_import_exists_title">La playlist exista gia</string>
+    <string name="favorite_list_import_target_message">Chattà %1$d emetturs. Importar en Tut ils favurits u sco nova playlist?</string>
+    <string name="favorite_list_imported_default_name">Playlist importada</string>
+    <string name="notify_playlist_imported">«%1$s» importada (%2$d emetturs)</string>
 </resources>

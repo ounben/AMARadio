@@ -506,4 +506,14 @@
     <string name="track_search_group_free">Simahla / Akukho kungena</string>
     <string name="track_search_group_open">Vulekileyo / Iikhathalogu zogcino-lwazi</string>
     <string name="track_search_web">Uphendlo lwewebhu</string>
+    <string name="accessibility_playlist_export">Thumela ngaphandle i-%1$s</string>
+    <string name="action_replace">Faka endaweni</string>
+    <string name="favorite_list_export">Thumela ngaphandle uluhlu lokudlala</string>
+    <string name="favorite_list_import">Thatha ngaphandle uluhlu lokudlala</string>
+    <string name="favorite_list_import_copy">Thatha ngaphandle njengekopi</string>
+    <string name="favorite_list_import_exists_message">Uluhlu lokudlalayo "%1$s" sele lukhona. Ngaba uyafuna ukulufaka endaweni okanye uluthathe ngaphandle njengekopi entsha?</string>
+    <string name="favorite_list_import_exists_title">Uluhlu lokudlalayo sele lukhona</string>
+    <string name="favorite_list_import_target_message">Kufunyenwe izitishi ezi-%1$d. Thatha ngaphandle kuzo Zonke izintandokazi okanye njengoluhlu olutsha lokudlala?</string>
+    <string name="favorite_list_imported_default_name">Uluhlu lokudlalayo oluthathwe ngaphandle</string>
+    <string name="notify_playlist_imported">Kuthathwe ngaphandle "%1$s" (izitishi ezi-%2$d)</string>
 </resources>

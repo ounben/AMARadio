@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Saor / Gan logáil isteach</string>
     <string name="track_search_group_open">Oscailte / Bunachair shonraí catalóige</string>
     <string name="track_search_web">Cuardach gréasáin</string>
+    <string name="accessibility_playlist_export">Easpórtáil %1$s</string>
+    <string name="action_replace">Ionadaigh</string>
+    <string name="favorite_list_export">Easpórtáil seinmliosta</string>
+    <string name="favorite_list_import">Iompórtáil seinmliosta</string>
+    <string name="favorite_list_import_copy">Iompórtáil mar chóip</string>
+    <string name="favorite_list_import_exists_message">Tá an seinmliosta "%1$s" ann cheana. Ar mhaith leat é a athchur nó a iompórtáil mar chóip nua?</string>
+    <string name="favorite_list_import_exists_title">Tá seinmliosta ann cheana</string>
+    <string name="favorite_list_import_target_message">Aimsíodh %1$d stáisiún. Iompórtáil isteach i gCeanáin Uile nó mar sheinmliosta nua?</string>
+    <string name="favorite_list_imported_default_name">Seinmliosta iompórtáilte</string>
+    <string name="notify_playlist_imported">Iompórtáladh "%1$s" (%2$d stáisiún)</string>
 </resources>

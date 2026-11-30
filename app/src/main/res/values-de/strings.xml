@@ -506,4 +506,14 @@
     <string name="track_search_group_free">Kostenlos / Kein Login</string>
     <string name="track_search_group_open">Offene / Katalog-Datenbanken</string>
     <string name="track_search_web">Websuche</string>
+    <string name="accessibility_playlist_export">%1$s exportieren</string>
+    <string name="action_replace">Ersetzen</string>
+    <string name="favorite_list_export">Playlist exportieren</string>
+    <string name="favorite_list_import">Playlist importieren</string>
+    <string name="favorite_list_import_copy">Als Kopie importieren</string>
+    <string name="favorite_list_import_exists_message">Die Playlist „%1$s“ existiert bereits. Möchten Sie sie ersetzen oder als neue Kopie importieren?</string>
+    <string name="favorite_list_import_exists_title">Playlist existiert bereits</string>
+    <string name="favorite_list_import_target_message">%1$d Sender gefunden. In alle Favoriten oder als neue Playlist importieren?</string>
+    <string name="favorite_list_imported_default_name">Importierte Playlist</string>
+    <string name="notify_playlist_imported">„%1$s“ importiert (%2$d Sender)</string>
 </resources>

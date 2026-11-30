@@ -505,4 +505,14 @@
     <string name="track_search_group_free">Pulsuz / Girişsiz</string>
     <string name="track_search_group_open">Açıq / Kataloq verilənlər bazaları</string>
     <string name="track_search_web">Veb axtarışı</string>
+    <string name="accessibility_playlist_export">%1$s ixrac et</string>
+    <string name="action_replace">Əvəz et</string>
+    <string name="favorite_list_export">Pleylist ixrac et</string>
+    <string name="favorite_list_import">Pleylist idxal et</string>
+    <string name="favorite_list_import_copy">Kopya kimi idxal et</string>
+    <string name="favorite_list_import_exists_message">"%1$s" pleylisti artıq mövcuddur. Əvəz edilsin, yoxsa yeni nüsxə kimi idxal olunsun?</string>
+    <string name="favorite_list_import_exists_title">Pleylist artıq mövcuddur</string>
+    <string name="favorite_list_import_target_message">%1$d stansiya tapıldı. Bütün sevimlilərə, yoxsa yeni pleylist kimi idxal olunsun?</string>
+    <string name="favorite_list_imported_default_name">İdxal edilmiş pleylist</string>
+    <string name="notify_playlist_imported">"%1$s" idxal edildi (%2$d stansiya)</string>
 </resources>

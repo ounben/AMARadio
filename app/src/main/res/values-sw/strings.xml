@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Bure / Bila kuingia</string>
     <string name="track_search_group_open">Wazi / Hifadhidata za katalogi</string>
     <string name="track_search_web">Utafutaji wa wavuti</string>
+    <string name="accessibility_playlist_export">Hamisha %1$s</string>
+    <string name="action_replace">Badilisha</string>
+    <string name="favorite_list_export">Hamisha orodha ya kucheza</string>
+    <string name="favorite_list_import">Ingiza orodha ya kucheza</string>
+    <string name="favorite_list_import_copy">Ingiza kama nakala</string>
+    <string name="favorite_list_import_exists_message">Orodha ya kucheza "%1$s" tayari ipo. Je, ungependa kuibadilisha au kuiingiza kama nakala mpya?</string>
+    <string name="favorite_list_import_exists_title">Orodha ya kucheza tayari ipo</string>
+    <string name="favorite_list_import_target_message">Vituo %1$d vimepatikana. Ingiza kwenye Vipendwa Vyote au kama orodha mpya ya kucheza?</string>
+    <string name="favorite_list_imported_default_name">Orodha ya kucheza iliyoingizwa</string>
+    <string name="notify_playlist_imported">"%1$s" imeingizwa (vituo %2$d)</string>
 </resources>

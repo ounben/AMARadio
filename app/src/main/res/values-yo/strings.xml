@@ -506,4 +506,14 @@
     <string name="track_search_group_free">Ọ̀fẹ́ / Láìsí iwọlé</string>
     <string name="track_search_group_open">Ṣíṣí / Àwọn ibi ìpamọ́ dátà àkójọ</string>
     <string name="track_search_web">Ìwádìí wẹ́ẹ̀bù</string>
+    <string name="accessibility_playlist_export">Ṣe àgbéjáde %1$s</string>
+    <string name="action_replace">Rọ́pò</string>
+    <string name="favorite_list_export">Ṣe àgbéjáde àkójọ orin</string>
+    <string name="favorite_list_import">Gbé àkójọ orin wọlé</string>
+    <string name="favorite_list_import_copy">Gbé wọlé gẹ́gẹ́ bí ẹ̀dà</string>
+    <string name="favorite_list_import_exists_message">Àkójọ orin "%1$s" wà tẹ́lẹ̀. Ṣé o fẹ́ rọ́pò rẹ̀ tàbí gbé e wọlé gẹ́gẹ́ bí ẹ̀dà tuntun?</string>
+    <string name="favorite_list_import_exists_title">Àkójọ orin wà tẹ́lẹ̀</string>
+    <string name="favorite_list_import_target_message">A rí àwọn ibùdó %1$d. Gbé wọlé sínú Gbogbo àwọn àyànfẹ́ tàbí gẹ́gẹ́ bí àkójọ orin tuntun?</string>
+    <string name="favorite_list_imported_default_name">Àkójọ orin tí a gbé wọlé</string>
+    <string name="notify_playlist_imported">A gbé "%1$s" wọlé (àwọn ibùdó %2$d)</string>
 </resources>

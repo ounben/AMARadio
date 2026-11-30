@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Tasuta / Sisselogimiseta</string>
     <string name="track_search_group_open">Avatud / Kataloogi andmebaasid</string>
     <string name="track_search_web">Veebiotsing</string>
+    <string name="accessibility_playlist_export">Ekspordi %1$s</string>
+    <string name="action_replace">Asenda</string>
+    <string name="favorite_list_export">Ekspordi esitusloend</string>
+    <string name="favorite_list_import">Impordi esitusloend</string>
+    <string name="favorite_list_import_copy">Impordi koopiana</string>
+    <string name="favorite_list_import_exists_message">Esitusloend "%1$s" on juba olemas. Kas soovid selle asendada või uue koopiana importida?</string>
+    <string name="favorite_list_import_exists_title">Esitusloend on juba olemas</string>
+    <string name="favorite_list_import_target_message">Leiti %1$d jaama. Kas importida jaotisse Kõik lemmikud või uue esitusloendina?</string>
+    <string name="favorite_list_imported_default_name">Imporditud esitusloend</string>
+    <string name="notify_playlist_imported">Imporditi "%1$s" (%2$d jaama)</string>
 </resources>

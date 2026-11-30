@@ -505,4 +505,14 @@
     <string name="track_search_group_free">Mahhala / Ngaphandle kokungena</string>
     <string name="track_search_group_open">Vulekile / Izizinda zedatha zekhathalogi</string>
     <string name="track_search_web">Usesho lwewebhu</string>
+    <string name="accessibility_playlist_export">Thumela i-%1$s</string>
+    <string name="action_replace">Faka esikhundleni</string>
+    <string name="favorite_list_export">Thumela uhlu lwadlalwayo</string>
+    <string name="favorite_list_import">Ngenisa uhlu lwadlalwayo</string>
+    <string name="favorite_list_import_copy">Ngenisa njengekhophi</string>
+    <string name="favorite_list_import_exists_message">Uhlu lwadlalwayo "%1$s" seluvele lukhona. Ingabe ufuna ukulufaka esikhundleni noma ukulungenisa njengekhophi entsha?</string>
+    <string name="favorite_list_import_exists_title">Uhlu lwadlalwayo seluvele lukhona</string>
+    <string name="favorite_list_import_target_message">Kutholakale iziteshi ezi-%1$d. Ngenisa Kuzo Zonke izintandokazi noma njengohlu lwadlalwayo olusha?</string>
+    <string name="favorite_list_imported_default_name">Uhlu lwadlalwayo olungenisiwe</string>
+    <string name="notify_playlist_imported">Kungeniswe "%1$s" (iziteshi ezi-%2$d)</string>
 </resources>

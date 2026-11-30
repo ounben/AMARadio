@@ -505,4 +505,14 @@
     <string name="track_search_group_free">ነጻ / ያለ መግቢያ</string>
     <string name="track_search_group_open">ክፍት / የካታሎግ ዳታቤዞች</string>
     <string name="track_search_web">የድር ፍለጋ</string>
+    <string name="accessibility_playlist_export">%1$s ን ወደ ውጭ ላክ</string>
+    <string name="action_replace">ተካ</string>
+    <string name="favorite_list_export">አጫዋች ዝርዝር ወደ ውጭ ላክ</string>
+    <string name="favorite_list_import">አጫዋች ዝርዝር አስመጣ</string>
+    <string name="favorite_list_import_copy">እንደ ቅጂ አስመጣ</string>
+    <string name="favorite_list_import_exists_message">አጫዋች ዝርዝሩ "%1$s" አስቀድሞ አለ። ልትተካው ወይም እንደ አዲስ ቅጂ ልታስመጣው ትፈልጋለህ?</string>
+    <string name="favorite_list_import_exists_title">አጫዋች ዝርዝር አስቀድሞ አለ</string>
+    <string name="favorite_list_import_target_message">%1$d ጣቢያዎች ተገኝተዋል። ወደ ሁሉም ተወዳጆች ይመጡ ወይስ እንደ አዲስ አጫዋች ዝርዝር?</string>
+    <string name="favorite_list_imported_default_name">የገባ አጫዋች ዝርዝር</string>
+    <string name="notify_playlist_imported">"%1$s" ገብቷል (%2$d ጣቢያዎች)</string>
 </resources>

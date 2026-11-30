@@ -504,4 +504,14 @@
     <string name="track_search_group_free">ఉచితం / లాగిన్ లేకుండా</string>
     <string name="track_search_group_open">తెరిచిన / కేటలాగ్ డేటాబేస్‌లు</string>
     <string name="track_search_web">వెబ్ శోధన</string>
+    <string name="accessibility_playlist_export">%1$s ఎగుమతి చేయి</string>
+    <string name="action_replace">భర్తీ చేయి</string>
+    <string name="favorite_list_export">ప్లేజాబితాను ఎగుమతి చేయి</string>
+    <string name="favorite_list_import">ప్లేజాబితాను దిగుమతి చేయి</string>
+    <string name="favorite_list_import_copy">కాపీగా దిగుమతి చేయి</string>
+    <string name="favorite_list_import_exists_message">"%1$s" ప్లేజాబితా ఇప్పటికే ఉంది. దాన్ని భర్తీ చేయాలా లేదా కొత్త కాపీగా దిగుమతి చేయాలా?</string>
+    <string name="favorite_list_import_exists_title">ప్లేజాబితా ఇప్పటికే ఉంది</string>
+    <string name="favorite_list_import_target_message">%1$d స్టేషన్‌లు కనుగొనబడ్డాయి. అన్ని ఇష్టమైన వాటికి లేదా కొత్త ప్లేజాబితాగా దిగుమతి చేయాలా?</string>
+    <string name="favorite_list_imported_default_name">దిగుమతి చేసిన ప్లేజాబితా</string>
+    <string name="notify_playlist_imported">"%1$s" దిగుమతి చేయబడింది (%2$d స్టేషన్‌లు)</string>
 </resources>

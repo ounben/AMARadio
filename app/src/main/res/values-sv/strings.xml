@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Gratis / Ingen inloggning</string>
     <string name="track_search_group_open">Öppna / Katalogdatabaser</string>
     <string name="track_search_web">Webbsökning</string>
+    <string name="accessibility_playlist_export">Exportera %1$s</string>
+    <string name="action_replace">Ersätt</string>
+    <string name="favorite_list_export">Exportera spellista</string>
+    <string name="favorite_list_import">Importera spellista</string>
+    <string name="favorite_list_import_copy">Importera som kopia</string>
+    <string name="favorite_list_import_exists_message">Spellistan "%1$s" finns redan. Vill du ersätta den eller importera den som en ny kopia?</string>
+    <string name="favorite_list_import_exists_title">Spellistan finns redan</string>
+    <string name="favorite_list_import_target_message">Hittade %1$d stationer. Importera till Alla favoriter eller som en ny spellista?</string>
+    <string name="favorite_list_imported_default_name">Importerad spellista</string>
+    <string name="notify_playlist_imported">Importerade "%1$s" (%2$d stationer)</string>
 </resources>

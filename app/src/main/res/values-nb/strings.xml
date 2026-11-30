@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Gratis / Ingen pålogging</string>
     <string name="track_search_group_open">Åpne / Katalogdatabaser</string>
     <string name="track_search_web">Nettsøk</string>
+    <string name="accessibility_playlist_export">Eksporter %1$s</string>
+    <string name="action_replace">Erstatt</string>
+    <string name="favorite_list_export">Eksporter spilleliste</string>
+    <string name="favorite_list_import">Importer spilleliste</string>
+    <string name="favorite_list_import_copy">Importer som kopi</string>
+    <string name="favorite_list_import_exists_message">Spillelisten "%1$s" finnes allerede. Vil du erstatte den eller importere den som en ny kopi?</string>
+    <string name="favorite_list_import_exists_title">Spillelisten finnes allerede</string>
+    <string name="favorite_list_import_target_message">Fant %1$d stasjoner. Importer til Alle favoritter eller som en ny spilleliste?</string>
+    <string name="favorite_list_imported_default_name">Importert spilleliste</string>
+    <string name="notify_playlist_imported">Importerte "%1$s" (%2$d stasjoner)</string>
 </resources>

@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Gratis / Geen login</string>
     <string name="track_search_group_open">Open / Catalogusdatabases</string>
     <string name="track_search_web">Zoeken op internet</string>
+    <string name="accessibility_playlist_export">%1$s exporteren</string>
+    <string name="action_replace">Vervangen</string>
+    <string name="favorite_list_export">Afspeellijst exporteren</string>
+    <string name="favorite_list_import">Afspeellijst importeren</string>
+    <string name="favorite_list_import_copy">Importeren als kopie</string>
+    <string name="favorite_list_import_exists_message">De afspeellijst "%1$s" bestaat al. Wilt u deze vervangen of als nieuwe kopie importeren?</string>
+    <string name="favorite_list_import_exists_title">Afspeellijst bestaat al</string>
+    <string name="favorite_list_import_target_message">%1$d zenders gevonden. Importeren in Alle favorieten of als nieuwe afspeellijst?</string>
+    <string name="favorite_list_imported_default_name">Geïmporteerde afspeellijst</string>
+    <string name="notify_playlist_imported">"%1$s" geïmporteerd (%2$d zenders)</string>
 </resources>

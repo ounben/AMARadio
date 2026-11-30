@@ -506,4 +506,14 @@
     <string name="track_search_group_free">Gratuït / Sense inici de sessió</string>
     <string name="track_search_group_open">Obertes / Bases de dades de catàleg</string>
     <string name="track_search_web">Cerca web</string>
+    <string name="accessibility_playlist_export">Exporta %1$s</string>
+    <string name="action_replace">Substitueix</string>
+    <string name="favorite_list_export">Exporta la llista de reproducció</string>
+    <string name="favorite_list_import">Importa la llista de reproducció</string>
+    <string name="favorite_list_import_copy">Importa com a còpia</string>
+    <string name="favorite_list_import_exists_message">La llista de reproducció "%1$s" ja existeix. Vols substituir-la o importar-la com a còpia nova?</string>
+    <string name="favorite_list_import_exists_title">La llista de reproducció ja existeix</string>
+    <string name="favorite_list_import_target_message">S\'han trobat %1$d emissores. Vols importar-les a Tots els preferits o com a llista de reproducció nova?</string>
+    <string name="favorite_list_imported_default_name">Llista de reproducció importada</string>
+    <string name="notify_playlist_imported">S\'ha importat "%1$s" (%2$d emissores)</string>
 </resources>

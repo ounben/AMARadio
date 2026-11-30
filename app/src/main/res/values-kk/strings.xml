@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Тегін / Кірусіз</string>
     <string name="track_search_group_open">Ашық / Каталог дерекқорлары</string>
     <string name="track_search_web">Веб-іздеу</string>
+    <string name="accessibility_playlist_export">%1$s экспорттау</string>
+    <string name="action_replace">Ауыстыру</string>
+    <string name="favorite_list_export">Ойнату тізімін экспорттау</string>
+    <string name="favorite_list_import">Ойнату тізімін импорттау</string>
+    <string name="favorite_list_import_copy">Көшірме ретінде импорттау</string>
+    <string name="favorite_list_import_exists_message">"%1$s" ойнату тізімі бұрыннан бар. Оны ауыстырғыңыз келе ме, әлде жаңа көшірме ретінде импорттағыңыз келе ме?</string>
+    <string name="favorite_list_import_exists_title">Ойнату тізімі бұрыннан бар</string>
+    <string name="favorite_list_import_target_message">%1$d станция табылды. Барлық таңдаулыларға немесе жаңа ойнату тізімі ретінде импорттау керек пе?</string>
+    <string name="favorite_list_imported_default_name">Импортталған ойнату тізімі</string>
+    <string name="notify_playlist_imported">"%1$s" импортталды (%2$d станция)</string>
 </resources>

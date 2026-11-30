@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Falas / Pa hyrje</string>
     <string name="track_search_group_open">Të hapura / Bazat e të dhënave të katalogut</string>
     <string name="track_search_web">Kërkim në ueb</string>
+    <string name="accessibility_playlist_export">Eksporto %1$s</string>
+    <string name="action_replace">Zëvendëso</string>
+    <string name="favorite_list_export">Eksporto listën e luajtjes</string>
+    <string name="favorite_list_import">Importo listën e luajtjes</string>
+    <string name="favorite_list_import_copy">Importo si kopje</string>
+    <string name="favorite_list_import_exists_message">Lista e luajtjes "%1$s" ekziston tashmë. Dëshiron ta zëvendësosh apo ta importosh si kopje të re?</string>
+    <string name="favorite_list_import_exists_title">Lista e luajtjes ekziston tashmë</string>
+    <string name="favorite_list_import_target_message">U gjetën %1$d stacione. Të importohen te Të gjitha të preferuarat apo si listë e re luajtjeje?</string>
+    <string name="favorite_list_imported_default_name">Listë e importuar luajtjeje</string>
+    <string name="notify_playlist_imported">U importua "%1$s" (%2$d stacione)</string>
 </resources>

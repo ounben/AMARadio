@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Nemokama / Be prisijungimo</string>
     <string name="track_search_group_open">Atviros / Katalogo duomenų bazės</string>
     <string name="track_search_web">Paieška internete</string>
+    <string name="accessibility_playlist_export">Eksportuoti %1$s</string>
+    <string name="action_replace">Pakeisti</string>
+    <string name="favorite_list_export">Eksportuoti grojaraštį</string>
+    <string name="favorite_list_import">Importuoti grojaraštį</string>
+    <string name="favorite_list_import_copy">Importuoti kaip kopiją</string>
+    <string name="favorite_list_import_exists_message">Grojaraštis "%1$s" jau yra. Ar norite jį pakeisti, ar importuoti kaip naują kopiją?</string>
+    <string name="favorite_list_import_exists_title">Grojaraštis jau yra</string>
+    <string name="favorite_list_import_target_message">Rasta stočių: %1$d. Importuoti į Visus mėgstamiausius ar kaip naują grojaraštį?</string>
+    <string name="favorite_list_imported_default_name">Importuotas grojaraštis</string>
+    <string name="notify_playlist_imported">Importuota "%1$s" (stočių: %2$d)</string>
 </resources>

@@ -504,4 +504,14 @@
     <string name="track_search_group_free">സൗജന്യം / ലോഗിൻ ഇല്ലാതെ</string>
     <string name="track_search_group_open">തുറന്ന / കാറ്റലോഗ് ഡാറ്റാബേസുകൾ</string>
     <string name="track_search_web">വെബ് തിരയൽ</string>
+    <string name="accessibility_playlist_export">%1$s കയറ്റുമതി ചെയ്യുക</string>
+    <string name="action_replace">മാറ്റിസ്ഥാപിക്കുക</string>
+    <string name="favorite_list_export">പ്ലേലിസ്റ്റ് കയറ്റുമതി ചെയ്യുക</string>
+    <string name="favorite_list_import">പ്ലേലിസ്റ്റ് ഇറക്കുമതി ചെയ്യുക</string>
+    <string name="favorite_list_import_copy">പകർപ്പായി ഇറക്കുമതി ചെയ്യുക</string>
+    <string name="favorite_list_import_exists_message">"%1$s" പ്ലേലിസ്റ്റ് നിലവിലുണ്ട്. ഇത് മാറ്റിസ്ഥാപിക്കണോ അതോ പുതിയ പകർപ്പായി ഇറക്കുമതി ചെയ്യണോ?</string>
+    <string name="favorite_list_import_exists_title">പ്ലേലിസ്റ്റ് നിലവിലുണ്ട്</string>
+    <string name="favorite_list_import_target_message">%1$d സ്റ്റേഷനുകൾ കണ്ടെത്തി. എല്ലാ പ്രിയങ്കരങ്ങളിലേക്കും അല്ലെങ്കിൽ പുതിയ പ്ലേലിസ്റ്റായി ഇറക്കുമതി ചെയ്യണോ?</string>
+    <string name="favorite_list_imported_default_name">ഇറക്കുമതി ചെയ്ത പ്ലേലിസ്റ്റ്</string>
+    <string name="notify_playlist_imported">"%1$s" ഇറക്കുമതി ചെയ്തു (%2$d സ്റ്റേഷനുകൾ)</string>
 </resources>

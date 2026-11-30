@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Անվճար / Առանց մուտքի</string>
     <string name="track_search_group_open">Բաց / Կատալոգի տվյալների բազաներ</string>
     <string name="track_search_web">Վեբ որոնում</string>
+    <string name="accessibility_playlist_export">Արտահանել %1$s</string>
+    <string name="action_replace">Փոխարինել</string>
+    <string name="favorite_list_export">Արտահանել երգացանկը</string>
+    <string name="favorite_list_import">Ներմուծել երգացանկը</string>
+    <string name="favorite_list_import_copy">Ներմուծել որպես պատճեն</string>
+    <string name="favorite_list_import_exists_message">«%1$s» երգացանկն արդեն գոյություն ունի։ Ցանկանու՞մ եք փոխարինել այն կամ ներմուծել որպես նոր պատճեն։</string>
+    <string name="favorite_list_import_exists_title">Երգացանկն արդեն գոյություն ունի</string>
+    <string name="favorite_list_import_target_message">Գտնվել է %1$d կայան։ Ներմուծե՞լ բոլոր ընտրյալներում, թե՞ որպես նոր երգացանկ։</string>
+    <string name="favorite_list_imported_default_name">Ներմուծված երգացանկ</string>
+    <string name="notify_playlist_imported">«%1$s» ներմուծվեց (%2$d կայան)</string>
 </resources>

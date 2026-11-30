@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Bezmaksas / Bez pieteikšanās</string>
     <string name="track_search_group_open">Atvērtas / Kataloga datubāzes</string>
     <string name="track_search_web">Tīmekļa meklēšana</string>
+    <string name="accessibility_playlist_export">Eksportēt %1$s</string>
+    <string name="action_replace">Aizstāt</string>
+    <string name="favorite_list_export">Eksportēt atskaņošanas sarakstu</string>
+    <string name="favorite_list_import">Importēt atskaņošanas sarakstu</string>
+    <string name="favorite_list_import_copy">Importēt kā kopiju</string>
+    <string name="favorite_list_import_exists_message">Atskaņošanas saraksts "%1$s" jau pastāv. Vai vēlaties to aizstāt vai importēt kā jaunu kopiju?</string>
+    <string name="favorite_list_import_exists_title">Atskaņošanas saraksts jau pastāv</string>
+    <string name="favorite_list_import_target_message">Atrastas %1$d stacijas. Importēt sadaļā Visa izlase vai kā jaunu atskaņošanas sarakstu?</string>
+    <string name="favorite_list_imported_default_name">Importēts atskaņošanas saraksts</string>
+    <string name="notify_playlist_imported">Importēts "%1$s" (%2$d stacijas)</string>
 </resources>

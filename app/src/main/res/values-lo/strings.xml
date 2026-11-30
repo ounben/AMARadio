@@ -506,4 +506,14 @@
     <string name="track_search_group_free">ຟຣີ / ບໍ່ຕ້ອງເຂົ້າສູ່ລະບົບ</string>
     <string name="track_search_group_open">ເປີດ / ຖານຂໍ້ມູນລາຍການ</string>
     <string name="track_search_web">ຄົ້ນຫາເວັບ</string>
+    <string name="accessibility_playlist_export">ສົ່ງອອກ %1$s</string>
+    <string name="action_replace">ແທນທີ່</string>
+    <string name="favorite_list_export">ສົ່ງອອກລາຍການຫຼິ້ນ</string>
+    <string name="favorite_list_import">ນຳເຂົ້າລາຍການຫຼິ້ນ</string>
+    <string name="favorite_list_import_copy">ນຳເຂົ້າເປັນສຳເນົາ</string>
+    <string name="favorite_list_import_exists_message">ມີລາຍການຫຼິ້ນ "%1$s" ຢູ່ແລ້ວ. ທ່ານຕ້ອງການແທນທີ່ ຫຼື ນຳເຂົ້າເປັນສຳເນົາໃໝ່ບໍ?</string>
+    <string name="favorite_list_import_exists_title">ມີລາຍການຫຼິ້ນຢູ່ແລ້ວ</string>
+    <string name="favorite_list_import_target_message">ພົບ %1$d ສະຖານີ. ນຳເຂົ້າໃສ່ລາຍການທີ່ມັກທັງໝົດ ຫຼື ເປັນລາຍການຫຼິ້ນໃໝ່?</string>
+    <string name="favorite_list_imported_default_name">ລາຍການຫຼິ້ນທີ່ນຳເຂົ້າ</string>
+    <string name="notify_playlist_imported">ນຳເຂົ້າ "%1$s" ແລ້ວ (%2$d ສະຖານີ)</string>
 </resources>

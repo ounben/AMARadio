@@ -506,4 +506,14 @@
     <string name="track_search_group_free">বিনামূলীয়া / লগইন অবিহনে</string>
     <string name="track_search_group_open">মুক্ত / কেটেলগ ডাটাবেছসমূহ</string>
     <string name="track_search_web">ৱেব সন্ধান</string>
+    <string name="accessibility_playlist_export">%1$s ৰপ্তানি কৰক</string>
+    <string name="action_replace">সলাই দিয়ক</string>
+    <string name="favorite_list_export">প্লেলিষ্ট ৰপ্তানি কৰক</string>
+    <string name="favorite_list_import">প্লেলিষ্ট আমদানি কৰক</string>
+    <string name="favorite_list_import_copy">কপি হিচাপে আমদানি কৰক</string>
+    <string name="favorite_list_import_exists_message">প্লেলিষ্ট "%1$s" ইতিমধ্যে আছে। আপুনি ইয়াক সলাই নতুন কপি হিচাপে আমদানি কৰিব বিচাৰে নেকি?</string>
+    <string name="favorite_list_import_exists_title">প্লেলিষ্ট ইতিমধ্যে আছে</string>
+    <string name="favorite_list_import_target_message">%1$d টা ষ্টেচন পোৱা গ\'ল। সকলো প্ৰিয়ত নে নতুন প্লেলিষ্ট হিচাপে আমদানি কৰিব?</string>
+    <string name="favorite_list_imported_default_name">আমদানি কৰা প্লেলিষ্ট</string>
+    <string name="notify_playlist_imported">"%1$s" আমদানি কৰা হ\'ল (%2$d টা ষ্টেচন)</string>
 </resources>

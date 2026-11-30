@@ -504,4 +504,14 @@
     <string name="track_search_group_free">免费 / 无需登录</string>
     <string name="track_search_group_open">开放 / 目录数据库</string>
     <string name="track_search_web">网页搜索</string>
+    <string name="accessibility_playlist_export">导出 %1$s</string>
+    <string name="action_replace">替换</string>
+    <string name="favorite_list_export">导出播放列表</string>
+    <string name="favorite_list_import">导入播放列表</string>
+    <string name="favorite_list_import_copy">作为副本导入</string>
+    <string name="favorite_list_import_exists_message">播放列表“%1$s”已存在。要替换它还是作为新副本导入？</string>
+    <string name="favorite_list_import_exists_title">播放列表已存在</string>
+    <string name="favorite_list_import_target_message">找到 %1$d 个电台。导入到全部收藏还是作为新播放列表？</string>
+    <string name="favorite_list_imported_default_name">已导入的播放列表</string>
+    <string name="notify_playlist_imported">已导入“%1$s”（%2$d 个电台）</string>
 </resources>

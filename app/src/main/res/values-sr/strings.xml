@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Бесплатно / Без пријаве</string>
     <string name="track_search_group_open">Отворене / Каталошке базе података</string>
     <string name="track_search_web">Веб претрага</string>
+    <string name="accessibility_playlist_export">Извези %1$s</string>
+    <string name="action_replace">Замени</string>
+    <string name="favorite_list_export">Извези плејлисту</string>
+    <string name="favorite_list_import">Увези плејлисту</string>
+    <string name="favorite_list_import_copy">Увези као копију</string>
+    <string name="favorite_list_import_exists_message">Плејлиста „%1$s“ већ постоји. Желите ли да је замените или увезете као нову копију?</string>
+    <string name="favorite_list_import_exists_title">Плејлиста већ постоји</string>
+    <string name="favorite_list_import_target_message">Пронађено станица: %1$d. Увести у Све омиљене или као нову плејлисту?</string>
+    <string name="favorite_list_imported_default_name">Увезена плејлиста</string>
+    <string name="notify_playlist_imported">Увезено „%1$s“ (станица: %2$d)</string>
 </resources>

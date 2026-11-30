@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Miễn phí / Không cần đăng nhập</string>
     <string name="track_search_group_open">Mở / Cơ sở dữ liệu danh mục</string>
     <string name="track_search_web">Tìm kiếm web</string>
+    <string name="accessibility_playlist_export">Xuất %1$s</string>
+    <string name="action_replace">Thay thế</string>
+    <string name="favorite_list_export">Xuất danh sách phát</string>
+    <string name="favorite_list_import">Nhập danh sách phát</string>
+    <string name="favorite_list_import_copy">Nhập dưới dạng bản sao</string>
+    <string name="favorite_list_import_exists_message">Danh sách phát "%1$s" đã tồn tại. Bạn muốn thay thế hay nhập dưới dạng bản sao mới?</string>
+    <string name="favorite_list_import_exists_title">Danh sách phát đã tồn tại</string>
+    <string name="favorite_list_import_target_message">Đã tìm thấy %1$d đài. Nhập vào Tất cả mục yêu thích hay dưới dạng danh sách phát mới?</string>
+    <string name="favorite_list_imported_default_name">Danh sách phát đã nhập</string>
+    <string name="notify_playlist_imported">Đã nhập "%1$s" (%2$d đài)</string>
 </resources>

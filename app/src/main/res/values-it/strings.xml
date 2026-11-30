@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Gratuito / Nessun accesso</string>
     <string name="track_search_group_open">Aperte / Database catalogo</string>
     <string name="track_search_web">Ricerca web</string>
+    <string name="accessibility_playlist_export">Esporta %1$s</string>
+    <string name="action_replace">Sostituisci</string>
+    <string name="favorite_list_export">Esporta playlist</string>
+    <string name="favorite_list_import">Importa playlist</string>
+    <string name="favorite_list_import_copy">Importa come copia</string>
+    <string name="favorite_list_import_exists_message">La playlist "%1$s" esiste già. Vuoi sostituirla o importarla come nuova copia?</string>
+    <string name="favorite_list_import_exists_title">La playlist esiste già</string>
+    <string name="favorite_list_import_target_message">Trovate %1$d stazioni. Importare in Tutti i preferiti o come nuova playlist?</string>
+    <string name="favorite_list_imported_default_name">Playlist importata</string>
+    <string name="notify_playlist_imported">"%1$s" importata (%2$d stazioni)</string>
 </resources>

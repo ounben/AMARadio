@@ -506,4 +506,14 @@
     <string name="track_search_group_free">مجاني / بدون تسجيل دخول</string>
     <string name="track_search_group_open">مفتوحة / قواعد بيانات الفهرس</string>
     <string name="track_search_web">بحث الويب</string>
+    <string name="accessibility_playlist_export">تصدير %1$s</string>
+    <string name="action_replace">استبدال</string>
+    <string name="favorite_list_export">تصدير قائمة التشغيل</string>
+    <string name="favorite_list_import">استيراد قائمة التشغيل</string>
+    <string name="favorite_list_import_copy">استيراد كنسخة</string>
+    <string name="favorite_list_import_exists_message">قائمة التشغيل "%1$s" موجودة بالفعل. هل تريد استبدالها أم استيرادها كنسخة جديدة؟</string>
+    <string name="favorite_list_import_exists_title">قائمة التشغيل موجودة بالفعل</string>
+    <string name="favorite_list_import_target_message">تم العثور على %1$d محطة. هل تريد الاستيراد إلى كل المفضلة أم كقائمة تشغيل جديدة؟</string>
+    <string name="favorite_list_imported_default_name">قائمة تشغيل مستوردة</string>
+    <string name="notify_playlist_imported">تم استيراد "%1$s" (%2$d محطة)</string>
 </resources>

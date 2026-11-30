@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Zadarmo / Bez prihlásenia</string>
     <string name="track_search_group_open">Otvorené / Katalógové databázy</string>
     <string name="track_search_web">Vyhľadávanie na webe</string>
+    <string name="accessibility_playlist_export">Exportovať %1$s</string>
+    <string name="action_replace">Nahradiť</string>
+    <string name="favorite_list_export">Exportovať zoznam skladieb</string>
+    <string name="favorite_list_import">Importovať zoznam skladieb</string>
+    <string name="favorite_list_import_copy">Importovať ako kópiu</string>
+    <string name="favorite_list_import_exists_message">Zoznam skladieb "%1$s" už existuje. Chcete ho nahradiť alebo importovať ako novú kópiu?</string>
+    <string name="favorite_list_import_exists_title">Zoznam skladieb už existuje</string>
+    <string name="favorite_list_import_target_message">Nájdených staníc: %1$d. Importovať do Všetkých obľúbených alebo ako nový zoznam skladieb?</string>
+    <string name="favorite_list_imported_default_name">Importovaný zoznam skladieb</string>
+    <string name="notify_playlist_imported">Importované "%1$s" (staníc: %2$d)</string>
 </resources>

@@ -508,4 +508,14 @@
     <string name="track_search_group_free">Gratis / Geen aanmelding</string>
     <string name="track_search_group_open">Oop / Katalogusdatabasisse</string>
     <string name="track_search_web">Websoektog</string>
+    <string name="accessibility_playlist_export">Voer %1$s uit</string>
+    <string name="action_replace">Vervang</string>
+    <string name="favorite_list_export">Voer snitlys uit</string>
+    <string name="favorite_list_import">Voer snitlys in</string>
+    <string name="favorite_list_import_copy">Voer in as kopie</string>
+    <string name="favorite_list_import_exists_message">Die snitlys "%1$s" bestaan reeds. Wil jy dit vervang of as \'n nuwe kopie invoer?</string>
+    <string name="favorite_list_import_exists_title">Snitlys bestaan reeds</string>
+    <string name="favorite_list_import_target_message">%1$d stasies gevind. Voer in na Alle gunstelinge of as \'n nuwe snitlys?</string>
+    <string name="favorite_list_imported_default_name">Ingevoerde snitlys</string>
+    <string name="notify_playlist_imported">"%1$s" ingevoer (%2$d stasies)</string>
 </resources>

@@ -505,4 +505,14 @@
     <string name="track_search_group_free">Besplatno / Bez prijave</string>
     <string name="track_search_group_open">Otvorene / Katalog baze podataka</string>
     <string name="track_search_web">Web pretraga</string>
+    <string name="accessibility_playlist_export">Izvezi %1$s</string>
+    <string name="action_replace">Zamijeni</string>
+    <string name="favorite_list_export">Izvezi plejlistu</string>
+    <string name="favorite_list_import">Uvezi plejlistu</string>
+    <string name="favorite_list_import_copy">Uvezi kao kopiju</string>
+    <string name="favorite_list_import_exists_message">Plejlista "%1$s" već postoji. Želite li je zamijeniti ili uvesti kao novu kopiju?</string>
+    <string name="favorite_list_import_exists_title">Plejlista već postoji</string>
+    <string name="favorite_list_import_target_message">Pronađeno stanica: %1$d. Uvesti u Sve favorite ili kao novu plejlistu?</string>
+    <string name="favorite_list_imported_default_name">Uvezena plejlista</string>
+    <string name="notify_playlist_imported">Uvezeno "%1$s" (stanica: %2$d)</string>
 </resources>

@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Ilmainen / Ei kirjautumista</string>
     <string name="track_search_group_open">Avoimet / Luettelotietokannat</string>
     <string name="track_search_web">Verkkohaku</string>
+    <string name="accessibility_playlist_export">Vie %1$s</string>
+    <string name="action_replace">Korvaa</string>
+    <string name="favorite_list_export">Vie soittolista</string>
+    <string name="favorite_list_import">Tuo soittolista</string>
+    <string name="favorite_list_import_copy">Tuo kopiona</string>
+    <string name="favorite_list_import_exists_message">Soittolista "%1$s" on jo olemassa. Haluatko korvata sen vai tuoda sen uutena kopiona?</string>
+    <string name="favorite_list_import_exists_title">Soittolista on jo olemassa</string>
+    <string name="favorite_list_import_target_message">Löytyi %1$d asemaa. Tuodaanko Kaikki suosikit -kansioon vai uutena soittolistana?</string>
+    <string name="favorite_list_imported_default_name">Tuotu soittolista</string>
+    <string name="notify_playlist_imported">Tuotiin "%1$s" (%2$d asemaa)</string>
 </resources>

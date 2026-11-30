@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Ücretsiz / Girişsiz</string>
     <string name="track_search_group_open">Açık / Katalog veritabanları</string>
     <string name="track_search_web">Web araması</string>
+    <string name="accessibility_playlist_export">%1$s dışa aktar</string>
+    <string name="action_replace">Değiştir</string>
+    <string name="favorite_list_export">Oynatma listesini dışa aktar</string>
+    <string name="favorite_list_import">Oynatma listesini içe aktar</string>
+    <string name="favorite_list_import_copy">Kopya olarak içe aktar</string>
+    <string name="favorite_list_import_exists_message">"%1$s" oynatma listesi zaten var. Değiştirmek mi yoksa yeni bir kopya olarak içe aktarmak mı istiyorsunuz?</string>
+    <string name="favorite_list_import_exists_title">Oynatma listesi zaten var</string>
+    <string name="favorite_list_import_target_message">%1$d istasyon bulundu. Tüm favorilere mi yoksa yeni bir oynatma listesi olarak mı aktarılsın?</string>
+    <string name="favorite_list_imported_default_name">İçe aktarılan oynatma listesi</string>
+    <string name="notify_playlist_imported">"%1$s" içe aktarıldı (%2$d istasyon)</string>
 </resources>

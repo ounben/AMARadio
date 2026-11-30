@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Бесплатно / Без входа</string>
     <string name="track_search_group_open">Открытые / Каталог баз данных</string>
     <string name="track_search_web">Веб-поиск</string>
+    <string name="accessibility_playlist_export">Экспортировать %1$s</string>
+    <string name="action_replace">Заменить</string>
+    <string name="favorite_list_export">Экспортировать плейлист</string>
+    <string name="favorite_list_import">Импортировать плейлист</string>
+    <string name="favorite_list_import_copy">Импортировать как копию</string>
+    <string name="favorite_list_import_exists_message">Плейлист «%1$s» уже существует. Заменить его или импортировать как новую копию?</string>
+    <string name="favorite_list_import_exists_title">Плейлист уже существует</string>
+    <string name="favorite_list_import_target_message">Найдено станций: %1$d. Импортировать во Все избранное или как новый плейлист?</string>
+    <string name="favorite_list_imported_default_name">Импортированный плейлист</string>
+    <string name="notify_playlist_imported">Импортирован «%1$s» (станций: %2$d)</string>
 </resources>

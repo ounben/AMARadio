@@ -504,4 +504,14 @@
     <string name="track_search_group_free">အခမဲ့ / ဝင်ရောက်ရန်မလို</string>
     <string name="track_search_group_open">ဖွင့်လှစ်ထားသော / ကက်တလောက်ဒေတာဘေ့စ်များ</string>
     <string name="track_search_web">ဝဘ်ရှာဖွေမှု</string>
+    <string name="accessibility_playlist_export">%1$s ကို ထုတ်ယူရန်</string>
+    <string name="action_replace">အစားထိုးရန်</string>
+    <string name="favorite_list_export">ဖွင့်စာရင်း ထုတ်ယူရန်</string>
+    <string name="favorite_list_import">ဖွင့်စာရင်း ထည့်သွင်းရန်</string>
+    <string name="favorite_list_import_copy">မိတ္တူအဖြစ် ထည့်သွင်းရန်</string>
+    <string name="favorite_list_import_exists_message">ဖွင့်စာရင်း "%1$s" ရှိနှင့်ပြီးဖြစ်သည်။ ၎င်းကို အစားထိုးလိုပါသလား သို့မဟုတ် မိတ္တူအသစ်အဖြစ် ထည့်သွင်းလိုပါသလား။</string>
+    <string name="favorite_list_import_exists_title">ဖွင့်စာရင်း ရှိနှင့်ပြီးဖြစ်သည်</string>
+    <string name="favorite_list_import_target_message">ဌာန %1$d ခု တွေ့ရှိသည်။ အကြိုက်ဆုံးအားလုံးထဲသို့ သို့မဟုတ် ဖွင့်စာရင်းအသစ်အဖြစ် ထည့်သွင်းမလား။</string>
+    <string name="favorite_list_imported_default_name">ထည့်သွင်းထားသော ဖွင့်စာရင်း</string>
+    <string name="notify_playlist_imported">"%1$s" ကို ထည့်သွင်းပြီးပါပြီ (ဌာန %2$d ခု)</string>
 </resources>

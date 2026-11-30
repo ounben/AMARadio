@@ -506,4 +506,14 @@
     <string name="track_search_group_free">ਮੁਫ਼ਤ / ਲੌਗਇਨ ਤੋਂ ਬਿਨਾਂ</string>
     <string name="track_search_group_open">ਖੁੱਲ੍ਹੇ / ਕੈਟਾਲਾਗ ਡਾਟਾਬੇਸ</string>
     <string name="track_search_web">ਵੈੱਬ ਖੋਜ</string>
+    <string name="accessibility_playlist_export">%1$s ਨਿਰਯਾਤ ਕਰੋ</string>
+    <string name="action_replace">ਬਦਲੋ</string>
+    <string name="favorite_list_export">ਪਲੇਲਿਸਟ ਨਿਰਯਾਤ ਕਰੋ</string>
+    <string name="favorite_list_import">ਪਲੇਲਿਸਟ ਆਯਾਤ ਕਰੋ</string>
+    <string name="favorite_list_import_copy">ਕਾਪੀ ਵਜੋਂ ਆਯਾਤ ਕਰੋ</string>
+    <string name="favorite_list_import_exists_message">ਪਲੇਲਿਸਟ "%1$s" ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਕੀ ਤੁਸੀਂ ਇਸਨੂੰ ਬਦਲਣਾ ਚਾਹੁੰਦੇ ਹੋ ਜਾਂ ਨਵੀਂ ਕਾਪੀ ਵਜੋਂ ਆਯਾਤ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</string>
+    <string name="favorite_list_import_exists_title">ਪਲੇਲਿਸਟ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ</string>
+    <string name="favorite_list_import_target_message">%1$d ਸਟੇਸ਼ਨ ਮਿਲੇ। ਸਾਰੇ ਮਨਪਸੰਦ ਵਿੱਚ ਜਾਂ ਨਵੀਂ ਪਲੇਲਿਸਟ ਵਜੋਂ ਆਯਾਤ ਕਰਨਾ ਹੈ?</string>
+    <string name="favorite_list_imported_default_name">ਆਯਾਤ ਕੀਤੀ ਪਲੇਲਿਸਟ</string>
+    <string name="notify_playlist_imported">"%1$s" ਆਯਾਤ ਕੀਤੀ ਗਈ (%2$d ਸਟੇਸ਼ਨ)</string>
 </resources>

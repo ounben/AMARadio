@@ -504,4 +504,14 @@
     <string name="track_search_group_free">મફત / લૉગિન વગર</string>
     <string name="track_search_group_open">ખુલ્લા / કેટલોગ ડેટાબેઝ</string>
     <string name="track_search_web">વેબ શોધ</string>
+    <string name="accessibility_playlist_export">%1$s નિકાસ કરો</string>
+    <string name="action_replace">બદલો</string>
+    <string name="favorite_list_export">પ્લેલિસ્ટ નિકાસ કરો</string>
+    <string name="favorite_list_import">પ્લેલિસ્ટ આયાત કરો</string>
+    <string name="favorite_list_import_copy">નકલ તરીકે આયાત કરો</string>
+    <string name="favorite_list_import_exists_message">પ્લેલિસ્ટ "%1$s" પહેલેથી જ અસ્તિત્વમાં છે. શું તમે તેને બદલવા માંગો છો અથવા નવી નકલ તરીકે આયાત કરવા માંગો છો?</string>
+    <string name="favorite_list_import_exists_title">પ્લેલિસ્ટ પહેલેથી જ અસ્તિત્વમાં છે</string>
+    <string name="favorite_list_import_target_message">%1$d સ્ટેશનો મળ્યા. બધા મનપસંદમાં અથવા નવી પ્લેલિસ્ટ તરીકે આયાત કરવું છે?</string>
+    <string name="favorite_list_imported_default_name">આયાત કરેલી પ્લેલિસ્ટ</string>
+    <string name="notify_playlist_imported">"%1$s" આયાત કરી (%2$d સ્ટેશનો)</string>
 </resources>

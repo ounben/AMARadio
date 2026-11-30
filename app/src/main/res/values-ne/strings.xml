@@ -504,4 +504,14 @@
     <string name="track_search_group_free">निःशुल्क / लगइन बिना</string>
     <string name="track_search_group_open">खुला / क्याटलग डाटाबेसहरू</string>
     <string name="track_search_web">वेब खोज</string>
+    <string name="accessibility_playlist_export">%1$s निर्यात गर्नुहोस्</string>
+    <string name="action_replace">बदल्नुहोस्</string>
+    <string name="favorite_list_export">प्लेलिस्ट निर्यात गर्नुहोस्</string>
+    <string name="favorite_list_import">प्लेलिस्ट आयात गर्नुहोस्</string>
+    <string name="favorite_list_import_copy">प्रतिलिपिका रूपमा आयात गर्नुहोस्</string>
+    <string name="favorite_list_import_exists_message">प्लेलिस्ट "%1$s" पहिले नै अवस्थित छ। के तपाईं यसलाई बदल्न वा नयाँ प्रतिलिपिका रूपमा आयात गर्न चाहनुहुन्छ?</string>
+    <string name="favorite_list_import_exists_title">प्लेलिस्ट पहिले नै अवस्थित छ</string>
+    <string name="favorite_list_import_target_message">%1$d स्टेसन फेला परे। सबै मनपर्नेमा वा नयाँ प्लेलिस्टका रूपमा आयात गर्ने?</string>
+    <string name="favorite_list_imported_default_name">आयातित प्लेलिस्ट</string>
+    <string name="notify_playlist_imported">"%1$s" आयात गरियो (%2$d स्टेसन)</string>
 </resources>

@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Bepul / Kirishsiz</string>
     <string name="track_search_group_open">Ochiq / Katalog ma\'lumotlar bazalari</string>
     <string name="track_search_web">Veb-qidiruv</string>
+    <string name="accessibility_playlist_export">%1$s eksport qilish</string>
+    <string name="action_replace">Almashtirish</string>
+    <string name="favorite_list_export">Pleylistni eksport qilish</string>
+    <string name="favorite_list_import">Pleylistni import qilish</string>
+    <string name="favorite_list_import_copy">Nusxa sifatida import qilish</string>
+    <string name="favorite_list_import_exists_message">"%1$s" pleylist allaqachon mavjud. Uni almashtirmoqchimisiz yoki yangi nusxa sifatida import qilmoqchimisiz?</string>
+    <string name="favorite_list_import_exists_title">Pleylist allaqachon mavjud</string>
+    <string name="favorite_list_import_target_message">%1$d ta stansiya topildi. Barcha sevimlilarga yoki yangi pleylist sifatida import qilinsinmi?</string>
+    <string name="favorite_list_imported_default_name">Import qilingan pleylist</string>
+    <string name="notify_playlist_imported">"%1$s" import qilindi (%2$d ta stansiya)</string>
 </resources>

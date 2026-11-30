@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Ókeypis / Engin innskráning</string>
     <string name="track_search_group_open">Opnir / Vörulista gagnagrunnar</string>
     <string name="track_search_web">Vefleit</string>
+    <string name="accessibility_playlist_export">Flytja út %1$s</string>
+    <string name="action_replace">Skipta út</string>
+    <string name="favorite_list_export">Flytja út lagalista</string>
+    <string name="favorite_list_import">Flytja inn lagalista</string>
+    <string name="favorite_list_import_copy">Flytja inn sem afrit</string>
+    <string name="favorite_list_import_exists_message">Lagalistinn „%1$s“ er þegar til. Viltu skipta honum út eða flytja hann inn sem nýtt afrit?</string>
+    <string name="favorite_list_import_exists_title">Lagalisti er þegar til</string>
+    <string name="favorite_list_import_target_message">Fann %1$d stöðvar. Flytja inn í Öll eftirlæti eða sem nýjan lagalista?</string>
+    <string name="favorite_list_imported_default_name">Innfluttur lagalisti</string>
+    <string name="notify_playlist_imported">Flutti inn „%1$s“ (%2$d stöðvar)</string>
 </resources>

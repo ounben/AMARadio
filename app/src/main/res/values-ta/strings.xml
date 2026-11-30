@@ -504,4 +504,14 @@
     <string name="track_search_group_free">இலவசம் / உள்நுழைவு இன்றி</string>
     <string name="track_search_group_open">திறந்த / பட்டியல் தரவுத்தளங்கள்</string>
     <string name="track_search_web">இணையத் தேடல்</string>
+    <string name="accessibility_playlist_export">%1$s ஏற்றுமதி செய்</string>
+    <string name="action_replace">மாற்று</string>
+    <string name="favorite_list_export">பிளேலிஸ்ட்டை ஏற்றுமதி செய்</string>
+    <string name="favorite_list_import">பிளேலிஸ்ட்டை இறக்குமதி செய்</string>
+    <string name="favorite_list_import_copy">நகலாக இறக்குமதி செய்</string>
+    <string name="favorite_list_import_exists_message">"%1$s" பிளேலிஸ்ட் ஏற்கனவே உள்ளது. அதை மாற்ற வேண்டுமா அல்லது புதிய நகலாக இறக்குமதி செய்ய வேண்டுமா?</string>
+    <string name="favorite_list_import_exists_title">பிளேலிஸ்ட் ஏற்கனவே உள்ளது</string>
+    <string name="favorite_list_import_target_message">%1$d நிலையங்கள் கண்டறியப்பட்டன. அனைத்து பிடித்தவைகளிலும் அல்லது புதிய பிளேலிஸ்ட்டாக இறக்குமதி செய்யவா?</string>
+    <string name="favorite_list_imported_default_name">இறக்குமதி செய்யப்பட்ட பிளேலிஸ்ட்</string>
+    <string name="notify_playlist_imported">"%1$s" இறக்குமதி செய்யப்பட்டது (%2$d நிலையங்கள்)</string>
 </resources>

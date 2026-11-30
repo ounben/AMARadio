@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Ingyenes / Bejelentkezés nélkül</string>
     <string name="track_search_group_open">Nyílt / Katalógus-adatbázisok</string>
     <string name="track_search_web">Webes keresés</string>
+    <string name="accessibility_playlist_export">%1$s exportálása</string>
+    <string name="action_replace">Csere</string>
+    <string name="favorite_list_export">Lejátszási lista exportálása</string>
+    <string name="favorite_list_import">Lejátszási lista importálása</string>
+    <string name="favorite_list_import_copy">Importálás másolatként</string>
+    <string name="favorite_list_import_exists_message">A(z) "%1$s" lejátszási lista már létezik. Le szeretné cserélni, vagy új másolatként importálja?</string>
+    <string name="favorite_list_import_exists_title">A lejátszási lista már létezik</string>
+    <string name="favorite_list_import_target_message">%1$d állomás található. Importálja az Összes kedvenc közé vagy új lejátszási listaként?</string>
+    <string name="favorite_list_imported_default_name">Importált lejátszási lista</string>
+    <string name="notify_playlist_imported">"%1$s" importálva (%2$d állomás)</string>
 </resources>

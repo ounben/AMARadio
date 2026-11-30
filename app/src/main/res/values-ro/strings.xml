@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Gratuit / Fără autentificare</string>
     <string name="track_search_group_open">Deschise / Baze de date catalog</string>
     <string name="track_search_web">Căutare web</string>
+    <string name="accessibility_playlist_export">Exportă %1$s</string>
+    <string name="action_replace">Înlocuiește</string>
+    <string name="favorite_list_export">Exportă playlistul</string>
+    <string name="favorite_list_import">Importă playlistul</string>
+    <string name="favorite_list_import_copy">Importă ca o copie</string>
+    <string name="favorite_list_import_exists_message">Playlistul "%1$s" există deja. Vrei să îl înlocuiești sau să îl imporți ca pe o copie nouă?</string>
+    <string name="favorite_list_import_exists_title">Playlistul există deja</string>
+    <string name="favorite_list_import_target_message">S-au găsit %1$d posturi. Importi în Toate favoritele sau ca un playlist nou?</string>
+    <string name="favorite_list_imported_default_name">Playlist importat</string>
+    <string name="notify_playlist_imported">S-a importat "%1$s" (%2$d posturi)</string>
 </resources>

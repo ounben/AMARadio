@@ -506,4 +506,14 @@
     <string name="track_search_group_free">Δωρεάν / Χωρίς σύνδεση</string>
     <string name="track_search_group_open">Ανοιχτές / Βάσεις δεδομένων καταλόγου</string>
     <string name="track_search_web">Αναζήτηση στο web</string>
+    <string name="accessibility_playlist_export">Εξαγωγή %1$s</string>
+    <string name="action_replace">Αντικατάσταση</string>
+    <string name="favorite_list_export">Εξαγωγή λίστας αναπαραγωγής</string>
+    <string name="favorite_list_import">Εισαγωγή λίστας αναπαραγωγής</string>
+    <string name="favorite_list_import_copy">Εισαγωγή ως αντίγραφο</string>
+    <string name="favorite_list_import_exists_message">Η λίστα αναπαραγωγής "%1$s" υπάρχει ήδη. Θέλετε να αντικατασταθεί ή να εισαχθεί ως νέο αντίγραφο;</string>
+    <string name="favorite_list_import_exists_title">Η λίστα αναπαραγωγής υπάρχει ήδη</string>
+    <string name="favorite_list_import_target_message">Βρέθηκαν %1$d σταθμοί. Εισαγωγή σε Όλα τα αγαπημένα ή ως νέα λίστα αναπαραγωγής;</string>
+    <string name="favorite_list_imported_default_name">Εισαγόμενη λίστα αναπαραγωγής</string>
+    <string name="notify_playlist_imported">Εισήχθη το "%1$s" (%2$d σταθμοί)</string>
 </resources>

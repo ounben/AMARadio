@@ -506,4 +506,14 @@
     <string name="track_search_group_free">פֿרײַ / אָן לאָגין</string>
     <string name="track_search_group_open">אָפֿענע / קאַטאַלאָג דאַטאַבאַסעס</string>
     <string name="track_search_web">וועב-זוכן</string>
+    <string name="accessibility_playlist_export">עקספּאָרטירן %1$s</string>
+    <string name="action_replace">פֿאַרבײַטן</string>
+    <string name="favorite_list_export">עקספּאָרטירן פּלייליסט</string>
+    <string name="favorite_list_import">אימפּאָרטירן פּלייליסט</string>
+    <string name="favorite_list_import_copy">אימפּאָרטירן ווי אַ קאָפּיע</string>
+    <string name="favorite_list_import_exists_message">די פּלייליסט "%1$s" עקסיסטירט שוין. צי ווילט איר זי פֿאַרבײַטן אָדער אימפּאָרטירן ווי אַ נײַע קאָפּיע?</string>
+    <string name="favorite_list_import_exists_title">פּלייליסט עקסיסטירט שוין</string>
+    <string name="favorite_list_import_target_message">%1$d סטאַנציעס געפֿונען. אימפּאָרטירן אין אַלע פֿאַוואָריטן אָדער ווי אַ נײַע פּלייליסט?</string>
+    <string name="favorite_list_imported_default_name">אימפּאָרטירטע פּלייליסט</string>
+    <string name="notify_playlist_imported">"%1$s" אימפּאָרטירט (%2$d סטאַנציעס)</string>
 </resources>

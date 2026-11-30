@@ -504,4 +504,14 @@
     <string name="track_search_group_free">חינם / ללא התחברות</string>
     <string name="track_search_group_open">פתוחים / מסדי נתונים קטלוגיים</string>
     <string name="track_search_web">חיפוש ברשת</string>
+    <string name="accessibility_playlist_export">ייצא את %1$s</string>
+    <string name="action_replace">החלף</string>
+    <string name="favorite_list_export">ייצא רשימת השמעה</string>
+    <string name="favorite_list_import">ייבא רשימת השמעה</string>
+    <string name="favorite_list_import_copy">ייבא כעותק</string>
+    <string name="favorite_list_import_exists_message">רשימת ההשמעה "%1$s" כבר קיימת. האם ברצונך להחליף אותה או לייבא אותה כעותק חדש?</string>
+    <string name="favorite_list_import_exists_title">רשימת השמעה כבר קיימת</string>
+    <string name="favorite_list_import_target_message">נמצאו %1$d תחנות. לייבא לכל המועדפים או כרשימת השמעה חדשה?</string>
+    <string name="favorite_list_imported_default_name">רשימת השמעה מיובאת</string>
+    <string name="notify_playlist_imported">"%1$s" יובאה (%2$d תחנות)</string>
 </resources>

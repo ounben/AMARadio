@@ -505,4 +505,14 @@
     <string name="track_search_group_free">Безплатно / Без вход</string>
     <string name="track_search_group_open">Отворени / Каталожни бази данни</string>
     <string name="track_search_web">Уеб търсене</string>
+    <string name="accessibility_playlist_export">Експортиране на %1$s</string>
+    <string name="action_replace">Замяна</string>
+    <string name="favorite_list_export">Експортиране на плейлист</string>
+    <string name="favorite_list_import">Импортиране на плейлист</string>
+    <string name="favorite_list_import_copy">Импортиране като копие</string>
+    <string name="favorite_list_import_exists_message">Плейлистът "%1$s" вече съществува. Искате ли да го замените или да го импортирате като ново копие?</string>
+    <string name="favorite_list_import_exists_title">Плейлистът вече съществува</string>
+    <string name="favorite_list_import_target_message">Открити са %1$d станции. Импортиране във Всички любими или като нов плейлист?</string>
+    <string name="favorite_list_imported_default_name">Импортиран плейлист</string>
+    <string name="notify_playlist_imported">Импортиран "%1$s" (%2$d станции)</string>
 </resources>

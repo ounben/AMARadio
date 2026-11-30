@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Besplatno / Bez prijave</string>
     <string name="track_search_group_open">Otvorene / Kataloške baze podataka</string>
     <string name="track_search_web">Web pretraživanje</string>
+    <string name="accessibility_playlist_export">Izvezi %1$s</string>
+    <string name="action_replace">Zamijeni</string>
+    <string name="favorite_list_export">Izvezi popis za reprodukciju</string>
+    <string name="favorite_list_import">Uvezi popis za reprodukciju</string>
+    <string name="favorite_list_import_copy">Uvezi kao kopiju</string>
+    <string name="favorite_list_import_exists_message">Popis za reprodukciju "%1$s" već postoji. Želite li ga zamijeniti ili uvesti kao novu kopiju?</string>
+    <string name="favorite_list_import_exists_title">Popis za reprodukciju već postoji</string>
+    <string name="favorite_list_import_target_message">Pronađeno postaja: %1$d. Uvesti u Sve favorite ili kao novi popis za reprodukciju?</string>
+    <string name="favorite_list_imported_default_name">Uvezeni popis za reprodukciju</string>
+    <string name="notify_playlist_imported">Uvezeno "%1$s" (postaja: %2$d)</string>
 </resources>

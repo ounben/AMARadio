@@ -504,4 +504,14 @@
     <string name="track_search_group_free">ಉಚಿತ / ಲಾಗಿನ್ ಇಲ್ಲದೆ</string>
     <string name="track_search_group_open">ತೆರೆದ / ಕ್ಯಾಟಲಾಗ್ ಡೇಟಾಬೇಸ್‌ಗಳು</string>
     <string name="track_search_web">ವೆಬ್ ಹುಡುಕಾಟ</string>
+    <string name="accessibility_playlist_export">%1$s ರಫ್ತು ಮಾಡಿ</string>
+    <string name="action_replace">ಬದಲಾಯಿಸಿ</string>
+    <string name="favorite_list_export">ಪ್ಲೇಪಟ್ಟಿ ರಫ್ತು ಮಾಡಿ</string>
+    <string name="favorite_list_import">ಪ್ಲೇಪಟ್ಟಿ ಆಮದು ಮಾಡಿ</string>
+    <string name="favorite_list_import_copy">ಪ್ರತಿಯಾಗಿ ಆಮದು ಮಾಡಿ</string>
+    <string name="favorite_list_import_exists_message">"%1$s" ಪ್ಲೇಪಟ್ಟಿ ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ. ಅದನ್ನು ಬದಲಾಯಿಸಲು ಅಥವಾ ಹೊಸ ಪ್ರತಿಯಾಗಿ ಆಮದು ಮಾಡಲು ಬಯಸುವಿರಾ?</string>
+    <string name="favorite_list_import_exists_title">ಪ್ಲೇಪಟ್ಟಿ ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ</string>
+    <string name="favorite_list_import_target_message">%1$d ನಿಲ್ದಾಣಗಳು ಕಂಡುಬಂದಿವೆ. ಎಲ್ಲಾ ಮೆಚ್ಚಿನವುಗಳಿಗೆ ಅಥವಾ ಹೊಸ ಪ್ಲೇಪಟ್ಟಿಯಾಗಿ ಆಮದು ಮಾಡಬೇಕೇ?</string>
+    <string name="favorite_list_imported_default_name">ಆಮದು ಮಾಡಿದ ಪ್ಲೇಪಟ್ಟಿ</string>
+    <string name="notify_playlist_imported">"%1$s" ಆಮದು ಮಾಡಲಾಗಿದೆ (%2$d ನಿಲ್ದಾಣಗಳು)</string>
 </resources>

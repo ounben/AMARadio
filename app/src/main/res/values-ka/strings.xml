@@ -504,4 +504,14 @@
     <string name="track_search_group_free">უფასო / შესვლის გარეშე</string>
     <string name="track_search_group_open">ღია / კატალოგის მონაცემთა ბაზები</string>
     <string name="track_search_web">ვებძიება</string>
+    <string name="accessibility_playlist_export">%1$s-ის ექსპორტი</string>
+    <string name="action_replace">ჩანაცვლება</string>
+    <string name="favorite_list_export">დასაკრავი სიის ექსპორტი</string>
+    <string name="favorite_list_import">დასაკრავი სიის იმპორტი</string>
+    <string name="favorite_list_import_copy">იმპორტი ასლის სახით</string>
+    <string name="favorite_list_import_exists_message">დასაკრავი სია "%1$s" უკვე არსებობს. გსურთ მისი ჩანაცვლება ან ახალ ასლად იმპორტი?</string>
+    <string name="favorite_list_import_exists_title">დასაკრავი სია უკვე არსებობს</string>
+    <string name="favorite_list_import_target_message">ნაპოვნია %1$d სადგური. დაიმპორტდეს ყველა რჩეულში თუ ახალ დასაკრავ სიაში?</string>
+    <string name="favorite_list_imported_default_name">იმპორტირებული დასაკრავი სია</string>
+    <string name="notify_playlist_imported">იმპორტირდა "%1$s" (%2$d სადგური)</string>
 </resources>

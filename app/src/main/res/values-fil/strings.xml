@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Libre / Walang login</string>
     <string name="track_search_group_open">Buksan / Catalog database</string>
     <string name="track_search_web">Paghahanap sa web</string>
+    <string name="accessibility_playlist_export">I-export ang %1$s</string>
+    <string name="action_replace">Palitan</string>
+    <string name="favorite_list_export">I-export ang playlist</string>
+    <string name="favorite_list_import">I-import ang playlist</string>
+    <string name="favorite_list_import_copy">I-import bilang kopya</string>
+    <string name="favorite_list_import_exists_message">Mayroon nang playlist na "%1$s". Gusto mo ba itong palitan o i-import bilang bagong kopya?</string>
+    <string name="favorite_list_import_exists_title">Mayroon nang playlist</string>
+    <string name="favorite_list_import_target_message">Nakakita ng %1$d istasyon. I-import sa Lahat ng paborito o bilang bagong playlist?</string>
+    <string name="favorite_list_imported_default_name">Na-import na playlist</string>
+    <string name="notify_playlist_imported">Na-import ang "%1$s" (%2$d istasyon)</string>
 </resources>

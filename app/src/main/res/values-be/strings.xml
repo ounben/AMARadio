@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Бясплатна / Без уваходу</string>
     <string name="track_search_group_open">Адкрытыя / Каталог баз даных</string>
     <string name="track_search_web">Вэб-пошук</string>
+    <string name="accessibility_playlist_export">Экспартаваць %1$s</string>
+    <string name="action_replace">Замяніць</string>
+    <string name="favorite_list_export">Экспартаваць плэйліст</string>
+    <string name="favorite_list_import">Імпартаваць плэйліст</string>
+    <string name="favorite_list_import_copy">Імпартаваць як копію</string>
+    <string name="favorite_list_import_exists_message">Плэйліст "%1$s" ужо існуе. Замяніць яго ці імпартаваць як новую копію?</string>
+    <string name="favorite_list_import_exists_title">Плэйліст ужо існуе</string>
+    <string name="favorite_list_import_target_message">Знойдзена станцый: %1$d. Імпартаваць ва ўсе абраныя або як новы плэйліст?</string>
+    <string name="favorite_list_imported_default_name">Імпартаваны плэйліст</string>
+    <string name="notify_playlist_imported">Імпартавана "%1$s" (станцый: %2$d)</string>
 </resources>

@@ -506,4 +506,14 @@
     <string name="track_search_group_free">Kyauta / Babu shiga</string>
     <string name="track_search_group_open">Buɗaɗɗu / Bayanan kundin bayanai</string>
     <string name="track_search_web">Binciken yanar gizo</string>
+    <string name="accessibility_playlist_export">Fitar da %1$s</string>
+    <string name="action_replace">Sauya</string>
+    <string name="favorite_list_export">Fitar da jerin waƙoƙi</string>
+    <string name="favorite_list_import">Shigo da jerin waƙoƙi</string>
+    <string name="favorite_list_import_copy">Shigo da shi a matsayin kwafi</string>
+    <string name="favorite_list_import_exists_message">Jerin waƙoƙi "%1$s" ya riga ya wanzu. Kuna son maye gurbinsa ko shigo da shi a matsayin sabon kwafi?</string>
+    <string name="favorite_list_import_exists_title">Jerin waƙoƙi ya riga ya wanzu</string>
+    <string name="favorite_list_import_target_message">An sami tashoshi %1$d. Shigo da su cikin Duk waɗanda aka fi so ko a matsayin sabon jerin waƙoƙi?</string>
+    <string name="favorite_list_imported_default_name">Jerin waƙoƙi da aka shigo da shi</string>
+    <string name="notify_playlist_imported">An shigo da "%1$s" (tashoshi %2$d)</string>
 </resources>

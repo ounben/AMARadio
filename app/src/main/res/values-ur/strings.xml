@@ -504,4 +504,14 @@
     <string name="track_search_group_free">مفت / لاگ ان کے بغیر</string>
     <string name="track_search_group_open">کھلے / کیٹلاگ ڈیٹا بیسز</string>
     <string name="track_search_web">ویب تلاش</string>
+    <string name="accessibility_playlist_export">%1$s برآمد کریں</string>
+    <string name="action_replace">تبدیل کریں</string>
+    <string name="favorite_list_export">پلے لسٹ برآمد کریں</string>
+    <string name="favorite_list_import">پلے لسٹ درآمد کریں</string>
+    <string name="favorite_list_import_copy">کاپی کے طور پر درآمد کریں</string>
+    <string name="favorite_list_import_exists_message">پلے لسٹ "%1$s" پہلے سے موجود ہے۔ کیا آپ اسے تبدیل کرنا چاہتے ہیں یا نئی کاپی کے طور پر درآمد کرنا چاہتے ہیں؟</string>
+    <string name="favorite_list_import_exists_title">پلے لسٹ پہلے سے موجود ہے</string>
+    <string name="favorite_list_import_target_message">%1$d اسٹیشن ملے۔ تمام پسندیدہ میں یا نئی پلے لسٹ کے طور پر درآمد کریں؟</string>
+    <string name="favorite_list_imported_default_name">درآمد شدہ پلے لسٹ</string>
+    <string name="notify_playlist_imported">"%1$s" درآمد ہو گئی (%2$d اسٹیشن)</string>
 </resources>

@@ -504,4 +504,14 @@
     <string name="track_search_group_free">Gratuíto / Sen inicio de sesión</string>
     <string name="track_search_group_open">Abertas / Bases de datos de catálogo</string>
     <string name="track_search_web">Busca web</string>
+    <string name="accessibility_playlist_export">Exportar %1$s</string>
+    <string name="action_replace">Substituír</string>
+    <string name="favorite_list_export">Exportar lista de reprodución</string>
+    <string name="favorite_list_import">Importar lista de reprodución</string>
+    <string name="favorite_list_import_copy">Importar como copia</string>
+    <string name="favorite_list_import_exists_message">A lista de reprodución "%1$s" xa existe. Queres substituíla ou importala como unha copia nova?</string>
+    <string name="favorite_list_import_exists_title">A lista de reprodución xa existe</string>
+    <string name="favorite_list_import_target_message">Atopáronse %1$d emisoras. Importar a Todos os favoritos ou como unha nova lista de reprodución?</string>
+    <string name="favorite_list_imported_default_name">Lista de reprodución importada</string>
+    <string name="notify_playlist_imported">Importouse "%1$s" (%2$d emisoras)</string>
 </resources>
