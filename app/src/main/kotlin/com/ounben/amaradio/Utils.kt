@@ -120,6 +120,7 @@ object Utils {
 
     @JvmStatic
     fun getCountryCode(context: Context): String {
+        // 0. Manual country preference lookup
         try {
             val sharedPref = PreferenceManager.getDefaultSharedPreferences(context)
             val manualCountry = sharedPref.getString("settings_manual_country_code", "SYSTEM")
@@ -130,41 +131,7 @@ object Utils {
             Log.w(TAG, "Manual country preference lookup skipped", t)
         }
 
-        // 1. App Locale
-        val defaultLocale = java.util.Locale.getDefault()
-        try {
-            val defaultCountry = defaultLocale.country.trim().uppercase(java.util.Locale.ROOT)
-            if (defaultCountry.length == 2 && defaultCountry[0] in 'A'..'Z' && defaultCountry[1] in 'A'..'Z') {
-                return defaultCountry
-            }
-        } catch (t: Throwable) {
-            Log.w(TAG, "Default locale country lookup skipped", t)
-        }
-
-        // 2. System LocaleList
-        try {
-            val systemLocales = Resources.getSystem().configuration.locales
-            for (i in 0 until systemLocales.size()) {
-                val country = systemLocales.get(i).country.trim().uppercase(java.util.Locale.ROOT)
-                if (country.length == 2 && country[0] in 'A'..'Z' && country[1] in 'A'..'Z') {
-                    return country
-                }
-            }
-        } catch (t: Throwable) {
-            Log.w(TAG, "System locales country lookup skipped", t)
-        }
-
-        // 3. System TimeZone (Xiaomi MIUI / HyperOS)
-        try {
-            val tzRegion = android.icu.util.TimeZone.getRegion(java.util.TimeZone.getDefault().id)?.trim()?.uppercase(java.util.Locale.ROOT)
-            if (!tzRegion.isNullOrBlank() && tzRegion.length == 2 && tzRegion != "ZZ" && tzRegion[0] in 'A'..'Z' && tzRegion[1] in 'A'..'Z') {
-                return tzRegion
-            }
-        } catch (t: Throwable) {
-            Log.w(TAG, "TimeZone region lookup skipped", t)
-        }
-
-        // 4. SIM Card & Cellular Network (TelephonyManager)
+        // 1. SIM Card & Cellular Network (TelephonyManager) - Physical location indicator
         try {
             val tm = context.getSystemService(Context.TELEPHONY_SERVICE) as? android.telephony.TelephonyManager
             val simCountry = tm?.simCountryIso?.trim()?.uppercase(java.util.Locale.ROOT)
@@ -177,6 +144,40 @@ object Utils {
             }
         } catch (t: Throwable) {
             Log.w(TAG, "TelephonyManager country lookup skipped", t)
+        }
+
+        // 2. System TimeZone (Xiaomi MIUI / HyperOS / standard Android)
+        try {
+            val tzRegion = android.icu.util.TimeZone.getRegion(java.util.TimeZone.getDefault().id)?.trim()?.uppercase(java.util.Locale.ROOT)
+            if (!tzRegion.isNullOrBlank() && tzRegion.length == 2 && tzRegion != "ZZ" && tzRegion[0] in 'A'..'Z' && tzRegion[1] in 'A'..'Z') {
+                return tzRegion
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "TimeZone region lookup skipped", t)
+        }
+
+        // 3. System Locales from Android framework (ignores app-level language override!)
+        try {
+            val systemLocales = Resources.getSystem().configuration.locales
+            for (i in 0 until systemLocales.size()) {
+                val country = systemLocales.get(i).country.trim().uppercase(java.util.Locale.ROOT)
+                if (country.length == 2 && country[0] in 'A'..'Z' && country[1] in 'A'..'Z') {
+                    return country
+                }
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "System locales country lookup skipped", t)
+        }
+
+        // 4. App Locale (Fallback only if no system locale, telephony or timezone had a country tag)
+        val defaultLocale = java.util.Locale.getDefault()
+        try {
+            val defaultCountry = defaultLocale.country.trim().uppercase(java.util.Locale.ROOT)
+            if (defaultCountry.length == 2 && defaultCountry[0] in 'A'..'Z' && defaultCountry[1] in 'A'..'Z') {
+                return defaultCountry
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "Default locale country lookup skipped", t)
         }
 
         // 5. Emergency Language Fallback
