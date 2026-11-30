@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">د پلې لېست نوم بدلول</string>
     <string name="action_reset">بیا تنظیمول</string>
     <string name="action_station_gain">د سټېشن غږ</string>
-    <string name="cover_art_disabled_hint">د البوم پوښ لټون بند دی. د MusicBrainz یا iTunes له لارې د فعالولو لپاره دلته ټایپ کړئ.</string>
+    <string name="cover_art_disabled_hint">د البوم پوښ لټون بند دی. د MusicBrainz یا Apple Music له لارې د فعالولو لپاره دلته ټایپ کړئ.</string>
     <string name="cover_art_enable_label">د البوم پوښ لټون فعالول</string>
-    <string name="cover_art_privacy_notice">محرمیت: کله چې فعال وي، د اوسنۍ سندرې میټاډاټا (هنرمند، سرلیک، البوم) د پوښ انځور راوړلو لپاره ټاکل شوي بهرني خدمت (MusicBrainz / iTunes) ته لېږل کېږي. کله چې بند وي، هېڅ معلومات نه لېږل کېږي.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + بدیل iTunes</string>
-    <string name="cover_art_provider_itunes">د iTunes لټون</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (خلاص معلومات)</string>
+    <string name="cover_art_privacy_notice">محرمیت: کله چې فعال وي، د اوسنۍ سندرې میټاډاټا (هنرمند، سرلیک، البوم) د پوښ انځور راوړلو لپاره ټاکل شوي بهرني خدمت (MusicBrainz / Apple Music) ته لېږل کېږي. کله چې بند وي، هېڅ معلومات نه لېږل کېږي.</string>
     <string name="cover_art_provider_off">بند (یوازې د سټېشن لوګو)</string>
     <string name="eq_active_on_playback">ترتیبات به د غږولو له پیل سره پلي شي</string>
     <string name="eq_enable">ایکولایزر فعالول</string>

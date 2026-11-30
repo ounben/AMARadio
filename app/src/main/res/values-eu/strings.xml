@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Aldatu erreprodukzio-zerrendaren izena</string>
     <string name="action_reset">Berrezarri</string>
     <string name="action_station_gain">Irratiaren bolumena</string>
-    <string name="cover_art_disabled_hint">Albumaren azalen bilaketa desaktibatuta dago. Sakatu hemen MusicBrainz edo iTunes bidez gaitzeko.</string>
+    <string name="cover_art_disabled_hint">Albumaren azalen bilaketa desaktibatuta dago. Sakatu hemen MusicBrainz edo Apple Music bidez gaitzeko.</string>
     <string name="cover_art_enable_label">Gaitu albumaren azalen bilaketa</string>
-    <string name="cover_art_privacy_notice">Pribatutasuna: gaituta dagoenean, uneko abestiaren metadatuak (artista, izenburua, albuma) hautatutako kanpoko zerbitzura bidaltzen dira (MusicBrainz / iTunes) azaleko irudia lortzeko. Desaktibatuta dagoenean, ez da metadaturik bidaltzen.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes ordezkoa</string>
-    <string name="cover_art_provider_itunes">iTunes bilaketa</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (datu irekiak)</string>
+    <string name="cover_art_privacy_notice">Pribatutasuna: gaituta dagoenean, uneko abestiaren metadatuak (artista, izenburua, albuma) hautatutako kanpoko zerbitzura bidaltzen dira (MusicBrainz / Apple Music) azaleko irudia lortzeko. Desaktibatuta dagoenean, ez da metadaturik bidaltzen.</string>
     <string name="cover_art_provider_off">Desaktibatuta (irratiaren logotipoa soilik)</string>
     <string name="eq_active_on_playback">Ezarpenak erreprodukzioa hasten denean aplikatuko dira</string>
     <string name="eq_enable">Gaitu ekualizadorea</string>

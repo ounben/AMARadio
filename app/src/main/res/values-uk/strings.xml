@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Перейменувати плейлист</string>
     <string name="action_reset">Скинути</string>
     <string name="action_station_gain">Гучність станції</string>
-    <string name="cover_art_disabled_hint">Пошук обкладинок альбомів вимкнено. Торкніться тут, щоб увімкнути його через MusicBrainz або iTunes.</string>
+    <string name="cover_art_disabled_hint">Пошук обкладинок альбомів вимкнено. Торкніться тут, щоб увімкнути його через MusicBrainz або Apple Music.</string>
     <string name="cover_art_enable_label">Увімкнути пошук обкладинок альбомів</string>
-    <string name="cover_art_privacy_notice">Конфіденційність: коли ввімкнено, метадані поточної композиції (виконавець, назва, альбом) надсилаються до вибраного зовнішнього сервісу (MusicBrainz / iTunes) для завантаження обкладинки. Коли вимкнено, дані не надсилаються.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + резервний iTunes</string>
-    <string name="cover_art_provider_itunes">Пошук iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (відкриті дані)</string>
+    <string name="cover_art_privacy_notice">Конфіденційність: коли ввімкнено, метадані поточної композиції (виконавець, назва, альбом) надсилаються до вибраного зовнішнього сервісу (MusicBrainz / Apple Music) для завантаження обкладинки. Коли вимкнено, дані не надсилаються.</string>
     <string name="cover_art_provider_off">Вимк. (лише логотип станції)</string>
     <string name="eq_active_on_playback">Налаштування застосуються після початку відтворення</string>
     <string name="eq_enable">Увімкнути еквалайзер</string>

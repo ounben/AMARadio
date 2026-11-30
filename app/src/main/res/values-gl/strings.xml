@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Cambiar o nome da lista de reprodución</string>
     <string name="action_reset">Restablecer</string>
     <string name="action_station_gain">Volume da emisora</string>
-    <string name="cover_art_disabled_hint">A busca de carátulas de álbum está desactivada. Toca aquí para activala usando MusicBrainz ou iTunes.</string>
+    <string name="cover_art_disabled_hint">A busca de carátulas de álbum está desactivada. Toca aquí para activala usando MusicBrainz ou Apple Music.</string>
     <string name="cover_art_enable_label">Activar busca de carátulas de álbum</string>
-    <string name="cover_art_privacy_notice">Privacidade: cando está activada, os metadatos da canción actual (artista, título, álbum) envíanse ao servizo externo seleccionado (MusicBrainz / iTunes) para obter a portada. Cando está desactivada, non se envían metadatos.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + alternativa iTunes</string>
-    <string name="cover_art_provider_itunes">Busca en iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (datos abertos)</string>
+    <string name="cover_art_privacy_notice">Privacidade: cando está activada, os metadatos da canción actual (artista, título, álbum) envíanse ao servizo externo seleccionado (MusicBrainz / Apple Music) para obter a portada. Cando está desactivada, non se envían metadatos.</string>
     <string name="cover_art_provider_off">Desactivado (só logotipo da emisora)</string>
     <string name="eq_active_on_playback">A configuración aplicarase cando comece a reprodución</string>
     <string name="eq_enable">Activar ecualizador</string>

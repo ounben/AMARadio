@@ -470,12 +470,9 @@
     <string name="favorite_list_rename">Преименуване на плейлиста</string>
     <string name="action_reset">Нулиране</string>
     <string name="action_station_gain">Сила на звука на станцията</string>
-    <string name="cover_art_disabled_hint">Търсенето на обложки на албуми е изключено. Докоснете тук, за да го активирате чрез MusicBrainz или iTunes.</string>
+    <string name="cover_art_disabled_hint">Търсенето на обложки на албуми е изключено. Докоснете тук, за да го активирате чрез MusicBrainz или Apple Music.</string>
     <string name="cover_art_enable_label">Активиране на търсенето на обложки</string>
-    <string name="cover_art_privacy_notice">Поверителност: Когато е активирано, метаданните на текущата песен (изпълнител, заглавие, албум) се изпращат до избраната външна услуга (MusicBrainz / iTunes) за извличане на обложката. Когато е изключено, не се изпращат метаданни.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + резервен iTunes</string>
-    <string name="cover_art_provider_itunes">Търсене в iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (отворени данни)</string>
+    <string name="cover_art_privacy_notice">Поверителност: Когато е активирано, метаданните на текущата песен (изпълнител, заглавие, албум) се изпращат до избраната външна услуга (MusicBrainz / Apple Music) за извличане на обложката. Когато е изключено, не се изпращат метаданни.</string>
     <string name="cover_art_provider_off">Изключено (само лого на станцията)</string>
     <string name="eq_active_on_playback">Настройките ще се приложат при стартиране на възпроизвеждането</string>
     <string name="eq_enable">Активиране на еквалайзера</string>

@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Переименовать плейлист</string>
     <string name="action_reset">Сбросить</string>
     <string name="action_station_gain">Громкость станции</string>
-    <string name="cover_art_disabled_hint">Поиск обложек альбомов отключён. Нажмите здесь, чтобы включить его через MusicBrainz или iTunes.</string>
+    <string name="cover_art_disabled_hint">Поиск обложек альбомов отключён. Нажмите здесь, чтобы включить его через MusicBrainz или Apple Music.</string>
     <string name="cover_art_enable_label">Включить поиск обложек альбомов</string>
-    <string name="cover_art_privacy_notice">Конфиденциальность: если включено, метаданные текущей композиции (исполнитель, название, альбом) отправляются в выбранный внешний сервис (MusicBrainz / iTunes) для загрузки обложки. Если выключено, данные не отправляются.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + резервный iTunes</string>
-    <string name="cover_art_provider_itunes">Поиск iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (открытые данные)</string>
+    <string name="cover_art_privacy_notice">Конфиденциальность: если включено, метаданные текущей композиции (исполнитель, название, альбом) отправляются в выбранный внешний сервис (MusicBrainz / Apple Music) для загрузки обложки. Если выключено, данные не отправляются.</string>
     <string name="cover_art_provider_off">Выкл. (только логотип станции)</string>
     <string name="eq_active_on_playback">Настройки применятся после начала воспроизведения</string>
     <string name="eq_enable">Включить эквалайзер</string>

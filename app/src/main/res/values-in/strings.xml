@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Ganti nama daftar putar</string>
     <string name="action_reset">Reset</string>
     <string name="action_station_gain">Volume stasiun</string>
-    <string name="cover_art_disabled_hint">Pencarian sampul album dimatikan. Ketuk di sini untuk mengaktifkannya menggunakan MusicBrainz atau iTunes.</string>
+    <string name="cover_art_disabled_hint">Pencarian sampul album dimatikan. Ketuk di sini untuk mengaktifkannya menggunakan MusicBrainz atau Apple Music.</string>
     <string name="cover_art_enable_label">Aktifkan pencarian sampul album</string>
-    <string name="cover_art_privacy_notice">Privasi: Jika diaktifkan, metadata lagu saat ini (artis, judul, album) dikirim ke layanan eksternal yang dipilih (MusicBrainz / iTunes) untuk mengambil sampul. Jika dimatikan, tidak ada metadata lagu yang dikirim.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + cadangan iTunes</string>
-    <string name="cover_art_provider_itunes">Pencarian iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (data terbuka)</string>
+    <string name="cover_art_privacy_notice">Privasi: Jika diaktifkan, metadata lagu saat ini (artis, judul, album) dikirim ke layanan eksternal yang dipilih (MusicBrainz / Apple Music) untuk mengambil sampul. Jika dimatikan, tidak ada metadata lagu yang dikirim.</string>
     <string name="cover_art_provider_off">Mati (hanya logo stasiun)</string>
     <string name="eq_active_on_playback">Pengaturan akan diterapkan saat pemutaran dimulai</string>
     <string name="eq_enable">Aktifkan equalizer</string>

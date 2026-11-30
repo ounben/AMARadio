@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Lejátszási lista átnevezése</string>
     <string name="action_reset">Visszaállítás</string>
     <string name="action_station_gain">Állomás hangereje</string>
-    <string name="cover_art_disabled_hint">Az albumborítók keresése ki van kapcsolva. Koppintson ide a MusicBrainz vagy iTunes használatával történő engedélyezéshez.</string>
+    <string name="cover_art_disabled_hint">Az albumborítók keresése ki van kapcsolva. Koppintson ide a MusicBrainz vagy Apple Music használatával történő engedélyezéshez.</string>
     <string name="cover_art_enable_label">Albumborító-keresés engedélyezése</string>
-    <string name="cover_art_privacy_notice">Adatvédelem: Ha engedélyezve van, az aktuális dal metaadatait (előadó, cím, album) a rendszer elküldi a kiválasztott külső szolgáltatásnak (MusicBrainz / iTunes) a borítókép letöltéséhez. Kikapcsolva nem küld metaadatokat.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes tartalék</string>
-    <string name="cover_art_provider_itunes">iTunes keresés</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (nyílt adatok)</string>
+    <string name="cover_art_privacy_notice">Adatvédelem: Ha engedélyezve van, az aktuális dal metaadatait (előadó, cím, album) a rendszer elküldi a kiválasztott külső szolgáltatásnak (MusicBrainz / Apple Music) a borítókép letöltéséhez. Kikapcsolva nem küld metaadatokat.</string>
     <string name="cover_art_provider_off">Ki (csak állomáslogó)</string>
     <string name="eq_active_on_playback">A beállítások a lejátszás indításakor lépnek életbe</string>
     <string name="eq_enable">Hangszínszabályzó engedélyezése</string>

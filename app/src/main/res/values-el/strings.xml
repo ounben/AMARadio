@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">Μετονομασία λίστας αναπαραγωγής</string>
     <string name="action_reset">Επαναφορά</string>
     <string name="action_station_gain">Ένταση σταθμού</string>
-    <string name="cover_art_disabled_hint">Η αναζήτηση εξωφύλλων άλμπουμ είναι απενεργοποιημένη. Πατήστε εδώ για ενεργοποίηση μέσω MusicBrainz ή iTunes.</string>
+    <string name="cover_art_disabled_hint">Η αναζήτηση εξωφύλλων άλμπουμ είναι απενεργοποιημένη. Πατήστε εδώ για ενεργοποίηση μέσω MusicBrainz ή Apple Music.</string>
     <string name="cover_art_enable_label">Ενεργοποίηση αναζήτησης εξωφύλλων άλμπουμ</string>
-    <string name="cover_art_privacy_notice">Απόρρητο: Όταν είναι ενεργοποιημένο, τα μεταδεδομένα του τρέχοντος τραγουδιού (καλλιτέχνης, τίτλος, άλμπουμ) αποστέλλονται στην επιλεγμένη εξωτερική υπηρεσία (MusicBrainz / iTunes) για λήψη εξωφύλλου. Όταν είναι απενεργοποιημένο, δεν αποστέλλονται μεταδεδομένα.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + εναλλακτική iTunes</string>
-    <string name="cover_art_provider_itunes">Αναζήτηση iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ανοιχτά δεδομένα)</string>
+    <string name="cover_art_privacy_notice">Απόρρητο: Όταν είναι ενεργοποιημένο, τα μεταδεδομένα του τρέχοντος τραγουδιού (καλλιτέχνης, τίτλος, άλμπουμ) αποστέλλονται στην επιλεγμένη εξωτερική υπηρεσία (MusicBrainz / Apple Music) για λήψη εξωφύλλου. Όταν είναι απενεργοποιημένο, δεν αποστέλλονται μεταδεδομένα.</string>
     <string name="cover_art_provider_off">Ανενεργό (μόνο λογότυπο σταθμού)</string>
     <string name="eq_active_on_playback">Οι ρυθμίσεις θα εφαρμοστούν με την έναρξη της αναπαραγωγής</string>
     <string name="eq_enable">Ενεργοποίηση ισοσταθμιστή</string>

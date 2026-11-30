@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">ପ୍ଲେଲିଷ୍ଟ ନାମ ପରିବର୍ତ୍ତନ କରନ୍ତୁ</string>
     <string name="action_reset">ରିସେଟ୍ କରନ୍ତୁ</string>
     <string name="action_station_gain">ଷ୍ଟେସନ୍ ଭଲ୍ୟୁମ୍</string>
-    <string name="cover_art_disabled_hint">ଆଲବମ୍ କଭର୍ ସନ୍ଧାନ ବନ୍ଦ ଅଛି। MusicBrainz କିମ୍ବା iTunes ବ୍ୟବହାର କରି ସକ୍ଷମ କରିବାକୁ ଏଠାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।</string>
+    <string name="cover_art_disabled_hint">ଆଲବମ୍ କଭର୍ ସନ୍ଧାନ ବନ୍ଦ ଅଛି। MusicBrainz କିମ୍ବା Apple Music ବ୍ୟବହାର କରି ସକ୍ଷମ କରିବାକୁ ଏଠାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।</string>
     <string name="cover_art_enable_label">ଆଲବମ୍ କଭର୍ ସନ୍ଧାନ ସକ୍ଷମ କରନ୍ତୁ</string>
-    <string name="cover_art_privacy_notice">ଗୋପନୀୟତା: ସକ୍ଷମ ଥିଲେ, କଭର୍ ଚିତ୍ର ଆଣିବା ପାଇଁ ବର୍ତ୍ତମାନର ଗୀତ ମେଟାଡାଟା (ଶିଳ୍ପୀ, ଶୀର୍ଷକ, ଆଲବମ୍) ମନୋନୀତ ବାହ୍ୟ ସେବା (MusicBrainz / iTunes) କୁ ପଠାଯାଏ। ବନ୍ଦ ଥିଲେ କୌଣସି ଡାଟା ପଠାଯାଏ ନାହିଁ।</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes ବିକଳ୍ପ</string>
-    <string name="cover_art_provider_itunes">iTunes ସନ୍ଧାନ</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ଖୋଲା ତଥ୍ୟ)</string>
+    <string name="cover_art_privacy_notice">ଗୋପନୀୟତା: ସକ୍ଷମ ଥିଲେ, କଭର୍ ଚିତ୍ର ଆଣିବା ପାଇଁ ବର୍ତ୍ତମାନର ଗୀତ ମେଟାଡାଟା (ଶିଳ୍ପୀ, ଶୀର୍ଷକ, ଆଲବମ୍) ମନୋନୀତ ବାହ୍ୟ ସେବା (MusicBrainz / Apple Music) କୁ ପଠାଯାଏ। ବନ୍ଦ ଥିଲେ କୌଣସି ଡାଟା ପଠାଯାଏ ନାହିଁ।</string>
     <string name="cover_art_provider_off">ବନ୍ଦ (କେବଳ ଷ୍ଟେସନ୍ ଲୋଗୋ)</string>
     <string name="eq_active_on_playback">ପ୍ଲେବ୍ୟାକ୍ ଆରମ୍ଭ ହେଲେ ସେଟିଂସ୍ ଲାଗୁ ହେବ</string>
     <string name="eq_enable">ଇକ୍ୱାଲାଇଜର୍ ସକ୍ଷମ କରନ୍ତୁ</string>

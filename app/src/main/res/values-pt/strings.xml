@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Mudar nome da lista de reprodução</string>
     <string name="action_reset">Repor</string>
     <string name="action_station_gain">Volume da estação</string>
-    <string name="cover_art_disabled_hint">A pesquisa de capas de álbum está desativada. Toque aqui para ativá-la com MusicBrainz ou iTunes.</string>
+    <string name="cover_art_disabled_hint">A pesquisa de capas de álbum está desativada. Toque aqui para ativá-la com MusicBrainz ou Apple Music.</string>
     <string name="cover_art_enable_label">Ativar pesquisa de capas de álbum</string>
-    <string name="cover_art_privacy_notice">Privacidade: quando ativada, os metadados da música atual (artista, título, álbum) são enviados ao serviço externo selecionado (MusicBrainz / iTunes) para obter a capa. Quando desativada, nenhum dado é enviado.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + alternativa iTunes</string>
-    <string name="cover_art_provider_itunes">Pesquisa iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (dados abertos)</string>
+    <string name="cover_art_privacy_notice">Privacidade: quando ativada, os metadados da música atual (artista, título, álbum) são enviados ao serviço externo selecionado (MusicBrainz / Apple Music) para obter a capa. Quando desativada, nenhum dado é enviado.</string>
     <string name="cover_art_provider_off">Desativado (apenas logótipo da estação)</string>
     <string name="eq_active_on_playback">As definições serão aplicadas quando a reprodução iniciar</string>
     <string name="eq_enable">Ativar equalizador</string>

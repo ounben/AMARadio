@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">Ойнотмо тизменин атын өзгөртүү</string>
     <string name="action_reset">Калыбына келтирүү</string>
     <string name="action_station_gain">Станциянын үн деңгээли</string>
-    <string name="cover_art_disabled_hint">Альбом мукабасын издөө өчүрүлгөн. MusicBrainz же iTunes аркылуу иштетүү үчүн бул жерди басыңыз.</string>
+    <string name="cover_art_disabled_hint">Альбом мукабасын издөө өчүрүлгөн. MusicBrainz же Apple Music аркылуу иштетүү үчүн бул жерди басыңыз.</string>
     <string name="cover_art_enable_label">Альбом мукабасын издөөнү иштетүү</string>
-    <string name="cover_art_privacy_notice">Купуялуулук: Иштетилгенде, мукабаны жүктөө үчүн учурдагы ырдын метадайындары (аткаруучу, аталыш, альбом) тандалган тышкы кызматка (MusicBrainz / iTunes) жөнөтүлөт. Өчүрүлгөндө метадайындар жөнөтүлбөйт.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + резервдик iTunes</string>
-    <string name="cover_art_provider_itunes">iTunes издөө</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ачык маалымат)</string>
+    <string name="cover_art_privacy_notice">Купуялуулук: Иштетилгенде, мукабаны жүктөө үчүн учурдагы ырдын метадайындары (аткаруучу, аталыш, альбом) тандалган тышкы кызматка (MusicBrainz / Apple Music) жөнөтүлөт. Өчүрүлгөндө метадайындар жөнөтүлбөйт.</string>
     <string name="cover_art_provider_off">Өчүк (станциянын логотиби гана)</string>
     <string name="eq_active_on_playback">Орнотуулар ойнотуу башталганда колдонулат</string>
     <string name="eq_enable">Эквалайзерди иштетүү</string>

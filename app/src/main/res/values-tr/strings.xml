@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Oynatma listesini yeniden adlandır</string>
     <string name="action_reset">Sıfırla</string>
     <string name="action_station_gain">İstasyon ses seviyesi</string>
-    <string name="cover_art_disabled_hint">Albüm kapağı arama kapalı. MusicBrainz veya iTunes ile etkinleştirmek için buraya dokunun.</string>
+    <string name="cover_art_disabled_hint">Albüm kapağı arama kapalı. MusicBrainz veya Apple Music ile etkinleştirmek için buraya dokunun.</string>
     <string name="cover_art_enable_label">Albüm kapağı aramayı etkinleştir</string>
-    <string name="cover_art_privacy_notice">Gizlilik: Etkinleştirildiğinde, kapak resmini almak için geçerli şarkının meta verileri (sanatçı, başlık, albüm) seçilen harici hizmete (MusicBrainz / iTunes) gönderilir. Kapalıyken veri gönderilmez.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes yedek</string>
-    <string name="cover_art_provider_itunes">iTunes Arama</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (açık veri)</string>
+    <string name="cover_art_privacy_notice">Gizlilik: Etkinleştirildiğinde, kapak resmini almak için geçerli şarkının meta verileri (sanatçı, başlık, albüm) seçilen harici hizmete (MusicBrainz / Apple Music) gönderilir. Kapalıyken veri gönderilmez.</string>
     <string name="cover_art_provider_off">Kapalı (yalnızca istasyon logosu)</string>
     <string name="eq_active_on_playback">Ayarlar oynatma başladığında uygulanacaktır</string>
     <string name="eq_enable">Ekolayzırı etkinleştir</string>

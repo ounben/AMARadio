@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">Canvia el nom de la llista de reproducció</string>
     <string name="action_reset">Restableix</string>
     <string name="action_station_gain">Volum de l\'emissora</string>
-    <string name="cover_art_disabled_hint">La cerca de caràtules d\'àlbum està desactivada. Toca aquí per activar-la amb MusicBrainz o iTunes.</string>
+    <string name="cover_art_disabled_hint">La cerca de caràtules d\'àlbum està desactivada. Toca aquí per activar-la amb MusicBrainz o Apple Music.</string>
     <string name="cover_art_enable_label">Activa la cerca de caràtules d\'àlbum</string>
-    <string name="cover_art_privacy_notice">Privadesa: quan està activat, les metadades de la cançó actual (artista, títol, àlbum) s\'envien al servei extern seleccionat (MusicBrainz / iTunes) per obtenir la caràtula. Quan està desactivat, no s\'envien metadades.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + alternativa iTunes</string>
-    <string name="cover_art_provider_itunes">Cerca d\'iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (dades obertes)</string>
+    <string name="cover_art_privacy_notice">Privadesa: quan està activat, les metadades de la cançó actual (artista, títol, àlbum) s\'envien al servei extern seleccionat (MusicBrainz / Apple Music) per obtenir la caràtula. Quan està desactivat, no s\'envien metadades.</string>
     <string name="cover_art_provider_off">Desactivat (només logotip de l\'emissora)</string>
     <string name="eq_active_on_playback">La configuració s\'aplicarà quan comenci la reproducció</string>
     <string name="eq_enable">Activa l\'equalitzador</string>

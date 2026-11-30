@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Zmień nazwę playlisty</string>
     <string name="action_reset">Resetuj</string>
     <string name="action_station_gain">Głośność stacji</string>
-    <string name="cover_art_disabled_hint">Wyszukiwanie okładek albumów jest wyłączone. Dotknij tutaj, aby włączyć je przez MusicBrainz lub iTunes.</string>
+    <string name="cover_art_disabled_hint">Wyszukiwanie okładek albumów jest wyłączone. Dotknij tutaj, aby włączyć je przez MusicBrainz lub Apple Music.</string>
     <string name="cover_art_enable_label">Włącz wyszukiwanie okładek albumów</string>
-    <string name="cover_art_privacy_notice">Prywatność: po włączeniu metadane bieżącego utworu (wykonawca, tytuł, album) są wysyłane do wybranej usługi zewnętrznej (MusicBrainz / iTunes) w celu pobrania okładki. Po wyłączeniu żadne dane nie są wysyłane.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + zapasowy iTunes</string>
-    <string name="cover_art_provider_itunes">Wyszukiwanie iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (otwarte dane)</string>
+    <string name="cover_art_privacy_notice">Prywatność: po włączeniu metadane bieżącego utworu (wykonawca, tytuł, album) są wysyłane do wybranej usługi zewnętrznej (MusicBrainz / Apple Music) w celu pobrania okładki. Po wyłączeniu żadne dane nie są wysyłane.</string>
     <string name="cover_art_provider_off">Wyłączone (tylko logo stacji)</string>
     <string name="eq_active_on_playback">Ustawienia zostaną zastosowane po rozpoczęciu odtwarzania</string>
     <string name="eq_enable">Włącz korektor</string>

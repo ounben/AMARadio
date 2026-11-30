@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">إعادة تسمية قائمة التشغيل</string>
     <string name="action_reset">إعادة ضبط</string>
     <string name="action_station_gain">مستوى صوت المحطة</string>
-    <string name="cover_art_disabled_hint">البحث عن صور الألبوم متوقف. انقر هنا لتفعيله باستخدام MusicBrainz أو iTunes.</string>
+    <string name="cover_art_disabled_hint">البحث عن صور الألبوم متوقف. انقر هنا لتفعيله باستخدام MusicBrainz أو Apple Music.</string>
     <string name="cover_art_enable_label">تفعيل البحث عن صور الألبوم</string>
-    <string name="cover_art_privacy_notice">الخصوصية: عند التفعيل، تُرسل بيانات الأغنية الحالية (الفنان، العنوان، الألبوم) إلى الخدمة الخارجية المختارة (MusicBrainz / iTunes) لجلب صورة الغلاف. عند الإيقاف، لا تُرسل أي بيانات للأغنية.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + بديل iTunes</string>
-    <string name="cover_art_provider_itunes">بحث iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (بيانات مفتوحة)</string>
+    <string name="cover_art_privacy_notice">الخصوصية: عند التفعيل، تُرسل بيانات الأغنية الحالية (الفنان، العنوان، الألبوم) إلى الخدمة الخارجية المختارة (MusicBrainz / Apple Music) لجلب صورة الغلاف. عند الإيقاف، لا تُرسل أي بيانات للأغنية.</string>
     <string name="cover_art_provider_off">إيقاف (شعار المحطة فقط)</string>
     <string name="eq_active_on_playback">سيتم تطبيق الإعدادات عند بدء التشغيل</string>
     <string name="eq_enable">تفعيل معادل الصوت</string>

@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">Gbanwee aha ndepụta ọkpụkpọ</string>
     <string name="action_reset">Tọgharịa</string>
     <string name="action_station_gain">Olu ọdụ</string>
-    <string name="cover_art_disabled_hint">Agbanyụrụ nchọ foto album. Pịa ebe a iji mee ka ọ rụọ ọrụ site na MusicBrainz ma ọ bụ iTunes.</string>
+    <string name="cover_art_disabled_hint">Agbanyụrụ nchọ foto album. Pịa ebe a iji mee ka ọ rụọ ọrụ site na MusicBrainz ma ọ bụ Apple Music.</string>
     <string name="cover_art_enable_label">Kwado nchọ foto album</string>
-    <string name="cover_art_privacy_notice">Nzuzo: Mgbe enyere ya aka, a na-eziga metadata egwu ugbu a (onye na-ese egwu, aha, album) na ọrụ mpụga ahọpụtara (MusicBrainz / iTunes) iji nweta foto mkpuchi. Mgbe agbanyụrụ, ọ nweghị metadata a na-eziga.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + nkwado iTunes</string>
-    <string name="cover_art_provider_itunes">Nchọ iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (data mepere emepe)</string>
+    <string name="cover_art_privacy_notice">Nzuzo: Mgbe enyere ya aka, a na-eziga metadata egwu ugbu a (onye na-ese egwu, aha, album) na ọrụ mpụga ahọpụtara (MusicBrainz / Apple Music) iji nweta foto mkpuchi. Mgbe agbanyụrụ, ọ nweghị metadata a na-eziga.</string>
     <string name="cover_art_provider_off">Gbanyụọ (naanị akara ọdụ)</string>
     <string name="eq_active_on_playback">Ntọala ga-amalite mgbe egwu malitere</string>
     <string name="eq_enable">Kwado Equalizer</string>

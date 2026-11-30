@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">ಪ್ಲೇಪಟ್ಟಿ ಮರುಹೆಸರಿಸಿ</string>
     <string name="action_reset">ಮರುಹೊಂದಿಸಿ</string>
     <string name="action_station_gain">ನಿಲ್ದಾಣದ ಧ್ವನಿ ಮಟ್ಟ</string>
-    <string name="cover_art_disabled_hint">ಆಲ್ಬಮ್ ಕವರ್ ಹುಡುಕಾಟ ಆಫ್ ಆಗಿದೆ. MusicBrainz ಅಥವಾ iTunes ಬಳಸಿ ಸಕ್ರಿಯಗೊಳಿಸಲು ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="cover_art_disabled_hint">ಆಲ್ಬಮ್ ಕವರ್ ಹುಡುಕಾಟ ಆಫ್ ಆಗಿದೆ. MusicBrainz ಅಥವಾ Apple Music ಬಳಸಿ ಸಕ್ರಿಯಗೊಳಿಸಲು ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
     <string name="cover_art_enable_label">ಆಲ್ಬಮ್ ಕವರ್ ಹುಡುಕಾಟ ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
-    <string name="cover_art_privacy_notice">ಗೌಪ್ಯತೆ: ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ, ಕವರ್ ಚಿತ್ರವನ್ನು ಪಡೆಯಲು ಪ್ರಸ್ತುತ ಹಾಡಿನ ಮೆಟಾಡೇಟಾವನ್ನು (ಕಲಾವಿದ, ಶೀರ್ಷಿಕೆ, ಆಲ್ಬಮ್) ಆಯ್ಕೆಮಾಡಿದ ಬಾಹ್ಯ ಸೇವೆಗೆ (MusicBrainz / iTunes) ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಆಫ್ ಮಾಡಿದಾಗ ಯಾವುದೇ ಮೆಟಾಡೇಟಾ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes ಫಾಲ್‌ಬ್ಯಾಕ್</string>
-    <string name="cover_art_provider_itunes">iTunes ಹುಡುಕಾಟ</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ತೆರೆದ ಡೇಟಾ)</string>
+    <string name="cover_art_privacy_notice">ಗೌಪ್ಯತೆ: ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ, ಕವರ್ ಚಿತ್ರವನ್ನು ಪಡೆಯಲು ಪ್ರಸ್ತುತ ಹಾಡಿನ ಮೆಟಾಡೇಟಾವನ್ನು (ಕಲಾವಿದ, ಶೀರ್ಷಿಕೆ, ಆಲ್ಬಮ್) ಆಯ್ಕೆಮಾಡಿದ ಬಾಹ್ಯ ಸೇವೆಗೆ (MusicBrainz / Apple Music) ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಆಫ್ ಮಾಡಿದಾಗ ಯಾವುದೇ ಮೆಟಾಡೇಟಾ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.</string>
     <string name="cover_art_provider_off">ಆಫ್ (ನಿಲ್ದಾಣದ ಲೋಗೋ ಮಾತ್ರ)</string>
     <string name="eq_active_on_playback">ಪ್ಲೇಬ್ಯಾಕ್ ಪ್ರಾರಂಭವಾದಾಗ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಅನ್ವಯಿಸುತ್ತವೆ</string>
     <string name="eq_enable">ಈಕ್ವಲೈಜರ್ ಸಕ್ರಿಯಗೊಳಿಸಿ</string>

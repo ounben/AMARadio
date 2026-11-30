@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Rinomina playlist</string>
     <string name="action_reset">Ripristina</string>
     <string name="action_station_gain">Volume stazione</string>
-    <string name="cover_art_disabled_hint">La ricerca delle copertine è disattivata. Tocca qui per attivarla tramite MusicBrainz o iTunes.</string>
+    <string name="cover_art_disabled_hint">La ricerca delle copertine è disattivata. Tocca qui per attivarla tramite MusicBrainz o Apple Music.</string>
     <string name="cover_art_enable_label">Attiva ricerca copertine album</string>
-    <string name="cover_art_privacy_notice">Privacy: se attivata, i metadati del brano corrente (artista, titolo, album) vengono inviati al servizio esterno selezionato (MusicBrainz / iTunes) per recuperare la copertina. Se disattivata, non viene inviato alcun dato.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + fallback iTunes</string>
-    <string name="cover_art_provider_itunes">Ricerca iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (dati aperti)</string>
+    <string name="cover_art_privacy_notice">Privacy: se attivata, i metadati del brano corrente (artista, titolo, album) vengono inviati al servizio esterno selezionato (MusicBrainz / Apple Music) per recuperare la copertina. Se disattivata, non viene inviato alcun dato.</string>
     <string name="cover_art_provider_off">Disattivato (solo logo stazione)</string>
     <string name="eq_active_on_playback">Le impostazioni verranno applicate all\'avvio della riproduzione</string>
     <string name="eq_enable">Attiva equalizzatore</string>

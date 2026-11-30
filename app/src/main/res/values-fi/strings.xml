@@ -471,10 +471,7 @@
     <string name="action_station_gain">Aseman äänenvoimakkuus</string>
     <string name="cover_art_disabled_hint">Albumin kansikuvahaku on pois käytöstä. Ota se käyttöön MusicBrainzin tai iTunesin avulla napauttamalla tästä.</string>
     <string name="cover_art_enable_label">Ota albumin kansikuvahaku käyttöön</string>
-    <string name="cover_art_privacy_notice">Yksityisyys: Kun tämä on käytössä, nykyisen kappaleen metatiedot (artisti, nimi, albumi) lähetetään valittuun ulkoiseen palveluun (MusicBrainz / iTunes) kansikuvan hakemiseksi. Kun se on pois päältä, metatietoja ei lähetetä.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes-varavaihtoehto</string>
-    <string name="cover_art_provider_itunes">iTunes-haku</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (avoin data)</string>
+    <string name="cover_art_privacy_notice">Yksityisyys: Kun tämä on käytössä, nykyisen kappaleen metatiedot (artisti, nimi, albumi) lähetetään valittuun ulkoiseen palveluun (MusicBrainz / Apple Music) kansikuvan hakemiseksi. Kun se on pois päältä, metatietoja ei lähetetä.</string>
     <string name="cover_art_provider_off">Pois (vain aseman logo)</string>
     <string name="eq_active_on_playback">Asetukset tulevat voimaan, kun toisto alkaa</string>
     <string name="eq_enable">Ota taajuuskorjain käyttöön</string>

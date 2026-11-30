@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">پلے لسٹ کا نام تبدیل کریں</string>
     <string name="action_reset">ری سیٹ کریں</string>
     <string name="action_station_gain">اسٹیشن والیوم</string>
-    <string name="cover_art_disabled_hint">البم کور کی تلاش بند ہے۔ MusicBrainz یا iTunes کے ذریعے فعال کرنے کے لیے یہاں ٹیپ کریں۔</string>
+    <string name="cover_art_disabled_hint">البم کور کی تلاش بند ہے۔ MusicBrainz یا Apple Music کے ذریعے فعال کرنے کے لیے یہاں ٹیپ کریں۔</string>
     <string name="cover_art_enable_label">البم کور کی تلاش فعال کریں</string>
-    <string name="cover_art_privacy_notice">رازداری: فعال ہونے پر، کور تصویر حاصل کرنے کے لیے موجودہ گانے کا میٹا ڈیٹا (فنکار، عنوان، البم) منتخب بیرونی سروس (MusicBrainz / iTunes) کو بھیجا جاتا ہے۔ بند ہونے پر کوئی ڈیٹا نہیں بھیجا جاتا۔</string>
-    <string name="cover_art_provider_auto">MusicBrainz + متبادل iTunes</string>
-    <string name="cover_art_provider_itunes">iTunes تلاش</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (اوپن ڈیٹا)</string>
+    <string name="cover_art_privacy_notice">رازداری: فعال ہونے پر، کور تصویر حاصل کرنے کے لیے موجودہ گانے کا میٹا ڈیٹا (فنکار، عنوان، البم) منتخب بیرونی سروس (MusicBrainz / Apple Music) کو بھیجا جاتا ہے۔ بند ہونے پر کوئی ڈیٹا نہیں بھیجا جاتا۔</string>
     <string name="cover_art_provider_off">بند (صرف اسٹیشن لوگو)</string>
     <string name="eq_active_on_playback">پلے بیک شروع ہونے پر ترتیبات لاگو ہوں گی</string>
     <string name="eq_enable">ایکولائزر فعال کریں</string>

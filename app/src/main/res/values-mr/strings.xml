@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">प्लेलिस्टचे नाव बदला</string>
     <string name="action_reset">रीसेट करा</string>
     <string name="action_station_gain">स्टेशन आवाज</string>
-    <string name="cover_art_disabled_hint">अल्बम कव्हर शोध बंद आहे. MusicBrainz किंवा iTunes वापरून ते सुरू करण्यासाठी येथे टॅप करा.</string>
+    <string name="cover_art_disabled_hint">अल्बम कव्हर शोध बंद आहे. MusicBrainz किंवा Apple Music वापरून ते सुरू करण्यासाठी येथे टॅप करा.</string>
     <string name="cover_art_enable_label">अल्बम कव्हर शोध सुरू करा</string>
-    <string name="cover_art_privacy_notice">गोपनीयता: सुरू केल्यावर, कव्हर इमेज मिळवण्यासाठी सध्याच्या गाण्याचा मेटाडेटा (कलाकार, शीर्षक, अल्बम) निवडलेल्या बाह्य सेवेकडे (MusicBrainz / iTunes) पाठवला जातो. बंद केल्यावर कोणताही मेटाडेटा पाठवला जात नाही.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes पर्याय</string>
-    <string name="cover_art_provider_itunes">iTunes शोध</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ओपन डेटा)</string>
+    <string name="cover_art_privacy_notice">गोपनीयता: सुरू केल्यावर, कव्हर इमेज मिळवण्यासाठी सध्याच्या गाण्याचा मेटाडेटा (कलाकार, शीर्षक, अल्बम) निवडलेल्या बाह्य सेवेकडे (MusicBrainz / Apple Music) पाठवला जातो. बंद केल्यावर कोणताही मेटाडेटा पाठवला जात नाही.</string>
     <string name="cover_art_provider_off">बंद (फक्त स्टेशन लोगो)</string>
     <string name="eq_active_on_playback">प्लेबॅक सुरू झाल्यावर सेटिंग्ज लागू होतील</string>
     <string name="eq_enable">इक्वेलायझर सुरू करा</string>

@@ -470,12 +470,9 @@
     <string name="favorite_list_rename">Qamba kabusha uhlu lwadlalwayo</string>
     <string name="action_reset">Setha kabusha</string>
     <string name="action_station_gain">Ivolumu yesiteshi</string>
-    <string name="cover_art_disabled_hint">Ukusesha ikhava ye-albhamu kuvaliwe. Thepha lapha ukuze ukuvule usebenzisa i-MusicBrainz noma i-iTunes.</string>
+    <string name="cover_art_disabled_hint">Ukusesha ikhava ye-albhamu kuvaliwe. Thepha lapha ukuze ukuvule usebenzisa i-MusicBrainz noma i-Apple Music.</string>
     <string name="cover_art_enable_label">Vula ukusesha ikhava ye-albhamu</string>
-    <string name="cover_art_privacy_notice">Ubumfihlo: Uma kuvuliwe, imethadatha yengoma yamanje (umculi, isihloko, i-albhamu) ithunyelwa kusevisi yangaphandle ekhethiwe (MusicBrainz / iTunes) ukuze kulandwe ikhava. Uma kuvaliwe, ayikho idatha ethunyelwayo.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + indlela yesibili iTunes</string>
-    <string name="cover_art_provider_itunes">Ukusesha kwe-iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (idatha evuliwe)</string>
+    <string name="cover_art_privacy_notice">Ubumfihlo: Uma kuvuliwe, imethadatha yengoma yamanje (umculi, isihloko, i-albhamu) ithunyelwa kusevisi yangaphandle ekhethiwe (MusicBrainz / Apple Music) ukuze kulandwe ikhava. Uma kuvaliwe, ayikho idatha ethunyelwayo.</string>
     <string name="cover_art_provider_off">Kuvaliwe (ilogo yesiteshi kuphela)</string>
     <string name="eq_active_on_playback">Izilungiselelo zizosebenza uma ukudlala kuqala</string>
     <string name="eq_enable">Vula isilinganisi (Equalizer)</string>

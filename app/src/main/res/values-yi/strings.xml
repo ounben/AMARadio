@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">ענדערן פּלייליסט נאָמען</string>
     <string name="action_reset">צוריקשטעלן</string>
     <string name="action_station_gain">סטאַנציע הילכיקייט</string>
-    <string name="cover_art_disabled_hint">אַלבום-בילד זוכן איז אויסגעלאָשן. קליקט דאָ צו אַקטיווירן עס מיט MusicBrainz אָדער iTunes.</string>
+    <string name="cover_art_disabled_hint">אַלבום-בילד זוכן איז אויסגעלאָשן. קליקט דאָ צו אַקטיווירן עס מיט MusicBrainz אָדער Apple Music.</string>
     <string name="cover_art_enable_label">אַקטיווירן אַלבום-בילד זוכן</string>
-    <string name="cover_art_privacy_notice">פּריוואַטקייט: ווען אַקטיווירט, ווערן די איצטיקע ליד-מעטאַדאַטן (קינסטלער, טיטל, אַלבום) געשיקט צו דער אויסגעקליבענער דרויסנדיקער דינסט (MusicBrainz / iTunes) צו ברענגען דאָס דעקל-בילד. ווען אויסגעלאָשן, ווערן קיין דאַטן נישט געשיקט.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes רעזערוו</string>
-    <string name="cover_art_provider_itunes">iTunes זוכן</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (אָפֿענע דאַטן)</string>
+    <string name="cover_art_privacy_notice">פּריוואַטקייט: ווען אַקטיווירט, ווערן די איצטיקע ליד-מעטאַדאַטן (קינסטלער, טיטל, אַלבום) געשיקט צו דער אויסגעקליבענער דרויסנדיקער דינסט (MusicBrainz / Apple Music) צו ברענגען דאָס דעקל-בילד. ווען אויסגעלאָשן, ווערן קיין דאַטן נישט געשיקט.</string>
     <string name="cover_art_provider_off">אויסגעלאָשן (בלויז סטאַנציע-לאָגאָ)</string>
     <string name="eq_active_on_playback">אײַנשטעלונגען וועלן אַרבעטן ווען דאָס שפּילן הייבט זיך אָן</string>
     <string name="eq_enable">אַקטיווירן עקוואַלייזער</string>

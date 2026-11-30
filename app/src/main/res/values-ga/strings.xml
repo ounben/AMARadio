@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Athainmnigh seinmliosta</string>
     <string name="action_reset">Athshocraigh</string>
     <string name="action_station_gain">Airde fuaime an stáisiúin</string>
-    <string name="cover_art_disabled_hint">Tá cuardach ealaíne albam múchta. Tapáil anseo chun é a chumasú le MusicBrainz nó iTunes.</string>
+    <string name="cover_art_disabled_hint">Tá cuardach ealaíne albam múchta. Tapáil anseo chun é a chumasú le MusicBrainz nó Apple Music.</string>
     <string name="cover_art_enable_label">Cumasaigh cuardach ealaíne albam</string>
-    <string name="cover_art_privacy_notice">Príobháideacht: Nuair atá sé cumasaithe, seoltar meiteashonraí an amhráin reatha (ealaíontóir, teideal, albam) chuig an tseirbhís sheachtrach roghnaithe (MusicBrainz / iTunes) chun ealaín chlúdaigh a fháil. Nuair atá sé múchta, ní sheoltar meiteashonraí ar bith.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + cúltaca iTunes</string>
-    <string name="cover_art_provider_itunes">Cuardach iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (sonraí oscailte)</string>
+    <string name="cover_art_privacy_notice">Príobháideacht: Nuair atá sé cumasaithe, seoltar meiteashonraí an amhráin reatha (ealaíontóir, teideal, albam) chuig an tseirbhís sheachtrach roghnaithe (MusicBrainz / Apple Music) chun ealaín chlúdaigh a fháil. Nuair atá sé múchta, ní sheoltar meiteashonraí ar bith.</string>
     <string name="cover_art_provider_off">As (lógó an stáisiúin amháin)</string>
     <string name="eq_active_on_playback">Cuirfear socruithe i bhfeidhm nuair a thosaíonn athsheinm</string>
     <string name="eq_enable">Cumasaigh cothromóir</string>

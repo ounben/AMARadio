@@ -471,10 +471,7 @@
     <string name="action_station_gain">방송국 볼륨</string>
     <string name="cover_art_disabled_hint">앨범 아트 검색이 꺼져 있습니다. MusicBrainz 또는 iTunes로 활성화하려면 여기를 탭하세요.</string>
     <string name="cover_art_enable_label">앨범 아트 검색 활성화</string>
-    <string name="cover_art_privacy_notice">개인정보 보호: 활성화하면 커버 아트를 가져오기 위해 현재 곡의 메타데이터(아티스트, 제목, 앨범)가 선택한 외부 서비스(MusicBrainz / iTunes)로 전송됩니다. 끄면 전송되지 않습니다.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes 대체</string>
-    <string name="cover_art_provider_itunes">iTunes 검색</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (오픈 데이터)</string>
+    <string name="cover_art_privacy_notice">개인정보 보호: 활성화하면 커버 아트를 가져오기 위해 현재 곡의 메타데이터(아티스트, 제목, 앨범)가 선택한 외부 서비스(MusicBrainz / Apple Music)로 전송됩니다. 끄면 전송되지 않습니다.</string>
     <string name="cover_art_provider_off">끄기 (방송국 로고만)</string>
     <string name="eq_active_on_playback">재생이 시작되면 설정이 적용됩니다</string>
     <string name="eq_enable">이퀄라이저 활성화</string>

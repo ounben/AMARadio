@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">ປ່ຽນຊື່ລາຍການຫຼິ້ນ</string>
     <string name="action_reset">ຣີເຊັດ</string>
     <string name="action_station_gain">ລະດັບສຽງສະຖານີ</string>
-    <string name="cover_art_disabled_hint">ການຄົ້ນຫາປົກອາລະບຳປິດຢູ່. ແຕະບ່ອນນີ້ເພື່ອເປີດໃຊ້ງານດ້ວຍ MusicBrainz ຫຼື iTunes.</string>
+    <string name="cover_art_disabled_hint">ການຄົ້ນຫາປົກອາລະບຳປິດຢູ່. ແຕະບ່ອນນີ້ເພື່ອເປີດໃຊ້ງານດ້ວຍ MusicBrainz ຫຼື Apple Music.</string>
     <string name="cover_art_enable_label">ເປີດໃຊ້ການຄົ້ນຫາປົກອາລະບຳ</string>
-    <string name="cover_art_privacy_notice">ຄວາມເປັນສ່ວນຕົວ: ເມື່ອເປີດໃຊ້ງານ, ຂໍ້ມູນເມຕາຂອງເພງປັດຈຸບັນ (ສິລະປິນ, ຊື່ເພງ, ອາລະບຳ) ຈະຖືກສົ່ງໄປຍັງບໍລິການພາຍນອກທີ່ເລືອກ (MusicBrainz / iTunes) ເພື່ອດຶງຮູບປົກ. ເມື່ອປິດ, ຈະບໍ່ມີການສົ່ງຂໍ້ມູນ.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + ຕົວສຳຮອງ iTunes</string>
-    <string name="cover_art_provider_itunes">ຄົ້ນຫາ iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ຂໍ້ມູນເປີດ)</string>
+    <string name="cover_art_privacy_notice">ຄວາມເປັນສ່ວນຕົວ: ເມື່ອເປີດໃຊ້ງານ, ຂໍ້ມູນເມຕາຂອງເພງປັດຈຸບັນ (ສິລະປິນ, ຊື່ເພງ, ອາລະບຳ) ຈະຖືກສົ່ງໄປຍັງບໍລິການພາຍນອກທີ່ເລືອກ (MusicBrainz / Apple Music) ເພື່ອດຶງຮູບປົກ. ເມື່ອປິດ, ຈະບໍ່ມີການສົ່ງຂໍ້ມູນ.</string>
     <string name="cover_art_provider_off">ປິດ (ສະເພາະໂລໂກ້ສະຖານີ)</string>
     <string name="eq_active_on_playback">ການຕັ້ງຄ່າຈະມີຜົນເມື່ອເລີ່ມການຫຼິ້ນ</string>
     <string name="eq_enable">ເປີດໃຊ້ Equalizer</string>

@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Přejmenovat seznam skladeb</string>
     <string name="action_reset">Obnovit</string>
     <string name="action_station_gain">Hlasitost stanice</string>
-    <string name="cover_art_disabled_hint">Vyhledávání obalů alb je vypnuto. Klepnutím sem jej zapnete pomocí MusicBrainz nebo iTunes.</string>
+    <string name="cover_art_disabled_hint">Vyhledávání obalů alb je vypnuto. Klepnutím sem jej zapnete pomocí MusicBrainz nebo Apple Music.</string>
     <string name="cover_art_enable_label">Povolit vyhledávání obalů alb</string>
-    <string name="cover_art_privacy_notice">Soukromí: Pokud je zapnuto, metadata aktuální skladby (interpret, název, album) se odesílají vybrané externí službě (MusicBrainz / iTunes) pro načtení obalu. Při vypnutí se žádná metadata neodesílají.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + záložní iTunes</string>
-    <string name="cover_art_provider_itunes">Vyhledávání iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (otevřená data)</string>
+    <string name="cover_art_privacy_notice">Soukromí: Pokud je zapnuto, metadata aktuální skladby (interpret, název, album) se odesílají vybrané externí službě (MusicBrainz / Apple Music) pro načtení obalu. Při vypnutí se žádná metadata neodesílají.</string>
     <string name="cover_art_provider_off">Vypnuto (pouze logo stanice)</string>
     <string name="eq_active_on_playback">Nastavení se projeví po spuštění přehrávání</string>
     <string name="eq_enable">Povolit ekvalizér</string>

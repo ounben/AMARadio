@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Riemërto listën e luajtjes</string>
     <string name="action_reset">Rivendos</string>
     <string name="action_station_gain">Volumi i stacionit</string>
-    <string name="cover_art_disabled_hint">Kërkimi i kopertinave të albumeve është çaktivizuar. Prek këtu për ta aktivizuar me MusicBrainz ose iTunes.</string>
+    <string name="cover_art_disabled_hint">Kërkimi i kopertinave të albumeve është çaktivizuar. Prek këtu për ta aktivizuar me MusicBrainz ose Apple Music.</string>
     <string name="cover_art_enable_label">Aktivizo kërkimin e kopertinave</string>
-    <string name="cover_art_privacy_notice">Privatësia: Kur aktivizohet, metadatat e këngës aktuale (artisti, titulli, albumi) dërgohen te shërbimi i jashtëm i zgjedhur (MusicBrainz / iTunes) për të marrë kopertinën. Kur çaktivizohet, nuk dërgohen të dhëna.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + alternativë iTunes</string>
-    <string name="cover_art_provider_itunes">Kërkim iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (të dhëna të hapura)</string>
+    <string name="cover_art_privacy_notice">Privatësia: Kur aktivizohet, metadatat e këngës aktuale (artisti, titulli, albumi) dërgohen te shërbimi i jashtëm i zgjedhur (MusicBrainz / Apple Music) për të marrë kopertinën. Kur çaktivizohet, nuk dërgohen të dhëna.</string>
     <string name="cover_art_provider_off">Joaktiv (vetëm logoja e stacionit)</string>
     <string name="eq_active_on_playback">Cilësimet do të zbatohen kur të fillojë luajtja</string>
     <string name="eq_enable">Aktivizo ekualizatorin</string>

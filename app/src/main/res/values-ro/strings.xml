@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Redenumește playlistul</string>
     <string name="action_reset">Resetează</string>
     <string name="action_station_gain">Volum post</string>
-    <string name="cover_art_disabled_hint">Căutarea copertelor de album este dezactivată. Atinge aici pentru a o activa prin MusicBrainz sau iTunes.</string>
+    <string name="cover_art_disabled_hint">Căutarea copertelor de album este dezactivată. Atinge aici pentru a o activa prin MusicBrainz sau Apple Music.</string>
     <string name="cover_art_enable_label">Activează căutarea copertelor de album</string>
-    <string name="cover_art_privacy_notice">Confidențialitate: când este activată, metadatele piesei curente (artist, titlu, album) sunt trimise serviciului extern selectat (MusicBrainz / iTunes) pentru a descărca coperta. Când este dezactivată, nu se trimit date.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + alternativă iTunes</string>
-    <string name="cover_art_provider_itunes">Căutare iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (date deschise)</string>
+    <string name="cover_art_privacy_notice">Confidențialitate: când este activată, metadatele piesei curente (artist, titlu, album) sunt trimise serviciului extern selectat (MusicBrainz / Apple Music) pentru a descărca coperta. Când este dezactivată, nu se trimit date.</string>
     <string name="cover_art_provider_off">Dezactivat (doar logo post)</string>
     <string name="eq_active_on_playback">Setările se vor aplica la începerea redării</string>
     <string name="eq_enable">Activează egalizatorul</string>

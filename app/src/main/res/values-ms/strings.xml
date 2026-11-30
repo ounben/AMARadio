@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Namakan semula senarai main</string>
     <string name="action_reset">Tetapkan semula</string>
     <string name="action_station_gain">Kelantangan stesen</string>
-    <string name="cover_art_disabled_hint">Carian seni album dimatikan. Ketik di sini untuk mengaktifkannya menggunakan MusicBrainz atau iTunes.</string>
+    <string name="cover_art_disabled_hint">Carian seni album dimatikan. Ketik di sini untuk mengaktifkannya menggunakan MusicBrainz atau Apple Music.</string>
     <string name="cover_art_enable_label">Aktifkan carian seni album</string>
-    <string name="cover_art_privacy_notice">Privasi: Apabila diaktifkan, metadata lagu semasa (artis, tajuk, album) dihantar ke perkhidmatan luaran yang dipilih (MusicBrainz / iTunes) untuk mendapatkan kulit album. Apabila dimatikan, tiada metadata dihantar.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + sandaran iTunes</string>
-    <string name="cover_art_provider_itunes">Carian iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (data terbuka)</string>
+    <string name="cover_art_privacy_notice">Privasi: Apabila diaktifkan, metadata lagu semasa (artis, tajuk, album) dihantar ke perkhidmatan luaran yang dipilih (MusicBrainz / Apple Music) untuk mendapatkan kulit album. Apabila dimatikan, tiada metadata dihantar.</string>
     <string name="cover_art_provider_off">Mati (logo stesen sahaja)</string>
     <string name="eq_active_on_playback">Tetapan akan digunakan apabila main balik bermula</string>
     <string name="eq_enable">Aktifkan penyama</string>

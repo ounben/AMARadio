@@ -473,12 +473,9 @@
     <string name="favorite_list_rename">Hernoem snitlys</string>
     <string name="action_reset">Stel terug</string>
     <string name="action_station_gain">Stasievolume</string>
-    <string name="cover_art_disabled_hint">Albumkuns-opsoek is afgeskakel. Tik hier om dit met MusicBrainz of iTunes te aktiveer.</string>
+    <string name="cover_art_disabled_hint">Albumkuns-opsoek is afgeskakel. Tik hier om dit met MusicBrainz of Apple Music te aktiveer.</string>
     <string name="cover_art_enable_label">Aktiveer albumkuns-opsoek</string>
-    <string name="cover_art_privacy_notice">Privaatheid: Wanneer dit geaktiveer is, word huidige liedjie-metadata (kunstenaar, titel, album) na die geselekteerde eksterne diens (MusicBrainz / iTunes) gestuur om omslagkuns te haal. Wanneer dit afgeskakel is, word geen liedjie-metadata gestuur nie.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes-terugval</string>
-    <string name="cover_art_provider_itunes">iTunes-soektog</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (oop data)</string>
+    <string name="cover_art_privacy_notice">Privaatheid: Wanneer dit geaktiveer is, word huidige liedjie-metadata (kunstenaar, titel, album) na die geselekteerde eksterne diens (MusicBrainz / Apple Music) gestuur om omslagkuns te haal. Wanneer dit afgeskakel is, word geen liedjie-metadata gestuur nie.</string>
     <string name="cover_art_provider_off">Af (slegs stasielogo)</string>
     <string name="eq_active_on_playback">Instellings sal van toepassing wees wanneer afspeel begin</string>
     <string name="eq_enable">Aktiveer gelykmaker</string>

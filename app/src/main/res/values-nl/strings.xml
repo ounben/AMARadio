@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="detail_name">Naam</string>
     <string name="detail_tags">Labels</string>
@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Naam van afspeellijst wijzigen</string>
     <string name="action_reset">Resetten</string>
     <string name="action_station_gain">Zendervolume</string>
-    <string name="cover_art_disabled_hint">Online zoeken naar albumhoezen is uitgeschakeld. Tik hier om dit via MusicBrainz of iTunes in te schakelen.</string>
+    <string name="cover_art_disabled_hint">Online zoeken naar albumhoezen is uitgeschakeld. Tik hier om dit via MusicBrainz of Apple Music in te schakelen.</string>
     <string name="cover_art_enable_label">Albumhoezen opzoeken inschakelen</string>
-    <string name="cover_art_privacy_notice">Privacy: Indien ingeschakeld worden de metagegevens van het huidige nummer (artiest, titel, album) naar de gekozen externe dienst (MusicBrainz / iTunes) verzonden om de hoes op te halen. Indien uitgeschakeld worden geen gegevens verzonden.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes-fallback</string>
-    <string name="cover_art_provider_itunes">iTunes-zoekopdracht</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (open data)</string>
+    <string name="cover_art_privacy_notice">Privacy: Indien ingeschakeld worden de metagegevens van het huidige nummer (artiest, titel, album) naar de gekozen externe dienst (MusicBrainz / Apple Music) verzonden om de hoes op te halen. Indien uitgeschakeld worden geen gegevens verzonden.</string>
     <string name="cover_art_provider_off">Uit (alleen zenderlogo)</string>
     <string name="eq_active_on_playback">Instellingen worden toegepast zodra het afspelen start</string>
     <string name="eq_enable">Equalizer inschakelen</string>

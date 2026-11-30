@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Pleylist nomini o‘zgartirish</string>
     <string name="action_reset">Tiklash</string>
     <string name="action_station_gain">Stansiya ovoz balandligi</string>
-    <string name="cover_art_disabled_hint">Albom muqovasini qidirish o‘chirilgan. MusicBrainz yoki iTunes orqali yoqish uchun bu yerga bosing.</string>
+    <string name="cover_art_disabled_hint">Albom muqovasini qidirish o‘chirilgan. MusicBrainz yoki Apple Music orqali yoqish uchun bu yerga bosing.</string>
     <string name="cover_art_enable_label">Albom muqovasini qidirishni yoqish</string>
-    <string name="cover_art_privacy_notice">Maxfiylik: Yoqilganda, muqova rasmini olish uchun joriy qo‘shiq metama’lumotlari (ijrochi, nom, albom) tanlangan tashqi xizmatga (MusicBrainz / iTunes) yuboriladi. O‘chirilganda hech qanday ma’lumot yuborilmaydi.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + zaxira iTunes</string>
-    <string name="cover_art_provider_itunes">iTunes qidiruvi</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ochiq ma’lumotlar)</string>
+    <string name="cover_art_privacy_notice">Maxfiylik: Yoqilganda, muqova rasmini olish uchun joriy qo‘shiq metama’lumotlari (ijrochi, nom, albom) tanlangan tashqi xizmatga (MusicBrainz / Apple Music) yuboriladi. O‘chirilganda hech qanday ma’lumot yuborilmaydi.</string>
     <string name="cover_art_provider_off">O‘chirilgan (faqat stansiya logotipi)</string>
     <string name="eq_active_on_playback">Ijro boshlanganda sozlamalar qo‘llaniladi</string>
     <string name="eq_enable">Ekvalayzerni yoqish</string>

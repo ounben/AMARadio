@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Palitan ang pangalan ng playlist</string>
     <string name="action_reset">I-reset</string>
     <string name="action_station_gain">Volume ng istasyon</string>
-    <string name="cover_art_disabled_hint">Naka-off ang paghahanap ng album art. I-tap dito upang i-enable gamit ang MusicBrainz o iTunes.</string>
+    <string name="cover_art_disabled_hint">Naka-off ang paghahanap ng album art. I-tap dito upang i-enable gamit ang MusicBrainz o Apple Music.</string>
     <string name="cover_art_enable_label">I-enable ang paghahanap ng album art</string>
-    <string name="cover_art_privacy_notice">Privacy: Kapag naka-enable, ang kasalukuyang metadata ng kanta (artist, pamagat, album) ay ipinapadala sa napiling panlabas na serbisyo (MusicBrainz / iTunes) upang kumuha ng cover art. Kapag naka-off, walang metadata ng kanta ang ipinapadala.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes fallback</string>
-    <string name="cover_art_provider_itunes">Paghahanap sa iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (bukas na data)</string>
+    <string name="cover_art_privacy_notice">Privacy: Kapag naka-enable, ang kasalukuyang metadata ng kanta (artist, pamagat, album) ay ipinapadala sa napiling panlabas na serbisyo (MusicBrainz / Apple Music) upang kumuha ng cover art. Kapag naka-off, walang metadata ng kanta ang ipinapadala.</string>
     <string name="cover_art_provider_off">Naka-off (logo ng istasyon lang)</string>
     <string name="eq_active_on_playback">Ilalapat ang mga setting kapag nagsimula ang playback</string>
     <string name="eq_enable">I-enable ang equalizer</string>

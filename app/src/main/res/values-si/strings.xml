@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">ධාවන ලැයිස්තුව නැවත නම් කරන්න</string>
     <string name="action_reset">යළි පිහිටුවන්න</string>
     <string name="action_station_gain">නාලිකා ශබ්ද මට්ටම</string>
-    <string name="cover_art_disabled_hint">ඇල්බම කවර සෙවීම අක්‍රියයි. MusicBrainz හෝ iTunes භාවිතයෙන් සබල කිරීමට මෙහි තට්ටු කරන්න.</string>
+    <string name="cover_art_disabled_hint">ඇල්බම කවර සෙවීම අක්‍රියයි. MusicBrainz හෝ Apple Music භාවිතයෙන් සබල කිරීමට මෙහි තට්ටු කරන්න.</string>
     <string name="cover_art_enable_label">ඇල්බම කවර සෙවීම සබල කරන්න</string>
-    <string name="cover_art_privacy_notice">පෞද්ගලිකත්වය: සබල කළ විට, කවර රූපය ලබා ගැනීමට වත්මන් ගීතයේ පාරදත්ත (කලාකරු, මාතෘකාව, ඇල්බමය) තෝරාගත් බාහිර සේවාවට (MusicBrainz / iTunes) යවනු ලැබේ. අක්‍රිය කළ විට කිසිදු දත්තයක් නොයවයි.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes විකල්පය</string>
-    <string name="cover_art_provider_itunes">iTunes සෙවීම</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (විවෘත දත්ත)</string>
+    <string name="cover_art_privacy_notice">පෞද්ගලිකත්වය: සබල කළ විට, කවර රූපය ලබා ගැනීමට වත්මන් ගීතයේ පාරදත්ත (කලාකරු, මාතෘකාව, ඇල්බමය) තෝරාගත් බාහිර සේවාවට (MusicBrainz / Apple Music) යවනු ලැබේ. අක්‍රිය කළ විට කිසිදු දත්තයක් නොයවයි.</string>
     <string name="cover_art_provider_off">අක්‍රියයි (නාලිකා ලාංඡනය පමණි)</string>
     <string name="eq_active_on_playback">ධාවනය ආරම්භ වූ විට සැකසීම් ක්‍රියාත්මක වේ</string>
     <string name="eq_enable">Equalizer සබල කරන්න</string>

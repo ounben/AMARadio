@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">Yí orúkọ àkójọ orin padà</string>
     <string name="action_reset">Tún ṣe</string>
     <string name="action_station_gain">Ìwọ̀n ohùn ibùdó</string>
-    <string name="cover_art_disabled_hint">Ìwádìí àwòrán àwo-orin wà ní pípa. Tẹ ibí láti tan án pẹ̀lú MusicBrainz tàbí iTunes.</string>
+    <string name="cover_art_disabled_hint">Ìwádìí àwòrán àwo-orin wà ní pípa. Tẹ ibí láti tan án pẹ̀lú MusicBrainz tàbí Apple Music.</string>
     <string name="cover_art_enable_label">Tan ìwádìí àwòrán àwo-orin</string>
-    <string name="cover_art_privacy_notice">Àṣírí: Nígbà tí a bá tan án, a ó fi dátà orin lọ́wọ́lọ́wọ́ (olorin, àkọlé, àwo-orin) ránṣẹ́ sí iṣẹ́ ìta tí a yàn (MusicBrainz / iTunes) láti gba àwòrán ìbòrí. Nígbà tí a bá pa á, kò sí dátà tí a ó fi ránṣẹ́.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + àṣàyàn kejì iTunes</string>
-    <string name="cover_art_provider_itunes">Ìwádìí iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (dátà ṣíṣí)</string>
+    <string name="cover_art_privacy_notice">Àṣírí: Nígbà tí a bá tan án, a ó fi dátà orin lọ́wọ́lọ́wọ́ (olorin, àkọlé, àwo-orin) ránṣẹ́ sí iṣẹ́ ìta tí a yàn (MusicBrainz / Apple Music) láti gba àwòrán ìbòrí. Nígbà tí a bá pa á, kò sí dátà tí a ó fi ránṣẹ́.</string>
     <string name="cover_art_provider_off">Pípa (àmì ibùdó nìkan)</string>
     <string name="eq_active_on_playback">Àwọn ètò yóò ṣiṣẹ́ nígbà tí ṣíṣẹ̀ bá bẹ̀rẹ̀</string>
     <string name="eq_enable">Tan Equalizer</string>

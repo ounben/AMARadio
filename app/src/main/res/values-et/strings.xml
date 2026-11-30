@@ -471,10 +471,7 @@
     <string name="action_station_gain">Jaama helitugevus</string>
     <string name="cover_art_disabled_hint">Albumikaane otsing on välja lülitatud. Puuduta siin, et see MusicBrainzi või iTunesi abil lubada.</string>
     <string name="cover_art_enable_label">Luba albumikaane otsing</string>
-    <string name="cover_art_privacy_notice">Privaatsus: kui see on lubatud, saadetakse praeguse loo metaandmed (esitaja, pealkiri, album) kaanepildi toomiseks valitud välisteenusele (MusicBrainz / iTunes). Kui see on välja lülitatud, ei saadeta loo metaandmeid.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunesi varuvariant</string>
-    <string name="cover_art_provider_itunes">iTunesi otsing</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (avatud andmed)</string>
+    <string name="cover_art_privacy_notice">Privaatsus: kui see on lubatud, saadetakse praeguse loo metaandmed (esitaja, pealkiri, album) kaanepildi toomiseks valitud välisteenusele (MusicBrainz / Apple Music). Kui see on välja lülitatud, ei saadeta loo metaandmeid.</string>
     <string name="cover_art_provider_off">Väljas (ainult jaama logo)</string>
     <string name="eq_active_on_playback">Seaded rakenduvad taasesituse alustamisel</string>
     <string name="eq_enable">Luba ekvalaiser</string>

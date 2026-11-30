@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">Playlist umbenennen</string>
 <string name="action_reset">Zurücksetzen</string>
     <string name="action_station_gain">Senderlautstärke</string>
-    <string name="cover_art_disabled_hint">Die Online-Suche nach Albumcovern ist deaktiviert. Tippen Sie hier, um sie über MusicBrainz oder iTunes zu aktivieren.</string>
+    <string name="cover_art_disabled_hint">Die Online-Suche nach Albumcovern ist deaktiviert. Tippen Sie hier, um sie über MusicBrainz oder Apple Music zu aktivieren.</string>
     <string name="cover_art_enable_label">Albumcover-Suche aktivieren</string>
-    <string name="cover_art_privacy_notice">Datenschutz: Wenn aktiviert, werden aktuelle Titel-Metadaten (Interpret, Titel, Album) an den gewählten externen Dienst (MusicBrainz / iTunes) gesendet, um Coverbilder abzurufen. Wenn deaktiviert, werden keine Titel-Metadaten gesendet.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes-Fallback</string>
-    <string name="cover_art_provider_itunes">iTunes-Suche</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (offene Daten)</string>
+    <string name="cover_art_privacy_notice">Datenschutz: Wenn aktiviert, werden aktuelle Titel-Metadaten (Interpret, Titel, Album) an den gewählten externen Dienst (MusicBrainz / Apple Music) gesendet, um Coverbilder abzurufen. Wenn deaktiviert, werden keine Titel-Metadaten gesendet.</string>
     <string name="cover_art_provider_off">Aus (nur Senderlogo)</string>
     <string name="eq_active_on_playback">Einstellungen werden angewendet, sobald die Wiedergabe startet</string>
     <string name="eq_enable">Equalizer aktivieren</string>

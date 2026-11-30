@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Byt namn på spellista</string>
     <string name="action_reset">Återställ</string>
     <string name="action_station_gain">Stationsvolym</string>
-    <string name="cover_art_disabled_hint">Sökning efter albumomslag är avstängd. Tryck här för att aktivera med MusicBrainz eller iTunes.</string>
+    <string name="cover_art_disabled_hint">Sökning efter albumomslag är avstängd. Tryck här för att aktivera med MusicBrainz eller Apple Music.</string>
     <string name="cover_art_enable_label">Aktivera sökning efter albumomslag</string>
-    <string name="cover_art_privacy_notice">Integritet: När aktiverat skickas aktuell låtmetadata (artist, titel, album) till vald extern tjänst (MusicBrainz / iTunes) för att hämta omslagsbild. När avstängt skickas ingen metadata.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes-reserv</string>
-    <string name="cover_art_provider_itunes">iTunes-sökning</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (öppna data)</string>
+    <string name="cover_art_privacy_notice">Integritet: När aktiverat skickas aktuell låtmetadata (artist, titel, album) till vald extern tjänst (MusicBrainz / Apple Music) för att hämta omslagsbild. När avstängt skickas ingen metadata.</string>
     <string name="cover_art_provider_off">Av (endast stationslogotyp)</string>
     <string name="eq_active_on_playback">Inställningarna tillämpas när uppspelningen startar</string>
     <string name="eq_enable">Aktivera equalizer</string>

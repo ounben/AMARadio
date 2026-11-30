@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Semmi mill-ġdid il-playlist</string>
     <string name="action_reset">Irrisettja</string>
     <string name="action_station_gain">Volum tal-istazzjon</string>
-    <string name="cover_art_disabled_hint">It-tfittxija tal-qoxra tal-album hija mitfija. Tektek hawn biex tattivaha b\'MusicBrainz jew iTunes.</string>
+    <string name="cover_art_disabled_hint">It-tfittxija tal-qoxra tal-album hija mitfija. Tektek hawn biex tattivaha b\'MusicBrainz jew Apple Music.</string>
     <string name="cover_art_enable_label">Attiva t-tfittxija tal-qoxra tal-album</string>
-    <string name="cover_art_privacy_notice">Privatezza: Meta attivata, il-metadejta tal-kanzunetta attwali (artist, titlu, album) tintbagħat lis-servizz estern magħżul (MusicBrainz / iTunes) biex tinġieb il-qoxra. Meta mitfija, ma tintbagħat l-ebda metadejta.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + alternattiva iTunes</string>
-    <string name="cover_art_provider_itunes">Tfittxija iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (dejta miftuħa)</string>
+    <string name="cover_art_privacy_notice">Privatezza: Meta attivata, il-metadejta tal-kanzunetta attwali (artist, titlu, album) tintbagħat lis-servizz estern magħżul (MusicBrainz / Apple Music) biex tinġieb il-qoxra. Meta mitfija, ma tintbagħat l-ebda metadejta.</string>
     <string name="cover_art_provider_off">Mitfi (logo tal-istazzjon biss)</string>
     <string name="eq_active_on_playback">Is-settings japplikaw meta jibda l-plejbek</string>
     <string name="eq_enable">Attiva l-equalizer</string>

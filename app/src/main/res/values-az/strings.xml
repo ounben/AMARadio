@@ -470,12 +470,9 @@
     <string name="favorite_list_rename">Pleylistin adını dəyiş</string>
     <string name="action_reset">Sıfırla</string>
     <string name="action_station_gain">Stansiya səs səviyyəsi</string>
-    <string name="cover_art_disabled_hint">Albom örtüyü axtarışı söndürülüb. MusicBrainz və ya iTunes ilə aktivləşdirmək üçün buraya toxunun.</string>
+    <string name="cover_art_disabled_hint">Albom örtüyü axtarışı söndürülüb. MusicBrainz və ya Apple Music ilə aktivləşdirmək üçün buraya toxunun.</string>
     <string name="cover_art_enable_label">Albom örtüyü axtarışını aktivləşdir</string>
-    <string name="cover_art_privacy_notice">Məxfilik: Aktiv olduqda, örtük şəkli yükləmək üçün cari mahnının metadatası (ifaçı, ad, albom) seçilmiş xarici xidmətə (MusicBrainz / iTunes) göndərilir. Söndürüldükdə heç bir metadata göndərilmir.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes ehtiyatı</string>
-    <string name="cover_art_provider_itunes">iTunes Axtarışı</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (açıq məlumat)</string>
+    <string name="cover_art_privacy_notice">Məxfilik: Aktiv olduqda, örtük şəkli yükləmək üçün cari mahnının metadatası (ifaçı, ad, albom) seçilmiş xarici xidmətə (MusicBrainz / Apple Music) göndərilir. Söndürüldükdə heç bir metadata göndərilmir.</string>
     <string name="cover_art_provider_off">Söndürülü (yalnız stansiya loqosu)</string>
     <string name="eq_active_on_playback">Parametrlər oxutma başladıqda tətbiq olunacaq</string>
     <string name="eq_enable">Ekvalayzeri aktivləşdir</string>

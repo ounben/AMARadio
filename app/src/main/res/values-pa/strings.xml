@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">ਪਲੇਲਿਸਟ ਦਾ ਨਾਮ ਬਦਲੋ</string>
     <string name="action_reset">ਰੀਸੈਟ ਕਰੋ</string>
     <string name="action_station_gain">ਸਟੇਸ਼ਨ ਵਾਲੀਅਮ</string>
-    <string name="cover_art_disabled_hint">ਐਲਬਮ ਕਵਰ ਖੋਜ ਬੰਦ ਹੈ। MusicBrainz ਜਾਂ iTunes ਰਾਹੀਂ ਇਸਨੂੰ ਚਾਲੂ ਕਰਨ ਲਈ ਇੱਥੇ ਟੈਪ ਕਰੋ।</string>
+    <string name="cover_art_disabled_hint">ਐਲਬਮ ਕਵਰ ਖੋਜ ਬੰਦ ਹੈ। MusicBrainz ਜਾਂ Apple Music ਰਾਹੀਂ ਇਸਨੂੰ ਚਾਲੂ ਕਰਨ ਲਈ ਇੱਥੇ ਟੈਪ ਕਰੋ।</string>
     <string name="cover_art_enable_label">ਐਲਬਮ ਕਵਰ ਖੋਜ ਚਾਲੂ ਕਰੋ</string>
-    <string name="cover_art_privacy_notice">ਗੋਪਨੀਯਤਾ: ਚਾਲੂ ਹੋਣ \'ਤੇ, ਕਵਰ ਚਿੱਤਰ ਲਿਆਉਣ ਲਈ ਮੌਜੂਦਾ ਗੀਤ ਦਾ ਮੈਟਾਡੇਟਾ (ਕਲਾਕਾਰ, ਸਿਰਲੇਖ, ਐਲਬਮ) ਚੁਣੀ ਗਈ ਬਾਹਰੀ ਸੇਵਾ (MusicBrainz / iTunes) ਨੂੰ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ। ਬੰਦ ਹੋਣ \'ਤੇ ਕੋਈ ਡੇਟਾ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes ਵਿਕਲਪ</string>
-    <string name="cover_art_provider_itunes">iTunes ਖੋਜ</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ਓਪਨ ਡੇਟਾ)</string>
+    <string name="cover_art_privacy_notice">ਗੋਪਨੀਯਤਾ: ਚਾਲੂ ਹੋਣ \'ਤੇ, ਕਵਰ ਚਿੱਤਰ ਲਿਆਉਣ ਲਈ ਮੌਜੂਦਾ ਗੀਤ ਦਾ ਮੈਟਾਡੇਟਾ (ਕਲਾਕਾਰ, ਸਿਰਲੇਖ, ਐਲਬਮ) ਚੁਣੀ ਗਈ ਬਾਹਰੀ ਸੇਵਾ (MusicBrainz / Apple Music) ਨੂੰ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ। ਬੰਦ ਹੋਣ \'ਤੇ ਕੋਈ ਡੇਟਾ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।</string>
     <string name="cover_art_provider_off">ਬੰਦ (ਸਿਰਫ਼ ਸਟੇਸ਼ਨ ਲੋਗੋ)</string>
     <string name="eq_active_on_playback">ਪਲੇਬੈਕ ਸ਼ੁਰੂ ਹੋਣ \'ਤੇ ਸੈਟਿੰਗਾਂ ਲਾਗੂ ਹੋਣਗੀਆਂ</string>
     <string name="eq_enable">ਇਕੁਅਲਾਈਜ਼ਰ ਚਾਲੂ ਕਰੋ</string>

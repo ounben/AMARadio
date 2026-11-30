@@ -470,12 +470,9 @@
     <string name="favorite_list_rename">አጫዋች ዝርዝር እንደገና ሰይም</string>
     <string name="action_reset">ዳግም አስጀምር</string>
     <string name="action_station_gain">የጣቢያ ድምጽ</string>
-    <string name="cover_art_disabled_hint">የአልበም ሽፋን ፍለጋ ጠፍቷል። MusicBrainz ወይም iTunes በመጠቀም ለማንቃት እዚህ ይንኩ።</string>
+    <string name="cover_art_disabled_hint">የአልበም ሽፋን ፍለጋ ጠፍቷል። MusicBrainz ወይም Apple Music በመጠቀም ለማንቃት እዚህ ይንኩ።</string>
     <string name="cover_art_enable_label">የአልበም ሽፋን ፍለጋን አንቃ</string>
-    <string name="cover_art_privacy_notice">ግላዊነት፦ ሲነቃ የአሁኑ የዘፈን ዲበ ዳታ (አርቲስት፣ ርዕስ፣ አልበም) የሽፋን ምስል ለማምጣት ወደ ተመረጠው የውጪ አገልግሎት (MusicBrainz / iTunes) ይላካል። ሲጠፋ ምንም የዘፈን ዲበ ዳታ አይላክም።</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes ተለዋጭ</string>
-    <string name="cover_art_provider_itunes">iTunes ፍለጋ</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ክፍት ውሂብ)</string>
+    <string name="cover_art_privacy_notice">ግላዊነት፦ ሲነቃ የአሁኑ የዘፈን ዲበ ዳታ (አርቲስት፣ ርዕስ፣ አልበም) የሽፋን ምስል ለማምጣት ወደ ተመረጠው የውጪ አገልግሎት (MusicBrainz / Apple Music) ይላካል። ሲጠፋ ምንም የዘፈን ዲበ ዳታ አይላክም።</string>
     <string name="cover_art_provider_off">ጠፍቷል (የጣቢያ አርማ ብቻ)</string>
     <string name="eq_active_on_playback">መልሶ ማጫወት ሲጀምር ቅንብሮች ይተገበራሉ</string>
     <string name="eq_enable">ኢኳላይዘር አንቃ</string>

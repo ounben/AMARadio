@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">ప్లేలిస్ట్ పేరు మార్చు</string>
     <string name="action_reset">రీసెట్ చేయి</string>
     <string name="action_station_gain">స్టేషన్ వాల్యూమ్</string>
-    <string name="cover_art_disabled_hint">ఆల్బమ్ కవర్ శోధన ఆఫ్‌లో ఉంది. MusicBrainz లేదా iTunes ద్వారా ఆన్ చేయడానికి ఇక్కడ నొక్కండి.</string>
+    <string name="cover_art_disabled_hint">ఆల్బమ్ కవర్ శోధన ఆఫ్‌లో ఉంది. MusicBrainz లేదా Apple Music ద్వారా ఆన్ చేయడానికి ఇక్కడ నొక్కండి.</string>
     <string name="cover_art_enable_label">ఆల్బమ్ కవర్ శోధనను ఆన్ చేయి</string>
-    <string name="cover_art_privacy_notice">గోప్యత: ఆన్ చేసినప్పుడు, కవర్ చిత్రాన్ని పొందడానికి ప్రస్తుత పాట మెటాడేటా (కళాకారుడు, శీర్షిక, ఆల్బమ్) ఎంచుకున్న బాహ్య సేవకు (MusicBrainz / iTunes) పంపబడుతుంది. ఆఫ్ చేసినప్పుడు ఏ డేటా పంపబడదు.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes ప్రత్యామ్నాయం</string>
-    <string name="cover_art_provider_itunes">iTunes శోధన</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ఓపెన్ డేటా)</string>
+    <string name="cover_art_privacy_notice">గోప్యత: ఆన్ చేసినప్పుడు, కవర్ చిత్రాన్ని పొందడానికి ప్రస్తుత పాట మెటాడేటా (కళాకారుడు, శీర్షిక, ఆల్బమ్) ఎంచుకున్న బాహ్య సేవకు (MusicBrainz / Apple Music) పంపబడుతుంది. ఆఫ్ చేసినప్పుడు ఏ డేటా పంపబడదు.</string>
     <string name="cover_art_provider_off">ఆఫ్ (స్టేషన్ లోగో మాత్రమే)</string>
     <string name="eq_active_on_playback">ప్లేబ్యాక్ ప్రారంభమైనప్పుడు సెట్టింగ్‌లు వర్తిస్తాయి</string>
     <string name="eq_enable">ఈక్వలైజర్‌ని ఆన్ చేయి</string>

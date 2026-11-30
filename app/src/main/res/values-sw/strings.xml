@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Badilisha jina la orodha ya kucheza</string>
     <string name="action_reset">Weka upya</string>
     <string name="action_station_gain">Sauti ya kituo</string>
-    <string name="cover_art_disabled_hint">Utafutaji wa jalada la albamu umezimwa. Gusa hapa ili kuwasha kwa kutumia MusicBrainz au iTunes.</string>
+    <string name="cover_art_disabled_hint">Utafutaji wa jalada la albamu umezimwa. Gusa hapa ili kuwasha kwa kutumia MusicBrainz au Apple Music.</string>
     <string name="cover_art_enable_label">Washa utafutaji wa jalada la albamu</string>
-    <string name="cover_art_privacy_notice">Faragha: Inapowashwa, metadata ya wimbo wa sasa (msanii, kichwa, albamu) hutumwa kwa huduma ya nje iliyochaguliwa (MusicBrainz / iTunes) ili kupata jalada. Ikizimwa, hakuna data inayotumwa.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + mbadala wa iTunes</string>
-    <string name="cover_art_provider_itunes">Utafutaji wa iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (data wazi)</string>
+    <string name="cover_art_privacy_notice">Faragha: Inapowashwa, metadata ya wimbo wa sasa (msanii, kichwa, albamu) hutumwa kwa huduma ya nje iliyochaguliwa (MusicBrainz / Apple Music) ili kupata jalada. Ikizimwa, hakuna data inayotumwa.</string>
     <string name="cover_art_provider_off">Imezimwa (nembo ya kituo pekee)</string>
     <string name="eq_active_on_playback">Mipangilio itatumika uchezaji utakapoanza</string>
     <string name="eq_enable">Washa kisawazisha sauti (Equalizer)</string>

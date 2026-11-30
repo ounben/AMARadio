@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Pervardyti grojaraštį</string>
     <string name="action_reset">Atstatyti</string>
     <string name="action_station_gain">Stoties garsumas</string>
-    <string name="cover_art_disabled_hint">Albumų viršelių paieška išjungta. Bakstelėkite čia, kad ją įjungtumėte naudodami „MusicBrainz“ arba „iTunes“.</string>
+    <string name="cover_art_disabled_hint">Albumų viršelių paieška išjungta. Bakstelėkite čia, kad ją įjungtumėte naudodami „MusicBrainz“ arba „Apple Music“.</string>
     <string name="cover_art_enable_label">Įjungti albumų viršelių paiešką</string>
-    <string name="cover_art_privacy_notice">Privatumas: kai įjungta, dabartinės dainos metaduomenys (atlikėjas, pavadinimas, albumas) siunčiami pasirinktai išorinei paslaugai („MusicBrainz“ / „iTunes“) viršeliui gauti. Kai išjungta, jokie duomenys nesiunčiami.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + atsarginis iTunes</string>
-    <string name="cover_art_provider_itunes">iTunes paieška</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (atviri duomenys)</string>
+    <string name="cover_art_privacy_notice">Privatumas: kai įjungta, dabartinės dainos metaduomenys (atlikėjas, pavadinimas, albumas) siunčiami pasirinktai išorinei paslaugai („MusicBrainz“ / „Apple Music“) viršeliui gauti. Kai išjungta, jokie duomenys nesiunčiami.</string>
     <string name="cover_art_provider_off">Išjungta (tik stoties logotipas)</string>
     <string name="eq_active_on_playback">Nustatymai bus pritaikyti prasidėjus atkūrimui</string>
     <string name="eq_enable">Įjungti ekvalaizerį</string>

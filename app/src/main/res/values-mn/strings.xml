@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">Тоглуулах жагсаалтын нэр өөрчлөх</string>
     <string name="action_reset">Дахин тохируулах</string>
     <string name="action_station_gain">Станцын дууны түвшин</string>
-    <string name="cover_art_disabled_hint">Цомгийн хавтас хайхыг унтраасан. MusicBrainz эсвэл iTunes ашиглан идэвхжүүлэхийн тулд энд дарна уу.</string>
+    <string name="cover_art_disabled_hint">Цомгийн хавтас хайхыг унтраасан. MusicBrainz эсвэл Apple Music ашиглан идэвхжүүлэхийн тулд энд дарна уу.</string>
     <string name="cover_art_enable_label">Цомгийн хавтас хайхыг идэвхжүүлэх</string>
-    <string name="cover_art_privacy_notice">Нууцлал: Идэвхжүүлсэн үед хавтасны зураг татахын тулд одоогийн дууны мета өгөгдлийг (уран бүтээлч, нэр, цомог) сонгосон гадаад үйлчилгээ рүү (MusicBrainz / iTunes) илгээнэ. Унтраасан үед ямар ч өгөгдөл илгээхгүй.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + нөөц iTunes</string>
-    <string name="cover_art_provider_itunes">iTunes хайлт</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (нээлттэй өгөгдөл)</string>
+    <string name="cover_art_privacy_notice">Нууцлал: Идэвхжүүлсэн үед хавтасны зураг татахын тулд одоогийн дууны мета өгөгдлийг (уран бүтээлч, нэр, цомог) сонгосон гадаад үйлчилгээ рүү (MusicBrainz / Apple Music) илгээнэ. Унтраасан үед ямар ч өгөгдөл илгээхгүй.</string>
     <string name="cover_art_provider_off">Унтраах (зөвхөн станцын лого)</string>
     <string name="eq_active_on_playback">Тоглуулалт эхлэх үед тохиргоо хэрэгжинэ</string>
     <string name="eq_enable">Эквалайзер идэвхжүүлэх</string>

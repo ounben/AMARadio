@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">প্লেলিস্টের নাম পরিবর্তন করুন</string>
     <string name="action_reset">রিসেট করুন</string>
     <string name="action_station_gain">স্টেশন ভলিউম</string>
-    <string name="cover_art_disabled_hint">অ্যালবাম আর্ট অনুসন্ধান বন্ধ আছে। MusicBrainz বা iTunes ব্যবহার করে এটি চালু করতে এখানে ট্যাপ করুন।</string>
+    <string name="cover_art_disabled_hint">অ্যালবাম আর্ট অনুসন্ধান বন্ধ আছে। MusicBrainz বা Apple Music ব্যবহার করে এটি চালু করতে এখানে ট্যাপ করুন।</string>
     <string name="cover_art_enable_label">অ্যালবাম আর্ট অনুসন্ধান চালু করুন</string>
-    <string name="cover_art_privacy_notice">গোপনীয়তা: চালু থাকলে, কভার আর্ট আনার জন্য বর্তমান গানের মেটাডেটা (শিল্পী, শিরোনাম, অ্যালবাম) নির্বাচিত বাহ্যিক পরিষেবা (MusicBrainz / iTunes)-এ পাঠানো হয়। বন্ধ থাকলে কোনো গানের মেটাডেটা পাঠানো হয় না।</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes বিকল্প</string>
-    <string name="cover_art_provider_itunes">iTunes অনুসন্ধান</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ওপেন ডেটা)</string>
+    <string name="cover_art_privacy_notice">গোপনীয়তা: চালু থাকলে, কভার আর্ট আনার জন্য বর্তমান গানের মেটাডেটা (শিল্পী, শিরোনাম, অ্যালবাম) নির্বাচিত বাহ্যিক পরিষেবা (MusicBrainz / Apple Music)-এ পাঠানো হয়। বন্ধ থাকলে কোনো গানের মেটাডেটা পাঠানো হয় না।</string>
     <string name="cover_art_provider_off">বন্ধ (শুধুমাত্র স্টেশন লোগো)</string>
     <string name="eq_active_on_playback">প্লেব্যাক শুরু হলে সেটিংস প্রযোজ্য হবে</string>
     <string name="eq_enable">ইকুয়ালাইজার চালু করুন</string>

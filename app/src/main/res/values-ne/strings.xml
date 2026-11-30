@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">प्लेलिस्टको नाम फेर्नुहोस्</string>
     <string name="action_reset">रिसेट गर्नुहोस्</string>
     <string name="action_station_gain">स्टेसन भोल्युम</string>
-    <string name="cover_art_disabled_hint">एल्बम कभर खोजी बन्द छ। MusicBrainz वा iTunes प्रयोग गरी यसलाई सक्षम गर्न यहाँ ट्याप गर्नुहोस्।</string>
+    <string name="cover_art_disabled_hint">एल्बम कभर खोजी बन्द छ। MusicBrainz वा Apple Music प्रयोग गरी यसलाई सक्षम गर्न यहाँ ट्याप गर्नुहोस्।</string>
     <string name="cover_art_enable_label">एल्बम कभर खोजी सक्षम गर्नुहोस्</string>
-    <string name="cover_art_privacy_notice">गोपनीयता: सक्षम हुँदा, कभर तस्बिर ल्याउन हालको गीतको मेटाडेटा (कलाकार, शीर्षक, एल्बम) छानिएको बाह्य सेवा (MusicBrainz / iTunes) मा पठाइन्छ। बन्द हुँदा कुनै मेटाडेटा पठाइँदैन।</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes विकल्प</string>
-    <string name="cover_art_provider_itunes">iTunes खोजी</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (खुला डाटा)</string>
+    <string name="cover_art_privacy_notice">गोपनीयता: सक्षम हुँदा, कभर तस्बिर ल्याउन हालको गीतको मेटाडेटा (कलाकार, शीर्षक, एल्बम) छानिएको बाह्य सेवा (MusicBrainz / Apple Music) मा पठाइन्छ। बन्द हुँदा कुनै मेटाडेटा पठाइँदैन।</string>
     <string name="cover_art_provider_off">बन्द (स्टेसन लोगो मात्र)</string>
     <string name="eq_active_on_playback">प्लेब्याक सुरु हुँदा सेटिङहरू लागू हुनेछन्</string>
     <string name="eq_enable">इक्वेलाइजर सक्षम गर्नुहोस्</string>

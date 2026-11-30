@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Renommer la playlist</string>
     <string name="action_reset">Réinitialiser</string>
     <string name="action_station_gain">Volume de la station</string>
-    <string name="cover_art_disabled_hint">La recherche de pochettes d\'album est désactivée. Appuyez ici pour l\'activer via MusicBrainz ou iTunes.</string>
+    <string name="cover_art_disabled_hint">La recherche de pochettes d\'album est désactivée. Appuyez ici pour l\'activer via MusicBrainz ou Apple Music.</string>
     <string name="cover_art_enable_label">Activer la recherche de pochettes d\'album</string>
-    <string name="cover_art_privacy_notice">Confidentialité : lorsqu\'activée, les métadonnées du titre en cours (artiste, titre, album) sont envoyées au service externe sélectionné (MusicBrainz / iTunes) pour récupérer la pochette. Lorsqu\'elle est désactivée, aucune métadonnée n\'est envoyée.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + secours iTunes</string>
-    <string name="cover_art_provider_itunes">Recherche iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (données ouvertes)</string>
+    <string name="cover_art_privacy_notice">Confidentialité : lorsqu\'activée, les métadonnées du titre en cours (artiste, titre, album) sont envoyées au service externe sélectionné (MusicBrainz / Apple Music) pour récupérer la pochette. Lorsqu\'elle est désactivée, aucune métadonnée n\'est envoyée.</string>
     <string name="cover_art_provider_off">Désactivé (logo de la station uniquement)</string>
     <string name="eq_active_on_playback">Les paramètres s\'appliqueront au démarrage de la lecture</string>
     <string name="eq_enable">Activer l\'égaliseur</string>

@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">تغییر نام لیست پخش</string>
     <string name="action_reset">بازنشانی</string>
     <string name="action_station_gain">میزان صدای ایستگاه</string>
-    <string name="cover_art_disabled_hint">جستجوی کاور آلبوم خاموش است. برای فعال‌سازی با MusicBrainz یا iTunes اینجا ضربه بزنید.</string>
+    <string name="cover_art_disabled_hint">جستجوی کاور آلبوم خاموش است. برای فعال‌سازی با MusicBrainz یا Apple Music اینجا ضربه بزنید.</string>
     <string name="cover_art_enable_label">فعال‌سازی جستجوی کاور آلبوم</string>
-    <string name="cover_art_privacy_notice">حریم خصوصی: در صورت فعال بودن، فراداده آهنگ فعلی (هنرمند، عنوان، آلبوم) برای دریافت تصویر کاور به سرویس خارجی انتخاب‌شده (MusicBrainz / iTunes) ارسال می‌شود. در صورت خاموش بودن، هیچ فراداده‌ای ارسال نمی‌شود.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + جایگزین iTunes</string>
-    <string name="cover_art_provider_itunes">جستجوی iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (داده باز)</string>
+    <string name="cover_art_privacy_notice">حریم خصوصی: در صورت فعال بودن، فراداده آهنگ فعلی (هنرمند، عنوان، آلبوم) برای دریافت تصویر کاور به سرویس خارجی انتخاب‌شده (MusicBrainz / Apple Music) ارسال می‌شود. در صورت خاموش بودن، هیچ فراداده‌ای ارسال نمی‌شود.</string>
     <string name="cover_art_provider_off">خاموش (فقط لوگوی ایستگاه)</string>
     <string name="eq_active_on_playback">تنظیمات با شروع پخش اعمال می‌شوند</string>
     <string name="eq_enable">فعال‌سازی اکولایزر</string>

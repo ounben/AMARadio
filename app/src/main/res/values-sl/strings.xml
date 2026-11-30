@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Preimenuj seznam predvajanja</string>
     <string name="action_reset">Ponastavi</string>
     <string name="action_station_gain">Glasnost postaje</string>
-    <string name="cover_art_disabled_hint">Iskanje naslovnic albumov je izklopljeno. Tapnite tukaj, da ga omogočite prek MusicBrainz ali iTunes.</string>
+    <string name="cover_art_disabled_hint">Iskanje naslovnic albumov je izklopljeno. Tapnite tukaj, da ga omogočite prek MusicBrainz ali Apple Music.</string>
     <string name="cover_art_enable_label">Omogoči iskanje naslovnic albumov</string>
-    <string name="cover_art_privacy_notice">Zasebnost: Ko je omogočeno, se metapodatki trenutne skladbe (izvajalec, naslov, album) pošljejo izbrani zunanji storitvi (MusicBrainz / iTunes) za prenos naslovnice. Ko je izklopljeno, se podatki ne pošiljajo.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + rezervni iTunes</string>
-    <string name="cover_art_provider_itunes">Iskanje iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (odprti podatki)</string>
+    <string name="cover_art_privacy_notice">Zasebnost: Ko je omogočeno, se metapodatki trenutne skladbe (izvajalec, naslov, album) pošljejo izbrani zunanji storitvi (MusicBrainz / Apple Music) za prenos naslovnice. Ko je izklopljeno, se podatki ne pošiljajo.</string>
     <string name="cover_art_provider_off">Izklopljeno (samo logotip postaje)</string>
     <string name="eq_active_on_playback">Nastavitve bodo uporabljene ob začetku predvajanja</string>
     <string name="eq_enable">Omogoči izenačevalnik</string>

@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Gi spillelisten nytt navn</string>
     <string name="action_reset">Tilbakestill</string>
     <string name="action_station_gain">Stasjonsvolum</string>
-    <string name="cover_art_disabled_hint">Oppslag av albumgrafikk er slått av. Trykk her for å aktivere med MusicBrainz eller iTunes.</string>
+    <string name="cover_art_disabled_hint">Oppslag av albumgrafikk er slått av. Trykk her for å aktivere med MusicBrainz eller Apple Music.</string>
     <string name="cover_art_enable_label">Aktiver oppslag av albumgrafikk</string>
-    <string name="cover_art_privacy_notice">Personvern: Når aktivert sendes gjeldende sangmetadata (artist, tittel, album) til den valgte eksterne tjenesten (MusicBrainz / iTunes) for å hente omslagsbilde. Når slått av sendes ingen metadata.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes-reserve</string>
-    <string name="cover_art_provider_itunes">iTunes-søk</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (åpne data)</string>
+    <string name="cover_art_privacy_notice">Personvern: Når aktivert sendes gjeldende sangmetadata (artist, tittel, album) til den valgte eksterne tjenesten (MusicBrainz / Apple Music) for å hente omslagsbilde. Når slått av sendes ingen metadata.</string>
     <string name="cover_art_provider_off">Av (kun stasjonslogo)</string>
     <string name="eq_active_on_playback">Innstillingene trer i kraft når avspillingen starter</string>
     <string name="eq_enable">Aktiver equalizer</string>

@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">שנה שם רשימת השמעה</string>
     <string name="action_reset">איפוס</string>
     <string name="action_station_gain">עוצמת קול לתחנה</string>
-    <string name="cover_art_disabled_hint">חיפוש עטיפות אלבום כבוי. הקש כאן כדי להפעיל אותו באמצעות MusicBrainz או iTunes.</string>
+    <string name="cover_art_disabled_hint">חיפוש עטיפות אלבום כבוי. הקש כאן כדי להפעיל אותו באמצעות MusicBrainz או Apple Music.</string>
     <string name="cover_art_enable_label">הפעל חיפוש עטיפות אלבום</string>
-    <string name="cover_art_privacy_notice">פרטיות: כשהאפשרות מופעלת, מטא-נתוני השיר הנוכחי (אמן, כותר, אלבום) נשלחים לשירות החיצוני שנבחר (MusicBrainz / iTunes) כדי לטעון עטיפה. כשכבוי, לא נשלחים נתונים.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + גיבוי iTunes</string>
-    <string name="cover_art_provider_itunes">חיפוש iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (נתונים פתוחים)</string>
+    <string name="cover_art_privacy_notice">פרטיות: כשהאפשרות מופעלת, מטא-נתוני השיר הנוכחי (אמן, כותר, אלבום) נשלחים לשירות החיצוני שנבחר (MusicBrainz / Apple Music) כדי לטעון עטיפה. כשכבוי, לא נשלחים נתונים.</string>
     <string name="cover_art_provider_off">כבוי (לוגו תחנה בלבד)</string>
     <string name="eq_active_on_playback">ההגדרות יחולו עם תחילת ההשמעה</string>
     <string name="eq_enable">הפעל אקולייזר</string>

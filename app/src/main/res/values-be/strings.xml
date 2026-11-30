@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Перайменаваць плэйліст</string>
     <string name="action_reset">Скінуць</string>
     <string name="action_station_gain">Гучнасць станцыі</string>
-    <string name="cover_art_disabled_hint">Пошук вокладак альбомаў выключаны. Націсніце тут, каб уключыць яго праз MusicBrainz або iTunes.</string>
+    <string name="cover_art_disabled_hint">Пошук вокладак альбомаў выключаны. Націсніце тут, каб уключыць яго праз MusicBrainz або Apple Music.</string>
     <string name="cover_art_enable_label">Уключыць пошук вокладак альбомаў</string>
-    <string name="cover_art_privacy_notice">Канфідэнцыяльнасць: калі ўключана, метаданыя бягучай песні (выканаўца, назва, альбом) адпраўляюцца ў абраны знешні сэрвіс (MusicBrainz / iTunes) для загрузкі вокладкі. Калі выключана, метаданыя не адпраўляюцца.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + рэзервовы iTunes</string>
-    <string name="cover_art_provider_itunes">Пошук у iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (адкрытыя даныя)</string>
+    <string name="cover_art_privacy_notice">Канфідэнцыяльнасць: калі ўключана, метаданыя бягучай песні (выканаўца, назва, альбом) адпраўляюцца ў абраны знешні сэрвіс (MusicBrainz / Apple Music) для загрузкі вокладкі. Калі выключана, метаданыя не адпраўляюцца.</string>
     <string name="cover_art_provider_off">Выключана (толькі лагатып станцыі)</string>
     <string name="eq_active_on_playback">Налады будуць прыменены пасля пачатку прайгравання</string>
     <string name="eq_enable">Уключыць эквалайзер</string>

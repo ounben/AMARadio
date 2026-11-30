@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Ойнату тізімінің атауын өзгерту</string>
     <string name="action_reset">Қалпына келтіру</string>
     <string name="action_station_gain">Станция дыбысы</string>
-    <string name="cover_art_disabled_hint">Альбом мұқабасын іздеу өшірулі. MusicBrainz немесе iTunes арқылы қосу үшін осында түртіңіз.</string>
+    <string name="cover_art_disabled_hint">Альбом мұқабасын іздеу өшірулі. MusicBrainz немесе Apple Music арқылы қосу үшін осында түртіңіз.</string>
     <string name="cover_art_enable_label">Альбом мұқабасын іздеуді қосу</string>
-    <string name="cover_art_privacy_notice">Құпиялық: Қосылған кезде мұқабаны жүктеу үшін ағымдағы ән метадеректері (орындаушы, атауы, альбом) таңдалған сыртқы қызметке (MusicBrainz / iTunes) жіберіледі. Өшірулі кезде метадеректер жіберілмейді.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + резервтік iTunes</string>
-    <string name="cover_art_provider_itunes">iTunes іздеу</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ашық деректер)</string>
+    <string name="cover_art_privacy_notice">Құпиялық: Қосылған кезде мұқабаны жүктеу үшін ағымдағы ән метадеректері (орындаушы, атауы, альбом) таңдалған сыртқы қызметке (MusicBrainz / Apple Music) жіберіледі. Өшірулі кезде метадеректер жіберілмейді.</string>
     <string name="cover_art_provider_off">Өшірулі (тек станция логотипі)</string>
     <string name="eq_active_on_playback">Параметрлер ойнату басталғанда қолданылады</string>
     <string name="eq_enable">Эквалайзерді қосу</string>

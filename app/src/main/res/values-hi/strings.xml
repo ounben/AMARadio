@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">प्लेलिस्ट का नाम बदलें</string>
     <string name="action_reset">रीसेट करें</string>
     <string name="action_station_gain">स्टेशन वॉल्यूम</string>
-    <string name="cover_art_disabled_hint">एल्बम आर्ट खोज बंद है। MusicBrainz या iTunes का उपयोग करके इसे सक्षम करने के लिए यहां टैप करें।</string>
+    <string name="cover_art_disabled_hint">एल्बम आर्ट खोज बंद है। MusicBrainz या Apple Music का उपयोग करके इसे सक्षम करने के लिए यहां टैप करें।</string>
     <string name="cover_art_enable_label">एल्बम आर्ट खोज सक्षम करें</string>
-    <string name="cover_art_privacy_notice">गोपनीयता: सक्षम होने पर, कवर आर्ट प्राप्त करने के लिए वर्तमान गीत का मेटाडेटा (कलाकार, शीर्षक, एल्बम) चयनित बाहरी सेवा (MusicBrainz / iTunes) को भेजा जाता है। बंद होने पर कोई मेटाडेटा नहीं भेजा जाता।</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes फ़ॉलबैक</string>
-    <string name="cover_art_provider_itunes">iTunes खोज</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ओपन डेटा)</string>
+    <string name="cover_art_privacy_notice">गोपनीयता: सक्षम होने पर, कवर आर्ट प्राप्त करने के लिए वर्तमान गीत का मेटाडेटा (कलाकार, शीर्षक, एल्बम) चयनित बाहरी सेवा (MusicBrainz / Apple Music) को भेजा जाता है। बंद होने पर कोई मेटाडेटा नहीं भेजा जाता।</string>
     <string name="cover_art_provider_off">बंद (केवल स्टेशन लोगो)</string>
     <string name="eq_active_on_playback">प्लेबैक शुरू होने पर सेटिंग्स लागू होंगी</string>
     <string name="eq_enable">इक्वलाइज़र सक्षम करें</string>

@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">Thiya ngokutsha uluhlu lokudlala</string>
     <string name="action_reset">Seta kwakhona</string>
     <string name="action_station_gain">Ivolumu yesitishi</string>
-    <string name="cover_art_disabled_hint">Ukukhangela umfanekiso we-albhamu kucinyiwe. Cofa apha ukuze uyivule usebenzisa i-MusicBrainz okanye i-iTunes.</string>
+    <string name="cover_art_disabled_hint">Ukukhangela umfanekiso we-albhamu kucinyiwe. Cofa apha ukuze uyivule usebenzisa i-MusicBrainz okanye i-Apple Music.</string>
     <string name="cover_art_enable_label">Vula ukukhangela umfanekiso we-albhamu</string>
-    <string name="cover_art_privacy_notice">Ubumfihlo: Xa kuvuliwe, idatha yengoma yangoku (umculi, isihloko, ialbhamu) ithunyelwa kwinkonzo yangaphandle ekhethiweyo (MusicBrainz / iTunes) ukuze kufunyanwe umfanekiso. Xa kucinyiwe, akukho datha ithunyelwayo.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + indlela yesibini iTunes</string>
-    <string name="cover_art_provider_itunes">Ukukhangela kwe-iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (idatha evulekileyo)</string>
+    <string name="cover_art_privacy_notice">Ubumfihlo: Xa kuvuliwe, idatha yengoma yangoku (umculi, isihloko, ialbhamu) ithunyelwa kwinkonzo yangaphandle ekhethiweyo (MusicBrainz / Apple Music) ukuze kufunyanwe umfanekiso. Xa kucinyiwe, akukho datha ithunyelwayo.</string>
     <string name="cover_art_provider_off">Cimile (ilogo yesitishi kuphela)</string>
     <string name="eq_active_on_playback">Iisetingi ziya kusebenza xa ukudlala kuqala</string>
     <string name="eq_enable">Vula isilinganisi (Equalizer)</string>

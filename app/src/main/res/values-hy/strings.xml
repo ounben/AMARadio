@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Վերանվանել երգացանկը</string>
     <string name="action_reset">Վերականգնել</string>
     <string name="action_station_gain">Կայանի ձայնի բարձրությունը</string>
-    <string name="cover_art_disabled_hint">Ալբոմի շապիկի որոնումն անջատված է։ Հպեք այստեղ՝ MusicBrainz-ով կամ iTunes-ով միացնելու համար։</string>
+    <string name="cover_art_disabled_hint">Ալբոմի շապիկի որոնումն անջատված է։ Հպեք այստեղ՝ MusicBrainz-ով կամ Apple Music-ով միացնելու համար։</string>
     <string name="cover_art_enable_label">Միացնել ալբոմի շապիկի որոնումը</string>
-    <string name="cover_art_privacy_notice">Գաղտնիություն․ միացված լինելիս ընթացիկ երգի մետատվյալները (կատարող, վերնագիր, ալբոմ) ուղարկվում են ընտրված արտաքին ծառայությանը (MusicBrainz / iTunes)՝ շապիկը ներբեռնելու համար։ Անջատված լինելիս մետատվյալներ չեն ուղարկվում։</string>
-    <string name="cover_art_provider_auto">MusicBrainz + պահեստային iTunes</string>
-    <string name="cover_art_provider_itunes">iTunes որոնում</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (բաց տվյալներ)</string>
+    <string name="cover_art_privacy_notice">Գաղտնիություն․ միացված լինելիս ընթացիկ երգի մետատվյալները (կատարող, վերնագիր, ալբոմ) ուղարկվում են ընտրված արտաքին ծառայությանը (MusicBrainz / Apple Music)՝ շապիկը ներբեռնելու համար։ Անջատված լինելիս մետատվյալներ չեն ուղարկվում։</string>
     <string name="cover_art_provider_off">Անջատված (միայն կայանի լոգոն)</string>
     <string name="eq_active_on_playback">Կարգավորումները կկիրառվեն նվագարկումը սկսելիս</string>
     <string name="eq_enable">Միացնել էկվալայզերը</string>

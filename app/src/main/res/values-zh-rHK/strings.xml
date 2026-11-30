@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">重新命名播放清單</string>
     <string name="action_reset">重設</string>
     <string name="action_station_gain">電台音量</string>
-    <string name="cover_art_disabled_hint">專輯封面搜尋已關閉。點按此處即可透過 MusicBrainz 或 iTunes 啟用。</string>
+    <string name="cover_art_disabled_hint">專輯封面搜尋已關閉。點按此處即可透過 MusicBrainz 或 Apple Music 啟用。</string>
     <string name="cover_art_enable_label">啟用專輯封面搜尋</string>
-    <string name="cover_art_privacy_notice">私隱說明：啟用後，目前歌曲的詮釋資料（演出者、標題、專輯）會傳送至所選的外部服務（MusicBrainz / iTunes）以擷取封面圖片。關閉後不會傳送任何資料。</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes 備援</string>
-    <string name="cover_art_provider_itunes">iTunes 搜尋</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz（開放資料）</string>
+    <string name="cover_art_privacy_notice">私隱說明：啟用後，目前歌曲的詮釋資料（演出者、標題、專輯）會傳送至所選的外部服務（MusicBrainz / Apple Music）以擷取封面圖片。關閉後不會傳送任何資料。</string>
     <string name="cover_art_provider_off">關閉（僅顯示電台圖示）</string>
     <string name="eq_active_on_playback">設定將於開始播放時套用</string>
     <string name="eq_enable">啟用等化器</string>

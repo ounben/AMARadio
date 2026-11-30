@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">ဖွင့်စာရင်း အမည်ပြောင်းရန်</string>
     <string name="action_reset">ပြန်လည်သတ်မှတ်ရန်</string>
     <string name="action_station_gain">အသံလွှင့်ဌာန အသံအတိုးအကျယ်</string>
-    <string name="cover_art_disabled_hint">အယ်လ်ဘမ်ကာဗာ ရှာဖွေမှု ပိတ်ထားပါသည်။ MusicBrainz သို့မဟုတ် iTunes ဖြင့် ဖွင့်ရန် ဤနေရာကို နှိပ်ပါ။</string>
+    <string name="cover_art_disabled_hint">အယ်လ်ဘမ်ကာဗာ ရှာဖွေမှု ပိတ်ထားပါသည်။ MusicBrainz သို့မဟုတ် Apple Music ဖြင့် ဖွင့်ရန် ဤနေရာကို နှိပ်ပါ။</string>
     <string name="cover_art_enable_label">အယ်လ်ဘမ်ကာဗာ ရှာဖွေမှု ဖွင့်ရန်</string>
-    <string name="cover_art_privacy_notice">ကိုယ်ရေးလုံခြုံမှု- ဖွင့်ထားပါက ကာဗာပုံရယူရန် လက်ရှိသီချင်းအချက်အလက် (အဆိုတော်၊ ခေါင်းစဉ်၊ အယ်လ်ဘမ်) ကို ရွေးချယ်ထားသော ပြင်ပဝန်ဆောင်မှု (MusicBrainz / iTunes) သို့ ပေးပို့ပါမည်။ ပိတ်ထားပါက မည်သည့်အချက်အလက်မျှ မပို့ပါ။</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes အရန်</string>
-    <string name="cover_art_provider_itunes">iTunes ရှာဖွေမှု</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (အခမဲ့ဒေတာ)</string>
+    <string name="cover_art_privacy_notice">ကိုယ်ရေးလုံခြုံမှု- ဖွင့်ထားပါက ကာဗာပုံရယူရန် လက်ရှိသီချင်းအချက်အလက် (အဆိုတော်၊ ခေါင်းစဉ်၊ အယ်လ်ဘမ်) ကို ရွေးချယ်ထားသော ပြင်ပဝန်ဆောင်မှု (MusicBrainz / Apple Music) သို့ ပေးပို့ပါမည်။ ပိတ်ထားပါက မည်သည့်အချက်အလက်မျှ မပို့ပါ။</string>
     <string name="cover_art_provider_off">ပိတ်ထားသည် (ဌာနလိုဂိုသာ)</string>
     <string name="eq_active_on_playback">ဖွင့်လိုက်သည့်အခါ ဆက်တင်များ သက်ရောက်ပါမည်</string>
     <string name="eq_enable">Equalizer ဖွင့်ရန်</string>

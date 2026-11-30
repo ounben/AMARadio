@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Pārdēvēt atskaņošanas sarakstu</string>
     <string name="action_reset">Atiestatīt</string>
     <string name="action_station_gain">Stacijas skaļums</string>
-    <string name="cover_art_disabled_hint">Albumu vāciņu meklēšana ir izslēgta. Pieskarieties šeit, lai to ieslēgtu ar MusicBrainz vai iTunes.</string>
+    <string name="cover_art_disabled_hint">Albumu vāciņu meklēšana ir izslēgta. Pieskarieties šeit, lai to ieslēgtu ar MusicBrainz vai Apple Music.</string>
     <string name="cover_art_enable_label">Ieslēgt albumu vāciņu meklēšanu</string>
-    <string name="cover_art_privacy_notice">Konfidencialitāte: ja ieslēgts, pašreizējās dziesmas metadati (izpildītājs, nosaukums, albums) tiek nosūtīti izvēlētajam ārējam pakalpojumam (MusicBrainz / iTunes) vāciņa ielādei. Ja izslēgts, dati netiek sūtīti.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + rezerves iTunes</string>
-    <string name="cover_art_provider_itunes">iTunes meklēšana</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (atvērtie dati)</string>
+    <string name="cover_art_privacy_notice">Konfidencialitāte: ja ieslēgts, pašreizējās dziesmas metadati (izpildītājs, nosaukums, albums) tiek nosūtīti izvēlētajam ārējam pakalpojumam (MusicBrainz / Apple Music) vāciņa ielādei. Ja izslēgts, dati netiek sūtīti.</string>
     <string name="cover_art_provider_off">Izslēgts (tikai stacijas logotips)</string>
     <string name="eq_active_on_playback">Iestatījumi stāsies spēkā, sākoties atskaņošanai</string>
     <string name="eq_enable">Ieslēgt ekvalaizeru</string>

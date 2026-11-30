@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Preimenuj popis za reprodukciju</string>
     <string name="action_reset">Ponovno postavi</string>
     <string name="action_station_gain">Glasnoća stanice</string>
-    <string name="cover_art_disabled_hint">Pretraživanje omota albuma je isključeno. Dodirnite ovdje da biste ga omogućili putem MusicBrainz ili iTunes.</string>
+    <string name="cover_art_disabled_hint">Pretraživanje omota albuma je isključeno. Dodirnite ovdje da biste ga omogućili putem MusicBrainz ili Apple Music.</string>
     <string name="cover_art_enable_label">Omogući pretraživanje omota albuma</string>
-    <string name="cover_art_privacy_notice">Privatnost: kada je omogućeno, metapodaci trenutne pjesme (izvođač, naslov, album) šalju se odabranoj vanjskoj usluzi (MusicBrainz / iTunes) radi dohvaćanja omota. Kada je isključeno, metapodaci se ne šalju.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + zamjenski iTunes</string>
-    <string name="cover_art_provider_itunes">iTunes pretraživanje</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (otvoreni podaci)</string>
+    <string name="cover_art_privacy_notice">Privatnost: kada je omogućeno, metapodaci trenutne pjesme (izvođač, naslov, album) šalju se odabranoj vanjskoj usluzi (MusicBrainz / Apple Music) radi dohvaćanja omota. Kada je isključeno, metapodaci se ne šalju.</string>
     <string name="cover_art_provider_off">Isključeno (samo logotip stanice)</string>
     <string name="eq_active_on_playback">Postavke će se primijeniti kada započne reprodukcija</string>
     <string name="eq_enable">Omogući ekvilizator</string>

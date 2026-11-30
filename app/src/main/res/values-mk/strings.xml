@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Преименувај плејлиста</string>
     <string name="action_reset">Ресетирај</string>
     <string name="action_station_gain">Јачина на звук на станицата</string>
-    <string name="cover_art_disabled_hint">Пребарувањето омоти на албуми е исклучено. Допрете овде за да го овозможите со MusicBrainz или iTunes.</string>
+    <string name="cover_art_disabled_hint">Пребарувањето омоти на албуми е исклучено. Допрете овде за да го овозможите со MusicBrainz или Apple Music.</string>
     <string name="cover_art_enable_label">Овозможи пребарување омоти на албуми</string>
-    <string name="cover_art_privacy_notice">Приватност: Кога е овозможено, метаподатоците за тековната песна (изведувач, наслов, албум) се испраќаат до избраната надворешна услуга (MusicBrainz / iTunes) за преземање омот. Кога е исклучено, не се испраќаат податоци.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + резервен iTunes</string>
-    <string name="cover_art_provider_itunes">iTunes пребарување</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (отворени податоци)</string>
+    <string name="cover_art_privacy_notice">Приватност: Кога е овозможено, метаподатоците за тековната песна (изведувач, наслов, албум) се испраќаат до избраната надворешна услуга (MusicBrainz / Apple Music) за преземање омот. Кога е исклучено, не се испраќаат податоци.</string>
     <string name="cover_art_provider_off">Исклучено (само лого на станицата)</string>
     <string name="eq_active_on_playback">Поставките ќе се применат кога ќе започне репродукцијата</string>
     <string name="eq_enable">Овозможи еквилајзер</string>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="detail_name">名称</string>
     <string name="detail_tags">标签</string>
@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">重命名播放列表</string>
     <string name="action_reset">重置</string>
     <string name="action_station_gain">电台音量</string>
-    <string name="cover_art_disabled_hint">专辑封面查找已关闭。点按此处可通过 MusicBrainz 或 iTunes 启用。</string>
+    <string name="cover_art_disabled_hint">专辑封面查找已关闭。点按此处可通过 MusicBrainz 或 Apple Music 启用。</string>
     <string name="cover_art_enable_label">启用专辑封面查找</string>
-    <string name="cover_art_privacy_notice">隐私说明：启用后，当前歌曲元数据（艺术家、标题、专辑）将发送到所选的外部服务（MusicBrainz / iTunes）以获取封面图片。关闭后不会发送任何歌曲元数据。</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes 备用</string>
-    <string name="cover_art_provider_itunes">iTunes 搜索</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz（开放数据）</string>
+    <string name="cover_art_privacy_notice">隐私说明：启用后，当前歌曲元数据（艺术家、标题、专辑）将发送到所选的外部服务（MusicBrainz / Apple Music）以获取封面图片。关闭后不会发送任何歌曲元数据。</string>
     <string name="cover_art_provider_off">关闭（仅显示电台图标）</string>
     <string name="eq_active_on_playback">设置将在开始播放时生效</string>
     <string name="eq_enable">启用均衡器</string>

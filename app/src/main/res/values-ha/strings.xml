@@ -471,12 +471,9 @@
     <string name="favorite_list_rename">Sake sunan jerin waƙoƙi</string>
     <string name="action_reset">Sake saiti</string>
     <string name="action_station_gain">Ƙarar sautin tasha</string>
-    <string name="cover_art_disabled_hint">An kashe binciken hoton kundi. Matsa nan don kunna shi ta amfani da MusicBrainz ko iTunes.</string>
+    <string name="cover_art_disabled_hint">An kashe binciken hoton kundi. Matsa nan don kunna shi ta amfani da MusicBrainz ko Apple Music.</string>
     <string name="cover_art_enable_label">Kunna binciken hoton kundi</string>
-    <string name="cover_art_privacy_notice">Sirri: Idan an kunna, ana aika bayanan waƙar yanzu (mawaƙi, take, kundi) zuwa sabis na waje da aka zaɓa (MusicBrainz / iTunes) don nemo hoton murfi. Idan an kashe, ba a aika wani bayani ba.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + madadin iTunes</string>
-    <string name="cover_art_provider_itunes">Binciken iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (buɗaɗɗen bayanai)</string>
+    <string name="cover_art_privacy_notice">Sirri: Idan an kunna, ana aika bayanan waƙar yanzu (mawaƙi, take, kundi) zuwa sabis na waje da aka zaɓa (MusicBrainz / Apple Music) don nemo hoton murfi. Idan an kashe, ba a aika wani bayani ba.</string>
     <string name="cover_art_provider_off">Kashe (tambarin tasha kawai)</string>
     <string name="eq_active_on_playback">Za a yi amfani da saituna da zarar kunnawa ta fara</string>
     <string name="eq_enable">Kunna mai daidaita sauti (Equalizer)</string>

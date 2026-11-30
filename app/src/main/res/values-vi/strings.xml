@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Đổi tên danh sách phát</string>
     <string name="action_reset">Đặt lại</string>
     <string name="action_station_gain">Âm lượng đài</string>
-    <string name="cover_art_disabled_hint">Tìm kiếm ảnh bìa album đang tắt. Nhấn vào đây để bật bằng MusicBrainz hoặc iTunes.</string>
+    <string name="cover_art_disabled_hint">Tìm kiếm ảnh bìa album đang tắt. Nhấn vào đây để bật bằng MusicBrainz hoặc Apple Music.</string>
     <string name="cover_art_enable_label">Bật tìm kiếm ảnh bìa album</string>
-    <string name="cover_art_privacy_notice">Quyền riêng tư: Khi bật, siêu dữ liệu bài hát hiện tại (nghệ sĩ, tiêu đề, album) được gửi tới dịch vụ bên ngoài đã chọn (MusicBrainz / iTunes) để tải ảnh bìa. Khi tắt, không có dữ liệu nào được gửi.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + dự phòng iTunes</string>
-    <string name="cover_art_provider_itunes">Tìm kiếm iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (dữ liệu mở)</string>
+    <string name="cover_art_privacy_notice">Quyền riêng tư: Khi bật, siêu dữ liệu bài hát hiện tại (nghệ sĩ, tiêu đề, album) được gửi tới dịch vụ bên ngoài đã chọn (MusicBrainz / Apple Music) để tải ảnh bìa. Khi tắt, không có dữ liệu nào được gửi.</string>
     <string name="cover_art_provider_off">Tắt (chỉ logo đài)</string>
     <string name="eq_active_on_playback">Cài đặt sẽ áp dụng khi bắt đầu phát</string>
     <string name="eq_enable">Bật bộ chỉnh âm</string>

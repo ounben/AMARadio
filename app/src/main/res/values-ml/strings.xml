@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">പ്ലേലിസ്റ്റിന്റെ പേര് മാറ്റുക</string>
     <string name="action_reset">പുനഃസജ്ജമാക്കുക</string>
     <string name="action_station_gain">സ്റ്റേഷൻ ശബ്ദം</string>
-    <string name="cover_art_disabled_hint">ആൽബം കവർ തിരയൽ ഓഫാണ്. MusicBrainz അല്ലെങ്കിൽ iTunes ഉപയോഗിച്ച് ഇത് ഓണാക്കാൻ ഇവിടെ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="cover_art_disabled_hint">ആൽബം കവർ തിരയൽ ഓഫാണ്. MusicBrainz അല്ലെങ്കിൽ Apple Music ഉപയോഗിച്ച് ഇത് ഓണാക്കാൻ ഇവിടെ ടാപ്പ് ചെയ്യുക.</string>
     <string name="cover_art_enable_label">ആൽബം കവർ തിരയൽ ഓണാക്കുക</string>
-    <string name="cover_art_privacy_notice">സ്വകാര്യത: ഓണാക്കുമ്പോൾ, കവർ ചിത്രം ലഭിക്കുന്നതിന് നിലവിലെ പാട്ടിന്റെ മെറ്റാഡാറ്റ (കലാകാരൻ, ശീർഷകം, ആൽബം) തിരഞ്ഞെടുത്ത ബാഹ്യ സേവനത്തിലേക്ക് (MusicBrainz / iTunes) അയയ്ക്കും. ഓഫാക്കുമ്പോൾ വിവരങ്ങളൊന്നും അയയ്ക്കില്ല.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes ഫാൾബാക്ക്</string>
-    <string name="cover_art_provider_itunes">iTunes തിരയൽ</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ഓപ്പൺ ഡാറ്റ)</string>
+    <string name="cover_art_privacy_notice">സ്വകാര്യത: ഓണാക്കുമ്പോൾ, കവർ ചിത്രം ലഭിക്കുന്നതിന് നിലവിലെ പാട്ടിന്റെ മെറ്റാഡാറ്റ (കലാകാരൻ, ശീർഷകം, ആൽബം) തിരഞ്ഞെടുത്ത ബാഹ്യ സേവനത്തിലേക്ക് (MusicBrainz / Apple Music) അയയ്ക്കും. ഓഫാക്കുമ്പോൾ വിവരങ്ങളൊന്നും അയയ്ക്കില്ല.</string>
     <string name="cover_art_provider_off">ഓഫ് (സ്റ്റേഷൻ ലോഗോ മാത്രം)</string>
     <string name="eq_active_on_playback">പ്ലേബാക്ക് ആരംഭിക്കുമ്പോൾ ക്രമീകരണങ്ങൾ ബാധകമാകും</string>
     <string name="eq_enable">ഇക്വലൈസർ ഓണാക്കുക</string>

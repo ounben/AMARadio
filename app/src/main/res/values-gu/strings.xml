@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">પ્લેલિસ્ટનું નામ બદલો</string>
     <string name="action_reset">રીસેટ કરો</string>
     <string name="action_station_gain">સ્ટેશન વોલ્યુમ</string>
-    <string name="cover_art_disabled_hint">આલ્બમ આર્ટ શોધ બંધ છે. MusicBrainz અથવા iTunes નો ઉપયોગ કરીને તેને ચાલુ કરવા અહીં ટેપ કરો.</string>
+    <string name="cover_art_disabled_hint">આલ્બમ આર્ટ શોધ બંધ છે. MusicBrainz અથવા Apple Music નો ઉપયોગ કરીને તેને ચાલુ કરવા અહીં ટેપ કરો.</string>
     <string name="cover_art_enable_label">આલ્બમ આર્ટ શોધ ચાલુ કરો</string>
-    <string name="cover_art_privacy_notice">ગોપનીયતા: ચાલુ હોય ત્યારે, કવર આર્ટ મેળવવા માટે વર્તમાન ગીતનો મેટાડેટા (કલાકાર, શીર્ષક, આલ્બમ) પસંદ કરેલ બાહ્ય સેવા (MusicBrainz / iTunes) ને મોકલવામાં આવે છે. બંધ હોય ત્યારે, કોઈ મેટાડેટા મોકલવામાં આવતો નથી.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes ફોલબેક</string>
-    <string name="cover_art_provider_itunes">iTunes શોધ</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ઓપન ડેટા)</string>
+    <string name="cover_art_privacy_notice">ગોપનીયતા: ચાલુ હોય ત્યારે, કવર આર્ટ મેળવવા માટે વર્તમાન ગીતનો મેટાડેટા (કલાકાર, શીર્ષક, આલ્બમ) પસંદ કરેલ બાહ્ય સેવા (MusicBrainz / Apple Music) ને મોકલવામાં આવે છે. બંધ હોય ત્યારે, કોઈ મેટાડેટા મોકલવામાં આવતો નથી.</string>
     <string name="cover_art_provider_off">બંધ (ફક્ત સ્ટેશન લોગો)</string>
     <string name="eq_active_on_playback">પ્લેબેક શરૂ થાય ત્યારે સેટિંગ્સ લાગુ થશે</string>
     <string name="eq_enable">ઇક્વલાઇઝર ચાલુ કરો</string>

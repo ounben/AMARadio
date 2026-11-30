@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Omdøb afspilningsliste</string>
     <string name="action_reset">Nulstil</string>
     <string name="action_station_gain">Stationslydstyrke</string>
-    <string name="cover_art_disabled_hint">Opslag af albumcover er slået fra. Tryk her for at aktivere det via MusicBrainz eller iTunes.</string>
+    <string name="cover_art_disabled_hint">Opslag af albumcover er slået fra. Tryk her for at aktivere det via MusicBrainz eller Apple Music.</string>
     <string name="cover_art_enable_label">Aktivér opslag af albumcover</string>
-    <string name="cover_art_privacy_notice">Privatliv: Når aktiveret sendes aktuelle sangmetadata (kunstner, titel, album) til den valgte eksterne tjeneste (MusicBrainz / iTunes) for at hente coverbillede. Når slået fra, sendes ingen sangmetadata.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes-fallback</string>
-    <string name="cover_art_provider_itunes">iTunes-søgning</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (åbne data)</string>
+    <string name="cover_art_privacy_notice">Privatliv: Når aktiveret sendes aktuelle sangmetadata (kunstner, titel, album) til den valgte eksterne tjeneste (MusicBrainz / Apple Music) for at hente coverbillede. Når slået fra, sendes ingen sangmetadata.</string>
     <string name="cover_art_provider_off">Fra (kun stationslogo)</string>
     <string name="eq_active_on_playback">Indstillingerne træder i kraft, når afspilningen starter</string>
     <string name="eq_enable">Aktivér equalizer</string>

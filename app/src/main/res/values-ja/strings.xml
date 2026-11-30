@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">プレイリスト名を変更</string>
     <string name="action_reset">リセット</string>
     <string name="action_station_gain">放送局の音量</string>
-    <string name="cover_art_disabled_hint">アルバムアート検索はオフです。ここをタップして MusicBrainz または iTunes で有効にします。</string>
+    <string name="cover_art_disabled_hint">アルバムアート検索はオフです。ここをタップして MusicBrainz または Apple Music で有効にします。</string>
     <string name="cover_art_enable_label">アルバムアート検索を有効にする</string>
-    <string name="cover_art_privacy_notice">プライバシー: 有効にすると、カバーアート取得のため現在の曲のメタデータ（アーティスト、タイトル、アルバム）が選択した外部サービス（MusicBrainz / iTunes）に送信されます。オフにすると送信されません。</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes フォールバック</string>
-    <string name="cover_art_provider_itunes">iTunes 検索</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz（オープンデータ）</string>
+    <string name="cover_art_privacy_notice">プライバシー: 有効にすると、カバーアート取得のため現在の曲のメタデータ（アーティスト、タイトル、アルバム）が選択した外部サービス（MusicBrainz / Apple Music）に送信されます。オフにすると送信されません。</string>
     <string name="cover_art_provider_off">オフ（放送局ロゴのみ）</string>
     <string name="eq_active_on_playback">設定は再生開始時に適用されます</string>
     <string name="eq_enable">イコライザーを有効にする</string>

@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">Endurnefna spilunarlista</string>
     <string name="action_reset">Endurstilla</string>
     <string name="action_station_gain">Hljóðstyrkur stöðvar</string>
-    <string name="cover_art_disabled_hint">Slökkt er á leit að plötuumslögum. Pikkaðu hér til að virkja hana með MusicBrainz eða iTunes.</string>
+    <string name="cover_art_disabled_hint">Slökkt er á leit að plötuumslögum. Pikkaðu hér til að virkja hana með MusicBrainz eða Apple Music.</string>
     <string name="cover_art_enable_label">Virkja leit að plötuumslögum</string>
-    <string name="cover_art_privacy_notice">Persónuvernd: Þegar virkt eru lýsigögn núverandi lags (listamaður, titill, plata) send til valinnar ytri þjónustu (MusicBrainz / iTunes) til að sækja umslag. Þegar slökkt er eru engin lýsigögn send.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes varaleið</string>
-    <string name="cover_art_provider_itunes">iTunes leit</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (opin gögn)</string>
+    <string name="cover_art_privacy_notice">Persónuvernd: Þegar virkt eru lýsigögn núverandi lags (listamaður, titill, plata) send til valinnar ytri þjónustu (MusicBrainz / Apple Music) til að sækja umslag. Þegar slökkt er eru engin lýsigögn send.</string>
     <string name="cover_art_provider_off">Slökkt (aðeins merki stöðvar)</string>
     <string name="eq_active_on_playback">Stillingar taka gildi þegar spilun hefst</string>
     <string name="eq_enable">Virkja tónjafnara</string>

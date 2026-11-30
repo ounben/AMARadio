@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">பிளேலிஸ்ட் பெயரை மாற்று</string>
     <string name="action_reset">மீட்டமை</string>
     <string name="action_station_gain">நிலையத்தின் ஒலி அளவு</string>
-    <string name="cover_art_disabled_hint">ஆல்பம் கவர் தேடல் முடக்கப்பட்டுள்ளது. MusicBrainz அல்லது iTunes மூலம் இயக்க இங்கே தட்டவும்.</string>
+    <string name="cover_art_disabled_hint">ஆல்பம் கவர் தேடல் முடக்கப்பட்டுள்ளது. MusicBrainz அல்லது Apple Music மூலம் இயக்க இங்கே தட்டவும்.</string>
     <string name="cover_art_enable_label">ஆல்பம் கவர் தேடலை இயக்கு</string>
-    <string name="cover_art_privacy_notice">தனியுரிமை: இயக்கப்பட்டால், கவர் படத்தைப் பெற தற்போதைய பாடலின் மெட்டாடேட்டா (கலைஞர், தலைப்பு, ஆல்பம்) தேர்ந்தெடுக்கப்பட்ட வெளிப்புற சேவைக்கு (MusicBrainz / iTunes) அனுப்பப்படும். முடக்கப்பட்டால் எந்தத் தரவும் அனுப்பப்படாது.</string>
-    <string name="cover_art_provider_auto">MusicBrainz + iTunes மாற்று</string>
-    <string name="cover_art_provider_itunes">iTunes தேடல்</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (திறந்த தரவு)</string>
+    <string name="cover_art_privacy_notice">தனியுரிமை: இயக்கப்பட்டால், கவர் படத்தைப் பெற தற்போதைய பாடலின் மெட்டாடேட்டா (கலைஞர், தலைப்பு, ஆல்பம்) தேர்ந்தெடுக்கப்பட்ட வெளிப்புற சேவைக்கு (MusicBrainz / Apple Music) அனுப்பப்படும். முடக்கப்பட்டால் எந்தத் தரவும் அனுப்பப்படாது.</string>
     <string name="cover_art_provider_off">முடக்கப்பட்டது (நிலைய லோகோ மட்டும்)</string>
     <string name="eq_active_on_playback">இயக்கம் தொடங்கும் போது அமைப்புகள் செயல்படும்</string>
     <string name="eq_enable">ஈக்வலைசரை இயக்கு</string>

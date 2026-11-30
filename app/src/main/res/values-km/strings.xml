@@ -469,12 +469,9 @@
     <string name="favorite_list_rename">ប្តូរឈ្មោះបញ្ជីចាក់</string>
     <string name="action_reset">កំណត់ឡើងវិញ</string>
     <string name="action_station_gain">កម្រិតសំឡេងស្ថានីយ</string>
-    <string name="cover_art_disabled_hint">ការស្វែងរកគម្របអាល់ប៊ុមត្រូវបានបិទ។ ចុចទីនេះដើម្បីបើកដោយប្រើ MusicBrainz ឬ iTunes ។</string>
+    <string name="cover_art_disabled_hint">ការស្វែងរកគម្របអាល់ប៊ុមត្រូវបានបិទ។ ចុចទីនេះដើម្បីបើកដោយប្រើ MusicBrainz ឬ Apple Music ។</string>
     <string name="cover_art_enable_label">បើកការស្វែងរកគម្របអាល់ប៊ុម</string>
-    <string name="cover_art_privacy_notice">ភាពឯកជន៖ នៅពេលបើក ទិន្នន័យមេតាបទចម្រៀងបច្ចុប្បន្ន (សិល្បករ ចំណងជើង អាល់ប៊ុម) ត្រូវបានផ្ញើទៅសេវាខាងក្រៅដែលបានជ្រើសរើស (MusicBrainz / iTunes) ដើម្បីទាញយកគម្រប។ នៅពេលបិទ មិនមានការផ្ញើទិន្នន័យមេតាទេ។</string>
-    <string name="cover_art_provider_auto">MusicBrainz + ជម្រើសបម្រុង iTunes</string>
-    <string name="cover_art_provider_itunes">ស្វែងរក iTunes</string>
-    <string name="cover_art_provider_musicbrainz">MusicBrainz (ទិន្នន័យបើកចំហ)</string>
+    <string name="cover_art_privacy_notice">ភាពឯកជន៖ នៅពេលបើក ទិន្នន័យមេតាបទចម្រៀងបច្ចុប្បន្ន (សិល្បករ ចំណងជើង អាល់ប៊ុម) ត្រូវបានផ្ញើទៅសេវាខាងក្រៅដែលបានជ្រើសរើស (MusicBrainz / Apple Music) ដើម្បីទាញយកគម្រប។ នៅពេលបិទ មិនមានការផ្ញើទិន្នន័យមេតាទេ។</string>
     <string name="cover_art_provider_off">បិទ (តែរូបសញ្ញាស្ថានីយ)</string>
     <string name="eq_active_on_playback">ការកំណត់នឹងអនុវត្តនៅពេលការចាក់ចាប់ផ្តើម</string>
     <string name="eq_enable">បើក Equalizer</string>
