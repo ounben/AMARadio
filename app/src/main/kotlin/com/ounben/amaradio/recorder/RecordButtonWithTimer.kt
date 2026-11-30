@@ -3,7 +3,6 @@ package com.ounben.amaradio.recorder
 import android.content.Context
 import android.os.Build
 import android.util.Log
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -26,6 +25,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ounben.amaradio.R
+import com.ounben.amaradio.ui.showAppToast
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.ui.AmaradioAmber
 import java.util.Locale
@@ -67,7 +67,7 @@ fun RecordButtonWithTimer(
                         isThisStationRecording -> recordManager.stopRecording()
                         isOtherStationRecording -> showTimerMenu = true
                         currentStation != null -> showTimerMenu = true
-                        else -> Toast.makeText(context, noStationMsg, Toast.LENGTH_SHORT).show()
+                        else -> showAppToast(context, noStationMsg)
                     }
                 } catch (t: Throwable) {
                     Log.e("RecordButtonWithTimer", "Record button click failed", t)

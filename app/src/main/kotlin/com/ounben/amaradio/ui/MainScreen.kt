@@ -2,20 +2,25 @@ package com.ounben.amaradio.ui
 
 import android.content.Context
 import android.content.Intent
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -50,6 +55,7 @@ import com.ounben.amaradio.service.PlayerServiceUtil
 import com.ounben.amaradio.history.TrackHistoryViewModel
 import com.ounben.amaradio.recorder.RecordManager
 import com.ounben.amaradio.recorder.RecordingStatusBar
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -90,11 +96,7 @@ fun MainScreen(
     // Observe player warnings
     LaunchedEffect(playerWarning) {
         playerWarning?.let { msgRes ->
-            try {
-                android.widget.Toast.makeText(context, msgRes, android.widget.Toast.LENGTH_LONG).show()
-            } catch (t: Throwable) {
-                android.util.Log.w("MainScreen", "Failed to display player warning toast", t)
-            }
+            showAppToast(context, msgRes, Toast.LENGTH_LONG)
             playerViewModel.clearWarning()
         }
     }
@@ -622,6 +624,7 @@ fun MainScreen(
             }
         }
         PlaybackStatusLiveRegion(uiState = playerUiState)
+        ToastAnnouncementLiveRegion()
         }
     }
 
@@ -718,6 +721,36 @@ fun MainScreen(
             }
         )
     }
+}
+
+@Composable
+private fun ToastAnnouncementLiveRegion() {
+    val announcement by ToastAnnouncementBus.announcements.collectAsStateWithLifecycle()
+    var currentMessage by remember { mutableStateOf("") }
+
+    LaunchedEffect(announcement) {
+        val entry = announcement ?: return@LaunchedEffect
+        val (token, message) = entry
+        if (currentMessage == message) {
+            currentMessage = ""
+            delay(50L)
+        }
+        currentMessage = message
+        delay(3_000L)
+        currentMessage = ""
+        ToastAnnouncementBus.clear(token)
+    }
+
+    Box(
+        modifier = Modifier
+            .size(1.dp)
+            .alpha(0f)
+            .focusable(false)
+            .semantics {
+                liveRegion = LiveRegionMode.Polite
+                contentDescription = currentMessage
+            }
+    )
 }
 
 private fun sharedPrefHasExternalPlayer(context: Context): Boolean {

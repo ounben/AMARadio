@@ -966,7 +966,7 @@ fun TrackOptionsDialog(
                                         if (clipboard != null) {
                                             val clip = ClipData.newPlainText("Track info", cleanQuery)
                                             clipboard.setPrimaryClip(clip)
-                                            android.widget.Toast.makeText(context, R.string.notify_track_info_copied, android.widget.Toast.LENGTH_SHORT).show()
+                                            showAppToast(context, R.string.notify_track_info_copied)
                                         }
                                     } catch (t: Throwable) {
                                         android.util.Log.w("Dialogs", "Failed to copy track info to clipboard", t)

@@ -18,7 +18,6 @@ import android.provider.Settings
 import android.util.Log
 import android.util.TypedValue
 import android.webkit.MimeTypeMap
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.preference.PreferenceManager
@@ -28,6 +27,7 @@ import com.ounben.amaradio.service.ConnectivityChecker
 import com.ounben.amaradio.service.MediaSessionCallback
 import com.ounben.amaradio.service.PlayerServiceUtil
 import com.ounben.amaradio.station.DataRadioStation
+import com.ounben.amaradio.ui.showAppToast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -620,20 +620,12 @@ object Utils {
 
     @JvmStatic
     fun showToast(context: Context, resId: Int) {
-        try {
-            Toast.makeText(context, resId, Toast.LENGTH_SHORT).show()
-        } catch (t: Throwable) {
-            Log.w(TAG, "Failed to show toast (resId=$resId)", t)
-        }
+        showAppToast(context, resId)
     }
 
     @JvmStatic
     fun showToast(context: Context, message: String) {
-        try {
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-        } catch (t: Throwable) {
-            Log.w(TAG, "Failed to show toast", t)
-        }
+        showAppToast(context, message)
     }
 
     @JvmStatic

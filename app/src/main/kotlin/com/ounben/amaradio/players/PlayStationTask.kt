@@ -3,7 +3,6 @@ package com.ounben.amaradio.players
 import android.content.Context
 import android.content.Intent
 import android.util.Log
-import android.widget.Toast
 import androidx.core.net.toUri
 import androidx.preference.PreferenceManager
 import com.ounben.amaradio.AMARadioApp
@@ -11,6 +10,7 @@ import com.ounben.amaradio.ActivityMain
 import com.ounben.amaradio.AppEventManager
 import com.ounben.amaradio.R
 import com.ounben.amaradio.Utils
+import com.ounben.amaradio.ui.showAppToast
 import com.ounben.amaradio.playlist.PlaylistParser
 import com.ounben.amaradio.station.DataRadioStation
 import kotlinx.coroutines.*
@@ -50,7 +50,7 @@ class PlayStationTask(
                     }
                     ctx.startActivity(share)
                 } catch (_: Exception) {
-                    Toast.makeText(ctx, ctx.getString(R.string.error_external_player_not_found), Toast.LENGTH_SHORT).show()
+                    showAppToast(ctx, R.string.error_external_player_not_found)
                 }
             }, null)
         }
@@ -66,7 +66,7 @@ class PlayStationTask(
             
             if (streamUrl.isEmpty()) {
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(ctx.applicationContext, R.string.error_station_load, Toast.LENGTH_SHORT).show()
+                    showAppToast(ctx.applicationContext, R.string.error_station_load)
                     postExecuteTask?.onPostExecute(ExecutionResult.FAILURE)
                     AppEventManager.sendEvent(Intent(ActivityMain.ACTION_HIDE_LOADING))
                 }
@@ -123,7 +123,7 @@ class PlayStationTask(
                     if (!AMARadioApp.favouriteManager.has(stationToPlay.StationUuid)) {
                         AMARadioApp.favouriteManager.add(stationToPlay)
                         withContext(Dispatchers.Main) {
-                            Toast.makeText(ctx, R.string.notify_autostarred, Toast.LENGTH_SHORT).show()
+                            showAppToast(ctx, R.string.notify_autostarred)
                         }
                     }
                 }

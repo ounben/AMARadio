@@ -29,7 +29,6 @@ import android.os.PowerManager
 import android.os.Process
 import android.util.Log
 import android.view.KeyEvent
-import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.IntentCompat
@@ -43,6 +42,7 @@ import androidx.media3.session.MediaSession
 import androidx.preference.PreferenceManager
 import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.ActivityMain
+import com.ounben.amaradio.ui.showAppToast
 import com.ounben.amaradio.AppEventManager
 import com.ounben.amaradio.IPlayerService
 import com.ounben.amaradio.InMemoryStationQueue
@@ -1378,11 +1378,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
     private fun toastOnUi(messageId: Int) {
         handler?.post {
-            try {
-                Toast.makeText(this, resources.getString(messageId), Toast.LENGTH_SHORT).show()
-            } catch (t: Throwable) {
-                Log.w(tag, "Failed to show toast for messageId=$messageId", t)
-            }
+            showAppToast(this, messageId)
         }
     }
 

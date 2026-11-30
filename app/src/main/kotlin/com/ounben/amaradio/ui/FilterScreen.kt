@@ -1,6 +1,5 @@
 package com.ounben.amaradio.ui
 
-import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -185,7 +184,7 @@ fun FilterScreen(
                     Button(
                         onClick = { 
                             if (currentTab.label.isBlank()) {
-                                Toast.makeText(context, R.string.error_filter_name_required, Toast.LENGTH_SHORT).show()
+                                showAppToast(context, R.string.error_filter_name_required)
                                 coroutineScope.launch {
                                     sheetScrollState.animateScrollTo(0)
                                     renameTabFocusRequester.requestFocus()
@@ -472,7 +471,7 @@ fun FilterScreen(
                     Button(
                         onClick = { 
                             if (currentTab.label.isBlank()) {
-                                Toast.makeText(context, R.string.error_filter_name_required, Toast.LENGTH_SHORT).show()
+                                showAppToast(context, R.string.error_filter_name_required)
                             } else {
                                 showFilterSheet = false
                                 viewModel.performSearch(tabIndex) 

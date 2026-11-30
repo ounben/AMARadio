@@ -7,7 +7,6 @@ import android.os.Environment
 import android.provider.DocumentsContract
 import android.text.format.Formatter
 import android.util.Log
-import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -43,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ounben.amaradio.R
+import com.ounben.amaradio.ui.showAppToast
 import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import com.ounben.amaradio.database.user.RecordEntity
 import com.ounben.amaradio.ui.AmaradioAmber
@@ -841,9 +841,7 @@ private fun openRecordingFile(context: Context, fileUriStr: String) {
         context.startActivity(intent)
     } catch (t: Throwable) {
         Log.w(TAG, "Failed to open recording externally ($fileUriStr): ${t.message}")
-        try {
-            Toast.makeText(context, context.getString(R.string.error_cannot_open_file), Toast.LENGTH_SHORT).show()
-        } catch (_: Exception) {}
+        showAppToast(context, R.string.error_cannot_open_file)
     }
 }
 
@@ -891,9 +889,7 @@ private fun openRecordingFolder(context: Context, record: RecordEntity) {
         Log.w(TAG, "All folder intents failed for $folderPath: ${e.message}")
     }
 
-    try {
-        Toast.makeText(context, context.getString(R.string.error_no_file_manager), Toast.LENGTH_SHORT).show()
-    } catch (_: Exception) {}
+    showAppToast(context, R.string.error_no_file_manager)
 }
 
 private fun shareRecordingFile(context: Context, record: RecordEntity) {
@@ -910,9 +906,7 @@ private fun shareRecordingFile(context: Context, record: RecordEntity) {
         context.startActivity(chooser)
     } catch (t: Throwable) {
         Log.w(TAG, "Failed to share recording (${record.fileUri}): ${t.message}", t)
-        try {
-            Toast.makeText(context, context.getString(R.string.error_sharing), Toast.LENGTH_SHORT).show()
-        } catch (_: Exception) {}
+        showAppToast(context, R.string.error_sharing)
     }
 }
 
