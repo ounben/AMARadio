@@ -136,7 +136,7 @@ class FCastProtocolTest {
     @Test
     fun `CastBackend resolves defaults and availability per flavor`() {
         assertEquals(CastBackend.GOOGLE_CAST, CastBackend.resolve(null, googleCastSupported = true))
-        assertEquals(CastBackend.FCAST, CastBackend.resolve("fcast", googleCastSupported = true))
+        assertEquals(CastBackend.GOOGLE_CAST, CastBackend.resolve("fcast", googleCastSupported = true))
         assertEquals(CastBackend.FCAST, CastBackend.resolve(null, googleCastSupported = false))
         assertEquals(CastBackend.FCAST, CastBackend.resolve("google_cast", googleCastSupported = false))
         assertEquals(CastBackend.FCAST, CastBackend.resolve("upnp", googleCastSupported = false))

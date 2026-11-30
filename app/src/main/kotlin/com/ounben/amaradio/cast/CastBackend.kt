@@ -9,9 +9,10 @@ enum class CastBackend(val prefValue: String) {
         const val PREF_KEY = "settings_cast_backend"
 
         fun availableBackends(googleCastSupported: Boolean): List<CastBackend> {
-            return buildList {
-                if (googleCastSupported) add(GOOGLE_CAST)
-                add(FCAST)
+            return if (googleCastSupported) {
+                listOf(GOOGLE_CAST)
+            } else {
+                listOf(FCAST)
             }
         }
 
