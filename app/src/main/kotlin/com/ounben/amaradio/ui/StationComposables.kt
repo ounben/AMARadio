@@ -1173,7 +1173,7 @@ fun PositionPickerDialog(
             )
         },
         text = {
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Box(modifier = Modifier.fillMaxWidth()) {
                 LazyColumn(
                     state = listState,
                     modifier = Modifier
@@ -1234,7 +1234,10 @@ fun PositionPickerDialog(
                     DialogScrollNavigationRow(
                         listState = listState,
                         firstItemFocusRequester = firstItemFocusRequester,
-                        lastItemFocusRequester = lastItemFocusRequester
+                        lastItemFocusRequester = lastItemFocusRequester,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(end = 8.dp, bottom = 8.dp)
                     )
                 }
             }

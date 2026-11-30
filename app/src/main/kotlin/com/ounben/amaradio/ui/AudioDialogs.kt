@@ -2,8 +2,6 @@ package com.ounben.amaradio.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -313,67 +311,6 @@ fun InAppEqualizerDialog(
                         color = MaterialTheme.colorScheme.error
                     )
                 } else {
-                    // Presets Row
-                    if (uiState.presetNames.isNotEmpty()) {
-                        LazyRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            item {
-                                val isCustom = uiState.presetIndex < 0
-                                FilterChip(
-                                    selected = isCustom,
-                                    enabled = uiState.enabled,
-                                    onClick = {},
-                                    label = {
-                                        Text(
-                                            text = stringResource(R.string.eq_preset_custom),
-                                            style = MaterialTheme.typography.labelMedium,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    },
-                                    border = BorderStroke(
-                                        width = if (isCustom) 1.5.dp else 1.dp,
-                                        color = if (isCustom && uiState.enabled) AmaradioAmber else MaterialTheme.colorScheme.outline
-                                    ),
-                                    colors = FilterChipDefaults.filterChipColors(
-                                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                        labelColor = MaterialTheme.colorScheme.onSurface,
-                                        selectedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                        selectedLabelColor = AmaradioAmber
-                                    )
-                                )
-                            }
-                            itemsIndexed(uiState.presetNames) { index, name ->
-                                val isSelected = uiState.presetIndex == index
-                                FilterChip(
-                                    selected = isSelected,
-                                    enabled = uiState.enabled,
-                                    onClick = {
-                                        eqManager.selectPreset(index, PlayerServiceUtil.getAudioSessionId(), stationUuid)
-                                    },
-                                    label = {
-                                        Text(
-                                            text = name,
-                                            style = MaterialTheme.typography.labelMedium,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    },
-                                    border = BorderStroke(
-                                        width = if (isSelected) 1.5.dp else 1.dp,
-                                        color = if (isSelected && uiState.enabled) AmaradioAmber else MaterialTheme.colorScheme.outline
-                                    ),
-                                    colors = FilterChipDefaults.filterChipColors(
-                                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                        labelColor = MaterialTheme.colorScheme.onSurface,
-                                        selectedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                        selectedLabelColor = AmaradioAmber
-                                    )
-                                )
-                            }
-                        }
-                    }
-
                     // Band Sliders (5 bands typically: 60Hz, 230Hz, 910Hz, 3.6kHz, 14kHz)
                     uiState.bands.forEach { band ->
                         val freqLabel = remember(band.centerFreqHz) {

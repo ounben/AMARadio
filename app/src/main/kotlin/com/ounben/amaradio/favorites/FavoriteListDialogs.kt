@@ -573,9 +573,6 @@ fun ManageFavoriteListsDialog(
                             }
                         }
                     }
-                    if (listsLocal.size > 1) {
-                        DialogScrollNavigationRow(listState = lazyListState)
-                    }
                 }
                 HorizontalDivider(
                     modifier = Modifier.padding(top = 8.dp),
@@ -585,46 +582,67 @@ fun ManageFavoriteListsDialog(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .clickable(role = Role.Button, onClick = onCreateNew)
-                        .padding(horizontal = 4.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                        .padding(top = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.Bottom
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Add,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Text(
-                        text = stringResource(R.string.favorite_list_create),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .clickable(role = Role.Button, onClick = onImport)
-                        .padding(horizontal = 4.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.FileDownload,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Text(
-                        text = stringResource(R.string.favorite_list_import),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .clickable(role = Role.Button, onClick = onCreateNew)
+                                .padding(horizontal = 4.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Add,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                text = stringResource(R.string.favorite_list_create),
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .clickable(role = Role.Button, onClick = onImport)
+                                .padding(horizontal = 4.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.FileDownload,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                text = stringResource(R.string.favorite_list_import),
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+
+                    if (listsLocal.size > 1) {
+                        DialogScrollNavigationRow(
+                            listState = lazyListState,
+                            modifier = Modifier.padding(start = 8.dp, bottom = 4.dp)
+                        )
+                    }
                 }
             }
         },
@@ -685,7 +703,7 @@ fun PlaylistPositionPickerDialog(
             )
         },
         text = {
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Box(modifier = Modifier.fillMaxWidth()) {
                 LazyColumn(
                     state = listState,
                     modifier = Modifier
@@ -749,7 +767,10 @@ fun PlaylistPositionPickerDialog(
                     DialogScrollNavigationRow(
                         listState = listState,
                         firstItemFocusRequester = firstItemFocusRequester,
-                        lastItemFocusRequester = lastItemFocusRequester
+                        lastItemFocusRequester = lastItemFocusRequester,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(end = 8.dp, bottom = 8.dp)
                     )
                 }
             }
@@ -1029,7 +1050,7 @@ fun ManagePlaylistStationsDialog(
                 val firstStationFocusRequester = remember { FocusRequester() }
                 val lastStationFocusRequester = remember { FocusRequester() }
                 BindListScrollRangeAccessibility(listState = stationsListState, enabled = allFavorites.isNotEmpty())
-                Column(modifier = Modifier.fillMaxWidth()) {
+                Box(modifier = Modifier.fillMaxWidth()) {
                     LazyColumn(
                         state = stationsListState,
                         modifier = Modifier
@@ -1101,7 +1122,10 @@ fun ManagePlaylistStationsDialog(
                         DialogScrollNavigationRow(
                             listState = stationsListState,
                             firstItemFocusRequester = firstStationFocusRequester,
-                            lastItemFocusRequester = lastStationFocusRequester
+                            lastItemFocusRequester = lastStationFocusRequester,
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .padding(end = 8.dp, bottom = 8.dp)
                         )
                     }
                 }
@@ -1236,7 +1260,7 @@ fun SelectPlaylistToExportDialog(
             )
         },
         text = {
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Box(modifier = Modifier.fillMaxWidth()) {
                 BindListScrollRangeAccessibility(listState = listState, enabled = true)
                 LazyColumn(
                     state = listState,
@@ -1322,7 +1346,10 @@ fun SelectPlaylistToExportDialog(
                     DialogScrollNavigationRow(
                         listState = listState,
                         firstItemFocusRequester = firstItemFocusRequester,
-                        lastItemFocusRequester = lastItemFocusRequester
+                        lastItemFocusRequester = lastItemFocusRequester,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(end = 8.dp, bottom = 8.dp)
                     )
                 }
             }
@@ -1583,9 +1610,10 @@ fun rememberPlaylistM3UActions(
                     try {
                         app.favoriteListManager.addStationsToFavoritesPreservingOrder(pending.stations)
                         val msg = try {
+                            val template = context.resources.getString(R.string.notify_load_playlist_ok)
                             String.format(
                                 java.util.Locale.getDefault(),
-                                context.resources.getString(R.string.notify_load_playlist_ok),
+                                template,
                                 pending.stations.size,
                                 "",
                                 pending.playlistName

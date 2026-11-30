@@ -12,7 +12,9 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.outlined.StarOutline
+import com.ounben.amaradio.favorites.AssignFavoriteListsDialog
 import androidx.compose.material3.*
 import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.runtime.*
@@ -223,6 +225,7 @@ fun FullPlayer(
     var selectedChipFilter by remember { mutableStateOf<QuickStationFilter?>(null) }
     var showRemoveFavoriteDialog by remember { mutableStateOf(false) }
     var showCoverArtDialog by remember { mutableStateOf(false) }
+    var showAssignPlaylistsDialog by remember { mutableStateOf(false) }
     
     val station = uiState.currentStation
     val liveInfo = uiState.liveInfo
@@ -242,15 +245,25 @@ fun FullPlayer(
         liveInfo.artUrl.ifBlank { null }
     } else null
 
-    val pagerState = rememberPagerState(initialPage = 0, pageCount = { 2 })
-    val coroutineScope = rememberCoroutineScope()
-    val safeSelectedIndex = pagerState.currentPage.coerceIn(0, 1)
-
     val sharedPrefs = remember(context) {
         try {
             PreferenceManager.getDefaultSharedPreferences(context)
         } catch (_: Exception) {
             null
+        }
+    }
+    val initialPlayerTab = remember(sharedPrefs) {
+        (sharedPrefs?.getInt("player_last_tab_index", 0) ?: 0).coerceIn(0, 1)
+    }
+    val pagerState = rememberPagerState(initialPage = initialPlayerTab, pageCount = { 2 })
+    val coroutineScope = rememberCoroutineScope()
+    val safeSelectedIndex = pagerState.currentPage.coerceIn(0, 1)
+
+    LaunchedEffect(pagerState.currentPage) {
+        try {
+            sharedPrefs?.edit()?.putInt("player_last_tab_index", pagerState.currentPage)?.apply()
+        } catch (t: Throwable) {
+            android.util.Log.w("PlayerScreens", "Failed to save player_last_tab_index", t)
         }
     }
     var coverArtProvider by remember(sharedPrefs) {
@@ -554,6 +567,26 @@ fun FullPlayer(
                     }
                 }
                 Spacer(modifier = Modifier.width(6.dp))
+                val playlistAddLabel = stringResource(R.string.favorite_list_assign_title)
+                IconButton(
+                    onClick = { if (station != null) showAssignPlaylistsDialog = true },
+                    enabled = station != null,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics { contentDescription = playlistAddLabel }
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.PlaylistAdd,
+                        contentDescription = null,
+                        tint = if (station != null) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                        },
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(2.dp))
                 IconButton(
                     onClick = { if (hasTrackInfo) trackInfoWithOptions = currentTrackInfo },
                     enabled = hasTrackInfo,
@@ -577,46 +610,57 @@ fun FullPlayer(
 
         // AMARadio Tabs: Track History -> Album Cover
         HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
-        SecondaryTabRow(
-            selectedTabIndex = safeSelectedIndex,
-            containerColor = MaterialTheme.colorScheme.secondary,
-            contentColor = MaterialTheme.colorScheme.onSecondary,
-            indicator = {
-                TabRowDefaults.SecondaryIndicator(
-                    Modifier.tabIndicatorOffset(safeSelectedIndex),
-                    color = MaterialTheme.colorScheme.primary
-                )
-            },
-            divider = {
-                HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
-            }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(48.dp)
+                .background(MaterialTheme.colorScheme.secondary),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Tab(
-                selected = safeSelectedIndex == 0,
-                onClick = { coroutineScope.launch { pagerState.animateScrollToPage(0) } },
-                text = {
-                    Text(
-                        text = stringResource(R.string.tab_player_history),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        fontWeight = if (safeSelectedIndex == 0) FontWeight.Bold else FontWeight.Normal,
-                        color = if (safeSelectedIndex == 0) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+            SecondaryTabRow(
+                selectedTabIndex = safeSelectedIndex,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp),
+                containerColor = Color.Transparent,
+                contentColor = MaterialTheme.colorScheme.onSecondary,
+                indicator = {
+                    if (safeSelectedIndex in 0..1) {
+                        TabRowDefaults.SecondaryIndicator(
+                            Modifier.tabIndicatorOffset(safeSelectedIndex),
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                },
+                divider = {
+                    HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
                 }
-            )
-            Tab(
-                selected = safeSelectedIndex == 1,
-                onClick = { coroutineScope.launch { pagerState.animateScrollToPage(1) } },
-                text = {
-                    Text(
-                        text = stringResource(R.string.tab_player_cover),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        fontWeight = if (safeSelectedIndex == 1) FontWeight.Bold else FontWeight.Normal,
-                        color = if (safeSelectedIndex == 1) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            )
+            ) {
+                Tab(
+                    selected = safeSelectedIndex == 0,
+                    onClick = { coroutineScope.launch { pagerState.animateScrollToPage(0) } },
+                    text = {
+                        Text(
+                            text = stringResource(R.string.tab_player_history),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                    }
+                )
+                Tab(
+                    selected = safeSelectedIndex == 1,
+                    onClick = { coroutineScope.launch { pagerState.animateScrollToPage(1) } },
+                    text = {
+                        Text(
+                            text = stringResource(R.string.tab_player_cover),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                    }
+                )
+            }
         }
 
         HorizontalPager(
@@ -629,15 +673,36 @@ fun FullPlayer(
         ) { page ->
             when (page) {
                 0 -> {
-                    TrackList(
-                        tracks = tracks,
-                        onTrackClick = {
-                            onTrackClick(it)
-                            trackInfoWithOptions = formatTrackInfo(it)
-                        },
-                        onTrackLongClick = { trackInfoWithOptions = formatTrackInfo(it) },
-                        modifier = Modifier.fillMaxSize()
-                    )
+                    val scrollNavigationController = LocalScrollNavigationController.current
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        TrackList(
+                            tracks = tracks,
+                            onTrackClick = {
+                                onTrackClick(it)
+                                trackInfoWithOptions = formatTrackInfo(it)
+                            },
+                            onTrackLongClick = { trackInfoWithOptions = formatTrackInfo(it) },
+                            modifier = Modifier.fillMaxSize()
+                        )
+
+                        if (tracks.itemCount > 1 && scrollNavigationController != null) {
+                            ScrollNavigationButtons(
+                                onScrollToTop = {
+                                    coroutineScope.launch {
+                                        scrollNavigationController.scrollToTop()
+                                    }
+                                },
+                                onScrollToBottom = {
+                                    coroutineScope.launch {
+                                        scrollNavigationController.scrollToBottom()
+                                    }
+                                },
+                                modifier = Modifier
+                                    .align(Alignment.BottomEnd)
+                                    .padding(end = 16.dp, bottom = 16.dp)
+                            )
+                        }
+                    }
                 }
                 else -> {
                     BoxWithConstraints(
@@ -910,6 +975,13 @@ fun FullPlayer(
 
     if (showCoverArtDialog) {
         CoverArtSettingsDialog(onDismiss = { showCoverArtDialog = false })
+    }
+
+    if (showAssignPlaylistsDialog && station != null) {
+        AssignFavoriteListsDialog(
+            station = station,
+            onDismiss = { showAssignPlaylistsDialog = false }
+        )
     }
 }
 

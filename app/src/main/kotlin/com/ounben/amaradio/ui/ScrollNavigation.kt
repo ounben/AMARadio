@@ -137,12 +137,11 @@ fun DialogScrollNavigationRow(
     modifier: Modifier = Modifier,
 ) {
     val coroutineScope = rememberCoroutineScope()
-    Row(
+    Column(
         modifier = modifier
-            .fillMaxWidth()
-            .padding(top = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-        verticalAlignment = Alignment.CenterVertically,
+            .padding(top = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalAlignment = Alignment.End,
     ) {
         ScrollEdgeButton(
             icon = Icons.Default.KeyboardArrowUp,
@@ -212,7 +211,7 @@ private fun ScrollEdgeButton(
 @Composable
 fun BindScrollNavigation(
     listState: LazyListState,
-    firstItemFocusRequester: FocusRequester,
+    firstItemFocusRequester: FocusRequester? = null,
     enabled: Boolean = true,
     extraBottomOffset: Dp = 0.dp,
 ) {
@@ -237,7 +236,9 @@ fun BindScrollNavigation(
                 onScrollToTop = {
                     listState.scrollToItem(0)
                     withFrameNanos { }
-                    runCatching { firstItemFocusRequester.requestFocus() }
+                    if (firstItemFocusRequester != null) {
+                        runCatching { firstItemFocusRequester.requestFocus() }
+                    }
                 },
                 onScrollToBottom = {
                     val lastIndex = listState.layoutInfo.totalItemsCount - 1

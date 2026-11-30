@@ -625,10 +625,8 @@ fun StationOptionsDialog(
                     },
                     supportingContent = if (stationEqProfile != null) {
                         {
-                            val presetLabel = app.inAppEqualizerManager.getPresetDisplayName(stationEqProfile.presetIndex)
-                                ?: stringResource(R.string.eq_preset_custom)
                             Text(
-                                text = presetLabel,
+                                text = stringResource(R.string.settings_equalizer),
                                 color = AmaradioAmber,
                                 fontWeight = FontWeight.Bold
                             )
@@ -935,166 +933,174 @@ fun TrackOptionsDialog(
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline)
 
-                LazyColumn(
-                    state = listState,
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f, fill = false)
-                        .verticalScrollbar(listState)
                 ) {
-                    item(key = "copy") {
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = stringResource(R.string.action_copy_info),
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            },
-                            leadingContent = {
-                                Icon(
-                                    Icons.Default.ContentCopy,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            },
-                            modifier = Modifier
-                                .focusRequester(firstItemFocusRequester)
-                                .focusable()
-                                .clickable(role = Role.Button) {
-                                    try {
-                                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                        if (clipboard != null) {
-                                            val clip = ClipData.newPlainText("Track info", cleanQuery)
-                                            clipboard.setPrimaryClip(clip)
-                                            showAppToast(context, R.string.notify_track_info_copied)
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .verticalScrollbar(listState)
+                    ) {
+                        item(key = "copy") {
+                            ListItem(
+                                headlineContent = {
+                                    Text(
+                                        text = stringResource(R.string.action_copy_info),
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                },
+                                leadingContent = {
+                                    Icon(
+                                        Icons.Default.ContentCopy,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                },
+                                modifier = Modifier
+                                    .focusRequester(firstItemFocusRequester)
+                                    .focusable()
+                                    .clickable(role = Role.Button) {
+                                        try {
+                                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                            if (clipboard != null) {
+                                                val clip = ClipData.newPlainText("Track info", cleanQuery)
+                                                clipboard.setPrimaryClip(clip)
+                                                showAppToast(context, R.string.notify_track_info_copied)
+                                            }
+                                        } catch (t: Throwable) {
+                                            android.util.Log.w("Dialogs", "Failed to copy track info to clipboard", t)
                                         }
+                                        onDismiss()
+                                    },
+                                colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                            )
+                        }
+                        item(key = "share") {
+                            ListItem(
+                                headlineContent = {
+                                    Text(
+                                        text = stringResource(R.string.detail_share),
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                },
+                                leadingContent = {
+                                    Icon(
+                                        Icons.Default.Share,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                },
+                                modifier = Modifier.clickable(role = Role.Button) {
+                                    try {
+                                        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                                            type = "text/plain"
+                                            putExtra(Intent.EXTRA_TEXT, cleanQuery)
+                                        }
+                                        val chooser = Intent.createChooser(shareIntent, null).apply {
+                                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                        }
+                                        context.startActivity(chooser)
                                     } catch (t: Throwable) {
-                                        android.util.Log.w("Dialogs", "Failed to copy track info to clipboard", t)
+                                        android.util.Log.w("Dialogs", "Failed to share track info", t)
                                     }
                                     onDismiss()
                                 },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-                        )
-                    }
-                    item(key = "share") {
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = stringResource(R.string.detail_share),
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            },
-                            leadingContent = {
-                                Icon(
-                                    Icons.Default.Share,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            },
-                            modifier = Modifier.clickable(role = Role.Button) {
-                                try {
-                                    val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                                        type = "text/plain"
-                                        putExtra(Intent.EXTRA_TEXT, cleanQuery)
-                                    }
-                                    val chooser = Intent.createChooser(shareIntent, null).apply {
-                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                    }
-                                    context.startActivity(chooser)
-                                } catch (t: Throwable) {
-                                    android.util.Log.w("Dialogs", "Failed to share track info", t)
+                                colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                            )
+                        }
+                        item(key = "web_search") {
+                            ListItem(
+                                headlineContent = {
+                                    Text(
+                                        text = stringResource(R.string.track_search_web),
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                },
+                                leadingContent = {
+                                    Icon(
+                                        Icons.Default.Search,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                },
+                                modifier = Modifier.clickable(role = Role.Button) {
+                                    openWebSearch()
+                                    onDismiss()
+                                },
+                                colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                            )
+                        }
+
+                        serviceGroups.forEach { (groupTitleRes, services) ->
+                            item(key = "group_$groupTitleRes") {
+                                Column(modifier = Modifier.fillMaxWidth()) {
+                                    HorizontalDivider(
+                                        color = MaterialTheme.colorScheme.outline,
+                                        modifier = Modifier.padding(vertical = 4.dp)
+                                    )
+                                    Text(
+                                        text = stringResource(groupTitleRes),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+                                    )
                                 }
-                                onDismiss()
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-                        )
-                    }
-                    item(key = "web_search") {
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = stringResource(R.string.track_search_web),
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            },
-                            leadingContent = {
-                                Icon(
-                                    Icons.Default.Search,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            },
-                            modifier = Modifier.clickable(role = Role.Button) {
-                                openWebSearch()
-                                onDismiss()
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-                        )
-                    }
-
-                    serviceGroups.forEach { (groupTitleRes, services) ->
-                        item(key = "group_$groupTitleRes") {
-                            Column(modifier = Modifier.fillMaxWidth()) {
-                                HorizontalDivider(
-                                    color = MaterialTheme.colorScheme.outline,
-                                    modifier = Modifier.padding(vertical = 4.dp)
-                                )
-                                Text(
-                                    text = stringResource(groupTitleRes),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
-                                )
                             }
-                        }
-                        services.forEach { (labelRes, icon, url) ->
-                            val isLast = labelRes == lastServiceLabelRes
-                            item(key = "service_$labelRes") {
-                                ListItem(
-                                    headlineContent = {
-                                        Text(
-                                            text = stringResource(labelRes),
-                                            color = MaterialTheme.colorScheme.onSurface
-                                        )
-                                    },
-                                    leadingContent = {
-                                        Icon(
-                                            imageVector = icon,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    },
-                                    modifier = Modifier
-                                        .then(
-                                            if (isLast) {
-                                                Modifier
-                                                    .focusRequester(lastItemFocusRequester)
-                                                    .focusable()
-                                            } else {
-                                                Modifier
-                                            }
-                                        )
-                                        .clickable(role = Role.Button) {
-                                            if (labelRes == R.string.track_search_spotify) {
-                                                openSpotifySearch()
-                                            } else {
-                                                openExternalUrl(url)
-                                            }
-                                            onDismiss()
+                            services.forEach { (labelRes, icon, url) ->
+                                val isLast = labelRes == lastServiceLabelRes
+                                item(key = "service_$labelRes") {
+                                    ListItem(
+                                        headlineContent = {
+                                            Text(
+                                                text = stringResource(labelRes),
+                                                color = MaterialTheme.colorScheme.onSurface
+                                            )
                                         },
-                                    colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-                                )
+                                        leadingContent = {
+                                            Icon(
+                                                imageVector = icon,
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        },
+                                        modifier = Modifier
+                                            .then(
+                                                if (isLast) {
+                                                    Modifier
+                                                        .focusRequester(lastItemFocusRequester)
+                                                        .focusable()
+                                                } else {
+                                                    Modifier
+                                                }
+                                            )
+                                            .clickable(role = Role.Button) {
+                                                if (labelRes == R.string.track_search_spotify) {
+                                                    openSpotifySearch()
+                                                } else {
+                                                    openExternalUrl(url)
+                                                }
+                                                onDismiss()
+                                            },
+                                        colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                                    )
+                                }
                             }
                         }
                     }
-                }
 
-                DialogScrollNavigationRow(
-                    listState = listState,
-                    firstItemFocusRequester = firstItemFocusRequester,
-                    lastItemFocusRequester = lastItemFocusRequester
-                )
+                    DialogScrollNavigationRow(
+                        listState = listState,
+                        firstItemFocusRequester = firstItemFocusRequester,
+                        lastItemFocusRequester = lastItemFocusRequester,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(end = 12.dp, bottom = 12.dp)
+                    )
+                }
             }
         },
         confirmButton = {
@@ -1314,66 +1320,73 @@ fun TagStationsDialog(
                     }
                     else -> {
                         BindListScrollRangeAccessibility(listState = listState, enabled = true)
-                        LazyColumn(
-                            state = listState,
+                        Box(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxWidth()
-                                .verticalScrollbar(listState)
-                                .semantics {
-                                    collectionInfo = CollectionInfo(rowCount = stations.size, columnCount = 1)
-                                }
                         ) {
-                            itemsIndexed(
-                                items = stations,
-                                key = { index, station -> "${station.StationUuid}_$index" },
-                                contentType = { _, _ -> "station" }
-                            ) { index, station ->
-                                val isFav = favoriteIds.contains(station.StationUuid)
-                                StationListItem(
-                                    station = station,
-                                    isFavorite = isFav,
-                                    isPlaying = station.StationUuid == currentStationUuid,
-                                    onClick = {
-                                        station.queue = activeQueue
-                                        onStationClick(station)
-                                        onDismiss()
-                                    },
-                                    onFavoriteClick = {
-                                        if (app.favouriteManager.has(station.StationUuid)) {
-                                            app.favouriteManager.remove(station.StationUuid)
-                                        } else {
-                                            app.favouriteManager.add(station)
-                                        }
-                                    },
-                                    onLongClick = { stationWithOptions = station },
-                                    focusRequester = when (index) {
-                                        0 -> firstItemFocusRequester
-                                        stations.lastIndex -> lastItemFocusRequester
-                                        else -> null
-                                    },
-                                    itemCollectionInfo = CollectionItemInfo(
-                                        rowIndex = index,
-                                        rowSpan = 1,
-                                        columnIndex = 0,
-                                        columnSpan = 1
+                            LazyColumn(
+                                state = listState,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .verticalScrollbar(listState)
+                                    .semantics {
+                                        collectionInfo = CollectionInfo(rowCount = stations.size, columnCount = 1)
+                                    }
+                            ) {
+                                itemsIndexed(
+                                    items = stations,
+                                    key = { index, station -> "${station.StationUuid}_$index" },
+                                    contentType = { _, _ -> "station" }
+                                ) { index, station ->
+                                    val isFav = favoriteIds.contains(station.StationUuid)
+                                    StationListItem(
+                                        station = station,
+                                        isFavorite = isFav,
+                                        isPlaying = station.StationUuid == currentStationUuid,
+                                        onClick = {
+                                            station.queue = activeQueue
+                                            onStationClick(station)
+                                            onDismiss()
+                                        },
+                                        onFavoriteClick = {
+                                            if (app.favouriteManager.has(station.StationUuid)) {
+                                                app.favouriteManager.remove(station.StationUuid)
+                                            } else {
+                                                app.favouriteManager.add(station)
+                                            }
+                                        },
+                                        onLongClick = { stationWithOptions = station },
+                                        focusRequester = when (index) {
+                                            0 -> firstItemFocusRequester
+                                            stations.lastIndex -> lastItemFocusRequester
+                                            else -> null
+                                        },
+                                        itemCollectionInfo = CollectionItemInfo(
+                                            rowIndex = index,
+                                            rowSpan = 1,
+                                            columnIndex = 0,
+                                            columnSpan = 1
+                                        )
                                     )
-                                )
-                                HorizontalDivider(
-                                    modifier = Modifier.padding(horizontal = 12.dp),
-                                    thickness = 0.5.dp,
-                                    color = MaterialTheme.colorScheme.outline
+                                    HorizontalDivider(
+                                        modifier = Modifier.padding(horizontal = 12.dp),
+                                        thickness = 0.5.dp,
+                                        color = MaterialTheme.colorScheme.outline
+                                    )
+                                }
+                            }
+
+                            if (stations.size > 1) {
+                                DialogScrollNavigationRow(
+                                    listState = listState,
+                                    firstItemFocusRequester = firstItemFocusRequester,
+                                    lastItemFocusRequester = lastItemFocusRequester,
+                                    modifier = Modifier
+                                        .align(Alignment.BottomEnd)
+                                        .padding(end = 12.dp, bottom = 12.dp)
                                 )
                             }
-                        }
-
-                        if (stations.size > 1) {
-                            DialogScrollNavigationRow(
-                                listState = listState,
-                                firstItemFocusRequester = firstItemFocusRequester,
-                                lastItemFocusRequester = lastItemFocusRequester,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
-                            )
                         }
                     }
                 }

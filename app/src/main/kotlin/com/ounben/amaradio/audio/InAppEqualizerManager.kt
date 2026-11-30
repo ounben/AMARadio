@@ -385,7 +385,7 @@ class InAppEqualizerManager(
             val presetCount = eq.numberOfPresets.toInt()
             val presets = if (presetCount in 1..MAX_SUPPORTED_PRESETS) {
                 (0 until presetCount).map { idx ->
-                    eq.getPresetName(idx.toShort())?.takeIf { it.isNotBlank() } ?: "Preset ${idx + 1}"
+                    sanitizePresetName(eq.getPresetName(idx.toShort()), idx)
                 }
             } else {
                 null
@@ -400,6 +400,46 @@ class InAppEqualizerManager(
             hasRealHardwareMetadata = true
         } catch (t: Throwable) {
             Log.w(TAG, "Failed to read hardware EQ metadata", t)
+        }
+    }
+
+    private fun sanitizePresetName(rawName: String?, index: Int): String {
+        val trimmed = rawName?.trim().orEmpty()
+        if (trimmed.isBlank()) return "Preset ${index + 1}"
+
+        val lower = trimmed.lowercase(java.util.Locale.US)
+
+        return when {
+            lower.startsWith("flat") -> "Flat"
+            lower.startsWith("hip hop") || lower.startsWith("hiphop") || lower.startsWith("hip-hop") -> "Hip Hop"
+            lower.startsWith("danc") -> "Dance"
+            lower.contains("metal") -> "Metal"
+            lower.startsWith("pop") -> "Pop"
+            lower.startsWith("rock") -> "Rock"
+            lower.startsWith("jazz") -> "Jazz"
+            lower.startsWith("folk") -> "Folk"
+            lower.startsWith("classic") -> "Classical"
+            lower.startsWith("vocal") || lower.startsWith("voice") -> "Vocal"
+            lower.startsWith("bass") -> if (lower.contains("boost")) "Bass Boost" else "Bass"
+            lower.startsWith("treble") -> if (lower.contains("boost")) "Treble Boost" else "Treble"
+            lower.startsWith("acoust") -> "Acoustic"
+            lower.startsWith("electr") -> "Electronic"
+            lower.startsWith("latin") -> "Latin"
+            lower.startsWith("loung") -> "Lounge"
+            lower.startsWith("piano") -> "Piano"
+            lower.startsWith("r&b") || lower.startsWith("rnb") -> "R&B"
+            lower.startsWith("speech") || lower.startsWith("spoken") -> "Speech"
+            lower.startsWith("small") -> "Small Speakers"
+            else -> {
+                var clean = trimmed
+                val suffixes = listOf("eical", "etal", "ical")
+                for (s in suffixes) {
+                    if (clean.lowercase(java.util.Locale.US).endsWith(s) && !clean.equals("Classical", ignoreCase = true)) {
+                        clean = clean.dropLast(s.length).trim()
+                    }
+                }
+                clean.ifBlank { "Preset ${index + 1}" }
+            }
         }
     }
 

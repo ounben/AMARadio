@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Refresh
@@ -18,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
 import com.ounben.amaradio.R
 import com.ounben.amaradio.station.DataRadioStation
 
@@ -31,7 +34,9 @@ fun ServerInfoScreen(
     isPlaying: Boolean = false
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    var selectedTabIndex by remember { mutableIntStateOf(0) }
+    val pagerState = rememberPagerState(initialPage = 0, pageCount = { 2 })
+    val coroutineScope = rememberCoroutineScope()
+    val safeSelectedIndex = pagerState.currentPage.coerceIn(0, 1)
 
     Column(modifier = Modifier.fillMaxSize()) {
         // Internal Back Button Header
@@ -51,8 +56,6 @@ fun ServerInfoScreen(
             )
         }
 
-        val safeSelectedIndex = selectedTabIndex.coerceIn(0, 1)
-
         SecondaryTabRow(
             selectedTabIndex = safeSelectedIndex,
             containerColor = MaterialTheme.colorScheme.secondary,
@@ -68,8 +71,8 @@ fun ServerInfoScreen(
             divider = {}
         ) {
             Tab(
-                selected = selectedTabIndex == 0,
-                onClick = { selectedTabIndex = 0 },
+                selected = safeSelectedIndex == 0,
+                onClick = { coroutineScope.launch { pagerState.animateScrollToPage(0) } },
                 text = { 
                     Text(
                         text = "Global API", 
@@ -79,8 +82,8 @@ fun ServerInfoScreen(
                 }
             )
             Tab(
-                selected = selectedTabIndex == 1,
-                onClick = { selectedTabIndex = 1 },
+                selected = safeSelectedIndex == 1,
+                onClick = { coroutineScope.launch { pagerState.animateScrollToPage(1) } },
                 text = { 
                     Text(
                         text = stringResource(R.string.database_summary_title), 
@@ -91,17 +94,24 @@ fun ServerInfoScreen(
             )
         }
 
-        Box(modifier = Modifier.fillMaxSize()) {
-            when (selectedTabIndex) {
-                0 -> GlobalStatsTab(uiState, onRefresh = { viewModel.loadStatistics(true) })
-                1 -> LocalDbTab(
-                    uiState = uiState, 
-                    onSync = { viewModel.triggerManualSync() },
-                    onStationClick = onStationClick,
-                    onFavoriteClick = onFavoriteClick,
-                    currentPlayingUuid = currentPlayingUuid,
-                    isPlaying = isPlaying
-                )
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.fillMaxSize(),
+            beyondViewportPageCount = 1,
+            verticalAlignment = Alignment.Top
+        ) { page ->
+            CompositionLocalProvider(LocalScrollNavigationActive provides (pagerState.currentPage == page)) {
+                when (page) {
+                    0 -> GlobalStatsTab(uiState, onRefresh = { viewModel.loadStatistics(true) })
+                    1 -> LocalDbTab(
+                        uiState = uiState, 
+                        onSync = { viewModel.triggerManualSync() },
+                        onStationClick = onStationClick,
+                        onFavoriteClick = onFavoriteClick,
+                        currentPlayingUuid = currentPlayingUuid,
+                        isPlaying = isPlaying
+                    )
+                }
             }
         }
     }
@@ -119,6 +129,7 @@ fun GlobalStatsTab(uiState: ServerInfoViewModel.ServerInfoUiState, onRefresh: ()
             Text(text = uiState.error, modifier = Modifier.align(Alignment.Center), color = MaterialTheme.colorScheme.error)
         } else {
             val statsListState = rememberLazyListState()
+            BindScrollNavigation(listState = statsListState, enabled = uiState.statistics.isNotEmpty())
             BindListScrollRangeAccessibility(listState = statsListState, enabled = uiState.statistics.isNotEmpty())
             LazyColumn(
                 state = statsListState,
@@ -171,6 +182,7 @@ fun LocalDbTab(
 ) {
     var stationWithOptions by remember { mutableStateOf<DataRadioStation?>(null) }
     val localDbListState = rememberLazyListState()
+    BindScrollNavigation(listState = localDbListState, enabled = true)
     BindListScrollRangeAccessibility(listState = localDbListState, enabled = uiState.recentChanges.isNotEmpty())
 
     LazyColumn(
