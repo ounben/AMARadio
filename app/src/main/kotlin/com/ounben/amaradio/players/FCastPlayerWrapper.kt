@@ -12,9 +12,11 @@ import androidx.media3.common.SimpleBasePlayer
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import com.ounben.amaradio.R
+import com.ounben.amaradio.Utils
 import com.ounben.amaradio.cast.fcast.FCastManager
 import com.ounben.amaradio.cast.fcast.FCastPlaybackState
 import com.ounben.amaradio.cast.fcast.FCastProtocol
+import com.ounben.amaradio.playlist.PlaylistParser
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -285,15 +287,42 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
                     var contentType: String? = null
                     try {
                         val fastClient = httpClient.newBuilder()
-                            .connectTimeout(3, TimeUnit.SECONDS)
-                            .readTimeout(3, TimeUnit.SECONDS)
+                            .connectTimeout(5, TimeUnit.SECONDS)
+                            .readTimeout(5, TimeUnit.SECONDS)
+                            .followRedirects(true)
+                            .followSslRedirects(true)
                             .build()
+
+                        val userAgent = Utils.getUserAgent(context)
+
+                        // 1. If original URL points to a playlist file (.m3u, .pls), parse and extract direct stream URL first
+                        if (PlaylistParser.isPlaylist(streamUrl)) {
+                            val playlistReq = Request.Builder()
+                                .url(streamUrl)
+                                .header("User-Agent", userAgent)
+                                .get()
+                                .build()
+                            fastClient.newCall(playlistReq).execute().use { resp ->
+                                if (resp.isSuccessful) {
+                                    val body = resp.body.string()
+                                    val parsed = PlaylistParser.parse(streamUrl, body)
+                                    if (!parsed.isNullOrEmpty()) {
+                                        resolvedUrl = parsed
+                                        Log.d(TAG, "Playlist resolved: '$streamUrl' -> '$resolvedUrl'")
+                                    }
+                                }
+                            }
+                        }
+
+                        // 2. Perform GET request (brief stream opening) to follow all HTTP->HTTPS redirects & extract Content-Type
                         val request = Request.Builder()
-                            .url(streamUrl)
-                            .head()
+                            .url(resolvedUrl)
+                            .header("User-Agent", userAgent)
+                            .get()
                             .build()
+
                         fastClient.newCall(request).execute().use { response ->
-                            if (response.isSuccessful) {
+                            if (response.isSuccessful || response.isRedirect) {
                                 resolvedUrl = response.request.url.toString()
                                 contentType = response.header("Content-Type")
                             }
@@ -301,8 +330,10 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
-                        Log.d(TAG, "HEAD redirect resolution skipped/failed for $streamUrl: ${e.message}")
+                        Log.d(TAG, "GET redirect resolution skipped/failed for $streamUrl: ${e.message}")
                     }
+
+                    Log.d(TAG, "URL Resolution for FCast: original='$streamUrl' -> resolved='$resolvedUrl', contentType='$contentType'")
 
                     val mimeType = FCastProtocol.detectMimeType(resolvedUrl, contentType)
                     val title = metadata?.station?.toString()?.takeIf { it.isNotEmpty() }
