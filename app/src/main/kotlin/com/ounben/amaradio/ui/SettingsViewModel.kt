@@ -45,7 +45,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         val castBackend: String = com.ounben.amaradio.cast.CastBackend.defaultBackend(
             com.ounben.amaradio.cast.CastManager.isGoogleCastSupported
         ).prefValue,
-        val androidAutoLayout: String = com.ounben.amaradio.service.AMARadioBrowser.ANDROID_AUTO_LAYOUT_LIST,
+        val androidAutoLayout: String = com.ounben.amaradio.service.AMARadioBrowser.ANDROID_AUTO_LAYOUT_GRID,
         val isReviewCompleted: Boolean = false
     )
 
@@ -122,8 +122,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                     ).prefValue,
                     androidAutoLayout = sharedPref.getString(
                         com.ounben.amaradio.service.AMARadioBrowser.PREF_KEY_ANDROID_AUTO_LAYOUT,
-                        com.ounben.amaradio.service.AMARadioBrowser.ANDROID_AUTO_LAYOUT_LIST
-                    ) ?: com.ounben.amaradio.service.AMARadioBrowser.ANDROID_AUTO_LAYOUT_LIST,
+                        com.ounben.amaradio.service.AMARadioBrowser.ANDROID_AUTO_LAYOUT_GRID
+                    ) ?: com.ounben.amaradio.service.AMARadioBrowser.ANDROID_AUTO_LAYOUT_GRID,
                     isReviewCompleted = sharedPref.getBoolean("review_completed", false)
                 )
             }

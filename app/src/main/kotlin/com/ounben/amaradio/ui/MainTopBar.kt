@@ -131,8 +131,7 @@ fun MainTopBar(
                         val requiredWidthPx = with(LocalDensity.current) {
                             28.dp.roundToPx() +
                                 6.dp.roundToPx() +
-                                textWidthPx +
-                                if (isLoading) (6.dp + 16.dp).roundToPx() else 0
+                                textWidthPx
                         }
                         val showTitleText = requiredWidthPx <= constraints.maxWidth
 
@@ -153,14 +152,6 @@ fun MainTopBar(
                                     maxLines = 1,
                                     softWrap = false,
                                     overflow = TextOverflow.Clip
-                                )
-                            }
-                            if (isLoading) {
-                                Spacer(modifier = Modifier.width(6.dp))
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(16.dp),
-                                    strokeWidth = 2.dp,
-                                    color = AmaradioAmber
                                 )
                             }
                         }

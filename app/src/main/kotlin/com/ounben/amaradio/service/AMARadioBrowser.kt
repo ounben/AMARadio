@@ -55,11 +55,11 @@ class AMARadioBrowser(private val app: AMARadioApp) {
             val playableStyle = try {
                 val sp = androidx.preference.PreferenceManager.getDefaultSharedPreferences(app)
                 resolvePlayableContentStyle(
-                    sp.getString(PREF_KEY_ANDROID_AUTO_LAYOUT, ANDROID_AUTO_LAYOUT_LIST)
+                    sp.getString(PREF_KEY_ANDROID_AUTO_LAYOUT, ANDROID_AUTO_LAYOUT_GRID)
                 )
             } catch (t: Throwable) {
-                Log.w(TAG, "Failed to read Android Auto layout preference, defaulting to list", t)
-                MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM
+                Log.w(TAG, "Failed to read Android Auto layout preference, defaulting to grid", t)
+                MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM
             }
 
             val rootExtras = Bundle(params?.extras ?: Bundle.EMPTY).apply {
