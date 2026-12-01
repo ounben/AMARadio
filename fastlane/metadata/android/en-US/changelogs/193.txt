@@ -1,0 +1,8 @@
+New in 1.62 (since 1.49):
+- Favorite Playlists: Create and sort custom station lists, import/export as M3U, and browse them in the full widget and Android Auto.
+- Audio & Equalizer: Automatic volume normalization, per-station gain control, and a built-in 5-band equalizer.
+- Album Art & Track History: Opt-in online cover art lookup (MusicBrainz & iTunes), dedicated cover art tab, persistent track history, and a share dialog for tracks and stations.
+- FCast Support: Open-source local network casting to FCast receivers.
+- Recording Improvements (FOSS): Live recording status bar, playback speed control (0.5x–2.0x), and improved HLS/TV stream recording.
+- Android Auto & Widgets: Switchable grid/list layout, unified station queues, and consistent theming.
+- Accessibility & UI: Comprehensive TalkBack improvements, quick top/bottom scroll buttons, UI scaling (80–125%), and settings/filter backup support.

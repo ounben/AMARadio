@@ -5,6 +5,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.62] - 2026-11-30
+### Changed
+- **Radio-Browser API Sync & Server Paging Optimization**: Increased API paging `limit` to 1,000 stations per chunk (`DatabaseSync.kt`, `DatabaseLoader.kt`), reducing API requests by over 60% for full database synchronization.
+- **Server Failover & Redundancy Hardening**: Added `de2.api.radio-browser.info` alongside `de1.api.radio-browser.info` as an official fallback server (`RadioBrowserServerManager.kt`), enabling automatic server rotation when primary endpoints are unreachable.
+- **Incremental Sync & Statistics Isolation**: Isolated incremental database sync (`json/stations/lastchange`) and server statistics (`json/stats`) to official `radio-browser.info` endpoints, preventing mirror fallback requests for background delta updates and displaying a clean error message (`"radio-browser.info is currently unreachable"`) when official servers are offline.
+- **FCast Configuration in Play Flavor**: Refined `CastBackend` available backends to restrict the Google Play build flavor exclusively to Google Cast while retaining native FCast support in the FOSS build flavor.
+
 ## [1.61] - 2026-11-30
 ### Added
 - **Playlist Import & Export (#118)**: Added M3U playlist import and export functionality (`FavoritePlaylistM3U`, `FavoriteListDialogs`, `FavoriteListManager`, `StationSaveManager`) allowing users to backup, restore, and share favorite station lists as `.m3u` files with unit tests in `FavoritePlaylistM3UTest`.
