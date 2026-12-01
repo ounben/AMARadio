@@ -161,7 +161,7 @@ class DatabaseSync(context: Context) {
     ): Boolean = coroutineScope {
         val totalCount = loader.getTotalStationCount() ?: 0
         var currentLoaded = 0
-        val chunkSize = 1000 // 1.000 Sender pro Abfrage
+        val chunkSize = 1000 // Exakt 1.000 Sender pro Abfrage (wie gewünscht)
         val parallelBatches = 1 // Sequenziell: Immer genau 1 Anfrage nach der anderen
 
         reportProgress(0, totalCount, mode = "full", onProgress = onProgress)

@@ -11,7 +11,8 @@ object RadioBrowserServerManager {
     @Volatile
     private var currentServer: String? = null
     private val defaultServers = arrayOf(
-        "de1.api.radio-browser.info"
+        "de1.api.radio-browser.info",
+        "de2.api.radio-browser.info"
     )
 
     /**

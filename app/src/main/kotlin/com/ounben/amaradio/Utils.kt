@@ -298,7 +298,13 @@ object Utils {
     }
 
     @JvmStatic
-    suspend fun downloadFeedRelative(httpClient: OkHttpClient, ctx: Context, theRelativeUri: String, forceUpdate: Boolean, dictParams: Map<String, String>?): String? {
+    suspend fun downloadFeedRelative(
+        httpClient: OkHttpClient,
+        ctx: Context,
+        theRelativeUri: String,
+        forceUpdate: Boolean,
+        dictParams: Map<String, String>?
+    ): String? {
         if (theRelativeUri.isBlank()) return null
 
         val cacheKey = theRelativeUri + (dictParams?.toString() ?: "")
@@ -350,14 +356,7 @@ object Utils {
             }
         }
 
-        // Mirror fallback
-        val mirrorEndpoint = RadioBrowserServerManager.constructEndpoint(RadioBrowserServerManager.getMirrorServer(), theRelativeUri)
-        val mirrorResult = downloadFeed(httpClient, ctx, mirrorEndpoint, finalParams)
-        if (mirrorResult != null) {
-            Log.d("SYNC_DEBUG", "Success from MIRROR: $mirrorEndpoint")
-            writeFileCache(ctx, cacheKey, mirrorResult)
-        }
-        return mirrorResult
+        return null
     }
 
     @JvmStatic

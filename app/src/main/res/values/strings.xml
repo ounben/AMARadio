@@ -310,6 +310,7 @@
     <string name="database_error_no_connection">No internet connection</string>
     <string name="database_error_no_space">Not enough disk space available</string>
     <string name="database_error_failed">Database update failed</string>
+    <string name="radio_browser_unreachable">radio-browser.info is currently unreachable</string>
 
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">BROKEN</string>

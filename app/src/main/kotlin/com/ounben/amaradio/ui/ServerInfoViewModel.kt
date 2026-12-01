@@ -165,19 +165,21 @@ class ServerInfoViewModel(application: Application) : AndroidViewModel(applicati
                     val items = withContext(Dispatchers.Default) {
                         DataStatistics.DecodeJson(result).toList()
                     }
-                    _uiState.update { it.copy(statistics = items, isLoading = false) }
+                    _uiState.update { it.copy(statistics = items, isLoading = false, error = null) }
                 } else {
-                    Log.w(TAG, "Server statistics feed returned null")
-                    _uiState.update { it.copy(isLoading = false, error = "Failed to load statistics") }
+                    Log.w(TAG, "radio-browser.info is unreachable")
+                    val errorMsg = app.getString(R.string.radio_browser_unreachable)
+                    _uiState.update { it.copy(isLoading = false, error = errorMsg) }
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (t: Throwable) {
                 Log.e(TAG, "Failed to load server statistics", t)
+                val errorMsg = app.getString(R.string.radio_browser_unreachable)
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        error = t.localizedMessage ?: "Failed to load statistics"
+                        error = errorMsg
                     )
                 }
             }

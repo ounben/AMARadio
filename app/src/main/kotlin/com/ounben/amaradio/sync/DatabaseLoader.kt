@@ -47,16 +47,17 @@ class DatabaseLoader(context: Context) {
     /**
      * Fetches paginated stations chunk using /json/stations?limit=100&offset={offset}
      */
-    suspend fun getStationsChunk(offset: Int, limit: Int = 100): List<DataRadioStation>? {
+    suspend fun getStationsChunk(offset: Int, limit: Int = 1000): List<DataRadioStation>? {
         val endpoint = "json/stations?limit=$limit&offset=$offset&hidebroken=true"
         val responseBody = executeWithRetryAndFailover(endpoint) ?: return null
         return parseStationsJson(responseBody)
     }
 
     /**
-     * Fetches incremental changes using /json/stations/lastchange?offset={offset}&limit={limit}
+     * Fetches incremental changes using /json/stations/lastchange?offset={offset}&limit={limit}.
+     * Incremental sync uses ONLY official radio-browser.info servers and skips the mirror server.
      */
-    suspend fun getStationsLastChange(offset: Int, limit: Int = 100): List<DataRadioStation>? {
+    suspend fun getStationsLastChange(offset: Int, limit: Int = 1000): List<DataRadioStation>? {
         val endpoint = "json/stations/lastchange?offset=$offset&limit=$limit&hidebroken=true"
         val responseBody = executeWithRetryAndFailover(endpoint) ?: return null
         return parseStationsJson(responseBody)
@@ -72,8 +73,8 @@ class DatabaseLoader(context: Context) {
     }
 
     /**
-     * Executes HTTP GET with up to 3 retries (backoff 1s, 2s, 4s) on primary server,
-     * and automatically switches mid-stream to backup server radiobrowser.ounben.com if primary fails.
+     * Executes HTTP GET with up to 3 retries (backoff 1s, 2s, 4s) on primary and official fallback servers.
+     * Connects ONLY to official radio-browser.info servers (de1, de2).
      */
     private suspend fun executeWithRetryAndFailover(relativeEndpoint: String): String? {
         val httpClient = client
@@ -84,7 +85,7 @@ class DatabaseLoader(context: Context) {
 
         val servers = mutableListOf<String>()
 
-        // 1. Primary server
+        // Primary & Official servers (de1.api.radio-browser.info, de2.api.radio-browser.info)
         val primary = try {
             RadioBrowserServerManager.getCurrentServer() ?: "de1.api.radio-browser.info"
         } catch (t: Throwable) {
@@ -93,15 +94,15 @@ class DatabaseLoader(context: Context) {
         }
         servers.add(primary)
 
-        // 2. Backup / Mirror server
-        val mirror = try {
-            RadioBrowserServerManager.getMirrorServer() // radiobrowser.ounben.com
-        } catch (t: Throwable) {
-            Log.w(TAG, "Failed to resolve mirror RadioBrowser server", t)
-            null
+        val officialList = try {
+            RadioBrowserServerManager.getServerList(false)
+        } catch (_: Throwable) {
+            arrayOf("de1.api.radio-browser.info", "de2.api.radio-browser.info")
         }
-        if (!mirror.isNullOrBlank() && !servers.contains(mirror)) {
-            servers.add(mirror)
+        for (official in officialList) {
+            if (!servers.contains(official)) {
+                servers.add(official)
+            }
         }
 
         for (server in servers) {
