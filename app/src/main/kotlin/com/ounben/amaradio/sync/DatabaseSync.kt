@@ -1,6 +1,7 @@
 package com.ounben.amaradio.sync
 
 import android.content.Context
+import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteFullException
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -25,6 +26,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okhttp3.Request
+import java.io.File
+import java.io.FileOutputStream
 import java.io.InputStream
 import java.text.DecimalFormat
 import java.text.SimpleDateFormat
@@ -224,10 +227,130 @@ class DatabaseSync(context: Context) {
             return@withContext false
         }
 
-        val snapshotUrl = "https://radiobrowser-cdn.ounben.com/stations.json.gz"
-        Log.i(TAG, "Starting snapshot download from $snapshotUrl...")
-
         reportProgress(0, 0, mode = "full", onProgress = onProgress)
+
+        // 1. Primär- und Fallback-Versuch: Vorgefertigte, komprimierte SQLite-Datenbank (stations.db.gz) laden (Blitzschnell in ~1-2s)
+        val snapshotUrls = listOf(
+            "https://radiobrowser-cdn.ounben.com/stations.db.gz",
+            "https://radiobrowser-fallback.ounben.com/stations.db.gz"
+        )
+        val tempDbFile = File(appContext.cacheDir, "downloaded_snapshot_${System.currentTimeMillis()}.db")
+
+        for (dbSnapshotUrl in snapshotUrls) {
+            try {
+                Log.i(TAG, "Attempting pre-populated SQLite DB snapshot (stations.db.gz) download from $dbSnapshotUrl...")
+                val request = Request.Builder()
+                    .url(dbSnapshotUrl)
+                    .header("Accept-Encoding", "gzip")
+                    .build()
+
+                var dbSuccess = false
+                var totalStationsInDb = 0
+
+                httpClient.newCall(request).execute().use { response ->
+                    if (response.isSuccessful) {
+                        val body = response.body
+                        if (body != null) {
+                            val isGzip = response.header("Content-Encoding")?.contains("gzip", ignoreCase = true) == true ||
+                                dbSnapshotUrl.endsWith(".gz")
+
+                            val rawStream = body.byteStream()
+                            val decompressedStream: InputStream = if (isGzip) GZIPInputStream(rawStream) else rawStream
+
+                            FileOutputStream(tempDbFile).use { outStream ->
+                                decompressedStream.copyTo(outStream, bufferSize = 65536)
+                            }
+
+                            // Validate downloaded SQLite DB
+                            if (tempDbFile.exists() && tempDbFile.length() > 1_000_000L) {
+                                try {
+                                    SQLiteDatabase.openDatabase(
+                                        tempDbFile.absolutePath,
+                                        null,
+                                        SQLiteDatabase.OPEN_READONLY
+                                    ).use { testDb ->
+                                        testDb.rawQuery("SELECT COUNT(*) FROM Station WHERE LastCheckOK = 1", null).use { cursor ->
+                                            if (cursor.moveToFirst()) {
+                                                totalStationsInDb = cursor.getInt(0)
+                                                if (totalStationsInDb > 5000) {
+                                                    dbSuccess = true
+                                                }
+                                            }
+                                        }
+                                    }
+                                } catch (e: Exception) {
+                                    Log.w(TAG, "Downloaded temp SQLite DB stations.db.gz validation failed for $dbSnapshotUrl", e)
+                                    dbSuccess = false
+                                }
+                            }
+                        }
+                    } else {
+                        Log.w(TAG, "SQLite DB snapshot stations.db.gz ($dbSnapshotUrl) returned HTTP ${response.code}.")
+                    }
+                }
+
+                if (dbSuccess && totalStationsInDb > 0) {
+                    Log.i(TAG, "SQLite DB snapshot stations.db.gz valid with $totalStationsInDb stations. Swapping database file...")
+                    AMARadioDatabase.closeAndResetInstance()
+
+                    val targetDbFile1 = appContext.getDatabasePath("radio_browser_database")
+                    val targetDbFile2 = appContext.getDatabasePath("radio_browser_database.db")
+
+                    // Ensure target parent directory exists
+                    targetDbFile1.parentFile?.mkdirs()
+
+                    // Overwrite target database files directly WITHOUT deleting them first,
+                    // to prevent Room's createFromAsset fallback from re-extracting the APK asset DB
+                    tempDbFile.copyTo(targetDbFile1, overwrite = true)
+                    try { tempDbFile.copyTo(targetDbFile2, overwrite = true) } catch (_: Exception) {}
+
+                    // Delete old WAL/journal sidecars for both paths
+                    listOf(targetDbFile1, targetDbFile2).forEach { dbFile ->
+                        val wal = File(dbFile.path + "-wal")
+                        val shm = File(dbFile.path + "-shm")
+                        val journal = File(dbFile.path + "-journal")
+                        try { if (wal.exists()) wal.delete() } catch (_: Exception) {}
+                        try { if (shm.exists()) shm.delete() } catch (_: Exception) {}
+                        try { if (journal.exists()) journal.delete() } catch (_: Exception) {}
+                    }
+                    try { if (tempDbFile.exists()) tempDbFile.delete() } catch (_: Exception) {}
+
+                    // Force Room to re-open newly placed DB file and verify
+                    val newDb = AMARadioDatabase.getDatabase(appContext)
+                    val verifiedCount = newDb.stationDao().getStationCount()
+
+                    reportProgress(verifiedCount, verifiedCount, mode = "full", onProgress = onProgress)
+                    saveLastSyncTimestamp()
+
+                    val finalSyncTime = readLastSyncTimestamp()
+                    _progressFlow.value = DatabaseSyncState.Success("Database snapshot import completed successfully", finalSyncTime)
+                    Log.i(TAG, "Database snapshot (stations.db.gz) import completed with $verifiedCount stations.")
+                    return@withContext true
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: SQLiteFullException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.w(TAG, "SQLite DB snapshot stations.db.gz import failed for $dbSnapshotUrl (${t.message}). Trying next URL...", t)
+            } finally {
+                if (tempDbFile.exists()) {
+                    try { tempDbFile.delete() } catch (_: Exception) {}
+                }
+            }
+        }
+
+        // 2. Sekundärversuch: JSON GZIP Snapshot Import (DEAKTIVIERT - Code ist erhalten)
+        @Suppress("ConstantConditionIf")
+        val enableJsonGzFallback = false
+        if (!enableJsonGzFallback) {
+            Log.i(TAG, "JSON GZIP snapshot fallback is disabled. Falling back to API sync.")
+            return@withContext false
+        }
+
+        // 2. Sekundärversuch: JSON GZIP Snapshot Import
+        val snapshotUrl = "https://radiobrowser-cdn.ounben.com/stations.json.gz"
+        Log.i(TAG, "Starting fallback JSON snapshot download from $snapshotUrl...")
 
         try {
             // 1. Request mit Accept-Encoding: gzip (ohne manuellen User-Agent Override)

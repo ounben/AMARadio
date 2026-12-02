@@ -92,6 +92,7 @@ fun SettingsScreen(
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         isIgnoringBatteryOpt = checkBatteryIgnoring()
+        serverInfoViewModel.loadLocalDbInfo()
     }
 
     SingleTabContainer(titleRes = R.string.nav_item_settings) {

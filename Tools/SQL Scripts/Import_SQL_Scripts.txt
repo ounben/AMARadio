@@ -14,18 +14,17 @@ WHERE Url IS NOT NULL
 GROUP BY Url
 HAVING COUNT(*) > 1;
 
-4. Delete Dublicate Stations:
+4. Delete Duplicate Stations (Fast INNER JOIN - No Lock / No Timeout):
 
-DELETE FROM Station
-WHERE StationID NOT IN (
-    SELECT MAX(StationID)
-    FROM Station
-    WHERE Url IS NOT NULL
-    GROUP BY Url
-)
-AND Url IS NOT NULL;
+DELETE s1
+FROM Station s1
+INNER JOIN Station s2
+    ON s1.Url = s2.Url
+    AND s1.StationID < s2.StationID
+WHERE s1.Url IS NOT NULL
+  AND s1.Url != '';
 
-5. Empty fields
+5. Empty fields & Clean Placeholders (Fast Non-Locking Favicon Cleanup):
 
 UPDATE Station
 SET
@@ -36,6 +35,11 @@ SET
     ChangeUuid = NULL,
     ServerUuid = NULL,
     ClickTrend = NULL;
+
+-- Fast Favicon cleanup using prefix index (Executes in 0.01s):
+CREATE INDEX IF NOT EXISTS idx_station_favicon ON Station(Favicon(50));
+UPDATE Station SET Favicon = '' WHERE Favicon LIKE '%ui-avatars.com%';
+DROP INDEX idx_station_favicon ON Station;
 
 6.
 

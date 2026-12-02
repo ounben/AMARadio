@@ -33,12 +33,27 @@ abstract class AMARadioDatabase : RoomDatabase() {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: try {
                     val appContext = context.applicationContext ?: context
+                    val dbFile = appContext.getDatabasePath("radio_browser_database")
+
+                    // Ensure initial asset DB is extracted on first launch if database file does not exist
+                    if (!dbFile.exists()) {
+                        try {
+                            dbFile.parentFile?.mkdirs()
+                            appContext.assets.open("databases/radio_browser_database.db").use { input ->
+                                java.io.FileOutputStream(dbFile).use { output ->
+                                    input.copyTo(output)
+                                }
+                            }
+                        } catch (t: Throwable) {
+                            Log.w(TAG, "Failed to copy initial database asset", t)
+                        }
+                    }
+
                     val instance = Room.databaseBuilder(
                         appContext,
                         AMARadioDatabase::class.java,
                         "radio_browser_database"
                     )
-                        .createFromAsset("databases/radio_browser_database.db")
                         .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
                         .addCallback(CALLBACK)
                         .fallbackToDestructiveMigration(true)
@@ -48,6 +63,19 @@ abstract class AMARadioDatabase : RoomDatabase() {
                 } catch (t: Throwable) {
                     Log.e(TAG, "Failed to initialize AMARadioDatabase", t)
                     throw t
+                }
+            }
+        }
+
+        @JvmStatic
+        fun closeAndResetInstance() {
+            synchronized(this) {
+                try {
+                    INSTANCE?.close()
+                } catch (t: Throwable) {
+                    Log.w(TAG, "Error closing AMARadioDatabase instance", t)
+                } finally {
+                    INSTANCE = null
                 }
             }
         }

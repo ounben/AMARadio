@@ -268,6 +268,25 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
             }
         }
 
+        // React to DatabaseSync completion to refresh tags/languages and re-run search on new DB
+        viewModelScope.launch {
+            try {
+                com.ounben.amaradio.sync.DatabaseSync.progressFlow.collect { state ->
+                    if (state is com.ounben.amaradio.sync.DatabaseSyncState.Success) {
+                        fetchMetadata()
+                        val currentTabs = _uiState.value.tabs
+                        currentTabs.forEachIndexed { index, _ ->
+                            performSearch(index)
+                        }
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Error observing DatabaseSync.progressFlow in FilterViewModel", t)
+            }
+        }
+
         refreshGridMode()
         try {
             sharedPref.registerOnSharedPreferenceChangeListener(prefListener)

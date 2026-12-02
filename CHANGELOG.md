@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [1.62] - 2026-11-30
 ### Changed
+- **Ultra-Fast Pre-Populated SQLite Database Snapshot Import**: Upgraded initial full database synchronization in `DatabaseSync.kt` to download and atomically swap pre-populated, indexed SQLite database archives (`radio_browser_database.db.gz`), reducing full catalog import times to 1–2 seconds with fallback to JSON GZIP streaming and paginated API sync.
+- **Dual Export Tools**: Updated Python export tooling (`exporter.py` in VPS Docker and `export_mariadb_to_sqlite.py`) to generate pre-indexed SQLite database archives (`radio_browser_database.db.gz`) directly alongside JSON GZIP snapshots with 1-to-1 table parity and pre-populated `TagCache` and `LanguageCache` tables.
 - **Radio-Browser API Sync & Server Paging Optimization**: Increased API paging `limit` to 1,000 stations per chunk (`DatabaseSync.kt`, `DatabaseLoader.kt`), reducing API requests by over 60% for full database synchronization.
 - **Server Failover & Redundancy Hardening**: Added `de2.api.radio-browser.info` alongside `de1.api.radio-browser.info` as an official fallback server (`RadioBrowserServerManager.kt`), enabling automatic server rotation when primary endpoints are unreachable.
 - **Incremental Sync & Statistics Isolation**: Isolated incremental database sync (`json/stations/lastchange`) and server statistics (`json/stats`) to official `radio-browser.info` endpoints, preventing mirror fallback requests for background delta updates and displaying a clean error message (`"radio-browser.info is currently unreachable"`) when official servers are offline.

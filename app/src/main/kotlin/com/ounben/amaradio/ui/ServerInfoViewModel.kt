@@ -51,7 +51,7 @@ class ServerInfoViewModel(application: Application) : AndroidViewModel(applicati
     val uiState: StateFlow<ServerInfoUiState> = _uiState.asStateFlow()
 
     private val app = application as AMARadioApp
-    private val database = AMARadioDatabase.getDatabase(app)
+    private val database get() = AMARadioDatabase.getDatabase(app)
     private val sharedPref = androidx.preference.PreferenceManager.getDefaultSharedPreferences(app)
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
