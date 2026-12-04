@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -104,23 +105,39 @@ val LocalScrollNavigationActive = compositionLocalOf { true }
 fun ScrollNavigationButtons(
     onScrollToTop: () -> Unit,
     onScrollToBottom: () -> Unit,
+    showScrollButtons: Boolean = true,
+    onShuffle: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
-    Column(
+    Row(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.Bottom,
     ) {
-        ScrollEdgeButton(
-            icon = Icons.Default.KeyboardArrowUp,
-            contentDescription = stringResource(R.string.action_scroll_to_top),
-            onClick = onScrollToTop,
-        )
-        ScrollEdgeButton(
-            icon = Icons.Default.KeyboardArrowDown,
-            contentDescription = stringResource(R.string.action_scroll_to_bottom),
-            onClick = onScrollToBottom,
-        )
+        if (onShuffle != null) {
+            ScrollEdgeButton(
+                icon = Icons.Default.Shuffle,
+                contentDescription = stringResource(R.string.action_shuffle_play),
+                onClick = onShuffle,
+            )
+        }
+        if (showScrollButtons) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                ScrollEdgeButton(
+                    icon = Icons.Default.KeyboardArrowUp,
+                    contentDescription = stringResource(R.string.action_scroll_to_top),
+                    onClick = onScrollToTop,
+                )
+                ScrollEdgeButton(
+                    icon = Icons.Default.KeyboardArrowDown,
+                    contentDescription = stringResource(R.string.action_scroll_to_bottom),
+                    onClick = onScrollToBottom,
+                )
+            }
+        }
     }
 }
 

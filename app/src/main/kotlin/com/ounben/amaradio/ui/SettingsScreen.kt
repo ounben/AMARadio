@@ -235,6 +235,22 @@ fun SettingsScreen(
                     icon = Icons.Default.Monitor,
                     onValueChange = { viewModel.updateString("theme_name", it) }
                 )
+
+                SettingsSwitch(
+                    title = stringResource(R.string.settings_show_shuffle_button),
+                    summary = stringResource(R.string.settings_show_shuffle_button_desc),
+                    checked = uiState.showShuffleButton,
+                    icon = Icons.Default.Shuffle,
+                    onCheckedChange = { viewModel.updateBoolean("settings_show_shuffle_button", it) }
+                )
+
+                SettingsSwitch(
+                    title = stringResource(R.string.settings_show_scroll_buttons),
+                    summary = stringResource(R.string.settings_show_scroll_buttons_desc),
+                    checked = uiState.showScrollButtons,
+                    icon = Icons.Default.UnfoldMore,
+                    onCheckedChange = { viewModel.updateBoolean("settings_show_scroll_buttons", it) }
+                )
                 var showUiScaleSheet by remember { mutableStateOf(false) }
                 val activeUiScale = remember(uiState.uiScaleLevel) {
                     UiScaler.parseScaleFactor(uiState.uiScaleLevel)

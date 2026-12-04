@@ -46,6 +46,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             com.ounben.amaradio.cast.CastManager.isGoogleCastSupported
         ).prefValue,
         val androidAutoLayout: String = com.ounben.amaradio.service.AMARadioBrowser.ANDROID_AUTO_LAYOUT_GRID,
+        val showShuffleButton: Boolean = true,
+        val showScrollButtons: Boolean = true,
         val isReviewCompleted: Boolean = false
     )
 
@@ -124,6 +126,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                         com.ounben.amaradio.service.AMARadioBrowser.PREF_KEY_ANDROID_AUTO_LAYOUT,
                         com.ounben.amaradio.service.AMARadioBrowser.ANDROID_AUTO_LAYOUT_GRID
                     ) ?: com.ounben.amaradio.service.AMARadioBrowser.ANDROID_AUTO_LAYOUT_GRID,
+                    showShuffleButton = sharedPref.getBoolean("settings_show_shuffle_button", true),
+                    showScrollButtons = sharedPref.getBoolean("settings_show_scroll_buttons", true),
                     isReviewCompleted = sharedPref.getBoolean("review_completed", false)
                 )
             }

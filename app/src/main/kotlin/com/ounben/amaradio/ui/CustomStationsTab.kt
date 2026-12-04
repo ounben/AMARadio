@@ -77,7 +77,7 @@ fun CustomStationsTab(
             onClick = { showAddDialog = true },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(end = 76.dp, bottom = 12.dp)
+                .padding(end = 132.dp, bottom = 12.dp)
                 .size(48.dp)
                 .semantics { role = Role.Button },
             shape = RoundedCornerShape(8.dp),

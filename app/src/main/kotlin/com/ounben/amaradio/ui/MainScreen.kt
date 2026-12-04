@@ -55,6 +55,10 @@ import com.ounben.amaradio.service.PlayerServiceUtil
 import com.ounben.amaradio.history.TrackHistoryViewModel
 import com.ounben.amaradio.recorder.RecordManager
 import com.ounben.amaradio.recorder.RecordingStatusBar
+import com.ounben.amaradio.database.toDataStation
+import com.ounben.amaradio.favorites.FavoriteListHelper
+import com.ounben.amaradio.database.user.AMARadioUserDatabase
+import com.ounben.amaradio.database.AMARadioDatabase
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
@@ -115,11 +119,63 @@ fun MainScreen(
     )
     
     val settingsViewModel: SettingsViewModel = viewModel()
+    val filterViewModel: FilterViewModel = viewModel()
+    val starredViewModel: LocalStationsViewModel = viewModel(key = "starred", factory = LocalStationsViewModelFactory(app, LocalManagerType.FAVOURITES))
+    val historyViewModel: LocalStationsViewModel = viewModel(key = "history", factory = LocalStationsViewModelFactory(app, LocalManagerType.HISTORY))
     val settingsUiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
-    
+
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
     val currentRoute = currentDestination?.route
+
+    fun performShufflePlay() {
+        coroutineScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            try {
+                val stationToPlay: DataRadioStation? = when {
+                    mainUiState.isSearching -> {
+                        searchUiState.results.randomOrNull()
+                    }
+                    currentRoute == Screen.Favourites.route -> {
+                        starredViewModel.uiState.value.filteredStations.randomOrNull()
+                    }
+                    currentRoute == Screen.History.route -> {
+                        historyViewModel.uiState.value.filteredStations.randomOrNull()
+                    }
+                    else -> {
+                        val activeSubTab = mainUiState.stationsInitialTab
+                        if (activeSubTab == 2) {
+                            val filterState = filterViewModel.uiState.value
+                            val currentFilterTab = filterState.tabs.getOrNull(filterState.selectedTabIndex)
+                            val filterStations = currentFilterTab?.stations
+                            if (!filterStations.isNullOrEmpty()) {
+                                filterStations.randomOrNull()
+                            } else {
+                                AMARadioDatabase.getDatabase(context).stationDao().getRandomStation()?.toDataStation()
+                            }
+                        } else {
+                            AMARadioDatabase.getDatabase(context).stationDao().getRandomStation()?.toDataStation()
+                        }
+                    }
+                }
+
+                if (stationToPlay != null) {
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                        if (sharedPrefHasExternalPlayer(context)) {
+                            showPlayerSelectorDialog = stationToPlay
+                        } else {
+                            playerViewModel.play(stationToPlay)
+                        }
+                    }
+                } else {
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                        showAppToast(context, R.string.searchpreference_no_results)
+                    }
+                }
+            } catch (t: Throwable) {
+                android.util.Log.e("MainScreen", "Shuffle play failed", t)
+            }
+        }
+    }
 
     // 1. Determine Initial Route (Startup Action)
     val startRoute = remember(settingsUiState.startupAction) {
@@ -403,9 +459,8 @@ fun MainScreen(
                                 )
                             }
                             composable(Screen.Favourites.route) {
-                                val viewModel: LocalStationsViewModel = viewModel(key = "starred", factory = LocalStationsViewModelFactory(app, LocalManagerType.FAVOURITES))
                                 StarredScreen(
-                                    viewModel = viewModel,
+                                    viewModel = starredViewModel,
                                     onStationClick = { station -> 
                                         if (sharedPrefHasExternalPlayer(context)) showPlayerSelectorDialog = station
                                         else playerViewModel.play(station)
@@ -418,9 +473,8 @@ fun MainScreen(
                                 )
                             }
                             composable(Screen.History.route) {
-                                val localViewModel: LocalStationsViewModel = viewModel(key = "history", factory = LocalStationsViewModelFactory(app, LocalManagerType.HISTORY))
                                 HistoryScreen(
-                                    localStationsViewModel = localViewModel,
+                                    localStationsViewModel = historyViewModel,
                                     trackHistoryViewModel = trackHistoryViewModel,
                                     onStationClick = { station -> 
                                         if (sharedPrefHasExternalPlayer(context)) showPlayerSelectorDialog = station
@@ -491,30 +545,36 @@ fun MainScreen(
                     } else {
                         contentBottomPadding + 12.dp
                     }
-                    ScrollNavigationButtons(
-                        onScrollToTop = {
-                            coroutineScope.launch {
-                                scrollNavigationController.scrollToTop()
-                            }
-                        },
-                        onScrollToBottom = {
-                            coroutineScope.launch {
-                                scrollNavigationController.scrollToBottom()
-                            }
-                        },
-                        modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .padding(
-                                end = 16.dp,
-                                bottom = baseBottomPadding + scrollNavigationController.extraBottomOffset,
-                            )
-                            .then(
-                                if (isPlayerExpanded && playerUiState.currentStation != null)
-                                    Modifier.clearAndSetSemantics { }
-                                else
-                                    Modifier
-                            )
-                    )
+                    if (settingsUiState.showScrollButtons || settingsUiState.showShuffleButton) {
+                        ScrollNavigationButtons(
+                            onScrollToTop = {
+                                coroutineScope.launch {
+                                    scrollNavigationController.scrollToTop()
+                                }
+                            },
+                            onScrollToBottom = {
+                                coroutineScope.launch {
+                                    scrollNavigationController.scrollToBottom()
+                                }
+                            },
+                            showScrollButtons = settingsUiState.showScrollButtons,
+                            onShuffle = if (settingsUiState.showShuffleButton) {
+                                { performShufflePlay() }
+                            } else null,
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .padding(
+                                    end = 16.dp,
+                                    bottom = baseBottomPadding + scrollNavigationController.extraBottomOffset,
+                                )
+                                .then(
+                                    if (isPlayerExpanded && playerUiState.currentStation != null)
+                                        Modifier.clearAndSetSemantics { }
+                                    else
+                                        Modifier
+                                )
+                        )
+                    }
 
                     // MiniPlayer / FullPlayer Container (portrait and narrow screens only)
                     if (!useWideLayout) Box(

@@ -31,6 +31,9 @@ interface StationDao {
     @Query("SELECT COUNT(*) FROM Station WHERE LastCheckOK = 1")
     suspend fun getStationCount(): Int
 
+    @Query("SELECT * FROM Station WHERE LastCheckOK = 1 ORDER BY RANDOM() LIMIT 1")
+    suspend fun getRandomStation(): StationEntity?
+
     @Query("SELECT * FROM Station WHERE CountryCode = :countryCode AND LastCheckOK = 1 ORDER BY clickcount DESC LIMIT 300")
     suspend fun getStationsByCountryCode(countryCode: String): List<StationEntity>
 

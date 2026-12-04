@@ -183,6 +183,11 @@
     <string name="settings_export_backup_desc">Saves all favorites, custom stations, and local icons into a single ZIP file</string>
     <string name="settings_import_backup">Restore backup (ZIP)</string>
     <string name="settings_import_backup_desc">Restores favorites, custom stations, and local icons from a backup ZIP file</string>
+    <string name="settings_show_shuffle_button">Shuffle button</string>
+    <string name="settings_show_shuffle_button_desc">Show random station playback button in bottom right navigation bar</string>
+    <string name="settings_show_scroll_buttons">Scroll navigation buttons</string>
+    <string name="settings_show_scroll_buttons_desc">Show quick scroll-to-top and scroll-to-bottom buttons in bottom right navigation bar</string>
+    <string name="action_shuffle_play">Shuffle random station</string>
     <string name="backup_export_success">Backup saved successfully</string>
     <string name="backup_export_error">Failed to save backup</string>
     <string name="backup_import_success">Backup restored successfully</string>
