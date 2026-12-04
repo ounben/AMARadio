@@ -5,9 +5,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
-## [1.62] - 2026-11-30
+## [1.63] - 2026-12-02
+### Added
+- **Contextual Shuffle Button**: Introduced a bottom-right floating shuffle button (`Icons.Default.Shuffle`) that immediately picks and plays a random station from the current scope (active catalog, selected favorite playlist, playback history, or filter tab) without reordering the displayed station list (`ScrollNavigation.kt`, `MainScreen.kt`, `StationDao.kt`).
+- **Google Cast & FCast Artwork Server**: Implemented a local LAN artwork HTTP server (`CastArtworkServer.kt`) to stream album covers, web favicons, and generated station logos with unique `stationUuid` cache-busting parameters to Google Cast and FCast receivers.
+- **Custom Google Cast Styling**: Applied AMARadio's brand Amber theme to Google Cast route picker dialogs and volume controls (`styles.xml`, `CastButton.kt`).
+
 ### Changed
-- **Ultra-Fast Pre-Populated SQLite Database Snapshot Import**: Upgraded initial full database synchronization in `DatabaseSync.kt` to download and atomically swap pre-populated, indexed SQLite database archives (`radio_browser_database.db.gz`), reducing full catalog import times to 1–2 seconds with fallback to JSON GZIP streaming and paginated API sync.
+- **Ultra-Fast Pre-Populated SQLite Database Snapshot Sync**: Upgraded full catalog sync in `DatabaseSync.kt` to download and atomically swap pre-indexed SQLite database archives (`stations.db.gz`) in 1–2 seconds with fallback CDN redundancy (`radiobrowser-fallback.ounben.com`).
+- **Dual Export Tools**: Updated Python export tooling (`exporter.py` in VPS Docker and `export_mariadb_to_sqlite.py`) to generate pre-indexed `stations.db.gz` archives with 1-to-1 table parity and pre-populated `TagCache` and `LanguageCache` tables.
+- **Appearance Settings Reorganization**: Moved shuffle button and scroll navigation button opt-out toggles into the Appearance category (`SettingsScreen.kt`, `SettingsViewModel.kt`).
+- **Custom Station Layout Fix**: Adjusted `CustomStationsTab` floating action button padding to prevent overlap with bottom-right navigation buttons.
 - **Dual Export Tools**: Updated Python export tooling (`exporter.py` in VPS Docker and `export_mariadb_to_sqlite.py`) to generate pre-indexed SQLite database archives (`radio_browser_database.db.gz`) directly alongside JSON GZIP snapshots with 1-to-1 table parity and pre-populated `TagCache` and `LanguageCache` tables.
 - **Radio-Browser API Sync & Server Paging Optimization**: Increased API paging `limit` to 1,000 stations per chunk (`DatabaseSync.kt`, `DatabaseLoader.kt`), reducing API requests by over 60% for full database synchronization.
 - **Server Failover & Redundancy Hardening**: Added `de2.api.radio-browser.info` alongside `de1.api.radio-browser.info` as an official fallback server (`RadioBrowserServerManager.kt`), enabling automatic server rotation when primary endpoints are unreachable.

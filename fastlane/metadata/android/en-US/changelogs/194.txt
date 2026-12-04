@@ -1,0 +1,6 @@
+New in 1.63 (since 1.62):
+- Ultra-Fast Database Sync: Instant catalog updates in 1–2 seconds via pre-indexed SQLite database archives with fallback CDN redundancy.
+- Contextual Shuffle Button: Quick random playback button positioned next to scroll controls, picking random stations from the active catalog, favorite playlist, history, or filter without reordering the UI.
+- Google Cast & FCast Artwork: Live artwork streaming (album covers, web favicons, and local generated logos) to Google Cast and FCast receivers.
+- Google Cast Custom Styling: Custom Amber theme styling for Google Cast route picker dialogs and volume controls.
+- UI & Navigation Settings: Separate settings toggles in Appearance for shuffle and scroll buttons, and improved layout for custom station creation.
