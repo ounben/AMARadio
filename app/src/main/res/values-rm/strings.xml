@@ -513,4 +513,10 @@
     <string name="favorite_list_import_target_message">Chattà %1$d emetturs. Importar en Tut ils favurits u sco nova playlist?</string>
     <string name="favorite_list_imported_default_name">Playlist importada</string>
     <string name="notify_playlist_imported">«%1$s» importada (%2$d emetturs)</string>
+    <string name="action_shuffle_play">Far ir in emettur casual</string>
+    <string name="radio_browser_unreachable">radio-browser.info n\'è actualmain betg cuntanschibel</string>
+    <string name="settings_show_scroll_buttons">Buttuns da navigaziun per scrollar</string>
+    <string name="settings_show_scroll_buttons_desc">Mussar buttuns per scrollar svelt ensi ed engiu en laTravaglia da navigaziun sutvart a dretga</string>
+    <string name="settings_show_shuffle_button">Buttuna casuala</string>
+    <string name="settings_show_shuffle_button_desc">Mussar il buttun per far ir in emettur casual en la travaglia da navigaziun sutvart a dretga</string>
 </resources>

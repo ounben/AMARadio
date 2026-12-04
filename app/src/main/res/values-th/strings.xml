@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">พบ %1$d สถานี นำเข้าสู่รายการโปรดทั้งหมดหรือเป็นเพลย์ลิสต์ใหม่?</string>
     <string name="favorite_list_imported_default_name">เพลย์ลิสต์ที่นำเข้า</string>
     <string name="notify_playlist_imported">นำเข้า "%1$s" แล้ว (%2$d สถานี)</string>
+    <string name="action_shuffle_play">เล่นสถานีแบบสุ่ม</string>
+    <string name="radio_browser_unreachable">ขณะนี้ไม่สามารถติดต่อ radio-browser.info ได้</string>
+    <string name="settings_show_scroll_buttons">ปุ่มนำทางแบบเลื่อน</string>
+    <string name="settings_show_scroll_buttons_desc">แสดงปุ่มเลื่อนขึ้นและเลื่อนลงอย่างรวดเร็วในแถบนำทางด้านล่างขวา</string>
+    <string name="settings_show_shuffle_button">ปุ่มสุ่ม</string>
+    <string name="settings_show_shuffle_button_desc">แสดงปุ่มเล่นสถานีแบบสุ่มในแถบนำทางด้านล่างขวา</string>
 </resources>

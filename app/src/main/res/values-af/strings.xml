@@ -518,4 +518,10 @@
     <string name="favorite_list_import_target_message">%1$d stasies gevind. Voer in na Alle gunstelinge of as \'n nuwe snitlys?</string>
     <string name="favorite_list_imported_default_name">Ingevoerde snitlys</string>
     <string name="notify_playlist_imported">"%1$s" ingevoer (%2$d stasies)</string>
+    <string name="action_shuffle_play">Speel ewekansige stasie</string>
+    <string name="radio_browser_unreachable">radio-browser.info is tans onbereikbaar</string>
+    <string name="settings_show_scroll_buttons">Rolnavigasieknoppies</string>
+    <string name="settings_show_scroll_buttons_desc">Wys knoppies om vinnig na bo en onder te rol in die onderste regter navigasiebalk</string>
+    <string name="settings_show_shuffle_button">Skommelknoppie</string>
+    <string name="settings_show_shuffle_button_desc">Wys knoppie om \'n ewekansige stasie te speel in die onderste regter navigasiebalk</string>
 </resources>

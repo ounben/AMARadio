@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Nakakita ng %1$d istasyon. I-import sa Lahat ng paborito o bilang bagong playlist?</string>
     <string name="favorite_list_imported_default_name">Na-import na playlist</string>
     <string name="notify_playlist_imported">Na-import ang "%1$s" (%2$d istasyon)</string>
+    <string name="action_shuffle_play">Magpatugtog ng random na istasyon</string>
+    <string name="radio_browser_unreachable">Hindi maabot ang radio-browser.info sa ngayon</string>
+    <string name="settings_show_scroll_buttons">Mga button sa pag-scroll</string>
+    <string name="settings_show_scroll_buttons_desc">Ipakita ang mga button para sa mabilis na pag-scroll pataas at pababa sa ibabang kanang navigation bar</string>
+    <string name="settings_show_shuffle_button">Shuffle button</string>
+    <string name="settings_show_shuffle_button_desc">Ipakita ang button para sa pagpapatugtog ng random na istasyon sa ibabang kanang navigation bar</string>
 </resources>

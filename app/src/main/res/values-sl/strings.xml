@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Najdenih postaj: %1$d. Uvoziti v Vse priljubljene ali kot nov seznam predvajanja?</string>
     <string name="favorite_list_imported_default_name">Uvožen seznam predvajanja</string>
     <string name="notify_playlist_imported">Uvoženo "%1$s" (postaj: %2$d)</string>
+    <string name="action_shuffle_play">Predvajaj naključno postajo</string>
+    <string name="radio_browser_unreachable">radio-browser.info trenutno ni dosegljiv</string>
+    <string name="settings_show_scroll_buttons">Navigacijski gumbi za drsenje</string>
+    <string name="settings_show_scroll_buttons_desc">Prikaži gumba za hitro pomikanje gor in dol v spodnji desni vrstici za krmarjenje</string>
+    <string name="settings_show_shuffle_button">Gumb za naključno</string>
+    <string name="settings_show_shuffle_button_desc">Prikaži gumb za predvajanje naključne postaje v spodnji desni vrstici za krmarjenje</string>
 </resources>

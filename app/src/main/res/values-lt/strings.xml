@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Rasta stočių: %1$d. Importuoti į Visus mėgstamiausius ar kaip naują grojaraštį?</string>
     <string name="favorite_list_imported_default_name">Importuotas grojaraštis</string>
     <string name="notify_playlist_imported">Importuota "%1$s" (stočių: %2$d)</string>
+    <string name="action_shuffle_play">Leisti atsitiktinę stotį</string>
+    <string name="radio_browser_unreachable">radio-browser.info šiuo metu nepasiekiamas</string>
+    <string name="settings_show_scroll_buttons">Slinkties naršymo mygtukai</string>
+    <string name="settings_show_scroll_buttons_desc">Rodyti greito slinkimo aukštyn ir žemyn mygtukus apatinėje dešinėje naršymo juostoje</string>
+    <string name="settings_show_shuffle_button">Maišymo mygtukas</string>
+    <string name="settings_show_shuffle_button_desc">Rodyti atsitiktinės stoties atkūrimo mygtuką apatinėje dešinėje naršymo juostoje</string>
 </resources>

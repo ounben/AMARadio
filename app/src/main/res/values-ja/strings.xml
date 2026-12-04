@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">%1$d 件の放送局が見つかりました。すべてのお気に入りにインポートしますか、それとも新しいプレイリストとしてインポートしますか？</string>
     <string name="favorite_list_imported_default_name">インポートされたプレイリスト</string>
     <string name="notify_playlist_imported">「%1$s」をインポートしました（%2$d 件の放送局）</string>
+    <string name="action_shuffle_play">ランダムな放送局を再生</string>
+    <string name="radio_browser_unreachable">現在 radio-browser.info に接続できません</string>
+    <string name="settings_show_scroll_buttons">スクロールナビゲーションボタン</string>
+    <string name="settings_show_scroll_buttons_desc">右下のナビゲーションバーに素早く上へ・下へスクロールするボタンを表示</string>
+    <string name="settings_show_shuffle_button">シャッフルボタン</string>
+    <string name="settings_show_shuffle_button_desc">右下のナビゲーションバーにランダムな放送局の再生ボタンを表示</string>
 </resources>

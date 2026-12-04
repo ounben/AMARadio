@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">U gjetën %1$d stacione. Të importohen te Të gjitha të preferuarat apo si listë e re luajtjeje?</string>
     <string name="favorite_list_imported_default_name">Listë e importuar luajtjeje</string>
     <string name="notify_playlist_imported">U importua "%1$s" (%2$d stacione)</string>
+    <string name="action_shuffle_play">Luaj stacion të rastësishëm</string>
+    <string name="radio_browser_unreachable">radio-browser.info nuk mund të arrihet për momentin</string>
+    <string name="settings_show_scroll_buttons">Butona navigimi për lëvizje</string>
+    <string name="settings_show_scroll_buttons_desc">Shfaq butonat për lëvizje të shpejtë lart e poshtë në shiritin e navigimit poshtë djathtas</string>
+    <string name="settings_show_shuffle_button">Butoni i rastësishëm</string>
+    <string name="settings_show_shuffle_button_desc">Shfaq butonin për riprodhim të stacionit të rastësishëm në shiritin e navigimit poshtë djathtas</string>
 </resources>

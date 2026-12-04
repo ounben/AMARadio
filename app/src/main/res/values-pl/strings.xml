@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Znaleziono stacji: %1$d. Zaimportować do Wszystkich ulubionych czy jako nową playlistę?</string>
     <string name="favorite_list_imported_default_name">Zaimportowana playlista</string>
     <string name="notify_playlist_imported">Zaimportowano „%1$s” (stacji: %2$d)</string>
+    <string name="action_shuffle_play">Odtwórz losową stację</string>
+    <string name="radio_browser_unreachable">radio-browser.info jest obecnie nieosiągalny</string>
+    <string name="settings_show_scroll_buttons">Przyciski nawigacji przewijania</string>
+    <string name="settings_show_scroll_buttons_desc">Pokaż przyciski szybkiego przewijania w górę i w dół w prawym dolnym pasku nawigacji</string>
+    <string name="settings_show_shuffle_button">Przycisk losowania</string>
+    <string name="settings_show_shuffle_button_desc">Pokaż przycisk losowego odtwarzania stacji w prawym dolnym pasku nawigacji</string>
 </resources>

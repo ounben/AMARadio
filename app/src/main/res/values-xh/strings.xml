@@ -516,4 +516,10 @@
     <string name="favorite_list_import_target_message">Kufunyenwe izitishi ezi-%1$d. Thatha ngaphandle kuzo Zonke izintandokazi okanye njengoluhlu olutsha lokudlala?</string>
     <string name="favorite_list_imported_default_name">Uluhlu lokudlalayo oluthathwe ngaphandle</string>
     <string name="notify_playlist_imported">Kuthathwe ngaphandle "%1$s" (izitishi ezi-%2$d)</string>
+    <string name="action_shuffle_play">Dlala isitishi esingahleliwe</string>
+    <string name="radio_browser_unreachable">I-radio-browser.info ayifikeleleki okwangoku</string>
+    <string name="settings_show_scroll_buttons">Amaqhosha okukhangela okuskrola</string>
+    <string name="settings_show_scroll_buttons_desc">Bonisa amaqhosha okuskrola ngokukhawuleza phezulu naphantsi kwibar yokukhangela esezantsi ekunene</string>
+    <string name="settings_show_shuffle_button">Iqhosha lokushova</string>
+    <string name="settings_show_shuffle_button_desc">Bonisa iqhosha lokudlala isitishi esingahleliwe kwibar yokukhangela esezantsi ekunene</string>
 </resources>

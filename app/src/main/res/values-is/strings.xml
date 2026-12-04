@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Fann %1$d stöðvar. Flytja inn í Öll eftirlæti eða sem nýjan lagalista?</string>
     <string name="favorite_list_imported_default_name">Innfluttur lagalisti</string>
     <string name="notify_playlist_imported">Flutti inn „%1$s“ (%2$d stöðvar)</string>
+    <string name="action_shuffle_play">Spila handahófskennda stöð</string>
+    <string name="radio_browser_unreachable">Ekki næst í radio-browser.info eins og er</string>
+    <string name="settings_show_scroll_buttons">Skrunhnappar fyrir leiðsögn</string>
+    <string name="settings_show_scroll_buttons_desc">Sýna hnappa til að skruna hratt upp og niður í neðri hægri leiðsögustiku</string>
+    <string name="settings_show_shuffle_button">Stokkunarhnappur</string>
+    <string name="settings_show_shuffle_button_desc">Sýna hnapp til að spila handahófskennda stöð í neðri hægri leiðsögustiku</string>
 </resources>

@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">נמצאו %1$d תחנות. לייבא לכל המועדפים או כרשימת השמעה חדשה?</string>
     <string name="favorite_list_imported_default_name">רשימת השמעה מיובאת</string>
     <string name="notify_playlist_imported">"%1$s" יובאה (%2$d תחנות)</string>
+    <string name="action_shuffle_play">הפעל תחנה אקראית</string>
+    <string name="radio_browser_unreachable">לא ניתן להגיע אל radio-browser.info כרגע</string>
+    <string name="settings_show_scroll_buttons">לחצני ניווט לגלילה</string>
+    <string name="settings_show_scroll_buttons_desc">הצג לחצני גלילה מהירה למעלה ולמטה בסרגל הניווט התחתון הימני</string>
+    <string name="settings_show_shuffle_button">לחצן ערבוב</string>
+    <string name="settings_show_shuffle_button_desc">הצג לחצן להפעלת תחנה אקראית בסרגל הניווט התחתון הימני</string>
 </resources>

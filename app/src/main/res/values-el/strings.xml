@@ -516,4 +516,10 @@
     <string name="favorite_list_import_target_message">Βρέθηκαν %1$d σταθμοί. Εισαγωγή σε Όλα τα αγαπημένα ή ως νέα λίστα αναπαραγωγής;</string>
     <string name="favorite_list_imported_default_name">Εισαγόμενη λίστα αναπαραγωγής</string>
     <string name="notify_playlist_imported">Εισήχθη το "%1$s" (%2$d σταθμοί)</string>
+    <string name="action_shuffle_play">Αναπαραγωγή τυχαίου σταθμού</string>
+    <string name="radio_browser_unreachable">Το radio-browser.info δεν είναι προσβάσιμο αυτήν τη στιγμή</string>
+    <string name="settings_show_scroll_buttons">Κουμπιά πλοήγησης κύλισης</string>
+    <string name="settings_show_scroll_buttons_desc">Εμφάνιση κουμπιών γρήγορης κύλισης πάνω και κάτω στη γραμμή πλοήγησης κάτω δεξιά</string>
+    <string name="settings_show_shuffle_button">Κουμπί τυχαίας σειράς</string>
+    <string name="settings_show_shuffle_button_desc">Εμφάνιση κουμπιού αναπαραγωγής τυχαίου σταθμού στη γραμμή πλοήγησης κάτω δεξιά</string>
 </resources>

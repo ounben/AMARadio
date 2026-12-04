@@ -516,4 +516,10 @@
     <string name="favorite_list_import_target_message">S\'han trobat %1$d emissores. Vols importar-les a Tots els preferits o com a llista de reproducció nova?</string>
     <string name="favorite_list_imported_default_name">Llista de reproducció importada</string>
     <string name="notify_playlist_imported">S\'ha importat "%1$s" (%2$d emissores)</string>
+    <string name="action_shuffle_play">Reprodueix una emissora a l\'atzar</string>
+    <string name="radio_browser_unreachable">radio-browser.info no és accessible actualment</string>
+    <string name="settings_show_scroll_buttons">Botons de navegació de desplaçament</string>
+    <string name="settings_show_scroll_buttons_desc">Mostra els botons de desplaçament ràpid cap amunt i cap avall a la barra de navegació inferior dreta</string>
+    <string name="settings_show_shuffle_button">Botó aleatori</string>
+    <string name="settings_show_shuffle_button_desc">Mostra el botó de reproducció d\'emissores a l\'atzar a la barra de navegació inferior dreta</string>
 </resources>

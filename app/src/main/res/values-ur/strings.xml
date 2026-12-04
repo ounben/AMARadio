@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">%1$d اسٹیشن ملے۔ تمام پسندیدہ میں یا نئی پلے لسٹ کے طور پر درآمد کریں؟</string>
     <string name="favorite_list_imported_default_name">درآمد شدہ پلے لسٹ</string>
     <string name="notify_playlist_imported">"%1$s" درآمد ہو گئی (%2$d اسٹیشن)</string>
+    <string name="action_shuffle_play">بے ترتیب اسٹیشن چلائیں</string>
+    <string name="radio_browser_unreachable">radio-browser.info فی الحال قابل رسائی نہیں ہے</string>
+    <string name="settings_show_scroll_buttons">اسکرول نیویگیشن بٹن</string>
+    <string name="settings_show_scroll_buttons_desc">نیچے دائیں نیویگیشن بار میں تیزی سے اوپر اور نیچے اسکرول کرنے کے بٹن دکھائیں</string>
+    <string name="settings_show_shuffle_button">شفل بٹن</string>
+    <string name="settings_show_shuffle_button_desc">نیچے دائیں نیویگیشن بار میں بے ترتیب اسٹیشن چلانے کا بٹن دکھائیں</string>
 </resources>

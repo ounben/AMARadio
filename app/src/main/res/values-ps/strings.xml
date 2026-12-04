@@ -516,4 +516,10 @@
     <string name="favorite_list_import_target_message">%1$d سټېشنونه وموندل شول. په ټولو خوښو کې یا د نوي پلې لېست په توګه وارد شي؟</string>
     <string name="favorite_list_imported_default_name">وارد شوی پلې لېست</string>
     <string name="notify_playlist_imported">"%1$s" وارد شو (%2$d سټېشنونه)</string>
+    <string name="action_shuffle_play">تصادفي سټېشن غږول</string>
+    <string name="radio_browser_unreachable">radio-browser.info اوس مهال د لاسرسي وړ نه دی</string>
+    <string name="settings_show_scroll_buttons">د سکرول نیویګیشن تڼۍ</string>
+    <string name="settings_show_scroll_buttons_desc">په لاندې ښي نیویګیشن بار کې پورته او ښکته د چټک سکرول تڼۍ وښایاست</string>
+    <string name="settings_show_shuffle_button">د شفل تڼۍ</string>
+    <string name="settings_show_shuffle_button_desc">په لاندې ښي نیویګیشن بار کې د تصادفي سټېشن غږولو تڼۍ وښایاست</string>
 </resources>

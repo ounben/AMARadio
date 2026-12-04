@@ -516,4 +516,10 @@
     <string name="favorite_list_import_target_message">%1$d станц олдлоо. Бүх дуртайд эсвэл шинэ тоглуулах жагсаалт болгон импортлох уу?</string>
     <string name="favorite_list_imported_default_name">Импортолсон тоглуулах жагсаалт</string>
     <string name="notify_playlist_imported">"%1$s" импортоллоо (%2$d станц)</string>
+    <string name="action_shuffle_play">Санамсаргүй станц тоглуулах</string>
+    <string name="radio_browser_unreachable">radio-browser.info одоогоор холбогдохгүй байна</string>
+    <string name="settings_show_scroll_buttons">Гүйлгэх навигацийн товчлуурууд</string>
+    <string name="settings_show_scroll_buttons_desc">Баруун доод навигацийн самбарт дээш болон доош хурдан гүйлгэх товчийг харуулах</string>
+    <string name="settings_show_shuffle_button">Холих товчлуур</string>
+    <string name="settings_show_shuffle_button_desc">Баруун доод навигацийн самбарт санамсаргүй станц тоглуулах товчийг харуулах</string>
 </resources>

@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">%1$d станция табылды. Барлық таңдаулыларға немесе жаңа ойнату тізімі ретінде импорттау керек пе?</string>
     <string name="favorite_list_imported_default_name">Импортталған ойнату тізімі</string>
     <string name="notify_playlist_imported">"%1$s" импортталды (%2$d станция)</string>
+    <string name="action_shuffle_play">Кездейсоқ станцияны қосу</string>
+    <string name="radio_browser_unreachable">radio-browser.info қазір қолжетімсіз</string>
+    <string name="settings_show_scroll_buttons">Айналдыру шарлау түймелері</string>
+    <string name="settings_show_scroll_buttons_desc">Төменгі оң жақ шарлау жолағында жоғары және төмен жылдам айналдыру түймелерін көрсету</string>
+    <string name="settings_show_shuffle_button">Араластыру түймесі</string>
+    <string name="settings_show_shuffle_button_desc">Төменгі оң жақ шарлау жолағында кездейсоқ станцияны ойнату түймесін көрсету</string>
 </resources>

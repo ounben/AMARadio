@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Nstabu %1$d stazzjonijiet. Importa fil-Favourites kollha jew bħala playlist ġdida?</string>
     <string name="favorite_list_imported_default_name">Playlist importata</string>
     <string name="notify_playlist_imported">"%1$s" importata (%2$d stazzjonijiet)</string>
+    <string name="action_shuffle_play">Daqq stazzjon każwali</string>
+    <string name="radio_browser_unreachable">radio-browser.info bħalissa ma jistax jintlaħaq</string>
+    <string name="settings_show_scroll_buttons">Buttuni tan-navigazzjoni tal-iscroll</string>
+    <string name="settings_show_scroll_buttons_desc">Uri buttuni għal scroll malajr \'il fuq u \'l isfel fil-bar tan-navigazzjoni t\'isfel fuq il-lemin</string>
+    <string name="settings_show_shuffle_button">Buttuna shuffle</string>
+    <string name="settings_show_shuffle_button_desc">Uri l-buttuna tal-plejbek ta\' stazzjon każwali fil-bar tan-navigazzjoni t\'isfel fuq il-lemin</string>
 </resources>

@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Найдено станций: %1$d. Импортировать во Все избранное или как новый плейлист?</string>
     <string name="favorite_list_imported_default_name">Импортированный плейлист</string>
     <string name="notify_playlist_imported">Импортирован «%1$s» (станций: %2$d)</string>
+    <string name="action_shuffle_play">Включить случайную станцию</string>
+    <string name="radio_browser_unreachable">radio-browser.info сейчас недоступен</string>
+    <string name="settings_show_scroll_buttons">Кнопки навигации прокрутки</string>
+    <string name="settings_show_scroll_buttons_desc">Показывать кнопки быстрой прокрутки вверх и вниз на панели навигации внизу справа</string>
+    <string name="settings_show_shuffle_button">Кнопка случайного выбора</string>
+    <string name="settings_show_shuffle_button_desc">Показывать кнопку воспроизведения случайной станции на панели навигации внизу справа</string>
 </resources>

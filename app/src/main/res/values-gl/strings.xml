@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Atopáronse %1$d emisoras. Importar a Todos os favoritos ou como unha nova lista de reprodución?</string>
     <string name="favorite_list_imported_default_name">Lista de reprodución importada</string>
     <string name="notify_playlist_imported">Importouse "%1$s" (%2$d emisoras)</string>
+    <string name="action_shuffle_play">Reproducir emisora aleatoria</string>
+    <string name="radio_browser_unreachable">radio-browser.info non está accesible neste momento</string>
+    <string name="settings_show_scroll_buttons">Botóns de navegación de desprazamento</string>
+    <string name="settings_show_scroll_buttons_desc">Mostrar botóns de desprazamento rápido arriba e abaixo na barra de navegación inferior dereita</string>
+    <string name="settings_show_shuffle_button">Botón aleatorio</string>
+    <string name="settings_show_shuffle_button_desc">Mostrar o botón de reprodución aleatoria de emisoras na barra de navegación inferior dereita</string>
 </resources>

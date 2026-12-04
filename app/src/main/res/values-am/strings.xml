@@ -515,4 +515,10 @@
     <string name="favorite_list_import_target_message">%1$d ጣቢያዎች ተገኝተዋል። ወደ ሁሉም ተወዳጆች ይመጡ ወይስ እንደ አዲስ አጫዋች ዝርዝር?</string>
     <string name="favorite_list_imported_default_name">የገባ አጫዋች ዝርዝር</string>
     <string name="notify_playlist_imported">"%1$s" ገብቷል (%2$d ጣቢያዎች)</string>
+    <string name="action_shuffle_play">የዘፈቀደ ጣቢያ አጫውት</string>
+    <string name="radio_browser_unreachable">radio-browser.info በአሁኑ ጊዜ ተደራሽ አይደለም</string>
+    <string name="settings_show_scroll_buttons">የማሸብለያ አሰሳ አዝራሮች</string>
+    <string name="settings_show_scroll_buttons_desc">በታችኛው ቀኝ የአሰሳ አሞሌ ላይ ወደ ላይ እና ወደ ታች በፍጥነት የማሸብለያ አዝራሮችን አሳይ</string>
+    <string name="settings_show_shuffle_button">የማshuffle አዝራር</string>
+    <string name="settings_show_shuffle_button_desc">በታችኛው ቀኝ የአሰሳ አሞሌ ላይ የዘፈቀደ ጣቢያ ማጫወቻ አዝራር አሳይ</string>
 </resources>

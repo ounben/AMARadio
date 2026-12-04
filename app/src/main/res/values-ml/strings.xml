@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">%1$d സ്റ്റേഷനുകൾ കണ്ടെത്തി. എല്ലാ പ്രിയങ്കരങ്ങളിലേക്കും അല്ലെങ്കിൽ പുതിയ പ്ലേലിസ്റ്റായി ഇറക്കുമതി ചെയ്യണോ?</string>
     <string name="favorite_list_imported_default_name">ഇറക്കുമതി ചെയ്ത പ്ലേലിസ്റ്റ്</string>
     <string name="notify_playlist_imported">"%1$s" ഇറക്കുമതി ചെയ്തു (%2$d സ്റ്റേഷനുകൾ)</string>
+    <string name="action_shuffle_play">റാൻഡം സ്റ്റേഷൻ പ്ലേ ചെയ്യുക</string>
+    <string name="radio_browser_unreachable">radio-browser.info നിലവിൽ ലഭ്യമല്ല</string>
+    <string name="settings_show_scroll_buttons">സ്ക്രോൾ നാവിഗേഷൻ ബട്ടണുകൾ</string>
+    <string name="settings_show_scroll_buttons_desc">താഴെ വലത് നാവിഗേഷൻ ബാറിൽ വേഗത്തിൽ മുകളിലേക്കും താഴേക്കും സ്ക്രോൾ ചെയ്യാനുള്ള ബട്ടണുകൾ കാണിക്കുക</string>
+    <string name="settings_show_shuffle_button">ഷഫിൾ ബട്ടൺ</string>
+    <string name="settings_show_shuffle_button_desc">താഴെ വലത് നാവിഗേഷൻ ബാറിൽ റാൻഡം സ്റ്റേഷൻ പ്ലേബാക്ക് ബട്ടൺ കാണിക്കുക</string>
 </resources>

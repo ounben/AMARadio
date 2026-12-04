@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">%1$d istasyon bulundu. Tüm favorilere mi yoksa yeni bir oynatma listesi olarak mı aktarılsın?</string>
     <string name="favorite_list_imported_default_name">İçe aktarılan oynatma listesi</string>
     <string name="notify_playlist_imported">"%1$s" içe aktarıldı (%2$d istasyon)</string>
+    <string name="action_shuffle_play">Rastgele istasyon çal</string>
+    <string name="radio_browser_unreachable">radio-browser.info şu anda erişilebilir değil</string>
+    <string name="settings_show_scroll_buttons">Kaydırma gezinme düğmeleri</string>
+    <string name="settings_show_scroll_buttons_desc">Sağ alt gezinme çubuğunda hızlı yukarı ve aşağı kaydırma düğmelerini göster</string>
+    <string name="settings_show_shuffle_button">Karıştır düğmesi</string>
+    <string name="settings_show_shuffle_button_desc">Sağ alt gezinme çubuğunda rastgele istasyon çalma düğmesini göster</string>
 </resources>

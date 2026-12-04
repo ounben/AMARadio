@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">%1$d ta stansiya topildi. Barcha sevimlilarga yoki yangi pleylist sifatida import qilinsinmi?</string>
     <string name="favorite_list_imported_default_name">Import qilingan pleylist</string>
     <string name="notify_playlist_imported">"%1$s" import qilindi (%2$d ta stansiya)</string>
+    <string name="action_shuffle_play">Tasodifiy stansiyani ijro etish</string>
+    <string name="radio_browser_unreachable">radio-browser.info hozircha mavjud emas</string>
+    <string name="settings_show_scroll_buttons">Aylantirish navigatsiya tugmalari</string>
+    <string name="settings_show_scroll_buttons_desc">Pastki o‘ng navigatsiya panelida tez yuqoriga va pastga aylantirish tugmalarini ko‘rsatish</string>
+    <string name="settings_show_shuffle_button">Aralashtirish tugmasi</string>
+    <string name="settings_show_shuffle_button_desc">Pastki o‘ng navigatsiya panelida tasodifiy stansiyani ijro etish tugmasini ko‘rsatish</string>
 </resources>

@@ -3,1072 +3,716 @@ import re
 
 translations_data = """
 [values-af]
-<string name="accessibility_playlist_export">Voer %1$s uit</string>
-<string name="action_replace">Vervang</string>
-<string name="favorite_list_export">Voer snitlys uit</string>
-<string name="favorite_list_import">Voer snitlys in</string>
-<string name="favorite_list_import_copy">Voer in as kopie</string>
-<string name="favorite_list_import_exists_message">Die snitlys \"%1$s\" bestaan reeds. Wil jy dit vervang of as \'n nuwe kopie invoer?</string>
-<string name="favorite_list_import_exists_title">Snitlys bestaan reeds</string>
-<string name="favorite_list_import_target_message">%1$d stasies gevind. Voer in na Alle gunstelinge of as \'n nuwe snitlys?</string>
-<string name="favorite_list_imported_default_name">Ingevoerde snitlys</string>
-<string name="notify_playlist_imported">\"%1$s\" ingevoer (%2$d stasies)</string>
+<string name="action_shuffle_play">Speel ewekansige stasie</string>
+<string name="radio_browser_unreachable">radio-browser.info is tans onbereikbaar</string>
+<string name="settings_show_scroll_buttons">Rolnavigasieknoppies</string>
+<string name="settings_show_scroll_buttons_desc">Wys knoppies om vinnig na bo en onder te rol in die onderste regter navigasiebalk</string>
+<string name="settings_show_shuffle_button">Skommelknoppie</string>
+<string name="settings_show_shuffle_button_desc">Wys knoppie om \'n ewekansige stasie te speel in die onderste regter navigasiebalk</string>
 
 [values-am]
-<string name="accessibility_playlist_export">%1$s ን ወደ ውጭ ላክ</string>
-<string name="action_replace">ተካ</string>
-<string name="favorite_list_export">አጫዋች ዝርዝር ወደ ውጭ ላክ</string>
-<string name="favorite_list_import">አጫዋች ዝርዝር አስመጣ</string>
-<string name="favorite_list_import_copy">እንደ ቅጂ አስመጣ</string>
-<string name="favorite_list_import_exists_message">አጫዋች ዝርዝሩ \"%1$s\" አስቀድሞ አለ። ልትተካው ወይም እንደ አዲስ ቅጂ ልታስመጣው ትፈልጋለህ?</string>
-<string name="favorite_list_import_exists_title">አጫዋች ዝርዝር አስቀድሞ አለ</string>
-<string name="favorite_list_import_target_message">%1$d ጣቢያዎች ተገኝተዋል። ወደ ሁሉም ተወዳጆች ይመጡ ወይስ እንደ አዲስ አጫዋች ዝርዝር?</string>
-<string name="favorite_list_imported_default_name">የገባ አጫዋች ዝርዝር</string>
-<string name="notify_playlist_imported">\"%1$s\" ገብቷል (%2$d ጣቢያዎች)</string>
+<string name="action_shuffle_play">የዘፈቀደ ጣቢያ አጫውት</string>
+<string name="radio_browser_unreachable">radio-browser.info በአሁኑ ጊዜ ተደራሽ አይደለም</string>
+<string name="settings_show_scroll_buttons">የማሸብለያ አሰሳ አዝራሮች</string>
+<string name="settings_show_scroll_buttons_desc">በታችኛው ቀኝ የአሰሳ አሞሌ ላይ ወደ ላይ እና ወደ ታች በፍጥነት የማሸብለያ አዝራሮችን አሳይ</string>
+<string name="settings_show_shuffle_button">የማshuffle አዝራር</string>
+<string name="settings_show_shuffle_button_desc">በታችኛው ቀኝ የአሰሳ አሞሌ ላይ የዘፈቀደ ጣቢያ ማጫወቻ አዝራር አሳይ</string>
 
 [values-ar]
-<string name="accessibility_playlist_export">تصدير %1$s</string>
-<string name="action_replace">استبدال</string>
-<string name="favorite_list_export">تصدير قائمة التشغيل</string>
-<string name="favorite_list_import">استيراد قائمة التشغيل</string>
-<string name="favorite_list_import_copy">استيراد كنسخة</string>
-<string name="favorite_list_import_exists_message">قائمة التشغيل \"%1$s\" موجودة بالفعل. هل تريد استبدالها أم استيرادها كنسخة جديدة؟</string>
-<string name="favorite_list_import_exists_title">قائمة التشغيل موجودة بالفعل</string>
-<string name="favorite_list_import_target_message">تم العثور على %1$d محطة. هل تريد الاستيراد إلى كل المفضلة أم كقائمة تشغيل جديدة؟</string>
-<string name="favorite_list_imported_default_name">قائمة تشغيل مستوردة</string>
-<string name="notify_playlist_imported">تم استيراد \"%1$s\" (%2$d محطة)</string>
+<string name="action_shuffle_play">تشغيل محطة عشوائية</string>
+<string name="radio_browser_unreachable">radio-browser.info غير متاح حاليًا</string>
+<string name="settings_show_scroll_buttons">أزرار التنقل للتمرير</string>
+<string name="settings_show_scroll_buttons_desc">إظهار أزرار التمرير السريع للأعلى وللأسفل في شريط التنقل السفلي الأيمن</string>
+<string name="settings_show_shuffle_button">زر التشغيل العشوائي</string>
+<string name="settings_show_shuffle_button_desc">إظهار زر تشغيل محطة عشوائية في شريط التنقل السفلي الأيمن</string>
 
 [values-as]
-<string name="accessibility_playlist_export">%1$s ৰপ্তানি কৰক</string>
-<string name="action_replace">সলাই দিয়ক</string>
-<string name="favorite_list_export">প্লেলিষ্ট ৰপ্তানি কৰক</string>
-<string name="favorite_list_import">প্লেলিষ্ট আমদানি কৰক</string>
-<string name="favorite_list_import_copy">কপি হিচাপে আমদানি কৰক</string>
-<string name="favorite_list_import_exists_message">প্লেলিষ্ট \"%1$s\" ইতিমধ্যে আছে। আপুনি ইয়াক সলাই নতুন কপি হিচাপে আমদানি কৰিব বিচাৰে নেকি?</string>
-<string name="favorite_list_import_exists_title">প্লেলিষ্ট ইতিমধ্যে আছে</string>
-<string name="favorite_list_import_target_message">%1$d টা ষ্টেচন পোৱা গ\'ল। সকলো প্ৰিয়ত নে নতুন প্লেলিষ্ট হিচাপে আমদানি কৰিব?</string>
-<string name="favorite_list_imported_default_name">আমদানি কৰা প্লেলিষ্ট</string>
-<string name="notify_playlist_imported">\"%1$s\" আমদানি কৰা হ\'ল (%2$d টা ষ্টেচন)</string>
+<string name="action_shuffle_play">ৰেণ্ডম ষ্টেচন চলাওক</string>
+<string name="radio_browser_unreachable">radio-browser.info বৰ্তমানে উপলব্ধ নহয়</string>
+<string name="settings_show_scroll_buttons">স্ক্ৰল নেভিগেচন বুটাম</string>
+<string name="settings_show_scroll_buttons_desc">তলৰ সোঁফালৰ নেভিগেচন বাৰত ওপৰলৈ আৰু তললৈ দ্ৰুত স্ক্ৰল কৰাৰ বুটাম দেখুৱাওক</string>
+<string name="settings_show_shuffle_button">শ্বাফেল বুটাম</string>
+<string name="settings_show_shuffle_button_desc">তলৰ সোঁফালৰ নেভিগেচন বাৰত ৰেণ্ডম ষ্টেচন প্লেবেক বুটাম দেখুৱাওক</string>
 
 [values-az]
-<string name="accessibility_playlist_export">%1$s ixrac et</string>
-<string name="action_replace">Əvəz et</string>
-<string name="favorite_list_export">Pleylist ixrac et</string>
-<string name="favorite_list_import">Pleylist idxal et</string>
-<string name="favorite_list_import_copy">Kopya kimi idxal et</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" pleylisti artıq mövcuddur. Əvəz edilsin, yoxsa yeni nüsxə kimi idxal olunsun?</string>
-<string name="favorite_list_import_exists_title">Pleylist artıq mövcuddur</string>
-<string name="favorite_list_import_target_message">%1$d stansiya tapıldı. Bütün sevimlilərə, yoxsa yeni pleylist kimi idxal olunsun?</string>
-<string name="favorite_list_imported_default_name">İdxal edilmiş pleylist</string>
-<string name="notify_playlist_imported">\"%1$s\" idxal edildi (%2$d stansiya)</string>
+<string name="action_shuffle_play">Təsadüfi stansiya oxut</string>
+<string name="radio_browser_unreachable">radio-browser.info hazırda əlçatan deyil</string>
+<string name="settings_show_scroll_buttons">Sürüşdürmə naviqasiya düymələri</string>
+<string name="settings_show_scroll_buttons_desc">Aşağı sağ naviqasiya panelində yuxarı və aşağı sürətli sürüşdürmə düymələrini göstər</string>
+<string name="settings_show_shuffle_button">Qarışdırma düyməsi</string>
+<string name="settings_show_shuffle_button_desc">Aşağı sağ naviqasiya panelində təsadüfi stansiya oxutma düyməsini göstər</string>
 
 [values-be]
-<string name="accessibility_playlist_export">Экспартаваць %1$s</string>
-<string name="action_replace">Замяніць</string>
-<string name="favorite_list_export">Экспартаваць плэйліст</string>
-<string name="favorite_list_import">Імпартаваць плэйліст</string>
-<string name="favorite_list_import_copy">Імпартаваць як копію</string>
-<string name="favorite_list_import_exists_message">Плэйліст \"%1$s\" ужо існуе. Замяніць яго ці імпартаваць як новую копію?</string>
-<string name="favorite_list_import_exists_title">Плэйліст ужо існуе</string>
-<string name="favorite_list_import_target_message">Знойдзена станцый: %1$d. Імпартаваць ва ўсе абраныя або як новы плэйліст?</string>
-<string name="favorite_list_imported_default_name">Імпартаваны плэйліст</string>
-<string name="notify_playlist_imported">Імпартавана \"%1$s\" (станцый: %2$d)</string>
+<string name="action_shuffle_play">Уключыць выпадковую станцыю</string>
+<string name="radio_browser_unreachable">radio-browser.info зараз недаступны</string>
+<string name="settings_show_scroll_buttons">Кнопкі пракруткі навігацыі</string>
+<string name="settings_show_scroll_buttons_desc">Паказваць кнопкі хуткай пракруткі ўверх і ўніз на панэлі навігацыі ўнізе справа</string>
+<string name="settings_show_shuffle_button">Кнопка выпадковага выбару</string>
+<string name="settings_show_shuffle_button_desc">Паказваць кнопку прайгравання выпадковай станцыі на панэлі навігацыі ўнізе справа</string>
 
 [values-bg]
-<string name="accessibility_playlist_export">Експортиране на %1$s</string>
-<string name="action_replace">Замяна</string>
-<string name="favorite_list_export">Експортиране на плейлист</string>
-<string name="favorite_list_import">Импортиране на плейлист</string>
-<string name="favorite_list_import_copy">Импортиране като копие</string>
-<string name="favorite_list_import_exists_message">Плейлистът \"%1$s\" вече съществува. Искате ли да го замените или да го импортирате като ново копие?</string>
-<string name="favorite_list_import_exists_title">Плейлистът вече съществува</string>
-<string name="favorite_list_import_target_message">Открити са %1$d станции. Импортиране във Всички любими или като нов плейлист?</string>
-<string name="favorite_list_imported_default_name">Импортиран плейлист</string>
-<string name="notify_playlist_imported">Импортиран \"%1$s\" (%2$d станции)</string>
+<string name="action_shuffle_play">Пусни случайна станция</string>
+<string name="radio_browser_unreachable">radio-browser.info в момента е недостъпен</string>
+<string name="settings_show_scroll_buttons">Бутони за навигация при превъртане</string>
+<string name="settings_show_scroll_buttons_desc">Показване на бутони за бързо превъртане най-горе и най-долу в долната дясна лента за навигация</string>
+<string name="settings_show_shuffle_button">Бутон за разбъркване</string>
+<string name="settings_show_shuffle_button_desc">Показване на бутон за възпроизвеждане на случайна станция в долната дясна лента за навигация</string>
 
 [values-bn]
-<string name="accessibility_playlist_export">%1$s রপ্তানি করুন</string>
-<string name="action_replace">প্রতিস্থাপন করুন</string>
-<string name="favorite_list_export">প্লেলিস্ট রপ্তানি করুন</string>
-<string name="favorite_list_import">প্লেলিস্ট আমদানি করুন</string>
-<string name="favorite_list_import_copy">কপি হিসেবে আমদানি করুন</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" প্লেলিস্ট ইতিমধ্যেই বিদ্যমান। আপনি কি এটি প্রতিস্থাপন করতে চান নাকি নতুন কপি হিসেবে আমদানি করতে চান?</string>
-<string name="favorite_list_import_exists_title">প্লেলিস্ট ইতিমধ্যেই বিদ্যমান</string>
-<string name="favorite_list_import_target_message">%1$dটি স্টেশন পাওয়া গেছে। সব পছন্দে নাকি নতুন প্লেলিস্ট হিসেবে আমদানি করবেন?</string>
-<string name="favorite_list_imported_default_name">আমদানি করা প্লেলিস্ট</string>
-<string name="notify_playlist_imported">\"%1$s\" আমদানি করা হয়েছে (%2$dটি স্টেশন)</string>
+<string name="action_shuffle_play">র‍্যান্ডম স্টেশন চালান</string>
+<string name="radio_browser_unreachable">radio-browser.info বর্তমানে পৌঁছানো যাচ্ছে না</string>
+<string name="settings_show_scroll_buttons">স্ক্রল নেভিগেশন বোতাম</string>
+<string name="settings_show_scroll_buttons_desc">নিচে ডানদিকের নেভিগেশন বারে দ্রুত উপরে ও নিচে স্ক্রল করার বোতাম দেখান</string>
+<string name="settings_show_shuffle_button">শাফল বোতাম</string>
+<string name="settings_show_shuffle_button_desc">নিচে ডানদিকের নেভিগেশন বারে র‍্যান্ডম স্টেশন প্লেব্যাক বোতাম দেখান</string>
 
 [values-bs]
-<string name="accessibility_playlist_export">Izvezi %1$s</string>
-<string name="action_replace">Zamijeni</string>
-<string name="favorite_list_export">Izvezi plejlistu</string>
-<string name="favorite_list_import">Uvezi plejlistu</string>
-<string name="favorite_list_import_copy">Uvezi kao kopiju</string>
-<string name="favorite_list_import_exists_message">Plejlista \"%1$s\" već postoji. Želite li je zamijeniti ili uvesti kao novu kopiju?</string>
-<string name="favorite_list_import_exists_title">Plejlista već postoji</string>
-<string name="favorite_list_import_target_message">Pronađeno stanica: %1$d. Uvesti u Sve favorite ili kao novu plejlistu?</string>
-<string name="favorite_list_imported_default_name">Uvezena plejlista</string>
-<string name="notify_playlist_imported">Uvezeno \"%1$s\" (stanica: %2$d)</string>
+<string name="action_shuffle_play">Pusti nasumičnu stanicu</string>
+<string name="radio_browser_unreachable">radio-browser.info trenutno nije dostupan</string>
+<string name="settings_show_scroll_buttons">Dugmad za navigaciju pomicanjem</string>
+<string name="settings_show_scroll_buttons_desc">Prikaži dugmad za brzo pomicanje na vrh i dno u donjoj desnoj navigacijskoj traci</string>
+<string name="settings_show_shuffle_button">Dugme za nasumično</string>
+<string name="settings_show_shuffle_button_desc">Prikaži dugme za reprodukciju nasumične stanice u donjoj desnoj navigacijskoj traci</string>
 
 [values-ca]
-<string name="accessibility_playlist_export">Exporta %1$s</string>
-<string name="action_replace">Substitueix</string>
-<string name="favorite_list_export">Exporta la llista de reproducció</string>
-<string name="favorite_list_import">Importa la llista de reproducció</string>
-<string name="favorite_list_import_copy">Importa com a còpia</string>
-<string name="favorite_list_import_exists_message">La llista de reproducció \"%1$s\" ja existeix. Vols substituir-la o importar-la com a còpia nova?</string>
-<string name="favorite_list_import_exists_title">La llista de reproducció ja existeix</string>
-<string name="favorite_list_import_target_message">S\'han trobat %1$d emissores. Vols importar-les a Tots els preferits o com a llista de reproducció nova?</string>
-<string name="favorite_list_imported_default_name">Llista de reproducció importada</string>
-<string name="notify_playlist_imported">S\'ha importat \"%1$s\" (%2$d emissores)</string>
+<string name="action_shuffle_play">Reprodueix una emissora a l\'atzar</string>
+<string name="radio_browser_unreachable">radio-browser.info no és accessible actualment</string>
+<string name="settings_show_scroll_buttons">Botons de navegació de desplaçament</string>
+<string name="settings_show_scroll_buttons_desc">Mostra els botons de desplaçament ràpid cap amunt i cap avall a la barra de navegació inferior dreta</string>
+<string name="settings_show_shuffle_button">Botó aleatori</string>
+<string name="settings_show_shuffle_button_desc">Mostra el botó de reproducció d\'emissores a l\'atzar a la barra de navegació inferior dreta</string>
 
 [values-cs]
-<string name="accessibility_playlist_export">Exportovat %1$s</string>
-<string name="action_replace">Nahradit</string>
-<string name="favorite_list_export">Exportovat seznam skladeb</string>
-<string name="favorite_list_import">Importovat seznam skladeb</string>
-<string name="favorite_list_import_copy">Importovat jako kopii</string>
-<string name="favorite_list_import_exists_message">Seznam skladeb \"%1$s\" již existuje. Chcete jej nahradit nebo importovat jako novou kopii?</string>
-<string name="favorite_list_import_exists_title">Seznam skladeb již existuje</string>
-<string name="favorite_list_import_target_message">Nalezeno stanic: %1$d. Importovat do Všech oblíbených nebo jako nový seznam skladeb?</string>
-<string name="favorite_list_imported_default_name">Importovaný seznam skladeb</string>
-<string name="notify_playlist_imported">Importováno \"%1$s\" (stanic: %2$d)</string>
+<string name="action_shuffle_play">Přehrát náhodnou stanici</string>
+<string name="radio_browser_unreachable">radio-browser.info je aktuálně nedostupný</string>
+<string name="settings_show_scroll_buttons">Navigační tlačítka posouvání</string>
+<string name="settings_show_scroll_buttons_desc">Zobrazit tlačítka rychlého posunu nahoru a dolů v pravém dolním navigačním panelu</string>
+<string name="settings_show_shuffle_button">Tlačítko náhodného přehrávání</string>
+<string name="settings_show_shuffle_button_desc">Zobrazit tlačítko přehrávání náhodné stanice v pravém dolním navigačním panelu</string>
 
 [values-da]
-<string name="accessibility_playlist_export">Eksporter %1$s</string>
-<string name="action_replace">Erstat</string>
-<string name="favorite_list_export">Eksporter afspilningsliste</string>
-<string name="favorite_list_import">Importer afspilningsliste</string>
-<string name="favorite_list_import_copy">Importer som kopi</string>
-<string name="favorite_list_import_exists_message">Afspilningslisten \"%1$s\" findes allerede. Vil du erstatte den eller importere den som en ny kopi?</string>
-<string name="favorite_list_import_exists_title">Afspilningslisten findes allerede</string>
-<string name="favorite_list_import_target_message">Fandt %1$d stationer. Importer til Alle favoritter eller som en ny afspilningsliste?</string>
-<string name="favorite_list_imported_default_name">Importeret afspilningsliste</string>
-<string name="notify_playlist_imported">Importerede \"%1$s\" (%2$d stationer)</string>
+<string name="action_shuffle_play">Afspil tilfældig station</string>
+<string name="radio_browser_unreachable">radio-browser.info kan i øjeblikket ikke nås</string>
+<string name="settings_show_scroll_buttons">Rullenavigationsknapper</string>
+<string name="settings_show_scroll_buttons_desc">Vis knapper til hurtig rulning til top og bund i nederste højre navigationslinje</string>
+<string name="settings_show_shuffle_button">Shuffle-knap</string>
+<string name="settings_show_shuffle_button_desc">Vis knap til afspilning af tilfældig station i nederste højre navigationslinje</string>
 
 [values-de]
-<string name="accessibility_playlist_export">%1$s exportieren</string>
-<string name="action_replace">Ersetzen</string>
-<string name="favorite_list_export">Playlist exportieren</string>
-<string name="favorite_list_import">Playlist importieren</string>
-<string name="favorite_list_import_copy">Als Kopie importieren</string>
-<string name="favorite_list_import_exists_message">Die Playlist „%1$s“ existiert bereits. Möchten Sie sie ersetzen oder als neue Kopie importieren?</string>
-<string name="favorite_list_import_exists_title">Playlist existiert bereits</string>
-<string name="favorite_list_import_target_message">%1$d Sender gefunden. In alle Favoriten oder als neue Playlist importieren?</string>
-<string name="favorite_list_imported_default_name">Importierte Playlist</string>
-<string name="notify_playlist_imported">„%1$s“ importiert (%2$d Sender)</string>
+<string name="action_shuffle_play">Zufälligen Sender abspielen</string>
+<string name="radio_browser_unreachable">radio-browser.info ist derzeit nicht erreichbar</string>
+<string name="settings_show_scroll_buttons">Scroll-Navigationstasten</string>
+<string name="settings_show_scroll_buttons_desc">Tasten für schnelles Scrollen nach oben und unten in der Navigationsleiste unten rechts anzeigen</string>
+<string name="settings_show_shuffle_button">Zufallstaste</string>
+<string name="settings_show_shuffle_button_desc">Taste für die zufällige Senderwiedergabe in der Navigationsleiste unten rechts anzeigen</string>
 
 [values-el]
-<string name="accessibility_playlist_export">Εξαγωγή %1$s</string>
-<string name="action_replace">Αντικατάσταση</string>
-<string name="favorite_list_export">Εξαγωγή λίστας αναπαραγωγής</string>
-<string name="favorite_list_import">Εισαγωγή λίστας αναπαραγωγής</string>
-<string name="favorite_list_import_copy">Εισαγωγή ως αντίγραφο</string>
-<string name="favorite_list_import_exists_message">Η λίστα αναπαραγωγής \"%1$s\" υπάρχει ήδη. Θέλετε να αντικατασταθεί ή να εισαχθεί ως νέο αντίγραφο;</string>
-<string name="favorite_list_import_exists_title">Η λίστα αναπαραγωγής υπάρχει ήδη</string>
-<string name="favorite_list_import_target_message">Βρέθηκαν %1$d σταθμοί. Εισαγωγή σε Όλα τα αγαπημένα ή ως νέα λίστα αναπαραγωγής;</string>
-<string name="favorite_list_imported_default_name">Εισαγόμενη λίστα αναπαραγωγής</string>
-<string name="notify_playlist_imported">Εισήχθη το \"%1$s\" (%2$d σταθμοί)</string>
+<string name="action_shuffle_play">Αναπαραγωγή τυχαίου σταθμού</string>
+<string name="radio_browser_unreachable">Το radio-browser.info δεν είναι προσβάσιμο αυτήν τη στιγμή</string>
+<string name="settings_show_scroll_buttons">Κουμπιά πλοήγησης κύλισης</string>
+<string name="settings_show_scroll_buttons_desc">Εμφάνιση κουμπιών γρήγορης κύλισης πάνω και κάτω στη γραμμή πλοήγησης κάτω δεξιά</string>
+<string name="settings_show_shuffle_button">Κουμπί τυχαίας σειράς</string>
+<string name="settings_show_shuffle_button_desc">Εμφάνιση κουμπιού αναπαραγωγής τυχαίου σταθμού στη γραμμή πλοήγησης κάτω δεξιά</string>
 
 [values-es]
-<string name="accessibility_playlist_export">Exportar %1$s</string>
-<string name="action_replace">Reemplazar</string>
-<string name="favorite_list_export">Exportar lista de reproducción</string>
-<string name="favorite_list_import">Importar lista de reproducción</string>
-<string name="favorite_list_import_copy">Importar como copia</string>
-<string name="favorite_list_import_exists_message">La lista de reproducción \"%1$s\" ya existe. ¿Deseas reemplazarla o importarla como una copia nueva?</string>
-<string name="favorite_list_import_exists_title">La lista de reproducción ya existe</string>
-<string name="favorite_list_import_target_message">Se encontraron %1$d emisoras. ¿Importar a Todos los favoritos o como una nueva lista de reproducción?</string>
-<string name="favorite_list_imported_default_name">Lista de reproducción importada</string>
-<string name="notify_playlist_imported">Se importó \"%1$s\" (%2$d emisoras)</string>
+<string name="action_shuffle_play">Reproducir emisora aleatoria</string>
+<string name="radio_browser_unreachable">radio-browser.info no está accesible en este momento</string>
+<string name="settings_show_scroll_buttons">Botones de navegación de desplazamiento</string>
+<string name="settings_show_scroll_buttons_desc">Mostrar botones de desplazamiento rápido arriba y abajo en la barra de navegación inferior derecha</string>
+<string name="settings_show_shuffle_button">Botón aleatorio</string>
+<string name="settings_show_shuffle_button_desc">Mostrar el botón de reproducción aleatoria de emisoras en la barra de navegación inferior derecha</string>
 
 [values-et]
-<string name="accessibility_playlist_export">Ekspordi %1$s</string>
-<string name="action_replace">Asenda</string>
-<string name="favorite_list_export">Ekspordi esitusloend</string>
-<string name="favorite_list_import">Impordi esitusloend</string>
-<string name="favorite_list_import_copy">Impordi koopiana</string>
-<string name="favorite_list_import_exists_message">Esitusloend \"%1$s\" on juba olemas. Kas soovid selle asendada või uue koopiana importida?</string>
-<string name="favorite_list_import_exists_title">Esitusloend on juba olemas</string>
-<string name="favorite_list_import_target_message">Leiti %1$d jaama. Kas importida jaotisse Kõik lemmikud või uue esitusloendina?</string>
-<string name="favorite_list_imported_default_name">Imporditud esitusloend</string>
-<string name="notify_playlist_imported">Imporditi \"%1$s\" (%2$d jaama)</string>
+<string name="action_shuffle_play">Esita juhuslik jaam</string>
+<string name="radio_browser_unreachable">radio-browser.info pole praegu kättesaadav</string>
+<string name="settings_show_scroll_buttons">Kerimise navigeerimisnupud</string>
+<string name="settings_show_scroll_buttons_desc">Kuva all paremal asuval navigeerimisribal kiire üles- ja allakerimise nupud</string>
+<string name="settings_show_shuffle_button">Juhusesituse nupp</string>
+<string name="settings_show_shuffle_button_desc">Kuva all paremal asuval navigeerimisribal juhusliku jaama esitamise nupp</string>
 
 [values-eu]
-<string name="accessibility_playlist_export">Esportatu %1$s</string>
-<string name="action_replace">Ordezkatu</string>
-<string name="favorite_list_export">Esportatu erreprodukzio-zerrenda</string>
-<string name="favorite_list_import">Inportatu erreprodukzio-zerrenda</string>
-<string name="favorite_list_import_copy">Inportatu kopia gisa</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" erreprodukzio-zerrenda lehendik dago. Ordezkatu edo kopia berri gisa inportatu nahi duzu?</string>
-<string name="favorite_list_import_exists_title">Erreprodukzio-zerrenda lehendik dago</string>
-<string name="favorite_list_import_target_message">%1$d irrati aurkitu dira. Gogoko guztietan inportatu ala erreprodukzio-zerrenda berri gisa?</string>
-<string name="favorite_list_imported_default_name">Inportatutako erreprodukzio-zerrenda</string>
-<string name="notify_playlist_imported">\"%1$s\" inportatu da (%2$d irrati)</string>
+<string name="action_shuffle_play">Erreproduzitu ausazko irratia</string>
+<string name="radio_browser_unreachable">radio-browser.info ezin da eskuratu une honetan</string>
+<string name="settings_show_scroll_buttons">Korritzeko nabigazio-botoiak</string>
+<string name="settings_show_scroll_buttons_desc">Erakutsi gora eta behera azkar korritzeko botoiak beheko eskuineko nabigazio-barran</string>
+<string name="settings_show_shuffle_button">Ausazko botoia</string>
+<string name="settings_show_shuffle_button_desc">Erakutsi ausazko irratia erreproduzitzeko botoia beheko eskuineko nabigazio-barran</string>
 
 [values-fa]
-<string name="accessibility_playlist_export">برون‌بری %1$s</string>
-<string name="action_replace">جایگزین کردن</string>
-<string name="favorite_list_export">برون‌بری لیست پخش</string>
-<string name="favorite_list_import">درون‌ریزی لیست پخش</string>
-<string name="favorite_list_import_copy">درون‌ریزی به عنوان نسخه کپی</string>
-<string name="favorite_list_import_exists_message">لیست پخش «%1$s» از قبل وجود دارد. می‌خواهید جایگزین شود یا به عنوان یک نسخه جدید درون‌ریزی شود؟</string>
-<string name="favorite_list_import_exists_title">لیست پخش از قبل وجود دارد</string>
-<string name="favorite_list_import_target_message">%1$d ایستگاه پیدا شد. در همه علاقه‌مندی‌ها یا به عنوان لیست پخش جدید درون‌ریزی شود؟</string>
-<string name="favorite_list_imported_default_name">لیست پخش درون‌ریزی‌شده</string>
-<string name="notify_playlist_imported">«%1$s» درون‌ریزی شد (%2$d ایستگاه)</string>
+<string name="action_shuffle_play">پخش تصادفی ایستگاه</string>
+<string name="radio_browser_unreachable">radio-browser.info در حال حاضر در دسترس نیست</string>
+<string name="settings_show_scroll_buttons">دکمه‌های پیمایش اسکرول</string>
+<string name="settings_show_scroll_buttons_desc">نمایش دکمه‌های اسکرول سریع به بالا و پایین در نوار پیمایش پایین سمت راست</string>
+<string name="settings_show_shuffle_button">دکمه پخش تصادفی</string>
+<string name="settings_show_shuffle_button_desc">نمایش دکمه پخش تصادفی ایستگاه در نوار پیمایش پایین سمت راست</string>
 
 [values-fi]
-<string name="accessibility_playlist_export">Vie %1$s</string>
-<string name="action_replace">Korvaa</string>
-<string name="favorite_list_export">Vie soittolista</string>
-<string name="favorite_list_import">Tuo soittolista</string>
-<string name="favorite_list_import_copy">Tuo kopiona</string>
-<string name="favorite_list_import_exists_message">Soittolista \"%1$s\" on jo olemassa. Haluatko korvata sen vai tuoda sen uutena kopiona?</string>
-<string name="favorite_list_import_exists_title">Soittolista on jo olemassa</string>
-<string name="favorite_list_import_target_message">Löytyi %1$d asemaa. Tuodaanko Kaikki suosikit -kansioon vai uutena soittolistana?</string>
-<string name="favorite_list_imported_default_name">Tuotu soittolista</string>
-<string name="notify_playlist_imported">Tuotiin \"%1$s\" (%2$d asemaa)</string>
+<string name="action_shuffle_play">Toista satunnainen asema</string>
+<string name="radio_browser_unreachable">radio-browser.info ei ole tällä hetkellä tavoitettavissa</string>
+<string name="settings_show_scroll_buttons">Vierityksen navigointipainikkeet</string>
+<string name="settings_show_scroll_buttons_desc">Näytä nopeat ylös- ja alasvierityspainikkeet oikean alakulman navigointipalkissa</string>
+<string name="settings_show_shuffle_button">Satunnaistoistopainike</string>
+<string name="settings_show_shuffle_button_desc">Näytä satunnaisen aseman toistopainike oikean alakulman navigointipalkissa</string>
 
 [values-fil]
-<string name="accessibility_playlist_export">I-export ang %1$s</string>
-<string name="action_replace">Palitan</string>
-<string name="favorite_list_export">I-export ang playlist</string>
-<string name="favorite_list_import">I-import ang playlist</string>
-<string name="favorite_list_import_copy">I-import bilang kopya</string>
-<string name="favorite_list_import_exists_message">Mayroon nang playlist na \"%1$s\". Gusto mo ba itong palitan o i-import bilang bagong kopya?</string>
-<string name="favorite_list_import_exists_title">Mayroon nang playlist</string>
-<string name="favorite_list_import_target_message">Nakakita ng %1$d istasyon. I-import sa Lahat ng paborito o bilang bagong playlist?</string>
-<string name="favorite_list_imported_default_name">Na-import na playlist</string>
-<string name="notify_playlist_imported">Na-import ang \"%1$s\" (%2$d istasyon)</string>
+<string name="action_shuffle_play">Magpatugtog ng random na istasyon</string>
+<string name="radio_browser_unreachable">Hindi maabot ang radio-browser.info sa ngayon</string>
+<string name="settings_show_scroll_buttons">Mga button sa pag-scroll</string>
+<string name="settings_show_scroll_buttons_desc">Ipakita ang mga button para sa mabilis na pag-scroll pataas at pababa sa ibabang kanang navigation bar</string>
+<string name="settings_show_shuffle_button">Shuffle button</string>
+<string name="settings_show_shuffle_button_desc">Ipakita ang button para sa pagpapatugtog ng random na istasyon sa ibabang kanang navigation bar</string>
 
 [values-fr]
-<string name="accessibility_playlist_export">Exporter %1$s</string>
-<string name="action_replace">Remplacer</string>
-<string name="favorite_list_export">Exporter la playlist</string>
-<string name="favorite_list_import">Importer une playlist</string>
-<string name="favorite_list_import_copy">Importer comme copie</string>
-<string name="favorite_list_import_exists_message">La playlist « %1$s » existe déjà. Voulez-vous la remplacer ou l\'importer comme nouvelle copie ?</string>
-<string name="favorite_list_import_exists_title">La playlist existe déjà</string>
-<string name="favorite_list_import_target_message">%1$d stations trouvées. Importer dans Tous les favoris ou comme nouvelle playlist ?</string>
-<string name="favorite_list_imported_default_name">Playlist importée</string>
-<string name="notify_playlist_imported">« %1$s » importée (%2$d stations)</string>
+<string name="action_shuffle_play">Lire une station aléatoire</string>
+<string name="radio_browser_unreachable">radio-browser.info est actuellement injoignable</string>
+<string name="settings_show_scroll_buttons">Boutons de défilement</string>
+<string name="settings_show_scroll_buttons_desc">Afficher les boutons de défilement rapide vers le haut et le bas dans la barre de navigation en bas à droite</string>
+<string name="settings_show_shuffle_button">Bouton aléatoire</string>
+<string name="settings_show_shuffle_button_desc">Afficher le bouton de lecture aléatoire de station dans la barre de navigation en bas à droite</string>
 
 [values-ga]
-<string name="accessibility_playlist_export">Easpórtáil %1$s</string>
-<string name="action_replace">Ionadaigh</string>
-<string name="favorite_list_export">Easpórtáil seinmliosta</string>
-<string name="favorite_list_import">Iompórtáil seinmliosta</string>
-<string name="favorite_list_import_copy">Iompórtáil mar chóip</string>
-<string name="favorite_list_import_exists_message">Tá an seinmliosta \"%1$s\" ann cheana. Ar mhaith leat é a athchur nó a iompórtáil mar chóip nua?</string>
-<string name="favorite_list_import_exists_title">Tá seinmliosta ann cheana</string>
-<string name="favorite_list_import_target_message">Aimsíodh %1$d stáisiún. Iompórtáil isteach i gCeanáin Uile nó mar sheinmliosta nua?</string>
-<string name="favorite_list_imported_default_name">Seinmliosta iompórtáilte</string>
-<string name="notify_playlist_imported">Iompórtáladh \"%1$s\" (%2$d stáisiún)</string>
+<string name="action_shuffle_play">Seinn stáisiún randamach</string>
+<string name="radio_browser_unreachable">Ní féidir teacht ar radio-browser.info faoi láthair</string>
+<string name="settings_show_scroll_buttons">Cnaipí nascleanúna scrollaithe</string>
+<string name="settings_show_scroll_buttons_desc">Taispeáin cnaipí chun scrollaigh go tapa suas agus síos sa bharra nascleanúna ag bun ar dheis</string>
+<string name="settings_show_shuffle_button">Cnaipe suaitheadh</string>
+<string name="settings_show_shuffle_button_desc">Taispeáin cnaipe athsheinm stáisiúin randamaigh sa bharra nascleanúna ag bun ar dheis</string>
 
 [values-gl]
-<string name="accessibility_playlist_export">Exportar %1$s</string>
-<string name="action_replace">Substituír</string>
-<string name="favorite_list_export">Exportar lista de reprodución</string>
-<string name="favorite_list_import">Importar lista de reprodución</string>
-<string name="favorite_list_import_copy">Importar como copia</string>
-<string name="favorite_list_import_exists_message">A lista de reprodución \"%1$s\" xa existe. Queres substituíla ou importala como unha copia nova?</string>
-<string name="favorite_list_import_exists_title">A lista de reprodución xa existe</string>
-<string name="favorite_list_import_target_message">Atopáronse %1$d emisoras. Importar a Todos os favoritos ou como unha nova lista de reprodución?</string>
-<string name="favorite_list_imported_default_name">Lista de reprodución importada</string>
-<string name="notify_playlist_imported">Importouse \"%1$s\" (%2$d emisoras)</string>
+<string name="action_shuffle_play">Reproducir emisora aleatoria</string>
+<string name="radio_browser_unreachable">radio-browser.info non está accesible neste momento</string>
+<string name="settings_show_scroll_buttons">Botóns de navegación de desprazamento</string>
+<string name="settings_show_scroll_buttons_desc">Mostrar botóns de desprazamento rápido arriba e abaixo na barra de navegación inferior dereita</string>
+<string name="settings_show_shuffle_button">Botón aleatorio</string>
+<string name="settings_show_shuffle_button_desc">Mostrar o botón de reprodución aleatoria de emisoras na barra de navegación inferior dereita</string>
 
 [values-gu]
-<string name="accessibility_playlist_export">%1$s નિકાસ કરો</string>
-<string name="action_replace">બદલો</string>
-<string name="favorite_list_export">પ્લેલિસ્ટ નિકાસ કરો</string>
-<string name="favorite_list_import">પ્લેલિસ્ટ આયાત કરો</string>
-<string name="favorite_list_import_copy">નકલ તરીકે આયાત કરો</string>
-<string name="favorite_list_import_exists_message">પ્લેલિસ્ટ \"%1$s\" પહેલેથી જ અસ્તિત્વમાં છે. શું તમે તેને બદલવા માંગો છો અથવા નવી નકલ તરીકે આયાત કરવા માંગો છો?</string>
-<string name="favorite_list_import_exists_title">પ્લેલિસ્ટ પહેલેથી જ અસ્તિત્વમાં છે</string>
-<string name="favorite_list_import_target_message">%1$d સ્ટેશનો મળ્યા. બધા મનપસંદમાં અથવા નવી પ્લેલિસ્ટ તરીકે આયાત કરવું છે?</string>
-<string name="favorite_list_imported_default_name">આયાત કરેલી પ્લેલિસ્ટ</string>
-<string name="notify_playlist_imported">\"%1$s\" આયાત કરી (%2$d સ્ટેશનો)</string>
+<string name="action_shuffle_play">રેન્ડમ સ્ટેશન ચલાવો</string>
+<string name="radio_browser_unreachable">radio-browser.info હાલમાં પહોંચી શકાય તેમ નથી</string>
+<string name="settings_show_scroll_buttons">સ્ક્રોલ નેવિગેશન બટન</string>
+<string name="settings_show_scroll_buttons_desc">નીચે જમણા નેવિગેશન બારમાં ઝડપી ઉપર અને નીચે સ્ક્રોલ કરવાના બટન બતાવો</string>
+<string name="settings_show_shuffle_button">શફલ બટન</string>
+<string name="settings_show_shuffle_button_desc">નીચે જમણા નેવિગેશન બારમાં રેન્ડમ સ્ટેશન પ્લેબેક બટન બતાવો</string>
 
 [values-ha]
-<string name="accessibility_playlist_export">Fitar da %1$s</string>
-<string name="action_replace">Sauya</string>
-<string name="favorite_list_export">Fitar da jerin waƙoƙi</string>
-<string name="favorite_list_import">Shigo da jerin waƙoƙi</string>
-<string name="favorite_list_import_copy">Shigo da shi a matsayin kwafi</string>
-<string name="favorite_list_import_exists_message">Jerin waƙoƙi \"%1$s\" ya riga ya wanzu. Kuna son maye gurbinsa ko shigo da shi a matsayin sabon kwafi?</string>
-<string name="favorite_list_import_exists_title">Jerin waƙoƙi ya riga ya wanzu</string>
-<string name="favorite_list_import_target_message">An sami tashoshi %1$d. Shigo da su cikin Duk waɗanda aka fi so ko a matsayin sabon jerin waƙoƙi?</string>
-<string name="favorite_list_imported_default_name">Jerin waƙoƙi da aka shigo da shi</string>
-<string name="notify_playlist_imported">An shigo da \"%1$s\" (tashoshi %2$d)</string>
+<string name="action_shuffle_play">Kunna tasha bazuwar</string>
+<string name="radio_browser_unreachable">Ba a iya samun radio-browser.info a halin yanzu</string>
+<string name="settings_show_scroll_buttons">Maɓallan kewayawa na gungurawa</string>
+<string name="settings_show_scroll_buttons_desc">Nuna maɓallan gungurawa da sauri sama da ƙasa a mashin kewayawa na ƙasa dama</string>
+<string name="settings_show_shuffle_button">Maɓallin shuffle</string>
+<string name="settings_show_shuffle_button_desc">Nuna maɓallin kunna tasha bazuwar a mashin kewayawa na ƙasa dama</string>
 
 [values-he]
-<string name="accessibility_playlist_export">ייצא את %1$s</string>
-<string name="action_replace">החלף</string>
-<string name="favorite_list_export">ייצא רשימת השמעה</string>
-<string name="favorite_list_import">ייבא רשימת השמעה</string>
-<string name="favorite_list_import_copy">ייבא כעותק</string>
-<string name="favorite_list_import_exists_message">רשימת ההשמעה \"%1$s\" כבר קיימת. האם ברצונך להחליף אותה או לייבא אותה כעותק חדש?</string>
-<string name="favorite_list_import_exists_title">רשימת השמעה כבר קיימת</string>
-<string name="favorite_list_import_target_message">נמצאו %1$d תחנות. לייבא לכל המועדפים או כרשימת השמעה חדשה?</string>
-<string name="favorite_list_imported_default_name">רשימת השמעה מיובאת</string>
-<string name="notify_playlist_imported">\"%1$s\" יובאה (%2$d תחנות)</string>
+<string name="action_shuffle_play">הפעל תחנה אקראית</string>
+<string name="radio_browser_unreachable">לא ניתן להגיע אל radio-browser.info כרגע</string>
+<string name="settings_show_scroll_buttons">לחצני ניווט לגלילה</string>
+<string name="settings_show_scroll_buttons_desc">הצג לחצני גלילה מהירה למעלה ולמטה בסרגל הניווט התחתון הימני</string>
+<string name="settings_show_shuffle_button">לחצן ערבוב</string>
+<string name="settings_show_shuffle_button_desc">הצג לחצן להפעלת תחנה אקראית בסרגל הניווט התחתון הימני</string>
 
 [values-hi]
-<string name="accessibility_playlist_export">%1$s निर्यात करें</string>
-<string name="action_replace">बदलें</string>
-<string name="favorite_list_export">प्लेलिस्ट निर्यात करें</string>
-<string name="favorite_list_import">प्लेलिस्ट आयात करें</string>
-<string name="favorite_list_import_copy">प्रतिलिपि के रूप में आयात करें</string>
-<string name="favorite_list_import_exists_message">प्लेलिस्ट \"%1$s\" पहले से मौजूद है। क्या आप इसे बदलना चाहते हैं या नई प्रति के रूप में आयात करना चाहते हैं?</string>
-<string name="favorite_list_import_exists_title">प्लेलिस्ट पहले से मौजूद है</string>
-<string name="favorite_list_import_target_message">%1$d स्टेशन मिले। सभी पसंदीदा में आयात करें या नई प्लेलिस्ट के रूप में?</string>
-<string name="favorite_list_imported_default_name">आयातित प्लेलिस्ट</string>
-<string name="notify_playlist_imported">\"%1$s\" आयातित (%2$d स्टेशन)</string>
+<string name="action_shuffle_play">रैंडम स्टेशन चलाएं</string>
+<string name="radio_browser_unreachable">radio-browser.info अभी उपलब्ध नहीं है</string>
+<string name="settings_show_scroll_buttons">स्क्रॉल नेविगेशन बटन</string>
+<string name="settings_show_scroll_buttons_desc">नीचे दाएं नेविगेशन बार में तेज़ी से ऊपर और नीचे स्क्रॉल करने के बटन दिखाएं</string>
+<string name="settings_show_shuffle_button">शफ़ल बटन</string>
+<string name="settings_show_shuffle_button_desc">नीचे दाएं नेविगेशन बार में रैंडम स्टेशन चलाने का बटन दिखाएं</string>
 
 [values-hr]
-<string name="accessibility_playlist_export">Izvezi %1$s</string>
-<string name="action_replace">Zamijeni</string>
-<string name="favorite_list_export">Izvezi popis za reprodukciju</string>
-<string name="favorite_list_import">Uvezi popis za reprodukciju</string>
-<string name="favorite_list_import_copy">Uvezi kao kopiju</string>
-<string name="favorite_list_import_exists_message">Popis za reprodukciju \"%1$s\" već postoji. Želite li ga zamijeniti ili uvesti kao novu kopiju?</string>
-<string name="favorite_list_import_exists_title">Popis za reprodukciju već postoji</string>
-<string name="favorite_list_import_target_message">Pronađeno postaja: %1$d. Uvesti u Sve favorite ili kao novi popis za reprodukciju?</string>
-<string name="favorite_list_imported_default_name">Uvezeni popis za reprodukciju</string>
-<string name="notify_playlist_imported">Uvezeno \"%1$s\" (postaja: %2$d)</string>
+<string name="action_shuffle_play">Reproduciraj nasumičnu postaju</string>
+<string name="radio_browser_unreachable">radio-browser.info trenutačno nije dostupan</string>
+<string name="settings_show_scroll_buttons">Navigacijski gumbi za pomicanje</string>
+<string name="settings_show_scroll_buttons_desc">Prikaži gumbe za brzo pomicanje na vrh i dno u donjoj desnoj navigacijskoj traci</string>
+<string name="settings_show_shuffle_button">Gumb za nasumično</string>
+<string name="settings_show_shuffle_button_desc">Prikaži gumb za reprodukciju nasumične postaje u donjoj desnoj navigacijskoj traci</string>
 
 [values-hu]
-<string name="accessibility_playlist_export">%1$s exportálása</string>
-<string name="action_replace">Csere</string>
-<string name="favorite_list_export">Lejátszási lista exportálása</string>
-<string name="favorite_list_import">Lejátszási lista importálása</string>
-<string name="favorite_list_import_copy">Importálás másolatként</string>
-<string name="favorite_list_import_exists_message">A(z) \"%1$s\" lejátszási lista már létezik. Le szeretné cserélni, vagy új másolatként importálja?</string>
-<string name="favorite_list_import_exists_title">A lejátszási lista már létezik</string>
-<string name="favorite_list_import_target_message">%1$d állomás található. Importálja az Összes kedvenc közé vagy új lejátszási listaként?</string>
-<string name="favorite_list_imported_default_name">Importált lejátszási lista</string>
-<string name="notify_playlist_imported">\"%1$s\" importálva (%2$d állomás)</string>
+<string name="action_shuffle_play">Véletlenszerű állomás lejátszása</string>
+<string name="radio_browser_unreachable">A radio-browser.info jelenleg nem érhető el</string>
+<string name="settings_show_scroll_buttons">Görgető navigációs gombok</string>
+<string name="settings_show_scroll_buttons_desc">Gyors görgetés fel és le gombok megjelenítése a jobb alsó navigációs sávban</string>
+<string name="settings_show_shuffle_button">Véletlenszerű gomb</string>
+<string name="settings_show_shuffle_button_desc">Véletlenszerű állomás lejátszása gomb megjelenítése a jobb alsó navigációs sávban</string>
 
 [values-hy]
-<string name="accessibility_playlist_export">Արտահանել %1$s</string>
-<string name="action_replace">Փոխարինել</string>
-<string name="favorite_list_export">Արտահանել երգացանկը</string>
-<string name="favorite_list_import">Ներմուծել երգացանկը</string>
-<string name="favorite_list_import_copy">Ներմուծել որպես պատճեն</string>
-<string name="favorite_list_import_exists_message">«%1$s» երգացանկն արդեն գոյություն ունի։ Ցանկանու՞մ եք փոխարինել այն կամ ներմուծել որպես նոր պատճեն։</string>
-<string name="favorite_list_import_exists_title">Երգացանկն արդեն գոյություն ունի</string>
-<string name="favorite_list_import_target_message">Գտնվել է %1$d կայան։ Ներմուծե՞լ բոլոր ընտրյալներում, թե՞ որպես նոր երգացանկ։</string>
-<string name="favorite_list_imported_default_name">Ներմուծված երգացանկ</string>
-<string name="notify_playlist_imported">«%1$s» ներմուծվեց (%2$d կայան)</string>
+<string name="action_shuffle_play">Միացնել պատահական կայան</string>
+<string name="radio_browser_unreachable">radio-browser.info-ն այժմ հասանելի չէ</string>
+<string name="settings_show_scroll_buttons">Ոլորման նավիգացիոն կոճակներ</string>
+<string name="settings_show_scroll_buttons_desc">Ցուցադրել վերև և ներքև արագ ոլորման կոճակները ներքևի աջ նավիգացիոն վահանակում</string>
+<string name="settings_show_shuffle_button">Խառնելու կոճակ</string>
+<string name="settings_show_shuffle_button_desc">Ցուցադրել պատահական կայանի նվագարկման կոճակը ներքևի աջ նավիգացիոն վահանակում</string>
 
 [values-id]
-<string name="accessibility_playlist_export">Ekspor %1$s</string>
-<string name="action_replace">Ganti</string>
-<string name="favorite_list_export">Ekspor daftar putar</string>
-<string name="favorite_list_import">Impor daftar putar</string>
-<string name="favorite_list_import_copy">Impor sebagai salinan</string>
-<string name="favorite_list_import_exists_message">Daftar putar \"%1$s\" sudah ada. Apakah Anda ingin menggantinya atau mengimpornya sebagai salinan baru?</string>
-<string name="favorite_list_import_exists_title">Daftar putar sudah ada</string>
-<string name="favorite_list_import_target_message">Ditemukan %1$d stasiun. Impor ke Semua favorit atau sebagai daftar putar baru?</string>
-<string name="favorite_list_imported_default_name">Daftar putar yang diimpor</string>
-<string name="notify_playlist_imported">\"%1$s\" diimpor (%2$d stasiun)</string>
+<string name="action_shuffle_play">Putar stasiun acak</string>
+<string name="radio_browser_unreachable">radio-browser.info saat ini tidak dapat dijangkau</string>
+<string name="settings_show_scroll_buttons">Tombol navigasi gulir</string>
+<string name="settings_show_scroll_buttons_desc">Tampilkan tombol gulir cepat ke atas dan ke bawah di bilah navigasi kanan bawah</string>
+<string name="settings_show_shuffle_button">Tombol acak</string>
+<string name="settings_show_shuffle_button_desc">Tampilkan tombol pemutaran stasiun acak di bilah navigasi kanan bawah</string>
 
 [values-ig]
-<string name="accessibility_playlist_export">Mbupụ %1$s</string>
-<string name="action_replace">Dochie</string>
-<string name="favorite_list_export">Mbupụ ndepụta ọkpụkpọ</string>
-<string name="favorite_list_import">Bubata ndepụta ọkpụkpọ</string>
-<string name="favorite_list_import_copy">Bubata dị ka oyiri</string>
-<string name="favorite_list_import_exists_message">Ndepụta ọkpụkpọ \"%1$s\" adịlarị. Ị chọrọ idochi ya ma ọ bụ bubata ya dị ka oyiri ọhụrụ?</string>
-<string name="favorite_list_import_exists_title">Ndepụta ọkpụkpọ adịlarị</string>
-<string name="favorite_list_import_target_message">Achọtara ọdụ %1$d. Bubata n\'ime Ọdụ niile a masịrị ma ọ bụ dị ka ndepụta ọkpụkpọ ọhụrụ?</string>
-<string name="favorite_list_imported_default_name">Ndepụta ọkpụkpọ e bubatara</string>
-<string name="notify_playlist_imported">E bubatara \"%1$s\" (ọdụ %2$d)</string>
+<string name="action_shuffle_play">Kpọọ ọdụ na-enweghị usoro</string>
+<string name="radio_browser_unreachable">Enweghị ike iru radio-browser.info ugbu a</string>
+<string name="settings_show_scroll_buttons">Bọtịnụ ngagharị nsoroụzọ</string>
+<string name="settings_show_scroll_buttons_desc">Gosi bọtịnụ ngagharị ngwa ngwa gaa n\'elu na n\'ala na ogwe nsoroụzọ ala aka nri</string>
+<string name="settings_show_shuffle_button">Bọtịnụ ịgwakọta</string>
+<string name="settings_show_shuffle_button_desc">Gosi bọtịnụ ịkpọ ọdụ na-enweghị usoro na ogwe nsoroụzọ ala aka nri</string>
 
 [values-in]
-<string name="accessibility_playlist_export">Ekspor %1$s</string>
-<string name="action_replace">Ganti</string>
-<string name="favorite_list_export">Ekspor daftar putar</string>
-<string name="favorite_list_import">Impor daftar putar</string>
-<string name="favorite_list_import_copy">Impor sebagai salinan</string>
-<string name="favorite_list_import_exists_message">Daftar putar \"%1$s\" sudah ada. Apakah Anda ingin menggantinya atau mengimpornya sebagai salinan baru?</string>
-<string name="favorite_list_import_exists_title">Daftar putar sudah ada</string>
-<string name="favorite_list_import_target_message">Ditemukan %1$d stasiun. Impor ke Semua favorit atau sebagai daftar putar baru?</string>
-<string name="favorite_list_imported_default_name">Daftar putar yang diimpor</string>
-<string name="notify_playlist_imported">\"%1$s\" diimpor (%2$d stasiun)</string>
+<string name="action_shuffle_play">Putar stasiun acak</string>
+<string name="radio_browser_unreachable">radio-browser.info saat ini tidak dapat dijangkau</string>
+<string name="settings_show_scroll_buttons">Tombol navigasi gulir</string>
+<string name="settings_show_scroll_buttons_desc">Tampilkan tombol gulir cepat ke atas dan ke bawah di bilah navigasi kanan bawah</string>
+<string name="settings_show_shuffle_button">Tombol acak</string>
+<string name="settings_show_shuffle_button_desc">Tampilkan tombol pemutaran stasiun acak di bilah navigasi kanan bawah</string>
 
 [values-is]
-<string name="accessibility_playlist_export">Flytja út %1$s</string>
-<string name="action_replace">Skipta út</string>
-<string name="favorite_list_export">Flytja út lagalista</string>
-<string name="favorite_list_import">Flytja inn lagalista</string>
-<string name="favorite_list_import_copy">Flytja inn sem afrit</string>
-<string name="favorite_list_import_exists_message">Lagalistinn „%1$s“ er þegar til. Viltu skipta honum út eða flytja hann inn sem nýtt afrit?</string>
-<string name="favorite_list_import_exists_title">Lagalisti er þegar til</string>
-<string name="favorite_list_import_target_message">Fann %1$d stöðvar. Flytja inn í Öll eftirlæti eða sem nýjan lagalista?</string>
-<string name="favorite_list_imported_default_name">Innfluttur lagalisti</string>
-<string name="notify_playlist_imported">Flutti inn „%1$s“ (%2$d stöðvar)</string>
+<string name="action_shuffle_play">Spila handahófskennda stöð</string>
+<string name="radio_browser_unreachable">Ekki næst í radio-browser.info eins og er</string>
+<string name="settings_show_scroll_buttons">Skrunhnappar fyrir leiðsögn</string>
+<string name="settings_show_scroll_buttons_desc">Sýna hnappa til að skruna hratt upp og niður í neðri hægri leiðsögustiku</string>
+<string name="settings_show_shuffle_button">Stokkunarhnappur</string>
+<string name="settings_show_shuffle_button_desc">Sýna hnapp til að spila handahófskennda stöð í neðri hægri leiðsögustiku</string>
 
 [values-it]
-<string name="accessibility_playlist_export">Esporta %1$s</string>
-<string name="action_replace">Sostituisci</string>
-<string name="favorite_list_export">Esporta playlist</string>
-<string name="favorite_list_import">Importa playlist</string>
-<string name="favorite_list_import_copy">Importa come copia</string>
-<string name="favorite_list_import_exists_message">La playlist \"%1$s\" esiste già. Vuoi sostituirla o importarla come nuova copia?</string>
-<string name="favorite_list_import_exists_title">La playlist esiste già</string>
-<string name="favorite_list_import_target_message">Trovate %1$d stazioni. Importare in Tutti i preferiti o come nuova playlist?</string>
-<string name="favorite_list_imported_default_name">Playlist importata</string>
-<string name="notify_playlist_imported">\"%1$s\" importata (%2$d stazioni)</string>
+<string name="action_shuffle_play">Riproduci stazione casuale</string>
+<string name="radio_browser_unreachable">radio-browser.info non è al momento raggiungibile</string>
+<string name="settings_show_scroll_buttons">Pulsanti di navigazione a scorrimento</string>
+<string name="settings_show_scroll_buttons_desc">Mostra i pulsanti di scorrimento rapido in alto e in basso nella barra di navigazione in basso a destra</string>
+<string name="settings_show_shuffle_button">Pulsante casuale</string>
+<string name="settings_show_shuffle_button_desc">Mostra il pulsante di riproduzione stazione casuale nella barra di navigazione in basso a destra</string>
 
 [values-iw]
-<string name="accessibility_playlist_export">ייצא את %1$s</string>
-<string name="action_replace">החלף</string>
-<string name="favorite_list_export">ייצא רשימת השמעה</string>
-<string name="favorite_list_import">ייבא רשימת השמעה</string>
-<string name="favorite_list_import_copy">ייבא כעותק</string>
-<string name="favorite_list_import_exists_message">רשימת ההשמעה \"%1$s\" כבר קיימת. האם ברצונך להחליף אותה או לייבא אותה כעותק חדש?</string>
-<string name="favorite_list_import_exists_title">רשימת השמעה כבר קיימת</string>
-<string name="favorite_list_import_target_message">נמצאו %1$d תחנות. לייבא לכל המועדפים או כרשימת השמעה חדשה?</string>
-<string name="favorite_list_imported_default_name">רשימת השמעה מיובאת</string>
-<string name="notify_playlist_imported">\"%1$s\" יובאה (%2$d תחנות)</string>
+<string name="action_shuffle_play">הפעל תחנה אקראית</string>
+<string name="radio_browser_unreachable">לא ניתן להגיע אל radio-browser.info כרגע</string>
+<string name="settings_show_scroll_buttons">לחצני ניווט לגלילה</string>
+<string name="settings_show_scroll_buttons_desc">הצג לחצני גלילה מהירה למעלה ולמטה בסרגל הניווט התחתון הימני</string>
+<string name="settings_show_shuffle_button">לחצן ערבוב</string>
+<string name="settings_show_shuffle_button_desc">הצג לחצן להפעלת תחנה אקראית בסרגל הניווט התחתון הימני</string>
 
 [values-ja]
-<string name="accessibility_playlist_export">%1$s をエクスポート</string>
-<string name="action_replace">置換</string>
-<string name="favorite_list_export">プレイリストをエクスポート</string>
-<string name="favorite_list_import">プレイリストをインポート</string>
-<string name="favorite_list_import_copy">コピーとしてインポート</string>
-<string name="favorite_list_import_exists_message">プレイリスト「%1$s」はすでに存在します。置き換えますか、それとも新しいコピーとしてインポートしますか？</string>
-<string name="favorite_list_import_exists_title">プレイリストはすでに存在します</string>
-<string name="favorite_list_import_target_message">%1$d 件の放送局が見つかりました。すべてのお気に入りにインポートしますか、それとも新しいプレイリストとしてインポートしますか？</string>
-<string name="favorite_list_imported_default_name">インポートされたプレイリスト</string>
-<string name="notify_playlist_imported">「%1$s」をインポートしました（%2$d 件の放送局）</string>
+<string name="action_shuffle_play">ランダムな放送局を再生</string>
+<string name="radio_browser_unreachable">現在 radio-browser.info に接続できません</string>
+<string name="settings_show_scroll_buttons">スクロールナビゲーションボタン</string>
+<string name="settings_show_scroll_buttons_desc">右下のナビゲーションバーに素早く上へ・下へスクロールするボタンを表示</string>
+<string name="settings_show_shuffle_button">シャッフルボタン</string>
+<string name="settings_show_shuffle_button_desc">右下のナビゲーションバーにランダムな放送局の再生ボタンを表示</string>
 
 [values-ji]
-<string name="accessibility_playlist_export">עקספּאָרטירן %1$s</string>
-<string name="action_replace">פֿאַרבײַטן</string>
-<string name="favorite_list_export">עקספּאָרטירן פּלייליסט</string>
-<string name="favorite_list_import">אימפּאָרטירן פּלייליסט</string>
-<string name="favorite_list_import_copy">אימפּאָרטירן ווי אַ קאָפּיע</string>
-<string name="favorite_list_import_exists_message">די פּלייליסט \"%1$s\" עקסיסטירט שוין. צי ווילט איר זי פֿאַרבײַטן אָדער אימפּאָרטירן ווי אַ נײַע קאָפּיע?</string>
-<string name="favorite_list_import_exists_title">פּלייליסט עקסיסטירט שוין</string>
-<string name="favorite_list_import_target_message">%1$d סטאַנציעס געפֿונען. אימפּאָרטירן אין אַלע פֿאַוואָריטן אָדער ווי אַ נײַע פּלייליסט?</string>
-<string name="favorite_list_imported_default_name">אימפּאָרטירטע פּלייליסט</string>
-<string name="notify_playlist_imported">\"%1$s\" אימפּאָרטירט (%2$d סטאַנציעס)</string>
+<string name="action_shuffle_play">שפּילן צופֿעליקע סטאַנציע</string>
+<string name="radio_browser_unreachable">radio-browser.info איז איצט נישט דערגרייכלעך</string>
+<string name="settings_show_scroll_buttons">מעגילע נאַוויגאַציע קנעפּלעך</string>
+<string name="settings_show_scroll_buttons_desc">ווײַזן קנעפּלעך פֿאַר שנעל סקראָלן אַרויף און אַראָפּ אין דער רעכטער אונטערשטער נאַוויגאַציע באַר</string>
+<string name="settings_show_shuffle_button">מיש-קנעפּל</string>
+<string name="settings_show_shuffle_button_desc">ווײַזן קנעפּל פֿאַר שפּילן אַ צופֿעליקע סטאַנציע אין דער רעכטער אונטערשטער נאַוויגאַציע באַר</string>
 
 [values-ka]
-<string name="accessibility_playlist_export">%1$s-ის ექსპორტი</string>
-<string name="action_replace">ჩანაცვლება</string>
-<string name="favorite_list_export">დასაკრავი სიის ექსპორტი</string>
-<string name="favorite_list_import">დასაკრავი სიის იმპორტი</string>
-<string name="favorite_list_import_copy">იმპორტი ასლის სახით</string>
-<string name="favorite_list_import_exists_message">დასაკრავი სია \"%1$s\" უკვე არსებობს. გსურთ მისი ჩანაცვლება ან ახალ ასლად იმპორტი?</string>
-<string name="favorite_list_import_exists_title">დასაკრავი სია უკვე არსებობს</string>
-<string name="favorite_list_import_target_message">ნაპოვნია %1$d სადგური. დაიმპორტდეს ყველა რჩეულში თუ ახალ დასაკრავ სიაში?</string>
-<string name="favorite_list_imported_default_name">იმპორტირებული დასაკრავი სია</string>
-<string name="notify_playlist_imported">იმპორტირდა \"%1$s\" (%2$d სადგური)</string>
+<string name="action_shuffle_play">შემთხვევითი სადგურის ჩართვა</string>
+<string name="radio_browser_unreachable">radio-browser.info ამჟამად მიუწვდომელია</string>
+<string name="settings_show_scroll_buttons">გადახვევის ნავიგაციის ღილაკები</string>
+<string name="settings_show_scroll_buttons_desc">აჩვენეთ ზევით და ქვევით სწრაფი გადახვევის ღილაკები ქვედა მარჯვენა ნავიგაციის ზოლში</string>
+<string name="settings_show_shuffle_button">შერევის ღილაკი</string>
+<string name="settings_show_shuffle_button_desc">აჩვენეთ შემთხვევითი სადგურის დაკვრის ღილაკი ქვედა მარჯვენა ნავიგაციის ზოლში</string>
 
 [values-kk]
-<string name="accessibility_playlist_export">%1$s экспорттау</string>
-<string name="action_replace">Ауыстыру</string>
-<string name="favorite_list_export">Ойнату тізімін экспорттау</string>
-<string name="favorite_list_import">Ойнату тізімін импорттау</string>
-<string name="favorite_list_import_copy">Көшірме ретінде импорттау</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" ойнату тізімі бұрыннан бар. Оны ауыстырғыңыз келе ме, әлде жаңа көшірме ретінде импорттағыңыз келе ме?</string>
-<string name="favorite_list_import_exists_title">Ойнату тізімі бұрыннан бар</string>
-<string name="favorite_list_import_target_message">%1$d станция табылды. Барлық таңдаулыларға немесе жаңа ойнату тізімі ретінде импорттау керек пе?</string>
-<string name="favorite_list_imported_default_name">Импортталған ойнату тізімі</string>
-<string name="notify_playlist_imported">\"%1$s\" импортталды (%2$d станция)</string>
+<string name="action_shuffle_play">Кездейсоқ станцияны қосу</string>
+<string name="radio_browser_unreachable">radio-browser.info қазір қолжетімсіз</string>
+<string name="settings_show_scroll_buttons">Айналдыру шарлау түймелері</string>
+<string name="settings_show_scroll_buttons_desc">Төменгі оң жақ шарлау жолағында жоғары және төмен жылдам айналдыру түймелерін көрсету</string>
+<string name="settings_show_shuffle_button">Араластыру түймесі</string>
+<string name="settings_show_shuffle_button_desc">Төменгі оң жақ шарлау жолағында кездейсоқ станцияны ойнату түймесін көрсету</string>
 
 [values-km]
-<string name="accessibility_playlist_export">នាំចេញ %1$s</string>
-<string name="action_replace">ជំនួស</string>
-<string name="favorite_list_export">នាំចេញបញ្ជីចាក់</string>
-<string name="favorite_list_import">នាំចូលបញ្ជីចាក់</string>
-<string name="favorite_list_import_copy">នាំចូលជាច្បាប់ចម្លង</string>
-<string name="favorite_list_import_exists_message">បញ្ជីចាក់ \"%1$s\" មានរួចហើយ។ តើអ្នកចង់ជំនួសវា ឬនាំចូលជាច្បាប់ចម្លងថ្មី?</string>
-<string name="favorite_list_import_exists_title">បញ្ជីចាក់មានរួចហើយ</string>
-<string name="favorite_list_import_target_message">រកឃើញស្ថានីយ %1$d ។ នាំចូលទៅក្នុងចំណូលចិត្តទាំងអស់ ឬជាបញ្ជីចាក់ថ្មី?</string>
-<string name="favorite_list_imported_default_name">បញ្ជីចាក់ដែលបាននាំចូល</string>
-<string name="notify_playlist_imported">បាននាំចូល \"%1$s\" (ស្ថានីយ %2$d)</string>
+<string name="action_shuffle_play">ចាក់ស្ថានីយចៃដន្យ</string>
+<string name="radio_browser_unreachable">មិនអាចទាក់ទង radio-browser.info បានទេនៅពេលនេះ</string>
+<string name="settings_show_scroll_buttons">ប៊ូតុងរុករករមូរ</string>
+<string name="settings_show_scroll_buttons_desc">បង្ហាញប៊ូតុងរមូរឡើងលើ និងចុះក្រោមរហ័សនៅក្នុងរបាររុករកខាងស្តាំក្រោម</string>
+<string name="settings_show_shuffle_button">ប៊ូតុងសាប់</string>
+<string name="settings_show_shuffle_button_desc">បង្ហាញប៊ូតុងចាក់ស្ថានីយចៃដន្យនៅក្នុងរបាររុករកខាងស្តាំក្រោម</string>
 
 [values-kn]
-<string name="accessibility_playlist_export">%1$s ರಫ್ತು ಮಾಡಿ</string>
-<string name="action_replace">ಬದಲಾಯಿಸಿ</string>
-<string name="favorite_list_export">ಪ್ಲೇಪಟ್ಟಿ ರಫ್ತು ಮಾಡಿ</string>
-<string name="favorite_list_import">ಪ್ಲೇಪಟ್ಟಿ ಆಮದು ಮಾಡಿ</string>
-<string name="favorite_list_import_copy">ಪ್ರತಿಯಾಗಿ ಆಮದು ಮಾಡಿ</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" ಪ್ಲೇಪಟ್ಟಿ ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ. ಅದನ್ನು ಬದಲಾಯಿಸಲು ಅಥವಾ ಹೊಸ ಪ್ರತಿಯಾಗಿ ಆಮದು ಮಾಡಲು ಬಯಸುವಿರಾ?</string>
-<string name="favorite_list_import_exists_title">ಪ್ಲೇಪಟ್ಟಿ ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ</string>
-<string name="favorite_list_import_target_message">%1$d ನಿಲ್ದಾಣಗಳು ಕಂಡುಬಂದಿವೆ. ಎಲ್ಲಾ ಮೆಚ್ಚಿನವುಗಳಿಗೆ ಅಥವಾ ಹೊಸ ಪ್ಲೇಪಟ್ಟಿಯಾಗಿ ಆಮದು ಮಾಡಬೇಕೇ?</string>
-<string name="favorite_list_imported_default_name">ಆಮದು ಮಾಡಿದ ಪ್ಲೇಪಟ್ಟಿ</string>
-<string name="notify_playlist_imported">\"%1$s\" ಆಮದು ಮಾಡಲಾಗಿದೆ (%2$d ನಿಲ್ದಾಣಗಳು)</string>
+<string name="action_shuffle_play">ಯಾದೃಚ್ಛಿಕ ನಿಲ್ದಾಣ ಪ್ಲೇ ಮಾಡಿ</string>
+<string name="radio_browser_unreachable">radio-browser.info ಪ್ರಸ್ತುತ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ</string>
+<string name="settings_show_scroll_buttons">ಸ್ಕ್ರೋಲ್ ನ್ಯಾವಿಗೇಷನ್ ಬಟನ್‌ಗಳು</string>
+<string name="settings_show_scroll_buttons_desc">ಕೆಳಗಿನ ಬಲ ನ್ಯಾವಿಗೇಷನ್ ಬಾರ್‌ನಲ್ಲಿ ತ್ವರಿತ ಮೇಲಕ್ಕೆ ಮತ್ತು ಕೆಳಕ್ಕೆ ಸ್ಕ್ರೋಲ್ ಬಟನ್‌ಗಳನ್ನು ತೋರಿಸಿ</string>
+<string name="settings_show_shuffle_button">ಷಫಲ್ ಬಟನ್</string>
+<string name="settings_show_shuffle_button_desc">ಕೆಳಗಿನ ಬಲ ನ್ಯಾವಿಗೇಷನ್ ಬಾರ್‌ನಲ್ಲಿ ಯಾದೃಚ್ಛಿಕ ನಿಲ್ದಾಣ ಪ್ಲೇಬ್ಯಾಕ್ ಬಟನ್ ತೋರಿಸಿ</string>
 
 [values-ko]
-<string name="accessibility_playlist_export">%1$s 내보내기</string>
-<string name="action_replace">바꾸기</string>
-<string name="favorite_list_export">재생목록 내보내기</string>
-<string name="favorite_list_import">재생목록 가져오기</string>
-<string name="favorite_list_import_copy">사본으로 가져오기</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" 재생목록이 이미 있습니다. 바꾸시겠습니까, 아니면 새 사본으로 가져오시겠습니까?</string>
-<string name="favorite_list_import_exists_title">재생목록이 이미 있습니다</string>
-<string name="favorite_list_import_target_message">%1$d개 방송국을 찾았습니다. 모든 즐겨찾기에 가져올까요, 아니면 새 재생목록으로 가져올까요?</string>
-<string name="favorite_list_imported_default_name">가져온 재생목록</string>
-<string name="notify_playlist_imported">\"%1$s\" 가져옴 (방송국 %2$d개)</string>
+<string name="action_shuffle_play">임의 방송국 재생</string>
+<string name="radio_browser_unreachable">현재 radio-browser.info에 연결할 수 없습니다</string>
+<string name="settings_show_scroll_buttons">스크롤 탐색 버튼</string>
+<string name="settings_show_scroll_buttons_desc">오른쪽 하단 탐색 모음에 빠른 위로 및 아래로 스크롤 버튼 표시</string>
+<string name="settings_show_shuffle_button">셔플 버튼</string>
+<string name="settings_show_shuffle_button_desc">오른쪽 하단 탐색 모음에 임의 방송국 재생 버튼 표시</string>
 
 [values-ky]
-<string name="accessibility_playlist_export">%1$s экспорттоо</string>
-<string name="action_replace">Алмаштыруу</string>
-<string name="favorite_list_export">Ойнотмо тизмени экспорттоо</string>
-<string name="favorite_list_import">Ойнотмо тизмени импорттоо</string>
-<string name="favorite_list_import_copy">Көчүрмө катары импорттоо</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" ойнотмо тизмеси мурунтан эле бар. Аны алмаштыргыңыз келеби же жаңы көчүрмө катары импорттогуңуз келеби?</string>
-<string name="favorite_list_import_exists_title">Ойнотмо тизме мурунтан эле бар</string>
-<string name="favorite_list_import_target_message">%1$d станция табылды. Бардык сүйүктүүлөргө же жаңы ойнотмо тизме катары импорттолсунбу?</string>
-<string name="favorite_list_imported_default_name">Импорттолгон ойнотмо тизме</string>
-<string name="notify_playlist_imported">\"%1$s\" импорттолду (%2$d станция)</string>
+<string name="action_shuffle_play">Кокус станцияны ойнотуу</string>
+<string name="radio_browser_unreachable">radio-browser.info учурда жеткиликсиз</string>
+<string name="settings_show_scroll_buttons">Жылдыруу навигация баскычтары</string>
+<string name="settings_show_scroll_buttons_desc">Төмөнкү оң навигация тилкесинде өйдө жана ылдый тез жылдыруу баскычтарын көрсөтүү</string>
+<string name="settings_show_shuffle_button">Аралаштыруу баскычы</string>
+<string name="settings_show_shuffle_button_desc">Төмөнкү оң навигация тилкесинде кокус станцияны ойнотуу баскычын көрсөтүү</string>
 
 [values-lo]
-<string name="accessibility_playlist_export">ສົ່ງອອກ %1$s</string>
-<string name="action_replace">ແທນທີ່</string>
-<string name="favorite_list_export">ສົ່ງອອກລາຍການຫຼິ້ນ</string>
-<string name="favorite_list_import">ນຳເຂົ້າລາຍການຫຼິ້ນ</string>
-<string name="favorite_list_import_copy">ນຳເຂົ້າເປັນສຳເນົາ</string>
-<string name="favorite_list_import_exists_message">ມີລາຍການຫຼິ້ນ \"%1$s\" ຢູ່ແລ້ວ. ທ່ານຕ້ອງການແທນທີ່ ຫຼື ນຳເຂົ້າເປັນສຳເນົາໃໝ່ບໍ?</string>
-<string name="favorite_list_import_exists_title">ມີລາຍການຫຼິ້ນຢູ່ແລ້ວ</string>
-<string name="favorite_list_import_target_message">ພົບ %1$d ສະຖານີ. ນຳເຂົ້າໃສ່ລາຍການທີ່ມັກທັງໝົດ ຫຼື ເປັນລາຍການຫຼິ້ນໃໝ່?</string>
-<string name="favorite_list_imported_default_name">ລາຍການຫຼິ້ນທີ່ນຳເຂົ້າ</string>
-<string name="notify_playlist_imported">ນຳເຂົ້າ \"%1$s\" ແລ້ວ (%2$d ສະຖານີ)</string>
+<string name="action_shuffle_play">ຫຼິ້ນສະຖານີແບບສຸ່ມ</string>
+<string name="radio_browser_unreachable">ບໍ່ສາມາດເຂົ້າເຖິງ radio-browser.info ໄດ້ໃນຂະນະນີ້</string>
+<string name="settings_show_scroll_buttons">ປຸ່ມນຳທາງແບບເລື່ອນ</string>
+<string name="settings_show_scroll_buttons_desc">ສະແດງປຸ່ມເລື່ອນຂຶ້ນ ແລະ ເລື່ອນລົງໄວໃນແຖບນຳທາງດ້ານລຸ່ມຂວາ</string>
+<string name="settings_show_shuffle_button">ປຸ່ມສຸ່ມ</string>
+<string name="settings_show_shuffle_button_desc">ສະແດງປຸ່ມຫຼິ້ນສະຖານີແບບສຸ່ມໃນແຖບນຳທາງດ້ານລຸ່ມຂວາ</string>
 
 [values-lt]
-<string name="accessibility_playlist_export">Eksportuoti %1$s</string>
-<string name="action_replace">Pakeisti</string>
-<string name="favorite_list_export">Eksportuoti grojaraštį</string>
-<string name="favorite_list_import">Importuoti grojaraštį</string>
-<string name="favorite_list_import_copy">Importuoti kaip kopiją</string>
-<string name="favorite_list_import_exists_message">Grojaraštis \"%1$s\" jau yra. Ar norite jį pakeisti, ar importuoti kaip naują kopiją?</string>
-<string name="favorite_list_import_exists_title">Grojaraštis jau yra</string>
-<string name="favorite_list_import_target_message">Rasta stočių: %1$d. Importuoti į Visus mėgstamiausius ar kaip naują grojaraštį?</string>
-<string name="favorite_list_imported_default_name">Importuotas grojaraštis</string>
-<string name="notify_playlist_imported">Importuota \"%1$s\" (stočių: %2$d)</string>
+<string name="action_shuffle_play">Leisti atsitiktinę stotį</string>
+<string name="radio_browser_unreachable">radio-browser.info šiuo metu nepasiekiamas</string>
+<string name="settings_show_scroll_buttons">Slinkties naršymo mygtukai</string>
+<string name="settings_show_scroll_buttons_desc">Rodyti greito slinkimo aukštyn ir žemyn mygtukus apatinėje dešinėje naršymo juostoje</string>
+<string name="settings_show_shuffle_button">Maišymo mygtukas</string>
+<string name="settings_show_shuffle_button_desc">Rodyti atsitiktinės stoties atkūrimo mygtuką apatinėje dešinėje naršymo juostoje</string>
 
 [values-lv]
-<string name="accessibility_playlist_export">Eksportēt %1$s</string>
-<string name="action_replace">Aizstāt</string>
-<string name="favorite_list_export">Eksportēt atskaņošanas sarakstu</string>
-<string name="favorite_list_import">Importēt atskaņošanas sarakstu</string>
-<string name="favorite_list_import_copy">Importēt kā kopiju</string>
-<string name="favorite_list_import_exists_message">Atskaņošanas saraksts \"%1$s\" jau pastāv. Vai vēlaties to aizstāt vai importēt kā jaunu kopiju?</string>
-<string name="favorite_list_import_exists_title">Atskaņošanas saraksts jau pastāv</string>
-<string name="favorite_list_import_target_message">Atrastas %1$d stacijas. Importēt sadaļā Visa izlase vai kā jaunu atskaņošanas sarakstu?</string>
-<string name="favorite_list_imported_default_name">Importēts atskaņošanas saraksts</string>
-<string name="notify_playlist_imported">Importēts \"%1$s\" (%2$d stacijas)</string>
+<string name="action_shuffle_play">Atskaņot nejaušu staciju</string>
+<string name="radio_browser_unreachable">radio-browser.info pašlaik nav sasniedzams</string>
+<string name="settings_show_scroll_buttons">Ritināšanas navigācijas pogas</string>
+<string name="settings_show_scroll_buttons_desc">Rādīt ātrās ritināšanas uz augšu un leju pogas apakšējā labajā navigācijas joslā</string>
+<string name="settings_show_shuffle_button">Jaukšanas poga</string>
+<string name="settings_show_shuffle_button_desc">Rādīt nejaušas stacijas atskaņošanas pogu apakšējā labajā navigācijas joslā</string>
 
 [values-mk]
-<string name="accessibility_playlist_export">Извези %1$s</string>
-<string name="action_replace">Замени</string>
-<string name="favorite_list_export">Извези плејлиста</string>
-<string name="favorite_list_import">Увези плејлиста</string>
-<string name="favorite_list_import_copy">Увези како копија</string>
-<string name="favorite_list_import_exists_message">Плејлистата \"%1$s\" веќе постои. Дали сакате да ја замените или да ја увезете како нова копија?</string>
-<string name="favorite_list_import_exists_title">Плејлистата веќе постои</string>
-<string name="favorite_list_import_target_message">Пронајдени се %1$d станици. Увези во Сите омилени или како нова плејлиста?</string>
-<string name="favorite_list_imported_default_name">Увезена плејлиста</string>
-<string name="notify_playlist_imported">Увезено \"%1$s\" (%2$d станици)</string>
+<string name="action_shuffle_play">Пушти случајна станица</string>
+<string name="radio_browser_unreachable">radio-browser.info моментално е недостапен</string>
+<string name="settings_show_scroll_buttons">Копчиња за навигација со лизгање</string>
+<string name="settings_show_scroll_buttons_desc">Прикажи копчиња за брзо лизгање нагоре и надолу во долната десна лента за навигација</string>
+<string name="settings_show_shuffle_button">Копче за мешање</string>
+<string name="settings_show_shuffle_button_desc">Прикажи копче за репродукција на случајна станица во долната десна лента за навигација</string>
 
 [values-ml]
-<string name="accessibility_playlist_export">%1$s കയറ്റുമതി ചെയ്യുക</string>
-<string name="action_replace">മാറ്റിസ്ഥാപിക്കുക</string>
-<string name="favorite_list_export">പ്ലേലിസ്റ്റ് കയറ്റുമതി ചെയ്യുക</string>
-<string name="favorite_list_import">പ്ലേലിസ്റ്റ് ഇറക്കുമതി ചെയ്യുക</string>
-<string name="favorite_list_import_copy">പകർപ്പായി ഇറക്കുമതി ചെയ്യുക</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" പ്ലേലിസ്റ്റ് നിലവിലുണ്ട്. ഇത് മാറ്റിസ്ഥാപിക്കണോ അതോ പുതിയ പകർപ്പായി ഇറക്കുമതി ചെയ്യണോ?</string>
-<string name="favorite_list_import_exists_title">പ്ലേലിസ്റ്റ് നിലവിലുണ്ട്</string>
-<string name="favorite_list_import_target_message">%1$d സ്റ്റേഷനുകൾ കണ്ടെത്തി. എല്ലാ പ്രിയങ്കരങ്ങളിലേക്കും അല്ലെങ്കിൽ പുതിയ പ്ലേലിസ്റ്റായി ഇറക്കുമതി ചെയ്യണോ?</string>
-<string name="favorite_list_imported_default_name">ഇറക്കുമതി ചെയ്ത പ്ലേലിസ്റ്റ്</string>
-<string name="notify_playlist_imported">\"%1$s\" ഇറക്കുമതി ചെയ്തു (%2$d സ്റ്റേഷനുകൾ)</string>
+<string name="action_shuffle_play">റാൻഡം സ്റ്റേഷൻ പ്ലേ ചെയ്യുക</string>
+<string name="radio_browser_unreachable">radio-browser.info നിലവിൽ ലഭ്യമല്ല</string>
+<string name="settings_show_scroll_buttons">സ്ക്രോൾ നാവിഗേഷൻ ബട്ടണുകൾ</string>
+<string name="settings_show_scroll_buttons_desc">താഴെ വലത് നാവിഗേഷൻ ബാറിൽ വേഗത്തിൽ മുകളിലേക്കും താഴേക്കും സ്ക്രോൾ ചെയ്യാനുള്ള ബട്ടണുകൾ കാണിക്കുക</string>
+<string name="settings_show_shuffle_button">ഷഫിൾ ബട്ടൺ</string>
+<string name="settings_show_shuffle_button_desc">താഴെ വലത് നാവിഗേഷൻ ബാറിൽ റാൻഡം സ്റ്റേഷൻ പ്ലേബാക്ക് ബട്ടൺ കാണിക്കുക</string>
 
 [values-mn]
-<string name="accessibility_playlist_export">%1$s экспортлох</string>
-<string name="action_replace">Солих</string>
-<string name="favorite_list_export">Тоглуулах жагсаалт экспортлох</string>
-<string name="favorite_list_import">Тоглуулах жагсаалт импортлох</string>
-<string name="favorite_list_import_copy">Хуулбар болгон импортлох</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" тоглуулах жагсаалт аль хэдийн байна. Үүнийг солих уу эсвэл шинэ хуулбар болгон импортлох уу?</string>
-<string name="favorite_list_import_exists_title">Тоглуулах жагсаалт аль хэдийн байна</string>
-<string name="favorite_list_import_target_message">%1$d станц олдлоо. Бүх дуртайд эсвэл шинэ тоглуулах жагсаалт болгон импортлох уу?</string>
-<string name="favorite_list_imported_default_name">Импортолсон тоглуулах жагсаалт</string>
-<string name="notify_playlist_imported">\"%1$s\" импортоллоо (%2$d станц)</string>
+<string name="action_shuffle_play">Санамсаргүй станц тоглуулах</string>
+<string name="radio_browser_unreachable">radio-browser.info одоогоор холбогдохгүй байна</string>
+<string name="settings_show_scroll_buttons">Гүйлгэх навигацийн товчлуурууд</string>
+<string name="settings_show_scroll_buttons_desc">Баруун доод навигацийн самбарт дээш болон доош хурдан гүйлгэх товчийг харуулах</string>
+<string name="settings_show_shuffle_button">Холих товчлуур</string>
+<string name="settings_show_shuffle_button_desc">Баруун доод навигацийн самбарт санамсаргүй станц тоглуулах товчийг харуулах</string>
 
 [values-mr]
-<string name="accessibility_playlist_export">%1$s निर्यात करा</string>
-<string name="action_replace">बदला</string>
-<string name="favorite_list_export">प्लेलिस्ट निर्यात करा</string>
-<string name="favorite_list_import">प्लेलिस्ट आयात करा</string>
-<string name="favorite_list_import_copy">प्रत म्हणून आयात करा</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" प्लेलिस्ट आधीपासून अस्तित्वात आहे. तुम्हाला ती बदलायची आहे की नवीन प्रत म्हणून आयात करायची आहे?</string>
-<string name="favorite_list_import_exists_title">प्लेलिस्ट आधीपासून अस्तित्वात आहे</string>
-<string name="favorite_list_import_target_message">%1$d स्टेशन्स सापडली. सर्व आवडत्यांमध्ये किंवा नवीन प्लेलिस्ट म्हणून आयात करायचे?</string>
-<string name="favorite_list_imported_default_name">आयात केलेली प्लेलिस्ट</string>
-<string name="notify_playlist_imported">\"%1$s\" आयात केले (%2$d स्टेशन्स)</string>
+<string name="action_shuffle_play">यादृच्छिक स्टेशन प्ले करा</string>
+<string name="radio_browser_unreachable">radio-browser.info सध्या पोहोचण्यायोग्य नाही</string>
+<string name="settings_show_scroll_buttons">स्क्रोल नेव्हिगेशन बटणे</string>
+<string name="settings_show_scroll_buttons_desc">तळाशी उजव्या नेव्हिगेशन बारमध्ये पटकन वर आणि खाली स्क्रोल करण्याची बटणे दाखवा</string>
+<string name="settings_show_shuffle_button">शफल बटण</string>
+<string name="settings_show_shuffle_button_desc">तळाशी उजव्या नेव्हिगेशन बारमध्ये यादृच्छिक स्टेशन प्लेबॅक बटण दाखवा</string>
 
 [values-ms]
-<string name="accessibility_playlist_export">Eksport %1$s</string>
-<string name="action_replace">Ganti</string>
-<string name="favorite_list_export">Eksport senarai main</string>
-<string name="favorite_list_import">Import senarai main</string>
-<string name="favorite_list_import_copy">Import sebagai salinan</string>
-<string name="favorite_list_import_exists_message">Senarai main \"%1$s\" sudah wujud. Adakah anda mahu menggantikannya atau mengimportnya sebagai salinan baharu?</string>
-<string name="favorite_list_import_exists_title">Senarai main sudah wujud</string>
-<string name="favorite_list_import_target_message">%1$d stesen ditemui. Import ke Semua kegemaran atau sebagai senarai main baharu?</string>
-<string name="favorite_list_imported_default_name">Senarai main diimport</string>
-<string name="notify_playlist_imported">\"%1$s\" diimport (%2$d stesen)</string>
+<string name="action_shuffle_play">Mainkan stesen rawak</string>
+<string name="radio_browser_unreachable">radio-browser.info tidak dapat dihubungi buat masa ini</string>
+<string name="settings_show_scroll_buttons">Butang navigasi tatal</string>
+<string name="settings_show_scroll_buttons_desc">Tunjukkan butang tatal pantas ke atas dan ke bawah di bar navigasi kanan bawah</string>
+<string name="settings_show_shuffle_button">Butang kocok</string>
+<string name="settings_show_shuffle_button_desc">Tunjukkan butang main balik stesen rawak di bar navigasi kanan bawah</string>
 
 [values-mt]
-<string name="accessibility_playlist_export">Esporta %1$s</string>
-<string name="action_replace">Ibdel</string>
-<string name="favorite_list_export">Esporta playlist</string>
-<string name="favorite_list_import">Importa playlist</string>
-<string name="favorite_list_import_copy">Importa bħala kopja</string>
-<string name="favorite_list_import_exists_message">Il-playlist \"%1$s\" diġà teżisti. Trid tissostitwiha jew timportaha bħala kopja ġdida?</string>
-<string name="favorite_list_import_exists_title">Playlist diġà teżisti</string>
-<string name="favorite_list_import_target_message">Nstabu %1$d stazzjonijiet. Importa fil-Favourites kollha jew bħala playlist ġdida?</string>
-<string name="favorite_list_imported_default_name">Playlist importata</string>
-<string name="notify_playlist_imported">\"%1$s\" importata (%2$d stazzjonijiet)</string>
+<string name="action_shuffle_play">Daqq stazzjon każwali</string>
+<string name="radio_browser_unreachable">radio-browser.info bħalissa ma jistax jintlaħaq</string>
+<string name="settings_show_scroll_buttons">Buttuni tan-navigazzjoni tal-iscroll</string>
+<string name="settings_show_scroll_buttons_desc">Uri buttuni għal scroll malajr \'il fuq u \'l isfel fil-bar tan-navigazzjoni t\'isfel fuq il-lemin</string>
+<string name="settings_show_shuffle_button">Buttuna shuffle</string>
+<string name="settings_show_shuffle_button_desc">Uri l-buttuna tal-plejbek ta\' stazzjon każwali fil-bar tan-navigazzjoni t\'isfel fuq il-lemin</string>
 
 [values-my]
-<string name="accessibility_playlist_export">%1$s ကို ထုတ်ယူရန်</string>
-<string name="action_replace">အစားထိုးရန်</string>
-<string name="favorite_list_export">ဖွင့်စာရင်း ထုတ်ယူရန်</string>
-<string name="favorite_list_import">ဖွင့်စာရင်း ထည့်သွင်းရန်</string>
-<string name="favorite_list_import_copy">မိတ္တူအဖြစ် ထည့်သွင်းရန်</string>
-<string name="favorite_list_import_exists_message">ဖွင့်စာရင်း \"%1$s\" ရှိနှင့်ပြီးဖြစ်သည်။ ၎င်းကို အစားထိုးလိုပါသလား သို့မဟုတ် မိတ္တူအသစ်အဖြစ် ထည့်သွင်းလိုပါသလား။</string>
-<string name="favorite_list_import_exists_title">ဖွင့်စာရင်း ရှိနှင့်ပြီးဖြစ်သည်</string>
-<string name="favorite_list_import_target_message">ဌာန %1$d ခု တွေ့ရှိသည်။ အကြိုက်ဆုံးအားလုံးထဲသို့ သို့မဟုတ် ဖွင့်စာရင်းအသစ်အဖြစ် ထည့်သွင်းမလား။</string>
-<string name="favorite_list_imported_default_name">ထည့်သွင်းထားသော ဖွင့်စာရင်း</string>
-<string name="notify_playlist_imported">\"%1$s\" ကို ထည့်သွင်းပြီးပါပြီ (ဌာန %2$d ခု)</string>
+<string name="action_shuffle_play">ကျပန်းဌာန ဖွင့်ရန်</string>
+<string name="radio_browser_unreachable">radio-browser.info ကို လောလောဆယ် ဆက်သွယ်၍မရပါ</string>
+<string name="settings_show_scroll_buttons">ရွှေ့ရန် လမ်းညွှန်ခလုတ်များ</string>
+<string name="settings_show_scroll_buttons_desc">ညာဘက်အောက်ခြေ လမ်းညွှန်ဘားတွင် အပေါ်နှင့်အောက် မြန်မြန်ရွှေ့ရန် ခလုတ်များကို ပြပါ</string>
+<string name="settings_show_shuffle_button">Shuffle ခလုတ်</string>
+<string name="settings_show_shuffle_button_desc">ညာဘက်အောက်ခြေ လမ်းညွှန်ဘားတွင် ကျပန်းဌာန ဖွင့်ခြင်းခလုတ်ကို ပြပါ</string>
 
 [values-nb]
-<string name="accessibility_playlist_export">Eksporter %1$s</string>
-<string name="action_replace">Erstatt</string>
-<string name="favorite_list_export">Eksporter spilleliste</string>
-<string name="favorite_list_import">Importer spilleliste</string>
-<string name="favorite_list_import_copy">Importer som kopi</string>
-<string name="favorite_list_import_exists_message">Spillelisten \"%1$s\" finnes allerede. Vil du erstatte den eller importere den som en ny kopi?</string>
-<string name="favorite_list_import_exists_title">Spillelisten finnes allerede</string>
-<string name="favorite_list_import_target_message">Fant %1$d stasjoner. Importer til Alle favoritter eller som en ny spilleliste?</string>
-<string name="favorite_list_imported_default_name">Importert spilleliste</string>
-<string name="notify_playlist_imported">Importerte \"%1$s\" (%2$d stasjoner)</string>
+<string name="action_shuffle_play">Spill tilfeldig stasjon</string>
+<string name="radio_browser_unreachable">radio-browser.info er for øyeblikket ikke tilgjengelig</string>
+<string name="settings_show_scroll_buttons">Rullenavigasjonsknapper</string>
+<string name="settings_show_scroll_buttons_desc">Vis knapper for rask rulling opp og ned nederst til høyre på navigasjonslinjen</string>
+<string name="settings_show_shuffle_button">Shuffle-knapp</string>
+<string name="settings_show_shuffle_button_desc">Vis knapp for tilfeldig stasjonsavspilling nederst til høyre på navigasjonslinjen</string>
 
 [values-ne]
-<string name="accessibility_playlist_export">%1$s निर्यात गर्नुहोस्</string>
-<string name="action_replace">बदल्नुहोस्</string>
-<string name="favorite_list_export">प्लेलिस्ट निर्यात गर्नुहोस्</string>
-<string name="favorite_list_import">प्लेलिस्ट आयात गर्नुहोस्</string>
-<string name="favorite_list_import_copy">प्रतिलिपिका रूपमा आयात गर्नुहोस्</string>
-<string name="favorite_list_import_exists_message">प्लेलिस्ट \"%1$s\" पहिले नै अवस्थित छ। के तपाईं यसलाई बदल्न वा नयाँ प्रतिलिपिका रूपमा आयात गर्न चाहनुहुन्छ?</string>
-<string name="favorite_list_import_exists_title">प्लेलिस्ट पहिले नै अवस्थित छ</string>
-<string name="favorite_list_import_target_message">%1$d स्टेसन फेला परे। सबै मनपर्नेमा वा नयाँ प्लेलिस्टका रूपमा आयात गर्ने?</string>
-<string name="favorite_list_imported_default_name">आयातित प्लेलिस्ट</string>
-<string name="notify_playlist_imported">\"%1$s\" आयात गरियो (%2$d स्टेसन)</string>
+<string name="action_shuffle_play">अनियमित स्टेसन बजाउनुहोस्</string>
+<string name="radio_browser_unreachable">radio-browser.info हाल पहुँचयोग्य छैन</string>
+<string name="settings_show_scroll_buttons">स्क्रोल नेभिगेसन बटनहरू</string>
+<string name="settings_show_scroll_buttons_desc">तल दायाँ नेभिगेसन पट्टीमा छिटो माथि र तल स्क्रोल गर्ने बटनहरू देखाउनुहोस्</string>
+<string name="settings_show_shuffle_button">सफल बटन</string>
+<string name="settings_show_shuffle_button_desc">तल दायाँ नेभिगेसन पट्टीमा अनियमित स्टेसन बजाउने बटन देखाउनुहोस्</string>
 
 [values-nl]
-<string name="accessibility_playlist_export">%1$s exporteren</string>
-<string name="action_replace">Vervangen</string>
-<string name="favorite_list_export">Afspeellijst exporteren</string>
-<string name="favorite_list_import">Afspeellijst importeren</string>
-<string name="favorite_list_import_copy">Importeren als kopie</string>
-<string name="favorite_list_import_exists_message">De afspeellijst \"%1$s\" bestaat al. Wilt u deze vervangen of als nieuwe kopie importeren?</string>
-<string name="favorite_list_import_exists_title">Afspeellijst bestaat al</string>
-<string name="favorite_list_import_target_message">%1$d zenders gevonden. Importeren in Alle favorieten of als nieuwe afspeellijst?</string>
-<string name="favorite_list_imported_default_name">Geïmporteerde afspeellijst</string>
-<string name="notify_playlist_imported">\"%1$s\" geïmporteerd (%2$d zenders)</string>
+<string name="action_shuffle_play">Willekeurige zender afspelen</string>
+<string name="radio_browser_unreachable">radio-browser.info is momenteel niet bereikbaar</string>
+<string name="settings_show_scroll_buttons">Scrollnavigatieknoppen</string>
+<string name="settings_show_scroll_buttons_desc">Knoppen voor snel omhoog en omlaag scrollen tonen in de navigatiebalk rechtsonder</string>
+<string name="settings_show_shuffle_button">Shuffleknop</string>
+<string name="settings_show_shuffle_button_desc">Knop voor willekeurige zenderweergave tonen in de navigatiebalk rechtsonder</string>
 
 [values-nn]
-<string name="accessibility_playlist_export">Eksporter %1$s</string>
-<string name="action_replace">Byt ut</string>
-<string name="favorite_list_export">Eksporter speleliste</string>
-<string name="favorite_list_import">Importer speleliste</string>
-<string name="favorite_list_import_copy">Importer som kopi</string>
-<string name="favorite_list_import_exists_message">Spelelista \"%1$s\" finst allereie. Vil du byta ho ut eller importera ho som ein ny kopi?</string>
-<string name="favorite_list_import_exists_title">Spelelista finst allereie</string>
-<string name="favorite_list_import_target_message">Fann %1$d stasjonar. Importera til Alle favorittar eller som ei ny speleliste?</string>
-<string name="favorite_list_imported_default_name">Importert speleliste</string>
-<string name="notify_playlist_imported">Importerte \"%1$s\" (%2$d stasjonar)</string>
+<string name="action_shuffle_play">Spel tilfeldig stasjon</string>
+<string name="radio_browser_unreachable">radio-browser.info er for tida ikkje tilgjengeleg</string>
+<string name="settings_show_scroll_buttons">Rullenavigasjonsknappar</string>
+<string name="settings_show_scroll_buttons_desc">Vis knappar for rask rulling opp og ned nedst til høgre på navigasjonslinja</string>
+<string name="settings_show_shuffle_button">Shuffle-knapp</string>
+<string name="settings_show_shuffle_button_desc">Vis knapp for tilfeldig stasjonsavspeling nedst til høgre på navigasjonslinja</string>
 
 [values-or]
-<string name="accessibility_playlist_export">%1$s ରପ୍ତାନି କରନ୍ତୁ</string>
-<string name="action_replace">ବଦଳାନ୍ତୁ</string>
-<string name="favorite_list_export">ପ୍ଲେଲିଷ୍ଟ ରପ୍ତାନି କରନ୍ତୁ</string>
-<string name="favorite_list_import">ପ୍ଲେଲିଷ୍ଟ ଆମଦାନୀ କରନ୍ତୁ</string>
-<string name="favorite_list_import_copy">କପି ଭାବେ ଆମଦାନୀ କରନ୍ତୁ</string>
-<string name="favorite_list_import_exists_message">ପ୍ଲେଲିଷ୍ଟ \"%1$s\" ପୂର୍ବରୁ ଅଛି। ଆପଣ ଏହାକୁ ବଦଳାଇବାକୁ କିମ୍ବା ନୂଆ କପି ଭାବେ ଆମଦାନୀ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?</string>
-<string name="favorite_list_import_exists_title">ପ୍ଲେଲିଷ୍ଟ ପୂର୍ବରୁ ଅଛି</string>
-<string name="favorite_list_import_target_message">%1$d ଷ୍ଟେସନ୍ ମିଳିଲା। ସମସ୍ତ ପସନ୍ଦରେ କିମ୍ବା ନୂଆ ପ୍ଲେଲିଷ୍ଟ ଭାବେ ଆମଦାନୀ କରିବେ?</string>
-<string name="favorite_list_imported_default_name">ଆମଦାନୀ ହୋଇଥିବା ପ୍ଲେଲିଷ୍ଟ</string>
-<string name="notify_playlist_imported">\"%1$s\" ଆମଦାନୀ ହେଲା (%2$d ଷ୍ଟେସନ୍)</string>
+<string name="action_shuffle_play">ରାଣ୍ଡମ ଷ୍ଟେସନ୍ ଚଲାନ୍ତୁ</string>
+<string name="radio_browser_unreachable">radio-browser.info ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ</string>
+<string name="settings_show_scroll_buttons">ସ୍କ୍ରୋଲ୍ ନାଭିଗେସନ୍ ବଟନ୍</string>
+<string name="settings_show_scroll_buttons_desc">ତଳ ଡାହାଣ ନାଭିଗେସନ୍ ବାର୍‌ରେ ଶୀଘ୍ର ଉପରେ ଏବଂ ତଳେ ସ୍କ୍ରୋଲ୍ କରିବା ବଟନ୍ ଦେଖାନ୍ତୁ</string>
+<string name="settings_show_shuffle_button">ଶଫଲ୍ ବଟନ୍</string>
+<string name="settings_show_shuffle_button_desc">ତଳ ଡାହାଣ ନାଭିଗେସନ୍ ବାର୍‌ରେ ରାଣ୍ଡମ ଷ୍ଟେସନ୍ ପ୍ଲେବ୍ୟାକ୍ ବଟନ୍ ଦେଖାନ୍ତୁ</string>
 
 [values-pa]
-<string name="accessibility_playlist_export">%1$s ਨਿਰਯਾਤ ਕਰੋ</string>
-<string name="action_replace">ਬਦਲੋ</string>
-<string name="favorite_list_export">ਪਲੇਲਿਸਟ ਨਿਰਯਾਤ ਕਰੋ</string>
-<string name="favorite_list_import">ਪਲੇਲਿਸਟ ਆਯਾਤ ਕਰੋ</string>
-<string name="favorite_list_import_copy">ਕਾਪੀ ਵਜੋਂ ਆਯਾਤ ਕਰੋ</string>
-<string name="favorite_list_import_exists_message">ਪਲੇਲਿਸਟ \"%1$s\" ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਕੀ ਤੁਸੀਂ ਇਸਨੂੰ ਬਦਲਣਾ ਚਾਹੁੰਦੇ ਹੋ ਜਾਂ ਨਵੀਂ ਕਾਪੀ ਵਜੋਂ ਆਯਾਤ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</string>
-<string name="favorite_list_import_exists_title">ਪਲੇਲਿਸਟ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ</string>
-<string name="favorite_list_import_target_message">%1$d ਸਟੇਸ਼ਨ ਮਿਲੇ। ਸਾਰੇ ਮਨਪਸੰਦ ਵਿੱਚ ਜਾਂ ਨਵੀਂ ਪਲੇਲਿਸਟ ਵਜੋਂ ਆਯਾਤ ਕਰਨਾ ਹੈ?</string>
-<string name="favorite_list_imported_default_name">ਆਯਾਤ ਕੀਤੀ ਪਲੇਲਿਸਟ</string>
-<string name="notify_playlist_imported">\"%1$s\" ਆਯਾਤ ਕੀਤੀ ਗਈ (%2$d ਸਟੇਸ਼ਨ)</string>
+<string name="action_shuffle_play">ਬੇਤਰਤੀਬ ਸਟੇਸ਼ਨ ਚਲਾਓ</string>
+<string name="radio_browser_unreachable">radio-browser.info ਇਸ ਵੇਲੇ ਪਹੁੰਚਯੋਗ ਨਹੀਂ ਹੈ</string>
+<string name="settings_show_scroll_buttons">ਸਕ੍ਰੋਲ ਨੈਵੀਗੇਸ਼ਨ ਬਟਨ</string>
+<string name="settings_show_scroll_buttons_desc">ਹੇਠਾਂ ਸੱਜੇ ਨੈਵੀਗੇਸ਼ਨ ਪੱਟੀ ਵਿੱਚ ਤੇਜ਼ ਉੱਪਰ ਅਤੇ ਹੇਠਾਂ ਸਕ੍ਰੋਲ ਕਰਨ ਵਾਲੇ ਬਟਨ ਦਿਖਾਓ</string>
+<string name="settings_show_shuffle_button">ਸ਼ਫਲ ਬਟਨ</string>
+<string name="settings_show_shuffle_button_desc">ਹੇਠਾਂ ਸੱਜੇ ਨੈਵੀਗੇਸ਼ਨ ਪੱਟੀ ਵਿੱਚ ਬੇਤਰਤੀਬ ਸਟੇਸ਼ਨ ਪਲੇਬੈਕ ਬਟਨ ਦਿਖਾਓ</string>
 
 [values-pl]
-<string name="accessibility_playlist_export">Eksportuj %1$s</string>
-<string name="action_replace">Zastąp</string>
-<string name="favorite_list_export">Eksportuj playlistę</string>
-<string name="favorite_list_import">Importuj playlistę</string>
-<string name="favorite_list_import_copy">Importuj jako kopię</string>
-<string name="favorite_list_import_exists_message">Playlista „%1$s” już istnieje. Czy chcesz ją zastąpić, czy zaimportować jako nową kopię?</string>
-<string name="favorite_list_import_exists_title">Playlista już istnieje</string>
-<string name="favorite_list_import_target_message">Znaleziono stacji: %1$d. Zaimportować do Wszystkich ulubionych czy jako nową playlistę?</string>
-<string name="favorite_list_imported_default_name">Zaimportowana playlista</string>
-<string name="notify_playlist_imported">Zaimportowano „%1$s” (stacji: %2$d)</string>
+<string name="action_shuffle_play">Odtwórz losową stację</string>
+<string name="radio_browser_unreachable">radio-browser.info jest obecnie nieosiągalny</string>
+<string name="settings_show_scroll_buttons">Przyciski nawigacji przewijania</string>
+<string name="settings_show_scroll_buttons_desc">Pokaż przyciski szybkiego przewijania w górę i w dół w prawym dolnym pasku nawigacji</string>
+<string name="settings_show_shuffle_button">Przycisk losowania</string>
+<string name="settings_show_shuffle_button_desc">Pokaż przycisk losowego odtwarzania stacji w prawym dolnym pasku nawigacji</string>
 
 [values-ps]
-<string name="accessibility_playlist_export">%1$s صادر کړئ</string>
-<string name="action_replace">ځای په ځای کړئ</string>
-<string name="favorite_list_export">پلې لېست صادر کړئ</string>
-<string name="favorite_list_import">پلې لېست وارد کړئ</string>
-<string name="favorite_list_import_copy">د کاپي په توګه وارد کړئ</string>
-<string name="favorite_list_import_exists_message">پلې لېست \"%1$s\" له مخکې شته دی. ایا غواړئ بدل یې کړئ یا د نوي کاپي په توګه وارد یې کړئ؟</string>
-<string name="favorite_list_import_exists_title">پلې لېست له مخکې شته دی</string>
-<string name="favorite_list_import_target_message">%1$d سټېشنونه وموندل شول. په ټولو خوښو کې یا د نوي پلې لېست په توګه وارد شي؟</string>
-<string name="favorite_list_imported_default_name">وارد شوی پلې لېست</string>
-<string name="notify_playlist_imported">\"%1$s\" وارد شو (%2$d سټېشنونه)</string>
+<string name="action_shuffle_play">تصادفي سټېشن غږول</string>
+<string name="radio_browser_unreachable">radio-browser.info اوس مهال د لاسرسي وړ نه دی</string>
+<string name="settings_show_scroll_buttons">د سکرول نیویګیشن تڼۍ</string>
+<string name="settings_show_scroll_buttons_desc">په لاندې ښي نیویګیشن بار کې پورته او ښکته د چټک سکرول تڼۍ وښایاست</string>
+<string name="settings_show_shuffle_button">د شفل تڼۍ</string>
+<string name="settings_show_shuffle_button_desc">په لاندې ښي نیویګیشن بار کې د تصادفي سټېشن غږولو تڼۍ وښایاست</string>
 
 [values-pt]
-<string name="accessibility_playlist_export">Exportar %1$s</string>
-<string name="action_replace">Substituir</string>
-<string name="favorite_list_export">Exportar playlist</string>
-<string name="favorite_list_import">Importar playlist</string>
-<string name="favorite_list_import_copy">Importar como cópia</string>
-<string name="favorite_list_import_exists_message">A playlist \"%1$s\" já existe. Pretende substituí-la ou importá-la como uma nova cópia?</string>
-<string name="favorite_list_import_exists_title">A playlist já existe</string>
-<string name="favorite_list_import_target_message">Foram encontradas %1$d estações. Importar para Todos os favoritos ou como uma nova playlist?</string>
-<string name="favorite_list_imported_default_name">Playlist importada</string>
-<string name="notify_playlist_imported">\"%1$s\" importada (%2$d estações)</string>
+<string name="action_shuffle_play">Reproduzir estação aleatória</string>
+<string name="radio_browser_unreachable">radio-browser.info está atualmente inacessível</string>
+<string name="settings_show_scroll_buttons">Botões de navegação de deslocamento</string>
+<string name="settings_show_scroll_buttons_desc">Mostrar botões de deslocamento rápido para cima e para baixo na barra de navegação inferior direita</string>
+<string name="settings_show_shuffle_button">Botão aleatório</string>
+<string name="settings_show_shuffle_button_desc">Mostrar botão de reprodução aleatória de estações na barra de navegação inferior direita</string>
 
 [values-pt-rBR]
-<string name="accessibility_playlist_export">Exportar %1$s</string>
-<string name="action_replace">Substituir</string>
-<string name="favorite_list_export">Exportar playlist</string>
-<string name="favorite_list_import">Importar playlist</string>
-<string name="favorite_list_import_copy">Importar como cópia</string>
-<string name="favorite_list_import_exists_message">A playlist \"%1$s\" já existe. Deseja substituí-la ou importá-la como uma nova cópia?</string>
-<string name="favorite_list_import_exists_title">A playlist já existe</string>
-<string name="favorite_list_import_target_message">%1$d estações encontradas. Importar para Todos os favoritos ou como uma nova playlist?</string>
-<string name="favorite_list_imported_default_name">Playlist importada</string>
-<string name="notify_playlist_imported">\"%1$s\" importada (%2$d estações)</string>
+<string name="action_shuffle_play">Reproduzir estação aleatória</string>
+<string name="radio_browser_unreachable">radio-browser.info está atualmente inacessível</string>
+<string name="settings_show_scroll_buttons">Botões de navegação de rolagem</string>
+<string name="settings_show_scroll_buttons_desc">Mostrar botões de rolagem rápida para cima e para baixo na barra de navegação inferior direita</string>
+<string name="settings_show_shuffle_button">Botão aleatório</string>
+<string name="settings_show_shuffle_button_desc">Mostrar botão de reprodução aleatória de estações na barra de navegação inferior direita</string>
 
 [values-rm]
-<string name="accessibility_playlist_export">Exportar %1$s</string>
-<string name="action_replace">Substituir</string>
-<string name="favorite_list_export">Exportar la playlist</string>
-<string name="favorite_list_import">Importar la playlist</string>
-<string name="favorite_list_import_copy">Importar sco copia</string>
-<string name="favorite_list_import_exists_message">La playlist «%1$s» exista gia. Vulais Vus substituir ella u importar sco copia nova?</string>
-<string name="favorite_list_import_exists_title">La playlist exista gia</string>
-<string name="favorite_list_import_target_message">Chattà %1$d emetturs. Importar en Tut ils favurits u sco nova playlist?</string>
-<string name="favorite_list_imported_default_name">Playlist importada</string>
-<string name="notify_playlist_imported">«%1$s» importada (%2$d emetturs)</string>
+<string name="action_shuffle_play">Far ir in emettur casual</string>
+<string name="radio_browser_unreachable">radio-browser.info n\'è actualmain betg cuntanschibel</string>
+<string name="settings_show_scroll_buttons">Buttuns da navigaziun per scrollar</string>
+<string name="settings_show_scroll_buttons_desc">Mussar buttuns per scrollar svelt ensi ed engiu en laTravaglia da navigaziun sutvart a dretga</string>
+<string name="settings_show_shuffle_button">Buttuna casuala</string>
+<string name="settings_show_shuffle_button_desc">Mussar il buttun per far ir in emettur casual en la travaglia da navigaziun sutvart a dretga</string>
 
 [values-ro]
-<string name="accessibility_playlist_export">Exportă %1$s</string>
-<string name="action_replace">Înlocuiește</string>
-<string name="favorite_list_export">Exportă playlistul</string>
-<string name="favorite_list_import">Importă playlistul</string>
-<string name="favorite_list_import_copy">Importă ca o copie</string>
-<string name="favorite_list_import_exists_message">Playlistul \"%1$s\" există deja. Vrei să îl înlocuiești sau să îl imporți ca pe o copie nouă?</string>
-<string name="favorite_list_import_exists_title">Playlistul există deja</string>
-<string name="favorite_list_import_target_message">S-au găsit %1$d posturi. Importi în Toate favoritele sau ca un playlist nou?</string>
-<string name="favorite_list_imported_default_name">Playlist importat</string>
-<string name="notify_playlist_imported">S-a importat \"%1$s\" (%2$d posturi)</string>
+<string name="action_shuffle_play">Redă un post aleatoriu</string>
+<string name="radio_browser_unreachable">radio-browser.info este indisponibil momentan</string>
+<string name="settings_show_scroll_buttons">Butoane de navigare prin derulare</string>
+<string name="settings_show_scroll_buttons_desc">Afișează butoane pentru derulare rapidă în sus și în jos în bara de navigare din dreapta jos</string>
+<string name="settings_show_shuffle_button">Buton de amestecare</string>
+<string name="settings_show_shuffle_button_desc">Afișează butonul de redare aleatorie a posturilor în bara de navigare din dreapta jos</string>
 
 [values-ru]
-<string name="accessibility_playlist_export">Экспортировать %1$s</string>
-<string name="action_replace">Заменить</string>
-<string name="favorite_list_export">Экспортировать плейлист</string>
-<string name="favorite_list_import">Импортировать плейлист</string>
-<string name="favorite_list_import_copy">Импортировать как копию</string>
-<string name="favorite_list_import_exists_message">Плейлист «%1$s» уже существует. Заменить его или импортировать как новую копию?</string>
-<string name="favorite_list_import_exists_title">Плейлист уже существует</string>
-<string name="favorite_list_import_target_message">Найдено станций: %1$d. Импортировать во Все избранное или как новый плейлист?</string>
-<string name="favorite_list_imported_default_name">Импортированный плейлист</string>
-<string name="notify_playlist_imported">Импортирован «%1$s» (станций: %2$d)</string>
+<string name="action_shuffle_play">Включить случайную станцию</string>
+<string name="radio_browser_unreachable">radio-browser.info сейчас недоступен</string>
+<string name="settings_show_scroll_buttons">Кнопки навигации прокрутки</string>
+<string name="settings_show_scroll_buttons_desc">Показывать кнопки быстрой прокрутки вверх и вниз на панели навигации внизу справа</string>
+<string name="settings_show_shuffle_button">Кнопка случайного выбора</string>
+<string name="settings_show_shuffle_button_desc">Показывать кнопку воспроизведения случайной станции на панели навигации внизу справа</string>
 
 [values-si]
-<string name="accessibility_playlist_export">%1$s අපනයනය කරන්න</string>
-<string name="action_replace">ප්‍රතිස්ථාපනය කරන්න</string>
-<string name="favorite_list_export">ධාවන ලැයිස්තුව අපනයනය කරන්න</string>
-<string name="favorite_list_import">ධාවන ලැයිස්තුව ආයාත කරන්න</string>
-<string name="favorite_list_import_copy">පිටපතක් ලෙස ආයාත කරන්න</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" ධාවන ලැයිස්තුව දැනටමත් පවතී. එය ප්‍රතිස්ථාපනය කිරීමට හෝ නව පිටපතක් ලෙස ආයාත කිරීමට අවශ්‍යද?</string>
-<string name="favorite_list_import_exists_title">ධාවන ලැයිස්තුව දැනටමත් පවතී</string>
-<string name="favorite_list_import_target_message">නාලිකා %1$d ක් හමු විය. සියලුම ප්‍රියතමයන් වෙත හෝ නව ධාවන ලැයිස්තුවක් ලෙස ආයාත කරන්නද?</string>
-<string name="favorite_list_imported_default_name">ආයාත කළ ධාවන ලැයිස්තුව</string>
-<string name="notify_playlist_imported">\"%1$s\" ආයාත කෙරිණි (නාලිකා %2$d)</string>
+<string name="action_shuffle_play">අහඹු නාලිකාවක් වාදනය කරන්න</string>
+<string name="radio_browser_unreachable">radio-browser.info දැනට සම්බන්ධ කළ නොහැක</string>
+<string name="settings_show_scroll_buttons">අනුචලන සංචාලන බොත්තම්</string>
+<string name="settings_show_scroll_buttons_desc">පහළ දකුණු සංචාලන තීරුවේ ඉක්මනින් ඉහළට සහ පහළට අනුචලන බොත්තම් පෙන්වන්න</string>
+<string name="settings_show_shuffle_button">කලවම් බොත්තම</string>
+<string name="settings_show_shuffle_button_desc">පහළ දකුණු සංචාලන තීරුවේ අහඹු නාලිකා වාදන බොත්තම පෙන්වන්න</string>
 
 [values-sk]
-<string name="accessibility_playlist_export">Exportovať %1$s</string>
-<string name="action_replace">Nahradiť</string>
-<string name="favorite_list_export">Exportovať zoznam skladieb</string>
-<string name="favorite_list_import">Importovať zoznam skladieb</string>
-<string name="favorite_list_import_copy">Importovať ako kópiu</string>
-<string name="favorite_list_import_exists_message">Zoznam skladieb \"%1$s\" už existuje. Chcete ho nahradiť alebo importovať ako novú kópiu?</string>
-<string name="favorite_list_import_exists_title">Zoznam skladieb už existuje</string>
-<string name="favorite_list_import_target_message">Nájdených staníc: %1$d. Importovať do Všetkých obľúbených alebo ako nový zoznam skladieb?</string>
-<string name="favorite_list_imported_default_name">Importovaný zoznam skladieb</string>
-<string name="notify_playlist_imported">Importované \"%1$s\" (staníc: %2$d)</string>
+<string name="action_shuffle_play">Prehrať náhodnú stanicu</string>
+<string name="radio_browser_unreachable">radio-browser.info je momentálne nedostupný</string>
+<string name="settings_show_scroll_buttons">Navigačné tlačidlá posúvania</string>
+<string name="settings_show_scroll_buttons_desc">Zobraziť tlačidlá rýchleho posunu nahor a nadol v pravom dolnom navigačnom paneli</string>
+<string name="settings_show_shuffle_button">Tlačidlo náhodného prehrávania</string>
+<string name="settings_show_shuffle_button_desc">Zobraziť tlačidlo prehrávania náhodnej stanice v pravom dolnom navigačnom paneli</string>
 
 [values-sl]
-<string name="accessibility_playlist_export">Izvozi %1$s</string>
-<string name="action_replace">Zamenjaj</string>
-<string name="favorite_list_export">Izvozi seznam predvajanja</string>
-<string name="favorite_list_import">Uvozi seznam predvajanja</string>
-<string name="favorite_list_import_copy">Uvozi kot kopijo</string>
-<string name="favorite_list_import_exists_message">Seznam predvajanja \"%1$s\" že obstaja. Ga želite zamenjati ali uvoziti kot novo kopijo?</string>
-<string name="favorite_list_import_exists_title">Seznam predvajanja že obstaja</string>
-<string name="favorite_list_import_target_message">Najdenih postaj: %1$d. Uvoziti v Vse priljubljene ali kot nov seznam predvajanja?</string>
-<string name="favorite_list_imported_default_name">Uvožen seznam predvajanja</string>
-<string name="notify_playlist_imported">Uvoženo \"%1$s\" (postaj: %2$d)</string>
+<string name="action_shuffle_play">Predvajaj naključno postajo</string>
+<string name="radio_browser_unreachable">radio-browser.info trenutno ni dosegljiv</string>
+<string name="settings_show_scroll_buttons">Navigacijski gumbi za drsenje</string>
+<string name="settings_show_scroll_buttons_desc">Prikaži gumba za hitro pomikanje gor in dol v spodnji desni vrstici za krmarjenje</string>
+<string name="settings_show_shuffle_button">Gumb za naključno</string>
+<string name="settings_show_shuffle_button_desc">Prikaži gumb za predvajanje naključne postaje v spodnji desni vrstici za krmarjenje</string>
 
 [values-sq]
-<string name="accessibility_playlist_export">Eksporto %1$s</string>
-<string name="action_replace">Zëvendëso</string>
-<string name="favorite_list_export">Eksporto listën e luajtjes</string>
-<string name="favorite_list_import">Importo listën e luajtjes</string>
-<string name="favorite_list_import_copy">Importo si kopje</string>
-<string name="favorite_list_import_exists_message">Lista e luajtjes \"%1$s\" ekziston tashmë. Dëshiron ta zëvendësosh apo ta importosh si kopje të re?</string>
-<string name="favorite_list_import_exists_title">Lista e luajtjes ekziston tashmë</string>
-<string name="favorite_list_import_target_message">U gjetën %1$d stacione. Të importohen te Të gjitha të preferuarat apo si listë e re luajtjeje?</string>
-<string name="favorite_list_imported_default_name">Listë e importuar luajtjeje</string>
-<string name="notify_playlist_imported">U importua \"%1$s\" (%2$d stacione)</string>
+<string name="action_shuffle_play">Luaj stacion të rastësishëm</string>
+<string name="radio_browser_unreachable">radio-browser.info nuk mund të arrihet për momentin</string>
+<string name="settings_show_scroll_buttons">Butona navigimi për lëvizje</string>
+<string name="settings_show_scroll_buttons_desc">Shfaq butonat për lëvizje të shpejtë lart e poshtë në shiritin e navigimit poshtë djathtas</string>
+<string name="settings_show_shuffle_button">Butoni i rastësishëm</string>
+<string name="settings_show_shuffle_button_desc">Shfaq butonin për riprodhim të stacionit të rastësishëm në shiritin e navigimit poshtë djathtas</string>
 
 [values-sr]
-<string name="accessibility_playlist_export">Извези %1$s</string>
-<string name="action_replace">Замени</string>
-<string name="favorite_list_export">Извези плејлисту</string>
-<string name="favorite_list_import">Увези плејлисту</string>
-<string name="favorite_list_import_copy">Увези као копију</string>
-<string name="favorite_list_import_exists_message">Плејлиста „%1$s“ већ постоји. Желите ли да је замените или увезете као нову копију?</string>
-<string name="favorite_list_import_exists_title">Плејлиста већ постоји</string>
-<string name="favorite_list_import_target_message">Пронађено станица: %1$d. Увести у Све омиљене или као нову плејлисту?</string>
-<string name="favorite_list_imported_default_name">Увезена плејлиста</string>
-<string name="notify_playlist_imported">Увезено „%1$s“ (станица: %2$d)</string>
+<string name="action_shuffle_play">Пусти насумичну станицу</string>
+<string name="radio_browser_unreachable">radio-browser.info тренутно није доступан</string>
+<string name="settings_show_scroll_buttons">Дугмад за навигацију померањем</string>
+<string name="settings_show_scroll_buttons_desc">Прикажи дугмад за брзо померање на врх и дно у доњој десној траци за навигацију</string>
+<string name="settings_show_shuffle_button">Дугме за насумично</string>
+<string name="settings_show_shuffle_button_desc">Прикажи дугме за репродукцију насумичне станице у доњој десној траци за навигацију</string>
 
 [values-sv]
-<string name="accessibility_playlist_export">Exportera %1$s</string>
-<string name="action_replace">Ersätt</string>
-<string name="favorite_list_export">Exportera spellista</string>
-<string name="favorite_list_import">Importera spellista</string>
-<string name="favorite_list_import_copy">Importera som kopia</string>
-<string name="favorite_list_import_exists_message">Spellistan \"%1$s\" finns redan. Vill du ersätta den eller importera den som en ny kopia?</string>
-<string name="favorite_list_import_exists_title">Spellistan finns redan</string>
-<string name="favorite_list_import_target_message">Hittade %1$d stationer. Importera till Alla favoriter eller som en ny spellista?</string>
-<string name="favorite_list_imported_default_name">Importerad spellista</string>
-<string name="notify_playlist_imported">Importerade \"%1$s\" (%2$d stationer)</string>
+<string name="action_shuffle_play">Spela slumpmässig station</string>
+<string name="radio_browser_unreachable">radio-browser.info går inte att nå för närvarande</string>
+<string name="settings_show_scroll_buttons">Rullningsnavigeringsknappar</string>
+<string name="settings_show_scroll_buttons_desc">Visa knappar för snabb rullning upp och ned i det nedre högra navigeringsfältet</string>
+<string name="settings_show_shuffle_button">Shuffle-knapp</string>
+<string name="settings_show_shuffle_button_desc">Visa knapp för slumpmässig stationsuppspelning i det nedre högra navigeringsfältet</string>
 
 [values-sw]
-<string name="accessibility_playlist_export">Hamisha %1$s</string>
-<string name="action_replace">Badilisha</string>
-<string name="favorite_list_export">Hamisha orodha ya kucheza</string>
-<string name="favorite_list_import">Ingiza orodha ya kucheza</string>
-<string name="favorite_list_import_copy">Ingiza kama nakala</string>
-<string name="favorite_list_import_exists_message">Orodha ya kucheza \"%1$s\" tayari ipo. Je, ungependa kuibadilisha au kuiingiza kama nakala mpya?</string>
-<string name="favorite_list_import_exists_title">Orodha ya kucheza tayari ipo</string>
-<string name="favorite_list_import_target_message">Vituo %1$d vimepatikana. Ingiza kwenye Vipendwa Vyote au kama orodha mpya ya kucheza?</string>
-<string name="favorite_list_imported_default_name">Orodha ya kucheza iliyoingizwa</string>
-<string name="notify_playlist_imported">\"%1$s\" imeingizwa (vituo %2$d)</string>
+<string name="action_shuffle_play">Cheza kituo nasibu</string>
+<string name="radio_browser_unreachable">radio-browser.info haipatikani kwa sasa</string>
+<string name="settings_show_scroll_buttons">Vitufe vya kusogeza vya urambazaji</string>
+<string name="settings_show_scroll_buttons_desc">Onyesha vitufe vya kusogeza haraka juu na chini katika upau wa urambazaji wa chini kulia</string>
+<string name="settings_show_shuffle_button">Kitufe cha kuchanganya</string>
+<string name="settings_show_shuffle_button_desc">Onyesha kitufe cha kucheza kituo nasibu katika upau wa urambazaji wa chini kulia</string>
 
 [values-ta]
-<string name="accessibility_playlist_export">%1$s ஏற்றுமதி செய்</string>
-<string name="action_replace">மாற்று</string>
-<string name="favorite_list_export">பிளேலிஸ்ட்டை ஏற்றுமதி செய்</string>
-<string name="favorite_list_import">பிளேலிஸ்ட்டை இறக்குமதி செய்</string>
-<string name="favorite_list_import_copy">நகலாக இறக்குமதி செய்</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" பிளேலிஸ்ட் ஏற்கனவே உள்ளது. அதை மாற்ற வேண்டுமா அல்லது புதிய நகலாக இறக்குமதி செய்ய வேண்டுமா?</string>
-<string name="favorite_list_import_exists_title">பிளேலிஸ்ட் ஏற்கனவே உள்ளது</string>
-<string name="favorite_list_import_target_message">%1$d நிலையங்கள் கண்டறியப்பட்டன. அனைத்து பிடித்தவைகளிலும் அல்லது புதிய பிளேலிஸ்ட்டாக இறக்குமதி செய்யவா?</string>
-<string name="favorite_list_imported_default_name">இறக்குமதி செய்யப்பட்ட பிளேலிஸ்ட்</string>
-<string name="notify_playlist_imported">\"%1$s\" இறக்குமதி செய்யப்பட்டது (%2$d நிலையங்கள்)</string>
+<string name="action_shuffle_play">சீரற்ற நிலையத்தை இயக்கு</string>
+<string name="radio_browser_unreachable">radio-browser.info தற்போது அணுக முடியவில்லை</string>
+<string name="settings_show_scroll_buttons">உருள் வழிசெலுத்தல் பொத்தான்கள்</string>
+<string name="settings_show_scroll_buttons_desc">கீழ் வலது வழிசெலுத்தல் பட்டியில் வேகமாக மேலே மற்றும் கீழே உருளும் பொத்தான்களைக் காட்டு</string>
+<string name="settings_show_shuffle_button">கலக்கு பொத்தான்</string>
+<string name="settings_show_shuffle_button_desc">கீழ் வலது வழிசெலுத்தல் பட்டியில் சீரற்ற நிலைய இயக்கப் பொத்தானைக் காட்டு</string>
 
 [values-te]
-<string name="accessibility_playlist_export">%1$s ఎగుమతి చేయి</string>
-<string name="action_replace">భర్తీ చేయి</string>
-<string name="favorite_list_export">ప్లేజాబితాను ఎగుమతి చేయి</string>
-<string name="favorite_list_import">ప్లేజాబితాను దిగుమతి చేయి</string>
-<string name="favorite_list_import_copy">కాపీగా దిగుమతి చేయి</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" ప్లేజాబితా ఇప్పటికే ఉంది. దాన్ని భర్తీ చేయాలా లేదా కొత్త కాపీగా దిగుమతి చేయాలా?</string>
-<string name="favorite_list_import_exists_title">ప్లేజాబితా ఇప్పటికే ఉంది</string>
-<string name="favorite_list_import_target_message">%1$d స్టేషన్‌లు కనుగొనబడ్డాయి. అన్ని ఇష్టమైన వాటికి లేదా కొత్త ప్లేజాబితాగా దిగుమతి చేయాలా?</string>
-<string name="favorite_list_imported_default_name">దిగుమతి చేసిన ప్లేజాబితా</string>
-<string name="notify_playlist_imported">\"%1$s\" దిగుమతి చేయబడింది (%2$d స్టేషన్‌లు)</string>
+<string name="action_shuffle_play">యాదృచ్ఛిక స్టేషన్ ప్లే చేయి</string>
+<string name="radio_browser_unreachable">radio-browser.info ప్రస్తుతం చేరుకోలేని స్థితిలో ఉంది</string>
+<string name="settings_show_scroll_buttons">స్క్రోల్ నావిగేషన్ బటన్‌లు</string>
+<string name="settings_show_scroll_buttons_desc">దిగువ కుడి నావిగేషన్ బార్‌లో త్వరగా పైకి మరియు క్రిందికి స్క్రోల్ చేసే బటన్‌లను చూపు</string>
+<string name="settings_show_shuffle_button">షఫుల్ బటన్</string>
+<string name="settings_show_shuffle_button_desc">దిగువ కుడి నావిగేషన్ బార్‌లో యాదృచ్ఛిక స్టేషన్ ప్లేబ్యాక్ బటన్‌ను చూపు</string>
 
 [values-th]
-<string name="accessibility_playlist_export">ส่งออก %1$s</string>
-<string name="action_replace">แทนที่</string>
-<string name="favorite_list_export">ส่งออกเพลย์ลิสต์</string>
-<string name="favorite_list_import">นำเข้าเพลย์ลิสต์</string>
-<string name="favorite_list_import_copy">นำเข้าเป็นสำเนา</string>
-<string name="favorite_list_import_exists_message">มีเพลย์ลิสต์ \"%1$s\" อยู่แล้ว คุณต้องการแทนที่หรือนำเข้าเป็นสำเนาใหม่?</string>
-<string name="favorite_list_import_exists_title">มีเพลย์ลิสต์อยู่แล้ว</string>
-<string name="favorite_list_import_target_message">พบ %1$d สถานี นำเข้าสู่รายการโปรดทั้งหมดหรือเป็นเพลย์ลิสต์ใหม่?</string>
-<string name="favorite_list_imported_default_name">เพลย์ลิสต์ที่นำเข้า</string>
-<string name="notify_playlist_imported">นำเข้า \"%1$s\" แล้ว (%2$d สถานี)</string>
+<string name="action_shuffle_play">เล่นสถานีแบบสุ่ม</string>
+<string name="radio_browser_unreachable">ขณะนี้ไม่สามารถติดต่อ radio-browser.info ได้</string>
+<string name="settings_show_scroll_buttons">ปุ่มนำทางแบบเลื่อน</string>
+<string name="settings_show_scroll_buttons_desc">แสดงปุ่มเลื่อนขึ้นและเลื่อนลงอย่างรวดเร็วในแถบนำทางด้านล่างขวา</string>
+<string name="settings_show_shuffle_button">ปุ่มสุ่ม</string>
+<string name="settings_show_shuffle_button_desc">แสดงปุ่มเล่นสถานีแบบสุ่มในแถบนำทางด้านล่างขวา</string>
 
 [values-tr]
-<string name="accessibility_playlist_export">%1$s dışa aktar</string>
-<string name="action_replace">Değiştir</string>
-<string name="favorite_list_export">Oynatma listesini dışa aktar</string>
-<string name="favorite_list_import">Oynatma listesini içe aktar</string>
-<string name="favorite_list_import_copy">Kopya olarak içe aktar</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" oynatma listesi zaten var. Değiştirmek mi yoksa yeni bir kopya olarak içe aktarmak mı istiyorsunuz?</string>
-<string name="favorite_list_import_exists_title">Oynatma listesi zaten var</string>
-<string name="favorite_list_import_target_message">%1$d istasyon bulundu. Tüm favorilere mi yoksa yeni bir oynatma listesi olarak mı aktarılsın?</string>
-<string name="favorite_list_imported_default_name">İçe aktarılan oynatma listesi</string>
-<string name="notify_playlist_imported">\"%1$s\" içe aktarıldı (%2$d istasyon)</string>
+<string name="action_shuffle_play">Rastgele istasyon çal</string>
+<string name="radio_browser_unreachable">radio-browser.info şu anda erişilebilir değil</string>
+<string name="settings_show_scroll_buttons">Kaydırma gezinme düğmeleri</string>
+<string name="settings_show_scroll_buttons_desc">Sağ alt gezinme çubuğunda hızlı yukarı ve aşağı kaydırma düğmelerini göster</string>
+<string name="settings_show_shuffle_button">Karıştır düğmesi</string>
+<string name="settings_show_shuffle_button_desc">Sağ alt gezinme çubuğunda rastgele istasyon çalma düğmesini göster</string>
 
 [values-uk]
-<string name="accessibility_playlist_export">Експортувати %1$s</string>
-<string name="action_replace">Замінити</string>
-<string name="favorite_list_export">Експортувати плейлист</string>
-<string name="favorite_list_import">Імпортувати плейлист</string>
-<string name="favorite_list_import_copy">Імпортувати як копію</string>
-<string name="favorite_list_import_exists_message">Плейлист «%1$s» уже існує. Замінити його чи імпортувати як нову копію?</string>
-<string name="favorite_list_import_exists_title">Плейлист уже існує</string>
-<string name="favorite_list_import_target_message">Знайдено станцій: %1$d. Імпортувати у Всі вибрані чи як новий плейлист?</string>
-<string name="favorite_list_imported_default_name">Імпортований плейлист</string>
-<string name="notify_playlist_imported">Імпортовано «%1$s» (станцій: %2$d)</string>
+<string name="action_shuffle_play">Увімкнути випадкову станцію</string>
+<string name="radio_browser_unreachable">radio-browser.info наразі недоступний</string>
+<string name="settings_show_scroll_buttons">Кнопки навігації прокручування</string>
+<string name="settings_show_scroll_buttons_desc">Показувати кнопки швидкого прокручування вгору та вниз на панелі навігації внизу праворуч</string>
+<string name="settings_show_shuffle_button">Кнопка випадкового вибору</string>
+<string name="settings_show_shuffle_button_desc">Показувати кнопку відтворення випадкової станції на панелі навігації внизу праворуч</string>
 
 [values-ur]
-<string name="accessibility_playlist_export">%1$s برآمد کریں</string>
-<string name="action_replace">تبدیل کریں</string>
-<string name="favorite_list_export">پلے لسٹ برآمد کریں</string>
-<string name="favorite_list_import">پلے لسٹ درآمد کریں</string>
-<string name="favorite_list_import_copy">کاپی کے طور پر درآمد کریں</string>
-<string name="favorite_list_import_exists_message">پلے لسٹ \"%1$s\" پہلے سے موجود ہے۔ کیا آپ اسے تبدیل کرنا چاہتے ہیں یا نئی کاپی کے طور پر درآمد کرنا چاہتے ہیں؟</string>
-<string name="favorite_list_import_exists_title">پلے لسٹ پہلے سے موجود ہے</string>
-<string name="favorite_list_import_target_message">%1$d اسٹیشن ملے۔ تمام پسندیدہ میں یا نئی پلے لسٹ کے طور پر درآمد کریں؟</string>
-<string name="favorite_list_imported_default_name">درآمد شدہ پلے لسٹ</string>
-<string name="notify_playlist_imported">\"%1$s\" درآمد ہو گئی (%2$d اسٹیشن)</string>
+<string name="action_shuffle_play">بے ترتیب اسٹیشن چلائیں</string>
+<string name="radio_browser_unreachable">radio-browser.info فی الحال قابل رسائی نہیں ہے</string>
+<string name="settings_show_scroll_buttons">اسکرول نیویگیشن بٹن</string>
+<string name="settings_show_scroll_buttons_desc">نیچے دائیں نیویگیشن بار میں تیزی سے اوپر اور نیچے اسکرول کرنے کے بٹن دکھائیں</string>
+<string name="settings_show_shuffle_button">شفل بٹن</string>
+<string name="settings_show_shuffle_button_desc">نیچے دائیں نیویگیشن بار میں بے ترتیب اسٹیشن چلانے کا بٹن دکھائیں</string>
 
 [values-uz]
-<string name="accessibility_playlist_export">%1$s eksport qilish</string>
-<string name="action_replace">Almashtirish</string>
-<string name="favorite_list_export">Pleylistni eksport qilish</string>
-<string name="favorite_list_import">Pleylistni import qilish</string>
-<string name="favorite_list_import_copy">Nusxa sifatida import qilish</string>
-<string name="favorite_list_import_exists_message">\"%1$s\" pleylist allaqachon mavjud. Uni almashtirmoqchimisiz yoki yangi nusxa sifatida import qilmoqchimisiz?</string>
-<string name="favorite_list_import_exists_title">Pleylist allaqachon mavjud</string>
-<string name="favorite_list_import_target_message">%1$d ta stansiya topildi. Barcha sevimlilarga yoki yangi pleylist sifatida import qilinsinmi?</string>
-<string name="favorite_list_imported_default_name">Import qilingan pleylist</string>
-<string name="notify_playlist_imported">\"%1$s\" import qilindi (%2$d ta stansiya)</string>
+<string name="action_shuffle_play">Tasodifiy stansiyani ijro etish</string>
+<string name="radio_browser_unreachable">radio-browser.info hozircha mavjud emas</string>
+<string name="settings_show_scroll_buttons">Aylantirish navigatsiya tugmalari</string>
+<string name="settings_show_scroll_buttons_desc">Pastki o‘ng navigatsiya panelida tez yuqoriga va pastga aylantirish tugmalarini ko‘rsatish</string>
+<string name="settings_show_shuffle_button">Aralashtirish tugmasi</string>
+<string name="settings_show_shuffle_button_desc">Pastki o‘ng navigatsiya panelida tasodifiy stansiyani ijro etish tugmasini ko‘rsatish</string>
 
 [values-vi]
-<string name="accessibility_playlist_export">Xuất %1$s</string>
-<string name="action_replace">Thay thế</string>
-<string name="favorite_list_export">Xuất danh sách phát</string>
-<string name="favorite_list_import">Nhập danh sách phát</string>
-<string name="favorite_list_import_copy">Nhập dưới dạng bản sao</string>
-<string name="favorite_list_import_exists_message">Danh sách phát \"%1$s\" đã tồn tại. Bạn muốn thay thế hay nhập dưới dạng bản sao mới?</string>
-<string name="favorite_list_import_exists_title">Danh sách phát đã tồn tại</string>
-<string name="favorite_list_import_target_message">Đã tìm thấy %1$d đài. Nhập vào Tất cả mục yêu thích hay dưới dạng danh sách phát mới?</string>
-<string name="favorite_list_imported_default_name">Danh sách phát đã nhập</string>
-<string name="notify_playlist_imported">Đã nhập \"%1$s\" (%2$d đài)</string>
+<string name="action_shuffle_play">Phát đài ngẫu nhiên</string>
+<string name="radio_browser_unreachable">Hiện không thể kết nối tới radio-browser.info</string>
+<string name="settings_show_scroll_buttons">Nút điều hướng cuộn</string>
+<string name="settings_show_scroll_buttons_desc">Hiển thị nút cuộn nhanh lên trên và xuống dưới ở thanh điều hướng dưới cùng bên phải</string>
+<string name="settings_show_shuffle_button">Nút phát ngẫu nhiên</string>
+<string name="settings_show_shuffle_button_desc">Hiển thị nút phát đài ngẫu nhiên ở thanh điều hướng dưới cùng bên phải</string>
 
 [values-xh]
-<string name="accessibility_playlist_export">Thumela ngaphandle i-%1$s</string>
-<string name="action_replace">Faka endaweni</string>
-<string name="favorite_list_export">Thumela ngaphandle uluhlu lokudlala</string>
-<string name="favorite_list_import">Thatha ngaphandle uluhlu lokudlala</string>
-<string name="favorite_list_import_copy">Thatha ngaphandle njengekopi</string>
-<string name="favorite_list_import_exists_message">Uluhlu lokudlalayo \"%1$s\" sele lukhona. Ngaba uyafuna ukulufaka endaweni okanye uluthathe ngaphandle njengekopi entsha?</string>
-<string name="favorite_list_import_exists_title">Uluhlu lokudlalayo sele lukhona</string>
-<string name="favorite_list_import_target_message">Kufunyenwe izitishi ezi-%1$d. Thatha ngaphandle kuzo Zonke izintandokazi okanye njengoluhlu olutsha lokudlala?</string>
-<string name="favorite_list_imported_default_name">Uluhlu lokudlalayo oluthathwe ngaphandle</string>
-<string name="notify_playlist_imported">Kuthathwe ngaphandle \"%1$s\" (izitishi ezi-%2$d)</string>
+<string name="action_shuffle_play">Dlala isitishi esingahleliwe</string>
+<string name="radio_browser_unreachable">I-radio-browser.info ayifikeleleki okwangoku</string>
+<string name="settings_show_scroll_buttons">Amaqhosha okukhangela okuskrola</string>
+<string name="settings_show_scroll_buttons_desc">Bonisa amaqhosha okuskrola ngokukhawuleza phezulu naphantsi kwibar yokukhangela esezantsi ekunene</string>
+<string name="settings_show_shuffle_button">Iqhosha lokushova</string>
+<string name="settings_show_shuffle_button_desc">Bonisa iqhosha lokudlala isitishi esingahleliwe kwibar yokukhangela esezantsi ekunene</string>
 
 [values-yi]
-<string name="accessibility_playlist_export">עקספּאָרטירן %1$s</string>
-<string name="action_replace">פֿאַרבײַטן</string>
-<string name="favorite_list_export">עקספּאָרטירן פּלייליסט</string>
-<string name="favorite_list_import">אימפּאָרטירן פּלייליסט</string>
-<string name="favorite_list_import_copy">אימפּאָרטירן ווי אַ קאָפּיע</string>
-<string name="favorite_list_import_exists_message">די פּלייליסט \"%1$s\" עקסיסטירט שוין. צי ווילט איר זי פֿאַרבײַטן אָדער אימפּאָרטירן ווי אַ נײַע קאָפּיע?</string>
-<string name="favorite_list_import_exists_title">פּלייליסט עקסיסטירט שוין</string>
-<string name="favorite_list_import_target_message">%1$d סטאַנציעס געפֿונען. אימפּאָרטירן אין אַלע פֿאַוואָריטן אָדער ווי אַ נײַע פּלייליסט?</string>
-<string name="favorite_list_imported_default_name">אימפּאָרטירטע פּלייליסט</string>
-<string name="notify_playlist_imported">\"%1$s\" אימפּאָרטירט (%2$d סטאַנציעס)</string>
+<string name="action_shuffle_play">שפּילן צופֿעליקע סטאַנציע</string>
+<string name="radio_browser_unreachable">radio-browser.info איז איצט נישט דערגרייכלעך</string>
+<string name="settings_show_scroll_buttons">מעגילע נאַוויגאַציע קנעפּלעך</string>
+<string name="settings_show_scroll_buttons_desc">ווײַזן קנעפּלעך פֿאַר שנעל סקראָלן אַרויף און אַראָפּ אין דער רעכטער אונטערשטער נאַוויגאַציע באַר</string>
+<string name="settings_show_shuffle_button">מיש-קנעפּל</string>
+<string name="settings_show_shuffle_button_desc">ווײַזן קנעפּל פֿאַר שפּילן אַ צופֿעליקע סטאַנציע אין דער רעכטער אונטערשטער נאַוויגאַציע באַר</string>
 
 [values-yo]
-<string name="accessibility_playlist_export">Ṣe àgbéjáde %1$s</string>
-<string name="action_replace">Rọ́pò</string>
-<string name="favorite_list_export">Ṣe àgbéjáde àkójọ orin</string>
-<string name="favorite_list_import">Gbé àkójọ orin wọlé</string>
-<string name="favorite_list_import_copy">Gbé wọlé gẹ́gẹ́ bí ẹ̀dà</string>
-<string name="favorite_list_import_exists_message">Àkójọ orin \"%1$s\" wà tẹ́lẹ̀. Ṣé o fẹ́ rọ́pò rẹ̀ tàbí gbé e wọlé gẹ́gẹ́ bí ẹ̀dà tuntun?</string>
-<string name="favorite_list_import_exists_title">Àkójọ orin wà tẹ́lẹ̀</string>
-<string name="favorite_list_import_target_message">A rí àwọn ibùdó %1$d. Gbé wọlé sínú Gbogbo àwọn àyànfẹ́ tàbí gẹ́gẹ́ bí àkójọ orin tuntun?</string>
-<string name="favorite_list_imported_default_name">Àkójọ orin tí a gbé wọlé</string>
-<string name="notify_playlist_imported">A gbé \"%1$s\" wọlé (àwọn ibùdó %2$d)</string>
+<string name="action_shuffle_play">Mu ibudo àròpọ̀ ṣiṣẹ́</string>
+<string name="radio_browser_unreachable">A kò le de radio-browser.info lọ́wọ́lọ́wọ́</string>
+<string name="settings_show_scroll_buttons">Àwọn bọtịnụ ìlọ kiri ìyí lọ</string>
+<string name="settings_show_scroll_buttons_desc">Fi àwọn bọtịnụ ìyí lọ kíákíá sí òkè àti sí ìsàlẹ̀ hàn ní pẹpẹ ìlọ kiri ìsàlẹ̀ ọ̀tún</string>
+<string name="settings_show_shuffle_button">Bọtịnụ àròpọ̀</string>
+<string name="settings_show_shuffle_button_desc">Fi bọtịnụ ṣíṣe ibudo àròpọ̀ hàn ní pẹpẹ ìlọ kiri ìsàlẹ̀ ọ̀tún</string>
 
 [values-zh-rCN]
-<string name="accessibility_playlist_export">导出 %1$s</string>
-<string name="action_replace">替换</string>
-<string name="favorite_list_export">导出播放列表</string>
-<string name="favorite_list_import">导入播放列表</string>
-<string name="favorite_list_import_copy">作为副本导入</string>
-<string name="favorite_list_import_exists_message">播放列表“%1$s”已存在。要替换它还是作为新副本导入？</string>
-<string name="favorite_list_import_exists_title">播放列表已存在</string>
-<string name="favorite_list_import_target_message">找到 %1$d 个电台。导入到全部收藏还是作为新播放列表？</string>
-<string name="favorite_list_imported_default_name">已导入的播放列表</string>
-<string name="notify_playlist_imported">已导入“%1$s”（%2$d 个电台）</string>
+<string name="action_shuffle_play">播放随机电台</string>
+<string name="radio_browser_unreachable">目前无法访问 radio-browser.info</string>
+<string name="settings_show_scroll_buttons">滚动导航按钮</string>
+<string name="settings_show_scroll_buttons_desc">在右下角导航栏中显示快速向上和向下滚动按钮</string>
+<string name="settings_show_shuffle_button">随机播放按钮</string>
+<string name="settings_show_shuffle_button_desc">在右下角导航栏中显示随机电台播放按钮</string>
 
 [values-zh-rHK]
-<string name="accessibility_playlist_export">匯出 %1$s</string>
-<string name="action_replace">取代</string>
-<string name="favorite_list_export">匯出播放清單</string>
-<string name="favorite_list_import">匯入播放清單</string>
-<string name="favorite_list_import_copy">作為複本匯入</string>
-<string name="favorite_list_import_exists_message">播放清單「%1$s」已存在。要取代它還是作為新複本匯入？</string>
-<string name="favorite_list_import_exists_title">播放清單已存在</string>
-<string name="favorite_list_import_target_message">找到 %1$d 個電台。匯入至全部最愛還是作為新播放清單？</string>
-<string name="favorite_list_imported_default_name">已匯入的播放清單</string>
-<string name="notify_playlist_imported">已匯入「%1$s」（%2$d 個電台）</string>
+<string name="action_shuffle_play">播放隨機電台</string>
+<string name="radio_browser_unreachable">目前無法連線至 radio-browser.info</string>
+<string name="settings_show_scroll_buttons">捲動導覽按鈕</string>
+<string name="settings_show_scroll_buttons_desc">在右下角導覽列中顯示快速向上和向下捲動按鈕</string>
+<string name="settings_show_shuffle_button">隨機播放按鈕</string>
+<string name="settings_show_shuffle_button_desc">在右下角導覽列中顯示隨機電台播放按鈕</string>
 
 [values-zh-rTW]
-<string name="accessibility_playlist_export">匯出 %1$s</string>
-<string name="action_replace">取代</string>
-<string name="favorite_list_export">匯出播放清單</string>
-<string name="favorite_list_import">匯入播放清單</string>
-<string name="favorite_list_import_copy">作為複本匯入</string>
-<string name="favorite_list_import_exists_message">播放清單「%1$s」已存在。要取代它還是作為新複本匯入？</string>
-<string name="favorite_list_import_exists_title">播放清單已存在</string>
-<string name="favorite_list_import_target_message">找到 %1$d 個電台。匯入至全部最愛還是作為新播放清單？</string>
-<string name="favorite_list_imported_default_name">已匯入的播放清單</string>
-<string name="notify_playlist_imported">已匯入「%1$s」（%2$d 個電台）</string>
+<string name="action_shuffle_play">播放隨機電台</string>
+<string name="radio_browser_unreachable">目前無法連線至 radio-browser.info</string>
+<string name="settings_show_scroll_buttons">捲動導覽按鈕</string>
+<string name="settings_show_scroll_buttons_desc">在右下角導覽列中顯示快速向上和向下捲動按鈕</string>
+<string name="settings_show_shuffle_button">隨機播放按鈕</string>
+<string name="settings_show_shuffle_button_desc">在右下角導覽列中顯示隨機電台播放按鈕</string>
 
 [values-zu]
-<string name="accessibility_playlist_export">Thumela i-%1$s</string>
-<string name="action_replace">Faka esikhundleni</string>
-<string name="favorite_list_export">Thumela uhlu lwadlalwayo</string>
-<string name="favorite_list_import">Ngenisa uhlu lwadlalwayo</string>
-<string name="favorite_list_import_copy">Ngenisa njengekhophi</string>
-<string name="favorite_list_import_exists_message">Uhlu lwadlalwayo \"%1$s\" seluvele lukhona. Ingabe ufuna ukulufaka esikhundleni noma ukulungenisa njengekhophi entsha?</string>
-<string name="favorite_list_import_exists_title">Uhlu lwadlalwayo seluvele lukhona</string>
-<string name="favorite_list_import_target_message">Kutholakale iziteshi ezi-%1$d. Ngenisa Kuzo Zonke izintandokazi noma njengohlu lwadlalwayo olusha?</string>
-<string name="favorite_list_imported_default_name">Uhlu lwadlalwayo olungenisiwe</string>
-<string name="notify_playlist_imported">Kungeniswe \"%1$s\" (iziteshi ezi-%2$d)</string>
+<string name="action_shuffle_play">Dlala isiteshi esingahleliwe</string>
+<string name="radio_browser_unreachable">I-radio-browser.info ayitholakali okwamanje</string>
+<string name="settings_show_scroll_buttons">Izinkinobho zokuzulazula zokuskrola</string>
+<string name="settings_show_scroll_buttons_desc">Bonisa izinkinobho zokuskrola ngokushesha phezulu naphansi kubha yokuzulazula engezansi kwesokudla</string>
+<string name="settings_show_shuffle_button">Inkinobho yokushova</string>
+<string name="settings_show_shuffle_button_desc">Bonisa inkinobho yokudlala isiteshi esingahleliwe kubha yokuzulazula engezansi kwesokudla</string>
 """
 
 root_dir = "C:/Users/bou/StudioProjects/AMARadio/app/src/main/res"

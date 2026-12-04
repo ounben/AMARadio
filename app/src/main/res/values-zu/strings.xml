@@ -515,4 +515,10 @@
     <string name="favorite_list_import_target_message">Kutholakale iziteshi ezi-%1$d. Ngenisa Kuzo Zonke izintandokazi noma njengohlu lwadlalwayo olusha?</string>
     <string name="favorite_list_imported_default_name">Uhlu lwadlalwayo olungenisiwe</string>
     <string name="notify_playlist_imported">Kungeniswe "%1$s" (iziteshi ezi-%2$d)</string>
+    <string name="action_shuffle_play">Dlala isiteshi esingahleliwe</string>
+    <string name="radio_browser_unreachable">I-radio-browser.info ayitholakali okwamanje</string>
+    <string name="settings_show_scroll_buttons">Izinkinobho zokuzulazula zokuskrola</string>
+    <string name="settings_show_scroll_buttons_desc">Bonisa izinkinobho zokuskrola ngokushesha phezulu naphansi kubha yokuzulazula engezansi kwesokudla</string>
+    <string name="settings_show_shuffle_button">Inkinobho yokushova</string>
+    <string name="settings_show_shuffle_button_desc">Bonisa inkinobho yokudlala isiteshi esingahleliwe kubha yokuzulazula engezansi kwesokudla</string>
 </resources>

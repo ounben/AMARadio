@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Atrastas %1$d stacijas. Importēt sadaļā Visa izlase vai kā jaunu atskaņošanas sarakstu?</string>
     <string name="favorite_list_imported_default_name">Importēts atskaņošanas saraksts</string>
     <string name="notify_playlist_imported">Importēts "%1$s" (%2$d stacijas)</string>
+    <string name="action_shuffle_play">Atskaņot nejaušu staciju</string>
+    <string name="radio_browser_unreachable">radio-browser.info pašlaik nav sasniedzams</string>
+    <string name="settings_show_scroll_buttons">Ritināšanas navigācijas pogas</string>
+    <string name="settings_show_scroll_buttons_desc">Rādīt ātrās ritināšanas uz augšu un leju pogas apakšējā labajā navigācijas joslā</string>
+    <string name="settings_show_shuffle_button">Jaukšanas poga</string>
+    <string name="settings_show_shuffle_button_desc">Rādīt nejaušas stacijas atskaņošanas pogu apakšējā labajā navigācijas joslā</string>
 </resources>

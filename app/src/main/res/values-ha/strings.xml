@@ -516,4 +516,10 @@
     <string name="favorite_list_import_target_message">An sami tashoshi %1$d. Shigo da su cikin Duk waɗanda aka fi so ko a matsayin sabon jerin waƙoƙi?</string>
     <string name="favorite_list_imported_default_name">Jerin waƙoƙi da aka shigo da shi</string>
     <string name="notify_playlist_imported">An shigo da "%1$s" (tashoshi %2$d)</string>
+    <string name="action_shuffle_play">Kunna tasha bazuwar</string>
+    <string name="radio_browser_unreachable">Ba a iya samun radio-browser.info a halin yanzu</string>
+    <string name="settings_show_scroll_buttons">Maɓallan kewayawa na gungurawa</string>
+    <string name="settings_show_scroll_buttons_desc">Nuna maɓallan gungurawa da sauri sama da ƙasa a mashin kewayawa na ƙasa dama</string>
+    <string name="settings_show_shuffle_button">Maɓallin shuffle</string>
+    <string name="settings_show_shuffle_button_desc">Nuna maɓallin kunna tasha bazuwar a mashin kewayawa na ƙasa dama</string>
 </resources>

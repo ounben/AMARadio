@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">%1$d ایستگاه پیدا شد. در همه علاقه‌مندی‌ها یا به عنوان لیست پخش جدید درون‌ریزی شود؟</string>
     <string name="favorite_list_imported_default_name">لیست پخش درون‌ریزی‌شده</string>
     <string name="notify_playlist_imported">«%1$s» درون‌ریزی شد (%2$d ایستگاه)</string>
+    <string name="action_shuffle_play">پخش تصادفی ایستگاه</string>
+    <string name="radio_browser_unreachable">radio-browser.info در حال حاضر در دسترس نیست</string>
+    <string name="settings_show_scroll_buttons">دکمه‌های پیمایش اسکرول</string>
+    <string name="settings_show_scroll_buttons_desc">نمایش دکمه‌های اسکرول سریع به بالا و پایین در نوار پیمایش پایین سمت راست</string>
+    <string name="settings_show_shuffle_button">دکمه پخش تصادفی</string>
+    <string name="settings_show_shuffle_button_desc">نمایش دکمه پخش تصادفی ایستگاه در نوار پیمایش پایین سمت راست</string>
 </resources>

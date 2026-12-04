@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Aimsíodh %1$d stáisiún. Iompórtáil isteach i gCeanáin Uile nó mar sheinmliosta nua?</string>
     <string name="favorite_list_imported_default_name">Seinmliosta iompórtáilte</string>
     <string name="notify_playlist_imported">Iompórtáladh "%1$s" (%2$d stáisiún)</string>
+    <string name="action_shuffle_play">Seinn stáisiún randamach</string>
+    <string name="radio_browser_unreachable">Ní féidir teacht ar radio-browser.info faoi láthair</string>
+    <string name="settings_show_scroll_buttons">Cnaipí nascleanúna scrollaithe</string>
+    <string name="settings_show_scroll_buttons_desc">Taispeáin cnaipí chun scrollaigh go tapa suas agus síos sa bharra nascleanúna ag bun ar dheis</string>
+    <string name="settings_show_shuffle_button">Cnaipe suaitheadh</string>
+    <string name="settings_show_shuffle_button_desc">Taispeáin cnaipe athsheinm stáisiúin randamaigh sa bharra nascleanúna ag bun ar dheis</string>
 </resources>

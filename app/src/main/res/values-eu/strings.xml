@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">%1$d irrati aurkitu dira. Gogoko guztietan inportatu ala erreprodukzio-zerrenda berri gisa?</string>
     <string name="favorite_list_imported_default_name">Inportatutako erreprodukzio-zerrenda</string>
     <string name="notify_playlist_imported">"%1$s" inportatu da (%2$d irrati)</string>
+    <string name="action_shuffle_play">Erreproduzitu ausazko irratia</string>
+    <string name="radio_browser_unreachable">radio-browser.info ezin da eskuratu une honetan</string>
+    <string name="settings_show_scroll_buttons">Korritzeko nabigazio-botoiak</string>
+    <string name="settings_show_scroll_buttons_desc">Erakutsi gora eta behera azkar korritzeko botoiak beheko eskuineko nabigazio-barran</string>
+    <string name="settings_show_shuffle_button">Ausazko botoia</string>
+    <string name="settings_show_shuffle_button_desc">Erakutsi ausazko irratia erreproduzitzeko botoia beheko eskuineko nabigazio-barran</string>
 </resources>

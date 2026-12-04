@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Đã tìm thấy %1$d đài. Nhập vào Tất cả mục yêu thích hay dưới dạng danh sách phát mới?</string>
     <string name="favorite_list_imported_default_name">Danh sách phát đã nhập</string>
     <string name="notify_playlist_imported">Đã nhập "%1$s" (%2$d đài)</string>
+    <string name="action_shuffle_play">Phát đài ngẫu nhiên</string>
+    <string name="radio_browser_unreachable">Hiện không thể kết nối tới radio-browser.info</string>
+    <string name="settings_show_scroll_buttons">Nút điều hướng cuộn</string>
+    <string name="settings_show_scroll_buttons_desc">Hiển thị nút cuộn nhanh lên trên và xuống dưới ở thanh điều hướng dưới cùng bên phải</string>
+    <string name="settings_show_shuffle_button">Nút phát ngẫu nhiên</string>
+    <string name="settings_show_shuffle_button_desc">Hiển thị nút phát đài ngẫu nhiên ở thanh điều hướng dưới cùng bên phải</string>
 </resources>

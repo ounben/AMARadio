@@ -516,4 +516,10 @@
     <string name="favorite_list_import_target_message">%1$d סטאַנציעס געפֿונען. אימפּאָרטירן אין אַלע פֿאַוואָריטן אָדער ווי אַ נײַע פּלייליסט?</string>
     <string name="favorite_list_imported_default_name">אימפּאָרטירטע פּלייליסט</string>
     <string name="notify_playlist_imported">"%1$s" אימפּאָרטירט (%2$d סטאַנציעס)</string>
+    <string name="action_shuffle_play">שפּילן צופֿעליקע סטאַנציע</string>
+    <string name="radio_browser_unreachable">radio-browser.info איז איצט נישט דערגרייכלעך</string>
+    <string name="settings_show_scroll_buttons">מעגילע נאַוויגאַציע קנעפּלעך</string>
+    <string name="settings_show_scroll_buttons_desc">ווײַזן קנעפּלעך פֿאַר שנעל סקראָלן אַרויף און אַראָפּ אין דער רעכטער אונטערשטער נאַוויגאַציע באַר</string>
+    <string name="settings_show_shuffle_button">מיש-קנעפּל</string>
+    <string name="settings_show_shuffle_button_desc">ווײַזן קנעפּל פֿאַר שפּילן אַ צופֿעליקע סטאַנציע אין דער רעכטער אונטערשטער נאַוויגאַציע באַר</string>
 </resources>

@@ -516,4 +516,10 @@
     <string name="favorite_list_import_target_message">%1$d টা ষ্টেচন পোৱা গ\'ল। সকলো প্ৰিয়ত নে নতুন প্লেলিষ্ট হিচাপে আমদানি কৰিব?</string>
     <string name="favorite_list_imported_default_name">আমদানি কৰা প্লেলিষ্ট</string>
     <string name="notify_playlist_imported">"%1$s" আমদানি কৰা হ\'ল (%2$d টা ষ্টেচন)</string>
+    <string name="action_shuffle_play">ৰেণ্ডম ষ্টেচন চলাওক</string>
+    <string name="radio_browser_unreachable">radio-browser.info বৰ্তমানে উপলব্ধ নহয়</string>
+    <string name="settings_show_scroll_buttons">স্ক্ৰল নেভিগেচন বুটাম</string>
+    <string name="settings_show_scroll_buttons_desc">তলৰ সোঁফালৰ নেভিগেচন বাৰত ওপৰলৈ আৰু তললৈ দ্ৰুত স্ক্ৰল কৰাৰ বুটাম দেখুৱাওক</string>
+    <string name="settings_show_shuffle_button">শ্বাফেল বুটাম</string>
+    <string name="settings_show_shuffle_button_desc">তলৰ সোঁফালৰ নেভিগেচন বাৰত ৰেণ্ডম ষ্টেচন প্লেবেক বুটাম দেখুৱাওক</string>
 </resources>

@@ -516,4 +516,10 @@
     <string name="favorite_list_import_target_message">تم العثور على %1$d محطة. هل تريد الاستيراد إلى كل المفضلة أم كقائمة تشغيل جديدة؟</string>
     <string name="favorite_list_imported_default_name">قائمة تشغيل مستوردة</string>
     <string name="notify_playlist_imported">تم استيراد "%1$s" (%2$d محطة)</string>
+    <string name="action_shuffle_play">تشغيل محطة عشوائية</string>
+    <string name="radio_browser_unreachable">radio-browser.info غير متاح حاليًا</string>
+    <string name="settings_show_scroll_buttons">أزرار التنقل للتمرير</string>
+    <string name="settings_show_scroll_buttons_desc">إظهار أزرار التمرير السريع للأعلى وللأسفل في شريط التنقل السفلي الأيمن</string>
+    <string name="settings_show_shuffle_button">زر التشغيل العشوائي</string>
+    <string name="settings_show_shuffle_button_desc">إظهار زر تشغيل محطة عشوائية في شريط التنقل السفلي الأيمن</string>
 </resources>

@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">නාලිකා %1$d ක් හමු විය. සියලුම ප්‍රියතමයන් වෙත හෝ නව ධාවන ලැයිස්තුවක් ලෙස ආයාත කරන්නද?</string>
     <string name="favorite_list_imported_default_name">ආයාත කළ ධාවන ලැයිස්තුව</string>
     <string name="notify_playlist_imported">"%1$s" ආයාත කෙරිණි (නාලිකා %2$d)</string>
+    <string name="action_shuffle_play">අහඹු නාලිකාවක් වාදනය කරන්න</string>
+    <string name="radio_browser_unreachable">radio-browser.info දැනට සම්බන්ධ කළ නොහැක</string>
+    <string name="settings_show_scroll_buttons">අනුචලන සංචාලන බොත්තම්</string>
+    <string name="settings_show_scroll_buttons_desc">පහළ දකුණු සංචාලන තීරුවේ ඉක්මනින් ඉහළට සහ පහළට අනුචලන බොත්තම් පෙන්වන්න</string>
+    <string name="settings_show_shuffle_button">කලවම් බොත්තම</string>
+    <string name="settings_show_shuffle_button_desc">පහළ දකුණු සංචාලන තීරුවේ අහඹු නාලිකා වාදන බොත්තම පෙන්වන්න</string>
 </resources>

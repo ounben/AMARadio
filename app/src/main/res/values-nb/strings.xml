@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Fant %1$d stasjoner. Importer til Alle favoritter eller som en ny spilleliste?</string>
     <string name="favorite_list_imported_default_name">Importert spilleliste</string>
     <string name="notify_playlist_imported">Importerte "%1$s" (%2$d stasjoner)</string>
+    <string name="action_shuffle_play">Spill tilfeldig stasjon</string>
+    <string name="radio_browser_unreachable">radio-browser.info er for øyeblikket ikke tilgjengelig</string>
+    <string name="settings_show_scroll_buttons">Rullenavigasjonsknapper</string>
+    <string name="settings_show_scroll_buttons_desc">Vis knapper for rask rulling opp og ned nederst til høyre på navigasjonslinjen</string>
+    <string name="settings_show_shuffle_button">Shuffle-knapp</string>
+    <string name="settings_show_shuffle_button_desc">Vis knapp for tilfeldig stasjonsavspilling nederst til høyre på navigasjonslinjen</string>
 </resources>

@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Foram encontradas %1$d estações. Importar para Todos os favoritos ou como uma nova playlist?</string>
     <string name="favorite_list_imported_default_name">Playlist importada</string>
     <string name="notify_playlist_imported">"%1$s" importada (%2$d estações)</string>
+    <string name="action_shuffle_play">Reproduzir estação aleatória</string>
+    <string name="radio_browser_unreachable">radio-browser.info está atualmente inacessível</string>
+    <string name="settings_show_scroll_buttons">Botões de navegação de deslocamento</string>
+    <string name="settings_show_scroll_buttons_desc">Mostrar botões de deslocamento rápido para cima e para baixo na barra de navegação inferior direita</string>
+    <string name="settings_show_shuffle_button">Botão aleatório</string>
+    <string name="settings_show_shuffle_button_desc">Mostrar botão de reprodução aleatória de estações na barra de navegação inferior direita</string>
 </resources>

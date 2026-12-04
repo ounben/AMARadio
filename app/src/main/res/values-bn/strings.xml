@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">%1$dটি স্টেশন পাওয়া গেছে। সব পছন্দে নাকি নতুন প্লেলিস্ট হিসেবে আমদানি করবেন?</string>
     <string name="favorite_list_imported_default_name">আমদানি করা প্লেলিস্ট</string>
     <string name="notify_playlist_imported">"%1$s" আমদানি করা হয়েছে (%2$dটি স্টেশন)</string>
+    <string name="action_shuffle_play">র‍্যান্ডম স্টেশন চালান</string>
+    <string name="radio_browser_unreachable">radio-browser.info বর্তমানে পৌঁছানো যাচ্ছে না</string>
+    <string name="settings_show_scroll_buttons">স্ক্রল নেভিগেশন বোতাম</string>
+    <string name="settings_show_scroll_buttons_desc">নিচে ডানদিকের নেভিগেশন বারে দ্রুত উপরে ও নিচে স্ক্রল করার বোতাম দেখান</string>
+    <string name="settings_show_shuffle_button">শাফল বোতাম</string>
+    <string name="settings_show_shuffle_button_desc">নিচে ডানদিকের নেভিগেশন বারে র‍্যান্ডম স্টেশন প্লেব্যাক বোতাম দেখান</string>
 </resources>

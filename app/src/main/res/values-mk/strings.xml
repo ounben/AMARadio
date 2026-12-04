@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Пронајдени се %1$d станици. Увези во Сите омилени или како нова плејлиста?</string>
     <string name="favorite_list_imported_default_name">Увезена плејлиста</string>
     <string name="notify_playlist_imported">Увезено "%1$s" (%2$d станици)</string>
+    <string name="action_shuffle_play">Пушти случајна станица</string>
+    <string name="radio_browser_unreachable">radio-browser.info моментално е недостапен</string>
+    <string name="settings_show_scroll_buttons">Копчиња за навигација со лизгање</string>
+    <string name="settings_show_scroll_buttons_desc">Прикажи копчиња за брзо лизгање нагоре и надолу во долната десна лента за навигација</string>
+    <string name="settings_show_shuffle_button">Копче за мешање</string>
+    <string name="settings_show_shuffle_button_desc">Прикажи копче за репродукција на случајна станица во долната десна лента за навигација</string>
 </resources>

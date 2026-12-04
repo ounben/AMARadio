@@ -516,4 +516,10 @@
     <string name="favorite_list_import_target_message">Achọtara ọdụ %1$d. Bubata n\'ime Ọdụ niile a masịrị ma ọ bụ dị ka ndepụta ọkpụkpọ ọhụrụ?</string>
     <string name="favorite_list_imported_default_name">Ndepụta ọkpụkpọ e bubatara</string>
     <string name="notify_playlist_imported">E bubatara "%1$s" (ọdụ %2$d)</string>
+    <string name="action_shuffle_play">Kpọọ ọdụ na-enweghị usoro</string>
+    <string name="radio_browser_unreachable">Enweghị ike iru radio-browser.info ugbu a</string>
+    <string name="settings_show_scroll_buttons">Bọtịnụ ngagharị nsoroụzọ</string>
+    <string name="settings_show_scroll_buttons_desc">Gosi bọtịnụ ngagharị ngwa ngwa gaa n\'elu na n\'ala na ogwe nsoroụzọ ala aka nri</string>
+    <string name="settings_show_shuffle_button">Bọtịnụ ịgwakọta</string>
+    <string name="settings_show_shuffle_button_desc">Gosi bọtịnụ ịkpọ ọdụ na-enweghị usoro na ogwe nsoroụzọ ala aka nri</string>
 </resources>

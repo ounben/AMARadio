@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">រកឃើញស្ថានីយ %1$d ។ នាំចូលទៅក្នុងចំណូលចិត្តទាំងអស់ ឬជាបញ្ជីចាក់ថ្មី?</string>
     <string name="favorite_list_imported_default_name">បញ្ជីចាក់ដែលបាននាំចូល</string>
     <string name="notify_playlist_imported">បាននាំចូល "%1$s" (ស្ថានីយ %2$d)</string>
+    <string name="action_shuffle_play">ចាក់ស្ថានីយចៃដន្យ</string>
+    <string name="radio_browser_unreachable">មិនអាចទាក់ទង radio-browser.info បានទេនៅពេលនេះ</string>
+    <string name="settings_show_scroll_buttons">ប៊ូតុងរុករករមូរ</string>
+    <string name="settings_show_scroll_buttons_desc">បង្ហាញប៊ូតុងរមូរឡើងលើ និងចុះក្រោមរហ័សនៅក្នុងរបាររុករកខាងស្តាំក្រោម</string>
+    <string name="settings_show_shuffle_button">ប៊ូតុងសាប់</string>
+    <string name="settings_show_shuffle_button_desc">បង្ហាញប៊ូតុងចាក់ស្ថានីយចៃដន្យនៅក្នុងរបាររុករកខាងស្តាំក្រោម</string>
 </resources>

@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">%1$d개 방송국을 찾았습니다. 모든 즐겨찾기에 가져올까요, 아니면 새 재생목록으로 가져올까요?</string>
     <string name="favorite_list_imported_default_name">가져온 재생목록</string>
     <string name="notify_playlist_imported">"%1$s" 가져옴 (방송국 %2$d개)</string>
+    <string name="action_shuffle_play">임의 방송국 재생</string>
+    <string name="radio_browser_unreachable">현재 radio-browser.info에 연결할 수 없습니다</string>
+    <string name="settings_show_scroll_buttons">스크롤 탐색 버튼</string>
+    <string name="settings_show_scroll_buttons_desc">오른쪽 하단 탐색 모음에 빠른 위로 및 아래로 스크롤 버튼 표시</string>
+    <string name="settings_show_shuffle_button">셔플 버튼</string>
+    <string name="settings_show_shuffle_button_desc">오른쪽 하단 탐색 모음에 임의 방송국 재생 버튼 표시</string>
 </resources>

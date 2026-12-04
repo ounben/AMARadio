@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">ნაპოვნია %1$d სადგური. დაიმპორტდეს ყველა რჩეულში თუ ახალ დასაკრავ სიაში?</string>
     <string name="favorite_list_imported_default_name">იმპორტირებული დასაკრავი სია</string>
     <string name="notify_playlist_imported">იმპორტირდა "%1$s" (%2$d სადგური)</string>
+    <string name="action_shuffle_play">შემთხვევითი სადგურის ჩართვა</string>
+    <string name="radio_browser_unreachable">radio-browser.info ამჟამად მიუწვდომელია</string>
+    <string name="settings_show_scroll_buttons">გადახვევის ნავიგაციის ღილაკები</string>
+    <string name="settings_show_scroll_buttons_desc">აჩვენეთ ზევით და ქვევით სწრაფი გადახვევის ღილაკები ქვედა მარჯვენა ნავიგაციის ზოლში</string>
+    <string name="settings_show_shuffle_button">შერევის ღილაკი</string>
+    <string name="settings_show_shuffle_button_desc">აჩვენეთ შემთხვევითი სადგურის დაკვრის ღილაკი ქვედა მარჯვენა ნავიგაციის ზოლში</string>
 </resources>

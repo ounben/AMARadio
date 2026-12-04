@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Löytyi %1$d asemaa. Tuodaanko Kaikki suosikit -kansioon vai uutena soittolistana?</string>
     <string name="favorite_list_imported_default_name">Tuotu soittolista</string>
     <string name="notify_playlist_imported">Tuotiin "%1$s" (%2$d asemaa)</string>
+    <string name="action_shuffle_play">Toista satunnainen asema</string>
+    <string name="radio_browser_unreachable">radio-browser.info ei ole tällä hetkellä tavoitettavissa</string>
+    <string name="settings_show_scroll_buttons">Vierityksen navigointipainikkeet</string>
+    <string name="settings_show_scroll_buttons_desc">Näytä nopeat ylös- ja alasvierityspainikkeet oikean alakulman navigointipalkissa</string>
+    <string name="settings_show_shuffle_button">Satunnaistoistopainike</string>
+    <string name="settings_show_shuffle_button_desc">Näytä satunnaisen aseman toistopainike oikean alakulman navigointipalkissa</string>
 </resources>

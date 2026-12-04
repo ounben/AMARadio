@@ -515,4 +515,10 @@
     <string name="favorite_list_import_target_message">Открити са %1$d станции. Импортиране във Всички любими или като нов плейлист?</string>
     <string name="favorite_list_imported_default_name">Импортиран плейлист</string>
     <string name="notify_playlist_imported">Импортиран "%1$s" (%2$d станции)</string>
+    <string name="action_shuffle_play">Пусни случайна станция</string>
+    <string name="radio_browser_unreachable">radio-browser.info в момента е недостъпен</string>
+    <string name="settings_show_scroll_buttons">Бутони за навигация при превъртане</string>
+    <string name="settings_show_scroll_buttons_desc">Показване на бутони за бързо превъртане най-горе и най-долу в долната дясна лента за навигация</string>
+    <string name="settings_show_shuffle_button">Бутон за разбъркване</string>
+    <string name="settings_show_shuffle_button_desc">Показване на бутон за възпроизвеждане на случайна станция в долната дясна лента за навигация</string>
 </resources>

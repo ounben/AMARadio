@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Pronađeno postaja: %1$d. Uvesti u Sve favorite ili kao novi popis za reprodukciju?</string>
     <string name="favorite_list_imported_default_name">Uvezeni popis za reprodukciju</string>
     <string name="notify_playlist_imported">Uvezeno "%1$s" (postaja: %2$d)</string>
+    <string name="action_shuffle_play">Reproduciraj nasumičnu postaju</string>
+    <string name="radio_browser_unreachable">radio-browser.info trenutačno nije dostupan</string>
+    <string name="settings_show_scroll_buttons">Navigacijski gumbi za pomicanje</string>
+    <string name="settings_show_scroll_buttons_desc">Prikaži gumbe za brzo pomicanje na vrh i dno u donjoj desnoj navigacijskoj traci</string>
+    <string name="settings_show_shuffle_button">Gumb za nasumično</string>
+    <string name="settings_show_shuffle_button_desc">Prikaži gumb za reprodukciju nasumične postaje u donjoj desnoj navigacijskoj traci</string>
 </resources>

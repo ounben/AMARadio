@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Nájdených staníc: %1$d. Importovať do Všetkých obľúbených alebo ako nový zoznam skladieb?</string>
     <string name="favorite_list_imported_default_name">Importovaný zoznam skladieb</string>
     <string name="notify_playlist_imported">Importované "%1$s" (staníc: %2$d)</string>
+    <string name="action_shuffle_play">Prehrať náhodnú stanicu</string>
+    <string name="radio_browser_unreachable">radio-browser.info je momentálne nedostupný</string>
+    <string name="settings_show_scroll_buttons">Navigačné tlačidlá posúvania</string>
+    <string name="settings_show_scroll_buttons_desc">Zobraziť tlačidlá rýchleho posunu nahor a nadol v pravom dolnom navigačnom paneli</string>
+    <string name="settings_show_shuffle_button">Tlačidlo náhodného prehrávania</string>
+    <string name="settings_show_shuffle_button_desc">Zobraziť tlačidlo prehrávania náhodnej stanice v pravom dolnom navigačnom paneli</string>
 </resources>

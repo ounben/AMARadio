@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">%1$d સ્ટેશનો મળ્યા. બધા મનપસંદમાં અથવા નવી પ્લેલિસ્ટ તરીકે આયાત કરવું છે?</string>
     <string name="favorite_list_imported_default_name">આયાત કરેલી પ્લેલિસ્ટ</string>
     <string name="notify_playlist_imported">"%1$s" આયાત કરી (%2$d સ્ટેશનો)</string>
+    <string name="action_shuffle_play">રેન્ડમ સ્ટેશન ચલાવો</string>
+    <string name="radio_browser_unreachable">radio-browser.info હાલમાં પહોંચી શકાય તેમ નથી</string>
+    <string name="settings_show_scroll_buttons">સ્ક્રોલ નેવિગેશન બટન</string>
+    <string name="settings_show_scroll_buttons_desc">નીચે જમણા નેવિગેશન બારમાં ઝડપી ઉપર અને નીચે સ્ક્રોલ કરવાના બટન બતાવો</string>
+    <string name="settings_show_shuffle_button">શફલ બટન</string>
+    <string name="settings_show_shuffle_button_desc">નીચે જમણા નેવિગેશન બારમાં રેન્ડમ સ્ટેશન પ્લેબેક બટન બતાવો</string>
 </resources>

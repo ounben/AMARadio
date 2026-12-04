@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">%1$d स्टेसन फेला परे। सबै मनपर्नेमा वा नयाँ प्लेलिस्टका रूपमा आयात गर्ने?</string>
     <string name="favorite_list_imported_default_name">आयातित प्लेलिस्ट</string>
     <string name="notify_playlist_imported">"%1$s" आयात गरियो (%2$d स्टेसन)</string>
+    <string name="action_shuffle_play">अनियमित स्टेसन बजाउनुहोस्</string>
+    <string name="radio_browser_unreachable">radio-browser.info हाल पहुँचयोग्य छैन</string>
+    <string name="settings_show_scroll_buttons">स्क्रोल नेभिगेसन बटनहरू</string>
+    <string name="settings_show_scroll_buttons_desc">तल दायाँ नेभिगेसन पट्टीमा छिटो माथि र तल स्क्रोल गर्ने बटनहरू देखाउनुहोस्</string>
+    <string name="settings_show_shuffle_button">सफल बटन</string>
+    <string name="settings_show_shuffle_button_desc">तल दायाँ नेभिगेसन पट्टीमा अनियमित स्टेसन बजाउने बटन देखाउनुहोस्</string>
 </resources>

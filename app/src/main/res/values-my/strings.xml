@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">ဌာန %1$d ခု တွေ့ရှိသည်။ အကြိုက်ဆုံးအားလုံးထဲသို့ သို့မဟုတ် ဖွင့်စာရင်းအသစ်အဖြစ် ထည့်သွင်းမလား။</string>
     <string name="favorite_list_imported_default_name">ထည့်သွင်းထားသော ဖွင့်စာရင်း</string>
     <string name="notify_playlist_imported">"%1$s" ကို ထည့်သွင်းပြီးပါပြီ (ဌာန %2$d ခု)</string>
+    <string name="action_shuffle_play">ကျပန်းဌာန ဖွင့်ရန်</string>
+    <string name="radio_browser_unreachable">radio-browser.info ကို လောလောဆယ် ဆက်သွယ်၍မရပါ</string>
+    <string name="settings_show_scroll_buttons">ရွှေ့ရန် လမ်းညွှန်ခလုတ်များ</string>
+    <string name="settings_show_scroll_buttons_desc">ညာဘက်အောက်ခြေ လမ်းညွှန်ဘားတွင် အပေါ်နှင့်အောက် မြန်မြန်ရွှေ့ရန် ခလုတ်များကို ပြပါ</string>
+    <string name="settings_show_shuffle_button">Shuffle ခလုတ်</string>
+    <string name="settings_show_shuffle_button_desc">ညာဘက်အောက်ခြေ လမ်းညွှန်ဘားတွင် ကျပန်းဌာန ဖွင့်ခြင်းခလုတ်ကို ပြပါ</string>
 </resources>

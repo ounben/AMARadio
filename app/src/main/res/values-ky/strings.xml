@@ -516,4 +516,10 @@
     <string name="favorite_list_import_target_message">%1$d станция табылды. Бардык сүйүктүүлөргө же жаңы ойнотмо тизме катары импорттолсунбу?</string>
     <string name="favorite_list_imported_default_name">Импорттолгон ойнотмо тизме</string>
     <string name="notify_playlist_imported">"%1$s" импорттолду (%2$d станция)</string>
+    <string name="action_shuffle_play">Кокус станцияны ойнотуу</string>
+    <string name="radio_browser_unreachable">radio-browser.info учурда жеткиликсиз</string>
+    <string name="settings_show_scroll_buttons">Жылдыруу навигация баскычтары</string>
+    <string name="settings_show_scroll_buttons_desc">Төмөнкү оң навигация тилкесинде өйдө жана ылдый тез жылдыруу баскычтарын көрсөтүү</string>
+    <string name="settings_show_shuffle_button">Аралаштыруу баскычы</string>
+    <string name="settings_show_shuffle_button_desc">Төмөнкү оң навигация тилкесинде кокус станцияны ойнотуу баскычын көрсөтүү</string>
 </resources>

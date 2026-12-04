@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">找到 %1$d 个电台。导入到全部收藏还是作为新播放列表？</string>
     <string name="favorite_list_imported_default_name">已导入的播放列表</string>
     <string name="notify_playlist_imported">已导入“%1$s”（%2$d 个电台）</string>
+    <string name="action_shuffle_play">播放随机电台</string>
+    <string name="radio_browser_unreachable">目前无法访问 radio-browser.info</string>
+    <string name="settings_show_scroll_buttons">滚动导航按钮</string>
+    <string name="settings_show_scroll_buttons_desc">在右下角导航栏中显示快速向上和向下滚动按钮</string>
+    <string name="settings_show_shuffle_button">随机播放按钮</string>
+    <string name="settings_show_shuffle_button_desc">在右下角导航栏中显示随机电台播放按钮</string>
 </resources>

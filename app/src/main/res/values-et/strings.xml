@@ -514,4 +514,10 @@
     <string name="favorite_list_import_target_message">Leiti %1$d jaama. Kas importida jaotisse Kõik lemmikud või uue esitusloendina?</string>
     <string name="favorite_list_imported_default_name">Imporditud esitusloend</string>
     <string name="notify_playlist_imported">Imporditi "%1$s" (%2$d jaama)</string>
+    <string name="action_shuffle_play">Esita juhuslik jaam</string>
+    <string name="radio_browser_unreachable">radio-browser.info pole praegu kättesaadav</string>
+    <string name="settings_show_scroll_buttons">Kerimise navigeerimisnupud</string>
+    <string name="settings_show_scroll_buttons_desc">Kuva all paremal asuval navigeerimisribal kiire üles- ja allakerimise nupud</string>
+    <string name="settings_show_shuffle_button">Juhusesituse nupp</string>
+    <string name="settings_show_shuffle_button_desc">Kuva all paremal asuval navigeerimisribal juhusliku jaama esitamise nupp</string>
 </resources>

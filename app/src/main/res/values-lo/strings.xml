@@ -516,4 +516,10 @@
     <string name="favorite_list_import_target_message">ພົບ %1$d ສະຖານີ. ນຳເຂົ້າໃສ່ລາຍການທີ່ມັກທັງໝົດ ຫຼື ເປັນລາຍການຫຼິ້ນໃໝ່?</string>
     <string name="favorite_list_imported_default_name">ລາຍການຫຼິ້ນທີ່ນຳເຂົ້າ</string>
     <string name="notify_playlist_imported">ນຳເຂົ້າ "%1$s" ແລ້ວ (%2$d ສະຖານີ)</string>
+    <string name="action_shuffle_play">ຫຼິ້ນສະຖານີແບບສຸ່ມ</string>
+    <string name="radio_browser_unreachable">ບໍ່ສາມາດເຂົ້າເຖິງ radio-browser.info ໄດ້ໃນຂະນະນີ້</string>
+    <string name="settings_show_scroll_buttons">ປຸ່ມນຳທາງແບບເລື່ອນ</string>
+    <string name="settings_show_scroll_buttons_desc">ສະແດງປຸ່ມເລື່ອນຂຶ້ນ ແລະ ເລື່ອນລົງໄວໃນແຖບນຳທາງດ້ານລຸ່ມຂວາ</string>
+    <string name="settings_show_shuffle_button">ປຸ່ມສຸ່ມ</string>
+    <string name="settings_show_shuffle_button_desc">ສະແດງປຸ່ມຫຼິ້ນສະຖານີແບບສຸ່ມໃນແຖບນຳທາງດ້ານລຸ່ມຂວາ</string>
 </resources>

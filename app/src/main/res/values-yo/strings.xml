@@ -516,4 +516,10 @@
     <string name="favorite_list_import_target_message">A rí àwọn ibùdó %1$d. Gbé wọlé sínú Gbogbo àwọn àyànfẹ́ tàbí gẹ́gẹ́ bí àkójọ orin tuntun?</string>
     <string name="favorite_list_imported_default_name">Àkójọ orin tí a gbé wọlé</string>
     <string name="notify_playlist_imported">A gbé "%1$s" wọlé (àwọn ibùdó %2$d)</string>
+    <string name="action_shuffle_play">Mu ibudo àròpọ̀ ṣiṣẹ́</string>
+    <string name="radio_browser_unreachable">A kò le de radio-browser.info lọ́wọ́lọ́wọ́</string>
+    <string name="settings_show_scroll_buttons">Àwọn bọtịnụ ìlọ kiri ìyí lọ</string>
+    <string name="settings_show_scroll_buttons_desc">Fi àwọn bọtịnụ ìyí lọ kíákíá sí òkè àti sí ìsàlẹ̀ hàn ní pẹpẹ ìlọ kiri ìsàlẹ̀ ọ̀tún</string>
+    <string name="settings_show_shuffle_button">Bọtịnụ àròpọ̀</string>
+    <string name="settings_show_shuffle_button_desc">Fi bọtịnụ ṣíṣe ibudo àròpọ̀ hàn ní pẹpẹ ìlọ kiri ìsàlẹ̀ ọ̀tún</string>
 </resources>

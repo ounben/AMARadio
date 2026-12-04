@@ -516,4 +516,10 @@
     <string name="favorite_list_import_target_message">%1$d ਸਟੇਸ਼ਨ ਮਿਲੇ। ਸਾਰੇ ਮਨਪਸੰਦ ਵਿੱਚ ਜਾਂ ਨਵੀਂ ਪਲੇਲਿਸਟ ਵਜੋਂ ਆਯਾਤ ਕਰਨਾ ਹੈ?</string>
     <string name="favorite_list_imported_default_name">ਆਯਾਤ ਕੀਤੀ ਪਲੇਲਿਸਟ</string>
     <string name="notify_playlist_imported">"%1$s" ਆਯਾਤ ਕੀਤੀ ਗਈ (%2$d ਸਟੇਸ਼ਨ)</string>
+    <string name="action_shuffle_play">ਬੇਤਰਤੀਬ ਸਟੇਸ਼ਨ ਚਲਾਓ</string>
+    <string name="radio_browser_unreachable">radio-browser.info ਇਸ ਵੇਲੇ ਪਹੁੰਚਯੋਗ ਨਹੀਂ ਹੈ</string>
+    <string name="settings_show_scroll_buttons">ਸਕ੍ਰੋਲ ਨੈਵੀਗੇਸ਼ਨ ਬਟਨ</string>
+    <string name="settings_show_scroll_buttons_desc">ਹੇਠਾਂ ਸੱਜੇ ਨੈਵੀਗੇਸ਼ਨ ਪੱਟੀ ਵਿੱਚ ਤੇਜ਼ ਉੱਪਰ ਅਤੇ ਹੇਠਾਂ ਸਕ੍ਰੋਲ ਕਰਨ ਵਾਲੇ ਬਟਨ ਦਿਖਾਓ</string>
+    <string name="settings_show_shuffle_button">ਸ਼ਫਲ ਬਟਨ</string>
+    <string name="settings_show_shuffle_button_desc">ਹੇਠਾਂ ਸੱਜੇ ਨੈਵੀਗੇਸ਼ਨ ਪੱਟੀ ਵਿੱਚ ਬੇਤਰਤੀਬ ਸਟੇਸ਼ਨ ਪਲੇਬੈਕ ਬਟਨ ਦਿਖਾਓ</string>
 </resources>
