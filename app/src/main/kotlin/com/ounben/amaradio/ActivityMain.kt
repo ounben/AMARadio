@@ -124,10 +124,13 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                                     stations = loadedStations,
                                     replaceExisting = false
                                 )
-                                Utils.showToast(
-                                    this@ActivityMain,
+                                val toastMsg = try {
                                     getString(R.string.notify_playlist_imported, finalName, loadedStations.size)
-                                )
+                                } catch (t: Throwable) {
+                                    Log.w("MAIN", "Failed to format notify_playlist_imported", t)
+                                    "$finalName (${loadedStations.size})"
+                                }
+                                Utils.showToast(this@ActivityMain, toastMsg)
                             } else {
                                 app.favouriteManager.addMultiple(loadedStations)
                                 val msg = try {
