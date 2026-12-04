@@ -340,9 +340,24 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
                         ?: metadata?.title?.toString()?.takeIf { it.isNotEmpty() }
                         ?: this@FCastPlayerWrapper.stationName
                         ?: "AMARadio Live"
-                    val artworkUrl = extractRemoteArtworkUrl(metadata?.artworkUri)
 
-                    Log.d(TAG, "Playing via FCast: url='$resolvedUrl', mime='$mimeType', title='$title', thumbnail='$artworkUrl'")
+                    val remoteArtworkUrl = extractRemoteArtworkUrl(metadata?.artworkUri)
+                    val finalArtworkUrl = if (!remoteArtworkUrl.isNullOrBlank()) {
+                        remoteArtworkUrl
+                    } else {
+                        try {
+                            val uuid = metadata?.extras?.getString("com.ounben.amaradio.STATION_UUID") ?: title
+                            val bitmap = com.ounben.amaradio.utils.StationPlaceholderUtils.createPlaceholderBitmap(title, uuid)
+                            com.ounben.amaradio.cast.CastArtworkServer.start(context)
+                            com.ounben.amaradio.cast.CastArtworkServer.setArtworkBitmap(bitmap)
+                            com.ounben.amaradio.cast.CastArtworkServer.getArtworkUrl(context, uuid)
+                        } catch (e: Exception) {
+                            Log.w(TAG, "Failed to render local station artwork for FCast", e)
+                            null
+                        }
+                    }
+
+                    Log.d(TAG, "Playing via FCast: url='$resolvedUrl', mime='$mimeType', title='$title', thumbnail='$finalArtworkUrl'")
 
                     withContext(Dispatchers.Main) {
                         if (!released) {
@@ -350,7 +365,7 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
                                 url = resolvedUrl,
                                 container = mimeType,
                                 title = title,
-                                thumbnailUrl = artworkUrl
+                                thumbnailUrl = finalArtworkUrl
                             )
                         }
                     }
@@ -406,6 +421,7 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
         Log.d(TAG, "Pausing live radio on FCast (sending STOP)")
         try {
             resolveJob?.cancel()
+            com.ounben.amaradio.cast.CastArtworkServer.stop()
             currentPlaybackState = Player.STATE_READY
             currentPlayWhenReady = false
             lastNotifiedPlayState = PlayState.Paused
@@ -428,6 +444,7 @@ class FCastPlayerWrapper(private val fcastManager: FCastManager) : PlayerWrapper
         Log.d(TAG, "Stopping playback on FCast")
         try {
             resolveJob?.cancel()
+            com.ounben.amaradio.cast.CastArtworkServer.stop()
             currentPlaybackState = Player.STATE_IDLE
             currentPlayWhenReady = false
             lastNotifiedPlayState = null

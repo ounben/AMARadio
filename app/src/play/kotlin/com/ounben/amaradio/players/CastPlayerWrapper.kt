@@ -167,6 +167,29 @@ class CastPlayerWrapper(private val castPlayer: CastPlayer) : PlayerWrapper {
                                     if (!artist.isNullOrEmpty()) {
                                         putString(com.google.android.gms.cast.MediaMetadata.KEY_SUBTITLE, artist)
                                     }
+                                    val remoteArtworkUrl = extractRemoteArtworkUrl(metadata?.artworkUri)
+                                    val finalArtworkUrl = if (!remoteArtworkUrl.isNullOrBlank()) {
+                                        remoteArtworkUrl
+                                    } else {
+                                        try {
+                                            val uuid = metadata?.extras?.getString("com.ounben.amaradio.STATION_UUID") ?: stationTitle
+                                            val bitmap = com.ounben.amaradio.utils.StationPlaceholderUtils.createPlaceholderBitmap(stationTitle, uuid)
+                                            com.ounben.amaradio.cast.CastArtworkServer.start(context)
+                                            com.ounben.amaradio.cast.CastArtworkServer.setArtworkBitmap(bitmap)
+                                            com.ounben.amaradio.cast.CastArtworkServer.getArtworkUrl(context, uuid)
+                                        } catch (e: Exception) {
+                                            Log.w(TAG, "Failed to render local station artwork for Cast", e)
+                                            null
+                                        }
+                                    }
+
+                                    if (!finalArtworkUrl.isNullOrBlank()) {
+                                        try {
+                                            addImage(com.google.android.gms.common.images.WebImage(android.net.Uri.parse(finalArtworkUrl)))
+                                        } catch (e: Exception) {
+                                            Log.w(TAG, "Failed to attach WebImage artwork to Google Cast metadata", e)
+                                        }
+                                    }
                                 }
 
                                 val mediaInfo = com.google.android.gms.cast.MediaInfo.Builder(resolvedUrl)
@@ -217,10 +240,29 @@ class CastPlayerWrapper(private val castPlayer: CastPlayer) : PlayerWrapper {
         }
     }
 
+    private fun extractRemoteArtworkUrl(uri: android.net.Uri?): String? {
+        if (uri == null) return null
+        return try {
+            val candidate = when (uri.scheme?.lowercase()) {
+                "http", "https" -> uri.toString()
+                "content" -> if (uri.isHierarchical) uri.getQueryParameter("url") else null
+                else -> null
+            }?.trim()
+            candidate?.takeIf {
+                it.startsWith("http://", ignoreCase = true) ||
+                    it.startsWith("https://", ignoreCase = true)
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to extract artwork URL from uri=$uri", e)
+            null
+        }
+    }
+
     override fun pause() {
         Log.d(TAG, "Sending STOP command to CastPlayer for Live Stream")
         try {
             resolveJob?.cancel()
+            com.ounben.amaradio.cast.CastArtworkServer.stop()
             castPlayer.stop()
             listener?.onStateChanged(PlayState.Paused)
         } catch (e: Exception) {
@@ -232,6 +274,7 @@ class CastPlayerWrapper(private val castPlayer: CastPlayer) : PlayerWrapper {
         Log.d(TAG, "Sending STOP command to CastPlayer")
         try {
             resolveJob?.cancel()
+            com.ounben.amaradio.cast.CastArtworkServer.stop()
             castPlayer.stop()
         } catch (e: Exception) {
             Log.e(TAG, "Error stopping CastPlayer", e)
@@ -242,6 +285,7 @@ class CastPlayerWrapper(private val castPlayer: CastPlayer) : PlayerWrapper {
         released = true
         try {
             resolveJob?.cancel()
+            com.ounben.amaradio.cast.CastArtworkServer.stop()
         } catch (_: Exception) {}
         try {
             scope.cancel()
