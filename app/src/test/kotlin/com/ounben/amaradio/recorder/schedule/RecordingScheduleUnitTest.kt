@@ -1,0 +1,267 @@
+package com.ounben.amaradio.recorder.schedule
+
+import com.ounben.amaradio.recorder.RecordManager
+import com.ounben.amaradio.station.DataRadioStation
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.util.Calendar
+import java.util.TimeZone
+
+class RecordingScheduleUnitTest {
+
+    @Test
+    fun computeWindow_sameDay_exactDateAndTime() {
+        val tz = TimeZone.getTimeZone("Europe/Zurich")
+        val dateUtc = RecordingScheduleTimeCalculator.localDateToUtcMidnightMillis(2026, Calendar.DECEMBER, 12)
+
+        val window = RecordingScheduleTimeCalculator.computeWindow(
+            selectedDateUtcMillis = dateUtc,
+            startHour = 3,
+            startMinute = 0,
+            endHour = 4,
+            endMinute = 0,
+            timeZone = tz
+        )
+
+        assertFalse(window.crossesMidnight)
+        assertEquals(60L * 60L * 1000L, window.durationMs)
+
+        val startCal = Calendar.getInstance(tz).apply { timeInMillis = window.startTimeMs }
+        assertEquals(2026, startCal.get(Calendar.YEAR))
+        assertEquals(Calendar.DECEMBER, startCal.get(Calendar.MONTH))
+        assertEquals(12, startCal.get(Calendar.DAY_OF_MONTH))
+        assertEquals(3, startCal.get(Calendar.HOUR_OF_DAY))
+        assertEquals(0, startCal.get(Calendar.MINUTE))
+
+        val endCal = Calendar.getInstance(tz).apply { timeInMillis = window.endTimeMs }
+        assertEquals(12, endCal.get(Calendar.DAY_OF_MONTH))
+        assertEquals(4, endCal.get(Calendar.HOUR_OF_DAY))
+        assertEquals(0, endCal.get(Calendar.MINUTE))
+    }
+
+    @Test
+    fun computeWindow_overnightRollover_rollsEndToNextDay() {
+        val tz = TimeZone.getTimeZone("UTC")
+        val dateUtc = RecordingScheduleTimeCalculator.localDateToUtcMidnightMillis(2026, Calendar.DECEMBER, 12)
+
+        val window = RecordingScheduleTimeCalculator.computeWindow(
+            selectedDateUtcMillis = dateUtc,
+            startHour = 23,
+            startMinute = 30,
+            endHour = 1,
+            endMinute = 0,
+            timeZone = tz
+        )
+
+        assertTrue(window.crossesMidnight)
+        assertEquals(90L * 60L * 1000L, window.durationMs)
+
+        val endCal = Calendar.getInstance(tz).apply { timeInMillis = window.endTimeMs }
+        assertEquals(13, endCal.get(Calendar.DAY_OF_MONTH))
+        assertEquals(1, endCal.get(Calendar.HOUR_OF_DAY))
+        assertEquals(0, endCal.get(Calendar.MINUTE))
+    }
+
+    @Test
+    fun validateWindow_rejectsPastShortAndLongWindows() {
+        val now = 1_700_000_000_000L
+
+        assertEquals(
+            ScheduleValidationError.PAST_START_TIME,
+            RecordingScheduleTimeCalculator.validateWindow(
+                ScheduleWindow(now - 1_000L, now + 3_600_000L, false),
+                nowMs = now
+            )
+        )
+
+        assertEquals(
+            ScheduleValidationError.DURATION_TOO_SHORT,
+            RecordingScheduleTimeCalculator.validateWindow(
+                ScheduleWindow(now + 60_000L, now + 90_000L, false),
+                nowMs = now
+            )
+        )
+
+        assertEquals(
+            ScheduleValidationError.DURATION_TOO_LONG,
+            RecordingScheduleTimeCalculator.validateWindow(
+                ScheduleWindow(now + 60_000L, now + 60_000L + RecordingScheduleTimeCalculator.MAX_DURATION_MS + 1_000L, true),
+                nowMs = now
+            )
+        )
+
+        assertNull(
+            RecordingScheduleTimeCalculator.validateWindow(
+                ScheduleWindow(now + 60_000L, now + 60_000L + 3_600_000L, false),
+                nowMs = now
+            )
+        )
+    }
+
+    @Test
+    fun recordingState_remainingMs_handlesFiniteAndUnlimitedSafely() {
+        val now = 1_700_000_000_000L
+
+        val unlimitedState = RecordManager.RecordingState(
+            isRecording = true,
+            stationName = "SRF 3",
+            stationUuid = "uuid-srf3",
+            startTimeMs = now - 60_000L,
+            plannedDurationMs = 0L,
+            plannedEndTimeMs = 0L
+        )
+        assertFalse(unlimitedState.hasPlannedEnd)
+        assertNull(unlimitedState.remainingMs(now))
+
+        val finiteState = RecordManager.RecordingState(
+            isRecording = true,
+            stationName = "SRF 3",
+            stationUuid = "uuid-srf3",
+            startTimeMs = now - 60_000L,
+            plannedDurationMs = 3_600_000L,
+            plannedEndTimeMs = now + 1_800_000L
+        )
+        assertTrue(finiteState.hasPlannedEnd)
+        assertEquals(1_800_000L, finiteState.remainingMs(now))
+
+        // Past planned end clamps safely to 0
+        assertEquals(0L, finiteState.remainingMs(now + 5_000_000L))
+
+        val inactiveState = finiteState.copy(isRecording = false)
+        assertFalse(inactiveState.hasPlannedEnd)
+        assertNull(inactiveState.remainingMs(now))
+    }
+
+    @Test
+    fun formatRemainingCompact_handlesEdgeCases() {
+        assertEquals("0m", RecordingScheduleTimeCalculator.formatRemainingCompact(-5000L))
+        assertEquals("0m", RecordingScheduleTimeCalculator.formatRemainingCompact(0L))
+        assertEquals("45s", RecordingScheduleTimeCalculator.formatRemainingCompact(45_000L))
+        assertEquals("15m", RecordingScheduleTimeCalculator.formatRemainingCompact(15 * 60_000L))
+        assertEquals("1h", RecordingScheduleTimeCalculator.formatRemainingCompact(60 * 60_000L))
+        assertEquals("2h 30m", RecordingScheduleTimeCalculator.formatRemainingCompact(150 * 60_000L))
+    }
+
+    @Test
+    fun scheduleCodec_roundTripPreservesFieldsAndSortsByStartTime() {
+        val stationA = DataRadioStation(
+            Name = "SRF 3",
+            StationUuid = "uuid-srf3",
+            StreamUrl = "https://stream.srg-ssr.ch/m/drs3/mp3_128",
+            Country = "Switzerland",
+            Codec = "MP3",
+            Bitrate = 128,
+            Hls = 0
+        )
+        val stationB = DataRadioStation(
+            Name = "SRF 1",
+            StationUuid = "uuid-srf1",
+            StreamUrl = "https://stream.srg-ssr.ch/m/drs1/mp3_128",
+            Country = "Switzerland",
+            Codec = "AAC",
+            Bitrate = 96,
+            Hls = 1
+        )
+
+        val later = RecordingSchedule.fromStation(stationA, startTimeMs = 2_000_000_000_000L, endTimeMs = 2_000_003_600_000L, id = "id-2")
+        val earlier = RecordingSchedule.fromStation(stationB, startTimeMs = 1_900_000_000_000L, endTimeMs = 1_900_003_600_000L, id = "id-1")
+
+        val encoded = RecordingScheduleCodec.encode(listOf(later, earlier))
+        val decoded = RecordingScheduleCodec.decode(encoded)
+
+        assertEquals(2, decoded.size)
+        assertEquals("id-1", decoded[0].id)
+        assertEquals("SRF 1", decoded[0].stationName)
+        assertEquals(1, decoded[0].hls)
+        assertEquals("id-2", decoded[1].id)
+        assertEquals("SRF 3", decoded[1].stationName)
+        assertEquals(stationA.StreamUrl, decoded[1].toDataRadioStation().StreamUrl)
+    }
+
+    @Test
+    fun formatEndTimeDisplay_midnightRollover_showsTomorrowBeforeMidnightAndClockAfterMidnight() {
+        val tz = TimeZone.getTimeZone("Europe/Zurich")
+        val locale = java.util.Locale.US
+        val dateUtc = RecordingScheduleTimeCalculator.localDateToUtcMidnightMillis(2026, Calendar.DECEMBER, 12)
+        val window = RecordingScheduleTimeCalculator.computeWindow(
+            selectedDateUtcMillis = dateUtc,
+            startHour = 23,
+            startMinute = 30,
+            endHour = 1,
+            endMinute = 0,
+            timeZone = tz
+        )
+
+        // At 23:30 on Dec 12: end is on Dec 13 (TOMORROW)
+        assertEquals(
+            RelativeDayRelation.TOMORROW,
+            RecordingScheduleTimeCalculator.relativeDayRelation(window.startTimeMs, window.endTimeMs, tz)
+        )
+        val compactBeforeMidnight = RecordingScheduleTimeCalculator.formatEndTimeDisplay(
+            endTimeMs = window.endTimeMs,
+            nowMs = window.startTimeMs,
+            is24Hour = true,
+            tomorrowTemplate = "Tomorrow, %1\$s",
+            tomorrowWithDateTemplate = "Tomorrow (%1\$s), %2\$s",
+            otherDateTemplate = "%1\$s, %2\$s",
+            includeDateForTomorrow = false,
+            locale = locale,
+            timeZone = tz
+        )
+        assertEquals("Tomorrow, 01:00", compactBeforeMidnight)
+
+        val detailedBeforeMidnight = RecordingScheduleTimeCalculator.formatEndTimeDisplay(
+            endTimeMs = window.endTimeMs,
+            nowMs = window.startTimeMs,
+            is24Hour = true,
+            tomorrowTemplate = "Tomorrow, %1\$s",
+            tomorrowWithDateTemplate = "Tomorrow (%1\$s), %2\$s",
+            otherDateTemplate = "%1\$s, %2\$s",
+            includeDateForTomorrow = true,
+            locale = locale,
+            timeZone = tz
+        )
+        assertTrue(detailedBeforeMidnight.startsWith("Tomorrow ("))
+        assertTrue(detailedBeforeMidnight.endsWith("), 01:00"))
+
+        // At 00:05 on Dec 13 (35 min after start): now SAME_DAY, no stale "Tomorrow"
+        val afterMidnightNow = window.startTimeMs + 35L * 60_000L
+        assertEquals(
+            RelativeDayRelation.SAME_DAY,
+            RecordingScheduleTimeCalculator.relativeDayRelation(afterMidnightNow, window.endTimeMs, tz)
+        )
+        assertTrue(
+            RecordingScheduleTimeCalculator.localDayKey(window.startTimeMs, tz) !=
+                RecordingScheduleTimeCalculator.localDayKey(afterMidnightNow, tz)
+        )
+        val afterMidnightDisplay = RecordingScheduleTimeCalculator.formatEndTimeDisplay(
+            endTimeMs = window.endTimeMs,
+            nowMs = afterMidnightNow,
+            is24Hour = true,
+            tomorrowTemplate = "Tomorrow, %1\$s",
+            tomorrowWithDateTemplate = "Tomorrow (%1\$s), %2\$s",
+            otherDateTemplate = "%1\$s, %2\$s",
+            includeDateForTomorrow = true,
+            locale = locale,
+            timeZone = tz
+        )
+        assertEquals("01:00", afterMidnightDisplay)
+    }
+
+    @Test
+    fun recordingState_tracksUniqueSessionAndScheduleIds() {
+        val state = RecordManager.RecordingState(
+            isRecording = true,
+            sessionId = 42L,
+            scheduleId = "sched-abc",
+            stationName = "SRF 3",
+            stationUuid = "uuid-srf3",
+            isScheduled = true
+        )
+        assertEquals(42L, state.sessionId)
+        assertEquals("sched-abc", state.scheduleId)
+    }
+}

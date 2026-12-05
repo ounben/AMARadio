@@ -32,20 +32,41 @@ class RecordManager private constructor(private val context: Context) {
 
     data class RecordingState(
         val isRecording: Boolean = false,
+        val sessionId: Long = 0L,
+        val scheduleId: String? = null,
         val stationName: String = "",
         val stationUuid: String = "",
         val currentTrackTitle: String = "",
         val startTimeMs: Long = 0L,
         val durationMs: Long = 0L,
+        val plannedDurationMs: Long = 0L,
+        val plannedEndTimeMs: Long = 0L,
+        val isScheduled: Boolean = false,
         val fileSizeBytes: Long = 0L,
         val formatExtension: String = "mp3",
         val error: String? = null
-    )
+    ) {
+        val hasPlannedEnd: Boolean
+            get() = isRecording && plannedEndTimeMs > 0L
+
+        /**
+         * Returns remaining milliseconds until [plannedEndTimeMs], or `null` when recording is
+         * unlimited (no planned end time) or inactive. Safely clamps to 0 to never crash or overflow.
+         */
+        fun remainingMs(nowMs: Long = System.currentTimeMillis()): Long? {
+            if (!hasPlannedEnd) return null
+            return (plannedEndTimeMs - nowMs).coerceAtLeast(0L)
+        }
+    }
 
     private class RecordingSession(
         val id: Long,
         val station: DataRadioStation,
-        val startTimeMs: Long
+        val startTimeMs: Long,
+        val plannedDurationMs: Long,
+        val plannedEndTimeMs: Long,
+        val isScheduled: Boolean,
+        val scheduleId: String? = null
     ) {
         @Volatile var isActive: Boolean = true
         @Volatile var initialFormatDetected: Boolean = false
@@ -92,34 +113,136 @@ class RecordManager private constructor(private val context: Context) {
         }
     }
 
-    private fun startSessionLocked(station: DataRadioStation, timerDurationMs: Long) {
+    /**
+     * Cleanly stops and finalizes any currently running recording (waiting for its file and DB
+     * record to be completely written, and cancelling any previous backup stop alarm) before
+     * starting a scheduled recording up to [plannedEndTimeMs].
+     *
+     * Returns the unique [RecordingSession.id] if the recording was started, or `null` otherwise.
+     */
+    suspend fun stopActiveAndStartScheduledRecording(
+        station: DataRadioStation,
+        plannedEndTimeMs: Long,
+        scheduleId: String
+    ): Long? = withContext(Dispatchers.IO) {
+        try {
+            val previousSession = synchronized(sessionLock) {
+                detachActiveSessionLocked(stopForegroundService = false)
+            }
+            if (previousSession != null) {
+                Log.i(
+                    com.ounben.amaradio.recorder.schedule.RECORDING_SCHEDULE_TAG,
+                    "Stopping active recording [session=${previousSession.id}] '${previousSession.station.Name}' cleanly before starting '${station.Name}'"
+                )
+                finalizeDetachedSessionBlocking(previousSession)
+                Log.i(
+                    com.ounben.amaradio.recorder.schedule.RECORDING_SCHEDULE_TAG,
+                    "Previous recording [session=${previousSession.id}] '${previousSession.station.Name}' finalized cleanly"
+                )
+            }
+
+            val now = System.currentTimeMillis()
+            val remainingDuration = plannedEndTimeMs - now
+            if (remainingDuration <= 5_000L) {
+                Log.w(
+                    com.ounben.amaradio.recorder.schedule.RECORDING_SCHEDULE_TAG,
+                    "Scheduled window for '${station.Name}' expired before recording could start"
+                )
+                return@withContext null
+            }
+
+            val startedSession = synchronized(sessionLock) {
+                if (activeSession != null) {
+                    Log.w(
+                        com.ounben.amaradio.recorder.schedule.RECORDING_SCHEDULE_TAG,
+                        "Another recording started concurrently while preparing '${station.Name}'"
+                    )
+                    return@withContext null
+                }
+                startSessionLocked(
+                    station = station,
+                    timerDurationMs = remainingDuration,
+                    explicitEndTimeMs = plannedEndTimeMs,
+                    isScheduled = true,
+                    scheduleId = scheduleId,
+                    alreadyInForegroundService = true
+                )
+            }
+            startedSession.id
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(
+                com.ounben.amaradio.recorder.schedule.RECORDING_SCHEDULE_TAG,
+                "Failed transitioning to scheduled recording '${station.Name}'",
+                t
+            )
+            null
+        }
+    }
+
+    private fun startSessionLocked(
+        station: DataRadioStation,
+        timerDurationMs: Long,
+        explicitEndTimeMs: Long = 0L,
+        isScheduled: Boolean = false,
+        scheduleId: String? = null,
+        alreadyInForegroundService: Boolean = false
+    ): RecordingSession {
+        val startTimeMs = System.currentTimeMillis()
+        val computedEndTimeMs = when {
+            explicitEndTimeMs > startTimeMs -> explicitEndTimeMs
+            timerDurationMs > 0L && timerDurationMs <= Long.MAX_VALUE - startTimeMs -> startTimeMs + timerDurationMs
+            else -> 0L
+        }
+        val effectiveDurationMs = if (computedEndTimeMs > startTimeMs) {
+            computedEndTimeMs - startTimeMs
+        } else {
+            0L
+        }
+
         val session = RecordingSession(
             id = sessionIdGenerator.incrementAndGet(),
             station = station,
-            startTimeMs = System.currentTimeMillis()
+            startTimeMs = startTimeMs,
+            plannedDurationMs = effectiveDurationMs,
+            plannedEndTimeMs = computedEndTimeMs,
+            isScheduled = isScheduled,
+            scheduleId = scheduleId
         )
         activeSession = session
 
         _recordingState.value = RecordingState(
             isRecording = true,
+            sessionId = session.id,
+            scheduleId = scheduleId,
             stationName = station.Name,
             stationUuid = station.StationUuid,
-            startTimeMs = session.startTimeMs
+            startTimeMs = session.startTimeMs,
+            plannedDurationMs = effectiveDurationMs,
+            plannedEndTimeMs = computedEndTimeMs,
+            isScheduled = isScheduled
         )
 
-        try {
-            RecordService.startService(context, station.Name)
-        } catch (t: Throwable) {
-            Log.e(TAG, "Failed to start RecordService for ${station.Name}", t)
+        if (!alreadyInForegroundService) {
+            try {
+                RecordService.startService(context, station.Name)
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to start RecordService for ${station.Name}", t)
+            }
         }
 
-        // Schedule auto-stop timer if duration is specified (> 0)
-        if (timerDurationMs > 0) {
+        // Schedule auto-stop timer against wall-clock end time so it stays accurate even in Doze
+        if (computedEndTimeMs > startTimeMs) {
             session.autoStopJob = recordScope.launch {
                 try {
-                    kotlinx.coroutines.delay(timerDurationMs)
+                    while (session.isActive) {
+                        val remaining = computedEndTimeMs - System.currentTimeMillis()
+                        if (remaining <= 0L) break
+                        kotlinx.coroutines.delay(minOf(remaining, 30_000L))
+                    }
                     if (session.isActive) {
-                        Log.d(TAG, "Auto-stop recording timer expired for ${station.Name}")
+                        Log.i(TAG, "Auto-stop recording timer expired for ${station.Name}")
                         stopSession(session)
                     }
                 } catch (e: CancellationException) {
@@ -142,6 +265,8 @@ class RecordManager private constructor(private val context: Context) {
             priority = Thread.MAX_PRIORITY
             start()
         }
+
+        return session
     }
 
     private inline fun updateStateIfActive(
@@ -185,6 +310,8 @@ class RecordManager private constructor(private val context: Context) {
 
         var currentStreamUrl = station.StreamUrl
         var reconnectAttempts = 0
+        val maxReconnectAttempts = if (session.isScheduled) 10 else 5
+        val reconnectDelayMs = if (session.isScheduled) 3000L else 2000L
 
         while (session.isActive) {
             var detectedHlsUrl: String? = null
@@ -205,11 +332,11 @@ class RecordManager private constructor(private val context: Context) {
                     if (!response.isSuccessful) {
                         Log.w("RecordManager", "Recording connection attempt returned HTTP ${response.code}")
                         reconnectAttempts++
-                        if (reconnectAttempts > 5) {
+                        if (reconnectAttempts > maxReconnectAttempts) {
                             stopSession(session)
                             return
                         }
-                        try { Thread.sleep(2000) } catch (_: Exception) {}
+                        try { Thread.sleep(reconnectDelayMs) } catch (_: Exception) {}
                         return@use
                     }
 
@@ -320,14 +447,14 @@ class RecordManager private constructor(private val context: Context) {
                 }
             } catch (t: Throwable) {
                 if (!session.isActive) break
-                Log.w(TAG, "Recording stream disconnected: ${t.message}. Reconnecting in 2s...", t)
+                Log.w(TAG, "Recording stream disconnected: ${t.message}. Reconnecting in ${reconnectDelayMs}ms (attempt ${reconnectAttempts + 1}/$maxReconnectAttempts)...", t)
                 reconnectAttempts++
-                if (reconnectAttempts > 5) {
+                if (reconnectAttempts > maxReconnectAttempts) {
                     Log.e(TAG, "Max reconnect attempts reached for ${station.Name}")
                     stopSession(session)
                     break
                 }
-                try { Thread.sleep(2000) } catch (_: InterruptedException) { break }
+                try { Thread.sleep(reconnectDelayMs) } catch (_: InterruptedException) { break }
             }
         }
     }
@@ -447,6 +574,23 @@ class RecordManager private constructor(private val context: Context) {
         finalizeDetachedSessionAsync(sessionToStop)
     }
 
+    /**
+     * Atomically stops the active recording ONLY if it matches the exact [sessionId] (and, when
+     * provided, [scheduleId]). Prevents stale backup stop alarms from ever interrupting a newer
+     * recording session.
+     */
+    fun stopRecordingIfMatches(sessionId: Long, scheduleId: String?): Boolean {
+        if (sessionId <= 0L) return false
+        val sessionToStop = synchronized(sessionLock) {
+            val current = activeSession ?: return false
+            if (current.id != sessionId) return false
+            if (!scheduleId.isNullOrBlank() && current.scheduleId != scheduleId) return false
+            detachActiveSessionLocked(stopForegroundService = true)
+        } ?: return false
+        finalizeDetachedSessionAsync(sessionToStop)
+        return true
+    }
+
     private fun stopSession(session: RecordingSession) {
         val sessionToStop = synchronized(sessionLock) {
             if (activeSession !== session) return
@@ -461,6 +605,18 @@ class RecordManager private constructor(private val context: Context) {
         session.isActive = false
         try { session.autoStopJob?.cancel() } catch (e: Exception) { Log.w(TAG, "Failed to cancel autoStopJob", e) }
         session.autoStopJob = null
+
+        val detachedScheduleId = session.scheduleId
+        if (!detachedScheduleId.isNullOrBlank()) {
+            try {
+                com.ounben.amaradio.recorder.schedule.RecordingScheduleManager
+                    .getInstance(context)
+                    .cancelStopAlarm(detachedScheduleId)
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to cancel backup stop alarm for schedule [$detachedScheduleId]", t)
+            }
+        }
+
         try { session.activeDecoupledRecorder?.stop() } catch (e: Exception) { Log.w(TAG, "Failed to stop decoupledRecorder", e) }
         try { session.httpClient?.dispatcher?.cancelAll() } catch (e: Exception) { Log.w(TAG, "Failed to cancel OkHttp calls", e) }
         try { session.recordingThread?.interrupt() } catch (e: Exception) { Log.w(TAG, "Failed to interrupt recordingThread", e) }
@@ -478,101 +634,103 @@ class RecordManager private constructor(private val context: Context) {
 
     private fun finalizeDetachedSessionAsync(session: RecordingSession) {
         recordScope.launch {
-            try {
-                val thread = session.recordingThread
-                if (thread != null && thread !== Thread.currentThread()) {
-                    try {
-                        thread.join(3000L)
-                    } catch (_: InterruptedException) {
-                        Log.d(TAG, "Interrupted while waiting for recording thread ${session.id}")
-                    }
-                }
-                val writer = session.mediaWriter
-                val chapters = synchronized(session.trackChapters) { session.trackChapters.toList() }
-                session.mediaWriter = null
-                if (writer != null) {
-                    val result = writer.finalizeFile(session.station.StationUuid)
-                    if (result != null) {
-                        saveRecordingToDatabase(session.station, session.startTimeMs, result, chapters)
-                    } else {
-                        Log.w(TAG, "Finalizing recording produced no output for ${session.station.Name}")
-                    }
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (t: Throwable) {
-                Log.e(TAG, "Failed to finalize recording session for ${session.station.Name}", t)
-            }
+            finalizeDetachedSessionBlocking(session)
         }
     }
 
-    private fun saveRecordingToDatabase(
+    private suspend fun finalizeDetachedSessionBlocking(session: RecordingSession) {
+        try {
+            val thread = session.recordingThread
+            if (thread != null && thread !== Thread.currentThread()) {
+                try {
+                    thread.join(5000L)
+                } catch (_: InterruptedException) {
+                    Log.d(TAG, "Interrupted while waiting for recording thread ${session.id}")
+                }
+            }
+            val writer = session.mediaWriter
+            val chapters = synchronized(session.trackChapters) { session.trackChapters.toList() }
+            session.mediaWriter = null
+            if (writer != null) {
+                val result = writer.finalizeFile(session.station.StationUuid)
+                if (result != null) {
+                    saveRecordingToDatabaseBlocking(session.station, session.startTimeMs, result, chapters)
+                } else {
+                    Log.w(TAG, "Finalizing recording produced no output for ${session.station.Name}")
+                }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to finalize recording session for ${session.station.Name}", t)
+        }
+    }
+
+    private suspend fun saveRecordingToDatabaseBlocking(
         station: DataRadioStation,
         recordingStartTimeMs: Long,
         result: MediaWriter.RecordingResult,
         chapters: List<Pair<String, Long>>
     ) {
-        recordScope.launch {
-            try {
-                val userDb = AMARadioUserDatabase.getDatabase(context)
-                val recordDao = userDb.recordDao()
+        try {
+            val userDb = AMARadioUserDatabase.getDatabase(context)
+            val recordDao = userDb.recordDao()
 
-                val recordId = recordDao.insertRecord(
-                    RecordEntity(
-                        StationUuid = station.StationUuid,
-                        Name = station.Name,
-                        Url = station.StreamUrl,
-                        Homepage = station.HomePageUrl,
-                        Favicon = station.IconUrl,
-                        Country = station.Country,
-                        CountryCode = station.CountryCode,
-                        Subcountry = station.State,
-                        Tags = station.TagsAll,
-                        Language = station.Language,
-                        Codec = station.Codec,
-                        Bitrate = station.Bitrate,
-                        Votes = station.Votes,
-                        clickcount = station.ClickCount,
-                        ClickTrend = station.ClickTrend,
-                        Hls = station.Hls,
-                        LastChangeTime = station.LastChangeTime,
-                        Creation = station.Creation,
-                        ChangeUuid = station.ChangeUuid,
-                        LastCheckOkTime = station.LastCheckOkTime,
-                        fileUri = result.uri.toString(),
-                        timestamp = recordingStartTimeMs,
-                        durationMs = result.durationMs,
-                        fileSizeBytes = result.fileSizeBytes,
-                        format = result.format.extension
-                    )
+            val recordId = recordDao.insertRecord(
+                RecordEntity(
+                    StationUuid = station.StationUuid,
+                    Name = station.Name,
+                    Url = station.StreamUrl,
+                    Homepage = station.HomePageUrl,
+                    Favicon = station.IconUrl,
+                    Country = station.Country,
+                    CountryCode = station.CountryCode,
+                    Subcountry = station.State,
+                    Tags = station.TagsAll,
+                    Language = station.Language,
+                    Codec = station.Codec,
+                    Bitrate = station.Bitrate,
+                    Votes = station.Votes,
+                    clickcount = station.ClickCount,
+                    ClickTrend = station.ClickTrend,
+                    Hls = station.Hls,
+                    LastChangeTime = station.LastChangeTime,
+                    Creation = station.Creation,
+                    ChangeUuid = station.ChangeUuid,
+                    LastCheckOkTime = station.LastCheckOkTime,
+                    fileUri = result.uri.toString(),
+                    timestamp = recordingStartTimeMs,
+                    durationMs = result.durationMs,
+                    fileSizeBytes = result.fileSizeBytes,
+                    format = result.format.extension
                 )
+            )
 
-                if (recordId > 0) {
-                    val trackEntities = chapters.map { (title, offset) ->
-                        RecordTrackEntity(
-                            recordId = recordId,
-                            trackTitle = title,
-                            offsetMs = offset,
-                            timestamp = recordingStartTimeMs + offset
-                        )
-                    }
-                    if (trackEntities.isNotEmpty()) {
-                        recordDao.insertTracks(trackEntities)
-                    }
-                    withContext(Dispatchers.Main) {
-                        try {
-                            Utils.showToast(context, com.ounben.amaradio.R.string.notify_recording_saved)
-                        } catch (t: Throwable) {
-                            Log.w(TAG, "Failed to show recording saved toast", t)
-                        }
-                        Unit
-                    }
+            if (recordId > 0) {
+                val trackEntities = chapters.map { (title, offset) ->
+                    RecordTrackEntity(
+                        recordId = recordId,
+                        trackTitle = title,
+                        offsetMs = offset,
+                        timestamp = recordingStartTimeMs + offset
+                    )
                 }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (t: Throwable) {
-                Log.e(TAG, "Error saving recording to DB", t)
+                if (trackEntities.isNotEmpty()) {
+                    recordDao.insertTracks(trackEntities)
+                }
+                withContext(Dispatchers.Main) {
+                    try {
+                        Utils.showToast(context, com.ounben.amaradio.R.string.notify_recording_saved)
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "Failed to show recording saved toast", t)
+                    }
+                    Unit
+                }
             }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "Error saving recording to DB", t)
         }
     }
 

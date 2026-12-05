@@ -449,6 +449,7 @@ fun StationOptionsDialog(
         }
     }
     var showRecordTimerDialog by remember { mutableStateOf(false) }
+    var showScheduleRecordingDialog by remember { mutableStateOf(false) }
     var showAssignPlaylistsDialog by remember { mutableStateOf(false) }
     var showStationGainDialog by remember { mutableStateOf(false) }
     var showStationEqualizerDialog by remember { mutableStateOf(false) }
@@ -700,7 +701,7 @@ fun StationOptionsDialog(
         }
     )
 
-    if (showRecordTimerDialog) {
+    if (showRecorder && showRecordTimerDialog) {
         val configuration = LocalConfiguration.current
         val locale = remember(configuration) {
             configuration.locales.takeIf { !it.isEmpty }?.get(0) ?: Locale.getDefault()
@@ -754,12 +755,44 @@ fun StationOptionsDialog(
                             colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                         )
                     }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = stringResource(R.string.action_schedule_recording),
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        },
+                        leadingContent = {
+                            Icon(
+                                imageVector = Icons.Default.Event,
+                                contentDescription = null,
+                                tint = AmaradioAmber
+                            )
+                        },
+                        modifier = Modifier.clickable {
+                            showRecordTimerDialog = false
+                            showScheduleRecordingDialog = true
+                        },
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
+                    )
                 }
             },
             confirmButton = {
                 TextButton(onClick = { showRecordTimerDialog = false }) {
                     Text(stringResource(R.string.label_button_cancel), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+            }
+        )
+    }
+
+    if (showRecorder && showScheduleRecordingDialog) {
+        com.ounben.amaradio.recorder.schedule.RecordingScheduleDialog(
+            initialStation = station,
+            onDismiss = {
+                showScheduleRecordingDialog = false
+                onDismiss()
             }
         )
     }
@@ -793,9 +826,32 @@ fun StationOptionsDialog(
     }
 
     pendingReplaceRequest?.let { (durationMs, activeStationName) ->
+        val replaceLocale = LocalConfiguration.current.locales.takeIf { !it.isEmpty }?.get(0) ?: Locale.getDefault()
+        val replaceInfiniteLabel = stringResource(R.string.timer_infinite)
+        val replaceRemainingInfo = if (recordState.isRecording) {
+            if (recordState.hasPlannedEnd) {
+                val nowMs = System.currentTimeMillis()
+                val endDisplay = com.ounben.amaradio.recorder.schedule.RecordingScheduleTimeCalculator
+                    .formatEndTimeForContext(
+                        context = context,
+                        endTimeMs = recordState.plannedEndTimeMs,
+                        nowMs = nowMs,
+                        includeDateForTomorrow = false,
+                        locale = replaceLocale
+                    )
+                val remCompact = com.ounben.amaradio.recorder.schedule.RecordingScheduleTimeCalculator
+                    .formatRemainingCompact(recordState.remainingMs(nowMs) ?: 0L)
+                stringResource(R.string.recording_ends_at_remaining, endDisplay, remCompact)
+            } else {
+                replaceInfiniteLabel
+            }
+        } else {
+            null
+        }
         com.ounben.amaradio.recorder.ReplaceRecordingWarningDialog(
             currentStationName = activeStationName,
             newStationName = station.Name,
+            currentRemainingInfo = replaceRemainingInfo,
             onConfirm = {
                 pendingReplaceRequest = null
                 com.ounben.amaradio.recorder.requestRecordingNotificationPermissionIfNeeded(context)

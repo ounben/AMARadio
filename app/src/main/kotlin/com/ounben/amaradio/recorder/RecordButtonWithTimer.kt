@@ -4,10 +4,13 @@ import android.content.Context
 import android.os.Build
 import android.util.Log
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Timer
@@ -25,7 +28,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ounben.amaradio.R
-import com.ounben.amaradio.ui.showAppToast
+import com.ounben.amaradio.recorder.schedule.RecordingScheduleDialog
+import com.ounben.amaradio.recorder.schedule.RecordingScheduleTimeCalculator
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.ui.AmaradioAmber
 import java.util.Locale
@@ -51,8 +55,35 @@ fun RecordButtonWithTimer(
     val recordManager = remember { RecordManager.getInstance(context) }
     val recordState by recordManager.recordingState.collectAsStateWithLifecycle()
     var showTimerMenu by remember { mutableStateOf(false) }
+    var showScheduleDialog by remember { mutableStateOf(false) }
     var pendingReplaceRequest by remember { mutableStateOf<Pair<Long, String>?>(null) }
-    val noStationMsg = stringResource(R.string.error_station_load)
+
+    val configuration = LocalConfiguration.current
+    val locale = remember(configuration) {
+        configuration.locales.takeIf { !it.isEmpty }?.get(0) ?: Locale.getDefault()
+    }
+    val infiniteLabel = stringResource(R.string.timer_infinite)
+
+    val activeRemainingBadge = if (recordState.isRecording) {
+        if (recordState.hasPlannedEnd) {
+            val nowMs = System.currentTimeMillis()
+            val endDisplay = RecordingScheduleTimeCalculator.formatEndTimeForContext(
+                context = context,
+                endTimeMs = recordState.plannedEndTimeMs,
+                nowMs = nowMs,
+                includeDateForTomorrow = false,
+                locale = locale
+            )
+            val remCompact = RecordingScheduleTimeCalculator.formatRemainingCompact(
+                recordState.remainingMs(nowMs) ?: 0L
+            )
+            stringResource(R.string.recording_ends_at_remaining, endDisplay, remCompact)
+        } else {
+            infiniteLabel
+        }
+    } else {
+        null
+    }
 
     val isThisStationRecording = recordState.isRecording &&
         (currentStation == null || recordState.stationUuid == currentStation.StationUuid)
@@ -65,9 +96,7 @@ fun RecordButtonWithTimer(
                 try {
                     when {
                         isThisStationRecording -> recordManager.stopRecording()
-                        isOtherStationRecording -> showTimerMenu = true
-                        currentStation != null -> showTimerMenu = true
-                        else -> showAppToast(context, noStationMsg)
+                        else -> showTimerMenu = true
                     }
                 } catch (t: Throwable) {
                     Log.e("RecordButtonWithTimer", "Record button click failed", t)
@@ -90,13 +119,24 @@ fun RecordButtonWithTimer(
             if (isOtherStationRecording) {
                 DropdownMenuItem(
                     text = {
-                        Text(
-                            text = "${stringResource(R.string.action_stop_recording)}: ${recordState.stationName}",
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.error,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                        Column {
+                            Text(
+                                text = "${stringResource(R.string.action_stop_recording)}: ${recordState.stationName}",
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.error,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            if (activeRemainingBadge != null) {
+                                Text(
+                                    text = activeRemainingBadge,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
                     },
                     leadingIcon = {
                         Icon(
@@ -125,54 +165,81 @@ fun RecordButtonWithTimer(
                 )
             }
 
-            val configuration = LocalConfiguration.current
-            val locale = remember(configuration) {
-                configuration.locales.takeIf { !it.isEmpty }?.get(0) ?: Locale.getDefault()
-            }
-            val infiniteLabel = stringResource(R.string.timer_infinite)
-            val timerOptions = listOf(
-                " 5 min" to 5 * 60 * 1000L,
-                "15 min" to 15 * 60 * 1000L,
-                "30 min" to 30 * 60 * 1000L,
-                " 1 h" to 60 * 60 * 1000L,
-                " 2 h" to 120 * 60 * 1000L,
-                " $infiniteLabel" to 0L
-            )
-
-            timerOptions.forEach { (label, durationMs) ->
-                val spokenLabel = remember(durationMs, infiniteLabel, locale) {
-                    if (durationMs > 0L) formatAccessibleDuration(durationMs, locale) else infiniteLabel
-                }
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            text = label,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.clearAndSetSemantics {
-                                contentDescription = spokenLabel
-                            }
-                        )
-                    },
-                    leadingIcon = { Icon(Icons.Default.Timer, contentDescription = null, tint = AmaradioAmber) },
-                    onClick = {
-                        showTimerMenu = false
-                        try {
-                            val station = currentStation ?: return@DropdownMenuItem
-                            val liveState = recordManager.recordingState.value
-                            if (liveState.isRecording && liveState.stationUuid != station.StationUuid) {
-                                pendingReplaceRequest = Pair(durationMs, liveState.stationName)
-                            } else if (!liveState.isRecording) {
-                                requestRecordingNotificationPermissionIfNeeded(context)
-                                recordManager.startRecording(station, durationMs)
-                            }
-                        } catch (t: Throwable) {
-                            Log.e("RecordButtonWithTimer", "Starting recording failed", t)
-                        }
-                    }
+            if (currentStation != null) {
+                val timerOptions = listOf(
+                    " 5 min" to 5 * 60 * 1000L,
+                    "15 min" to 15 * 60 * 1000L,
+                    "30 min" to 30 * 60 * 1000L,
+                    " 1 h" to 60 * 60 * 1000L,
+                    " 2 h" to 120 * 60 * 1000L,
+                    " $infiniteLabel" to 0L
                 )
+
+                timerOptions.forEach { (label, durationMs) ->
+                    val spokenLabel = remember(durationMs, infiniteLabel, locale) {
+                        if (durationMs > 0L) formatAccessibleDuration(durationMs, locale) else infiniteLabel
+                    }
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                text = label,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.clearAndSetSemantics {
+                                    contentDescription = spokenLabel
+                                }
+                            )
+                        },
+                        leadingIcon = { Icon(Icons.Default.Timer, contentDescription = null, tint = AmaradioAmber) },
+                        onClick = {
+                            showTimerMenu = false
+                            try {
+                                val liveState = recordManager.recordingState.value
+                                if (liveState.isRecording && liveState.stationUuid != currentStation.StationUuid) {
+                                    pendingReplaceRequest = Pair(durationMs, liveState.stationName)
+                                } else if (!liveState.isRecording) {
+                                    requestRecordingNotificationPermissionIfNeeded(context)
+                                    recordManager.startRecording(currentStation, durationMs)
+                                }
+                            } catch (t: Throwable) {
+                                Log.e("RecordButtonWithTimer", "Starting recording failed", t)
+                            }
+                        }
+                    )
+                }
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
             }
+
+            // Final option: Schedule an exact-time recording
+            DropdownMenuItem(
+                text = {
+                    Text(
+                        text = stringResource(R.string.action_schedule_recording),
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                },
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Default.Event,
+                        contentDescription = null,
+                        tint = AmaradioAmber
+                    )
+                },
+                onClick = {
+                    showTimerMenu = false
+                    showScheduleDialog = true
+                }
+            )
         }
+    }
+
+    if (showScheduleDialog) {
+        RecordingScheduleDialog(
+            initialStation = currentStation,
+            onDismiss = { showScheduleDialog = false }
+        )
     }
 
     pendingReplaceRequest?.let { (durationMs, activeStationName) ->
@@ -180,6 +247,7 @@ fun RecordButtonWithTimer(
             ReplaceRecordingWarningDialog(
                 currentStationName = activeStationName,
                 newStationName = targetStation.Name,
+                currentRemainingInfo = activeRemainingBadge,
                 onConfirm = {
                     pendingReplaceRequest = null
                     try {
@@ -201,6 +269,7 @@ fun RecordButtonWithTimer(
 fun ReplaceRecordingWarningDialog(
     currentStationName: String,
     newStationName: String,
+    currentRemainingInfo: String? = null,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -216,15 +285,28 @@ fun ReplaceRecordingWarningDialog(
             )
         },
         text = {
-            Text(
-                text = stringResource(
-                    R.string.dialog_replace_recording_message,
-                    currentStationName,
-                    newStationName
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = stringResource(
+                        R.string.dialog_replace_recording_message,
+                        currentStationName,
+                        newStationName
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                if (!currentRemainingInfo.isNullOrBlank()) {
+                    Text(
+                        text = stringResource(
+                            R.string.dialog_replace_recording_remaining_info,
+                            currentRemainingInfo
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
         },
         confirmButton = {
             TextButton(onClick = onConfirm) {

@@ -230,6 +230,19 @@ class AMARadioApp : Application(), ImageLoaderFactory, WorkConfiguration.Provide
             Log.w(TAG, "WidgetUpdateHelper initialization failed", t)
         }
 
+        // Re-verify any pending scheduled recordings on app start (only when recording feature is enabled)
+        try {
+            if (com.ounben.amaradio.recorder.schedule.isRecordingFeatureEnabled(this)) {
+                com.ounben.amaradio.recorder.schedule.RecordingScheduleManager.getInstance(this).rescheduleAllPending()
+            }
+        } catch (t: Throwable) {
+            Log.w(
+                com.ounben.amaradio.recorder.schedule.RECORDING_SCHEDULE_TAG,
+                "Rescheduling pending recordings on startup failed",
+                t
+            )
+        }
+
         Log.d(TAG, "onCreate finished")
     }
 

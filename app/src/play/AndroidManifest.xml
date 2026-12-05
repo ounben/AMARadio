@@ -4,6 +4,9 @@
     <uses-permission
         android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
         tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        tools:node="remove" />
 
     <application>
         <meta-data
@@ -12,6 +15,14 @@
 
         <service
             android:name="com.ounben.amaradio.recorder.RecordService"
+            tools:node="remove" />
+
+        <receiver
+            android:name="com.ounben.amaradio.recorder.schedule.RecordingScheduleReceiver"
+            tools:node="remove" />
+
+        <receiver
+            android:name="com.ounben.amaradio.recorder.schedule.RecordingScheduleBootReceiver"
             tools:node="remove" />
     </application>
 </manifest>
