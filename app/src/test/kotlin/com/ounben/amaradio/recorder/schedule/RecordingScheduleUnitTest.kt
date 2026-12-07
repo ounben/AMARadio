@@ -1,5 +1,7 @@
 package com.ounben.amaradio.recorder.schedule
 
+import com.ounben.amaradio.database.user.FavoriteListEntity
+import com.ounben.amaradio.database.user.FavoriteListItemEntity
 import com.ounben.amaradio.recorder.RecordManager
 import com.ounben.amaradio.station.DataRadioStation
 import org.junit.Assert.assertEquals
@@ -263,5 +265,76 @@ class RecordingScheduleUnitTest {
         )
         assertEquals(42L, state.sessionId)
         assertEquals("sched-abc", state.scheduleId)
+    }
+
+    @Test
+    fun stationPickerHelper_buildsOrderedSourcesWithPlaylistsAndSkipsEmptyPlaylists() {
+        val srf3 = DataRadioStation(Name = "SRF 3", StationUuid = "u-srf3", StreamUrl = "https://example.com/3")
+        val srf1 = DataRadioStation(Name = "SRF 1", StationUuid = "u-srf1", StreamUrl = "https://example.com/1")
+        val jazz = DataRadioStation(Name = "Radio Swiss Jazz", StationUuid = "u-jazz", StreamUrl = "https://example.com/j")
+        val custom = DataRadioStation(Name = "My Custom", StationUuid = "u-custom", StreamUrl = "https://example.com/c")
+
+        val listB = FavoriteListEntity(id = "list-b", name = "Jazz", displayOrder = 1, createdAt = 200L)
+        val listA = FavoriteListEntity(id = "list-a", name = "Swiss", displayOrder = 0, createdAt = 100L)
+        val listEmpty = FavoriteListEntity(id = "list-empty", name = "Empty", displayOrder = 2, createdAt = 300L)
+
+        val items = listOf(
+            FavoriteListItemEntity(listId = "list-a", stationUuid = "u-srf1", displayOrder = 1, addedAt = 10L),
+            FavoriteListItemEntity(listId = "list-a", stationUuid = "u-srf3", displayOrder = 0, addedAt = 20L),
+            FavoriteListItemEntity(listId = "list-b", stationUuid = "u-jazz", displayOrder = 0, addedAt = 30L),
+            FavoriteListItemEntity(listId = "list-empty", stationUuid = "u-missing", displayOrder = 0, addedAt = 40L)
+        )
+
+        val sources = ScheduleStationPickerHelper.buildSources(
+            currentStation = srf3,
+            favorites = listOf(srf3, srf1, jazz),
+            favoriteLists = listOf(listB, listA, listEmpty),
+            favoriteListItems = items,
+            history = listOf(srf3, srf1),
+            customStations = listOf(custom)
+        )
+
+        assertEquals(
+            listOf(
+                ScheduleStationSourceType.CURRENT,
+                ScheduleStationSourceType.FAVORITES,
+                ScheduleStationSourceType.PLAYLIST,
+                ScheduleStationSourceType.PLAYLIST,
+                ScheduleStationSourceType.RECENT,
+                ScheduleStationSourceType.CUSTOM
+            ),
+            sources.map { it.type }
+        )
+
+        // Playlists sorted by displayOrder, items sorted by displayOrder, empty playlist skipped
+        val playlistSources = sources.filter { it.type == ScheduleStationSourceType.PLAYLIST }
+        assertEquals(listOf("Swiss", "Jazz"), playlistSources.map { it.playlistName })
+        assertEquals(listOf("u-srf3", "u-srf1"), playlistSources[0].stations.map { it.StationUuid })
+        assertEquals(listOf("u-jazz"), playlistSources[1].stations.map { it.StationUuid })
+
+        // SRF 3 remains visible in Current, Favorites, Playlist "Swiss", and Recent
+        assertEquals(listOf("u-srf3"), sources[0].stations.map { it.StationUuid })
+        assertTrue(sources[1].stations.any { it.StationUuid == "u-srf3" })
+        assertTrue(playlistSources[0].stations.any { it.StationUuid == "u-srf3" })
+        assertTrue(sources[4].stations.any { it.StationUuid == "u-srf3" })
+
+        // Default prefers Favorites when available
+        assertEquals(ScheduleStationPickerHelper.KEY_FAVORITES, ScheduleStationPickerHelper.defaultSourceKey(sources))
+    }
+
+    @Test
+    fun stationPickerHelper_defaultSourceFallsBackWhenNoFavorites() {
+        val srf3 = DataRadioStation(Name = "SRF 3", StationUuid = "u-srf3", StreamUrl = "https://example.com/3")
+        val sources = ScheduleStationPickerHelper.buildSources(
+            currentStation = srf3,
+            favorites = emptyList(),
+            favoriteLists = emptyList(),
+            favoriteListItems = emptyList(),
+            history = emptyList(),
+            customStations = emptyList()
+        )
+        assertEquals(1, sources.size)
+        assertEquals(ScheduleStationPickerHelper.KEY_CURRENT, ScheduleStationPickerHelper.defaultSourceKey(sources))
+        assertNull(ScheduleStationPickerHelper.defaultSourceKey(emptyList()))
     }
 }

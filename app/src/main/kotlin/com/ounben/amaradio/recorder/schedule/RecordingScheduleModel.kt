@@ -4,6 +4,8 @@ import android.content.Context
 import android.text.format.DateFormat
 import android.util.Log
 import com.ounben.amaradio.R
+import com.ounben.amaradio.database.user.FavoriteListEntity
+import com.ounben.amaradio.database.user.FavoriteListItemEntity
 import com.ounben.amaradio.station.DataRadioStation
 import kotlinx.serialization.Serializable
 import java.text.SimpleDateFormat
@@ -456,5 +458,131 @@ object RecordingScheduleTimeCalculator {
             minutes > 0L -> "${minutes}m"
             else -> "${seconds.coerceAtLeast(1L)}s"
         }
+    }
+}
+
+enum class ScheduleStationSourceType {
+    CURRENT,
+    FAVORITES,
+    PLAYLIST,
+    RECENT,
+    CUSTOM
+}
+
+data class ScheduleStationSource(
+    val key: String,
+    val type: ScheduleStationSourceType,
+    val playlistName: String? = null,
+    val stations: List<DataRadioStation>
+)
+
+object ScheduleStationPickerHelper {
+    const val KEY_CURRENT = "current"
+    const val KEY_FAVORITES = "favorites"
+    const val KEY_RECENT = "recent"
+    const val KEY_CUSTOM = "custom"
+    const val PLAYLIST_KEY_PREFIX = "playlist:"
+
+    /**
+     * Builds the ordered, non-empty station source list for the two-step station picker:
+     * Currently playing, Favorites, each non-empty Playlist, Recently played, Custom stations.
+     * Stations are deduplicated within each source (not across sources), so selecting a playlist
+     * always displays all stations belonging to that playlist.
+     */
+    fun buildSources(
+        currentStation: DataRadioStation?,
+        favorites: List<DataRadioStation>,
+        favoriteLists: List<FavoriteListEntity>,
+        favoriteListItems: List<FavoriteListItemEntity>,
+        history: List<DataRadioStation>,
+        customStations: List<DataRadioStation>
+    ): List<ScheduleStationSource> {
+        val sources = mutableListOf<ScheduleStationSource>()
+
+        if (currentStation != null && currentStation.StationUuid.isNotBlank()) {
+            sources.add(
+                ScheduleStationSource(
+                    key = KEY_CURRENT,
+                    type = ScheduleStationSourceType.CURRENT,
+                    stations = listOf(currentStation)
+                )
+            )
+        }
+
+        val validFavorites = deduplicateValidStations(favorites)
+        if (validFavorites.isNotEmpty()) {
+            sources.add(
+                ScheduleStationSource(
+                    key = KEY_FAVORITES,
+                    type = ScheduleStationSourceType.FAVORITES,
+                    stations = validFavorites
+                )
+            )
+        }
+
+        if (favoriteLists.isNotEmpty() && favoriteListItems.isNotEmpty()) {
+            val stationByUuid = HashMap<String, DataRadioStation>()
+            currentStation?.takeIf { it.StationUuid.isNotBlank() }?.let { stationByUuid[it.StationUuid] = it }
+            history.forEach { if (it.StationUuid.isNotBlank()) stationByUuid[it.StationUuid] = it }
+            customStations.forEach { if (it.StationUuid.isNotBlank()) stationByUuid[it.StationUuid] = it }
+            validFavorites.forEach { stationByUuid[it.StationUuid] = it }
+
+            val itemsByListId = favoriteListItems.groupBy { it.listId }
+            val orderedLists = favoriteLists.sortedWith(
+                compareBy<FavoriteListEntity> { it.displayOrder }.thenBy { it.createdAt }
+            )
+            for (list in orderedLists) {
+                val resolved = itemsByListId[list.id]
+                    .orEmpty()
+                    .sortedWith(compareBy<FavoriteListItemEntity> { it.displayOrder }.thenBy { it.addedAt })
+                    .mapNotNull { item -> stationByUuid[item.stationUuid] }
+                    .let(::deduplicateValidStations)
+                if (resolved.isNotEmpty()) {
+                    sources.add(
+                        ScheduleStationSource(
+                            key = "$PLAYLIST_KEY_PREFIX${list.id}",
+                            type = ScheduleStationSourceType.PLAYLIST,
+                            playlistName = list.name,
+                            stations = resolved
+                        )
+                    )
+                }
+            }
+        }
+
+        val validRecent = deduplicateValidStations(history)
+        if (validRecent.isNotEmpty()) {
+            sources.add(
+                ScheduleStationSource(
+                    key = KEY_RECENT,
+                    type = ScheduleStationSourceType.RECENT,
+                    stations = validRecent
+                )
+            )
+        }
+
+        val validCustom = deduplicateValidStations(customStations)
+        if (validCustom.isNotEmpty()) {
+            sources.add(
+                ScheduleStationSource(
+                    key = KEY_CUSTOM,
+                    type = ScheduleStationSourceType.CUSTOM,
+                    stations = validCustom
+                )
+            )
+        }
+
+        return sources
+    }
+
+    fun defaultSourceKey(sources: List<ScheduleStationSource>): String? {
+        if (sources.isEmpty()) return null
+        return sources.firstOrNull { it.type == ScheduleStationSourceType.FAVORITES }?.key
+            ?: sources.first().key
+    }
+
+    private fun deduplicateValidStations(stations: List<DataRadioStation>): List<DataRadioStation> {
+        val seen = HashSet<String>()
+        return stations.filter { it.StationUuid.isNotBlank() && seen.add(it.StationUuid) }
     }
 }

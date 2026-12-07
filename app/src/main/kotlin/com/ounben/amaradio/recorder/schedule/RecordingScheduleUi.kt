@@ -3,29 +3,36 @@ package com.ounben.amaradio.recorder.schedule
 import android.text.format.DateFormat
 import android.util.Log
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.BatteryAlert
 import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Keyboard
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -34,7 +41,10 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -50,6 +60,7 @@ import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -63,8 +74,10 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -78,6 +91,7 @@ import com.ounben.amaradio.recorder.formatAccessibleDuration
 import com.ounben.amaradio.recorder.requestRecordingNotificationPermissionIfNeeded
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.ui.AmaradioAmber
+import com.ounben.amaradio.ui.StationIcon
 import com.ounben.amaradio.ui.showAppToast
 import java.util.Locale
 
@@ -233,11 +247,25 @@ fun RecordingScheduleDialog(
                 }
 
                 // Station selector
+                val activeSelectedStation = selectedStation
                 ScheduleSelectorRow(
                     icon = Icons.Filled.Radio,
                     label = stringResource(R.string.schedule_recording_station),
-                    value = selectedStation?.Name?.ifBlank { null }
+                    value = activeSelectedStation?.Name?.ifBlank { null }
                         ?: stringResource(R.string.schedule_recording_no_station_selected),
+                    leadingContent = activeSelectedStation?.let { station ->
+                        {
+                            StationIcon(
+                                stationName = station.Name,
+                                stationUuid = station.StationUuid,
+                                iconUrl = station.IconUrl,
+                                cornerRadius = 6.dp,
+                                modifier = Modifier
+                                    .size(32.dp)
+                                    .clearAndSetSemantics {}
+                            )
+                        }
+                    },
                     onClick = {
                         errorMessage = null
                         showStationPicker = true
@@ -340,9 +368,19 @@ fun RecordingScheduleDialog(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .heightIn(min = 48.dp)
-                                    .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+                                    .padding(start = 10.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
+                                StationIcon(
+                                    stationName = item.stationName,
+                                    stationUuid = item.stationUuid,
+                                    iconUrl = item.iconUrl,
+                                    cornerRadius = 6.dp,
+                                    modifier = Modifier
+                                        .size(36.dp)
+                                        .clearAndSetSemantics {}
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
                                         text = item.stationName,
@@ -469,6 +507,7 @@ fun RecordingScheduleDialog(
     if (showStationPicker) {
         ScheduleStationPickerDialog(
             currentStation = initialStation,
+            selectedStationUuid = selectedStation?.StationUuid,
             onSelect = { station ->
                 selectedStation = station
                 showStationPicker = false
@@ -598,6 +637,7 @@ private fun ScheduleSelectorRow(
     icon: ImageVector,
     label: String,
     value: String,
+    leadingContent: (@Composable () -> Unit)? = null,
     onClick: () -> Unit
 ) {
     val description = "$label: $value"
@@ -619,12 +659,16 @@ private fun ScheduleSelectorRow(
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = AmaradioAmber,
-                modifier = Modifier.size(22.dp)
-            )
+            if (leadingContent != null) {
+                leadingContent()
+            } else {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = AmaradioAmber,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -725,61 +769,114 @@ private fun AccessibleTimePickerDialog(
     )
 }
 
-private sealed class StationPickerRow {
-    data class SectionHeader(val title: String) : StationPickerRow()
-    data class StationItem(val station: DataRadioStation) : StationPickerRow()
+private fun stationSourceIcon(type: ScheduleStationSourceType): ImageVector = when (type) {
+    ScheduleStationSourceType.CURRENT -> Icons.Filled.PlayArrow
+    ScheduleStationSourceType.FAVORITES -> Icons.Filled.Star
+    ScheduleStationSourceType.PLAYLIST -> Icons.AutoMirrored.Filled.QueueMusic
+    ScheduleStationSourceType.RECENT -> Icons.Filled.History
+    ScheduleStationSourceType.CUSTOM -> Icons.Filled.Radio
 }
 
 @Composable
+private fun stationSourceLabel(
+    source: ScheduleStationSource,
+    currentLabel: String,
+    favoritesLabel: String,
+    recentLabel: String,
+    customLabel: String
+): String = when (source.type) {
+    ScheduleStationSourceType.CURRENT -> currentLabel
+    ScheduleStationSourceType.FAVORITES -> favoritesLabel
+    ScheduleStationSourceType.PLAYLIST -> stringResource(
+        R.string.schedule_recording_source_playlist,
+        source.playlistName.orEmpty()
+    )
+    ScheduleStationSourceType.RECENT -> recentLabel
+    ScheduleStationSourceType.CUSTOM -> customLabel
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
 private fun ScheduleStationPickerDialog(
     currentStation: DataRadioStation?,
+    selectedStationUuid: String?,
     onSelect: (DataRadioStation) -> Unit,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
     val app = remember(context) { context.applicationContext as? AMARadioApp }
     val favorites by remember(app) {
-        app?.favouriteManager?.stationsFlow
-            ?: kotlinx.coroutines.flow.MutableStateFlow(emptyList())
+        try {
+            app?.favouriteManager?.stationsFlow
+        } catch (t: Throwable) {
+            Log.w(RECORDING_SCHEDULE_TAG, "Failed accessing favouriteManager in station picker", t)
+            null
+        } ?: kotlinx.coroutines.flow.MutableStateFlow(emptyList())
+    }.collectAsStateWithLifecycle()
+    val favoriteLists by remember(app) {
+        try {
+            app?.favoriteListManager?.listsFlow
+        } catch (t: Throwable) {
+            Log.w(RECORDING_SCHEDULE_TAG, "Failed accessing favoriteListManager.listsFlow in station picker", t)
+            null
+        } ?: kotlinx.coroutines.flow.MutableStateFlow(emptyList())
+    }.collectAsStateWithLifecycle()
+    val favoriteListItems by remember(app) {
+        try {
+            app?.favoriteListManager?.allItemsFlow
+        } catch (t: Throwable) {
+            Log.w(RECORDING_SCHEDULE_TAG, "Failed accessing favoriteListManager.allItemsFlow in station picker", t)
+            null
+        } ?: kotlinx.coroutines.flow.MutableStateFlow(emptyList())
     }.collectAsStateWithLifecycle()
     val history by remember(app) {
-        app?.historyManager?.stationsFlow
-            ?: kotlinx.coroutines.flow.MutableStateFlow(emptyList())
+        try {
+            app?.historyManager?.stationsFlow
+        } catch (t: Throwable) {
+            Log.w(RECORDING_SCHEDULE_TAG, "Failed accessing historyManager in station picker", t)
+            null
+        } ?: kotlinx.coroutines.flow.MutableStateFlow(emptyList())
     }.collectAsStateWithLifecycle()
     val customStations by remember(app) {
-        app?.customStationManager?.stationsFlow
-            ?: kotlinx.coroutines.flow.MutableStateFlow(emptyList())
+        try {
+            app?.customStationManager?.stationsFlow
+        } catch (t: Throwable) {
+            Log.w(RECORDING_SCHEDULE_TAG, "Failed accessing customStationManager in station picker", t)
+            null
+        } ?: kotlinx.coroutines.flow.MutableStateFlow(emptyList())
     }.collectAsStateWithLifecycle()
 
-    val currentHeader = stringResource(R.string.schedule_recording_section_current)
-    val favoritesHeader = stringResource(R.string.schedule_recording_section_favorites)
-    val recentHeader = stringResource(R.string.schedule_recording_section_recent)
-    val customHeader = stringResource(R.string.schedule_recording_section_custom)
+    val sourceLabel = stringResource(R.string.schedule_recording_source_label)
+    val currentLabel = stringResource(R.string.schedule_recording_section_current)
+    val favoritesLabel = stringResource(R.string.schedule_recording_section_favorites)
+    val recentLabel = stringResource(R.string.schedule_recording_section_recent)
+    val customLabel = stringResource(R.string.schedule_recording_section_custom)
 
-    val rows = remember(currentStation, favorites, history, customStations, currentHeader, favoritesHeader, recentHeader, customHeader) {
-        val seen = HashSet<String>()
-        buildList {
-            if (currentStation != null && currentStation.StationUuid.isNotBlank()) {
-                seen.add(currentStation.StationUuid)
-                add(StationPickerRow.SectionHeader(currentHeader))
-                add(StationPickerRow.StationItem(currentStation))
-            }
-            val uniqueFavs = favorites.filter { it.StationUuid.isNotBlank() && seen.add(it.StationUuid) }
-            if (uniqueFavs.isNotEmpty()) {
-                add(StationPickerRow.SectionHeader(favoritesHeader))
-                uniqueFavs.forEach { add(StationPickerRow.StationItem(it)) }
-            }
-            val uniqueHistory = history.filter { it.StationUuid.isNotBlank() && seen.add(it.StationUuid) }
-            if (uniqueHistory.isNotEmpty()) {
-                add(StationPickerRow.SectionHeader(recentHeader))
-                uniqueHistory.forEach { add(StationPickerRow.StationItem(it)) }
-            }
-            val uniqueCustom = customStations.filter { it.StationUuid.isNotBlank() && seen.add(it.StationUuid) }
-            if (uniqueCustom.isNotEmpty()) {
-                add(StationPickerRow.SectionHeader(customHeader))
-                uniqueCustom.forEach { add(StationPickerRow.StationItem(it)) }
-            }
-        }
+    val sources = remember(
+        currentStation,
+        favorites,
+        favoriteLists,
+        favoriteListItems,
+        history,
+        customStations
+    ) {
+        ScheduleStationPickerHelper.buildSources(
+            currentStation = currentStation,
+            favorites = favorites,
+            favoriteLists = favoriteLists,
+            favoriteListItems = favoriteListItems,
+            history = history,
+            customStations = customStations
+        )
+    }
+
+    var selectedSourceKey by remember { mutableStateOf<String?>(null) }
+    var sourceMenuExpanded by remember { mutableStateOf(false) }
+
+    val activeSource = remember(sources, selectedSourceKey) {
+        sources.firstOrNull { it.key == selectedSourceKey }
+            ?: sources.firstOrNull { it.key == ScheduleStationPickerHelper.defaultSourceKey(sources) }
+            ?: sources.firstOrNull()
     }
 
     AlertDialog(
@@ -795,67 +892,214 @@ private fun ScheduleStationPickerDialog(
             )
         },
         text = {
-            if (rows.isEmpty()) {
+            if (activeSource == null) {
                 Text(
                     text = stringResource(R.string.schedule_recording_no_stations_available),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             } else {
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 360.dp)
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    items(rows) { row ->
-                        when (row) {
-                            is StationPickerRow.SectionHeader -> {
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Text(
-                                    text = row.title,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = AmaradioAmber,
-                                    modifier = Modifier
-                                        .padding(horizontal = 4.dp, vertical = 4.dp)
-                                        .semantics { heading() }
-                                )
-                            }
+                    val activeLabel = stationSourceLabel(
+                        source = activeSource,
+                        currentLabel = currentLabel,
+                        favoritesLabel = favoritesLabel,
+                        recentLabel = recentLabel,
+                        customLabel = customLabel
+                    )
+                    val activeLabelWithCount = stringResource(
+                        R.string.schedule_recording_source_with_count,
+                        activeLabel,
+                        activeSource.stations.size
+                    )
+                    val selectorDescription = stringResource(
+                        R.string.schedule_recording_selector_description,
+                        sourceLabel,
+                        activeLabelWithCount
+                    )
 
-                            is StationPickerRow.StationItem -> {
-                                ListItem(
-                                    headlineContent = {
+                    // Step 1: Source / Playlist selector dropdown
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        Surface(
+                            shape = MaterialTheme.shapes.small,
+                            border = BorderStroke(1.dp, AmaradioAmber.copy(alpha = 0.7f)),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 52.dp)
+                                .semantics(mergeDescendants = true) {
+                                    contentDescription = selectorDescription
+                                }
+                                .clickable(
+                                    enabled = sources.size > 1,
+                                    role = Role.DropdownList
+                                ) {
+                                    sourceMenuExpanded = true
+                                }
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = stationSourceIcon(activeSource.type),
+                                    contentDescription = null,
+                                    tint = AmaradioAmber,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = sourceLabel,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    Text(
+                                        text = activeLabelWithCount,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                                if (sources.size > 1) {
+                                    ExposedDropdownMenuDefaults.TrailingIcon(expanded = sourceMenuExpanded)
+                                }
+                            }
+                        }
+
+                        DropdownMenu(
+                            expanded = sourceMenuExpanded,
+                            onDismissRequest = { sourceMenuExpanded = false },
+                            modifier = Modifier.background(MaterialTheme.colorScheme.surface)
+                        ) {
+                            sources.forEach { source ->
+                                val isCurrentSource = source.key == activeSource.key
+                                val itemLabel = stationSourceLabel(
+                                    source = source,
+                                    currentLabel = currentLabel,
+                                    favoritesLabel = favoritesLabel,
+                                    recentLabel = recentLabel,
+                                    customLabel = customLabel
+                                )
+                                val itemLabelWithCount = stringResource(
+                                    R.string.schedule_recording_source_with_count,
+                                    itemLabel,
+                                    source.stations.size
+                                )
+                                DropdownMenuItem(
+                                    text = {
                                         Text(
-                                            text = row.station.Name,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.SemiBold,
+                                            text = itemLabelWithCount,
+                                            color = if (isCurrentSource) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = if (isCurrentSource) FontWeight.Bold else FontWeight.Normal,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
                                         )
                                     },
-                                    supportingContent = row.station.Country.takeIf { it.isNotBlank() }?.let { country ->
+                                    leadingIcon = {
+                                        Icon(
+                                            imageVector = stationSourceIcon(source.type),
+                                            contentDescription = null,
+                                            tint = if (isCurrentSource) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    },
+                                    trailingIcon = if (isCurrentSource) {
                                         {
-                                            Text(
-                                                text = country,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
+                                            Icon(
+                                                imageVector = Icons.Filled.Check,
+                                                contentDescription = null,
+                                                tint = AmaradioAmber
                                             )
                                         }
+                                    } else {
+                                        null
                                     },
-                                    leadingContent = {
-                                        Icon(
-                                            imageVector = Icons.Filled.Radio,
-                                            contentDescription = null,
-                                            tint = AmaradioAmber
-                                        )
+                                    onClick = {
+                                        selectedSourceKey = source.key
+                                        sourceMenuExpanded = false
                                     },
                                     modifier = Modifier
                                         .heightIn(min = 48.dp)
-                                        .clickable(role = Role.Button) { onSelect(row.station) },
-                                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
+                                        .semantics { selected = isCurrentSource }
                                 )
                             }
+                        }
+                    }
+
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+
+                    // Step 2: Stations in the selected list/playlist
+                    val listState = rememberLazyListState()
+                    LaunchedEffect(activeSource.key) {
+                        listState.scrollToItem(0)
+                    }
+
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 320.dp)
+                    ) {
+                        items(
+                            items = activeSource.stations,
+                            key = { "${activeSource.key}:${it.StationUuid}" }
+                        ) { station ->
+                            val isStationSelected = !selectedStationUuid.isNullOrBlank() &&
+                                station.StationUuid == selectedStationUuid
+                            ListItem(
+                                headlineContent = {
+                                    Text(
+                                        text = station.Name,
+                                        color = if (isStationSelected) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.SemiBold,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                },
+                                supportingContent = station.Country.takeIf { it.isNotBlank() }?.let { country ->
+                                    {
+                                        Text(
+                                            text = country,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                },
+                                leadingContent = {
+                                    StationIcon(
+                                        stationName = station.Name,
+                                        stationUuid = station.StationUuid,
+                                        iconUrl = station.IconUrl,
+                                        modifier = Modifier
+                                            .size(40.dp)
+                                            .clearAndSetSemantics {}
+                                    )
+                                },
+                                trailingContent = if (isStationSelected) {
+                                    {
+                                        Icon(
+                                            imageVector = Icons.Filled.Check,
+                                            contentDescription = null,
+                                            tint = AmaradioAmber
+                                        )
+                                    }
+                                } else {
+                                    null
+                                },
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .semantics { selected = isStationSelected }
+                                    .clickable(role = Role.Button) { onSelect(station) },
+                                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
+                            )
                         }
                     }
                 }
