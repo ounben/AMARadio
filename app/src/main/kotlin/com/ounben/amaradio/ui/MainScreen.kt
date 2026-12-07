@@ -644,7 +644,10 @@ fun MainScreen(
                                     onStationClick = { station ->
                                         if (sharedPrefHasExternalPlayer(context)) showPlayerSelectorDialog = station
                                         else playerViewModel.play(station)
-                                    }
+                                    },
+                                    showScrollButtons = settingsUiState.showScrollButtons,
+                                    showShuffleButton = settingsUiState.showShuffleButton,
+                                    onShuffle = { performShufflePlay() }
                                 )
                             }
                         } else {

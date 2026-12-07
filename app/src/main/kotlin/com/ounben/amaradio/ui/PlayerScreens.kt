@@ -216,7 +216,10 @@ fun FullPlayer(
     playerViewModel: PlayerViewModel,
     trackHistoryViewModel: TrackHistoryViewModel,
     onTrackClick: (TrackHistoryEntry) -> Unit,
-    onStationClick: (com.ounben.amaradio.station.DataRadioStation) -> Unit = { playerViewModel.play(it) }
+    onStationClick: (com.ounben.amaradio.station.DataRadioStation) -> Unit = { playerViewModel.play(it) },
+    showScrollButtons: Boolean = true,
+    showShuffleButton: Boolean = false,
+    onShuffle: (() -> Unit)? = null
 ) {
     val uiState by playerViewModel.uiState.collectAsStateWithLifecycle()
     val tracks = trackHistoryViewModel.allHistoryPaged.collectAsLazyPagingItems()
@@ -663,18 +666,26 @@ fun FullPlayer(
             }
         }
 
-        HorizontalPager(
-            state = pagerState,
+        val scrollNavigationController = LocalScrollNavigationController.current
+        val showTrackScrollButtons = showScrollButtons &&
+            safeSelectedIndex == 0 &&
+            tracks.itemCount > 1 &&
+            scrollNavigationController != null
+        val activeShuffleAction = if (showShuffleButton) onShuffle else null
+
+        Box(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth(),
-            beyondViewportPageCount = 1,
-            verticalAlignment = Alignment.Top
-        ) { page ->
-            when (page) {
-                0 -> {
-                    val scrollNavigationController = LocalScrollNavigationController.current
-                    Box(modifier = Modifier.fillMaxSize()) {
+                .fillMaxWidth()
+        ) {
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.fillMaxSize(),
+                beyondViewportPageCount = 1,
+                verticalAlignment = Alignment.Top
+            ) { page ->
+                when (page) {
+                    0 -> {
                         TrackList(
                             tracks = tracks,
                             onTrackClick = {
@@ -684,44 +695,93 @@ fun FullPlayer(
                             onTrackLongClick = { trackInfoWithOptions = formatTrackInfo(it) },
                             modifier = Modifier.fillMaxSize()
                         )
-
-                        if (tracks.itemCount > 1 && scrollNavigationController != null) {
-                            ScrollNavigationButtons(
-                                onScrollToTop = {
-                                    coroutineScope.launch {
-                                        scrollNavigationController.scrollToTop()
-                                    }
-                                },
-                                onScrollToBottom = {
-                                    coroutineScope.launch {
-                                        scrollNavigationController.scrollToBottom()
-                                    }
-                                },
-                                modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .padding(end = 16.dp, bottom = 16.dp)
-                            )
-                        }
                     }
-                }
-                else -> {
-                    BoxWithConstraints(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(MaterialTheme.colorScheme.background)
-                            .padding(horizontal = 24.dp, vertical = 16.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        val isCoverArtOff = coverArtProvider == CoverArtProvider.OFF
-                        val trackShareLabel = stringResource(R.string.detail_share)
-                        if (isCoverArtOff) {
-                            val availableArtHeight = (maxHeight - 92.dp).coerceAtLeast(100.dp)
-                            val artSize = minOf(maxWidth, availableArtHeight).coerceIn(100.dp, 300.dp)
-                            Column(
-                                modifier = Modifier.fillMaxSize(),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
-                            ) {
+                    else -> {
+                        BoxWithConstraints(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(MaterialTheme.colorScheme.background)
+                                .padding(8.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            val isCoverArtOff = coverArtProvider == CoverArtProvider.OFF
+                            val trackShareLabel = stringResource(R.string.detail_share)
+                            if (isCoverArtOff) {
+                                val availableArtHeight = (maxHeight - 84.dp).coerceAtLeast(100.dp)
+                                val artSize = minOf(maxWidth, availableArtHeight).coerceAtLeast(100.dp)
+                                Column(
+                                    modifier = Modifier.fillMaxSize(),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
+                                ) {
+                                    Surface(
+                                        modifier = Modifier
+                                            .size(artSize)
+                                            .then(
+                                                if (currentTrackInfo.isNotEmpty()) {
+                                                    Modifier
+                                                        .clip(RoundedCornerShape(12.dp))
+                                                        .clickable(role = Role.Button) { trackInfoWithOptions = currentTrackInfo }
+                                                        .clearAndSetSemantics {
+                                                            contentDescription = trackShareLabel
+                                                        }
+                                                } else {
+                                                    Modifier
+                                                }
+                                            ),
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = MaterialTheme.colorScheme.surface,
+                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                        tonalElevation = 0.dp
+                                    ) {
+                                        TrackOrStationArtwork(
+                                            artUrl = activeArtUrl,
+                                            stationName = station?.Name ?: "",
+                                            stationUuid = station?.StationUuid ?: "",
+                                            stationIconUrl = station?.IconUrl,
+                                            cornerRadius = 12.dp,
+                                            modifier = Modifier.fillMaxSize()
+                                        )
+                                    }
+                                    Surface(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 8.dp)
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .clickable(role = Role.Button) { showCoverArtDialog = true },
+                                        shape = RoundedCornerShape(8.dp),
+                                        color = MaterialTheme.colorScheme.surface,
+                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                        tonalElevation = 0.dp
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.Info,
+                                                contentDescription = null,
+                                                tint = AmaradioAmber,
+                                                modifier = Modifier.size(20.dp)
+                                            )
+                                            Text(
+                                                text = stringResource(R.string.cover_art_disabled_hint),
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                modifier = Modifier.weight(1f)
+                                            )
+                                            Icon(
+                                                imageVector = Icons.Default.ChevronRight,
+                                                contentDescription = null,
+                                                tint = AmaradioAmber,
+                                                modifier = Modifier.size(20.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            } else {
+                                val artSize = minOf(maxWidth, maxHeight).coerceAtLeast(100.dp)
                                 Surface(
                                     modifier = Modifier
                                         .size(artSize)
@@ -751,76 +811,30 @@ fun FullPlayer(
                                         modifier = Modifier.fillMaxSize()
                                     )
                                 }
-                                Surface(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clip(RoundedCornerShape(8.dp))
-                                        .clickable(role = Role.Button) { showCoverArtDialog = true },
-                                    shape = RoundedCornerShape(8.dp),
-                                    color = MaterialTheme.colorScheme.surface,
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                                    tonalElevation = 0.dp
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Info,
-                                            contentDescription = null,
-                                            tint = AmaradioAmber,
-                                            modifier = Modifier.size(20.dp)
-                                        )
-                                        Text(
-                                            text = stringResource(R.string.cover_art_disabled_hint),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.weight(1f)
-                                        )
-                                        Icon(
-                                            imageVector = Icons.Default.ChevronRight,
-                                            contentDescription = null,
-                                            tint = AmaradioAmber,
-                                            modifier = Modifier.size(20.dp)
-                                        )
-                                    }
-                                }
-                            }
-                        } else {
-                            val artSize = minOf(maxWidth, maxHeight).coerceIn(140.dp, 360.dp)
-                            Surface(
-                                modifier = Modifier
-                                    .size(artSize)
-                                    .then(
-                                        if (currentTrackInfo.isNotEmpty()) {
-                                            Modifier
-                                                .clip(RoundedCornerShape(12.dp))
-                                                .clickable(role = Role.Button) { trackInfoWithOptions = currentTrackInfo }
-                                                .clearAndSetSemantics {
-                                                    contentDescription = trackShareLabel
-                                                }
-                                        } else {
-                                            Modifier
-                                        }
-                                    ),
-                                shape = RoundedCornerShape(12.dp),
-                                color = MaterialTheme.colorScheme.surface,
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                                tonalElevation = 0.dp
-                            ) {
-                                TrackOrStationArtwork(
-                                    artUrl = activeArtUrl,
-                                    stationName = station?.Name ?: "",
-                                    stationUuid = station?.StationUuid ?: "",
-                                    stationIconUrl = station?.IconUrl,
-                                    cornerRadius = 12.dp,
-                                    modifier = Modifier.fillMaxSize()
-                                )
                             }
                         }
                     }
                 }
+            }
+
+            if (showTrackScrollButtons || activeShuffleAction != null) {
+                ScrollNavigationButtons(
+                    onScrollToTop = {
+                        coroutineScope.launch {
+                            scrollNavigationController?.scrollToTop()
+                        }
+                    },
+                    onScrollToBottom = {
+                        coroutineScope.launch {
+                            scrollNavigationController?.scrollToBottom()
+                        }
+                    },
+                    showScrollButtons = showTrackScrollButtons,
+                    onShuffle = activeShuffleAction,
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(end = 16.dp, bottom = 12.dp)
+                )
             }
         }
 
