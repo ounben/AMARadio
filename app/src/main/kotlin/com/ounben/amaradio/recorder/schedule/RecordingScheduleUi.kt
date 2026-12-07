@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.BatteryAlert
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.PlayArrow
@@ -36,11 +35,11 @@ import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -53,11 +52,14 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimeInput
+import androidx.compose.material3.TimeInputDefaults
 import androidx.compose.material3.TimePicker
+import androidx.compose.material3.TimePickerDefaults
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -72,9 +74,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -203,6 +207,8 @@ fun RecordingScheduleDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surface,
+        titleContentColor = MaterialTheme.colorScheme.onSurface,
+        textContentColor = MaterialTheme.colorScheme.onSurface,
         tonalElevation = 0.dp,
         title = {
             Text(
@@ -347,7 +353,7 @@ fun RecordingScheduleDialog(
                 if (upcomingSchedules.isNotEmpty()) {
                     HorizontalDivider(
                         modifier = Modifier.padding(vertical = 4.dp),
-                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
+                        color = MaterialTheme.colorScheme.outline
                     )
                     Text(
                         text = stringResource(R.string.schedule_recording_upcoming_title),
@@ -368,7 +374,8 @@ fun RecordingScheduleDialog(
                         val cancelDesc = stringResource(R.string.schedule_recording_cancel_item, item.stationName)
                         Surface(
                             shape = MaterialTheme.shapes.small,
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(
@@ -416,9 +423,9 @@ fun RecordingScheduleDialog(
                                     modifier = Modifier.size(48.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Filled.Delete,
+                                        painter = painterResource(R.drawable.delete_24),
                                         contentDescription = cancelDesc,
-                                        tint = MaterialTheme.colorScheme.error
+                                        tint = MaterialTheme.colorScheme.onSurface
                                     )
                                 }
                             }
@@ -428,18 +435,18 @@ fun RecordingScheduleDialog(
             }
         },
         confirmButton = {
-            Button(
+            TextButton(
                 onClick = {
                     try {
                         val station = selectedStation
                         if (station == null) {
                             errorMessage = errNoStation
-                            return@Button
+                            return@TextButton
                         }
                         if (!scheduleManager.canScheduleExactAlarms()) {
                             canExactAlarms = false
                             errorMessage = errPermission
-                            return@Button
+                            return@TextButton
                         }
                         val window = RecordingScheduleTimeCalculator.computeWindow(
                             selectedDateUtcMillis = selectedDateUtcMillis,
@@ -493,16 +500,22 @@ fun RecordingScheduleDialog(
                         errorMessage = errGeneric
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = AmaradioAmber)
+                modifier = Modifier.heightIn(min = 48.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
             ) {
                 Text(
                     text = stringResource(R.string.schedule_recording_save),
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = AmaradioAmber
                 )
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+            ) {
                 Text(
                     text = stringResource(R.string.label_button_cancel),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -525,14 +538,45 @@ fun RecordingScheduleDialog(
 
     if (showDatePicker) {
         val datePickerState = rememberDatePickerState(initialSelectedDateMillis = selectedDateUtcMillis)
+        val datePickerColors = DatePickerDefaults.colors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            headlineContentColor = MaterialTheme.colorScheme.onSurface,
+            weekdayContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            subheadContentColor = MaterialTheme.colorScheme.onSurface,
+            navigationContentColor = MaterialTheme.colorScheme.onSurface,
+            yearContentColor = MaterialTheme.colorScheme.onSurface,
+            currentYearContentColor = AmaradioAmber,
+            selectedYearContentColor = Color.Black,
+            selectedYearContainerColor = AmaradioAmber,
+            dayContentColor = MaterialTheme.colorScheme.onSurface,
+            selectedDayContentColor = Color.Black,
+            selectedDayContainerColor = AmaradioAmber,
+            todayContentColor = AmaradioAmber,
+            todayDateBorderColor = AmaradioAmber,
+            dividerColor = MaterialTheme.colorScheme.outline,
+            dateTextFieldColors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = AmaradioAmber,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                focusedLabelColor = AmaradioAmber,
+                unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                cursorColor = AmaradioAmber
+            )
+        )
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
+            tonalElevation = 0.dp,
+            colors = datePickerColors,
             confirmButton = {
                 TextButton(
                     onClick = {
                         datePickerState.selectedDateMillis?.let { selectedDateUtcMillis = it }
                         showDatePicker = false
-                    }
+                    },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
                 ) {
                     Text(
                         text = stringResource(R.string.yes),
@@ -542,7 +586,11 @@ fun RecordingScheduleDialog(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) {
+                TextButton(
+                    onClick = { showDatePicker = false },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+                ) {
                     Text(
                         text = stringResource(R.string.label_button_cancel),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -550,7 +598,10 @@ fun RecordingScheduleDialog(
                 }
             }
         ) {
-            DatePicker(state = datePickerState)
+            DatePicker(
+                state = datePickerState,
+                colors = datePickerColors
+            )
         }
     }
 
@@ -591,12 +642,13 @@ private fun ScheduleWarningCard(
     isError: Boolean,
     onButtonClick: () -> Unit
 ) {
-    val accentColor = if (isError) MaterialTheme.colorScheme.error else AmaradioAmber
+    val iconTint = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+    val borderColor = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.outline
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = accentColor.copy(alpha = 0.12f)
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
         ),
-        border = BorderStroke(1.dp, accentColor.copy(alpha = 0.5f)),
+        border = BorderStroke(1.dp, borderColor),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
@@ -609,7 +661,7 @@ private fun ScheduleWarningCard(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = accentColor,
+                    tint = iconTint,
                     modifier = Modifier.size(20.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
@@ -627,12 +679,14 @@ private fun ScheduleWarningCard(
             )
             OutlinedButton(
                 onClick = onButtonClick,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {
                 Text(
                     text = buttonLabel,
                     fontWeight = FontWeight.Bold,
-                    color = accentColor
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
         }
@@ -650,7 +704,7 @@ private fun ScheduleSelectorRow(
     val description = "$label: $value"
     Surface(
         shape = MaterialTheme.shapes.small,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         color = MaterialTheme.colorScheme.surface,
         modifier = Modifier
             .fillMaxWidth()
@@ -672,7 +726,7 @@ private fun ScheduleSelectorRow(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = AmaradioAmber,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(22.dp)
                 )
             }
@@ -715,10 +769,48 @@ private fun AccessibleTimePickerDialog(
 
     val switchToInputDesc = stringResource(R.string.schedule_recording_time_picker_switch_to_input)
     val switchToClockDesc = stringResource(R.string.schedule_recording_time_picker_switch_to_clock)
+    val timePickerColors = TimePickerDefaults.colors(
+        clockDialColor = MaterialTheme.colorScheme.surfaceVariant,
+        clockDialSelectedContentColor = Color.Black,
+        clockDialContentColor = MaterialTheme.colorScheme.onSurface,
+        selectorColor = AmaradioAmber,
+        containerColor = MaterialTheme.colorScheme.surface,
+        periodSelectorBorderColor = MaterialTheme.colorScheme.outline,
+        periodSelectorSelectedContainerColor = AmaradioAmber,
+        periodSelectorContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+        periodSelectorSelectedContentColor = Color.Black,
+        periodSelectorContentColor = MaterialTheme.colorScheme.onSurface,
+        timeSelectorSelectedContainerColor = AmaradioAmber,
+        timeSelectorContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+        timeSelectorSelectedContentColor = Color.Black,
+        timeSelectorContentColor = MaterialTheme.colorScheme.onSurface
+    )
+
+    val timeInputColors = TimeInputDefaults.colors(
+        containerColor = MaterialTheme.colorScheme.surface,
+        periodSelectorBorderColor = MaterialTheme.colorScheme.outline,
+        periodSelectorSelectedContainerColor = AmaradioAmber,
+        periodSelectorContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+        periodSelectorSelectedContentColor = Color.Black,
+        periodSelectorContentColor = MaterialTheme.colorScheme.onSurface,
+        timeTextFieldColors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = AmaradioAmber,
+            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+            focusedTextColor = MaterialTheme.colorScheme.onSurface,
+            unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+            focusedLabelColor = AmaradioAmber,
+            unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            cursorColor = AmaradioAmber
+        )
+    )
 
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surface,
+        titleContentColor = MaterialTheme.colorScheme.onSurface,
+        textContentColor = MaterialTheme.colorScheme.onSurface,
         tonalElevation = 0.dp,
         title = {
             Row(
@@ -739,7 +831,7 @@ private fun AccessibleTimePickerDialog(
                     Icon(
                         imageVector = if (useKeyboardInput) Icons.Filled.AccessTime else Icons.Filled.Keyboard,
                         contentDescription = if (useKeyboardInput) switchToClockDesc else switchToInputDesc,
-                        tint = AmaradioAmber
+                        tint = MaterialTheme.colorScheme.onSurface
                     )
                 }
             }
@@ -750,14 +842,18 @@ private fun AccessibleTimePickerDialog(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 if (useKeyboardInput) {
-                    TimeInput(state = timePickerState)
+                    TimeInput(state = timePickerState, colors = timeInputColors)
                 } else {
-                    TimePicker(state = timePickerState)
+                    TimePicker(state = timePickerState, colors = timePickerColors)
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(timePickerState.hour, timePickerState.minute) }) {
+            TextButton(
+                onClick = { onConfirm(timePickerState.hour, timePickerState.minute) },
+                modifier = Modifier.heightIn(min = 48.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
+            ) {
                 Text(
                     text = stringResource(R.string.yes),
                     fontWeight = FontWeight.Bold,
@@ -766,7 +862,11 @@ private fun AccessibleTimePickerDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+            ) {
                 Text(
                     text = stringResource(R.string.label_button_cancel),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -889,6 +989,8 @@ private fun ScheduleStationPickerDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surface,
+        titleContentColor = MaterialTheme.colorScheme.onSurface,
+        textContentColor = MaterialTheme.colorScheme.onSurface,
         tonalElevation = 0.dp,
         title = {
             Text(
@@ -932,8 +1034,11 @@ private fun ScheduleStationPickerDialog(
                     Box(modifier = Modifier.fillMaxWidth()) {
                         Surface(
                             shape = MaterialTheme.shapes.small,
-                            border = BorderStroke(1.dp, AmaradioAmber.copy(alpha = 0.7f)),
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+                            border = BorderStroke(
+                                width = if (sourceMenuExpanded) 1.5.dp else 1.dp,
+                                color = if (sourceMenuExpanded) AmaradioAmber else MaterialTheme.colorScheme.outline
+                            ),
+                            color = MaterialTheme.colorScheme.surface,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 52.dp)
@@ -956,7 +1061,7 @@ private fun ScheduleStationPickerDialog(
                                 Icon(
                                     imageVector = stationSourceIcon(activeSource.type),
                                     contentDescription = null,
-                                    tint = AmaradioAmber,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(20.dp)
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
@@ -984,6 +1089,8 @@ private fun ScheduleStationPickerDialog(
                         DropdownMenu(
                             expanded = sourceMenuExpanded,
                             onDismissRequest = { sourceMenuExpanded = false },
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            tonalElevation = 0.dp,
                             modifier = Modifier.background(MaterialTheme.colorScheme.surface)
                         ) {
                             sources.forEach { source ->
@@ -1004,7 +1111,7 @@ private fun ScheduleStationPickerDialog(
                                     text = {
                                         Text(
                                             text = itemLabelWithCount,
-                                            color = if (isCurrentSource) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
+                                            color = MaterialTheme.colorScheme.onSurface,
                                             fontWeight = if (isCurrentSource) FontWeight.Bold else FontWeight.Normal,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
@@ -1014,7 +1121,7 @@ private fun ScheduleStationPickerDialog(
                                         Icon(
                                             imageVector = stationSourceIcon(source.type),
                                             contentDescription = null,
-                                            tint = if (isCurrentSource) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     },
                                     trailingIcon = if (isCurrentSource) {
@@ -1022,7 +1129,7 @@ private fun ScheduleStationPickerDialog(
                                             Icon(
                                                 imageVector = Icons.Filled.Check,
                                                 contentDescription = null,
-                                                tint = AmaradioAmber
+                                                tint = MaterialTheme.colorScheme.onSurface
                                             )
                                         }
                                     } else {
@@ -1040,7 +1147,7 @@ private fun ScheduleStationPickerDialog(
                         }
                     }
 
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline)
 
                     // Step 2: Stations in the selected list/playlist
                     val listState = rememberLazyListState()
@@ -1077,8 +1184,8 @@ private fun ScheduleStationPickerDialog(
                                     headlineContent = {
                                         Text(
                                             text = station.Name,
-                                            color = if (isStationSelected) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.SemiBold,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = if (isStationSelected) FontWeight.Bold else FontWeight.SemiBold,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
                                         )
@@ -1108,7 +1215,7 @@ private fun ScheduleStationPickerDialog(
                                             Icon(
                                                 imageVector = Icons.Filled.Check,
                                                 contentDescription = null,
-                                                tint = AmaradioAmber
+                                                tint = MaterialTheme.colorScheme.onSurface
                                             )
                                         }
                                     } else {
@@ -1147,7 +1254,11 @@ private fun ScheduleStationPickerDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+            ) {
                 Text(
                     text = stringResource(R.string.label_button_cancel),
                     color = MaterialTheme.colorScheme.onSurfaceVariant

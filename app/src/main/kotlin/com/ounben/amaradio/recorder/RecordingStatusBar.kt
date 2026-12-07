@@ -306,6 +306,8 @@ fun ActiveRecordingStatusDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surface,
+        titleContentColor = MaterialTheme.colorScheme.onSurface,
+        textContentColor = MaterialTheme.colorScheme.onSurface,
         tonalElevation = 0.dp,
         title = {
             Text(
@@ -323,7 +325,7 @@ fun ActiveRecordingStatusDialog(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                 Text(
                     text = stringResource(R.string.recording_status_elapsed, elapsedText),
                     style = MaterialTheme.typography.bodyMedium,
@@ -349,7 +351,10 @@ fun ActiveRecordingStatusDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onStopRecording) {
+            TextButton(
+                onClick = onStopRecording,
+                modifier = Modifier.heightIn(min = 48.dp)
+            ) {
                 Text(
                     text = stringResource(R.string.action_stop_recording),
                     fontWeight = FontWeight.Bold,
@@ -358,7 +363,10 @@ fun ActiveRecordingStatusDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp)
+            ) {
                 Text(
                     text = stringResource(R.string.recording_status_close),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
