@@ -31,9 +31,35 @@ internal object RecordingScheduleCodec {
     }
 }
 
+internal object RecordingScheduleFailureCodec {
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
+
+    fun encode(failures: List<RecordingScheduleFailure>): String {
+        return json.encodeToString(failures)
+    }
+
+    fun decode(raw: String?): List<RecordingScheduleFailure> {
+        if (raw.isNullOrBlank()) return emptyList()
+        return try {
+            json.decodeFromString<List<RecordingScheduleFailure>>(raw)
+                .filter { it.id.isNotBlank() && it.stationName.isNotBlank() }
+                .sortedByDescending { it.failedAtMs }
+                .take(MAX_FAILURE_HISTORY)
+        } catch (t: Throwable) {
+            Log.e(RECORDING_SCHEDULE_TAG, "Failed to decode scheduled recording failures JSON", t)
+            emptyList()
+        }
+    }
+
+    const val MAX_FAILURE_HISTORY = 25
+}
+
 /**
- * Persists scheduled recordings in dedicated SharedPreferences so Room database schemas remain
- * completely untouched. Thread-safe with reactive StateFlow updates for Compose UI.
+ * Persists scheduled recordings and failure logs in dedicated SharedPreferences so Room database
+ * schemas remain completely untouched. Thread-safe with reactive StateFlow updates for Compose UI.
  */
 class RecordingScheduleStore(context: Context) {
 
@@ -42,6 +68,9 @@ class RecordingScheduleStore(context: Context) {
     private val lock = Any()
     private val _schedules = MutableStateFlow(loadLocked())
     val schedules: StateFlow<List<RecordingSchedule>> = _schedules.asStateFlow()
+
+    private val _failures = MutableStateFlow(loadFailuresLocked())
+    val failures: StateFlow<List<RecordingScheduleFailure>> = _failures.asStateFlow()
 
     fun getAll(): List<RecordingSchedule> = synchronized(lock) {
         _schedules.value
@@ -76,6 +105,36 @@ class RecordingScheduleStore(context: Context) {
         expired
     }
 
+    fun addFailure(failure: RecordingScheduleFailure) {
+        synchronized(lock) {
+            val deduped = if (failure.scheduleId.isNotBlank()) {
+                _failures.value.filterNot { it.scheduleId == failure.scheduleId }
+            } else {
+                _failures.value
+            }
+            val updated = (listOf(failure) + deduped)
+                .sortedByDescending { it.failedAtMs }
+                .take(RecordingScheduleFailureCodec.MAX_FAILURE_HISTORY)
+            saveFailuresLocked(updated)
+        }
+    }
+
+    fun removeFailure(failureId: String): Boolean = synchronized(lock) {
+        val current = _failures.value
+        val updated = current.filterNot { it.id == failureId }
+        if (updated.size == current.size) return false
+        saveFailuresLocked(updated)
+        true
+    }
+
+    fun clearFailures() {
+        synchronized(lock) {
+            if (_failures.value.isNotEmpty()) {
+                saveFailuresLocked(emptyList())
+            }
+        }
+    }
+
     private fun loadLocked(): List<RecordingSchedule> {
         return try {
             RecordingScheduleCodec.decode(prefs.getString(KEY_SCHEDULES_JSON, null))
@@ -95,8 +154,28 @@ class RecordingScheduleStore(context: Context) {
         }
     }
 
+    private fun loadFailuresLocked(): List<RecordingScheduleFailure> {
+        return try {
+            RecordingScheduleFailureCodec.decode(prefs.getString(KEY_FAILURES_JSON, null))
+        } catch (t: Throwable) {
+            Log.e(RECORDING_SCHEDULE_TAG, "Failed loading scheduled recording failures from preferences", t)
+            emptyList()
+        }
+    }
+
+    private fun saveFailuresLocked(list: List<RecordingScheduleFailure>) {
+        try {
+            val encoded = RecordingScheduleFailureCodec.encode(list)
+            prefs.edit().putString(KEY_FAILURES_JSON, encoded).apply()
+            _failures.value = list
+        } catch (t: Throwable) {
+            Log.e(RECORDING_SCHEDULE_TAG, "Failed saving scheduled recording failures to preferences", t)
+        }
+    }
+
     companion object {
         private const val PREFS_NAME = "amaradio_recording_schedules"
         private const val KEY_SCHEDULES_JSON = "schedules_json_v1"
+        private const val KEY_FAILURES_JSON = "failures_json_v1"
     }
 }

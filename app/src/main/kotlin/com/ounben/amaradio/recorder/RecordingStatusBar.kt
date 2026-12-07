@@ -311,7 +311,7 @@ fun ActiveRecordingStatusDialog(
         tonalElevation = 0.dp,
         title = {
             Text(
-                text = stringResource(R.string.recording_status_dialog_title),
+                text = stringResource(R.string.dialog_replace_recording_title),
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.semantics { heading() }
@@ -368,7 +368,7 @@ fun ActiveRecordingStatusDialog(
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {
                 Text(
-                    text = stringResource(R.string.recording_status_close),
+                    text = stringResource(R.string.accessibility_close),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }

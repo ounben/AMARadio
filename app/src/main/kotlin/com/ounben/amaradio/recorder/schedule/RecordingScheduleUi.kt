@@ -142,6 +142,7 @@ fun RecordingScheduleDialog(
 
     val scheduleManager = remember(context) { RecordingScheduleManager.getInstance(context) }
     val upcomingSchedules by scheduleManager.schedules.collectAsStateWithLifecycle()
+    val failedSchedules by scheduleManager.failures.collectAsStateWithLifecycle()
 
     var canExactAlarms by remember { mutableStateOf(scheduleManager.canScheduleExactAlarms()) }
     var isIgnoringBatteryOpt by remember { mutableStateOf(scheduleManager.isIgnoringBatteryOptimizations()) }
@@ -166,7 +167,7 @@ fun RecordingScheduleDialog(
 
     // Hoisted strings for safe access inside non-composable click lambdas
     val errNoStation = stringResource(R.string.schedule_recording_error_no_station)
-    val errInvalidStation = stringResource(R.string.schedule_recording_error_invalid_station)
+    val errInvalidStation = stringResource(R.string.error_stream_url)
     val errPastTime = stringResource(R.string.schedule_recording_error_past_time)
     val errDurationShort = stringResource(R.string.schedule_recording_error_duration_short)
     val errDurationLong = stringResource(R.string.schedule_recording_error_duration_long)
@@ -212,7 +213,7 @@ fun RecordingScheduleDialog(
         tonalElevation = 0.dp,
         title = {
             Text(
-                text = stringResource(R.string.schedule_recording_title),
+                text = stringResource(R.string.action_schedule_recording),
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.semantics { heading() }
@@ -230,7 +231,7 @@ fun RecordingScheduleDialog(
                         icon = Icons.Filled.Warning,
                         title = stringResource(R.string.schedule_recording_permission_title),
                         message = stringResource(R.string.schedule_recording_permission_message),
-                        buttonLabel = stringResource(R.string.schedule_recording_permission_open_settings),
+                        buttonLabel = stringResource(R.string.battery_opt_open_settings),
                         isError = true,
                         onButtonClick = {
                             try {
@@ -247,7 +248,7 @@ fun RecordingScheduleDialog(
                         icon = Icons.Filled.BatteryAlert,
                         title = stringResource(R.string.schedule_recording_battery_title),
                         message = stringResource(R.string.schedule_recording_battery_message),
-                        buttonLabel = stringResource(R.string.schedule_recording_battery_open_settings),
+                        buttonLabel = stringResource(R.string.battery_opt_open_settings),
                         isError = false,
                         onButtonClick = {
                             try {
@@ -288,7 +289,7 @@ fun RecordingScheduleDialog(
                 // Date selector
                 ScheduleSelectorRow(
                     icon = Icons.Filled.CalendarMonth,
-                    label = stringResource(R.string.schedule_recording_date),
+                    label = stringResource(R.string.filter_date),
                     value = formattedDate,
                     onClick = {
                         errorMessage = null
@@ -371,7 +372,7 @@ fun RecordingScheduleDialog(
                                 locale = locale
                             )
                         }
-                        val cancelDesc = stringResource(R.string.schedule_recording_cancel_item, item.stationName)
+                        val cancelDesc = "${stringResource(R.string.action_delete)}: ${item.stationName}"
                         Surface(
                             shape = MaterialTheme.shapes.small,
                             color = MaterialTheme.colorScheme.surfaceVariant,
@@ -430,6 +431,25 @@ fun RecordingScheduleDialog(
                                 }
                             }
                         }
+                    }
+                }
+
+                // Failed scheduled recordings log
+                if (failedSchedules.isNotEmpty()) {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        color = MaterialTheme.colorScheme.outline
+                    )
+                    FailedScheduledRecordingsHeader(
+                        count = failedSchedules.size,
+                        onClearAll = { scheduleManager.clearFailures() }
+                    )
+                    failedSchedules.forEach { failure ->
+                        FailedScheduledRecordingCard(
+                            failure = failure,
+                            locale = locale,
+                            onDismiss = { scheduleManager.dismissFailure(failure.id) }
+                        )
                     }
                 }
             }
@@ -504,7 +524,7 @@ fun RecordingScheduleDialog(
                 colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
             ) {
                 Text(
-                    text = stringResource(R.string.schedule_recording_save),
+                    text = stringResource(R.string.action_save),
                     fontWeight = FontWeight.Bold,
                     color = AmaradioAmber
                 )
@@ -630,6 +650,156 @@ fun RecordingScheduleDialog(
             },
             onDismiss = { activeTimePickerTarget = null }
         )
+    }
+}
+
+@Composable
+fun FailedScheduledRecordingsHeader(
+    count: Int,
+    onClearAll: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = stringResource(R.string.recording_failed),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.error,
+            modifier = Modifier
+                .weight(1f)
+                .semantics { heading() }
+        )
+        if (count > 1) {
+            TextButton(
+                onClick = onClearAll,
+                modifier = Modifier.heightIn(min = 48.dp),
+                colors = ButtonDefaults.textButtonColors(
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            ) {
+                Text(
+                    text = stringResource(R.string.sleep_timer_clear),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun FailedScheduledRecordingCard(
+    failure: RecordingScheduleFailure,
+    locale: Locale,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val timeSummary = remember(failure.scheduledStartTimeMs, failure.scheduledEndTimeMs, failure.failedAtMs, locale) {
+        if ((failure.scheduledStartTimeMs > 0L) && (failure.scheduledEndTimeMs > failure.scheduledStartTimeMs)) {
+            RecordingScheduleTimeCalculator.formatScheduleSummary(
+                context = context,
+                startTimeMs = failure.scheduledStartTimeMs,
+                endTimeMs = failure.scheduledEndTimeMs,
+                locale = locale
+            )
+        } else {
+            val date = RecordingScheduleTimeCalculator.formatLocalDate(failure.failedAtMs, locale)
+            val clock = RecordingScheduleTimeCalculator.formatClockTime(context, failure.failedAtMs, locale)
+            "$date, $clock"
+        }
+    }
+    val failedLabel = stringResource(R.string.recording_failed)
+    val reasonBase = stringResource(failure.reason.messageResId())
+    val reasonText = when {
+        reasonBase == failedLabel && failure.detail.isBlank() -> null
+        reasonBase == failedLabel -> failure.detail
+        failure.detail.isNotBlank() -> "$reasonBase (${failure.detail})"
+        else -> reasonBase
+    }
+    val dismissDesc = "${stringResource(R.string.action_delete)}: ${failure.stationName}"
+
+    Surface(
+        shape = MaterialTheme.shapes.small,
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .padding(start = 10.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.Top
+        ) {
+            StationIcon(
+                stationName = failure.stationName,
+                stationUuid = failure.stationUuid,
+                iconUrl = failure.iconUrl.ifBlank { null },
+                cornerRadius = 6.dp,
+                modifier = Modifier
+                    .padding(top = 2.dp)
+                    .size(40.dp)
+                    .clearAndSetSemantics {}
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Warning,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Text(
+                        text = failedLabel,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+                Text(
+                    text = failure.stationName,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = timeSummary,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                if (reasonText != null) {
+                    Text(
+                        text = reasonText,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+            IconButton(
+                onClick = onDismiss,
+                modifier = Modifier.size(48.dp)
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.delete_24),
+                    contentDescription = dismissDesc,
+                    tint = MaterialTheme.colorScheme.onSurface
+                )
+            }
+        }
     }
 }
 
@@ -884,7 +1054,6 @@ private fun stationSourceIcon(type: ScheduleStationSourceType): ImageVector = wh
     ScheduleStationSourceType.CUSTOM -> Icons.Filled.Radio
 }
 
-@Composable
 private fun stationSourceLabel(
     source: ScheduleStationSource,
     currentLabel: String,
@@ -894,10 +1063,7 @@ private fun stationSourceLabel(
 ): String = when (source.type) {
     ScheduleStationSourceType.CURRENT -> currentLabel
     ScheduleStationSourceType.FAVORITES -> favoritesLabel
-    ScheduleStationSourceType.PLAYLIST -> stringResource(
-        R.string.schedule_recording_source_playlist,
-        source.playlistName.orEmpty()
-    )
+    ScheduleStationSourceType.PLAYLIST -> source.playlistName.orEmpty()
     ScheduleStationSourceType.RECENT -> recentLabel
     ScheduleStationSourceType.CUSTOM -> customLabel
 }
@@ -953,11 +1119,11 @@ private fun ScheduleStationPickerDialog(
         } ?: kotlinx.coroutines.flow.MutableStateFlow(emptyList())
     }.collectAsStateWithLifecycle()
 
-    val sourceLabel = stringResource(R.string.schedule_recording_source_label)
-    val currentLabel = stringResource(R.string.schedule_recording_section_current)
-    val favoritesLabel = stringResource(R.string.schedule_recording_section_favorites)
-    val recentLabel = stringResource(R.string.schedule_recording_section_recent)
-    val customLabel = stringResource(R.string.schedule_recording_section_custom)
+    val sourceLabel = stringResource(R.string.nav_item_stations)
+    val currentLabel = stringResource(R.string.accessibility_playing)
+    val favoritesLabel = stringResource(R.string.nav_item_starred)
+    val recentLabel = stringResource(R.string.nav_item_history)
+    val customLabel = stringResource(R.string.tab_custom_stations)
 
     val sources = remember(
         currentStation,
@@ -1019,16 +1185,8 @@ private fun ScheduleStationPickerDialog(
                         recentLabel = recentLabel,
                         customLabel = customLabel
                     )
-                    val activeLabelWithCount = stringResource(
-                        R.string.schedule_recording_source_with_count,
-                        activeLabel,
-                        activeSource.stations.size
-                    )
-                    val selectorDescription = stringResource(
-                        R.string.schedule_recording_selector_description,
-                        sourceLabel,
-                        activeLabelWithCount
-                    )
+                    val activeLabelWithCount = "$activeLabel (${activeSource.stations.size})"
+                    val selectorDescription = "$sourceLabel: $activeLabelWithCount"
 
                     // Step 1: Source / Playlist selector dropdown
                     Box(modifier = Modifier.fillMaxWidth()) {
@@ -1102,11 +1260,7 @@ private fun ScheduleStationPickerDialog(
                                     recentLabel = recentLabel,
                                     customLabel = customLabel
                                 )
-                                val itemLabelWithCount = stringResource(
-                                    R.string.schedule_recording_source_with_count,
-                                    itemLabel,
-                                    source.stations.size
-                                )
+                                val itemLabelWithCount = "$itemLabel (${source.stations.size})"
                                 DropdownMenuItem(
                                     text = {
                                         Text(

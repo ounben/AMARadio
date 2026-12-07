@@ -567,37 +567,22 @@
 
     <!-- Scheduled Recording & Active Recording End Time -->
     <string name="action_schedule_recording">Schedule recording</string>
-    <string name="schedule_recording_title">Schedule recording</string>
     <string name="schedule_recording_station">Station</string>
     <string name="schedule_recording_choose_station">Choose station</string>
     <string name="schedule_recording_no_station_selected">No station selected</string>
     <string name="schedule_recording_no_stations_available">No favorite or recent stations available. Play or star a station first.</string>
-    <string name="schedule_recording_section_current">Currently playing</string>
-    <string name="schedule_recording_section_favorites">Favorites</string>
-    <string name="schedule_recording_section_recent">Recently played</string>
-    <string name="schedule_recording_section_custom">Custom stations</string>
-    <string name="schedule_recording_source_label">Station list</string>
-    <string name="schedule_recording_source_playlist">Playlist: %1$s</string>
-    <string name="schedule_recording_source_with_count">%1$s (%2$d)</string>
-    <string name="schedule_recording_selector_description">%1$s: %2$s</string>
-    <string name="schedule_recording_date">Date</string>
     <string name="schedule_recording_start_time">Start time</string>
     <string name="schedule_recording_end_time">End time</string>
     <string name="schedule_recording_duration_summary">Duration: %1$s</string>
     <string name="schedule_recording_next_day_note">Ends next day (%1$s)</string>
-    <string name="schedule_recording_save">Schedule</string>
     <string name="schedule_recording_saved">Recording scheduled: %1$s (%2$s)</string>
     <string name="schedule_recording_cancelled">Scheduled recording cancelled</string>
     <string name="schedule_recording_upcoming_title">Scheduled recordings</string>
-    <string name="schedule_recording_cancel_item">Cancel scheduled recording for %1$s</string>
     <string name="schedule_recording_permission_title">Exact alarm permission required</string>
     <string name="schedule_recording_permission_message">To start recordings at the exact scheduled time, allow exact alarms for AMARadio in system settings.</string>
-    <string name="schedule_recording_permission_open_settings">Open settings</string>
     <string name="schedule_recording_battery_title">Background battery restriction active</string>
     <string name="schedule_recording_battery_message">Battery optimization can stop scheduled recordings while the phone is locked. Set AMARadio to Unrestricted in battery settings for reliable background recording.</string>
-    <string name="schedule_recording_battery_open_settings">Open battery settings</string>
     <string name="schedule_recording_error_no_station">Please select a station first.</string>
-    <string name="schedule_recording_error_invalid_station">Selected station has no valid stream address.</string>
     <string name="schedule_recording_error_past_time">Start time must be in the future.</string>
     <string name="schedule_recording_error_duration_short">Recording must be at least 1 minute long.</string>
     <string name="schedule_recording_error_duration_long">Recording cannot exceed 24 hours.</string>
@@ -608,17 +593,16 @@
     <string name="recording_ends_at">Ends at %1$s</string>
     <string name="recording_end_tomorrow">Tomorrow, %1$s</string>
     <string name="recording_end_tomorrow_with_date">Tomorrow (%1$s), %2$s</string>
-    <string name="recording_end_on_date">%1$s, %2$s</string>
     <string name="recording_remaining">%1$s remaining</string>
-    <string name="recording_status_dialog_title">Active recording</string>
     <string name="recording_status_elapsed">Elapsed: %1$s</string>
     <string name="recording_status_size">Size: %1$s</string>
     <string name="recording_status_ends_at">Ends at: %1$s</string>
     <string name="recording_status_remaining">Remaining: %1$s</string>
     <string name="recording_status_unlimited_detail">Until stopped manually</string>
-    <string name="recording_status_close">Close</string>
     <string name="recording_switching_notification">Preparing scheduled recording: %1$s</string>
     <string name="accessibility_recording_status_open_details">Show recording details</string>
     <string name="dialog_replace_recording_remaining_info">Current recording: %1$s</string>
+    <string name="recording_failed">Recording failed</string>
+    <string name="recording_failed_missed">Scheduled time was missed</string>
 
 </resources>

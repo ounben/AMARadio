@@ -408,18 +408,13 @@ object RecordingScheduleTimeCalculator {
         } catch (_: Throwable) {
             "Tomorrow (%1\$s), %2\$s"
         }
-        val otherDateTemplate = try {
-            context.getString(R.string.recording_end_on_date)
-        } catch (_: Throwable) {
-            "%1\$s, %2\$s"
-        }
         return formatEndTimeDisplay(
             endTimeMs = endTimeMs,
             nowMs = nowMs,
             is24Hour = is24Hour,
             tomorrowTemplate = tomorrowTemplate,
             tomorrowWithDateTemplate = tomorrowWithDateTemplate,
-            otherDateTemplate = otherDateTemplate,
+            otherDateTemplate = "%1\$s, %2\$s",
             includeDateForTomorrow = includeDateForTomorrow,
             locale = locale
         )
@@ -586,3 +581,40 @@ object ScheduleStationPickerHelper {
         return stations.filter { it.StationUuid.isNotBlank() && seen.add(it.StationUuid) }
     }
 }
+
+@Serializable
+enum class RecordingScheduleFailureReason {
+    MISSED_WINDOW,
+    BACKGROUND_START_BLOCKED,
+    EXACT_ALARM_PERMISSION_MISSING,
+    INVALID_STREAM_URL,
+    NETWORK_OR_STREAM_ERROR,
+    STORAGE_WRITE_ERROR,
+    EMPTY_RECORDING,
+    UNEXPECTED_ERROR;
+
+    fun messageResId(): Int = when (this) {
+        MISSED_WINDOW -> R.string.recording_failed_missed
+        BACKGROUND_START_BLOCKED -> R.string.schedule_recording_battery_title
+        EXACT_ALARM_PERMISSION_MISSING -> R.string.schedule_recording_permission_title
+        INVALID_STREAM_URL -> R.string.error_stream_url
+        NETWORK_OR_STREAM_ERROR -> R.string.error_station_load
+        STORAGE_WRITE_ERROR -> R.string.database_error_no_space
+        EMPTY_RECORDING -> R.string.error_play_stream
+        UNEXPECTED_ERROR -> R.string.recording_failed
+    }
+}
+
+@Serializable
+data class RecordingScheduleFailure(
+    val id: String = UUID.randomUUID().toString(),
+    val scheduleId: String,
+    val stationUuid: String,
+    val stationName: String,
+    val iconUrl: String = "",
+    val scheduledStartTimeMs: Long = 0L,
+    val scheduledEndTimeMs: Long = 0L,
+    val failedAtMs: Long = System.currentTimeMillis(),
+    val reason: RecordingScheduleFailureReason,
+    val detail: String = ""
+)

@@ -1,6 +1,9 @@
 package com.ounben.amaradio.recorder.schedule
 
 import android.app.AlarmManager
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -11,7 +14,9 @@ import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
+import androidx.core.app.NotificationCompat
 import com.ounben.amaradio.ActivityMain
+import com.ounben.amaradio.R
 import com.ounben.amaradio.recorder.RecordManager
 import com.ounben.amaradio.recorder.RecordService
 import com.ounben.amaradio.station.DataRadioStation
@@ -42,6 +47,83 @@ class RecordingScheduleManager private constructor(context: Context) {
     private val appContext = context.applicationContext
     private val store = RecordingScheduleStore(appContext)
     val schedules: StateFlow<List<RecordingSchedule>> = store.schedules
+    val failures: StateFlow<List<RecordingScheduleFailure>> = store.failures
+
+    fun getPendingSchedule(scheduleId: String): RecordingSchedule? = store.getById(scheduleId)
+
+    fun dismissFailure(failureId: String): Boolean {
+        return try {
+            val removed = store.removeFailure(failureId)
+            Log.i(RECORDING_SCHEDULE_TAG, "Dismissed scheduled recording failure [$failureId] (found=$removed)")
+            removed
+        } catch (t: Throwable) {
+            Log.e(RECORDING_SCHEDULE_TAG, "Failed dismissing scheduled recording failure [$failureId]", t)
+            false
+        }
+    }
+
+    fun clearFailures() {
+        try {
+            store.clearFailures()
+            Log.i(RECORDING_SCHEDULE_TAG, "Cleared all scheduled recording failure notices")
+        } catch (t: Throwable) {
+            Log.e(RECORDING_SCHEDULE_TAG, "Failed clearing scheduled recording failure notices", t)
+        }
+    }
+
+    fun recordFailure(
+        schedule: RecordingSchedule,
+        reason: RecordingScheduleFailureReason,
+        detail: String = ""
+    ) {
+        recordFailure(
+            scheduleId = schedule.id,
+            stationUuid = schedule.stationUuid,
+            stationName = schedule.stationName,
+            iconUrl = schedule.iconUrl,
+            scheduledStartTimeMs = schedule.startTimeMs,
+            scheduledEndTimeMs = schedule.endTimeMs,
+            reason = reason,
+            detail = detail
+        )
+    }
+
+    fun recordFailure(
+        scheduleId: String,
+        stationUuid: String,
+        stationName: String,
+        iconUrl: String = "",
+        scheduledStartTimeMs: Long = 0L,
+        scheduledEndTimeMs: Long = 0L,
+        reason: RecordingScheduleFailureReason,
+        detail: String = ""
+    ) {
+        try {
+            if (!isRecordingFeatureEnabled(appContext)) return
+            val safeName = stationName.ifBlank { "Radio" }
+            val trimmedDetail = detail.trim().take(240)
+            Log.e(
+                RECORDING_SCHEDULE_TAG,
+                "Scheduled recording FAILED [$scheduleId] '$safeName': reason=$reason" +
+                    if (trimmedDetail.isNotEmpty()) " detail=$trimmedDetail" else ""
+            )
+            val failure = RecordingScheduleFailure(
+                scheduleId = scheduleId,
+                stationUuid = stationUuid,
+                stationName = safeName,
+                iconUrl = iconUrl,
+                scheduledStartTimeMs = scheduledStartTimeMs,
+                scheduledEndTimeMs = scheduledEndTimeMs,
+                failedAtMs = System.currentTimeMillis(),
+                reason = reason,
+                detail = trimmedDetail
+            )
+            store.addFailure(failure)
+            postFailureNotification(failure)
+        } catch (t: Throwable) {
+            Log.e(RECORDING_SCHEDULE_TAG, "Failed recording scheduled failure for [$scheduleId]", t)
+        }
+    }
 
     fun canScheduleExactAlarms(): Boolean {
         return try {
@@ -179,16 +261,26 @@ class RecordingScheduleManager private constructor(context: Context) {
             }
 
             val now = System.currentTimeMillis()
+            val canExact = canScheduleExactAlarms()
             val expired = store.pruneExpired(now)
-            expired.forEach { cancelAlarmsForId(it.id) }
+            expired.forEach { schedule ->
+                cancelAlarmsForId(schedule.id)
+                recordFailure(
+                    schedule = schedule,
+                    reason = if (!canExact) {
+                        RecordingScheduleFailureReason.EXACT_ALARM_PERMISSION_MISSING
+                    } else {
+                        RecordingScheduleFailureReason.MISSED_WINDOW
+                    }
+                )
+            }
             if (expired.isNotEmpty()) {
-                Log.i(RECORDING_SCHEDULE_TAG, "Pruned ${expired.size} expired scheduled recording(s)")
+                Log.w(RECORDING_SCHEDULE_TAG, "Pruned and logged ${expired.size} missed scheduled recording(s)")
             }
 
             val pending = store.getAll()
             if (pending.isEmpty()) return
 
-            val canExact = canScheduleExactAlarms()
             for (schedule in pending) {
                 if (schedule.startTimeMs <= now && schedule.endTimeMs > now + CATCHUP_MIN_REMAINING_MS) {
                     Log.i(
@@ -203,6 +295,12 @@ class RecordingScheduleManager private constructor(context: Context) {
                     )
                     if (!started) {
                         RecordingScheduleWakeLock.releaseTransitionLock()
+                        store.remove(schedule.id)
+                        cancelAlarmsForId(schedule.id)
+                        recordFailure(
+                            schedule = schedule,
+                            reason = RecordingScheduleFailureReason.BACKGROUND_START_BLOCKED
+                        )
                     }
                 } else if (schedule.startTimeMs > now) {
                     if (canExact) {
@@ -216,6 +314,10 @@ class RecordingScheduleManager private constructor(context: Context) {
                 } else {
                     store.remove(schedule.id)
                     cancelAlarmsForId(schedule.id)
+                    recordFailure(
+                        schedule = schedule,
+                        reason = RecordingScheduleFailureReason.MISSED_WINDOW
+                    )
                 }
             }
         } catch (t: Throwable) {
@@ -227,6 +329,7 @@ class RecordingScheduleManager private constructor(context: Context) {
      * Called from [RecordService] while already running in the foreground with CPU & Wi-Fi locks held.
      */
     suspend fun executeScheduledRecording(scheduleId: String): Boolean {
+        var loadedSchedule: RecordingSchedule? = null
         return try {
             if (!isRecordingFeatureEnabled(appContext)) {
                 Log.w(RECORDING_SCHEDULE_TAG, "Ignoring scheduled recording [$scheduleId]: recording feature disabled")
@@ -238,12 +341,17 @@ class RecordingScheduleManager private constructor(context: Context) {
                 Log.w(RECORDING_SCHEDULE_TAG, "Scheduled recording [$scheduleId] not found in store (already executed or cancelled)")
                 return false
             }
+            loadedSchedule = schedule
 
             val now = System.currentTimeMillis()
             if (schedule.endTimeMs <= now + MIN_EXECUTION_REMAINING_MS) {
                 Log.w(RECORDING_SCHEDULE_TAG, "Scheduled recording [${schedule.id}] for '${schedule.stationName}' already expired")
                 store.remove(schedule.id)
                 cancelAlarmsForId(schedule.id)
+                recordFailure(
+                    schedule = schedule,
+                    reason = RecordingScheduleFailureReason.MISSED_WINDOW
+                )
                 return false
             }
 
@@ -262,16 +370,27 @@ class RecordingScheduleManager private constructor(context: Context) {
             val afterWaitNow = System.currentTimeMillis()
             if (schedule.endTimeMs <= afterWaitNow + MIN_EXECUTION_REMAINING_MS) {
                 Log.w(RECORDING_SCHEDULE_TAG, "Scheduled recording [${schedule.id}] window expired while waiting for network")
+                recordFailure(
+                    schedule = schedule,
+                    reason = RecordingScheduleFailureReason.MISSED_WINDOW,
+                    detail = "Network wakeup timeout"
+                )
                 return false
             }
 
             val startedSessionId = RecordManager.getInstance(appContext).stopActiveAndStartScheduledRecording(
                 station = schedule.toDataRadioStation(),
+                scheduledStartTimeMs = schedule.startTimeMs,
                 plannedEndTimeMs = schedule.endTimeMs,
                 scheduleId = schedule.id
             )
             if (startedSessionId == null) {
                 Log.e(RECORDING_SCHEDULE_TAG, "RecordManager did not start scheduled recording [${schedule.id}]")
+                recordFailure(
+                    schedule = schedule,
+                    reason = RecordingScheduleFailureReason.UNEXPECTED_ERROR,
+                    detail = "Could not start recording session"
+                )
                 false
             } else {
                 // Arm backup stop alarm bound strictly to this unique sessionId + scheduleId
@@ -286,6 +405,13 @@ class RecordingScheduleManager private constructor(context: Context) {
             throw e
         } catch (t: Throwable) {
             Log.e(RECORDING_SCHEDULE_TAG, "Fatal error executing scheduled recording [$scheduleId]", t)
+            loadedSchedule?.let { schedule ->
+                recordFailure(
+                    schedule = schedule,
+                    reason = RecordingScheduleFailureReason.UNEXPECTED_ERROR,
+                    detail = t.message ?: t.javaClass.simpleName
+                )
+            }
             false
         }
     }
@@ -496,6 +622,46 @@ class RecordingScheduleManager private constructor(context: Context) {
         )
     }
 
+    private fun postFailureNotification(failure: RecordingScheduleFailure) {
+        try {
+            val nm = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+            val failedLabel = appContext.getString(R.string.recording_failed)
+            val channel = NotificationChannel(
+                FAILURE_CHANNEL_ID,
+                failedLabel,
+                NotificationManager.IMPORTANCE_DEFAULT
+            ).apply {
+                description = failedLabel
+                lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+            }
+            nm.createNotificationChannel(channel)
+
+            val title = "$failedLabel: ${failure.stationName}"
+            val reasonText = appContext.getString(failure.reason.messageResId())
+            val body = if (failure.detail.isNotBlank()) {
+                "$reasonText (${failure.detail})"
+            } else {
+                reasonText
+            }
+            val openIntent = buildShowAppPendingIntent(failure.id)
+            val notification = NotificationCompat.Builder(appContext, FAILURE_CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_radio_24dp)
+                .setContentTitle(title)
+                .setContentText(body)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+                .setContentIntent(openIntent)
+                .setAutoCancel(true)
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                .build()
+
+            val notifId = FAILURE_NOTIFICATION_BASE_ID + ((failure.id.hashCode() and 0x7FFF) % 500)
+            nm.notify(notifId, notification)
+        } catch (t: Throwable) {
+            Log.w(RECORDING_SCHEDULE_TAG, "Failed posting scheduled recording failure notification", t)
+        }
+    }
+
     private fun requestCodeFor(scheduleId: String, isStop: Boolean): Int {
         val base = (scheduleId.hashCode() and 0x3FFFFFFF)
         return if (isStop) base or 0x40000000 else base
@@ -505,6 +671,8 @@ class RecordingScheduleManager private constructor(context: Context) {
         private const val NETWORK_WAKEUP_WAIT_MS = 20_000L
         private const val MIN_EXECUTION_REMAINING_MS = 5_000L
         private const val CATCHUP_MIN_REMAINING_MS = 30_000L
+        private const val FAILURE_CHANNEL_ID = "recording_schedule_failures"
+        private const val FAILURE_NOTIFICATION_BASE_ID = 3200
 
         @Volatile
         private var instance: RecordingScheduleManager? = null

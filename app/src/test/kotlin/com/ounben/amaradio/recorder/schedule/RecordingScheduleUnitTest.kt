@@ -337,4 +337,49 @@ class RecordingScheduleUnitTest {
         assertEquals(ScheduleStationPickerHelper.KEY_CURRENT, ScheduleStationPickerHelper.defaultSourceKey(sources))
         assertNull(ScheduleStationPickerHelper.defaultSourceKey(emptyList()))
     }
+
+    @Test
+    fun failureCodec_roundTripSortsNewestFirstAndCapsAtMaxHistory() {
+        val entries = (1..30).map { idx ->
+            RecordingScheduleFailure(
+                id = "fail-$idx",
+                scheduleId = "sched-$idx",
+                stationUuid = "uuid-$idx",
+                stationName = "Station $idx",
+                iconUrl = "https://example.com/icon/$idx.png",
+                scheduledStartTimeMs = 1_900_000_000_000L + idx * 60_000L,
+                scheduledEndTimeMs = 1_900_003_600_000L + idx * 60_000L,
+                failedAtMs = 1_900_000_000_000L + idx * 1000L,
+                reason = RecordingScheduleFailureReason.NETWORK_OR_STREAM_ERROR,
+                detail = "HTTP 503"
+            )
+        }
+        val invalidBlankName = RecordingScheduleFailure(
+            id = "fail-invalid",
+            scheduleId = "sched-invalid",
+            stationUuid = "uuid-invalid",
+            stationName = "",
+            failedAtMs = Long.MAX_VALUE,
+            reason = RecordingScheduleFailureReason.EMPTY_RECORDING
+        )
+
+        val encoded = RecordingScheduleFailureCodec.encode(entries + invalidBlankName)
+        val decoded = RecordingScheduleFailureCodec.decode(encoded)
+
+        assertEquals(RecordingScheduleFailureCodec.MAX_FAILURE_HISTORY, decoded.size)
+        assertEquals("fail-30", decoded.first().id)
+        assertEquals("Station 30", decoded.first().stationName)
+        assertEquals("https://example.com/icon/30.png", decoded.first().iconUrl)
+        assertEquals(RecordingScheduleFailureReason.NETWORK_OR_STREAM_ERROR, decoded.first().reason)
+        assertEquals("HTTP 503", decoded.first().detail)
+        assertEquals("fail-6", decoded.last().id)
+        assertTrue(decoded.none { it.id == "fail-invalid" })
+    }
+
+    @Test
+    fun failureReason_everyReasonMapsToNonZeroStringResource() {
+        RecordingScheduleFailureReason.entries.forEach { reason ->
+            assertTrue("Missing string resource for $reason", reason.messageResId() != 0)
+        }
+    }
 }

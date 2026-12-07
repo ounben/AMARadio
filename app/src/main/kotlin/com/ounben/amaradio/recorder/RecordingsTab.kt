@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -45,6 +46,11 @@ import com.ounben.amaradio.R
 import com.ounben.amaradio.ui.showAppToast
 import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import com.ounben.amaradio.database.user.RecordEntity
+import com.ounben.amaradio.recorder.schedule.FailedScheduledRecordingCard
+import com.ounben.amaradio.recorder.schedule.FailedScheduledRecordingsHeader
+import com.ounben.amaradio.recorder.schedule.RecordingScheduleFailure
+import com.ounben.amaradio.recorder.schedule.RecordingScheduleManager
+import com.ounben.amaradio.recorder.schedule.isRecordingFeatureEnabled
 import com.ounben.amaradio.ui.AmaradioAmber
 import com.ounben.amaradio.ui.BindListScrollRangeAccessibility
 import com.ounben.amaradio.ui.BindScrollNavigation
@@ -54,6 +60,7 @@ import com.ounben.amaradio.ui.listItemCollectionInfo
 import com.ounben.amaradio.ui.verticalScrollbar
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
@@ -65,8 +72,19 @@ private const val TAG = "RecordingsTab"
 @Composable
 fun RecordingsTab() {
     val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val locale = remember(configuration) {
+        configuration.locales.takeIf { !it.isEmpty }?.get(0) ?: Locale.getDefault()
+    }
     val coroutineScope = rememberCoroutineScope()
     val db = remember { AMARadioUserDatabase.getDatabase(context) }
+
+    val isRecorderEnabled = remember(context) { isRecordingFeatureEnabled(context) }
+    val scheduleManager = remember(context, isRecorderEnabled) {
+        if (isRecorderEnabled) RecordingScheduleManager.getInstance(context) else null
+    }
+    val emptyFailuresFlow = remember { MutableStateFlow(emptyList<RecordingScheduleFailure>()) }
+    val failedSchedules by (scheduleManager?.failures ?: emptyFailuresFlow).collectAsStateWithLifecycle()
 
     val allRecordings by db.recordDao().getAllRecordingsFlow().collectAsStateWithLifecycle(initialValue = emptyList())
     val recordedStations by db.recordDao().getRecordedStationNamesFlow().collectAsStateWithLifecycle(initialValue = emptyList())
@@ -125,19 +143,20 @@ fun RecordingsTab() {
 
         val listState = rememberLazyListState()
         val firstItemFocusRequester = remember { FocusRequester() }
+        val hasVisibleItems = recordings.isNotEmpty() || failedSchedules.isNotEmpty()
 
         BindScrollNavigation(
             listState = listState,
             firstItemFocusRequester = firstItemFocusRequester,
-            enabled = recordings.isNotEmpty()
+            enabled = hasVisibleItems
         )
         BindListScrollRangeAccessibility(
             listState = listState,
-            enabled = recordings.isNotEmpty()
+            enabled = hasVisibleItems
         )
 
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            if (recordings.isEmpty()) {
+            if (!hasVisibleItems) {
                 Box(
                     modifier = Modifier.fillMaxSize().padding(32.dp),
                     contentAlignment = Alignment.Center
@@ -156,20 +175,65 @@ fun RecordingsTab() {
                         .verticalScrollbar(listState),
                     contentPadding = PaddingValues(bottom = 16.dp)
                 ) {
-                    itemsIndexed(recordings, key = { _, it -> it.id }) { index, record ->
-                        Column {
-                            RecordingListItem(
-                                record = record,
-                                onPlay = { recordingToPlay = record },
-                                onLongClick = { recordingWithOptions = record },
-                                focusRequester = if (index == 0) firstItemFocusRequester else null,
-                                itemCollectionInfo = listItemCollectionInfo(index)
+                    // Always show failed scheduled recordings unfiltered at the top so filters never hide them
+                    if (failedSchedules.isNotEmpty()) {
+                        item(key = "failed_scheduled_header") {
+                            FailedScheduledRecordingsHeader(
+                                count = failedSchedules.size,
+                                onClearAll = { scheduleManager?.clearFailures() },
+                                modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 4.dp)
                             )
+                        }
+                        itemsIndexed(failedSchedules, key = { _, it -> "failed_${it.id}" }) { index, failure ->
+                            FailedScheduledRecordingCard(
+                                failure = failure,
+                                locale = locale,
+                                onDismiss = { scheduleManager?.dismissFailure(failure.id) },
+                                modifier = Modifier
+                                    .padding(horizontal = 12.dp, vertical = 4.dp)
+                                    .then(if (index == 0) Modifier.focusRequester(firstItemFocusRequester) else Modifier)
+                            )
+                        }
+                        item(key = "failed_scheduled_divider") {
                             HorizontalDivider(
-                                modifier = Modifier.padding(horizontal = 12.dp),
-                                thickness = 0.5.dp,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                thickness = 1.dp,
                                 color = MaterialTheme.colorScheme.outline
                             )
+                        }
+                    }
+
+                    if (recordings.isEmpty()) {
+                        item(key = "no_recordings_filtered") {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(32.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.searchpreference_no_results),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                    } else {
+                        itemsIndexed(recordings, key = { _, it -> it.id }) { index, record ->
+                            Column {
+                                RecordingListItem(
+                                    record = record,
+                                    onPlay = { recordingToPlay = record },
+                                    onLongClick = { recordingWithOptions = record },
+                                    focusRequester = if ((index == 0) && failedSchedules.isEmpty()) firstItemFocusRequester else null,
+                                    itemCollectionInfo = listItemCollectionInfo(index)
+                                )
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(horizontal = 12.dp),
+                                    thickness = 0.5.dp,
+                                    color = MaterialTheme.colorScheme.outline
+                                )
+                            }
                         }
                     }
                 }

@@ -7,7 +7,11 @@ import com.ounben.amaradio.Utils
 import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import com.ounben.amaradio.database.user.RecordEntity
 import com.ounben.amaradio.database.user.RecordTrackEntity
+import com.ounben.amaradio.recorder.schedule.RECORDING_SCHEDULE_TAG
+import com.ounben.amaradio.recorder.schedule.RecordingScheduleFailureReason
+import com.ounben.amaradio.recorder.schedule.RecordingScheduleManager
 import com.ounben.amaradio.station.DataRadioStation
+import com.ounben.amaradio.ui.showAppToast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -63,12 +67,16 @@ class RecordManager private constructor(private val context: Context) {
         val id: Long,
         val station: DataRadioStation,
         val startTimeMs: Long,
+        val scheduledStartTimeMs: Long = 0L,
         val plannedDurationMs: Long,
         val plannedEndTimeMs: Long,
         val isScheduled: Boolean,
         val scheduleId: String? = null
     ) {
         @Volatile var isActive: Boolean = true
+        @Volatile var stoppedByUser: Boolean = false
+        @Volatile var failureReason: RecordingScheduleFailureReason? = null
+        @Volatile var failureDetail: String = ""
         @Volatile var initialFormatDetected: Boolean = false
         @Volatile var mediaWriter: MediaWriter? = null
         @Volatile var activeDecoupledRecorder: ThreadDecoupledRecorder? = null
@@ -76,6 +84,13 @@ class RecordManager private constructor(private val context: Context) {
         @Volatile var recordingThread: Thread? = null
         @Volatile var autoStopJob: Job? = null
         val trackChapters: MutableList<Pair<String, Long>> = Collections.synchronizedList(mutableListOf())
+
+        fun markFailure(reason: RecordingScheduleFailureReason, detail: String = "") {
+            if (failureReason == null) {
+                failureReason = reason
+                failureDetail = detail
+            }
+        }
     }
 
     private val _recordingState = MutableStateFlow(RecordingState())
@@ -123,7 +138,8 @@ class RecordManager private constructor(private val context: Context) {
     suspend fun stopActiveAndStartScheduledRecording(
         station: DataRadioStation,
         plannedEndTimeMs: Long,
-        scheduleId: String
+        scheduleId: String,
+        scheduledStartTimeMs: Long = 0L
     ): Long? = withContext(Dispatchers.IO) {
         try {
             val previousSession = synchronized(sessionLock) {
@@ -131,12 +147,12 @@ class RecordManager private constructor(private val context: Context) {
             }
             if (previousSession != null) {
                 Log.i(
-                    com.ounben.amaradio.recorder.schedule.RECORDING_SCHEDULE_TAG,
+                    RECORDING_SCHEDULE_TAG,
                     "Stopping active recording [session=${previousSession.id}] '${previousSession.station.Name}' cleanly before starting '${station.Name}'"
                 )
                 finalizeDetachedSessionBlocking(previousSession)
                 Log.i(
-                    com.ounben.amaradio.recorder.schedule.RECORDING_SCHEDULE_TAG,
+                    RECORDING_SCHEDULE_TAG,
                     "Previous recording [session=${previousSession.id}] '${previousSession.station.Name}' finalized cleanly"
                 )
             }
@@ -145,7 +161,7 @@ class RecordManager private constructor(private val context: Context) {
             val remainingDuration = plannedEndTimeMs - now
             if (remainingDuration <= 5_000L) {
                 Log.w(
-                    com.ounben.amaradio.recorder.schedule.RECORDING_SCHEDULE_TAG,
+                    RECORDING_SCHEDULE_TAG,
                     "Scheduled window for '${station.Name}' expired before recording could start"
                 )
                 return@withContext null
@@ -154,7 +170,7 @@ class RecordManager private constructor(private val context: Context) {
             val startedSession = synchronized(sessionLock) {
                 if (activeSession != null) {
                     Log.w(
-                        com.ounben.amaradio.recorder.schedule.RECORDING_SCHEDULE_TAG,
+                        RECORDING_SCHEDULE_TAG,
                         "Another recording started concurrently while preparing '${station.Name}'"
                     )
                     return@withContext null
@@ -162,6 +178,7 @@ class RecordManager private constructor(private val context: Context) {
                 startSessionLocked(
                     station = station,
                     timerDurationMs = remainingDuration,
+                    scheduledStartTimeMs = scheduledStartTimeMs,
                     explicitEndTimeMs = plannedEndTimeMs,
                     isScheduled = true,
                     scheduleId = scheduleId,
@@ -173,7 +190,7 @@ class RecordManager private constructor(private val context: Context) {
             throw e
         } catch (t: Throwable) {
             Log.e(
-                com.ounben.amaradio.recorder.schedule.RECORDING_SCHEDULE_TAG,
+                RECORDING_SCHEDULE_TAG,
                 "Failed transitioning to scheduled recording '${station.Name}'",
                 t
             )
@@ -184,6 +201,7 @@ class RecordManager private constructor(private val context: Context) {
     private fun startSessionLocked(
         station: DataRadioStation,
         timerDurationMs: Long,
+        scheduledStartTimeMs: Long = 0L,
         explicitEndTimeMs: Long = 0L,
         isScheduled: Boolean = false,
         scheduleId: String? = null,
@@ -205,6 +223,7 @@ class RecordManager private constructor(private val context: Context) {
             id = sessionIdGenerator.incrementAndGet(),
             station = station,
             startTimeMs = startTimeMs,
+            scheduledStartTimeMs = scheduledStartTimeMs,
             plannedDurationMs = effectiveDurationMs,
             plannedEndTimeMs = computedEndTimeMs,
             isScheduled = isScheduled,
@@ -259,6 +278,10 @@ class RecordManager private constructor(private val context: Context) {
                 startIndependentRecordingStream(session)
             } catch (t: Throwable) {
                 Log.e(TAG, "Fatal error in recording thread for ${station.Name}", t)
+                session.markFailure(
+                    RecordingScheduleFailureReason.UNEXPECTED_ERROR,
+                    t.message ?: t.javaClass.simpleName
+                )
                 stopSession(session)
             }
         }, "AMARadio-Recorder-Thread-${session.id}").apply {
@@ -291,6 +314,10 @@ class RecordManager private constructor(private val context: Context) {
                 .build()
         } catch (t: Throwable) {
             Log.e(TAG, "Failed to create OkHttpClient for ${station.Name}", t)
+            session.markFailure(
+                RecordingScheduleFailureReason.NETWORK_OR_STREAM_ERROR,
+                t.message ?: t.javaClass.simpleName
+            )
             stopSession(session)
             return
         }
@@ -324,6 +351,10 @@ class RecordManager private constructor(private val context: Context) {
                         .build()
                 } catch (e: IllegalArgumentException) {
                     Log.e(TAG, "Invalid stream URL for ${station.Name}: '$currentStreamUrl'", e)
+                    session.markFailure(
+                        RecordingScheduleFailureReason.INVALID_STREAM_URL,
+                        currentStreamUrl
+                    )
                     stopSession(session)
                     break
                 }
@@ -333,6 +364,10 @@ class RecordManager private constructor(private val context: Context) {
                         Log.w("RecordManager", "Recording connection attempt returned HTTP ${response.code}")
                         reconnectAttempts++
                         if (reconnectAttempts > maxReconnectAttempts) {
+                            session.markFailure(
+                                RecordingScheduleFailureReason.NETWORK_OR_STREAM_ERROR,
+                                "HTTP ${response.code}"
+                            )
                             stopSession(session)
                             return
                         }
@@ -383,6 +418,7 @@ class RecordManager private constructor(private val context: Context) {
 
                         if (!writer.openStream(station.StationUuid)) {
                             Log.e("RecordManager", "Failed to open MediaWriter stream for ${station.Name}")
+                            session.markFailure(RecordingScheduleFailureReason.STORAGE_WRITE_ERROR)
                             stopSession(session)
                             return
                         }
@@ -418,8 +454,12 @@ class RecordManager private constructor(private val context: Context) {
                         },
                         onDiskError = { e ->
                             Log.e(TAG, "Storage full or disk write failed", e)
+                            session.markFailure(
+                                RecordingScheduleFailureReason.STORAGE_WRITE_ERROR,
+                                e.localizedMessage.orEmpty()
+                            )
                             val errMsg = try {
-                                context.getString(com.ounben.amaradio.R.string.database_error_no_space)
+                                context.getString(R.string.database_error_no_space)
                             } catch (_: Exception) {
                                 e.localizedMessage ?: "Disk write failed"
                             }
@@ -451,6 +491,10 @@ class RecordManager private constructor(private val context: Context) {
                 reconnectAttempts++
                 if (reconnectAttempts > maxReconnectAttempts) {
                     Log.e(TAG, "Max reconnect attempts reached for ${station.Name}")
+                    session.markFailure(
+                        RecordingScheduleFailureReason.NETWORK_OR_STREAM_ERROR,
+                        t.message ?: t.javaClass.simpleName
+                    )
                     stopSession(session)
                     break
                 }
@@ -485,6 +529,7 @@ class RecordManager private constructor(private val context: Context) {
                             }
                         } else {
                             Log.e(TAG, "Failed to open HLS MediaWriter stream for ${station.Name}")
+                            session.markFailure(RecordingScheduleFailureReason.STORAGE_WRITE_ERROR)
                             stopSession(session)
                             return@recordHlsStream
                         }
@@ -493,8 +538,12 @@ class RecordManager private constructor(private val context: Context) {
                         session.mediaWriter?.write(data, len)
                     } catch (t: Throwable) {
                         Log.e(TAG, "HLS disk write failed for ${station.Name}", t)
+                        session.markFailure(
+                            RecordingScheduleFailureReason.STORAGE_WRITE_ERROR,
+                            t.localizedMessage.orEmpty()
+                        )
                         val errMsg = try {
-                            context.getString(com.ounben.amaradio.R.string.database_error_no_space)
+                            context.getString(R.string.database_error_no_space)
                         } catch (_: Exception) {
                             t.localizedMessage ?: "Disk write failed"
                         }
@@ -511,8 +560,15 @@ class RecordManager private constructor(private val context: Context) {
                     }
                 }
             )
+            if (session.isActive) {
+                stopSession(session)
+            }
         } catch (t: Throwable) {
             Log.e(TAG, "HLS recording loop failed for ${station.Name}", t)
+            session.markFailure(
+                RecordingScheduleFailureReason.NETWORK_OR_STREAM_ERROR,
+                t.message ?: t.javaClass.simpleName
+            )
             stopSession(session)
         }
     }
@@ -569,6 +625,7 @@ class RecordManager private constructor(private val context: Context) {
 
     fun stopRecording() {
         val sessionToStop = synchronized(sessionLock) {
+            activeSession?.stoppedByUser = true
             detachActiveSessionLocked(stopForegroundService = true)
         } ?: return
         finalizeDetachedSessionAsync(sessionToStop)
@@ -609,7 +666,7 @@ class RecordManager private constructor(private val context: Context) {
         val detachedScheduleId = session.scheduleId
         if (!detachedScheduleId.isNullOrBlank()) {
             try {
-                com.ounben.amaradio.recorder.schedule.RecordingScheduleManager
+                RecordingScheduleManager
                     .getInstance(context)
                     .cancelStopAlarm(detachedScheduleId)
             } catch (t: Throwable) {
@@ -639,6 +696,7 @@ class RecordManager private constructor(private val context: Context) {
     }
 
     private suspend fun finalizeDetachedSessionBlocking(session: RecordingSession) {
+        var savedSuccessfully = false
         try {
             val thread = session.recordingThread
             if (thread != null && thread !== Thread.currentThread()) {
@@ -654,15 +712,75 @@ class RecordManager private constructor(private val context: Context) {
             if (writer != null) {
                 val result = writer.finalizeFile(session.station.StationUuid)
                 if (result != null) {
-                    saveRecordingToDatabaseBlocking(session.station, session.startTimeMs, result, chapters)
+                    savedSuccessfully = saveRecordingToDatabaseBlocking(session.station, session.startTimeMs, result, chapters)
+                    if (!savedSuccessfully) {
+                        session.markFailure(RecordingScheduleFailureReason.STORAGE_WRITE_ERROR, "Database save failed")
+                    }
                 } else {
                     Log.w(TAG, "Finalizing recording produced no output for ${session.station.Name}")
+                    session.markFailure(RecordingScheduleFailureReason.EMPTY_RECORDING)
                 }
+            } else {
+                Log.w(TAG, "Recording session [session=${session.id}] '${session.station.Name}' ended without writing any audio")
+                session.markFailure(RecordingScheduleFailureReason.EMPTY_RECORDING)
             }
         } catch (e: CancellationException) {
             throw e
         } catch (t: Throwable) {
             Log.e(TAG, "Failed to finalize recording session for ${session.station.Name}", t)
+            session.markFailure(
+                RecordingScheduleFailureReason.UNEXPECTED_ERROR,
+                t.message ?: t.javaClass.simpleName
+            )
+        } finally {
+            if (!savedSuccessfully && !session.stoppedByUser) {
+                val reason = session.failureReason ?: RecordingScheduleFailureReason.EMPTY_RECORDING
+                val detail = session.failureDetail
+                if (session.isScheduled) {
+                    Log.e(
+                        RECORDING_SCHEDULE_TAG,
+                        "Scheduled recording [${session.scheduleId}] [session=${session.id}] '${session.station.Name}' ended without saved file (reason=$reason, detail=$detail)"
+                    )
+                    try {
+                        RecordingScheduleManager.getInstance(context).recordFailure(
+                            scheduleId = session.scheduleId.orEmpty(),
+                            stationUuid = session.station.StationUuid,
+                            stationName = session.station.Name,
+                            iconUrl = session.station.IconUrl,
+                            scheduledStartTimeMs = if (session.scheduledStartTimeMs > 0L) session.scheduledStartTimeMs else session.startTimeMs,
+                            scheduledEndTimeMs = session.plannedEndTimeMs,
+                            reason = reason,
+                            detail = detail
+                        )
+                    } catch (t: Throwable) {
+                        Log.e(RECORDING_SCHEDULE_TAG, "Failed persisting scheduled recording failure", t)
+                    }
+                } else {
+                    Log.e(
+                        TAG,
+                        "Recording [session=${session.id}] '${session.station.Name}' failed (reason=$reason, detail=$detail)"
+                    )
+                    withContext(Dispatchers.Main) {
+                        try {
+                            val failedLabel = context.getString(R.string.recording_failed)
+                            val reasonLabel = context.getString(reason.messageResId())
+                            val msg = if (reasonLabel == failedLabel) {
+                                failedLabel
+                            } else {
+                                "$failedLabel: $reasonLabel"
+                            }
+                            showAppToast(context, msg)
+                        } catch (t: Throwable) {
+                            Log.w(TAG, "Failed showing recording error toast", t)
+                        }
+                    }
+                }
+            } else if (session.isScheduled && savedSuccessfully) {
+                Log.i(
+                    RECORDING_SCHEDULE_TAG,
+                    "Scheduled recording [${session.scheduleId}] [session=${session.id}] '${session.station.Name}' completed and saved"
+                )
+            }
         }
     }
 
@@ -671,8 +789,8 @@ class RecordManager private constructor(private val context: Context) {
         recordingStartTimeMs: Long,
         result: MediaWriter.RecordingResult,
         chapters: List<Pair<String, Long>>
-    ) {
-        try {
+    ): Boolean {
+        return try {
             val userDb = AMARadioUserDatabase.getDatabase(context)
             val recordDao = userDb.recordDao()
 
@@ -720,17 +838,21 @@ class RecordManager private constructor(private val context: Context) {
                 }
                 withContext(Dispatchers.Main) {
                     try {
-                        Utils.showToast(context, com.ounben.amaradio.R.string.notify_recording_saved)
+                        Utils.showToast(context, R.string.notify_recording_saved)
                     } catch (t: Throwable) {
                         Log.w(TAG, "Failed to show recording saved toast", t)
                     }
                     Unit
                 }
+                true
+            } else {
+                false
             }
         } catch (e: CancellationException) {
             throw e
         } catch (t: Throwable) {
             Log.e(TAG, "Error saving recording to DB", t)
+            false
         }
     }
 
