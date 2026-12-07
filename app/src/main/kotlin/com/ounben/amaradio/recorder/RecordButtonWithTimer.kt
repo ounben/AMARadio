@@ -10,10 +10,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -190,7 +190,7 @@ fun RecordButtonWithTimer(
                                 }
                             )
                         },
-                        leadingIcon = { Icon(Icons.Default.Timer, contentDescription = null, tint = AmaradioAmber) },
+                        leadingIcon = { Icon(Icons.Outlined.Timer, contentDescription = null, tint = AmaradioAmber) },
                         onClick = {
                             showTimerMenu = false
                             try {
@@ -222,7 +222,7 @@ fun RecordButtonWithTimer(
                 },
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Default.Event,
+                        imageVector = Icons.Outlined.Schedule,
                         contentDescription = null,
                         tint = AmaradioAmber
                     )

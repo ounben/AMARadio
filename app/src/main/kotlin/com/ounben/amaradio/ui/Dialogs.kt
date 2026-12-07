@@ -23,6 +23,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -738,7 +740,7 @@ fun StationOptionsDialog(
                                     }
                                 )
                             },
-                            leadingContent = { Icon(Icons.Default.Timer, contentDescription = null, tint = AmaradioAmber) },
+                            leadingContent = { Icon(Icons.Outlined.Timer, contentDescription = null, tint = AmaradioAmber) },
                             modifier = Modifier.clickable {
                                 showRecordTimerDialog = false
                                 val liveState = recordManager.recordingState.value
@@ -766,7 +768,7 @@ fun StationOptionsDialog(
                         },
                         leadingContent = {
                             Icon(
-                                imageVector = Icons.Default.Event,
+                                imageVector = Icons.Outlined.Schedule,
                                 contentDescription = null,
                                 tint = AmaradioAmber
                             )
