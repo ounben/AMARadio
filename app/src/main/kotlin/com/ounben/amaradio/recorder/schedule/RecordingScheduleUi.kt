@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,7 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -69,6 +70,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -91,8 +94,12 @@ import com.ounben.amaradio.recorder.formatAccessibleDuration
 import com.ounben.amaradio.recorder.requestRecordingNotificationPermissionIfNeeded
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.ui.AmaradioAmber
+import com.ounben.amaradio.ui.BindListScrollRangeAccessibility
+import com.ounben.amaradio.ui.DialogScrollNavigationRow
 import com.ounben.amaradio.ui.StationIcon
+import com.ounben.amaradio.ui.listItemSemantics
 import com.ounben.amaradio.ui.showAppToast
+import com.ounben.amaradio.ui.verticalScrollbar
 import java.util.Locale
 
 private enum class TimePickerTarget {
@@ -1037,68 +1044,102 @@ private fun ScheduleStationPickerDialog(
 
                     // Step 2: Stations in the selected list/playlist
                     val listState = rememberLazyListState()
+                    val firstStationFocusRequester = remember { FocusRequester() }
+                    val lastStationFocusRequester = remember { FocusRequester() }
                     LaunchedEffect(activeSource.key) {
                         listState.scrollToItem(0)
                     }
+                    BindListScrollRangeAccessibility(
+                        listState = listState,
+                        enabled = activeSource.stations.isNotEmpty()
+                    )
 
-                    LazyColumn(
-                        state = listState,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(max = 320.dp)
-                    ) {
-                        items(
-                            items = activeSource.stations,
-                            key = { "${activeSource.key}:${it.StationUuid}" }
-                        ) { station ->
-                            val isStationSelected = !selectedStationUuid.isNullOrBlank() &&
-                                station.StationUuid == selectedStationUuid
-                            ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = station.Name,
-                                        color = if (isStationSelected) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.SemiBold,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                },
-                                supportingContent = station.Country.takeIf { it.isNotBlank() }?.let { country ->
-                                    {
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        LazyColumn(
+                            state = listState,
+                            contentPadding = if (activeSource.stations.size > 1) {
+                                PaddingValues(bottom = 112.dp)
+                            } else {
+                                PaddingValues(0.dp)
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(max = 320.dp)
+                                .verticalScrollbar(listState)
+                        ) {
+                            itemsIndexed(
+                                items = activeSource.stations,
+                                key = { _, station -> "${activeSource.key}:${station.StationUuid}" }
+                            ) { index, station ->
+                                val isStationSelected = !selectedStationUuid.isNullOrBlank() &&
+                                    (station.StationUuid == selectedStationUuid)
+                                ListItem(
+                                    headlineContent = {
                                         Text(
-                                            text = country,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            text = station.Name,
+                                            color = if (isStationSelected) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = FontWeight.SemiBold,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
                                         )
-                                    }
-                                },
-                                leadingContent = {
-                                    StationIcon(
-                                        stationName = station.Name,
-                                        stationUuid = station.StationUuid,
-                                        iconUrl = station.IconUrl,
-                                        modifier = Modifier
-                                            .size(40.dp)
-                                            .clearAndSetSemantics {}
-                                    )
-                                },
-                                trailingContent = if (isStationSelected) {
-                                    {
-                                        Icon(
-                                            imageVector = Icons.Filled.Check,
-                                            contentDescription = null,
-                                            tint = AmaradioAmber
+                                    },
+                                    supportingContent = station.Country.takeIf { it.isNotBlank() }?.let { country ->
+                                        {
+                                            Text(
+                                                text = country,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                        }
+                                    },
+                                    leadingContent = {
+                                        StationIcon(
+                                            stationName = station.Name,
+                                            stationUuid = station.StationUuid,
+                                            iconUrl = station.IconUrl,
+                                            modifier = Modifier
+                                                .size(40.dp)
+                                                .clearAndSetSemantics {}
                                         )
-                                    }
-                                } else {
-                                    null
-                                },
+                                    },
+                                    trailingContent = if (isStationSelected) {
+                                        {
+                                            Icon(
+                                                imageVector = Icons.Filled.Check,
+                                                contentDescription = null,
+                                                tint = AmaradioAmber
+                                            )
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                    modifier = Modifier
+                                        .heightIn(min = 48.dp)
+                                        .then(
+                                            when {
+                                                activeSource.stations.size <= 1 -> Modifier
+                                                index == 0 -> Modifier.focusRequester(firstStationFocusRequester)
+                                                index == activeSource.stations.lastIndex -> Modifier.focusRequester(lastStationFocusRequester)
+                                                else -> Modifier
+                                            }
+                                        )
+                                        .listItemSemantics(index)
+                                        .semantics { selected = isStationSelected }
+                                        .clickable(role = Role.Button) { onSelect(station) },
+                                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
+                                )
+                            }
+                        }
+
+                        if (activeSource.stations.size > 1) {
+                            DialogScrollNavigationRow(
+                                listState = listState,
+                                firstItemFocusRequester = firstStationFocusRequester,
+                                lastItemFocusRequester = lastStationFocusRequester,
                                 modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .semantics { selected = isStationSelected }
-                                    .clickable(role = Role.Button) { onSelect(station) },
-                                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
+                                    .align(Alignment.BottomEnd)
+                                    .padding(end = 8.dp, bottom = 8.dp)
                             )
                         }
                     }
