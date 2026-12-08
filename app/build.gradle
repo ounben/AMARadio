@@ -227,6 +227,25 @@ dependencies {
     playImplementation libs.play.review
     playImplementation libs.androidx.media3.cast
 
+    // Transitive AndroidX bugfix & security constraints (tracked in libs.versions.toml for IDE update checks)
+    constraints {
+        implementation(libs.androidx.navigationevent) {
+            because 'Fixes IllegalStateException in NavigationEventInput.dispatchOnBackProgressed on predictive back (<= 1.1.2)'
+        }
+        implementation(libs.androidx.core.ktx) {
+            because 'Keep transitive androidx.core / core-ktx up to date'
+        }
+        implementation(libs.androidx.window) {
+            because 'Keep transitive androidx.window / window-core up to date'
+        }
+        implementation(libs.androidx.sqlite) {
+            because 'Keep transitive androidx.sqlite / sqlite-framework up to date'
+        }
+        implementation(libs.androidx.fragment.ktx) {
+            because 'Keep transitive androidx.fragment / fragment-ktx up to date'
+        }
+    }
+
     testImplementation libs.junit
     testImplementation libs.junit.jupiter
     testRuntimeOnly libs.junit.vintage.engine
