@@ -1,0 +1,5 @@
+New in 1.64 (since 1.63):
+- Radio Alarm Clock: Wake up to any station with one-shot or repeating weekday alarms and reliable Doze wakeup.
+- Scheduled Recordings (FOSS): Plan one-shot or repeating weekday recordings with station filters and failure alerts.
+- UI & Accessibility: Unified alarm/schedule screens, static dialogs, and improved TalkBack support.
+- Stability: Android 17 predictive back fix (#190), updated Compose/Kotlin dependencies, and 89-language updates.

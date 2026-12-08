@@ -5,18 +5,38 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
-## [1.63] - 2026-12-02
+## [1.64] - 2026-12-08
+### Added
+- **Radio Alarm Clock**: Added a dedicated full-screen radio alarm manager (`RadioAlarmScreen`, `RadioAlarmEditorSheet`, `RadioAlarmManager`, `RadioAlarmReceiver`, `RadioAlarmBootReceiver`) available in both FOSS and Google Play builds, featuring one-shot date and repeating weekday alarms, per-alarm enable/disable switches sorted strictly by clock time, tap-to-edit and delete confirmation dialogs, Doze-resilient `AlarmManager.setAlarmClock` wakeup with `RadioAlarmWakeLock` and network readiness wait before starting `PlayerService`, and unit tests (`RadioAlarmUnitTest`).
+- **Scheduled Radio Recordings (#104, FOSS)**: Implemented exact-time scheduled background recordings (`RecordingScheduleScreen`, `RecordingScheduleEditorSheet`, `RecordingScheduleManager`, `RecordingScheduleReceiver`, `RecordingScheduleBootReceiver`) supporting one-shot and repeating weekday schedules (including overnight midnight rollovers), per-schedule enable/disable switches sorted strictly by clock time, two-step station source filtering (Current, Favorites, Playlists, Recent, Custom), backup stop alarms, persistent failure tracking & notifications (`RecordingScheduleFailure`, `FailedScheduledRecordingCard` in `RecordingsTab` and `RecordingScheduleScreen`), live end-time / remaining-time display in `RecordingStatusBar`, and unit tests (`RecordingScheduleUnitTest`).
+- **F-Droid Reproducible Build Guide (#187)**: Added verification documentation for reproducible FOSS builds (`F-Droid_reproducible_build_testserver.md`).
+
+### Changed
+- **Unified Alarm & Scheduled Recording UI & TalkBack Accessibility**: Aligned both screens and editors to AMARadio's color scheme (`onSurface` action icons in cards and `RecordButtonWithTimer` dropdown), `8dp` styling, `24dp` icons, visible `ScrollNavigationButtons`, static editor sheet height (keeping the date selector visible and grayed out when repeat is enabled), and clear TalkBack labels (`action_add_alarm`, `accessibility_date_disabled_repeat`, and full localized weekday names).
+- **Player Cover Padding, Shuffle Button & Settings Ordering**: Refined player cover padding (`8dp` in `PlayerScreens.kt`), shuffle button layout (`MainScreen.kt`), and Appearance settings order for shuffle and scroll navigation toggles (`SettingsScreen.kt`).
+- **Dependencies & Android 17 Predictive Back Update (#190)**: Updated Kotlin Gradle Plugin (`2.5.0`), Compose BOM (`2026.12.00`), `androidx.navigationevent` (`1.2.0`), `core-ktx` (`1.19.1`), `window` (`1.5.1`), `sqlite` (`2.7.1`), and `fragment` (`1.9.1`).
+- **Global Localization Audit & Sync**: Translated and LLM-audited all new Scheduled Recording, Radio Alarm, and TalkBack strings across 89 supported language resource folders (`values-*/strings.xml`).
+
+### Fixed
+- **Bottom Navigation from Overlay Screens**: Popped transient overlay routes (`Alarm` and `ScheduledRecordings`) before switching bottom navigation tabs in `MainScreen.kt`.
+
+## [1.63] - 2026-12-04
 ### Added
 - **Contextual Shuffle Button**: Introduced a bottom-right floating shuffle button (`Icons.Default.Shuffle`) that immediately picks and plays a random station from the current scope (active catalog, selected favorite playlist, playback history, or filter tab) without reordering the displayed station list (`ScrollNavigation.kt`, `MainScreen.kt`, `StationDao.kt`).
-- **Google Cast & FCast Artwork Server**: Implemented a local LAN artwork HTTP server (`CastArtworkServer.kt`) to stream album covers, web favicons, and generated station logos with unique `stationUuid` cache-busting parameters to Google Cast and FCast receivers.
+- **Google Cast & FCast Artwork Server (#183)**: Implemented a local LAN artwork HTTP server (`CastArtworkServer.kt`) to stream album covers, web favicons, and generated station logos with unique `stationUuid` cache-busting parameters to Google Cast and FCast receivers.
 - **Custom Google Cast Styling**: Applied AMARadio's brand Amber theme to Google Cast route picker dialogs and volume controls (`styles.xml`, `CastButton.kt`).
 
 ### Changed
 - **Ultra-Fast Pre-Populated SQLite Database Snapshot Sync**: Upgraded full catalog sync in `DatabaseSync.kt` to download and atomically swap pre-indexed SQLite database archives (`stations.db.gz`) in 1–2 seconds with fallback CDN redundancy (`radiobrowser-fallback.ounben.com`).
-- **Dual Export Tools**: Updated Python export tooling (`exporter.py` in VPS Docker and `export_mariadb_to_sqlite.py`) to generate pre-indexed `stations.db.gz` archives with 1-to-1 table parity and pre-populated `TagCache` and `LanguageCache` tables.
-- **Appearance Settings Reorganization**: Moved shuffle button and scroll navigation button opt-out toggles into the Appearance category (`SettingsScreen.kt`, `SettingsViewModel.kt`).
+- **Dual Export Tools**: Updated Python export tooling (`exporter.py` in VPS Docker and `export_mariadb_to_sqlite.py`) to generate pre-indexed `stations.db.gz` archives alongside JSON GZIP snapshots with 1-to-1 table parity and pre-populated `TagCache` and `LanguageCache` tables.
+- **Appearance Settings Reorganization**: Moved shuffle button and scroll navigation button opt-out toggles into the Appearance category (`SettingsScreen.kt`, `SettingsViewModel.kt`) and synchronized translations across 89 languages.
 - **Custom Station Layout Fix**: Adjusted `CustomStationsTab` floating action button padding to prevent overlap with bottom-right navigation buttons.
-- **Dual Export Tools**: Updated Python export tooling (`exporter.py` in VPS Docker and `export_mariadb_to_sqlite.py`) to generate pre-indexed SQLite database archives (`radio_browser_database.db.gz`) directly alongside JSON GZIP snapshots with 1-to-1 table parity and pre-populated `TagCache` and `LanguageCache` tables.
+
+### Fixed
+- **M3U Toast Exception Handling (#184)**: Added safe exception catching around M3U playlist import/export toast announcements.
+
+## [1.62] - 2026-11-30
+### Changed
 - **Radio-Browser API Sync & Server Paging Optimization**: Increased API paging `limit` to 1,000 stations per chunk (`DatabaseSync.kt`, `DatabaseLoader.kt`), reducing API requests by over 60% for full database synchronization.
 - **Server Failover & Redundancy Hardening**: Added `de2.api.radio-browser.info` alongside `de1.api.radio-browser.info` as an official fallback server (`RadioBrowserServerManager.kt`), enabling automatic server rotation when primary endpoints are unreachable.
 - **Incremental Sync & Statistics Isolation**: Isolated incremental database sync (`json/stations/lastchange`) and server statistics (`json/stats`) to official `radio-browser.info` endpoints, preventing mirror fallback requests for background delta updates and displaying a clean error message (`"radio-browser.info is currently unreachable"`) when official servers are offline.
