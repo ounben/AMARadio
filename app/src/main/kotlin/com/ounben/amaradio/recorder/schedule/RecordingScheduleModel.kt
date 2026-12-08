@@ -48,10 +48,43 @@ data class RecordingSchedule(
     val hls: Int = 0,
     val startTimeMs: Long,
     val endTimeMs: Long,
+    /**
+     * Local clock times (0..23 / 0..59). Defaults to -1 for legacy persisted schedules;
+     * use [effectiveStartHourMinute] and [effectiveEndHourMinute] for safe access.
+     */
+    val startHour: Int = -1,
+    val startMinute: Int = -1,
+    val endHour: Int = -1,
+    val endMinute: Int = -1,
+    /**
+     * Set of [Calendar.SUNDAY] (1) .. [Calendar.SATURDAY] (7).
+     * Empty means a one-shot scheduled recording for a specific date.
+     */
+    val repeatDays: Set<Int> = emptySet(),
+    val enabled: Boolean = true,
     val createdAtMs: Long = System.currentTimeMillis()
 ) {
+    val isRepeating: Boolean
+        get() = repeatDays.isNotEmpty()
+
     val durationMs: Long
         get() = (endTimeMs - startTimeMs).coerceAtLeast(0L)
+
+    fun effectiveStartHourMinute(timeZone: TimeZone = TimeZone.getDefault()): Pair<Int, Int> {
+        return if (startHour in 0..23 && startMinute in 0..59) {
+            startHour to startMinute
+        } else {
+            RecordingScheduleTimeCalculator.extractLocalHourMinute(startTimeMs, timeZone)
+        }
+    }
+
+    fun effectiveEndHourMinute(timeZone: TimeZone = TimeZone.getDefault()): Pair<Int, Int> {
+        return if (endHour in 0..23 && endMinute in 0..59) {
+            endHour to endMinute
+        } else {
+            RecordingScheduleTimeCalculator.extractLocalHourMinute(endTimeMs, timeZone)
+        }
+    }
 
     fun toDataRadioStation(): DataRadioStation {
         return DataRadioStation(
@@ -76,9 +109,25 @@ data class RecordingSchedule(
             station: DataRadioStation,
             startTimeMs: Long,
             endTimeMs: Long,
+            startHour: Int = -1,
+            startMinute: Int = -1,
+            endHour: Int = -1,
+            endMinute: Int = -1,
+            repeatDays: Set<Int> = emptySet(),
+            enabled: Boolean = true,
             id: String = UUID.randomUUID().toString(),
             createdAtMs: Long = System.currentTimeMillis()
         ): RecordingSchedule {
+            val resolvedStart = if (startHour in 0..23 && startMinute in 0..59) {
+                startHour to startMinute
+            } else {
+                RecordingScheduleTimeCalculator.extractLocalHourMinute(startTimeMs)
+            }
+            val resolvedEnd = if (endHour in 0..23 && endMinute in 0..59) {
+                endHour to endMinute
+            } else {
+                RecordingScheduleTimeCalculator.extractLocalHourMinute(endTimeMs)
+            }
             return RecordingSchedule(
                 id = id,
                 stationUuid = station.StationUuid,
@@ -96,6 +145,12 @@ data class RecordingSchedule(
                 hls = station.Hls,
                 startTimeMs = startTimeMs,
                 endTimeMs = endTimeMs,
+                startHour = resolvedStart.first,
+                startMinute = resolvedStart.second,
+                endHour = resolvedEnd.first,
+                endMinute = resolvedEnd.second,
+                repeatDays = repeatDays.filter { it in Calendar.SUNDAY..Calendar.SATURDAY }.toSet(),
+                enabled = enabled,
                 createdAtMs = createdAtMs
             )
         }
@@ -133,33 +188,24 @@ enum class RelativeDayRelation {
 
 object RecordingScheduleTimeCalculator {
 
+    const val MIN_LEAD_TIME_MS: Long = 5_000L
     const val MIN_DURATION_MS: Long = 60_000L
     const val MAX_DURATION_MS: Long = 24L * 60L * 60L * 1000L
 
-    /**
-     * Converts a UTC midnight date timestamp (as produced by Material 3 DatePicker) plus local
-     * start/end clock times into epoch timestamps in [timeZone]. If the end clock time is equal
-     * to or earlier than the start clock time, the end rolls over to the next calendar day.
-     */
-    fun computeWindow(
-        selectedDateUtcMillis: Long,
+    private fun computeWindowForLocalDate(
+        year: Int,
+        monthZeroBased: Int,
+        dayOfMonth: Int,
         startHour: Int,
         startMinute: Int,
         endHour: Int,
         endMinute: Int,
-        timeZone: TimeZone = TimeZone.getDefault()
+        timeZone: TimeZone
     ): ScheduleWindow {
-        val utcCal = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
-            timeInMillis = selectedDateUtcMillis
-        }
-        val year = utcCal.get(Calendar.YEAR)
-        val month = utcCal.get(Calendar.MONTH)
-        val day = utcCal.get(Calendar.DAY_OF_MONTH)
-
         val startCal = Calendar.getInstance(timeZone).apply {
             set(Calendar.YEAR, year)
-            set(Calendar.MONTH, month)
-            set(Calendar.DAY_OF_MONTH, day)
+            set(Calendar.MONTH, monthZeroBased)
+            set(Calendar.DAY_OF_MONTH, dayOfMonth)
             set(Calendar.HOUR_OF_DAY, startHour.coerceIn(0, 23))
             set(Calendar.MINUTE, startMinute.coerceIn(0, 59))
             set(Calendar.SECOND, 0)
@@ -168,8 +214,8 @@ object RecordingScheduleTimeCalculator {
 
         val endCal = Calendar.getInstance(timeZone).apply {
             set(Calendar.YEAR, year)
-            set(Calendar.MONTH, month)
-            set(Calendar.DAY_OF_MONTH, day)
+            set(Calendar.MONTH, monthZeroBased)
+            set(Calendar.DAY_OF_MONTH, dayOfMonth)
             set(Calendar.HOUR_OF_DAY, endHour.coerceIn(0, 23))
             set(Calendar.MINUTE, endMinute.coerceIn(0, 59))
             set(Calendar.SECOND, 0)
@@ -189,11 +235,138 @@ object RecordingScheduleTimeCalculator {
         )
     }
 
+    /**
+     * Converts a UTC midnight date timestamp (as produced by Material 3 DatePicker) plus local
+     * start/end clock times into epoch timestamps in [timeZone]. If the end clock time is equal
+     * to or earlier than the start clock time, the end rolls over to the next calendar day.
+     */
+    fun computeWindow(
+        selectedDateUtcMillis: Long,
+        startHour: Int,
+        startMinute: Int,
+        endHour: Int,
+        endMinute: Int,
+        timeZone: TimeZone = TimeZone.getDefault()
+    ): ScheduleWindow {
+        val utcCal = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            timeInMillis = selectedDateUtcMillis
+        }
+        return computeWindowForLocalDate(
+            year = utcCal.get(Calendar.YEAR),
+            monthZeroBased = utcCal.get(Calendar.MONTH),
+            dayOfMonth = utcCal.get(Calendar.DAY_OF_MONTH),
+            startHour = startHour,
+            startMinute = startMinute,
+            endHour = endHour,
+            endMinute = endMinute,
+            timeZone = timeZone
+        )
+    }
+
+    /**
+     * Computes the next one-shot recording window (today if start is still in the future, else tomorrow).
+     * Used when re-enabling a one-shot schedule whose previous date has already passed.
+     */
+    fun computeNextOneShotWindow(
+        startHour: Int,
+        startMinute: Int,
+        endHour: Int,
+        endMinute: Int,
+        nowMs: Long = System.currentTimeMillis(),
+        timeZone: TimeZone = TimeZone.getDefault()
+    ): ScheduleWindow {
+        val today = Calendar.getInstance(timeZone).apply { timeInMillis = nowMs }
+        val todayWindow = computeWindowForLocalDate(
+            year = today.get(Calendar.YEAR),
+            monthZeroBased = today.get(Calendar.MONTH),
+            dayOfMonth = today.get(Calendar.DAY_OF_MONTH),
+            startHour = startHour,
+            startMinute = startMinute,
+            endHour = endHour,
+            endMinute = endMinute,
+            timeZone = timeZone
+        )
+        if (todayWindow.startTimeMs > nowMs + MIN_LEAD_TIME_MS) {
+            return todayWindow
+        }
+        today.add(Calendar.DAY_OF_YEAR, 1)
+        return computeWindowForLocalDate(
+            year = today.get(Calendar.YEAR),
+            monthZeroBased = today.get(Calendar.MONTH),
+            dayOfMonth = today.get(Calendar.DAY_OF_MONTH),
+            startHour = startHour,
+            startMinute = startMinute,
+            endHour = endHour,
+            endMinute = endMinute,
+            timeZone = timeZone
+        )
+    }
+
+    /**
+     * Computes the earliest future recording window starting at [startHour]:[startMinute]
+     * on any weekday in [repeatDays], rolling [endHour]:[endMinute] past midnight if needed.
+     */
+    fun computeNextRepeatingWindow(
+        startHour: Int,
+        startMinute: Int,
+        endHour: Int,
+        endMinute: Int,
+        repeatDays: Set<Int>,
+        nowMs: Long = System.currentTimeMillis(),
+        timeZone: TimeZone = TimeZone.getDefault()
+    ): ScheduleWindow {
+        val validDays = repeatDays.filter { it in Calendar.SUNDAY..Calendar.SATURDAY }.toSet()
+        if (validDays.isEmpty()) {
+            return computeNextOneShotWindow(startHour, startMinute, endHour, endMinute, nowMs, timeZone)
+        }
+        for (dayOffset in 0..7) {
+            val candidate = Calendar.getInstance(timeZone).apply {
+                timeInMillis = nowMs
+                add(Calendar.DAY_OF_YEAR, dayOffset)
+            }
+            if (candidate.get(Calendar.DAY_OF_WEEK) in validDays) {
+                val window = computeWindowForLocalDate(
+                    year = candidate.get(Calendar.YEAR),
+                    monthZeroBased = candidate.get(Calendar.MONTH),
+                    dayOfMonth = candidate.get(Calendar.DAY_OF_MONTH),
+                    startHour = startHour,
+                    startMinute = startMinute,
+                    endHour = endHour,
+                    endMinute = endMinute,
+                    timeZone = timeZone
+                )
+                if (window.startTimeMs > nowMs + 1_000L) {
+                    return window
+                }
+            }
+        }
+        return computeNextOneShotWindow(startHour, startMinute, endHour, endMinute, nowMs, timeZone)
+    }
+
+    fun computeScheduleWindow(
+        selectedDateUtcMillis: Long,
+        startHour: Int,
+        startMinute: Int,
+        endHour: Int,
+        endMinute: Int,
+        repeatDays: Set<Int>,
+        nowMs: Long = System.currentTimeMillis(),
+        timeZone: TimeZone = TimeZone.getDefault()
+    ): ScheduleWindow {
+        val validDays = repeatDays.filter { it in Calendar.SUNDAY..Calendar.SATURDAY }.toSet()
+        return if (validDays.isEmpty()) {
+            computeWindow(selectedDateUtcMillis, startHour, startMinute, endHour, endMinute, timeZone)
+        } else {
+            computeNextRepeatingWindow(startHour, startMinute, endHour, endMinute, validDays, nowMs, timeZone)
+        }
+    }
+
     fun validateWindow(
         window: ScheduleWindow,
-        nowMs: Long = System.currentTimeMillis()
+        nowMs: Long = System.currentTimeMillis(),
+        isRepeating: Boolean = false
     ): ScheduleValidationError? {
-        if (window.startTimeMs <= nowMs) {
+        if (!isRepeating && window.startTimeMs <= nowMs) {
             return ScheduleValidationError.PAST_START_TIME
         }
         val duration = window.endTimeMs - window.startTimeMs
@@ -213,6 +386,30 @@ object RecordingScheduleTimeCalculator {
             set(Calendar.MONTH, monthZeroBased)
             set(Calendar.DAY_OF_MONTH, dayOfMonth)
         }.timeInMillis
+    }
+
+    fun dateUtcMillisFromLocalTimestamp(
+        timestampMs: Long,
+        timeZone: TimeZone = TimeZone.getDefault()
+    ): Long {
+        val local = Calendar.getInstance(timeZone).apply {
+            timeInMillis = timestampMs
+        }
+        return localDateToUtcMidnightMillis(
+            year = local.get(Calendar.YEAR),
+            monthZeroBased = local.get(Calendar.MONTH),
+            dayOfMonth = local.get(Calendar.DAY_OF_MONTH)
+        )
+    }
+
+    fun extractLocalHourMinute(
+        timestampMs: Long,
+        timeZone: TimeZone = TimeZone.getDefault()
+    ): Pair<Int, Int> {
+        val local = Calendar.getInstance(timeZone).apply {
+            timeInMillis = timestampMs
+        }
+        return local.get(Calendar.HOUR_OF_DAY) to local.get(Calendar.MINUTE)
     }
 
     fun defaultSelection(
@@ -420,6 +617,41 @@ object RecordingScheduleTimeCalculator {
         )
     }
 
+    fun orderedWeekdays(firstDayOfWeek: Int = Calendar.MONDAY): List<Int> {
+        val start = if (firstDayOfWeek in Calendar.SUNDAY..Calendar.SATURDAY) firstDayOfWeek else Calendar.MONDAY
+        return (0 until 7).map { offset ->
+            ((start - 1 + offset) % 7) + 1
+        }
+    }
+
+    fun formatWeekdaySummary(
+        repeatDays: Set<Int>,
+        weekdayLabels: List<String>,
+        firstDayOfWeek: Int = Calendar.MONDAY
+    ): String {
+        if (repeatDays.isEmpty() || weekdayLabels.size < 7) return ""
+        return orderedWeekdays(firstDayOfWeek)
+            .filter { it in repeatDays }
+            .mapNotNull { dayOfWeek -> weekdayLabels.getOrNull(dayOfWeek - 1) }
+            .joinToString(", ")
+    }
+
+    fun formatScheduleDetail(
+        schedule: RecordingSchedule,
+        weekdayLabels: List<String>,
+        locale: Locale = Locale.getDefault(),
+        timeZone: TimeZone = TimeZone.getDefault()
+    ): String {
+        return if (schedule.isRepeating) {
+            val firstDay = Calendar.getInstance(locale).firstDayOfWeek
+            formatWeekdaySummary(schedule.repeatDays, weekdayLabels, firstDay)
+        } else {
+            val startDate = formatLocalDate(schedule.startTimeMs, locale, timeZone)
+            val endDate = formatLocalDate(schedule.endTimeMs, locale, timeZone)
+            if (startDate == endDate) startDate else "$startDate – $endDate"
+        }
+    }
+
     fun formatScheduleSummary(
         context: Context,
         startTimeMs: Long,
@@ -434,6 +666,94 @@ object RecordingScheduleTimeCalculator {
             "$startDate, $startClock – $endClock"
         } else {
             "$startDate $startClock – $endDate $endClock"
+        }
+    }
+
+    fun formatScheduleSummary(
+        context: Context,
+        schedule: RecordingSchedule,
+        weekdayLabels: List<String>,
+        locale: Locale = Locale.getDefault()
+    ): String {
+        if (!schedule.isRepeating) {
+            return formatScheduleSummary(context, schedule.startTimeMs, schedule.endTimeMs, locale)
+        }
+        val is24Hour = try {
+            DateFormat.is24HourFormat(context)
+        } catch (_: Throwable) {
+            true
+        }
+        val (sH, sM) = schedule.effectiveStartHourMinute()
+        val (eH, eM) = schedule.effectiveEndHourMinute()
+        val startClock = formatClockTime(sH, sM, is24Hour, locale)
+        val endClock = formatClockTime(eH, eM, is24Hour, locale)
+        val firstDay = Calendar.getInstance(locale).firstDayOfWeek
+        val days = formatWeekdaySummary(schedule.repeatDays, weekdayLabels, firstDay)
+        return if (days.isNotBlank()) "$startClock – $endClock · $days" else "$startClock – $endClock"
+    }
+
+    fun formatScheduleAccessibility(
+        context: Context,
+        startTimeMs: Long,
+        endTimeMs: Long,
+        locale: Locale = Locale.getDefault(),
+        timeZone: TimeZone = TimeZone.getDefault()
+    ): String {
+        val longDate = { epochMs: Long ->
+            try {
+                java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG, locale).apply {
+                    this.timeZone = timeZone
+                }.format(Date(epochMs))
+            } catch (_: Throwable) {
+                formatLocalDate(epochMs, locale, timeZone)
+            }
+        }
+        val startDate = longDate(startTimeMs)
+        val endDate = longDate(endTimeMs)
+        val startClock = formatClockTime(context, startTimeMs, locale)
+        val endClock = formatClockTime(context, endTimeMs, locale)
+        return if (localDayKey(startTimeMs, timeZone) == localDayKey(endTimeMs, timeZone)) {
+            "$startClock – $endClock, $startDate"
+        } else {
+            "$startDate $startClock – $endDate $endClock"
+        }
+    }
+
+    fun formatScheduleAccessibility(
+        context: Context,
+        schedule: RecordingSchedule,
+        repeatPrefix: String,
+        locale: Locale = Locale.getDefault(),
+        timeZone: TimeZone = TimeZone.getDefault()
+    ): String {
+        if (!schedule.isRepeating) {
+            return formatScheduleAccessibility(context, schedule.startTimeMs, schedule.endTimeMs, locale, timeZone)
+        }
+        val is24Hour = try {
+            DateFormat.is24HourFormat(context)
+        } catch (_: Throwable) {
+            true
+        }
+        val (sH, sM) = schedule.effectiveStartHourMinute(timeZone)
+        val (eH, eM) = schedule.effectiveEndHourMinute(timeZone)
+        val startClock = formatClockTime(sH, sM, is24Hour, locale)
+        val endClock = formatClockTime(eH, eM, is24Hour, locale)
+        val firstDay = Calendar.getInstance(locale).firstDayOfWeek
+        val fullWeekdays = try {
+            java.text.DateFormatSymbols.getInstance(locale).weekdays
+        } catch (_: Throwable) {
+            emptyArray()
+        }
+        val names = orderedWeekdays(firstDay)
+            .filter { it in schedule.repeatDays }
+            .mapNotNull { dayOfWeek ->
+                fullWeekdays.getOrNull(dayOfWeek)?.takeIf { it.isNotBlank() }
+            }
+            .joinToString(", ")
+        return if (names.isNotBlank()) {
+            "$startClock – $endClock, $repeatPrefix: $names"
+        } else {
+            "$startClock – $endClock, $repeatPrefix"
         }
     }
 

@@ -811,8 +811,9 @@ fun StationOptionsDialog(
     }
 
     if (showRecorder && showScheduleRecordingDialog) {
-        com.ounben.amaradio.recorder.schedule.RecordingScheduleDialog(
+        com.ounben.amaradio.recorder.schedule.RecordingScheduleEditorSheet(
             initialStation = station,
+            editingSchedule = null,
             onDismiss = {
                 showScheduleRecordingDialog = false
                 onDismiss()

@@ -11,8 +11,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -20,21 +23,29 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.AccessTime
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BatteryAlert
-import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Radio
+import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -51,9 +62,12 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimeInput
@@ -61,9 +75,11 @@ import androidx.compose.material3.TimeInputDefaults
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDefaults
 import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -79,15 +95,18 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -99,33 +118,49 @@ import com.ounben.amaradio.recorder.requestRecordingNotificationPermissionIfNeed
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.ui.AmaradioAmber
 import com.ounben.amaradio.ui.BindListScrollRangeAccessibility
+import com.ounben.amaradio.ui.BindScrollNavigation
 import com.ounben.amaradio.ui.DialogScrollNavigationRow
 import com.ounben.amaradio.ui.StationIcon
 import com.ounben.amaradio.ui.listItemSemantics
 import com.ounben.amaradio.ui.showAppToast
 import com.ounben.amaradio.ui.verticalScrollbar
+import java.text.DateFormatSymbols
+import java.util.Calendar
 import java.util.Locale
+
+/**
+ * Optional navigation hook provided by MainScreen so RecordButtonWithTimer in the top bar
+ * and players can navigate directly to [RecordingScheduleScreen].
+ */
+val LocalOpenScheduledRecordings = compositionLocalOf<(() -> Unit)?> { null }
 
 private enum class TimePickerTarget {
     START,
     END
 }
 
+private sealed interface ScheduleEditorState {
+    data object Closed : ScheduleEditorState
+    data class Create(val prefillStation: DataRadioStation?) : ScheduleEditorState
+    data class Edit(val schedule: RecordingSchedule) : ScheduleEditorState
+}
+
 /**
- * Standard, screen-reader-friendly dialog for scheduling an exact-time radio recording.
- * Uses standard Material 3 DatePickerDialog (calendar + keyboard input) and TimePicker with
- * one-tap switch to TimeInput (keyboard entry) for visually impaired accessibility.
+ * Dedicated full-screen scheduled recordings manager matching RadioAlarmScreen in AMARadio design.
+ * Integrates with [BindScrollNavigation], shows AMARadio-styled bottom controls alongside
+ * ScrollNavigationButtons, spacious cards with full TalkBack announcements, tap-to-edit,
+ * and delete confirmation dialogs.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RecordingScheduleDialog(
-    initialStation: DataRadioStation?,
-    onDismiss: () -> Unit
+fun RecordingScheduleScreen(
+    currentStation: DataRadioStation?,
+    addButtonEndPadding: Dp = 132.dp,
+    onBack: () -> Unit
 ) {
     val context = LocalContext.current
     val isRecorderEnabled = remember(context) { isRecordingFeatureEnabled(context) }
     if (!isRecorderEnabled) {
-        onDismiss()
+        LaunchedEffect(Unit) { onBack() }
         return
     }
     val configuration = LocalConfiguration.current
@@ -146,24 +181,603 @@ fun RecordingScheduleDialog(
 
     var canExactAlarms by remember { mutableStateOf(scheduleManager.canScheduleExactAlarms()) }
     var isIgnoringBatteryOpt by remember { mutableStateOf(scheduleManager.isIgnoringBatteryOptimizations()) }
+    var editorState by remember { mutableStateOf<ScheduleEditorState>(ScheduleEditorState.Closed) }
+    var scheduleToDelete by remember { mutableStateOf<RecordingSchedule?>(null) }
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         canExactAlarms = scheduleManager.canScheduleExactAlarms()
         isIgnoringBatteryOpt = scheduleManager.isIgnoringBatteryOptimizations()
     }
 
-    val defaultSelection = remember { RecordingScheduleTimeCalculator.defaultSelection() }
-    var selectedStation by remember(initialStation) { mutableStateOf(initialStation) }
-    var selectedDateUtcMillis by remember { mutableLongStateOf(defaultSelection.dateUtcMillis) }
-    var startHour by remember { mutableIntStateOf(defaultSelection.startHour) }
-    var startMinute by remember { mutableIntStateOf(defaultSelection.startMinute) }
-    var endHour by remember { mutableIntStateOf(defaultSelection.endHour) }
-    var endMinute by remember { mutableIntStateOf(defaultSelection.endMinute) }
+    val listState = rememberLazyListState()
+    val firstItemFocusRequester = remember { FocusRequester() }
+    val hasItems = upcomingSchedules.isNotEmpty() || failedSchedules.isNotEmpty()
+
+    BindScrollNavigation(
+        listState = listState,
+        firstItemFocusRequester = firstItemFocusRequester,
+        enabled = hasItems
+    )
+    BindListScrollRangeAccessibility(
+        listState = listState,
+        enabled = hasItems
+    )
+
+    val weekdayShortLabels = stringArrayResource(R.array.weekdays).toList()
+    val cancelledToast = stringResource(R.string.schedule_recording_cancelled)
+    val errPermission = stringResource(R.string.schedule_recording_permission_title)
+    val errGeneric = stringResource(R.string.schedule_recording_error_failed)
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            // Sub-screen Back Header (matches RadioAlarmScreen / AboutScreen)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(onClick = onBack) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.accessibility_back),
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.action_schedule_recording),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.semantics { heading() }
+                )
+            }
+
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .verticalScrollbar(listState),
+                contentPadding = PaddingValues(
+                    start = 16.dp,
+                    end = 16.dp,
+                    top = 4.dp,
+                    bottom = 84.dp
+                ),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                if (!canExactAlarms) {
+                    item(key = "warn_exact_alarm") {
+                        ScheduleWarningCard(
+                            icon = Icons.Filled.Warning,
+                            title = stringResource(R.string.schedule_recording_permission_title),
+                            message = stringResource(R.string.schedule_recording_permission_message),
+                            buttonLabel = stringResource(R.string.battery_opt_open_settings),
+                            isError = true,
+                            onButtonClick = {
+                                try {
+                                    context.startActivity(scheduleManager.buildExactAlarmSettingsIntent())
+                                } catch (t: Throwable) {
+                                    Log.e(RECORDING_SCHEDULE_TAG, "Failed opening exact alarm settings", t)
+                                }
+                            }
+                        )
+                    }
+                }
+
+                if (!isIgnoringBatteryOpt) {
+                    item(key = "warn_battery_opt") {
+                        ScheduleWarningCard(
+                            icon = Icons.Filled.BatteryAlert,
+                            title = stringResource(R.string.schedule_recording_battery_title),
+                            message = stringResource(R.string.schedule_recording_battery_message),
+                            buttonLabel = stringResource(R.string.battery_opt_open_settings),
+                            isError = false,
+                            onButtonClick = {
+                                try {
+                                    context.startActivity(scheduleManager.buildBatteryOptimizationSettingsIntent())
+                                } catch (t: Throwable) {
+                                    Log.e(RECORDING_SCHEDULE_TAG, "Failed opening battery optimization settings", t)
+                                }
+                            }
+                        )
+                    }
+                }
+
+                if (!hasItems) {
+                    item(key = "empty_schedules") {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 48.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Schedule,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
+                                modifier = Modifier.size(64.dp)
+                            )
+                            Surface(
+                                onClick = { editorState = ScheduleEditorState.Create(currentStation) },
+                                shape = RoundedCornerShape(8.dp),
+                                color = MaterialTheme.colorScheme.surface,
+                                contentColor = AmaradioAmber,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                tonalElevation = 0.dp,
+                                shadowElevation = 0.dp,
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .semantics { role = Role.Button }
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Add,
+                                        contentDescription = null,
+                                        tint = AmaradioAmber,
+                                        modifier = Modifier.size(24.dp)
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.action_schedule_recording),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = AmaradioAmber
+                                    )
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if (upcomingSchedules.isNotEmpty()) {
+                        itemsIndexed(items = upcomingSchedules, key = { _, item -> item.id }) { index, item ->
+                            RecordingScheduleCard(
+                                schedule = item,
+                                is24Hour = is24Hour,
+                                locale = locale,
+                                weekdayShortLabels = weekdayShortLabels,
+                                modifier = if (index == 0) {
+                                    Modifier.focusRequester(firstItemFocusRequester)
+                                } else {
+                                    Modifier
+                                },
+                                onEdit = { editorState = ScheduleEditorState.Edit(item) },
+                                onToggle = { checked ->
+                                    when (scheduleManager.setScheduleEnabled(item.id, checked)) {
+                                        RecordingScheduleManager.ScheduleResult.MissingExactAlarmPermission -> {
+                                            canExactAlarms = false
+                                            showAppToast(context, errPermission)
+                                        }
+
+                                        is RecordingScheduleManager.ScheduleResult.ValidationFailed,
+                                        is RecordingScheduleManager.ScheduleResult.Failure -> {
+                                            showAppToast(context, errGeneric)
+                                        }
+
+                                        else -> Unit
+                                    }
+                                },
+                                onDelete = { scheduleToDelete = item }
+                            )
+                        }
+                    }
+
+                    if (failedSchedules.isNotEmpty()) {
+                        if (upcomingSchedules.isNotEmpty()) {
+                            item(key = "failed_divider") {
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(vertical = 4.dp),
+                                    color = MaterialTheme.colorScheme.outline
+                                )
+                            }
+                        }
+                        item(key = "failed_header") {
+                            FailedScheduledRecordingsHeader(
+                                count = failedSchedules.size,
+                                onClearAll = { scheduleManager.clearFailures() }
+                            )
+                        }
+                        itemsIndexed(
+                            items = failedSchedules,
+                            key = { _, failure -> "failed_${failure.id}" }
+                        ) { index, failure ->
+                            FailedScheduledRecordingCard(
+                                failure = failure,
+                                locale = locale,
+                                onDismiss = { scheduleManager.dismissFailure(failure.id) },
+                                modifier = if (upcomingSchedules.isEmpty() && index == 0) {
+                                    Modifier.focusRequester(firstItemFocusRequester)
+                                } else {
+                                    Modifier
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // AMARadio-style Add button matching RadioAlarmScreen / CustomStationsTab / ScrollEdgeButton
+        Surface(
+            onClick = { editorState = ScheduleEditorState.Create(currentStation) },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(end = addButtonEndPadding, bottom = 12.dp)
+                .size(48.dp)
+                .semantics { role = Role.Button },
+            shape = RoundedCornerShape(8.dp),
+            color = MaterialTheme.colorScheme.surface,
+            contentColor = AmaradioAmber,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+            tonalElevation = 0.dp,
+            shadowElevation = 0.dp
+        ) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = stringResource(R.string.action_schedule_recording),
+                    modifier = Modifier.size(28.dp),
+                    tint = AmaradioAmber
+                )
+            }
+        }
+    }
+
+    when (val state = editorState) {
+        ScheduleEditorState.Closed -> Unit
+        is ScheduleEditorState.Create -> {
+            RecordingScheduleEditorSheet(
+                initialStation = state.prefillStation,
+                editingSchedule = null,
+                showBatteryWarning = false,
+                onDismiss = { editorState = ScheduleEditorState.Closed }
+            )
+        }
+
+        is ScheduleEditorState.Edit -> {
+            RecordingScheduleEditorSheet(
+                initialStation = state.schedule.toDataRadioStation(),
+                editingSchedule = state.schedule,
+                showBatteryWarning = false,
+                onDismiss = { editorState = ScheduleEditorState.Closed }
+            )
+        }
+    }
+
+    scheduleToDelete?.let { pendingDelete ->
+        RecordingScheduleDeleteConfirmDialog(
+            schedule = pendingDelete,
+            weekdayShortLabels = weekdayShortLabels,
+            locale = locale,
+            onConfirm = {
+                try {
+                    if (scheduleManager.cancelSchedule(pendingDelete.id)) {
+                        showAppToast(context, cancelledToast)
+                    }
+                } catch (t: Throwable) {
+                    Log.e(RECORDING_SCHEDULE_TAG, "Failed cancelling item ${pendingDelete.id}", t)
+                }
+                scheduleToDelete = null
+            },
+            onDismiss = { scheduleToDelete = null }
+        )
+    }
+}
+
+@Composable
+private fun RecordingScheduleCard(
+    schedule: RecordingSchedule,
+    is24Hour: Boolean,
+    locale: Locale,
+    weekdayShortLabels: List<String>,
+    modifier: Modifier = Modifier,
+    onEdit: () -> Unit,
+    onToggle: (Boolean) -> Unit,
+    onDelete: () -> Unit
+) {
+    val context = LocalContext.current
+    val scheduleLabel = stringResource(R.string.action_schedule_recording)
+    val editLabel = stringResource(R.string.action_edit)
+    val deleteLabel = stringResource(R.string.action_delete)
+    val repeatLabel = stringResource(R.string.image_button_repeat)
+
+    val clockRange = remember(schedule, is24Hour, locale) {
+        val startHm = schedule.effectiveStartHourMinute()
+        val endHm = schedule.effectiveEndHourMinute()
+        val startClock = RecordingScheduleTimeCalculator.formatClockTime(startHm.first, startHm.second, is24Hour, locale)
+        val endClock = RecordingScheduleTimeCalculator.formatClockTime(endHm.first, endHm.second, is24Hour, locale)
+        "$startClock – $endClock"
+    }
+
+    val scheduleDetail = remember(schedule, weekdayShortLabels, locale) {
+        RecordingScheduleTimeCalculator.formatScheduleDetail(schedule, weekdayShortLabels, locale)
+    }
+    val durationText = remember(schedule.durationMs, locale) {
+        formatAccessibleDuration(schedule.durationMs, locale)
+    }
+    val accessibleWindow = remember(schedule, repeatLabel, locale) {
+        RecordingScheduleTimeCalculator.formatScheduleAccessibility(
+            context = context,
+            schedule = schedule,
+            repeatPrefix = repeatLabel,
+            locale = locale
+        )
+    }
+    val timeSummaryDesc = "$accessibleWindow, $durationText, ${schedule.stationName}"
+    val switchDesc = "$scheduleLabel: $clockRange, ${schedule.stationName}"
+    val stationEditDesc = "${schedule.stationName}, $clockRange"
+    val deleteDesc = "$deleteLabel: $clockRange, ${schedule.stationName}"
+    val contentColor = if (schedule.enabled) {
+        MaterialTheme.colorScheme.onSurface
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
+    Surface(
+        shape = RoundedCornerShape(8.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            // Row 1: Large bold time window + repeat/date & duration on left, Switch on right
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = timeSummaryDesc
+                        }
+                        .clickable(
+                            role = Role.Button,
+                            onClickLabel = editLabel,
+                            onClick = onEdit
+                        )
+                ) {
+                    Text(
+                        text = clockRange,
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = contentColor,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (schedule.isRepeating) Icons.Default.Repeat else Icons.Default.Event,
+                            contentDescription = null,
+                            tint = contentColor,
+                            modifier = Modifier.size(24.dp)
+                        )
+                        Text(
+                            text = "$scheduleDetail · $durationText",
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium,
+                            color = contentColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.width(12.dp))
+
+                Switch(
+                    checked = schedule.enabled,
+                    onCheckedChange = onToggle,
+                    modifier = Modifier.semantics {
+                        contentDescription = switchDesc
+                    },
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = Color.Black,
+                        checkedTrackColor = AmaradioAmber
+                    )
+                )
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
+
+            // Row 2: Station icon + name + Edit icon (tap to edit) on left, Delete icon on right
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = stationEditDesc
+                        }
+                        .clickable(
+                            role = Role.Button,
+                            onClickLabel = editLabel,
+                            onClick = onEdit
+                        ),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    StationIcon(
+                        stationName = schedule.stationName,
+                        stationUuid = schedule.stationUuid,
+                        iconUrl = schedule.iconUrl,
+                        cornerRadius = 8.dp,
+                        modifier = Modifier
+                            .size(34.dp)
+                            .clearAndSetSemantics {}
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        text = schedule.stationName,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = contentColor,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Icon(
+                        imageVector = Icons.Default.Edit,
+                        contentDescription = null,
+                        tint = contentColor,
+                        modifier = Modifier
+                            .size(24.dp)
+                            .clearAndSetSemantics {}
+                    )
+                }
+
+                IconButton(
+                    onClick = onDelete,
+                    modifier = Modifier.size(48.dp)
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.delete_24),
+                        contentDescription = deleteDesc,
+                        tint = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Full-width Material 3 bottom sheet for creating a new scheduled recording or editing an existing one.
+ * Matches RadioAlarmEditorSheet in layout, AMARadio color scheme, and TalkBack accessibility.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun RecordingScheduleEditorSheet(
+    initialStation: DataRadioStation?,
+    editingSchedule: RecordingSchedule? = null,
+    showBatteryWarning: Boolean = true,
+    onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    val isRecorderEnabled = remember(context) { isRecordingFeatureEnabled(context) }
+    if (!isRecorderEnabled) {
+        LaunchedEffect(Unit) { onDismiss() }
+        return
+    }
+    val configuration = LocalConfiguration.current
+    val locale = remember(configuration) {
+        configuration.locales.takeIf { !it.isEmpty }?.get(0) ?: Locale.getDefault()
+    }
+    val is24Hour = remember(context) {
+        try {
+            DateFormat.is24HourFormat(context)
+        } catch (_: Throwable) {
+            true
+        }
+    }
+
+    val scheduleManager = remember(context) { RecordingScheduleManager.getInstance(context) }
+
+    var canExactAlarms by remember { mutableStateOf(scheduleManager.canScheduleExactAlarms()) }
+    var isIgnoringBatteryOpt by remember { mutableStateOf(scheduleManager.isIgnoringBatteryOptimizations()) }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        canExactAlarms = scheduleManager.canScheduleExactAlarms()
+        isIgnoringBatteryOpt = scheduleManager.isIgnoringBatteryOptimizations()
+    }
+
+    val initialSelection = remember(editingSchedule) {
+        val defaultSelection = RecordingScheduleTimeCalculator.defaultSelection()
+        if (editingSchedule == null) {
+            defaultSelection
+        } else {
+            val startHm = editingSchedule.effectiveStartHourMinute()
+            val endHm = editingSchedule.effectiveEndHourMinute()
+            val now = System.currentTimeMillis()
+            val oneShotDateUtc = if (!editingSchedule.isRepeating) {
+                val baseMs = if (editingSchedule.startTimeMs > now + RecordingScheduleTimeCalculator.MIN_LEAD_TIME_MS) {
+                    editingSchedule.startTimeMs
+                } else {
+                    RecordingScheduleTimeCalculator.computeNextOneShotWindow(
+                        startHour = startHm.first,
+                        startMinute = startHm.second,
+                        endHour = endHm.first,
+                        endMinute = endHm.second,
+                        nowMs = now
+                    ).startTimeMs
+                }
+                RecordingScheduleTimeCalculator.dateUtcMillisFromLocalTimestamp(baseMs)
+            } else {
+                defaultSelection.dateUtcMillis
+            }
+            DefaultScheduleSelection(
+                dateUtcMillis = oneShotDateUtc,
+                startHour = startHm.first,
+                startMinute = startHm.second,
+                endHour = endHm.first,
+                endMinute = endHm.second
+            )
+        }
+    }
+
+    var selectedStation by remember(editingSchedule?.id, initialStation) {
+        mutableStateOf(editingSchedule?.toDataRadioStation() ?: initialStation)
+    }
+    var selectedDateUtcMillis by remember(editingSchedule?.id) {
+        mutableLongStateOf(initialSelection.dateUtcMillis)
+    }
+    var startHour by remember(editingSchedule?.id) {
+        mutableIntStateOf(initialSelection.startHour)
+    }
+    var startMinute by remember(editingSchedule?.id) {
+        mutableIntStateOf(initialSelection.startMinute)
+    }
+    var endHour by remember(editingSchedule?.id) {
+        mutableIntStateOf(initialSelection.endHour)
+    }
+    var endMinute by remember(editingSchedule?.id) {
+        mutableIntStateOf(initialSelection.endMinute)
+    }
+    var repeatDays by remember(editingSchedule?.id) {
+        mutableStateOf(editingSchedule?.repeatDays ?: emptySet())
+    }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     var showStationPicker by remember { mutableStateOf(false) }
     var showDatePicker by remember { mutableStateOf(false) }
     var activeTimePickerTarget by remember { mutableStateOf<TimePickerTarget?>(null) }
+    var showDeleteConfirm by remember { mutableStateOf(false) }
+
+    val weekdayShortLabels = stringArrayResource(R.array.weekdays).toList()
+    val weekdayFullNames = remember(locale) {
+        try {
+            DateFormatSymbols.getInstance(locale).weekdays
+        } catch (_: Throwable) {
+            emptyArray()
+        }
+    }
+    val firstDayOfWeek = remember(locale) { Calendar.getInstance(locale).firstDayOfWeek }
+    val orderedWeekdays = remember(firstDayOfWeek) {
+        RecordingScheduleTimeCalculator.orderedWeekdays(firstDayOfWeek)
+    }
+    val isRepeating = repeatDays.isNotEmpty()
 
     // Hoisted strings for safe access inside non-composable click lambdas
     val errNoStation = stringResource(R.string.schedule_recording_error_no_station)
@@ -176,13 +790,14 @@ fun RecordingScheduleDialog(
     val savedTemplate = stringResource(R.string.schedule_recording_saved)
     val cancelledToast = stringResource(R.string.schedule_recording_cancelled)
 
-    val computedWindow = remember(selectedDateUtcMillis, startHour, startMinute, endHour, endMinute) {
-        RecordingScheduleTimeCalculator.computeWindow(
+    val computedWindow = remember(selectedDateUtcMillis, startHour, startMinute, endHour, endMinute, repeatDays) {
+        RecordingScheduleTimeCalculator.computeScheduleWindow(
             selectedDateUtcMillis = selectedDateUtcMillis,
             startHour = startHour,
             startMinute = startMinute,
             endHour = endHour,
-            endMinute = endMinute
+            endMinute = endMinute,
+            repeatDays = repeatDays
         )
     }
     val formattedDate = remember(selectedDateUtcMillis, locale) {
@@ -205,90 +820,348 @@ fun RecordingScheduleDialog(
         }
     }
 
-    AlertDialog(
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    ModalBottomSheet(
         onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        sheetGesturesEnabled = false,
+        dragHandle = null,
         containerColor = MaterialTheme.colorScheme.surface,
-        titleContentColor = MaterialTheme.colorScheme.onSurface,
-        textContentColor = MaterialTheme.colorScheme.onSurface,
-        tonalElevation = 0.dp,
-        title = {
-            Text(
-                text = stringResource(R.string.action_schedule_recording),
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.semantics { heading() }
-            )
-        },
-        text = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+        tonalElevation = 0.dp
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
+                .padding(top = 16.dp, bottom = 16.dp)
+                .navigationBarsPadding(),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            // Sheet Header
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                if (!canExactAlarms) {
-                    ScheduleWarningCard(
-                        icon = Icons.Filled.Warning,
-                        title = stringResource(R.string.schedule_recording_permission_title),
-                        message = stringResource(R.string.schedule_recording_permission_message),
-                        buttonLabel = stringResource(R.string.battery_opt_open_settings),
-                        isError = true,
-                        onButtonClick = {
-                            try {
-                                context.startActivity(scheduleManager.buildExactAlarmSettingsIntent())
-                            } catch (t: Throwable) {
-                                Log.e(RECORDING_SCHEDULE_TAG, "Failed opening exact alarm settings", t)
-                            }
-                        }
+                Text(
+                    text = stringResource(
+                        if (editingSchedule != null) R.string.action_edit else R.string.action_schedule_recording
+                    ),
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics { heading() }
+                )
+                if (editingSchedule != null) {
+                    IconButton(
+                        onClick = { showDeleteConfirm = true },
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.delete_24),
+                            contentDescription = stringResource(R.string.action_delete),
+                            tint = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                }
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.size(48.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = stringResource(R.string.accessibility_close),
+                        tint = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.size(24.dp)
                     )
                 }
+            }
 
-                if (!isIgnoringBatteryOpt) {
-                    ScheduleWarningCard(
-                        icon = Icons.Filled.BatteryAlert,
-                        title = stringResource(R.string.schedule_recording_battery_title),
-                        message = stringResource(R.string.schedule_recording_battery_message),
-                        buttonLabel = stringResource(R.string.battery_opt_open_settings),
-                        isError = false,
-                        onButtonClick = {
-                            try {
-                                context.startActivity(scheduleManager.buildBatteryOptimizationSettingsIntent())
-                            } catch (t: Throwable) {
-                                Log.e(RECORDING_SCHEDULE_TAG, "Failed opening battery optimization settings", t)
-                            }
+            if (!canExactAlarms) {
+                ScheduleWarningCard(
+                    icon = Icons.Filled.Warning,
+                    title = stringResource(R.string.schedule_recording_permission_title),
+                    message = stringResource(R.string.schedule_recording_permission_message),
+                    buttonLabel = stringResource(R.string.battery_opt_open_settings),
+                    isError = true,
+                    onButtonClick = {
+                        try {
+                            context.startActivity(scheduleManager.buildExactAlarmSettingsIntent())
+                        } catch (t: Throwable) {
+                            Log.e(RECORDING_SCHEDULE_TAG, "Failed opening exact alarm settings", t)
                         }
-                    )
-                }
-
-                // Station selector
-                val activeSelectedStation = selectedStation
-                ScheduleSelectorRow(
-                    icon = Icons.Filled.Radio,
-                    label = stringResource(R.string.schedule_recording_station),
-                    value = activeSelectedStation?.Name?.ifBlank { null }
-                        ?: stringResource(R.string.schedule_recording_no_station_selected),
-                    leadingContent = activeSelectedStation?.let { station ->
-                        {
-                            StationIcon(
-                                stationName = station.Name,
-                                stationUuid = station.StationUuid,
-                                iconUrl = station.IconUrl,
-                                cornerRadius = 6.dp,
-                                modifier = Modifier
-                                    .size(32.dp)
-                                    .clearAndSetSemantics {}
-                            )
-                        }
-                    },
-                    onClick = {
-                        errorMessage = null
-                        showStationPicker = true
                     }
                 )
+            }
 
-                // Date selector
+            if (showBatteryWarning && !isIgnoringBatteryOpt) {
+                ScheduleWarningCard(
+                    icon = Icons.Filled.BatteryAlert,
+                    title = stringResource(R.string.schedule_recording_battery_title),
+                    message = stringResource(R.string.schedule_recording_battery_message),
+                    buttonLabel = stringResource(R.string.battery_opt_open_settings),
+                    isError = false,
+                    onButtonClick = {
+                        try {
+                            context.startActivity(scheduleManager.buildBatteryOptimizationSettingsIntent())
+                        } catch (t: Throwable) {
+                            Log.e(RECORDING_SCHEDULE_TAG, "Failed opening battery optimization settings", t)
+                        }
+                    }
+                )
+            }
+
+            // Start & End Hero Time Cards side-by-side
+            val startCardDesc = "${stringResource(R.string.schedule_recording_start_time)}: $formattedStart"
+            val endCardDesc = "${stringResource(R.string.schedule_recording_end_time)}: $formattedEnd"
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = startCardDesc
+                        }
+                        .clickable(role = Role.Button) {
+                            errorMessage = null
+                            activeTimePickerTarget = TimePickerTarget.START
+                        }
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 14.dp, horizontal = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Schedule,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Text(
+                                text = stringResource(R.string.schedule_recording_start_time),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Text(
+                            text = formattedStart,
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = AmaradioAmber,
+                            maxLines = 1
+                        )
+                    }
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = endCardDesc
+                        }
+                        .clickable(role = Role.Button) {
+                            errorMessage = null
+                            activeTimePickerTarget = TimePickerTarget.END
+                        }
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 14.dp, horizontal = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.AccessTime,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Text(
+                                text = stringResource(R.string.schedule_recording_end_time),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Text(
+                            text = formattedEnd,
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = AmaradioAmber,
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
+
+            // Live duration & overnight summary
+            Column(
+                modifier = Modifier.padding(horizontal = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.schedule_recording_duration_summary, durationText),
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                if (nextDayDateText != null) {
+                    Text(
+                        text = stringResource(R.string.schedule_recording_next_day_note, nextDayDateText),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AmaradioAmber,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            }
+
+            // Station Selector
+            val activeSelectedStation = selectedStation
+            ScheduleSelectorRow(
+                icon = Icons.Default.Radio,
+                label = stringResource(R.string.schedule_recording_station),
+                value = activeSelectedStation?.Name?.ifBlank { null }
+                    ?: stringResource(R.string.schedule_recording_no_station_selected),
+                leadingContent = activeSelectedStation?.let { station ->
+                    {
+                        StationIcon(
+                            stationName = station.Name,
+                            stationUuid = station.StationUuid,
+                            iconUrl = station.IconUrl,
+                            cornerRadius = 6.dp,
+                            modifier = Modifier
+                                .size(34.dp)
+                                .clearAndSetSemantics {}
+                        )
+                    }
+                },
+                onClick = {
+                    errorMessage = null
+                    showStationPicker = true
+                }
+            )
+
+            // Direct Weekday Repeat Selector (matches RadioAlarmEditorSheet: AMARadio 8dp style + 24dp icons)
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (isRepeating) Icons.Default.Repeat else Icons.Default.Event,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(24.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.image_button_repeat),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    Text(
+                        text = if (isRepeating) {
+                            RecordingScheduleTimeCalculator.formatWeekdaySummary(
+                                repeatDays = repeatDays,
+                                weekdayLabels = weekdayShortLabels,
+                                firstDayOfWeek = firstDayOfWeek
+                            )
+                        } else {
+                            stringResource(R.string.image_button_dont_repeat)
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (isRepeating) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    orderedWeekdays.forEach { dayOfWeek ->
+                        val isDaySelected = dayOfWeek in repeatDays
+                        val shortLabel = weekdayShortLabels.getOrNull(dayOfWeek - 1).orEmpty()
+                        val fullName = weekdayFullNames.getOrNull(dayOfWeek)
+                            ?.takeIf { it.isNotBlank() }
+                            ?: shortLabel
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = if (isDaySelected) AmaradioAmber else MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(
+                                width = 1.dp,
+                                color = if (isDaySelected) AmaradioAmber else MaterialTheme.colorScheme.outline
+                            ),
+                            modifier = Modifier
+                                .size(42.dp)
+                                .semantics(mergeDescendants = true) {
+                                    contentDescription = fullName
+                                    selected = isDaySelected
+                                }
+                                .clickable(role = Role.Checkbox) {
+                                    errorMessage = null
+                                    repeatDays = if (isDaySelected) {
+                                        repeatDays - dayOfWeek
+                                    } else {
+                                        repeatDays + dayOfWeek
+                                    }
+                                }
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(
+                                    text = shortLabel,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (isDaySelected) Color.Black else MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Date Selector only when one-shot (no repeat days selected)
+            if (!isRepeating) {
                 ScheduleSelectorRow(
-                    icon = Icons.Filled.CalendarMonth,
+                    icon = Icons.Default.Event,
                     label = stringResource(R.string.filter_date),
                     value = formattedDate,
                     onClick = {
@@ -296,253 +1169,124 @@ fun RecordingScheduleDialog(
                         showDatePicker = true
                     }
                 )
+            }
 
-                // Start time selector
-                ScheduleSelectorRow(
-                    icon = Icons.Filled.Schedule,
-                    label = stringResource(R.string.schedule_recording_start_time),
-                    value = formattedStart,
-                    onClick = {
-                        errorMessage = null
-                        activeTimePickerTarget = TimePickerTarget.START
-                    }
+            if (errorMessage != null) {
+                Text(
+                    text = errorMessage!!,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(horizontal = 4.dp)
                 )
+            }
 
-                // End time selector
-                ScheduleSelectorRow(
-                    icon = Icons.Filled.AccessTime,
-                    label = stringResource(R.string.schedule_recording_end_time),
-                    value = formattedEnd,
-                    onClick = {
-                        errorMessage = null
-                        activeTimePickerTarget = TimePickerTarget.END
-                    }
-                )
-
-                // Live duration & overnight summary
-                Column(
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
+            // Bottom Action Buttons (AMARadio 8dp shape)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                OutlinedButton(
+                    onClick = onDismiss,
+                    shape = RoundedCornerShape(8.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                 ) {
                     Text(
-                        text = stringResource(R.string.schedule_recording_duration_summary, durationText),
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    if (nextDayDateText != null) {
-                        Text(
-                            text = stringResource(R.string.schedule_recording_next_day_note, nextDayDateText),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = AmaradioAmber,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-                }
-
-                if (errorMessage != null) {
-                    Text(
-                        text = errorMessage!!,
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.padding(horizontal = 4.dp)
+                        text = stringResource(R.string.label_button_cancel),
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
-
-                // Upcoming scheduled recordings list
-                if (upcomingSchedules.isNotEmpty()) {
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 4.dp),
-                        color = MaterialTheme.colorScheme.outline
-                    )
-                    Text(
-                        text = stringResource(R.string.schedule_recording_upcoming_title),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.semantics { heading() }
-                    )
-                    upcomingSchedules.forEach { item ->
-                        val summary = remember(item.startTimeMs, item.endTimeMs, locale) {
-                            RecordingScheduleTimeCalculator.formatScheduleSummary(
-                                context = context,
-                                startTimeMs = item.startTimeMs,
-                                endTimeMs = item.endTimeMs,
-                                locale = locale
-                            )
-                        }
-                        val cancelDesc = "${stringResource(R.string.action_delete)}: ${item.stationName}"
-                        Surface(
-                            shape = MaterialTheme.shapes.small,
-                            color = MaterialTheme.colorScheme.surfaceVariant,
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 48.dp)
-                                    .padding(start = 10.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                StationIcon(
-                                    stationName = item.stationName,
-                                    stationUuid = item.stationUuid,
-                                    iconUrl = item.iconUrl,
-                                    cornerRadius = 6.dp,
-                                    modifier = Modifier
-                                        .size(36.dp)
-                                        .clearAndSetSemantics {}
-                                )
-                                Spacer(modifier = Modifier.width(10.dp))
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = item.stationName,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    Text(
-                                        text = summary,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                                IconButton(
-                                    onClick = {
-                                        try {
-                                            if (scheduleManager.cancelSchedule(item.id)) {
-                                                showAppToast(context, cancelledToast)
-                                            }
-                                        } catch (t: Throwable) {
-                                            Log.e(RECORDING_SCHEDULE_TAG, "Failed cancelling item ${item.id}", t)
-                                        }
-                                    },
-                                    modifier = Modifier.size(48.dp)
-                                ) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.delete_24),
-                                        contentDescription = cancelDesc,
-                                        tint = MaterialTheme.colorScheme.onSurface
-                                    )
-                                }
+                Button(
+                    onClick = {
+                        try {
+                            val station = selectedStation
+                            if (station == null) {
+                                errorMessage = errNoStation
+                                return@Button
                             }
-                        }
-                    }
-                }
-
-                // Failed scheduled recordings log
-                if (failedSchedules.isNotEmpty()) {
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 4.dp),
-                        color = MaterialTheme.colorScheme.outline
-                    )
-                    FailedScheduledRecordingsHeader(
-                        count = failedSchedules.size,
-                        onClearAll = { scheduleManager.clearFailures() }
-                    )
-                    failedSchedules.forEach { failure ->
-                        FailedScheduledRecordingCard(
-                            failure = failure,
-                            locale = locale,
-                            onDismiss = { scheduleManager.dismissFailure(failure.id) }
-                        )
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    try {
-                        val station = selectedStation
-                        if (station == null) {
-                            errorMessage = errNoStation
-                            return@TextButton
-                        }
-                        if (!scheduleManager.canScheduleExactAlarms()) {
-                            canExactAlarms = false
-                            errorMessage = errPermission
-                            return@TextButton
-                        }
-                        val window = RecordingScheduleTimeCalculator.computeWindow(
-                            selectedDateUtcMillis = selectedDateUtcMillis,
-                            startHour = startHour,
-                            startMinute = startMinute,
-                            endHour = endHour,
-                            endMinute = endMinute
-                        )
-                        requestRecordingNotificationPermissionIfNeeded(context)
-                        when (val result = scheduleManager.scheduleRecording(station, window.startTimeMs, window.endTimeMs)) {
-                            is RecordingScheduleManager.ScheduleResult.Success -> {
-                                errorMessage = null
-                                val summary = RecordingScheduleTimeCalculator.formatScheduleSummary(
-                                    context = context,
-                                    startTimeMs = result.schedule.startTimeMs,
-                                    endTimeMs = result.schedule.endTimeMs,
-                                    locale = locale
-                                )
-                                val msg = try {
-                                    String.format(locale, savedTemplate, station.Name, summary)
-                                } catch (_: Throwable) {
-                                    "${station.Name} ($summary)"
-                                }
-                                showAppToast(context, msg)
-                                onDismiss()
-                            }
-
-                            is RecordingScheduleManager.ScheduleResult.ValidationFailed -> {
-                                errorMessage = when (result.error) {
-                                    ScheduleValidationError.PAST_START_TIME -> errPastTime
-                                    ScheduleValidationError.DURATION_TOO_SHORT -> errDurationShort
-                                    ScheduleValidationError.DURATION_TOO_LONG -> errDurationLong
-                                }
-                            }
-
-                            RecordingScheduleManager.ScheduleResult.MissingExactAlarmPermission -> {
+                            if (!scheduleManager.canScheduleExactAlarms()) {
                                 canExactAlarms = false
                                 errorMessage = errPermission
+                                return@Button
                             }
+                            requestRecordingNotificationPermissionIfNeeded(context)
+                            when (
+                                val result = scheduleManager.scheduleRecording(
+                                    station = station,
+                                    selectedDateUtcMillis = selectedDateUtcMillis,
+                                    startHour = startHour,
+                                    startMinute = startMinute,
+                                    endHour = endHour,
+                                    endMinute = endMinute,
+                                    repeatDays = repeatDays,
+                                    existingScheduleId = editingSchedule?.id
+                                )
+                            ) {
+                                is RecordingScheduleManager.ScheduleResult.Success -> {
+                                    errorMessage = null
+                                    val summary = RecordingScheduleTimeCalculator.formatScheduleSummary(
+                                        context = context,
+                                        schedule = result.schedule,
+                                        weekdayLabels = weekdayShortLabels,
+                                        locale = locale
+                                    )
+                                    val msg = try {
+                                        String.format(locale, savedTemplate, station.Name, summary)
+                                    } catch (_: Throwable) {
+                                        "${station.Name} ($summary)"
+                                    }
+                                    showAppToast(context, msg)
+                                    onDismiss()
+                                }
 
-                            RecordingScheduleManager.ScheduleResult.InvalidStation -> {
-                                errorMessage = errInvalidStation
-                            }
+                                is RecordingScheduleManager.ScheduleResult.ValidationFailed -> {
+                                    errorMessage = when (result.error) {
+                                        ScheduleValidationError.PAST_START_TIME -> errPastTime
+                                        ScheduleValidationError.DURATION_TOO_SHORT -> errDurationShort
+                                        ScheduleValidationError.DURATION_TOO_LONG -> errDurationLong
+                                    }
+                                }
 
-                            is RecordingScheduleManager.ScheduleResult.Failure -> {
-                                errorMessage = errGeneric
+                                RecordingScheduleManager.ScheduleResult.MissingExactAlarmPermission -> {
+                                    canExactAlarms = false
+                                    errorMessage = errPermission
+                                }
+
+                                RecordingScheduleManager.ScheduleResult.InvalidStation -> {
+                                    errorMessage = errInvalidStation
+                                }
+
+                                is RecordingScheduleManager.ScheduleResult.Failure -> {
+                                    errorMessage = errGeneric
+                                }
                             }
+                        } catch (t: Throwable) {
+                            Log.e(RECORDING_SCHEDULE_TAG, "Schedule save button failed", t)
+                            errorMessage = errGeneric
                         }
-                    } catch (t: Throwable) {
-                        Log.e(RECORDING_SCHEDULE_TAG, "Schedule confirm button failed", t)
-                        errorMessage = errGeneric
-                    }
-                },
-                modifier = Modifier.heightIn(min = 48.dp),
-                colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
-            ) {
-                Text(
-                    text = stringResource(R.string.action_save),
-                    fontWeight = FontWeight.Bold,
-                    color = AmaradioAmber
-                )
-            }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.heightIn(min = 48.dp),
-                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
-            ) {
-                Text(
-                    text = stringResource(R.string.label_button_cancel),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                    },
+                    shape = RoundedCornerShape(8.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = AmaradioAmber,
+                        contentColor = Color.Black
+                    ),
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_save),
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
-    )
+    }
 
     if (showStationPicker) {
         ScheduleStationPickerDialog(
@@ -651,6 +1395,90 @@ fun RecordingScheduleDialog(
             onDismiss = { activeTimePickerTarget = null }
         )
     }
+
+    if (showDeleteConfirm && editingSchedule != null) {
+        RecordingScheduleDeleteConfirmDialog(
+            schedule = editingSchedule,
+            weekdayShortLabels = weekdayShortLabels,
+            locale = locale,
+            onConfirm = {
+                try {
+                    if (scheduleManager.cancelSchedule(editingSchedule.id)) {
+                        showAppToast(context, cancelledToast)
+                    }
+                } catch (t: Throwable) {
+                    Log.e(RECORDING_SCHEDULE_TAG, "Failed cancelling item ${editingSchedule.id}", t)
+                }
+                showDeleteConfirm = false
+                onDismiss()
+            },
+            onDismiss = { showDeleteConfirm = false }
+        )
+    }
+}
+
+@Composable
+private fun RecordingScheduleDeleteConfirmDialog(
+    schedule: RecordingSchedule,
+    weekdayShortLabels: List<String>,
+    locale: Locale,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    val deleteRedColor = MaterialTheme.colorScheme.error
+    val summary = remember(schedule, weekdayShortLabels, locale) {
+        RecordingScheduleTimeCalculator.formatScheduleSummary(
+            context = context,
+            schedule = schedule,
+            weekdayLabels = weekdayShortLabels,
+            locale = locale
+        )
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surface,
+        tonalElevation = 0.dp,
+        title = {
+            Text(
+                text = stringResource(R.string.action_delete),
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
+        text = {
+            Text(
+                text = "${schedule.stationName} ($summary)",
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onConfirm,
+                modifier = Modifier.heightIn(min = 48.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = deleteRedColor)
+            ) {
+                Text(
+                    text = stringResource(R.string.yes),
+                    fontWeight = FontWeight.Bold,
+                    color = deleteRedColor
+                )
+            }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+            ) {
+                Text(
+                    text = stringResource(R.string.no),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    )
 }
 
 @Composable

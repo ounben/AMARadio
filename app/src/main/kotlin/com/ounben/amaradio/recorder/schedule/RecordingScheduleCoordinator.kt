@@ -187,8 +187,13 @@ class RecordingScheduleManager private constructor(context: Context) {
 
     fun scheduleRecording(
         station: DataRadioStation,
-        startTimeMs: Long,
-        endTimeMs: Long
+        selectedDateUtcMillis: Long,
+        startHour: Int,
+        startMinute: Int,
+        endHour: Int,
+        endMinute: Int,
+        repeatDays: Set<Int> = emptySet(),
+        existingScheduleId: String? = null
     ): ScheduleResult {
         return try {
             if (!isRecordingFeatureEnabled(appContext)) {
@@ -206,22 +211,45 @@ class RecordingScheduleManager private constructor(context: Context) {
                 return ScheduleResult.MissingExactAlarmPermission
             }
 
-            val window = ScheduleWindow(
-                startTimeMs = startTimeMs,
-                endTimeMs = endTimeMs,
-                crossesMidnight = false
+            val now = System.currentTimeMillis()
+            val validRepeatDays = repeatDays.filter { it in java.util.Calendar.SUNDAY..java.util.Calendar.SATURDAY }.toSet()
+            val window = RecordingScheduleTimeCalculator.computeScheduleWindow(
+                selectedDateUtcMillis = selectedDateUtcMillis,
+                startHour = startHour,
+                startMinute = startMinute,
+                endHour = endHour,
+                endMinute = endMinute,
+                repeatDays = validRepeatDays,
+                nowMs = now
             )
-            val validationError = RecordingScheduleTimeCalculator.validateWindow(window)
+            val validationError = RecordingScheduleTimeCalculator.validateWindow(
+                window = window,
+                nowMs = now,
+                isRepeating = validRepeatDays.isNotEmpty()
+            )
             if (validationError != null) {
                 Log.w(RECORDING_SCHEDULE_TAG, "Validation failed for '${station.Name}': $validationError")
                 return ScheduleResult.ValidationFailed(validationError)
             }
 
+            val existing = existingScheduleId?.let { store.getById(it) }
             val schedule = RecordingSchedule.fromStation(
                 station = station,
-                startTimeMs = startTimeMs,
-                endTimeMs = endTimeMs
+                startTimeMs = window.startTimeMs,
+                endTimeMs = window.endTimeMs,
+                startHour = startHour,
+                startMinute = startMinute,
+                endHour = endHour,
+                endMinute = endMinute,
+                repeatDays = validRepeatDays,
+                enabled = true,
+                id = existing?.id ?: existingScheduleId ?: java.util.UUID.randomUUID().toString(),
+                createdAtMs = existing?.createdAtMs ?: now
             )
+
+            if (existing != null) {
+                cancelStartAlarmOnly(existing.id)
+            }
 
             val registered = registerStartAlarm(schedule)
             if (!registered) {
@@ -231,14 +259,96 @@ class RecordingScheduleManager private constructor(context: Context) {
             store.upsert(schedule)
             Log.i(
                 RECORDING_SCHEDULE_TAG,
-                "Scheduled recording [${schedule.id}] for '${schedule.stationName}' " +
+                "${if (existing != null) "Updated" else "Scheduled"} recording [${schedule.id}] for '${schedule.stationName}' " +
                     "from ${schedule.startTimeMs} to ${schedule.endTimeMs} " +
-                    "(duration=${schedule.durationMs / 1000L}s, batteryUnrestricted=${isIgnoringBatteryOptimizations()})"
+                    "(duration=${schedule.durationMs / 1000L}s, repeating=${schedule.isRepeating}, days=${schedule.repeatDays}, " +
+                    "batteryUnrestricted=${isIgnoringBatteryOptimizations()})"
             )
             ScheduleResult.Success(schedule)
         } catch (t: Throwable) {
             Log.e(RECORDING_SCHEDULE_TAG, "Unexpected error scheduling recording for '${station.Name}'", t)
             ScheduleResult.Failure(t.localizedMessage ?: "Unexpected scheduling error")
+        }
+    }
+
+    fun setScheduleEnabled(scheduleId: String, enabled: Boolean): ScheduleResult {
+        return try {
+            if (!isRecordingFeatureEnabled(appContext)) {
+                return ScheduleResult.Failure("Recording feature disabled")
+            }
+            val existing = store.getById(scheduleId)
+                ?: return ScheduleResult.Failure("Schedule not found")
+
+            if (!enabled) {
+                cancelStartAlarmOnly(scheduleId)
+                val disabled = existing.copy(enabled = false)
+                store.upsert(disabled)
+                Log.i(RECORDING_SCHEDULE_TAG, "Disabled scheduled recording [$scheduleId] ('${existing.stationName}')")
+                return ScheduleResult.Success(disabled)
+            }
+
+            if (!canScheduleExactAlarms()) {
+                Log.w(RECORDING_SCHEDULE_TAG, "Cannot enable schedule [$scheduleId]: SCHEDULE_EXACT_ALARM not granted")
+                return ScheduleResult.MissingExactAlarmPermission
+            }
+
+            val now = System.currentTimeMillis()
+            val (sH, sM) = existing.effectiveStartHourMinute()
+            val (eH, eM) = existing.effectiveEndHourMinute()
+            val nextWindow = when {
+                existing.isRepeating -> RecordingScheduleTimeCalculator.computeNextRepeatingWindow(
+                    startHour = sH,
+                    startMinute = sM,
+                    endHour = eH,
+                    endMinute = eM,
+                    repeatDays = existing.repeatDays,
+                    nowMs = now
+                )
+                existing.startTimeMs > now + RecordingScheduleTimeCalculator.MIN_LEAD_TIME_MS &&
+                    existing.endTimeMs > existing.startTimeMs -> ScheduleWindow(
+                    startTimeMs = existing.startTimeMs,
+                    endTimeMs = existing.endTimeMs,
+                    crossesMidnight = false
+                )
+                else -> RecordingScheduleTimeCalculator.computeNextOneShotWindow(
+                    startHour = sH,
+                    startMinute = sM,
+                    endHour = eH,
+                    endMinute = eM,
+                    nowMs = now
+                )
+            }
+
+            val validationError = RecordingScheduleTimeCalculator.validateWindow(
+                window = nextWindow,
+                nowMs = now,
+                isRepeating = existing.isRepeating
+            )
+            if (validationError != null) {
+                return ScheduleResult.ValidationFailed(validationError)
+            }
+
+            val updated = existing.copy(
+                startTimeMs = nextWindow.startTimeMs,
+                endTimeMs = nextWindow.endTimeMs,
+                startHour = sH,
+                startMinute = sM,
+                endHour = eH,
+                endMinute = eM,
+                enabled = true
+            )
+            if (!registerStartAlarm(updated)) {
+                return ScheduleResult.Failure("AlarmManager rejected exact alarm registration")
+            }
+            store.upsert(updated)
+            Log.i(
+                RECORDING_SCHEDULE_TAG,
+                "Enabled scheduled recording [$scheduleId] ('${updated.stationName}') for ${updated.startTimeMs}..${updated.endTimeMs}"
+            )
+            ScheduleResult.Success(updated)
+        } catch (t: Throwable) {
+            Log.e(RECORDING_SCHEDULE_TAG, "Failed updating enabled state for schedule [$scheduleId]", t)
+            ScheduleResult.Failure(t.localizedMessage ?: "Unexpected error")
         }
     }
 
@@ -254,34 +364,55 @@ class RecordingScheduleManager private constructor(context: Context) {
         }
     }
 
+    fun handleBackgroundStartBlocked(
+        scheduleId: String,
+        fallbackStationName: String,
+        detail: String = ""
+    ) {
+        try {
+            val pending = if (scheduleId.isNotBlank()) store.getById(scheduleId) else null
+            if (pending != null) {
+                recordFailure(
+                    schedule = pending,
+                    reason = RecordingScheduleFailureReason.BACKGROUND_START_BLOCKED,
+                    detail = detail
+                )
+                advanceOrDisableSchedule(
+                    schedule = pending,
+                    referenceNowMs = maxOf(System.currentTimeMillis(), pending.startTimeMs) + 1_000L
+                )
+            } else if (scheduleId.isNotBlank()) {
+                recordFailure(
+                    scheduleId = scheduleId,
+                    stationUuid = "",
+                    stationName = fallbackStationName.ifBlank { "Radio" },
+                    reason = RecordingScheduleFailureReason.BACKGROUND_START_BLOCKED,
+                    detail = detail
+                )
+            }
+        } catch (t: Throwable) {
+            Log.e(RECORDING_SCHEDULE_TAG, "Failed handling background start blocked for [$scheduleId]", t)
+        }
+    }
+
     fun rescheduleAllPending() {
         try {
             if (!isRecordingFeatureEnabled(appContext)) {
                 return
             }
 
+            val allSchedules = store.getAll()
+            if (allSchedules.isEmpty()) return
+
             val now = System.currentTimeMillis()
             val canExact = canScheduleExactAlarms()
-            val expired = store.pruneExpired(now)
-            expired.forEach { schedule ->
-                cancelAlarmsForId(schedule.id)
-                recordFailure(
-                    schedule = schedule,
-                    reason = if (!canExact) {
-                        RecordingScheduleFailureReason.EXACT_ALARM_PERMISSION_MISSING
-                    } else {
-                        RecordingScheduleFailureReason.MISSED_WINDOW
-                    }
-                )
-            }
-            if (expired.isNotEmpty()) {
-                Log.w(RECORDING_SCHEDULE_TAG, "Pruned and logged ${expired.size} missed scheduled recording(s)")
-            }
 
-            val pending = store.getAll()
-            if (pending.isEmpty()) return
+            for (schedule in allSchedules) {
+                if (!schedule.enabled) {
+                    cancelStartAlarmOnly(schedule.id)
+                    continue
+                }
 
-            for (schedule in pending) {
                 if (schedule.startTimeMs <= now && schedule.endTimeMs > now + CATCHUP_MIN_REMAINING_MS) {
                     Log.i(
                         RECORDING_SCHEDULE_TAG,
@@ -295,29 +426,53 @@ class RecordingScheduleManager private constructor(context: Context) {
                     )
                     if (!started) {
                         RecordingScheduleWakeLock.releaseTransitionLock()
-                        store.remove(schedule.id)
-                        cancelAlarmsForId(schedule.id)
-                        recordFailure(
-                            schedule = schedule,
-                            reason = RecordingScheduleFailureReason.BACKGROUND_START_BLOCKED
-                        )
+                        handleBackgroundStartBlocked(schedule.id, schedule.stationName)
                     }
                 } else if (schedule.startTimeMs > now) {
+                    val targetSchedule = if (schedule.isRepeating) {
+                        val (sH, sM) = schedule.effectiveStartHourMinute()
+                        val (eH, eM) = schedule.effectiveEndHourMinute()
+                        val nextWindow = RecordingScheduleTimeCalculator.computeNextRepeatingWindow(
+                            startHour = sH,
+                            startMinute = sM,
+                            endHour = eH,
+                            endMinute = eM,
+                            repeatDays = schedule.repeatDays,
+                            nowMs = now
+                        )
+                        if (nextWindow.startTimeMs != schedule.startTimeMs || nextWindow.endTimeMs != schedule.endTimeMs) {
+                            schedule.copy(
+                                startTimeMs = nextWindow.startTimeMs,
+                                endTimeMs = nextWindow.endTimeMs,
+                                startHour = sH,
+                                startMinute = sM,
+                                endHour = eH,
+                                endMinute = eM
+                            ).also { store.upsert(it) }
+                        } else {
+                            schedule
+                        }
+                    } else {
+                        schedule
+                    }
                     if (canExact) {
-                        registerStartAlarm(schedule)
+                        registerStartAlarm(targetSchedule)
                     } else {
                         Log.w(
                             RECORDING_SCHEDULE_TAG,
-                            "Cannot reschedule [${schedule.id}] for '${schedule.stationName}': exact alarm permission revoked"
+                            "Cannot reschedule [${targetSchedule.id}] for '${targetSchedule.stationName}': exact alarm permission revoked"
                         )
                     }
                 } else {
-                    store.remove(schedule.id)
-                    cancelAlarmsForId(schedule.id)
                     recordFailure(
                         schedule = schedule,
-                        reason = RecordingScheduleFailureReason.MISSED_WINDOW
+                        reason = if (!canExact) {
+                            RecordingScheduleFailureReason.EXACT_ALARM_PERMISSION_MISSING
+                        } else {
+                            RecordingScheduleFailureReason.MISSED_WINDOW
+                        }
                     )
+                    advanceOrDisableSchedule(schedule = schedule, referenceNowMs = now)
                 }
             }
         } catch (t: Throwable) {
@@ -330,6 +485,8 @@ class RecordingScheduleManager private constructor(context: Context) {
      */
     suspend fun executeScheduledRecording(scheduleId: String): Boolean {
         var loadedSchedule: RecordingSchedule? = null
+        var occurrenceStartMs = 0L
+        var occurrenceEndMs = 0L
         return try {
             if (!isRecordingFeatureEnabled(appContext)) {
                 Log.w(RECORDING_SCHEDULE_TAG, "Ignoring scheduled recording [$scheduleId]: recording feature disabled")
@@ -337,41 +494,50 @@ class RecordingScheduleManager private constructor(context: Context) {
             }
 
             val schedule = store.getById(scheduleId)
-            if (schedule == null) {
-                Log.w(RECORDING_SCHEDULE_TAG, "Scheduled recording [$scheduleId] not found in store (already executed or cancelled)")
+            if (schedule == null || !schedule.enabled) {
+                Log.w(RECORDING_SCHEDULE_TAG, "Scheduled recording [$scheduleId] not found or disabled")
                 return false
             }
             loadedSchedule = schedule
+            occurrenceStartMs = schedule.startTimeMs
+            occurrenceEndMs = schedule.endTimeMs
 
             val now = System.currentTimeMillis()
-            if (schedule.endTimeMs <= now + MIN_EXECUTION_REMAINING_MS) {
+            if (occurrenceEndMs <= now + MIN_EXECUTION_REMAINING_MS) {
                 Log.w(RECORDING_SCHEDULE_TAG, "Scheduled recording [${schedule.id}] for '${schedule.stationName}' already expired")
-                store.remove(schedule.id)
-                cancelAlarmsForId(schedule.id)
                 recordFailure(
                     schedule = schedule,
                     reason = RecordingScheduleFailureReason.MISSED_WINDOW
                 )
+                advanceOrDisableSchedule(schedule = schedule, referenceNowMs = now)
                 return false
             }
 
             Log.i(
                 RECORDING_SCHEDULE_TAG,
                 "Executing scheduled recording [${schedule.id}] for '${schedule.stationName}' " +
-                    "(remaining=${(schedule.endTimeMs - now) / 1000L}s)"
+                    "(remaining=${(occurrenceEndMs - now) / 1000L}s, repeating=${schedule.isRepeating})"
             )
 
-            // Remove from pending queue so it won't fire again
-            store.remove(schedule.id)
+            // Advance repeating schedule to next occurrence or disable one-shot so it cannot double-fire
+            advanceOrDisableSchedule(
+                schedule = schedule,
+                referenceNowMs = maxOf(now, occurrenceStartMs) + 1_000L
+            )
 
             // On a locked phone waking from deep Doze, Wi-Fi/cellular may need a few seconds to come online
             awaitNetworkReady(maxWaitMs = NETWORK_WAKEUP_WAIT_MS)
 
             val afterWaitNow = System.currentTimeMillis()
-            if (schedule.endTimeMs <= afterWaitNow + MIN_EXECUTION_REMAINING_MS) {
+            if (occurrenceEndMs <= afterWaitNow + MIN_EXECUTION_REMAINING_MS) {
                 Log.w(RECORDING_SCHEDULE_TAG, "Scheduled recording [${schedule.id}] window expired while waiting for network")
                 recordFailure(
-                    schedule = schedule,
+                    scheduleId = schedule.id,
+                    stationUuid = schedule.stationUuid,
+                    stationName = schedule.stationName,
+                    iconUrl = schedule.iconUrl,
+                    scheduledStartTimeMs = occurrenceStartMs,
+                    scheduledEndTimeMs = occurrenceEndMs,
                     reason = RecordingScheduleFailureReason.MISSED_WINDOW,
                     detail = "Network wakeup timeout"
                 )
@@ -380,21 +546,26 @@ class RecordingScheduleManager private constructor(context: Context) {
 
             val startedSessionId = RecordManager.getInstance(appContext).stopActiveAndStartScheduledRecording(
                 station = schedule.toDataRadioStation(),
-                scheduledStartTimeMs = schedule.startTimeMs,
-                plannedEndTimeMs = schedule.endTimeMs,
+                scheduledStartTimeMs = occurrenceStartMs,
+                plannedEndTimeMs = occurrenceEndMs,
                 scheduleId = schedule.id
             )
             if (startedSessionId == null) {
                 Log.e(RECORDING_SCHEDULE_TAG, "RecordManager did not start scheduled recording [${schedule.id}]")
                 recordFailure(
-                    schedule = schedule,
+                    scheduleId = schedule.id,
+                    stationUuid = schedule.stationUuid,
+                    stationName = schedule.stationName,
+                    iconUrl = schedule.iconUrl,
+                    scheduledStartTimeMs = occurrenceStartMs,
+                    scheduledEndTimeMs = occurrenceEndMs,
                     reason = RecordingScheduleFailureReason.UNEXPECTED_ERROR,
                     detail = "Could not start recording session"
                 )
                 false
             } else {
                 // Arm backup stop alarm bound strictly to this unique sessionId + scheduleId
-                registerBackupStopAlarm(schedule, startedSessionId)
+                registerBackupStopAlarm(schedule.id, occurrenceEndMs, startedSessionId)
                 Log.i(
                     RECORDING_SCHEDULE_TAG,
                     "Scheduled recording [${schedule.id}] started successfully [session=$startedSessionId] for '${schedule.stationName}'"
@@ -407,12 +578,56 @@ class RecordingScheduleManager private constructor(context: Context) {
             Log.e(RECORDING_SCHEDULE_TAG, "Fatal error executing scheduled recording [$scheduleId]", t)
             loadedSchedule?.let { schedule ->
                 recordFailure(
-                    schedule = schedule,
+                    scheduleId = schedule.id,
+                    stationUuid = schedule.stationUuid,
+                    stationName = schedule.stationName,
+                    iconUrl = schedule.iconUrl,
+                    scheduledStartTimeMs = occurrenceStartMs,
+                    scheduledEndTimeMs = occurrenceEndMs,
                     reason = RecordingScheduleFailureReason.UNEXPECTED_ERROR,
                     detail = t.message ?: t.javaClass.simpleName
                 )
             }
             false
+        }
+    }
+
+    private fun advanceOrDisableSchedule(schedule: RecordingSchedule, referenceNowMs: Long) {
+        if (schedule.isRepeating) {
+            val (sH, sM) = schedule.effectiveStartHourMinute()
+            val (eH, eM) = schedule.effectiveEndHourMinute()
+            val nextWindow = RecordingScheduleTimeCalculator.computeNextRepeatingWindow(
+                startHour = sH,
+                startMinute = sM,
+                endHour = eH,
+                endMinute = eM,
+                repeatDays = schedule.repeatDays,
+                nowMs = referenceNowMs
+            )
+            val updated = schedule.copy(
+                startTimeMs = nextWindow.startTimeMs,
+                endTimeMs = nextWindow.endTimeMs,
+                startHour = sH,
+                startMinute = sM,
+                endHour = eH,
+                endMinute = eM,
+                enabled = true
+            )
+            store.upsert(updated)
+            if (canScheduleExactAlarms()) {
+                registerStartAlarm(updated)
+            }
+            Log.i(
+                RECORDING_SCHEDULE_TAG,
+                "Advanced repeating schedule [${schedule.id}] ('${schedule.stationName}') to next window ${nextWindow.startTimeMs}..${nextWindow.endTimeMs}"
+            )
+        } else {
+            cancelStartAlarmOnly(schedule.id)
+            store.upsert(schedule.copy(enabled = false))
+            Log.i(
+                RECORDING_SCHEDULE_TAG,
+                "Marked one-shot schedule [${schedule.id}] ('${schedule.stationName}') as disabled"
+            )
         }
     }
 
@@ -515,28 +730,33 @@ class RecordingScheduleManager private constructor(context: Context) {
         }
     }
 
-    private fun registerBackupStopAlarm(schedule: RecordingSchedule, sessionId: Long) {
+    private fun registerBackupStopAlarm(scheduleId: String, endTimeMs: Long, sessionId: Long) {
         val am = appContext.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
         val stopPendingIntent = buildStopPendingIntent(
-            scheduleId = schedule.id,
+            scheduleId = scheduleId,
             sessionId = sessionId
         )
         try {
             if (canScheduleExactAlarms()) {
-                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, schedule.endTimeMs, stopPendingIntent)
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, endTimeMs, stopPendingIntent)
             } else {
-                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, schedule.endTimeMs, stopPendingIntent)
+                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, endTimeMs, stopPendingIntent)
             }
             Log.d(
                 RECORDING_SCHEDULE_TAG,
-                "Registered backup stop alarm for [${schedule.id}] [session=$sessionId] at ${schedule.endTimeMs}"
+                "Registered backup stop alarm for [$scheduleId] [session=$sessionId] at $endTimeMs"
             )
         } catch (t: Throwable) {
-            Log.w(RECORDING_SCHEDULE_TAG, "Failed registering backup stop alarm for [${schedule.id}]", t)
+            Log.w(RECORDING_SCHEDULE_TAG, "Failed registering backup stop alarm for [$scheduleId]", t)
         }
     }
 
     private fun cancelAlarmsForId(scheduleId: String) {
+        cancelStartAlarmOnly(scheduleId)
+        cancelStopAlarmOnly(scheduleId)
+    }
+
+    private fun cancelStartAlarmOnly(scheduleId: String) {
         val am = appContext.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
         try {
             val startIntent = Intent(appContext, RecordingScheduleReceiver::class.java).apply {
@@ -555,7 +775,6 @@ class RecordingScheduleManager private constructor(context: Context) {
         } catch (t: Throwable) {
             Log.w(RECORDING_SCHEDULE_TAG, "Failed cancelling start alarm for [$scheduleId]", t)
         }
-        cancelStopAlarmOnly(scheduleId)
     }
 
     private fun cancelStopAlarmOnly(scheduleId: String) {

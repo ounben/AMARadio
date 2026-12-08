@@ -11,6 +11,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.Alarm
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -61,6 +62,9 @@ fun MainTopBar(
     currentStation: DataRadioStation? = null,
     hasActiveAlarm: Boolean = false,
     onAlarmClick: () -> Unit = {},
+    showScheduleRecording: Boolean = false,
+    hasScheduledRecording: Boolean = false,
+    onScheduleRecordingClick: () -> Unit = {},
     onEqualizerClick: () -> Unit = {},
     onExportPlaylist: () -> Unit = {},
     onImportPlaylist: () -> Unit = {},
@@ -308,6 +312,22 @@ fun MainTopBar(
                                 showMenu = false
                             }
                         )
+                        if (showScheduleRecording) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.action_schedule_recording)) },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Schedule,
+                                        contentDescription = null,
+                                        tint = if (hasScheduledRecording) AmaradioAmber else LocalContentColor.current
+                                    )
+                                },
+                                onClick = {
+                                    onScheduleRecordingClick()
+                                    showMenu = false
+                                }
+                            )
+                        }
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.settings_equalizer)) },
                             leadingIcon = { Icon(Icons.Default.Equalizer, contentDescription = null) },

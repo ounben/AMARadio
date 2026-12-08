@@ -17,7 +17,6 @@ import androidx.core.app.NotificationCompat
 import com.ounben.amaradio.ActivityMain
 import com.ounben.amaradio.R
 import com.ounben.amaradio.recorder.schedule.RECORDING_SCHEDULE_TAG
-import com.ounben.amaradio.recorder.schedule.RecordingScheduleFailureReason
 import com.ounben.amaradio.recorder.schedule.RecordingScheduleManager
 import com.ounben.amaradio.recorder.schedule.RecordingScheduleTimeCalculator
 import com.ounben.amaradio.recorder.schedule.RecordingScheduleWakeLock
@@ -138,24 +137,12 @@ class RecordService : Service() {
                 val scheduleId = intent.getStringExtra(EXTRA_SCHEDULE_ID).orEmpty()
                 val stationName = intent.getStringExtra(EXTRA_STATION_NAME).orEmpty().ifBlank { "Radio" }
                 try {
-                    val manager = RecordingScheduleManager.getInstance(applicationContext)
-                    val pending = if (scheduleId.isNotBlank()) manager.getPendingSchedule(scheduleId) else null
-                    if (pending != null) {
-                        manager.cancelSchedule(pending.id)
-                        manager.recordFailure(
-                            schedule = pending,
-                            reason = RecordingScheduleFailureReason.BACKGROUND_START_BLOCKED,
-                            detail = t.javaClass.simpleName
-                        )
-                    } else if (scheduleId.isNotBlank()) {
-                        manager.recordFailure(
+                    RecordingScheduleManager.getInstance(applicationContext)
+                        .handleBackgroundStartBlocked(
                             scheduleId = scheduleId,
-                            stationUuid = "",
-                            stationName = stationName,
-                            reason = RecordingScheduleFailureReason.BACKGROUND_START_BLOCKED,
+                            fallbackStationName = stationName,
                             detail = t.javaClass.simpleName
                         )
-                    }
                 } catch (logErr: Throwable) {
                     Log.e(RECORDING_SCHEDULE_TAG, "Failed logging FGS startup error for [$scheduleId]", logErr)
                 }

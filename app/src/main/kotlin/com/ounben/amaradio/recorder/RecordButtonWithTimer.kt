@@ -28,7 +28,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ounben.amaradio.R
-import com.ounben.amaradio.recorder.schedule.RecordingScheduleDialog
+import com.ounben.amaradio.recorder.schedule.LocalOpenScheduledRecordings
+import com.ounben.amaradio.recorder.schedule.RecordingScheduleEditorSheet
 import com.ounben.amaradio.recorder.schedule.RecordingScheduleTimeCalculator
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.ui.AmaradioAmber
@@ -54,6 +55,7 @@ fun RecordButtonWithTimer(
 
     val recordManager = remember { RecordManager.getInstance(context) }
     val recordState by recordManager.recordingState.collectAsStateWithLifecycle()
+    val openScheduledRecordings = LocalOpenScheduledRecordings.current
     var showTimerMenu by remember { mutableStateOf(false) }
     var showScheduleDialog by remember { mutableStateOf(false) }
     var pendingReplaceRequest by remember { mutableStateOf<Pair<Long, String>?>(null) }
@@ -229,15 +231,20 @@ fun RecordButtonWithTimer(
                 },
                 onClick = {
                     showTimerMenu = false
-                    showScheduleDialog = true
+                    if (openScheduledRecordings != null) {
+                        openScheduledRecordings()
+                    } else {
+                        showScheduleDialog = true
+                    }
                 }
             )
         }
     }
 
     if (showScheduleDialog) {
-        RecordingScheduleDialog(
+        RecordingScheduleEditorSheet(
             initialStation = currentStation,
+            editingSchedule = null,
             onDismiss = { showScheduleDialog = false }
         )
     }

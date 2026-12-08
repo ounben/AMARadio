@@ -8,6 +8,16 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.json.Json
 
+internal val RECORDING_SCHEDULE_DISPLAY_COMPARATOR: Comparator<RecordingSchedule> =
+    compareBy<RecordingSchedule>(
+        { it.effectiveStartHourMinute().first },
+        { it.effectiveStartHourMinute().second },
+        { it.effectiveEndHourMinute().first },
+        { it.effectiveEndHourMinute().second },
+        { it.createdAtMs },
+        { it.id }
+    )
+
 internal object RecordingScheduleCodec {
     private val json = Json {
         ignoreUnknownKeys = true
@@ -23,7 +33,7 @@ internal object RecordingScheduleCodec {
         return try {
             json.decodeFromString<List<RecordingSchedule>>(raw)
                 .filter { it.id.isNotBlank() && it.stationUuid.isNotBlank() && it.streamUrl.isNotBlank() && it.endTimeMs > it.startTimeMs }
-                .sortedBy { it.startTimeMs }
+                .sortedWith(RECORDING_SCHEDULE_DISPLAY_COMPARATOR)
         } catch (t: Throwable) {
             Log.e(RECORDING_SCHEDULE_TAG, "Failed to decode scheduled recordings JSON", t)
             emptyList()
@@ -83,7 +93,7 @@ class RecordingScheduleStore(context: Context) {
     fun upsert(schedule: RecordingSchedule) {
         synchronized(lock) {
             val updated = (_schedules.value.filterNot { it.id == schedule.id } + schedule)
-                .sortedBy { it.startTimeMs }
+                .sortedWith(RECORDING_SCHEDULE_DISPLAY_COMPARATOR)
             saveLocked(updated)
         }
     }
@@ -94,15 +104,6 @@ class RecordingScheduleStore(context: Context) {
         val updated = current.filterNot { it.id == id }
         saveLocked(updated)
         removed
-    }
-
-    fun pruneExpired(nowMs: Long = System.currentTimeMillis()): List<RecordingSchedule> = synchronized(lock) {
-        val current = _schedules.value
-        val (expired, active) = current.partition { it.endTimeMs <= nowMs }
-        if (expired.isNotEmpty()) {
-            saveLocked(active)
-        }
-        expired
     }
 
     fun addFailure(failure: RecordingScheduleFailure) {

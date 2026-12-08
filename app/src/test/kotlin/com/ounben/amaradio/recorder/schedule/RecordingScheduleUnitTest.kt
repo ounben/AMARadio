@@ -42,6 +42,13 @@ class RecordingScheduleUnitTest {
         assertEquals(12, endCal.get(Calendar.DAY_OF_MONTH))
         assertEquals(4, endCal.get(Calendar.HOUR_OF_DAY))
         assertEquals(0, endCal.get(Calendar.MINUTE))
+
+        assertEquals(
+            dateUtc,
+            RecordingScheduleTimeCalculator.dateUtcMillisFromLocalTimestamp(window.startTimeMs, timeZone = tz)
+        )
+        assertEquals(3 to 0, RecordingScheduleTimeCalculator.extractLocalHourMinute(window.startTimeMs, timeZone = tz))
+        assertEquals(4 to 0, RecordingScheduleTimeCalculator.extractLocalHourMinute(window.endTimeMs, timeZone = tz))
     }
 
     @Test
@@ -148,7 +155,8 @@ class RecordingScheduleUnitTest {
     }
 
     @Test
-    fun scheduleCodec_roundTripPreservesFieldsAndSortsByStartTime() {
+    fun scheduleCodec_roundTripPreservesFieldsAndSortsByClockTimeRegardlessOfEnabled() {
+        val tz = TimeZone.getDefault()
         val stationA = DataRadioStation(
             Name = "SRF 3",
             StationUuid = "uuid-srf3",
@@ -168,19 +176,197 @@ class RecordingScheduleUnitTest {
             Hls = 1
         )
 
-        val later = RecordingSchedule.fromStation(stationA, startTimeMs = 2_000_000_000_000L, endTimeMs = 2_000_003_600_000L, id = "id-2")
-        val earlier = RecordingSchedule.fromStation(stationB, startTimeMs = 1_900_000_000_000L, endTimeMs = 1_900_003_600_000L, id = "id-1")
+        val dateUtc = RecordingScheduleTimeCalculator.localDateToUtcMidnightMillis(2026, Calendar.DECEMBER, 14)
+        val morning = RecordingScheduleTimeCalculator.computeWindow(dateUtc, 7, 30, 8, 30, timeZone = tz)
+        val evening = RecordingScheduleTimeCalculator.computeWindow(dateUtc, 20, 0, 21, 0, timeZone = tz)
 
-        val encoded = RecordingScheduleCodec.encode(listOf(later, earlier))
+        val laterEnabled = RecordingSchedule.fromStation(
+            station = stationA,
+            startTimeMs = evening.startTimeMs,
+            endTimeMs = evening.endTimeMs,
+            startHour = 20,
+            startMinute = 0,
+            endHour = 21,
+            endMinute = 0,
+            repeatDays = setOf(Calendar.MONDAY, Calendar.WEDNESDAY),
+            enabled = true,
+            id = "id-2"
+        )
+        val earlierDisabled = RecordingSchedule.fromStation(
+            station = stationB,
+            startTimeMs = morning.startTimeMs,
+            endTimeMs = morning.endTimeMs,
+            startHour = 7,
+            startMinute = 30,
+            endHour = 8,
+            endMinute = 30,
+            repeatDays = emptySet(),
+            enabled = false,
+            id = "id-1"
+        )
+
+        val encoded = RecordingScheduleCodec.encode(listOf(laterEnabled, earlierDisabled))
         val decoded = RecordingScheduleCodec.decode(encoded)
 
         assertEquals(2, decoded.size)
+        // Sorted strictly by clock time (07:30 before 20:00) even though 07:30 is disabled
         assertEquals("id-1", decoded[0].id)
         assertEquals("SRF 1", decoded[0].stationName)
         assertEquals(1, decoded[0].hls)
+        assertFalse(decoded[0].enabled)
+        assertFalse(decoded[0].isRepeating)
         assertEquals("id-2", decoded[1].id)
         assertEquals("SRF 3", decoded[1].stationName)
+        assertTrue(decoded[1].enabled)
+        assertTrue(decoded[1].isRepeating)
+        assertEquals(setOf(Calendar.MONDAY, Calendar.WEDNESDAY), decoded[1].repeatDays)
         assertEquals(stationA.StreamUrl, decoded[1].toDataRadioStation().StreamUrl)
+    }
+
+    @Test
+    fun scheduleCodec_decodesLegacyJsonWithoutRepeatDaysOrEnabled() {
+        val legacyJson = """
+            [
+              {
+                "id": "legacy-1",
+                "stationUuid": "uuid-legacy",
+                "stationName": "SRF 2",
+                "streamUrl": "https://example.com/srf2",
+                "startTimeMs": 1900000000000,
+                "endTimeMs": 1900003600000
+              }
+            ]
+        """.trimIndent()
+
+        val decoded = RecordingScheduleCodec.decode(legacyJson)
+        assertEquals(1, decoded.size)
+        assertEquals("legacy-1", decoded[0].id)
+        assertTrue(decoded[0].enabled)
+        assertFalse(decoded[0].isRepeating)
+        assertTrue(decoded[0].repeatDays.isEmpty())
+    }
+
+    @Test
+    fun computeNextRepeatingWindow_handlesSameDaySkipPastWeekWrapAndOvernight() {
+        val tz = TimeZone.getTimeZone("Europe/Zurich")
+        // Monday 2026-12-14 at 10:00
+        val monday10 = Calendar.getInstance(tz).apply {
+            clear()
+            set(2026, Calendar.DECEMBER, 14, 10, 0, 0)
+        }.timeInMillis
+
+        // Same day future (Mon 14:00 - 15:30)
+        val sameDay = RecordingScheduleTimeCalculator.computeNextRepeatingWindow(
+            startHour = 14,
+            startMinute = 0,
+            endHour = 15,
+            endMinute = 30,
+            repeatDays = setOf(Calendar.MONDAY, Calendar.WEDNESDAY),
+            nowMs = monday10,
+            timeZone = tz
+        )
+        val sameDayCal = Calendar.getInstance(tz).apply { timeInMillis = sameDay.startTimeMs }
+        assertEquals(Calendar.MONDAY, sameDayCal.get(Calendar.DAY_OF_WEEK))
+        assertEquals(14, sameDayCal.get(Calendar.DAY_OF_MONTH))
+        assertEquals(90L * 60_000L, sameDay.durationMs)
+        assertFalse(sameDay.crossesMidnight)
+
+        // Past today (Mon 08:00) -> jumps to Wednesday 2026-12-16 08:00
+        val nextDay = RecordingScheduleTimeCalculator.computeNextRepeatingWindow(
+            startHour = 8,
+            startMinute = 0,
+            endHour = 9,
+            endMinute = 0,
+            repeatDays = setOf(Calendar.MONDAY, Calendar.WEDNESDAY),
+            nowMs = monday10,
+            timeZone = tz
+        )
+        val nextDayCal = Calendar.getInstance(tz).apply { timeInMillis = nextDay.startTimeMs }
+        assertEquals(Calendar.WEDNESDAY, nextDayCal.get(Calendar.DAY_OF_WEEK))
+        assertEquals(16, nextDayCal.get(Calendar.DAY_OF_MONTH))
+
+        // Single weekday already passed (Mon 08:00) -> wraps to next Monday 2026-12-21
+        val nextWeek = RecordingScheduleTimeCalculator.computeNextRepeatingWindow(
+            startHour = 8,
+            startMinute = 0,
+            endHour = 9,
+            endMinute = 0,
+            repeatDays = setOf(Calendar.MONDAY),
+            nowMs = monday10,
+            timeZone = tz
+        )
+        val nextWeekCal = Calendar.getInstance(tz).apply { timeInMillis = nextWeek.startTimeMs }
+        assertEquals(Calendar.MONDAY, nextWeekCal.get(Calendar.DAY_OF_WEEK))
+        assertEquals(21, nextWeekCal.get(Calendar.DAY_OF_MONTH))
+
+        // Overnight repeating window (Fri 23:30 - 01:00 -> crosses into Sat 01:00)
+        val overnight = RecordingScheduleTimeCalculator.computeNextRepeatingWindow(
+            startHour = 23,
+            startMinute = 30,
+            endHour = 1,
+            endMinute = 0,
+            repeatDays = setOf(Calendar.FRIDAY),
+            nowMs = monday10,
+            timeZone = tz
+        )
+        assertTrue(overnight.crossesMidnight)
+        assertEquals(90L * 60_000L, overnight.durationMs)
+        val overnightStart = Calendar.getInstance(tz).apply { timeInMillis = overnight.startTimeMs }
+        val overnightEnd = Calendar.getInstance(tz).apply { timeInMillis = overnight.endTimeMs }
+        assertEquals(Calendar.FRIDAY, overnightStart.get(Calendar.DAY_OF_WEEK))
+        assertEquals(Calendar.SATURDAY, overnightEnd.get(Calendar.DAY_OF_WEEK))
+        assertEquals(1, overnightEnd.get(Calendar.HOUR_OF_DAY))
+    }
+
+    @Test
+    fun computeNextOneShotWindow_picksTodayIfFutureElseTomorrow() {
+        val tz = TimeZone.getTimeZone("Europe/Zurich")
+        val now = Calendar.getInstance(tz).apply {
+            clear()
+            set(2026, Calendar.DECEMBER, 14, 10, 0, 0)
+        }.timeInMillis
+
+        val laterToday = RecordingScheduleTimeCalculator.computeNextOneShotWindow(
+            startHour = 12,
+            startMinute = 0,
+            endHour = 13,
+            endMinute = 0,
+            nowMs = now,
+            timeZone = tz
+        )
+        val laterCal = Calendar.getInstance(tz).apply { timeInMillis = laterToday.startTimeMs }
+        assertEquals(14, laterCal.get(Calendar.DAY_OF_MONTH))
+
+        val tomorrow = RecordingScheduleTimeCalculator.computeNextOneShotWindow(
+            startHour = 8,
+            startMinute = 0,
+            endHour = 9,
+            endMinute = 0,
+            nowMs = now,
+            timeZone = tz
+        )
+        val tomorrowCal = Calendar.getInstance(tz).apply { timeInMillis = tomorrow.startTimeMs }
+        assertEquals(15, tomorrowCal.get(Calendar.DAY_OF_MONTH))
+    }
+
+    @Test
+    fun validateWindow_repeatingSkipsPastStartCheckButStillValidatesDuration() {
+        val now = 1_700_000_000_000L
+        assertNull(
+            RecordingScheduleTimeCalculator.validateWindow(
+                window = ScheduleWindow(now - 1_000L, now + 3_599_000L, false),
+                nowMs = now,
+                isRepeating = true
+            )
+        )
+        assertEquals(
+            ScheduleValidationError.DURATION_TOO_SHORT,
+            RecordingScheduleTimeCalculator.validateWindow(
+                window = ScheduleWindow(now + 60_000L, now + 90_000L, false),
+                nowMs = now,
+                isRepeating = true
+            )
+        )
     }
 
     @Test

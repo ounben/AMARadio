@@ -73,6 +73,7 @@ sealed class Screen(val route: String, val titleRes: Int, val icon: androidx.com
     object About : Screen("about", R.string.settings_about, Icons.Default.Info)
     object Statistics : Screen("statistics", R.string.settings_statistics, Icons.Default.BarChart)
     object Alarm : Screen("alarm", R.string.action_alarm, Icons.Default.Alarm)
+    object ScheduledRecordings : Screen("scheduled_recordings", R.string.action_schedule_recording, Icons.Default.Schedule)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -114,6 +115,19 @@ fun MainScreen(
         radioAlarmManager.alarms
             .map { list -> list.any { it.enabled } }
             .distinctUntilChanged()
+    }.collectAsStateWithLifecycle(initialValue = false)
+    val showRecorderFeature = remember(context) {
+        com.ounben.amaradio.recorder.schedule.isRecordingFeatureEnabled(context)
+    }
+    val hasScheduledRecording by remember(showRecorderFeature) {
+        if (showRecorderFeature) {
+            com.ounben.amaradio.recorder.schedule.RecordingScheduleManager.getInstance(context)
+                .schedules
+                .map { list -> list.any { it.enabled } }
+                .distinctUntilChanged()
+        } else {
+            flowOf(false)
+        }
     }.collectAsStateWithLifecycle(initialValue = false)
     var showExportPlaylistDialog by remember { mutableStateOf(false) }
     var showPlayerSelectorDialog by remember { mutableStateOf<DataRadioStation?>(null) }
@@ -212,6 +226,7 @@ fun MainScreen(
             currentRoute != Screen.About.route &&
             currentRoute != Screen.Statistics.route &&
             currentRoute != Screen.Alarm.route &&
+            currentRoute != Screen.ScheduledRecordings.route &&
             currentRoute != Screen.Settings.route) {
             try {
                 val sharedPref = PreferenceManager.getDefaultSharedPreferences(context)
@@ -235,11 +250,33 @@ fun MainScreen(
         if (screen == Screen.Settings) isSettingsActive
         else currentDestination?.hierarchy?.any { it.route == screen.route } == true
 
-    fun onNavItemClick(screen: Screen) {
+    fun popTransientOverlayRoutes() {
+        val current = navController.currentDestination?.route
+        if (current == Screen.Alarm.route) {
+            navController.popBackStack(Screen.Alarm.route, inclusive = true)
+        } else if (current == Screen.ScheduledRecordings.route) {
+            navController.popBackStack(Screen.ScheduledRecordings.route, inclusive = true)
+        }
+    }
+
+    fun openScheduledRecordings() {
+        if (!showRecorderFeature) return
         isPlayerExpanded = false
-        if (currentRoute == Screen.Alarm.route) {
+        if (mainUiState.isSearching) {
+            mainViewModel.setSearchActive(false)
+            searchViewModel.clearResults()
+        }
+        if (navController.currentDestination?.route == Screen.Alarm.route) {
             navController.popBackStack(Screen.Alarm.route, inclusive = true)
         }
+        navController.navigate(Screen.ScheduledRecordings.route) {
+            launchSingleTop = true
+        }
+    }
+
+    fun onNavItemClick(screen: Screen) {
+        isPlayerExpanded = false
+        popTransientOverlayRoutes()
         val activeRoute = navController.currentDestination?.route
         val onSettingsSubScreen = activeRoute == Screen.About.route || activeRoute == Screen.Statistics.route
         if (screen == Screen.Settings && onSettingsSubScreen) {
@@ -280,7 +317,14 @@ fun MainScreen(
             if (useWideLayout) isPlayerExpanded = false
         }
 
-        CompositionLocalProvider(LocalScrollNavigationController provides scrollNavigationController) {
+        CompositionLocalProvider(
+            LocalScrollNavigationController provides scrollNavigationController,
+            com.ounben.amaradio.recorder.schedule.LocalOpenScheduledRecordings provides if (showRecorderFeature) {
+                { openScheduledRecordings() }
+            } else {
+                null
+            }
+        ) {
         Scaffold(
             topBar = {
                 MainTopBar(
@@ -304,9 +348,7 @@ fun MainScreen(
                     onFilterClick = { 
                         isPlayerExpanded = false
                         mainViewModel.setStationsInitialTab(1)
-                        if (currentRoute == Screen.Alarm.route) {
-                            navController.popBackStack(Screen.Alarm.route, inclusive = true)
-                        }
+                        popTransientOverlayRoutes()
                         if (navController.currentDestination?.route != Screen.Stations.route) {
                             navController.navigate(Screen.Stations.route) {
                                 popUpTo(navController.graph.findStartDestination().id) {
@@ -334,10 +376,16 @@ fun MainScreen(
                             mainViewModel.setSearchActive(false)
                             searchViewModel.clearResults()
                         }
+                        if (navController.currentDestination?.route == Screen.ScheduledRecordings.route) {
+                            navController.popBackStack(Screen.ScheduledRecordings.route, inclusive = true)
+                        }
                         navController.navigate(Screen.Alarm.route) {
                             launchSingleTop = true
                         }
                     },
+                    showScheduleRecording = showRecorderFeature,
+                    hasScheduledRecording = hasScheduledRecording,
+                    onScheduleRecordingClick = { openScheduledRecordings() },
                     onEqualizerClick = { showInAppEqualizerDialog = true },
                     onExportPlaylist = { showExportPlaylistDialog = true },
                     onImportPlaylist = { playlistM3UActions.importPlaylist() },
@@ -580,6 +628,18 @@ fun MainScreen(
                                 com.ounben.amaradio.alarm.RadioAlarmScreen(
                                     currentStation = playerUiState.currentStation,
                                     addButtonEndPadding = alarmAddButtonEndPadding,
+                                    onBack = { navController.popBackStack() }
+                                )
+                            }
+                            composable(Screen.ScheduledRecordings.route) {
+                                val scheduleAddButtonEndPadding = when {
+                                    settingsUiState.showScrollButtons && settingsUiState.showShuffleButton -> 132.dp
+                                    settingsUiState.showScrollButtons || settingsUiState.showShuffleButton -> 76.dp
+                                    else -> 16.dp
+                                }
+                                com.ounben.amaradio.recorder.schedule.RecordingScheduleScreen(
+                                    currentStation = playerUiState.currentStation,
+                                    addButtonEndPadding = scheduleAddButtonEndPadding,
                                     onBack = { navController.popBackStack() }
                                 )
                             }

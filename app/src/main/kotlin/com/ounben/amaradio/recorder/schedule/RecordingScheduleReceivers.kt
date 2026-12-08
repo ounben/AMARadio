@@ -50,22 +50,11 @@ class RecordingScheduleReceiver : BroadcastReceiver() {
                             "Failed to launch RecordService for [$scheduleId]; releasing transition WakeLock"
                         )
                         RecordingScheduleWakeLock.releaseTransitionLock()
-                        val manager = RecordingScheduleManager.getInstance(context)
-                        val pending = manager.getPendingSchedule(scheduleId)
-                        if (pending != null) {
-                            manager.cancelSchedule(scheduleId)
-                            manager.recordFailure(
-                                schedule = pending,
-                                reason = RecordingScheduleFailureReason.BACKGROUND_START_BLOCKED
-                            )
-                        } else {
-                            manager.recordFailure(
+                        RecordingScheduleManager.getInstance(context)
+                            .handleBackgroundStartBlocked(
                                 scheduleId = scheduleId,
-                                stationUuid = "",
-                                stationName = stationName.ifBlank { "Radio" },
-                                reason = RecordingScheduleFailureReason.BACKGROUND_START_BLOCKED
+                                fallbackStationName = stationName
                             )
-                        }
                     }
                 }
 
