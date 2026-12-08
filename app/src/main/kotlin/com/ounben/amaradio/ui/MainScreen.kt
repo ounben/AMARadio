@@ -72,6 +72,7 @@ sealed class Screen(val route: String, val titleRes: Int, val icon: androidx.com
     object Settings : Screen("settings", R.string.nav_item_settings, Icons.Default.Settings)
     object About : Screen("about", R.string.settings_about, Icons.Default.Info)
     object Statistics : Screen("statistics", R.string.settings_statistics, Icons.Default.BarChart)
+    object Alarm : Screen("alarm", R.string.action_alarm, Icons.Default.Alarm)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -108,6 +109,12 @@ fun MainScreen(
     var showSleepTimerDialog by remember { mutableStateOf(false) }
     var showProxyDialog by remember { mutableStateOf(false) }
     var showInAppEqualizerDialog by remember { mutableStateOf(false) }
+    val radioAlarmManager = remember(context) { com.ounben.amaradio.alarm.RadioAlarmManager.getInstance(context) }
+    val hasActiveAlarm by remember(radioAlarmManager) {
+        radioAlarmManager.alarms
+            .map { list -> list.any { it.enabled } }
+            .distinctUntilChanged()
+    }.collectAsStateWithLifecycle(initialValue = false)
     var showExportPlaylistDialog by remember { mutableStateOf(false) }
     var showPlayerSelectorDialog by remember { mutableStateOf<DataRadioStation?>(null) }
     var showDeleteConfirmDialog by remember { mutableStateOf<Int?>(null) }
@@ -204,6 +211,7 @@ fun MainScreen(
         if (currentRoute != null &&
             currentRoute != Screen.About.route &&
             currentRoute != Screen.Statistics.route &&
+            currentRoute != Screen.Alarm.route &&
             currentRoute != Screen.Settings.route) {
             try {
                 val sharedPref = PreferenceManager.getDefaultSharedPreferences(context)
@@ -228,18 +236,25 @@ fun MainScreen(
         else currentDestination?.hierarchy?.any { it.route == screen.route } == true
 
     fun onNavItemClick(screen: Screen) {
-        if (screen == Screen.Settings && isSettingsSubScreen) {
+        isPlayerExpanded = false
+        if (currentRoute == Screen.Alarm.route) {
+            navController.popBackStack(Screen.Alarm.route, inclusive = true)
+        }
+        val activeRoute = navController.currentDestination?.route
+        val onSettingsSubScreen = activeRoute == Screen.About.route || activeRoute == Screen.Statistics.route
+        if (screen == Screen.Settings && onSettingsSubScreen) {
             // Jump back to main settings if on sub-screen
             navController.popBackStack(Screen.Settings.route, false)
         } else {
-            isPlayerExpanded = false
             if (screen == Screen.Stations) mainViewModel.setStationsInitialTab(0)
-            navController.navigate(screen.route) {
-                popUpTo(navController.graph.findStartDestination().id) {
-                    saveState = true
+            if (activeRoute != screen.route) {
+                navController.navigate(screen.route) {
+                    popUpTo(navController.graph.findStartDestination().id) {
+                        saveState = true
+                    }
+                    launchSingleTop = true
+                    restoreState = true
                 }
-                launchSingleTop = true
-                restoreState = true
             }
         }
     }
@@ -289,7 +304,18 @@ fun MainScreen(
                     onFilterClick = { 
                         isPlayerExpanded = false
                         mainViewModel.setStationsInitialTab(1)
-                        navController.navigate(Screen.Stations.route)
+                        if (currentRoute == Screen.Alarm.route) {
+                            navController.popBackStack(Screen.Alarm.route, inclusive = true)
+                        }
+                        if (navController.currentDestination?.route != Screen.Stations.route) {
+                            navController.navigate(Screen.Stations.route) {
+                                popUpTo(navController.graph.findStartDestination().id) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        }
                     },
                     onSleepTimerClick = { showSleepTimerDialog = true },
                     onDeleteClick = { 
@@ -301,6 +327,17 @@ fun MainScreen(
                     isDeleteVisible = currentRoute == Screen.Favourites.route || currentRoute == Screen.History.route,
                     deleteTitleRes = R.string.action_delete,
                     currentStation = playerUiState.currentStation,
+                    hasActiveAlarm = hasActiveAlarm,
+                    onAlarmClick = {
+                        isPlayerExpanded = false
+                        if (mainUiState.isSearching) {
+                            mainViewModel.setSearchActive(false)
+                            searchViewModel.clearResults()
+                        }
+                        navController.navigate(Screen.Alarm.route) {
+                            launchSingleTop = true
+                        }
+                    },
                     onEqualizerClick = { showInAppEqualizerDialog = true },
                     onExportPlaylist = { showExportPlaylistDialog = true },
                     onImportPlaylist = { playlistM3UActions.importPlaylist() },
@@ -531,6 +568,18 @@ fun MainScreen(
                                         if (app.favouriteManager.has(station.StationUuid)) app.favouriteManager.remove(station.StationUuid)
                                         else app.favouriteManager.add(station)
                                     },
+                                    onBack = { navController.popBackStack() }
+                                )
+                            }
+                            composable(Screen.Alarm.route) {
+                                val alarmAddButtonEndPadding = when {
+                                    settingsUiState.showScrollButtons && settingsUiState.showShuffleButton -> 132.dp
+                                    settingsUiState.showScrollButtons || settingsUiState.showShuffleButton -> 76.dp
+                                    else -> 16.dp
+                                }
+                                com.ounben.amaradio.alarm.RadioAlarmScreen(
+                                    currentStation = playerUiState.currentStation,
+                                    addButtonEndPadding = alarmAddButtonEndPadding,
                                     onBack = { navController.popBackStack() }
                                 )
                             }

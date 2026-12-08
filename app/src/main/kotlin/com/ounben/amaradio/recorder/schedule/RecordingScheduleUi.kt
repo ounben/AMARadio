@@ -804,7 +804,7 @@ fun FailedScheduledRecordingCard(
 }
 
 @Composable
-private fun ScheduleWarningCard(
+internal fun ScheduleWarningCard(
     icon: ImageVector,
     title: String,
     message: String,
@@ -842,11 +842,13 @@ private fun ScheduleWarningCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
-            Text(
-                text = message,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            if (message.isNotBlank()) {
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             OutlinedButton(
                 onClick = onButtonClick,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
@@ -864,7 +866,7 @@ private fun ScheduleWarningCard(
 }
 
 @Composable
-private fun ScheduleSelectorRow(
+internal fun ScheduleSelectorRow(
     icon: ImageVector,
     label: String,
     value: String,
@@ -922,7 +924,7 @@ private fun ScheduleSelectorRow(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AccessibleTimePickerDialog(
+internal fun AccessibleTimePickerDialog(
     title: String,
     initialHour: Int,
     initialMinute: Int,
@@ -1070,7 +1072,7 @@ private fun stationSourceLabel(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ScheduleStationPickerDialog(
+internal fun ScheduleStationPickerDialog(
     currentStation: DataRadioStation?,
     selectedStationUuid: String?,
     onSelect: (DataRadioStation) -> Unit,

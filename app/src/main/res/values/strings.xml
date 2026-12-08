@@ -604,5 +604,6 @@
     <string name="dialog_replace_recording_remaining_info">Current recording: %1$s</string>
     <string name="recording_failed">Recording failed</string>
     <string name="recording_failed_missed">Scheduled time was missed</string>
+    <string name="action_alarm">Alarm</string>
 
 </resources>

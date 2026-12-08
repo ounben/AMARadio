@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -58,6 +59,8 @@ fun MainTopBar(
     isDeleteVisible: Boolean,
     deleteTitleRes: Int,
     currentStation: DataRadioStation? = null,
+    hasActiveAlarm: Boolean = false,
+    onAlarmClick: () -> Unit = {},
     onEqualizerClick: () -> Unit = {},
     onExportPlaylist: () -> Unit = {},
     onImportPlaylist: () -> Unit = {},
@@ -288,6 +291,20 @@ fun MainTopBar(
                             leadingIcon = { Icon(Icons.Default.FilterList, contentDescription = null) },
                             onClick = {
                                 onFilterClick()
+                                showMenu = false
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.action_alarm)) },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Outlined.Alarm,
+                                    contentDescription = null,
+                                    tint = if (hasActiveAlarm) AmaradioAmber else LocalContentColor.current
+                                )
+                            },
+                            onClick = {
+                                onAlarmClick()
                                 showMenu = false
                             }
                         )

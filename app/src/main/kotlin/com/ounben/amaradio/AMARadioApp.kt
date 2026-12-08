@@ -243,6 +243,17 @@ class AMARadioApp : Application(), ImageLoaderFactory, WorkConfiguration.Provide
             )
         }
 
+        // Re-verify any enabled radio alarms on app start (available in both FOSS and Play flavors)
+        try {
+            com.ounben.amaradio.alarm.RadioAlarmManager.getInstance(this).rescheduleAllPending()
+        } catch (t: Throwable) {
+            Log.w(
+                com.ounben.amaradio.alarm.RADIO_ALARM_TAG,
+                "Rescheduling radio alarms on startup failed",
+                t
+            )
+        }
+
         Log.d(TAG, "onCreate finished")
     }
 

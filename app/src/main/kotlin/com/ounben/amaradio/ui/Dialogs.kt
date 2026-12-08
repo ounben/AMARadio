@@ -23,6 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.*
@@ -452,6 +453,7 @@ fun StationOptionsDialog(
     }
     var showRecordTimerDialog by remember { mutableStateOf(false) }
     var showScheduleRecordingDialog by remember { mutableStateOf(false) }
+    var showAlarmDialog by remember { mutableStateOf(false) }
     var showAssignPlaylistsDialog by remember { mutableStateOf(false) }
     var showStationGainDialog by remember { mutableStateOf(false) }
     var showStationEqualizerDialog by remember { mutableStateOf(false) }
@@ -530,6 +532,25 @@ fun StationOptionsDialog(
                         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                     )
                 }
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = stringResource(R.string.action_alarm),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    },
+                    leadingContent = {
+                        Icon(
+                            imageVector = Icons.Outlined.Alarm,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    },
+                    modifier = Modifier.clickable {
+                        showAlarmDialog = true
+                    },
+                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
+                )
                 ListItem(
                     headlineContent = { 
                         Text(
@@ -794,6 +815,17 @@ fun StationOptionsDialog(
             initialStation = station,
             onDismiss = {
                 showScheduleRecordingDialog = false
+                onDismiss()
+            }
+        )
+    }
+
+    if (showAlarmDialog) {
+        com.ounben.amaradio.alarm.RadioAlarmEditorSheet(
+            initialStation = station,
+            editingAlarm = null,
+            onDismiss = {
+                showAlarmDialog = false
                 onDismiss()
             }
         )
