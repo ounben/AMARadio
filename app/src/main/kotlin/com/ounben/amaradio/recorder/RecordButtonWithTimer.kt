@@ -192,7 +192,13 @@ fun RecordButtonWithTimer(
                                 }
                             )
                         },
-                        leadingIcon = { Icon(Icons.Outlined.Timer, contentDescription = null, tint = AmaradioAmber) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Outlined.Timer,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurface
+                            )
+                        },
                         onClick = {
                             showTimerMenu = false
                             try {
@@ -226,7 +232,7 @@ fun RecordButtonWithTimer(
                     Icon(
                         imageVector = Icons.Outlined.Schedule,
                         contentDescription = null,
-                        tint = AmaradioAmber
+                        tint = MaterialTheme.colorScheme.onSurface
                     )
                 },
                 onClick = {

@@ -283,7 +283,7 @@ fun RadioAlarmScreen(
                                         modifier = Modifier.size(24.dp)
                                     )
                                     Text(
-                                        text = stringResource(R.string.action_alarm),
+                                        text = stringResource(R.string.action_add_alarm),
                                         style = MaterialTheme.typography.titleSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = AmaradioAmber
@@ -347,7 +347,7 @@ fun RadioAlarmScreen(
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = stringResource(R.string.action_alarm),
+                    contentDescription = stringResource(R.string.action_add_alarm),
                     modifier = Modifier.size(28.dp),
                     tint = AmaradioAmber
                 )
@@ -710,7 +710,7 @@ fun RadioAlarmEditorSheet(
             ) {
                 Text(
                     text = stringResource(
-                        if (editingAlarm != null) R.string.action_edit else R.string.action_alarm
+                        if (editingAlarm != null) R.string.action_edit else R.string.action_add_alarm
                     ),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
@@ -943,18 +943,18 @@ fun RadioAlarmEditorSheet(
                 }
             }
 
-            // Date selector only when one-shot (no repeat days selected)
-            if (!isRepeating) {
-                ScheduleSelectorRow(
-                    icon = Icons.Default.Event,
-                    label = stringResource(R.string.filter_date),
-                    value = formattedDate,
-                    onClick = {
-                        errorMessage = null
-                        showDatePicker = true
-                    }
-                )
-            }
+            // Date selector stays visible (grayed out when repeating) so sheet height remains static
+            ScheduleSelectorRow(
+                icon = Icons.Default.Event,
+                label = stringResource(R.string.filter_date),
+                value = formattedDate,
+                enabled = !isRepeating,
+                disabledContentDescription = stringResource(R.string.accessibility_date_disabled_repeat),
+                onClick = {
+                    errorMessage = null
+                    showDatePicker = true
+                }
+            )
 
             if (errorMessage != null) {
                 Text(

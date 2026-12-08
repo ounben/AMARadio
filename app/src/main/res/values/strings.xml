@@ -605,5 +605,7 @@
     <string name="recording_failed">Recording failed</string>
     <string name="recording_failed_missed">Scheduled time was missed</string>
     <string name="action_alarm">Alarm</string>
+    <string name="action_add_alarm">Add alarm</string>
+    <string name="accessibility_date_disabled_repeat">Date is disabled because repeat is active</string>
 
 </resources>

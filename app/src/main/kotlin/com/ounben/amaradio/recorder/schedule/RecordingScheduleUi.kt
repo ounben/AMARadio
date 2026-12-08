@@ -100,6 +100,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -1158,18 +1159,18 @@ fun RecordingScheduleEditorSheet(
                 }
             }
 
-            // Date Selector only when one-shot (no repeat days selected)
-            if (!isRepeating) {
-                ScheduleSelectorRow(
-                    icon = Icons.Default.Event,
-                    label = stringResource(R.string.filter_date),
-                    value = formattedDate,
-                    onClick = {
-                        errorMessage = null
-                        showDatePicker = true
-                    }
-                )
-            }
+            // Date Selector stays visible (grayed out when repeating) so sheet height remains static
+            ScheduleSelectorRow(
+                icon = Icons.Default.Event,
+                label = stringResource(R.string.filter_date),
+                value = formattedDate,
+                enabled = !isRepeating,
+                disabledContentDescription = stringResource(R.string.accessibility_date_disabled_repeat),
+                onClick = {
+                    errorMessage = null
+                    showDatePicker = true
+                }
+            )
 
             if (errorMessage != null) {
                 Text(
@@ -1698,21 +1699,54 @@ internal fun ScheduleSelectorRow(
     icon: ImageVector,
     label: String,
     value: String,
+    enabled: Boolean = true,
+    disabledContentDescription: String? = null,
     leadingContent: (@Composable () -> Unit)? = null,
     onClick: () -> Unit
 ) {
     val description = "$label: $value"
-    Surface(
-        shape = MaterialTheme.shapes.small,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-        color = MaterialTheme.colorScheme.surface,
-        modifier = Modifier
+    val borderColor = if (enabled) {
+        MaterialTheme.colorScheme.outline
+    } else {
+        MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
+    }
+    val containerColor = if (enabled) {
+        MaterialTheme.colorScheme.surface
+    } else {
+        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+    }
+    val secondaryColor = if (enabled) {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.42f)
+    }
+    val primaryColor = if (enabled) {
+        MaterialTheme.colorScheme.onSurface
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
+    }
+    val rowModifier = if (enabled) {
+        Modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp)
             .semantics(mergeDescendants = true) {
                 contentDescription = description
             }
             .clickable(role = Role.Button, onClick = onClick)
+    } else {
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 52.dp)
+            .clearAndSetSemantics {
+                contentDescription = disabledContentDescription ?: description
+                disabled()
+            }
+    }
+    Surface(
+        shape = RoundedCornerShape(8.dp),
+        border = BorderStroke(1.dp, borderColor),
+        color = containerColor,
+        modifier = rowModifier
     ) {
         Row(
             modifier = Modifier
@@ -1726,7 +1760,7 @@ internal fun ScheduleSelectorRow(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = secondaryColor,
                     modifier = Modifier.size(22.dp)
                 )
             }
@@ -1735,13 +1769,13 @@ internal fun ScheduleSelectorRow(
                 Text(
                     text = label,
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = secondaryColor
                 )
                 Text(
                     text = value,
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = primaryColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
