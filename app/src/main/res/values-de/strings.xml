@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Zum Zifferblatt wechseln</string>
     <string name="schedule_recording_time_picker_switch_to_input">Zur Tastatureingabe wechseln</string>
     <string name="schedule_recording_upcoming_title">Geplante Aufnahmen</string>
+    <string name="accessibility_date_disabled_repeat">Datum ist deaktiviert, da Wiederholung aktiv ist</string>
+    <string name="action_add_alarm">Alarm hinzufügen</string>
+    <string name="action_alarm">Alarm</string>
 </resources>

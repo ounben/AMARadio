@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">ঘড়ীৰ ডায়েললৈ সলনি কৰক</string>
     <string name="schedule_recording_time_picker_switch_to_input">কীবৰ্ড ইনপুটলৈ সলনি কৰক</string>
     <string name="schedule_recording_upcoming_title">নিৰ্ধাৰিত ৰেকৰ্ডিংসমূহ</string>
+    <string name="accessibility_date_disabled_repeat">পুনৰাবৃত্তি সক্ৰিয় থকাৰ বাবে তাৰিখ নিষ্ক্ৰিয় কৰা হৈছে</string>
+    <string name="action_add_alarm">এলাৰ্ম যোগ কৰক</string>
+    <string name="action_alarm">এলাৰ্ম</string>
 </resources>

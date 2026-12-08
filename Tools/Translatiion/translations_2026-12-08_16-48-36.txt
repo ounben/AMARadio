@@ -1,0 +1,475 @@
+============================================================
+AMARadio Translation Report - 2026-12-08 16:48:36
+============================================================
+Bearbeitete Sprachen: 86
+Gesamtzahl neu eingefügter Strings: 256
+Ordner mit verbleibenden Fehlern: 3
+============================================================
+
+============================================================
+WARNUNG: WEITERHIN FEHLENDE STRINGS NACH ABSCHLUSS
+============================================================
+[values-ar] (1 fehlend):
+  - Key: 'action_add_alarm' | EN: "Add alarm"
+
+[values-hu] (1 fehlend):
+  - Key: 'accessibility_date_disabled_repeat' | EN: "Date is disabled because repeat is active"
+
+[values-rm] (3 fehlend):
+  - Key: 'action_alarm' | EN: "Alarm"
+  - Key: 'action_add_alarm' | EN: "Add alarm"
+  - Key: 'accessibility_date_disabled_repeat' | EN: "Date is disabled because repeat is active"
+
+============================================================
+AUFSCHLÜSSELUNG: URSPRÜNGLICH FEHLENDE STRINGS
+============================================================
+Key: 'accessibility_date_disabled_repeat' ("Date is disabled because repeat is active")
+  - Fehlte in allen 87 Zielsprachen
+
+Key: 'action_add_alarm' ("Add alarm")
+  - Fehlte in allen 87 Zielsprachen
+
+Key: 'action_alarm' ("Alarm")
+  - Fehlte in allen 87 Zielsprachen
+
+============================================================
+DETAILLIERTE AUFLISTUNG DER ÜBERSETZTEN WERTE
+============================================================
+
+[values-af] (af) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Datum is gedeaktiveer omdat herhaling aktief is
+  action_add_alarm: Voeg alarm by
+  action_alarm: Alarm
+
+[values-am] (am) - 3 neue Strings:
+  accessibility_date_disabled_repeat: መድገም ገቢር ስለሆነ ቀኑ ተሰናክሏል።
+  action_add_alarm: ማንቂያ ያክሉ
+  action_alarm: ማንቂያ
+
+[values-ar] (ar) - 2 neue Strings:
+  accessibility_date_disabled_repeat: تم تعطيل التاريخ لأن التكرار نشط
+  action_alarm: إنذار
+
+[values-as] (as) - 3 neue Strings:
+  accessibility_date_disabled_repeat: তাৰিখ নিষ্ক্ৰিয় কৰা হৈছে কাৰণ পুনৰাবৃত্তি সক্ৰিয়
+  action_add_alarm: এলাৰ্ম যোগ কৰক
+  action_alarm: সতৰ্কবাৰ্তা
+
+[values-az] (az) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Təkrarlama aktiv olduğu üçün tarix deaktiv edilib
+  action_add_alarm: Siqnal əlavə edin
+  action_alarm: Siqnal
+
+[values-be] (be) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Дата адключана, таму што паўтор актыўны
+  action_add_alarm: Дадаць будзільнік
+  action_alarm: Сігналізацыя
+
+[values-bg] (bg) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Датата е деактивирана, защото повторението е активно
+  action_add_alarm: Добавете аларма
+  action_alarm: Аларма
+
+[values-bn] (bn) - 3 neue Strings:
+  accessibility_date_disabled_repeat: তারিখ নিষ্ক্রিয় কারণ পুনরাবৃত্তি সক্রিয় আছে
+  action_add_alarm: অ্যালার্ম যোগ করুন
+  action_alarm: এলার্ম
+
+[values-bs] (bs) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Datum je onemogućen jer je ponavljanje aktivno
+  action_add_alarm: Dodaj alarm
+  action_alarm: Alarm
+
+[values-ca] (ca) - 3 neue Strings:
+  accessibility_date_disabled_repeat: La data està desactivada perquè la repetició està activa
+  action_add_alarm: Afegeix alarma
+  action_alarm: Alarma
+
+[values-cs] (cs) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Datum je zakázáno, protože je aktivní opakování
+  action_add_alarm: Přidat budík
+  action_alarm: Poplach
+
+[values-da] (da) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Dato er deaktiveret, fordi gentagelse er aktiv
+  action_add_alarm: Tilføj alarm
+  action_alarm: Alarm
+
+[values-de] (de) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Das Datum ist deaktiviert, da die Wiederholung aktiv ist
+  action_add_alarm: Alarm hinzufügen
+  action_alarm: Alarm
+
+[values-el] (el) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Η ημερομηνία είναι απενεργοποιημένη επειδή η επανάληψη είναι ενεργή
+  action_add_alarm: Προσθήκη συναγερμού
+  action_alarm: Τρομάζω
+
+[values-es] (es) - 3 neue Strings:
+  accessibility_date_disabled_repeat: La fecha está deshabilitada porque la repetición está activa
+  action_add_alarm: Agregar alarma
+  action_alarm: Alarma
+
+[values-et] (et) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Kuupäev on keelatud, kuna kordus on aktiivne
+  action_add_alarm: Lisa äratus
+  action_alarm: Alarm
+
+[values-eu] (eu) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Data desgaituta dago errepikapena aktibo dagoelako
+  action_add_alarm: Gehitu alarma
+  action_alarm: Alarma
+
+[values-fa] (fa) - 3 neue Strings:
+  accessibility_date_disabled_repeat: تاریخ غیرفعال است زیرا تکرار فعال است
+  action_add_alarm: هشدار اضافه کنید
+  action_alarm: زنگ هشدار
+
+[values-fi] (fi) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Päivämäärä on poistettu käytöstä, koska toisto on aktiivinen
+  action_add_alarm: Lisää hälytys
+  action_alarm: Hälytys
+
+[values-fil] (tl) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Hindi pinagana ang petsa dahil aktibo ang pag-uulit
+  action_add_alarm: Magdagdag ng alarma
+  action_alarm: Alarm
+
+[values-fr] (fr) - 3 neue Strings:
+  accessibility_date_disabled_repeat: La date est désactivée car la répétition est active
+  action_add_alarm: Ajouter une alarme
+  action_alarm: Alarme
+
+[values-ga] (ga) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Tá an dáta díchumasaithe toisc go bhfuil athrá gníomhach
+  action_add_alarm: Cuir aláram leis
+  action_alarm: Aláram
+
+[values-gl] (gl) - 3 neue Strings:
+  accessibility_date_disabled_repeat: A data está desactivada porque a repetición está activa
+  action_add_alarm: Engadir alarma
+  action_alarm: Alarma
+
+[values-gu] (gu) - 3 neue Strings:
+  accessibility_date_disabled_repeat: તારીખ અક્ષમ છે કારણ કે પુનરાવર્તન સક્રિય છે
+  action_add_alarm: એલાર્મ ઉમેરો
+  action_alarm: એલાર્મ
+
+[values-ha] (ha) - 3 neue Strings:
+  accessibility_date_disabled_repeat: An kashe kwanan wata saboda maimaitawa yana aiki
+  action_add_alarm: Ƙara ƙararrawa
+  action_alarm: Ƙararrawa
+
+[values-he] (iw) - 3 neue Strings:
+  accessibility_date_disabled_repeat: התאריך מושבת מכיוון שהחזרה פעילה
+  action_add_alarm: הוסף אזעקה
+  action_alarm: אַזעָקָה
+
+[values-hi] (hi) - 3 neue Strings:
+  accessibility_date_disabled_repeat: दिनांक अक्षम है क्योंकि दोहराव सक्रिय है
+  action_add_alarm: अलार्म जोड़ें
+  action_alarm: खतरे की घंटी
+
+[values-hr] (hr) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Datum je onemogućen jer je ponavljanje aktivno
+  action_add_alarm: Dodaj alarm
+  action_alarm: Alarm
+
+[values-hu] (hu) - 2 neue Strings:
+  action_add_alarm: Riasztás hozzáadása
+  action_alarm: Riasztás
+
+[values-hy] (hy) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Ամսաթիվն անջատված է, քանի որ կրկնությունն ակտիվ է
+  action_add_alarm: Ավելացնել ահազանգ
+  action_alarm: Ահազանգ
+
+[values-id] (gespiegelt von values-in) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Tanggal dinonaktifkan karena pengulangan aktif
+  action_add_alarm: Tambahkan alarm
+  action_alarm: Alarm
+
+[values-ig] (ig) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Agbanyụrụ ụbọchị n'ihi na ikwugharị na-arụ ọrụ
+  action_add_alarm: Tinye mkpu
+  action_alarm: Oti mkpu
+
+[values-in] (id) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Tanggal dinonaktifkan karena pengulangan aktif
+  action_add_alarm: Tambahkan alarm
+  action_alarm: Alarm
+
+[values-is] (is) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Dagsetning er óvirk vegna þess að endurtaka er virk
+  action_add_alarm: Bæta við vekjara
+  action_alarm: Viðvörun
+
+[values-it] (it) - 3 neue Strings:
+  accessibility_date_disabled_repeat: La data è disabilitata perché la ripetizione è attiva
+  action_add_alarm: Aggiungi allarme
+  action_alarm: Allarme
+
+[values-iw] (gespiegelt von values-he) - 3 neue Strings:
+  accessibility_date_disabled_repeat: התאריך מושבת מכיוון שהחזרה פעילה
+  action_add_alarm: הוסף אזעקה
+  action_alarm: אַזעָקָה
+
+[values-ja] (ja) - 3 neue Strings:
+  accessibility_date_disabled_repeat: リピートが有効なため、日付は無効になっています
+  action_add_alarm: アラームを追加する
+  action_alarm: アラーム
+
+[values-ji] (yi) - 3 neue Strings:
+  accessibility_date_disabled_repeat: דאַטע איז פאַרקריפּלט ווייַל איבערחזרן איז אַקטיוו
+  action_add_alarm: לייג שרעק
+  action_alarm: שרעק
+
+[values-ka] (ka) - 3 neue Strings:
+  accessibility_date_disabled_repeat: თარიღი გამორთულია, რადგან გამეორება აქტიურია
+  action_add_alarm: მაღვიძარას დამატება
+  action_alarm: განგაში
+
+[values-kk] (kk) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Күн өшірілген, себебі қайталау белсенді
+  action_add_alarm: Дабыл қосу
+  action_alarm: Дабыл
+
+[values-km] (km) - 3 neue Strings:
+  accessibility_date_disabled_repeat: កាលបរិច្ឆេទ​ត្រូវ​បាន​បិទ ដោយសារ​ការ​ធ្វើ​ម្តងទៀត​សកម្ម
+  action_add_alarm: បន្ថែមសំឡេងរោទិ៍
+  action_alarm: សំឡេងរោទិ៍
+
+[values-kn] (kn) - 3 neue Strings:
+  accessibility_date_disabled_repeat: ಪುನರಾವರ್ತನೆಯು ಸಕ್ರಿಯವಾಗಿರುವ ಕಾರಣ ದಿನಾಂಕವನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ
+  action_add_alarm: ಎಚ್ಚರಿಕೆಯನ್ನು ಸೇರಿಸಿ
+  action_alarm: ಅಲಾರಂ
+
+[values-ko] (ko) - 3 neue Strings:
+  accessibility_date_disabled_repeat: 반복이 활성화되어 있으므로 날짜가 비활성화되었습니다.
+  action_add_alarm: 알람 추가
+  action_alarm: 경보
+
+[values-ky] (ky) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Дата өчүрүлгөн, анткени кайталоо активдүү
+  action_add_alarm: Ойготкуч кошуу
+  action_alarm: Ойготкуч
+
+[values-lo] (lo) - 3 neue Strings:
+  accessibility_date_disabled_repeat: ວັນທີຖືກປິດການນຳໃຊ້ເນື່ອງຈາກການເຮັດຊ້ຳແມ່ນເຮັດວຽກຢູ່
+  action_add_alarm: ເພີ່ມໂມງປຸກ
+  action_alarm: ປຸກ
+
+[values-lt] (lt) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Data išjungta, nes aktyvus kartojimas
+  action_add_alarm: Pridėti signalą
+  action_alarm: Signalizacija
+
+[values-lv] (lv) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Datums ir atspējots, jo ir aktīvs atkārtojums
+  action_add_alarm: Pievienojiet modinātāju
+  action_alarm: Signalizācija
+
+[values-mk] (mk) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Датумот е оневозможен бидејќи повторувањето е активно
+  action_add_alarm: Додадете аларм
+  action_alarm: Аларм
+
+[values-ml] (ml) - 3 neue Strings:
+  accessibility_date_disabled_repeat: ആവർത്തനം സജീവമായതിനാൽ തീയതി പ്രവർത്തനരഹിതമാക്കി
+  action_add_alarm: അലാറം ചേർക്കുക
+  action_alarm: അലാറം
+
+[values-mn] (mn) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Давталт идэвхтэй байгаа тул огноог идэвхгүй болгосон
+  action_add_alarm: Сэрүүлэг нэмэх
+  action_alarm: Сэрүүлэг
+
+[values-mr] (mr) - 3 neue Strings:
+  accessibility_date_disabled_repeat: तारीख अक्षम केली आहे कारण पुनरावृत्ती सक्रिय आहे
+  action_add_alarm: अलार्म जोडा
+  action_alarm: गजर
+
+[values-ms] (ms) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Tarikh dilumpuhkan kerana ulangan aktif
+  action_add_alarm: Tambah penggera
+  action_alarm: Penggera
+
+[values-mt] (mt) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Id-data hija diżattivata minħabba li r-repetizzjoni hija attiva
+  action_add_alarm: Żid l-allarm
+  action_alarm: Allarm
+
+[values-my] (my) - 3 neue Strings:
+  accessibility_date_disabled_repeat: ထပ်ခါထပ်ခါ လုပ်ဆောင်နေသောကြောင့် ရက်စွဲကို ပိတ်ထားသည်။
+  action_add_alarm: နှိုးစက်ထည့်ပါ။
+  action_alarm: နှိုးစက်
+
+[values-nb] (no) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Dato er deaktivert fordi gjentakelse er aktiv
+  action_add_alarm: Legg til alarm
+  action_alarm: Alarm
+
+[values-ne] (ne) - 3 neue Strings:
+  accessibility_date_disabled_repeat: मिति असक्षम गरिएको छ किनभने दोहोर्याइएको सक्रिय छ
+  action_add_alarm: अलार्म थप्नुहोस्
+  action_alarm: अलार्म
+
+[values-nl] (nl) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Datum is uitgeschakeld omdat herhalen actief is
+  action_add_alarm: Alarm toevoegen
+  action_alarm: Alarm
+
+[values-nn] (no) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Dato er deaktivert fordi gjentakelse er aktiv
+  action_add_alarm: Legg til alarm
+  action_alarm: Alarm
+
+[values-or] (or) - 3 neue Strings:
+  accessibility_date_disabled_repeat: ପୁନରାବୃତ୍ତି ସକ୍ରିୟ ଥିବାରୁ ତାରିଖ ଅକ୍ଷମ ହୋଇଛି |
+  action_add_alarm: ଆଲାର୍ମ ଯୋଡନ୍ତୁ |
+  action_alarm: ଆଲାର୍ମ
+
+[values-pa] (pa) - 3 neue Strings:
+  accessibility_date_disabled_repeat: ਤਾਰੀਖ ਅਯੋਗ ਹੈ ਕਿਉਂਕਿ ਦੁਹਰਾਓ ਕਿਰਿਆਸ਼ੀਲ ਹੈ
+  action_add_alarm: ਅਲਾਰਮ ਸ਼ਾਮਲ ਕਰੋ
+  action_alarm: ਅਲਾਰਮ
+
+[values-pl] (pl) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Data jest wyłączona, ponieważ powtarzanie jest aktywne
+  action_add_alarm: Dodaj alarm
+  action_alarm: Alarm
+
+[values-ps] (ps) - 3 neue Strings:
+  accessibility_date_disabled_repeat: نیټه غیر فعاله ده ځکه چې تکرار فعال دی
+  action_add_alarm: الارم اضافه کړئ
+  action_alarm: الارم
+
+[values-pt] (pt) - 3 neue Strings:
+  accessibility_date_disabled_repeat: A data está desativada porque a repetição está ativa
+  action_add_alarm: Adicionar alarme
+  action_alarm: Alarme
+
+[values-pt-rBR] (pt) - 3 neue Strings:
+  accessibility_date_disabled_repeat: A data está desativada porque a repetição está ativa
+  action_add_alarm: Adicionar alarme
+  action_alarm: Alarme
+
+[values-ro] (ro) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Data este dezactivată deoarece repetarea este activă
+  action_add_alarm: Adăugați alarma
+  action_alarm: Alarma
+
+[values-ru] (ru) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Дата отключена, поскольку включено повторение.
+  action_add_alarm: Добавить будильник
+  action_alarm: Тревога
+
+[values-si] (si) - 3 neue Strings:
+  accessibility_date_disabled_repeat: පුනරාවර්තනය සක්‍රිය බැවින් දිනය අබල කර ඇත
+  action_add_alarm: අනතුරු ඇඟවීම එකතු කරන්න
+  action_alarm: අනතුරු ඇඟවීම
+
+[values-sk] (sk) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Dátum je zakázaný, pretože je aktívne opakovanie
+  action_add_alarm: Pridať budík
+  action_alarm: Alarm
+
+[values-sl] (sl) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Datum je onemogočen, ker je ponavljanje aktivno
+  action_add_alarm: Dodaj alarm
+  action_alarm: Alarm
+
+[values-sq] (sq) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Data është e çaktivizuar sepse përsëritja është aktive
+  action_add_alarm: Shto alarm
+  action_alarm: Alarmi
+
+[values-sr] (sr) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Датум је онемогућен јер је понављање активно
+  action_add_alarm: Додајте аларм
+  action_alarm: Аларм
+
+[values-sv] (sv) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Datum är inaktiverat eftersom upprepning är aktiv
+  action_add_alarm: Lägg till larm
+  action_alarm: Larm
+
+[values-sw] (sw) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Tarehe imezimwa kwa sababu kurudia kunatumika
+  action_add_alarm: Ongeza kengele
+  action_alarm: Kengele
+
+[values-ta] (ta) - 3 neue Strings:
+  accessibility_date_disabled_repeat: ரிபீட் செயலில் இருப்பதால் தேதி முடக்கப்பட்டுள்ளது
+  action_add_alarm: அலாரத்தைச் சேர்க்கவும்
+  action_alarm: அலாரம்
+
+[values-te] (te) - 3 neue Strings:
+  accessibility_date_disabled_repeat: పునరావృతం సక్రియంగా ఉన్నందున తేదీ నిలిపివేయబడింది
+  action_add_alarm: అలారం జోడించండి
+  action_alarm: అలారం
+
+[values-th] (th) - 3 neue Strings:
+  accessibility_date_disabled_repeat: วันที่ถูกปิดใช้งานเนื่องจากการทำซ้ำทำงานอยู่
+  action_add_alarm: เพิ่มการปลุก
+  action_alarm: เตือน
+
+[values-tr] (tr) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Tekrarlama etkin olduğundan tarih devre dışı bırakıldı
+  action_add_alarm: Alarm ekle
+  action_alarm: Alarm
+
+[values-uk] (uk) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Дата вимкнена, оскільки повтор активний
+  action_add_alarm: Додати будильник
+  action_alarm: сигналізація
+
+[values-ur] (ur) - 3 neue Strings:
+  accessibility_date_disabled_repeat: تاریخ غیر فعال ہے کیونکہ دوبارہ فعال ہے۔
+  action_add_alarm: الارم شامل کریں۔
+  action_alarm: الارم
+
+[values-uz] (uz) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Sana o'chirilgan, chunki takrorlash faol
+  action_add_alarm: Signal qo'shish
+  action_alarm: Signal
+
+[values-vi] (vi) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Ngày bị tắt vì tính năng lặp lại đang hoạt động
+  action_add_alarm: Thêm báo thức
+  action_alarm: Báo thức
+
+[values-xh] (xh) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Umhla uvaliwe kuba ukuphinda kuyasebenza
+  action_add_alarm: Yongeza i-alam
+  action_alarm: Ialarm
+
+[values-yi] (yi) - 3 neue Strings:
+  accessibility_date_disabled_repeat: דאַטע איז פאַרקריפּלט ווייַל איבערחזרן איז אַקטיוו
+  action_add_alarm: לייג שרעק
+  action_alarm: שרעק
+
+[values-yo] (yo) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Ọjọ jẹ alaabo nitori atunwi nṣiṣẹ
+  action_add_alarm: Fi itaniji kun
+  action_alarm: Itaniji
+
+[values-zh-rCN] (zh-CN) - 3 neue Strings:
+  accessibility_date_disabled_repeat: 由于重复处于活动状态，日期被禁用
+  action_add_alarm: 添加闹钟
+  action_alarm: 警报
+
+[values-zh-rHK] (zh-TW) - 3 neue Strings:
+  accessibility_date_disabled_repeat: 由於重複處於活動狀態，日期被禁用
+  action_add_alarm: 添加鬧鐘
+  action_alarm: 警報
+
+[values-zh-rTW] (zh-TW) - 3 neue Strings:
+  accessibility_date_disabled_repeat: 由於重複處於活動狀態，日期被禁用
+  action_add_alarm: 添加鬧鐘
+  action_alarm: 警報
+
+[values-zu] (zu) - 3 neue Strings:
+  accessibility_date_disabled_repeat: Idethi ikhutshaziwe ngoba ukuphinda kuyasebenza
+  action_add_alarm: Engeza i-alamu
+  action_alarm: I-alamu

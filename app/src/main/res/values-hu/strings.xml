@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Váltás óralapra</string>
     <string name="schedule_recording_time_picker_switch_to_input">Váltás billentyűzetes bevitelre</string>
     <string name="schedule_recording_upcoming_title">Ütemezett felvételek</string>
+    <string name="accessibility_date_disabled_repeat">A dátum le van tiltva, mert az ismétlés aktív</string>
+    <string name="action_add_alarm">Riasztás hozzáadása</string>
+    <string name="action_alarm">Riasztás</string>
 </resources>

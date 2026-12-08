@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">切换到时钟表盘</string>
     <string name="schedule_recording_time_picker_switch_to_input">切换到键盘输入</string>
     <string name="schedule_recording_upcoming_title">定时录音</string>
+    <string name="accessibility_date_disabled_repeat">由于重复处于启用状态，日期已禁用</string>
+    <string name="action_add_alarm">添加闹钟</string>
+    <string name="action_alarm">闹钟</string>
 </resources>

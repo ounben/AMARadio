@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Μετάβαση σε επιλογέα ρολογιού</string>
     <string name="schedule_recording_time_picker_switch_to_input">Μετάβαση σε πληκτρολόγηση</string>
     <string name="schedule_recording_upcoming_title">Προγραμματισμένες εγγραφές</string>
+    <string name="accessibility_date_disabled_repeat">Η ημερομηνία είναι απενεργοποιημένη επειδή η επανάληψη είναι ενεργή</string>
+    <string name="action_add_alarm">Προσθήκη ειδοποίησης</string>
+    <string name="action_alarm">Ειδοποίηση</string>
 </resources>

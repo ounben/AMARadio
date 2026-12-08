@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">ଘଣ୍ଟା ଡାଏଲ୍‌କୁ ବଦଳାନ୍ତୁ</string>
     <string name="schedule_recording_time_picker_switch_to_input">କୀବୋର୍ଡ୍ ଇନପୁଟ୍‌କୁ ବଦଳାନ୍ତୁ</string>
     <string name="schedule_recording_upcoming_title">ଶେଡ୍ୟୁଲ୍ ହୋଇଥିବା ରେକର୍ଡିଂ</string>
+    <string name="accessibility_date_disabled_repeat">ପୁନରାବୃତ୍ତି ସକ୍ରିୟ ଥିବାରୁ ତାରିଖ ଅକ୍ଷମ ଅଛି</string>
+    <string name="action_add_alarm">ଆଲାର୍ମ ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="action_alarm">ଆଲାର୍ମ</string>
 </resources>

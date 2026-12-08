@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Aldatu erloju-markaketara</string>
     <string name="schedule_recording_time_picker_switch_to_input">Aldatu teklatu-sarrerara</string>
     <string name="schedule_recording_upcoming_title">Programatutako grabaketak</string>
+    <string name="accessibility_date_disabled_repeat">Data desgaituta dago errepikapena aktibo dagoelako</string>
+    <string name="action_add_alarm">Gehitu alarma</string>
+    <string name="action_alarm">Alarma</string>
 </resources>

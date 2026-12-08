@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">క్లాక్ డయల్‌కు మార్చండి</string>
     <string name="schedule_recording_time_picker_switch_to_input">కీబోర్డ్ ఇన్‌పుట్‌కు మార్చండి</string>
     <string name="schedule_recording_upcoming_title">షెడ్యూల్ చేసిన రికార్డింగ్‌లు</string>
+    <string name="accessibility_date_disabled_repeat">పునరావృతం సక్రియంగా ఉన్నందున తేదీ నిలిపివేయబడింది</string>
+    <string name="action_add_alarm">అలారం జోడించు</string>
+    <string name="action_alarm">అలారం</string>
 </resources>

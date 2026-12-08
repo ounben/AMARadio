@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Aqleb għall-arloġġ</string>
     <string name="schedule_recording_time_picker_switch_to_input">Aqleb għad-dħul mit-tastiera</string>
     <string name="schedule_recording_upcoming_title">Reġistrazzjonijiet skedati</string>
+    <string name="accessibility_date_disabled_repeat">Id-data hija diżattivata minħabba li r-repetizzjoni hija attiva</string>
+    <string name="action_add_alarm">Żid allarm</string>
+    <string name="action_alarm">Allarm</string>
 </resources>

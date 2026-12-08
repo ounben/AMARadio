@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">ਘੜੀ ਡਾਇਲ \'ਤੇ ਜਾਓ</string>
     <string name="schedule_recording_time_picker_switch_to_input">ਕੀਬੋਰਡ ਇਨਪੁਟ \'ਤੇ ਜਾਓ</string>
     <string name="schedule_recording_upcoming_title">ਸ਼ਡਿਊਲ ਕੀਤੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ</string>
+    <string name="accessibility_date_disabled_repeat">ਦੁਹਰਾਓ ਕਿਰਿਆਸ਼ੀਲ ਹੋਣ ਕਾਰਨ ਤਾਰੀਖ਼ ਅਯੋਗ ਹੈ</string>
+    <string name="action_add_alarm">ਅਲਾਰਮ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="action_alarm">ਅਲਾਰਮ</string>
 </resources>

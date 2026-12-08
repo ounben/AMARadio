@@ -559,4 +559,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Shintshela kokudayela kwewashi</string>
     <string name="schedule_recording_time_picker_switch_to_input">Shintshela kokufaka kwekhibhodi</string>
     <string name="schedule_recording_upcoming_title">Okuqoshiwe okuhleliwe</string>
+    <string name="accessibility_date_disabled_repeat">Idethi ikhutshaziwe ngoba ukuphindaphinda kuyasebenza</string>
+    <string name="action_add_alarm">Engeza i-alamu</string>
+    <string name="action_alarm">I-alamu</string>
 </resources>

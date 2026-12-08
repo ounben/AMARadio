@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">สลับเป็นหน้าปัดนาฬิกา</string>
     <string name="schedule_recording_time_picker_switch_to_input">สลับเป็นการป้อนด้วยแป้นพิมพ์</string>
     <string name="schedule_recording_upcoming_title">รายการบันทึกที่ตั้งเวลาไว้</string>
+    <string name="accessibility_date_disabled_repeat">ปิดใช้งานวันที่เนื่องจากเปิดใช้งานการทำซ้ำอยู่</string>
+    <string name="action_add_alarm">เพิ่มการแจ้งเตือน</string>
+    <string name="action_alarm">การแจ้งเตือน</string>
 </resources>

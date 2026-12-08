@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Skipta yfir í klukkuskífu</string>
     <string name="schedule_recording_time_picker_switch_to_input">Skipta yfir í lyklaborðsinnslátt</string>
     <string name="schedule_recording_upcoming_title">Áætlaðar upptökur</string>
+    <string name="accessibility_date_disabled_repeat">Dagsetning er óvirk vegna þess að endurtaka er virk</string>
+    <string name="action_add_alarm">Bæta við vekjara</string>
+    <string name="action_alarm">Vekjari</string>
 </resources>

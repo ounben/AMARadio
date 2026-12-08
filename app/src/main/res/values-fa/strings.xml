@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">تغییر به صفحه‌ساعت</string>
     <string name="schedule_recording_time_picker_switch_to_input">تغییر به ورودی صفحه‌کلید</string>
     <string name="schedule_recording_upcoming_title">ضبط‌های زمان‌بندی‌شده</string>
+    <string name="accessibility_date_disabled_repeat">تاریخ غیرفعال است زیرا تکرار فعال است</string>
+    <string name="action_add_alarm">افزودن هشدار</string>
+    <string name="action_alarm">هشدار</string>
 </resources>

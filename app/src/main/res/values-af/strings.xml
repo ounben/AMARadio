@@ -562,4 +562,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Skakel oor na horlosiewyser</string>
     <string name="schedule_recording_time_picker_switch_to_input">Skakel oor na sleutelbordinvoer</string>
     <string name="schedule_recording_upcoming_title">Geskeduleerde opnames</string>
+    <string name="accessibility_date_disabled_repeat">Datum is gedeaktiveer omdat herhaling aktief is</string>
+    <string name="action_add_alarm">Voeg alarm by</string>
+    <string name="action_alarm">Alarm</string>
 </resources>

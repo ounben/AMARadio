@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Саат циферблатына которулуу</string>
     <string name="schedule_recording_time_picker_switch_to_input">Баскычтоп киргизүүгө которулуу</string>
     <string name="schedule_recording_upcoming_title">Пландаштырылган жаздыруулар</string>
+    <string name="accessibility_date_disabled_repeat">Кайталоо активдүү болгондуктан күн өчүрүлдү</string>
+    <string name="action_add_alarm">Ойготкуч кошуу</string>
+    <string name="action_alarm">Ойготкуч</string>
 </resources>

@@ -559,4 +559,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Prebaci na brojčanik sata</string>
     <string name="schedule_recording_time_picker_switch_to_input">Prebaci na unos tastaturom</string>
     <string name="schedule_recording_upcoming_title">Zakazana snimanja</string>
+    <string name="accessibility_date_disabled_repeat">Datum je onemogućen jer je ponavljanje aktivno</string>
+    <string name="action_add_alarm">Dodaj alarm</string>
+    <string name="action_alarm">Alarm</string>
 </resources>

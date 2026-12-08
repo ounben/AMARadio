@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Префрли на бројчаник на часовник</string>
     <string name="schedule_recording_time_picker_switch_to_input">Префрли на внесување со тастатура</string>
     <string name="schedule_recording_upcoming_title">Закажани снимања</string>
+    <string name="accessibility_date_disabled_repeat">Датумот е оневозможен бидејќи повторувањето е активно</string>
+    <string name="action_add_alarm">Додај аларм</string>
+    <string name="action_alarm">Аларм</string>
 </resources>

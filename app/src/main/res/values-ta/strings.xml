@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">கடிகார டயலுக்கு மாற்று</string>
     <string name="schedule_recording_time_picker_switch_to_input">விசைப்பலகை உள்ளீட்டிற்கு மாற்று</string>
     <string name="schedule_recording_upcoming_title">திட்டமிடப்பட்ட பதிவுகள்</string>
+    <string name="accessibility_date_disabled_repeat">மீண்டும் செய்வது செயலில் இருப்பதால் தேதி முடக்கப்பட்டுள்ளது</string>
+    <string name="action_add_alarm">அலாரம் சேர்</string>
+    <string name="action_alarm">அலாரம்</string>
 </resources>

@@ -559,4 +559,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Saat siferblatına keç</string>
     <string name="schedule_recording_time_picker_switch_to_input">Klaviatura daxiletməsinə keç</string>
     <string name="schedule_recording_upcoming_title">Planlaşdırılan yazılar</string>
+    <string name="accessibility_date_disabled_repeat">Təkrarlama aktiv olduğu üçün tarix deaktiv edilib</string>
+    <string name="action_add_alarm">Siqnal əlavə et</string>
+    <string name="action_alarm">Siqnal</string>
 </resources>

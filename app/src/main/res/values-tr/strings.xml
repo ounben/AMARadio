@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Saat kadranına geç</string>
     <string name="schedule_recording_time_picker_switch_to_input">Klavye girişine geç</string>
     <string name="schedule_recording_upcoming_title">Zamanlanmış kayıtlar</string>
+    <string name="accessibility_date_disabled_repeat">Tekrarlama etkin olduğu için tarih devre dışı</string>
+    <string name="action_add_alarm">Alarm ekle</string>
+    <string name="action_alarm">Alarm</string>
 </resources>

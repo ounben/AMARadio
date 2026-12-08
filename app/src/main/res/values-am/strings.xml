@@ -559,4 +559,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">ወደ ሰዓት መደወያ ቀይር</string>
     <string name="schedule_recording_time_picker_switch_to_input">ወደ ቁልፍ ሰሌዳ ግቤት ቀይር</string>
     <string name="schedule_recording_upcoming_title">የታቀዱ ቀረጻዎች</string>
+    <string name="accessibility_date_disabled_repeat">መድገም ገቢር ስለሆነ ቀኑ ተሰናክሏል</string>
+    <string name="action_add_alarm">ማንቂያ ያክሉ</string>
+    <string name="action_alarm">ማንቂያ</string>
 </resources>

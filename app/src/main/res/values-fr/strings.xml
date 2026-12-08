@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Passer au cadran d\'horloge</string>
     <string name="schedule_recording_time_picker_switch_to_input">Passer à la saisie au clavier</string>
     <string name="schedule_recording_upcoming_title">Enregistrements planifiés</string>
+    <string name="accessibility_date_disabled_repeat">La date est désactivée car la répétition est active</string>
+    <string name="action_add_alarm">Ajouter une alarme</string>
+    <string name="action_alarm">Alarme</string>
 </resources>

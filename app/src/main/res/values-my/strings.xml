@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">နာရီဒိုင်ခွက်သို့ ပြောင်းရန်</string>
     <string name="schedule_recording_time_picker_switch_to_input">ကီးဘုတ်ထည့်သွင်းမှုသို့ ပြောင်းရန်</string>
     <string name="schedule_recording_upcoming_title">စီစဉ်ထားသော အသံသွင်းမှုများ</string>
+    <string name="accessibility_date_disabled_repeat">ထပ်ခါတလဲလဲ လုပ်ဆောင်နေသဖြင့် ရက်စွဲကို ပိတ်ထားသည်</string>
+    <string name="action_add_alarm">နှိုးစက်ထည့်ရန်</string>
+    <string name="action_alarm">နှိုးစက်</string>
 </resources>

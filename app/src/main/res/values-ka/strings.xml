@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">საათის ციფერბლატზე გადართვა</string>
     <string name="schedule_recording_time_picker_switch_to_input">კლავიატურით შეყვანაზე გადართვა</string>
     <string name="schedule_recording_upcoming_title">დაგეგმილი ჩანაწერები</string>
+    <string name="accessibility_date_disabled_repeat">თარიღი გამორთულია, რადგან გამეორება აქტიურია</string>
+    <string name="action_add_alarm">მაღვიძარას დამატება</string>
+    <string name="action_alarm">მაღვიძარა</string>
 </resources>

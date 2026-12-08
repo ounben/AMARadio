@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Preklopi na številčnico ure</string>
     <string name="schedule_recording_time_picker_switch_to_input">Preklopi na vnos s tipkovnico</string>
     <string name="schedule_recording_upcoming_title">Načrtovana snemanja</string>
+    <string name="accessibility_date_disabled_repeat">Datum je onemogočen, ker je ponavljanje aktivno</string>
+    <string name="action_add_alarm">Dodaj alarm</string>
+    <string name="action_alarm">Alarm</string>
 </resources>

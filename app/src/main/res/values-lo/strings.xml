@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">ປ່ຽນໄປໃຊ້ໜ້າປັດໂມງ</string>
     <string name="schedule_recording_time_picker_switch_to_input">ປ່ຽນໄປໃຊ້ການພິມແປ້ນພິມ</string>
     <string name="schedule_recording_upcoming_title">ການບັນທຶກຕາມກຳນົດ</string>
+    <string name="accessibility_date_disabled_repeat">ວັນທີຖືກປິດການນຳໃຊ້ເນື່ອງຈາກການເຮັດຊ້ຳເຮັດວຽກຢູ່</string>
+    <string name="action_add_alarm">ເພີ່ມໂມງປຸກ</string>
+    <string name="action_alarm">ໂມງປຸກ</string>
 </resources>

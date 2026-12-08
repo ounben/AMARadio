@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Lumipat sa dial ng orasan</string>
     <string name="schedule_recording_time_picker_switch_to_input">Lumipat sa keyboard input</string>
     <string name="schedule_recording_upcoming_title">Mga naka-iskedyul na pag-record</string>
+    <string name="accessibility_date_disabled_repeat">Naka-disable ang petsa dahil aktibo ang pag-uulit</string>
+    <string name="action_add_alarm">Magdagdag ng alarma</string>
+    <string name="action_alarm">Alarma</string>
 </resources>

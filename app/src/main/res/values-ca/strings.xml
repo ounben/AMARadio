@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Canvia al selector de rellotge</string>
     <string name="schedule_recording_time_picker_switch_to_input">Canvia a l\'entrada de teclat</string>
     <string name="schedule_recording_upcoming_title">Gravacions programades</string>
+    <string name="accessibility_date_disabled_repeat">La data està desactivada perquè la repetició està activa</string>
+    <string name="action_add_alarm">Afegeix una alarma</string>
+    <string name="action_alarm">Alarma</string>
 </resources>

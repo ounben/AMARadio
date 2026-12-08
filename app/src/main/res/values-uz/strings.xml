@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Soat siferblatiga o‘tish</string>
     <string name="schedule_recording_time_picker_switch_to_input">Klaviatura kiritishiga o‘tish</string>
     <string name="schedule_recording_upcoming_title">Rejalashtirilgan yozuvlar</string>
+    <string name="accessibility_date_disabled_repeat">Takrorlash faol bo‘lgani sababli sana o‘chirilgan</string>
+    <string name="action_add_alarm">Signal qo‘shish</string>
+    <string name="action_alarm">Signal</string>
 </resources>

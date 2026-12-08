@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">ઘડિયાળ ડાયલ પર સ્વિચ કરો</string>
     <string name="schedule_recording_time_picker_switch_to_input">કીબોર્ડ ઇનપુટ પર સ્વિચ કરો</string>
     <string name="schedule_recording_upcoming_title">શેડ્યૂલ કરેલા રેકોર્ડિંગ્સ</string>
+    <string name="accessibility_date_disabled_repeat">પુનરાવર્તન સક્રિય હોવાથી તારીખ અક્ષમ છે</string>
+    <string name="action_add_alarm">અલાર્મ ઉમેરો</string>
+    <string name="action_alarm">અલાર્મ</string>
 </resources>

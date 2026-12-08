@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Vaihda kellotauluun</string>
     <string name="schedule_recording_time_picker_switch_to_input">Vaihda näppäimistösyötteeseen</string>
     <string name="schedule_recording_upcoming_title">Ajastetut tallennukset</string>
+    <string name="accessibility_date_disabled_repeat">Päivämäärä on poistettu käytöstä, koska toisto on aktiivinen</string>
+    <string name="action_add_alarm">Lisää hälytys</string>
+    <string name="action_alarm">Hälytys</string>
 </resources>

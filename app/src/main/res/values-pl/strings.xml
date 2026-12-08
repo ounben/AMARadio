@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Przełącz na tarczę zegara</string>
     <string name="schedule_recording_time_picker_switch_to_input">Przełącz na klawiaturę</string>
     <string name="schedule_recording_upcoming_title">Zaplanowane nagrania</string>
+    <string name="accessibility_date_disabled_repeat">Data jest wyłączona, ponieważ powtarzanie jest aktywne</string>
+    <string name="action_add_alarm">Dodaj alarm</string>
+    <string name="action_alarm">Alarm</string>
 </resources>

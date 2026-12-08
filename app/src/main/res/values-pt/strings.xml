@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Mudar para mostrador do relógio</string>
     <string name="schedule_recording_time_picker_switch_to_input">Mudar para entrada de teclado</string>
     <string name="schedule_recording_upcoming_title">Gravações agendadas</string>
+    <string name="accessibility_date_disabled_repeat">A data está desativada porque a repetição está ativa</string>
+    <string name="action_add_alarm">Adicionar alarme</string>
+    <string name="action_alarm">Alarme</string>
 </resources>

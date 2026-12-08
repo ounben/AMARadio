@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Canja zuwa agogon bugun kira</string>
     <string name="schedule_recording_time_picker_switch_to_input">Canja zuwa shigar da madannai</string>
     <string name="schedule_recording_upcoming_title">Rikodin da aka tsara</string>
+    <string name="accessibility_date_disabled_repeat">An kashe kwanan wata saboda maimaitawa yana aiki</string>
+    <string name="action_add_alarm">Ƙara ƙararrawa</string>
+    <string name="action_alarm">Ƙararrawa</string>
 </resources>

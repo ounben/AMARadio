@@ -557,4 +557,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Midar sin il quadran da l\'ura</string>
     <string name="schedule_recording_time_picker_switch_to_input">Midar sin l\'endataziun da tastatura</string>
     <string name="schedule_recording_upcoming_title">Registraziuns planisadas</string>
+    <string name="accessibility_date_disabled_repeat">La data è deactivada perquai che la repetiziun è activa</string>
+    <string name="action_add_alarm">Agiuntar alarma</string>
+    <string name="action_alarm">Alarma</string>
 </resources>

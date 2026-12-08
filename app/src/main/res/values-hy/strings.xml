@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Անցնել ժամացույցի թվատախտակին</string>
     <string name="schedule_recording_time_picker_switch_to_input">Անցնել ստեղնաշարով մուտքագրմանը</string>
     <string name="schedule_recording_upcoming_title">Պլանավորված ձայնագրություններ</string>
+    <string name="accessibility_date_disabled_repeat">Ամսաթիվն անջատված է, քանի որ կրկնությունն ակտիվ է</string>
+    <string name="action_add_alarm">Ավելացնել ահազանգ</string>
+    <string name="action_alarm">Ահազանգ</string>
 </resources>

@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Přepnout na ciferník</string>
     <string name="schedule_recording_time_picker_switch_to_input">Přepnout na zadávání z klávesnice</string>
     <string name="schedule_recording_upcoming_title">Plánovaná nahrávání</string>
+    <string name="accessibility_date_disabled_repeat">Datum je zakázáno, protože je aktivní opakování</string>
+    <string name="action_add_alarm">Přidat budík</string>
+    <string name="action_alarm">Budík</string>
 </resources>

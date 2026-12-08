@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Overschakelen naar klokwijzerplaat</string>
     <string name="schedule_recording_time_picker_switch_to_input">Overschakelen naar toetsenbord</string>
     <string name="schedule_recording_upcoming_title">Geplande opnames</string>
+    <string name="accessibility_date_disabled_repeat">Datum is uitgeschakeld omdat herhalen actief is</string>
+    <string name="action_add_alarm">Alarm toevoegen</string>
+    <string name="action_alarm">Alarm</string>
 </resources>

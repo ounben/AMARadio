@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">切換至時鐘錶盤</string>
     <string name="schedule_recording_time_picker_switch_to_input">切換至鍵盤輸入</string>
     <string name="schedule_recording_upcoming_title">排程錄音</string>
+    <string name="accessibility_date_disabled_repeat">由於重複處於啟用狀態，日期已停用</string>
+    <string name="action_add_alarm">新增鬧鐘</string>
+    <string name="action_alarm">鬧鐘</string>
 </resources>

@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Byt till klockratt</string>
     <string name="schedule_recording_time_picker_switch_to_input">Byt till tangentbordsinmatning</string>
     <string name="schedule_recording_upcoming_title">Schemalagda inspelningar</string>
+    <string name="accessibility_date_disabled_repeat">Datum är inaktiverat eftersom upprepning är aktiv</string>
+    <string name="action_add_alarm">Lägg till larm</string>
+    <string name="action_alarm">Larm</string>
 </resources>

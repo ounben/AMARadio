@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Chuyển sang mặt đồng hồ</string>
     <string name="schedule_recording_time_picker_switch_to_input">Chuyển sang nhập bàn phím</string>
     <string name="schedule_recording_upcoming_title">Bản ghi theo lịch</string>
+    <string name="accessibility_date_disabled_repeat">Ngày bị tắt vì chế độ lặp lại đang bật</string>
+    <string name="action_add_alarm">Thêm báo thức</string>
+    <string name="action_alarm">Báo thức</string>
 </resources>

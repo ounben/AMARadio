@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">د ساعت ډایل ته واړوئ</string>
     <string name="schedule_recording_time_picker_switch_to_input">د کیبورډ ان پټ ته واړوئ</string>
     <string name="schedule_recording_upcoming_title">مهالوېش شوي ثبتونه</string>
+    <string name="accessibility_date_disabled_repeat">نېټه غیر فعاله ده ځکه چې تکرار فعال دی</string>
+    <string name="action_add_alarm">الارم اضافه کړئ</string>
+    <string name="action_alarm">الارم</string>
 </resources>

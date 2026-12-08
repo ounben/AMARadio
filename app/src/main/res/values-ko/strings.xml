@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">시계 다이얼로 전환</string>
     <string name="schedule_recording_time_picker_switch_to_input">키보드 입력으로 전환</string>
     <string name="schedule_recording_upcoming_title">예약된 녹음</string>
+    <string name="accessibility_date_disabled_repeat">반복이 활성화되어 날짜가 비활성화되었습니다</string>
+    <string name="action_add_alarm">알람 추가</string>
+    <string name="action_alarm">알람</string>
 </resources>

@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">עבור לחוגת השעון</string>
     <string name="schedule_recording_time_picker_switch_to_input">עבור להקלדה במקלדת</string>
     <string name="schedule_recording_upcoming_title">הקלטות מתוזמנות</string>
+    <string name="accessibility_date_disabled_repeat">התאריך מושבת מכיוון שהחזרה פעילה</string>
+    <string name="action_add_alarm">הוסף התראה</string>
+    <string name="action_alarm">התראה</string>
 </resources>

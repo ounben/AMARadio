@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Yí padà sí ojú aago</string>
     <string name="schedule_recording_time_picker_switch_to_input">Yí padà sí ìtẹ̀wọlé bọ́ọ̀dù ìkọ̀wé</string>
     <string name="schedule_recording_upcoming_title">Àwọn gbigbasilẹ tí a ṣètò</string>
+    <string name="accessibility_date_disabled_repeat">A ti mu ọjọ́ kúrò nítorí pé àtúnpè ń ṣiṣẹ́</string>
+    <string name="action_add_alarm">Fi ìtanijì kún un</string>
+    <string name="action_alarm">Ìtanijì</string>
 </resources>

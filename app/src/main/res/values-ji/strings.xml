@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">איבערגיין צום זייגער-ציפֿערבלעט</string>
     <string name="schedule_recording_time_picker_switch_to_input">איבערגיין צו קלאַוויאַטור-אַרײַנגאַנג</string>
     <string name="schedule_recording_upcoming_title">געפּלאַנטע רעקאָרדינגס</string>
+    <string name="accessibility_date_disabled_repeat">דאַטע איז פֿאַרקריפּלט ווײַל איבערחזרן איז אַקטיוו</string>
+    <string name="action_add_alarm">צוגעבן אַלאַרם</string>
+    <string name="action_alarm">אַלאַרם</string>
 </resources>

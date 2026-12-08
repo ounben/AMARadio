@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Athraigh chuig dhiail an chloig</string>
     <string name="schedule_recording_time_picker_switch_to_input">Athraigh chuig ionchur méarchláir</string>
     <string name="schedule_recording_upcoming_title">Taifeadtaí sceidealta</string>
+    <string name="accessibility_date_disabled_repeat">Tá an dáta díchumasaithe mar gheall go bhfuil athrá gníomhach</string>
+    <string name="action_add_alarm">Cuir aláram leis</string>
+    <string name="action_alarm">Aláram</string>
 </resources>

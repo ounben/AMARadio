@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Perjungti į laikrodžio ciferblatą</string>
     <string name="schedule_recording_time_picker_switch_to_input">Perjungti į įvestį klaviatūra</string>
     <string name="schedule_recording_upcoming_title">Suplanuoti įrašai</string>
+    <string name="accessibility_date_disabled_repeat">Data išjungta, nes aktyvus kartojimas</string>
+    <string name="action_add_alarm">Pridėti žadintuvą</string>
+    <string name="action_alarm">Žadintuvas</string>
 </resources>

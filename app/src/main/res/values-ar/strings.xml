@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">التبديل إلى قرص الساعة</string>
     <string name="schedule_recording_time_picker_switch_to_input">التبديل إلى إدخال لوحة المفاتيح</string>
     <string name="schedule_recording_upcoming_title">التسجيلات المجدولة</string>
+    <string name="accessibility_date_disabled_repeat">تم تعطيل التاريخ لأن التكرار نشط</string>
+    <string name="action_add_alarm">إضافة منبه</string>
+    <string name="action_alarm">منبه</string>
 </resources>

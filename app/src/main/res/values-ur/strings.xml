@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">گھڑی کے ڈائل پر جائیں</string>
     <string name="schedule_recording_time_picker_switch_to_input">کی بورڈ ان پٹ پر جائیں</string>
     <string name="schedule_recording_upcoming_title">مقررہ ریکارڈنگز</string>
+    <string name="accessibility_date_disabled_repeat">تکرار فعال ہونے کی وجہ سے تاریخ غیر فعال ہے</string>
+    <string name="action_add_alarm">الارم شامل کریں</string>
+    <string name="action_alarm">الارم</string>
 </resources>

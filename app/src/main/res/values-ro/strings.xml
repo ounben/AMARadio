@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Comută la cadranul ceasului</string>
     <string name="schedule_recording_time_picker_switch_to_input">Comută la introducerea de la tastatură</string>
     <string name="schedule_recording_upcoming_title">Înregistrări programate</string>
+    <string name="accessibility_date_disabled_repeat">Data este dezactivată deoarece repetarea este activă</string>
+    <string name="action_add_alarm">Adaugă alarmă</string>
+    <string name="action_alarm">Alarmă</string>
 </resources>

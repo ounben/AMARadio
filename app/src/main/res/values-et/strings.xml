@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Lülitu kellakuvale</string>
     <string name="schedule_recording_time_picker_switch_to_input">Lülitu klaviatuurisisendile</string>
     <string name="schedule_recording_upcoming_title">Ajastatud salvestused</string>
+    <string name="accessibility_date_disabled_repeat">Kuupäev on keelatud, kuna kordus on aktiivne</string>
+    <string name="action_add_alarm">Lisa äratus</string>
+    <string name="action_alarm">Äratus</string>
 </resources>

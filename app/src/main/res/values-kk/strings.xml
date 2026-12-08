@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Сағат циферблатына ауысу</string>
     <string name="schedule_recording_time_picker_switch_to_input">Пернетақтадан енгізуге ауысу</string>
     <string name="schedule_recording_upcoming_title">Жоспарланған жазбалар</string>
+    <string name="accessibility_date_disabled_repeat">Қайталау белсенді болғандықтан күн өшірілген</string>
+    <string name="action_add_alarm">Дабыл қосу</string>
+    <string name="action_alarm">Дабыл</string>
 </resources>

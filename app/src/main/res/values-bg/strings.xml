@@ -559,4 +559,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Превключване към циферблат</string>
     <string name="schedule_recording_time_picker_switch_to_input">Превключване към въвеждане от клавиатура</string>
     <string name="schedule_recording_upcoming_title">Насрочени записи</string>
+    <string name="accessibility_date_disabled_repeat">Датата е деактивирана, защото повторението е активно</string>
+    <string name="action_add_alarm">Добавяне на аларма</string>
+    <string name="action_alarm">Аларма</string>
 </resources>

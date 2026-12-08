@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Kalo te numëratori i orës</string>
     <string name="schedule_recording_time_picker_switch_to_input">Kalo te hyrja me tastierë</string>
     <string name="schedule_recording_upcoming_title">Regjistrime të planifikuara</string>
+    <string name="accessibility_date_disabled_repeat">Data është çaktivizuar sepse përsëritja është aktive</string>
+    <string name="action_add_alarm">Shto alarm</string>
+    <string name="action_alarm">Alarm</string>
 </resources>

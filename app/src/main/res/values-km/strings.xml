@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">ប្ដូរទៅផ្ទៃនាឡិកា</string>
     <string name="schedule_recording_time_picker_switch_to_input">ប្ដូរទៅបញ្ចូលដោយក្តារចុច</string>
     <string name="schedule_recording_upcoming_title">ការថតតាមកាលវិភាគ</string>
+    <string name="accessibility_date_disabled_repeat">កាលបរិច្ឆេទត្រូវបានបិទ ដោយសារការធ្វើម្តងទៀតសកម្ម</string>
+    <string name="action_add_alarm">បន្ថែមសំឡេងរោទិ៍</string>
+    <string name="action_alarm">សំឡេងរោទិ៍</string>
 </resources>

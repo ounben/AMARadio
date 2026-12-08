@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Цагийн нүүр рүү шилжих</string>
     <string name="schedule_recording_time_picker_switch_to_input">Гарын оролт руу шилжих</string>
     <string name="schedule_recording_upcoming_title">Төлөвлөсөн бичлэгүүд</string>
+    <string name="accessibility_date_disabled_repeat">Давталт идэвхтэй тул огноог идэвхгүй болгосон</string>
+    <string name="action_add_alarm">Сэрүүлэг нэмэх</string>
+    <string name="action_alarm">Сэрүүлэг</string>
 </resources>

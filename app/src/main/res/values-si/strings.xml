@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">ඔරලෝසු ඩයලයට මාරු වන්න</string>
     <string name="schedule_recording_time_picker_switch_to_input">යතුරුපුවරු ආදානයට මාරු වන්න</string>
     <string name="schedule_recording_upcoming_title">උපලේඛනගත පටිගත කිරීම්</string>
+    <string name="accessibility_date_disabled_repeat">පුනරාවර්තනය සක්‍රිය බැවින් දිනය අබල කර ඇත</string>
+    <string name="action_add_alarm">අනතුරු ඇඟවීම එක් කරන්න</string>
+    <string name="action_alarm">අනතුරු ඇඟවීම</string>
 </resources>

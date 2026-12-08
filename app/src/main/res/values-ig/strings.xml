@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Gbanwee gaa na ọkpụkpọ elekere</string>
     <string name="schedule_recording_time_picker_switch_to_input">Gbanwee gaa na ntinye ahụigodo</string>
     <string name="schedule_recording_upcoming_title">Ndekọ a haziri</string>
+    <string name="accessibility_date_disabled_repeat">Agbanyụrụ ụbọchị n\'ihi na ikwugharị na-arụ ọrụ</string>
+    <string name="action_add_alarm">Tinye mkpu</string>
+    <string name="action_alarm">Mkpu</string>
 </resources>

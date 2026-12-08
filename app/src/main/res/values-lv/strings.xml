@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Pārslēgt uz pulksteņa ciparnīcu</string>
     <string name="schedule_recording_time_picker_switch_to_input">Pārslēgt uz ievadi ar tastatūru</string>
     <string name="schedule_recording_upcoming_title">Ieplānotie ieraksti</string>
+    <string name="accessibility_date_disabled_repeat">Datums ir atspējots, jo atkārtošana ir aktīva</string>
+    <string name="action_add_alarm">Pievienot modinātāju</string>
+    <string name="action_alarm">Modinātājs</string>
 </resources>

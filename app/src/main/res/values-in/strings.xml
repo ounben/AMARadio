@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Beralih ke tombol jam</string>
     <string name="schedule_recording_time_picker_switch_to_input">Beralih ke input keyboard</string>
     <string name="schedule_recording_upcoming_title">Rekaman terjadwal</string>
+    <string name="accessibility_date_disabled_repeat">Tanggal dinonaktifkan karena pengulangan aktif</string>
+    <string name="action_add_alarm">Tambah alarm</string>
+    <string name="action_alarm">Alarm</string>
 </resources>

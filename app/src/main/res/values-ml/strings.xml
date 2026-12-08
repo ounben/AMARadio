@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">ക്ലോക്ക് ഡയലിലേക്ക് മാറുക</string>
     <string name="schedule_recording_time_picker_switch_to_input">കീബോർഡ് ഇൻപുട്ടിലേക്ക് മാറുക</string>
     <string name="schedule_recording_upcoming_title">ഷെഡ്യൂൾ ചെയ്ത റെക്കോർഡിംഗുകൾ</string>
+    <string name="accessibility_date_disabled_repeat">ആവർത്തനം സജീവമായതിനാൽ തീയതി പ്രവർത്തനരഹിതമാക്കി</string>
+    <string name="action_add_alarm">അലാറം ചേർക്കുക</string>
+    <string name="action_alarm">അലാറം</string>
 </resources>

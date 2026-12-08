@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">時計の文字盤に切り替え</string>
     <string name="schedule_recording_time_picker_switch_to_input">キーボード入力に切り替え</string>
     <string name="schedule_recording_upcoming_title">予約済みの録音</string>
+    <string name="accessibility_date_disabled_repeat">リピートが有効なため、日付は無効です</string>
+    <string name="action_add_alarm">アラームを追加</string>
+    <string name="action_alarm">アラーム</string>
 </resources>

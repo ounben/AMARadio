@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">ಗಡಿಯಾರ ಡಯಲ್‌ಗೆ ಬದಲಿಸಿ</string>
     <string name="schedule_recording_time_picker_switch_to_input">ಕೀಬೋರ್ಡ್ ಇನ್‌ಪುಟ್‌ಗೆ ಬದಲಿಸಿ</string>
     <string name="schedule_recording_upcoming_title">ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು</string>
+    <string name="accessibility_date_disabled_repeat">ಪುನರಾವರ್ತನೆ ಸಕ್ರಿಯವಾಗಿರುವುದರಿಂದ ದಿನಾಂಕ ನಿಷ್ಕ್ರಿಯಗೊಂಡಿದೆ</string>
+    <string name="action_add_alarm">ಅಲಾರಂ ಸೇರಿಸಿ</string>
+    <string name="action_alarm">ಅಲಾರಂ</string>
 </resources>

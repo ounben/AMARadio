@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">ঘড়ির ডায়ালে স্যুইচ করুন</string>
     <string name="schedule_recording_time_picker_switch_to_input">কীবোর্ড ইনপুটে স্যুইচ করুন</string>
     <string name="schedule_recording_upcoming_title">শিডিউল করা রেকর্ডিং</string>
+    <string name="accessibility_date_disabled_repeat">পুনরাবৃত্তি সক্রিয় থাকায় তারিখ নিষ্ক্রিয় করা হয়েছে</string>
+    <string name="action_add_alarm">অ্যালার্ম যোগ করুন</string>
+    <string name="action_alarm">অ্যালার্ম</string>
 </resources>

@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">घड़ी डायल पर स्विच करें</string>
     <string name="schedule_recording_time_picker_switch_to_input">कीबोर्ड इनपुट पर स्विच करें</string>
     <string name="schedule_recording_upcoming_title">शेड्यूल की गई रिकॉर्डिंग</string>
+    <string name="accessibility_date_disabled_repeat">दोहराव सक्रिय होने के कारण दिनांक अक्षम है</string>
+    <string name="action_add_alarm">अलार्म जोड़ें</string>
+    <string name="action_alarm">अलार्म</string>
 </resources>

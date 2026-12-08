@@ -560,4 +560,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Tshintshela kwisileyile sewotshi</string>
     <string name="schedule_recording_time_picker_switch_to_input">Tshintshela kwigalelo lekhhibhodi</string>
     <string name="schedule_recording_upcoming_title">Ushicilelo olucwangcisiweyo</string>
+    <string name="accessibility_date_disabled_repeat">Umhla uvaliwe kuba ukuphinda kuyasebenza</string>
+    <string name="action_add_alarm">Yongeza i-alam</string>
+    <string name="action_alarm">I-alam</string>
 </resources>

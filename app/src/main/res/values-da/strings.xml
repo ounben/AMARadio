@@ -558,4 +558,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Skift til urskive</string>
     <string name="schedule_recording_time_picker_switch_to_input">Skift til tastaturinput</string>
     <string name="schedule_recording_upcoming_title">Planlagte optagelser</string>
+    <string name="accessibility_date_disabled_repeat">Dato er deaktiveret, fordi gentagelse er aktiv</string>
+    <string name="action_add_alarm">Tilføj alarm</string>
+    <string name="action_alarm">Alarm</string>
 </resources>

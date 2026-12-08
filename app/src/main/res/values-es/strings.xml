@@ -557,4 +557,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Cambiar a esfera de reloj</string>
     <string name="schedule_recording_time_picker_switch_to_input">Cambiar a entrada de teclado</string>
     <string name="schedule_recording_upcoming_title">Grabaciones programadas</string>
+    <string name="accessibility_date_disabled_repeat">La fecha está desactivada porque la repetición está activa</string>
+    <string name="action_add_alarm">Añadir alarma</string>
+    <string name="action_alarm">Alarma</string>
 </resources>

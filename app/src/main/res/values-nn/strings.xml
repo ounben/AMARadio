@@ -557,4 +557,7 @@
     <string name="schedule_recording_time_picker_switch_to_clock">Byt til klokkeskive</string>
     <string name="schedule_recording_time_picker_switch_to_input">Byt til tastaturinndata</string>
     <string name="schedule_recording_upcoming_title">Planlagde opptak</string>
+    <string name="accessibility_date_disabled_repeat">Dato er deaktivert fordi gjentakelse er aktiv</string>
+    <string name="action_add_alarm">Legg til alarm</string>
+    <string name="action_alarm">Alarm</string>
 </resources>
