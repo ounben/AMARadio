@@ -12,6 +12,7 @@ import com.ounben.amaradio.R
 import com.ounben.amaradio.Utils
 import com.ounben.amaradio.players.PlayState
 import com.ounben.amaradio.service.PauseReason
+import com.ounben.amaradio.service.PlaybackSource
 import com.ounben.amaradio.service.PlayerService
 import com.ounben.amaradio.service.PlayerServiceUtil
 import com.ounben.amaradio.station.DataRadioStation
@@ -126,7 +127,7 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
             // Initial fallback chain: History -> Favorites
             if (station == null) {
                 val app = getApplication<AMARadioApp>()
-                station = app.historyManager.first ?: app.favouriteManager.first
+                station = PlaybackSource.getLastPlayedStation(app)
                 state = PlayState.Idle
             }
 
@@ -224,7 +225,7 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
             if (PlayerServiceUtil.isPlaying()) {
                 PlayerServiceUtil.pause(PauseReason.USER)
             } else {
-                val station = _uiState.value.currentStation ?: getApplication<AMARadioApp>().historyManager.first
+                val station = _uiState.value.currentStation ?: PlaybackSource.getLastPlayedStation(getApplication())
                 if (station != null) {
                     play(station)
                 }

@@ -442,7 +442,15 @@ open class StationSaveManager(protected val context: Context) {
     )
 }
 
-class InMemoryStationQueue(context: Context, stations: List<DataRadioStation>) : StationSaveManager(context) {
+/**
+ * Temporary queue for a displayed list. [source] tells which persistent list it was
+ * built from (PlaybackSource.SOURCE_*), so it can be restored after a restart.
+ */
+class InMemoryStationQueue(
+    context: Context,
+    stations: List<DataRadioStation>,
+    val source: String? = null
+) : StationSaveManager(context) {
     init {
         updateInMem(stations)
     }
