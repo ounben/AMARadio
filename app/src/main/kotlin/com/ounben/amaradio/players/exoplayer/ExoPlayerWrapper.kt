@@ -22,10 +22,12 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.audio.DefaultAudioSink
+import androidx.media3.exoplayer.hls.DefaultHlsExtractorFactory
 import androidx.media3.exoplayer.hls.HlsMediaSource
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
+import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
@@ -228,6 +230,12 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
 
             val audioSource = if (isHls) {
                 HlsMediaSource.Factory(baseFactory)
+                    .setExtractorFactory(
+                        DefaultHlsExtractorFactory(
+                            DefaultTsPayloadReaderFactory.FLAG_IGNORE_H264_STREAM,
+                            /* exposeCea608WhenMissingDeclarations = */ false
+                        )
+                    )
                     .setAllowChunklessPreparation(true)
                     .createMediaSource(mediaItem)
             } else {
