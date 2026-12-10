@@ -29,13 +29,23 @@ class MediaPlayerWrapper(private val playerThreadHandler: Handler) : PlayerWrapp
     private val playerIsInLegalState = AtomicBoolean(false)
 
     override fun playRemote(httpClient: OkHttpClient, streamUrl: String, context: Context, metadata: androidx.media3.common.MediaMetadata?) {
+        playRemote(httpClient, streamUrl, context, metadata, false)
+    }
+
+    override fun playRemote(
+        httpClient: OkHttpClient,
+        streamUrl: String,
+        context: Context,
+        metadata: androidx.media3.common.MediaMetadata?,
+        forceHls: Boolean
+    ) {
         if (streamUrl != this.streamUrl) {
             currentPlaybackTransferredBytes = 0
         }
         this.streamUrl = streamUrl
         this.context = context
         Log.v(tag, "Stream url:$streamUrl")
-        isHls = Utils.urlIndicatesHlsStream(streamUrl)
+        isHls = forceHls || Utils.urlIndicatesHlsStream(streamUrl)
         if (!isHls) {
             if (proxy != null) {
                 if (Utils.isDebug) Log.d(tag, "stopping old proxy.")

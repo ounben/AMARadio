@@ -21,6 +21,23 @@ object PlaylistParser {
         }
     }
 
+    /**
+     * Detects whether a downloaded playlist body (even from a `.pls` or `.m3u` URL, such as
+     * `https://ljud1-cdn.sr.se/lc/p2/p2_128.pls`) is actually an HLS playlist rather than a
+     * simple SHOUTcast/Icecast redirect playlist.
+     *
+     * Classic `.m3u` playlists often start with `#EXTM3U` and `#EXTINF:-1,...` and may be served
+     * with `audio/x-mpegurl`, so we only match HLS-specific `#EXT-X-` directives or Apple's
+     * explicit `vnd.apple.mpegurl` MIME type paired with `#EXTM3U`.
+     */
+    fun isHlsContent(contentType: String?, content: String): Boolean {
+        val trimmed = content.trimStart('\uFEFF', ' ', '\t', '\r', '\n')
+        if (trimmed.isEmpty()) return false
+        if (trimmed.contains("#EXT-X-", ignoreCase = true)) return true
+        val lowerCt = contentType?.lowercase(Locale.ROOT) ?: ""
+        return lowerCt.contains("vnd.apple.mpegurl") && trimmed.startsWith("#EXTM3U", ignoreCase = true)
+    }
+
     fun parse(url: String, content: String): String? {
         return try {
             val lower = url.trim()
@@ -40,6 +57,9 @@ object PlaylistParser {
                 trimmedContent.startsWith("<!DOCTYPE", ignoreCase = true)
             ) {
                 Log.w(TAG, "Received HTML instead of playlist content for $url")
+                return null
+            }
+            if (isHlsContent(null, trimmedContent)) {
                 return null
             }
 

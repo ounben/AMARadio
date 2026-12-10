@@ -24,7 +24,7 @@ class PlayStationTask(
     private val postExecuteTask: PostExecuteTask? = null
 ) {
     fun interface PlayFunc {
-        fun play(url: String)
+        fun play(url: String, isHls: Boolean)
     }
 
     enum class ExecutionResult {
@@ -42,7 +42,7 @@ class PlayStationTask(
     companion object {
         @JvmStatic
         fun playExternal(stationToPlay: DataRadioStation, ctx: Context): PlayStationTask {
-            return PlayStationTask(stationToPlay, ctx, { url ->
+            return PlayStationTask(stationToPlay, ctx, { url, _ ->
                 try {
                     val share = Intent(Intent.ACTION_VIEW).apply {
                         setDataAndType(url.toUri(), "audio/*")
@@ -73,9 +73,11 @@ class PlayStationTask(
                 return@launch
             }
 
+            var isHls = stationToPlay.Hls == 1 || Utils.urlIndicatesHlsStream(streamUrl)
+
             // Playlist resolution - Offload to IO dispatcher to avoid ANR on body.string()
             if (PlaylistParser.isPlaylist(streamUrl)) {
-                val resolvedUrl = withContext(Dispatchers.IO) {
+                val resolution = withContext(Dispatchers.IO) {
                     try {
                         val userAgent = Utils.getUserAgent(ctx)
                         val request = Request.Builder()
@@ -84,6 +86,8 @@ class PlayStationTask(
                             .build()
                         AMARadioApp.httpClient.newCall(request).execute().use { response ->
                             if (response.isSuccessful) {
+                                val contentType = response.header("Content-Type")
+                                val finalUrl = response.request.url.toString()
                                 val maxBytes = 128 * 1024L
                                 val body = response.body?.use { body ->
                                     val source = body.source()
@@ -92,7 +96,13 @@ class PlayStationTask(
                                     source.buffer.readUtf8(availableBytes)
                                 }.orEmpty()
 
-                                PlaylistParser.parse(streamUrl, body)
+                                if (PlaylistParser.isHlsContent(contentType, body)) {
+                                    finalUrl to true
+                                } else {
+                                    PlaylistParser.parse(streamUrl, body)?.let { parsedUrl ->
+                                        parsedUrl to Utils.urlIndicatesHlsStream(parsedUrl)
+                                    }
+                                }
                             } else null
                         }
                     } catch (e: Throwable) {
@@ -100,14 +110,20 @@ class PlayStationTask(
                         null
                     }
                 }
-                if (resolvedUrl != null) {
-                    streamUrl = resolvedUrl
+                if (resolution != null) {
+                    streamUrl = resolution.first
+                    if (resolution.second) {
+                        isHls = true
+                    }
                 }
+            }
+            if (Utils.urlIndicatesHlsStream(streamUrl)) {
+                isHls = true
             }
 
             withContext(Dispatchers.Main) {
                 stationToPlay.playableUrl = streamUrl
-                playFunc.play(streamUrl)
+                playFunc.play(streamUrl, isHls)
                 postExecuteTask?.onPostExecute(ExecutionResult.SUCCESS)
                 AppEventManager.sendEvent(Intent(ActivityMain.ACTION_HIDE_LOADING))
             }

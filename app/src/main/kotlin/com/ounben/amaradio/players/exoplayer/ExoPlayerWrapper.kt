@@ -184,10 +184,14 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
     }
 
     override fun playRemote(httpClient: OkHttpClient, streamUrl: String, context: Context, metadata: MediaMetadata?) {
+        playRemote(httpClient, streamUrl, context, metadata, false)
+    }
+
+    override fun playRemote(httpClient: OkHttpClient, streamUrl: String, context: Context, metadata: MediaMetadata?, forceHls: Boolean) {
         val attributedContext = Utils.getAttributedContext(context)
         this.streamUrl = streamUrl
         this.stationName = metadata?.station?.toString() ?: metadata?.title?.toString()
-        isHls = Utils.urlIndicatesHlsStream(streamUrl)
+        isHls = forceHls || Utils.urlIndicatesHlsStream(streamUrl)
         bytesTransferred = 0
         cancelStopTask()
 

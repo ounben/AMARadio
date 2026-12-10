@@ -18,6 +18,15 @@ interface PlayerWrapper {
     }
 
     fun playRemote(httpClient: OkHttpClient, streamUrl: String, context: Context, metadata: androidx.media3.common.MediaMetadata? = null)
+    fun playRemote(
+        httpClient: OkHttpClient,
+        streamUrl: String,
+        context: Context,
+        metadata: androidx.media3.common.MediaMetadata?,
+        forceHls: Boolean
+    ) {
+        playRemote(httpClient, streamUrl, context, metadata)
+    }
     fun pause()
     fun stop()
     fun release()

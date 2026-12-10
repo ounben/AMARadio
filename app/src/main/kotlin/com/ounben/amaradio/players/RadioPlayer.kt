@@ -74,6 +74,7 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
 
     private var lastStationURL: String? = null
     private var lastStreamName: String? = null
+    private var lastStreamIsHls: Boolean = false
     private var reconnectAttempts = 0
     private val maxReconnectAttempts = 3
 
@@ -233,7 +234,14 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
         }
     }
 
-    private fun playInternal(stationURL: String?, streamName: String?, isReconnect: Boolean, metadata: androidx.media3.common.MediaMetadata? = null, stationUuid: String? = null) {
+    private fun playInternal(
+        stationURL: String?,
+        streamName: String?,
+        isReconnect: Boolean,
+        metadata: androidx.media3.common.MediaMetadata? = null,
+        stationUuid: String? = null,
+        isHls: Boolean = false
+    ) {
         if (stationURL == null) return
         
         // Guard: Check if the user paused while we were resolving or about to play.
@@ -252,6 +260,7 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
             reconnectAttempts = 0
             lastStationURL = stationURL
             lastStreamName = streamName
+            lastStreamIsHls = isHls
             currentTargetMediaItem = Media3Utils.buildLiveMediaItem(stationURL.toUri(), metadata, stationUuid)
             
             pendingPlayRunnable?.let { playerThreadHandler.removeCallbacks(it) }
@@ -260,14 +269,19 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
             // Execute immediately instead of posting a delay
             val activeTarget = currentTargetMediaItem?.localConfiguration?.uri.toString()
             if (activeTarget == stationURL && (stationUuid == null || stationUuid == currentStationUuid)) {
-                executeActualPlayRemote(stationURL, streamName, metadata)
+                executeActualPlayRemote(stationURL, streamName, metadata, isHls)
             }
         } else {
-            executeActualPlayRemote(stationURL, streamName, metadata)
+            executeActualPlayRemote(stationURL, streamName, metadata, isHls)
         }
     }
 
-    private fun executeActualPlayRemote(stationURL: String, streamName: String?, metadata: androidx.media3.common.MediaMetadata?) {
+    private fun executeActualPlayRemote(
+        stationURL: String,
+        streamName: String?,
+        metadata: androidx.media3.common.MediaMetadata?,
+        isHls: Boolean = false
+    ) {
         if (!userWantPlaying || isPausing) return
         Log.d(castTag, "executeActualPlayRemote: calling playRemote for station '$streamName' ($stationURL)")
         setState(PlayState.PrePlaying, -1)
@@ -278,7 +292,7 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
             app.inAppEqualizerManager.onStationChanged(currentStationUuid, audioSessionId)
         }
         val customizedHttpClient = app.newHttpClient().build()
-        currentPlayer.playRemote(customizedHttpClient, stationURL, mainContext, metadata)
+        currentPlayer.playRemote(customizedHttpClient, stationURL, mainContext, metadata, isHls)
     }
 
     fun play(station: DataRadioStation, metadata: androidx.media3.common.MediaMetadata? = null) {
@@ -309,10 +323,10 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
             if (!userWantPlaying || isPausing) return@launch
             // setState(PlayState.PrePlaying, -1) // REMOVED: Redundant, let playInternal handle it
             val task = PlayStationTask(station, mainContext,
-                { url -> 
+                { url, isHls ->
                     playerThreadHandler.post {
                         if (userWantPlaying && !isPausing && currentStationUuid == station.StationUuid) {
-                            this@RadioPlayer.playInternal(url, station.Name, false, metadata, station.StationUuid) 
+                            this@RadioPlayer.playInternal(url, station.Name, false, metadata, station.StationUuid, isHls)
                         }
                     }
                 },
@@ -537,7 +551,7 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
                         prepareNewStream()
                         currentTargetMediaItem?.let { targetItem ->
                             val app = mainContext.applicationContext as AMARadioApp
-                            currentPlayer.playRemote(app.newHttpClient().build(), targetItem.localConfiguration?.uri.toString(), mainContext, targetItem.mediaMetadata)
+                            currentPlayer.playRemote(app.newHttpClient().build(), targetItem.localConfiguration?.uri.toString(), mainContext, targetItem.mediaMetadata, lastStreamIsHls)
                         }
                     }
                 }, 2000)
