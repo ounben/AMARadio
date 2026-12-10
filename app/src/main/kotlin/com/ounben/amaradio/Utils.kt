@@ -450,7 +450,7 @@ object Utils {
             var station = PlayerServiceUtil.getCurrentStation()
             if (station == null) {
                 val app = ctx.applicationContext as? AMARadioApp
-                station = app?.historyManager?.first
+                station = app?.let { com.ounben.amaradio.service.PlaybackSource.getLastPlayedStation(it) }
             }
             station
         } catch (t: Throwable) {

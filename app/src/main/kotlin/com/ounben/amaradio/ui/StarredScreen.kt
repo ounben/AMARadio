@@ -19,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.InMemoryStationQueue
+import com.ounben.amaradio.service.PlaybackSource
 import com.ounben.amaradio.R
 import com.ounben.amaradio.database.user.FavoriteListEntity
 import com.ounben.amaradio.favorites.CreateEditFavoriteListDialog
@@ -160,7 +161,8 @@ fun StarredScreen(
                             } else {
                                 val playlistQueue = remember(favUiState.selectedListId, favUiState.filteredStations) {
                                     if (favUiState.selectedListId != null) {
-                                        InMemoryStationQueue(context, favUiState.filteredStations)
+                                        // Favorite playlist: restored as favorites after a restart
+                                        InMemoryStationQueue(context, favUiState.filteredStations, PlaybackSource.SOURCE_FAVORITES)
                                     } else {
                                         null
                                     }
