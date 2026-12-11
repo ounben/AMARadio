@@ -51,6 +51,8 @@ open class StationSaveManager(protected val context: Context) {
         initialLoadDone.await()
     }
 
+    val isLoaded: Boolean get() = initialLoadDone.isCompleted
+
     protected open fun getSaveId(): String = "default"
 
     protected fun loadFromDb() {
@@ -444,12 +446,14 @@ open class StationSaveManager(protected val context: Context) {
 
 /**
  * Temporary queue for a displayed list. [source] tells which persistent list it was
- * built from (PlaybackSource.SOURCE_*), so it can be restored after a restart.
+ * built from (PlaybackSource.SOURCE_*) and [playlistId] which favorite playlist, so
+ * it can be restored after a restart (PlaybackSource).
  */
 class InMemoryStationQueue(
     context: Context,
     stations: List<DataRadioStation>,
-    val source: String? = null
+    val source: String? = null,
+    val playlistId: String? = null
 ) : StationSaveManager(context) {
     init {
         updateInMem(stations)

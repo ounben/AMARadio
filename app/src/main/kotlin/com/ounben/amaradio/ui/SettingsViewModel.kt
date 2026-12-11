@@ -26,6 +26,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         val language: String = "system",
         val localCountry: String = "SYSTEM",
         val startupAction: String = "",
+        val skipQueueAfterRestart: String = com.ounben.amaradio.service.PlaybackSource.MODE_HISTORY,
         val playExternal: Boolean = false,
         val warnNoWifi: Boolean = false,
         val pauseWhenNoisy: Boolean = true,
@@ -126,6 +127,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                         com.ounben.amaradio.service.AMARadioBrowser.PREF_KEY_ANDROID_AUTO_LAYOUT,
                         com.ounben.amaradio.service.AMARadioBrowser.ANDROID_AUTO_LAYOUT_GRID
                     ) ?: com.ounben.amaradio.service.AMARadioBrowser.ANDROID_AUTO_LAYOUT_GRID,
+                    skipQueueAfterRestart = sharedPref.getString(
+                        com.ounben.amaradio.service.PlaybackSource.PREF_KEY_MODE,
+                        com.ounben.amaradio.service.PlaybackSource.MODE_HISTORY
+                    ) ?: com.ounben.amaradio.service.PlaybackSource.MODE_HISTORY,
                     showShuffleButton = sharedPref.getBoolean("settings_show_shuffle_button", true),
                     showScrollButtons = sharedPref.getBoolean("settings_show_scroll_buttons", true),
                     isReviewCompleted = sharedPref.getBoolean("review_completed", false)

@@ -134,6 +134,9 @@
 
     <string name="startup_action_title">Start-Aktion</string>
     <string name="startup_action_title_desc">%s</string>
+    <string name="settings_skip_queue_after_restart">Vorheriger/nächster Sender nach Neustart</string>
+    <string name="settings_skip_queue_history">Wiedergabeverlauf (klassisch)</string>
+    <string name="settings_skip_queue_source">Liste, aus der der Sender gestartet wurde</string>
     <string name="startup_show_all_stations">Alle Radiosender anzeigen</string>
     <string name="startup_show_favorites">Favoriten anzeigen</string>
     <string name="startup_show_history">Verlauf anzeigen</string>

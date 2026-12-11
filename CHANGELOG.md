@@ -6,7 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Fixed
-- **Previous/Next Order After Restart**: After the app or `PlayerService` was restarted (e.g. by Android Auto, a media key or Bluetooth reconnect), previous/next from the notification, media keys or Android Auto followed the playback history instead of the favorites the station was started from. The list a station is played from is now remembered (`PlaybackSource`) and restored together with the last station; stations without a queue skip within the list containing them (favorites first) instead of the history, and duplicate skip requests within 300 ms are ignored. Ported from the RadioDroid fork by xueshi86 (Issue #57 there).
+- **Previous/Next Order After Restart**: New setting *Startup behaviour → Previous/next after restart*. "Playback history (classic)" (default) keeps the previous behavior. "List the station was played from" restores the last station together with its list (favorites, favorite playlist, history or custom stations), so previous/next from the notification, media keys or Android Auto keep that order after the app or `PlayerService` was restarted (`PlaybackSource`). Ported from the RadioDroid fork by xueshi86 (Issue #57 there).
+- **Duplicate Skips**: One media key press that starts `PlayerService` could skip two stations; repeated skip requests within 300 ms are now ignored.
 
 ## [1.64] - 2026-12-08
 ### Added

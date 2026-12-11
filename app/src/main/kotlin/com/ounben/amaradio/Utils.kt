@@ -451,6 +451,7 @@ object Utils {
             if (station == null) {
                 val app = ctx.applicationContext as? AMARadioApp
                 station = app?.let { com.ounben.amaradio.service.PlaybackSource.getLastPlayedStation(it) }
+                    ?: app?.historyManager?.first
             }
             station
         } catch (t: Throwable) {

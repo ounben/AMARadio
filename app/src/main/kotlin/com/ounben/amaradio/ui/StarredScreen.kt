@@ -161,8 +161,10 @@ fun StarredScreen(
                             } else {
                                 val playlistQueue = remember(favUiState.selectedListId, favUiState.filteredStations) {
                                     if (favUiState.selectedListId != null) {
-                                        // Favorite playlist: restored as favorites after a restart
-                                        InMemoryStationQueue(context, favUiState.filteredStations, PlaybackSource.SOURCE_FAVORITES)
+                                        InMemoryStationQueue(
+                                            context, favUiState.filteredStations,
+                                            PlaybackSource.SOURCE_FAVORITES, favUiState.selectedListId
+                                        )
                                     } else {
                                         null
                                     }
