@@ -50,7 +50,7 @@ class HeadsetConnectionReceiver : BroadcastReceiver() {
             }
             if (play) {
                 val app = context.applicationContext as? AMARadioApp ?: return
-                val lastStation = app.historyManager.first
+                val lastStation = PlaybackSource.getLastPlayedStation(app) ?: app.historyManager.first
                 if (lastStation != null && !PlayerServiceUtil.isPlaying()) {
                     Utils.playAndWarnIfMetered(app, lastStation, PlayerType.AMARadio) {
                         Utils.play(lastStation)

@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed
+- **Previous/Next Order After Restart**: New setting *Startup behaviour → Previous/next after restart*. "Playback history (classic)" (default) keeps the previous behavior. "List the station was played from" restores the last station together with its list (favorites, favorite playlist, history or custom stations), so previous/next from the notification, media keys or Android Auto keep that order after the app or `PlayerService` was restarted (`PlaybackSource`). Ported from the RadioDroid fork by xueshi86 (Issue #57 there).
+- **Duplicate Skips**: One media key press that starts `PlayerService` could skip two stations; repeated skip requests within 300 ms are now ignored.
+
 ## [1.64] - 2026-12-08
 ### Added
 - **Radio Alarm Clock**: Added a dedicated full-screen radio alarm manager (`RadioAlarmScreen`, `RadioAlarmEditorSheet`, `RadioAlarmManager`, `RadioAlarmReceiver`, `RadioAlarmBootReceiver`) available in both FOSS and Google Play builds, featuring one-shot date and repeating weekday alarms, per-alarm enable/disable switches sorted strictly by clock time, tap-to-edit and delete confirmation dialogs, Doze-resilient `AlarmManager.setAlarmClock` wakeup with `RadioAlarmWakeLock` and network readiness wait before starting `PlayerService`, and unit tests (`RadioAlarmUnitTest`).

@@ -378,6 +378,23 @@ fun SettingsScreen(
                     icon = Icons.Default.Home,
                     onValueChange = { viewModel.updateString("startup_action", it) }
                 )
+                // Which list previous/next walk after the app/service was restarted
+                SettingsListPreference(
+                    title = stringResource(R.string.settings_skip_queue_after_restart),
+                    currentValue = uiState.skipQueueAfterRestart,
+                    entries = arrayOf(
+                        stringResource(R.string.settings_skip_queue_history),
+                        stringResource(R.string.settings_skip_queue_source)
+                    ),
+                    entryValues = arrayOf(
+                        com.ounben.amaradio.service.PlaybackSource.MODE_HISTORY,
+                        com.ounben.amaradio.service.PlaybackSource.MODE_SOURCE
+                    ),
+                    icon = Icons.Default.SkipNext,
+                    onValueChange = {
+                        viewModel.updateString(com.ounben.amaradio.service.PlaybackSource.PREF_KEY_MODE, it)
+                    }
+                )
             }
 
             // Player
