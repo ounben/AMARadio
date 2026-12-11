@@ -127,7 +127,7 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
             // Initial fallback chain: History -> Favorites
             if (station == null) {
                 val app = getApplication<AMARadioApp>()
-                station = PlaybackSource.getLastPlayedStation(app)
+                station = PlaybackSource.getLastPlayedStation(app) ?: app.historyManager.first ?: app.favouriteManager.first
                 state = PlayState.Idle
             }
 
@@ -225,7 +225,9 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
             if (PlayerServiceUtil.isPlaying()) {
                 PlayerServiceUtil.pause(PauseReason.USER)
             } else {
-                val station = _uiState.value.currentStation ?: PlaybackSource.getLastPlayedStation(getApplication())
+                val station = _uiState.value.currentStation
+                    ?: PlaybackSource.getLastPlayedStation(getApplication())
+                    ?: getApplication<AMARadioApp>().historyManager.first
                 if (station != null) {
                     play(station)
                 }
