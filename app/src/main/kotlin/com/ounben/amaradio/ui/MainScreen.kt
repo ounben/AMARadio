@@ -157,7 +157,33 @@ fun MainScreen(
                         searchUiState.results.randomOrNull()
                     }
                     currentRoute == Screen.Favourites.route -> {
-                        starredViewModel.uiState.value.filteredStations.randomOrNull()
+                        val favState = starredViewModel.uiState.value
+                        val favStations = favState.filteredStations
+                        val picked = favStations.randomOrNull()
+                        if (picked != null) {
+                            val selectedListId = favState.selectedListId
+                            if (selectedListId != null) {
+                                val isolated = favStations.map { s -> s.copy().apply { playableUrl = s.playableUrl } }
+                                val queue = com.ounben.amaradio.InMemoryStationQueue(
+                                    context,
+                                    isolated,
+                                    source = com.ounben.amaradio.service.PlaybackSource.SOURCE_FAVORITES,
+                                    playlistId = selectedListId
+                                )
+                                isolated.find { it.StationUuid == picked.StationUuid }
+                                    ?: picked.copy().apply {
+                                        playableUrl = picked.playableUrl
+                                        this.queue = queue
+                                    }
+                            } else {
+                                picked.copy().apply {
+                                    playableUrl = picked.playableUrl
+                                    this.queue = app.favouriteManager
+                                }
+                            }
+                        } else {
+                            null
+                        }
                     }
                     currentRoute == Screen.History.route -> {
                         historyViewModel.uiState.value.filteredStations.randomOrNull()
