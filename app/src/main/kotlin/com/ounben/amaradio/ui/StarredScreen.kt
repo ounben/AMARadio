@@ -161,8 +161,11 @@ fun StarredScreen(
                             } else {
                                 val playlistQueue = remember(favUiState.selectedListId, favUiState.filteredStations) {
                                     if (favUiState.selectedListId != null) {
+                                        val isolatedStations = favUiState.filteredStations.map { s ->
+                                            s.copy().apply { playableUrl = s.playableUrl }
+                                        }
                                         InMemoryStationQueue(
-                                            context, favUiState.filteredStations,
+                                            context, isolatedStations,
                                             PlaybackSource.SOURCE_FAVORITES, favUiState.selectedListId
                                         )
                                     } else {
@@ -174,9 +177,12 @@ fun StarredScreen(
                                         stations = favUiState.filteredStations,
                                         isGrid = favUiState.isGrid,
                                         onStationClick = { station ->
-                                            station.queue = playlistQueue
-                                                ?: (context.applicationContext as? AMARadioApp)?.favouriteManager
-                                            onStationClick(station)
+                                            val stationToPlay = station.copy().apply {
+                                                playableUrl = station.playableUrl
+                                                queue = playlistQueue
+                                                    ?: (context.applicationContext as? AMARadioApp)?.favouriteManager
+                                            }
+                                            onStationClick(stationToPlay)
                                         },
                                         onFavoriteClick = onFavoriteClick,
                                         isFavorite = isFavorite,
