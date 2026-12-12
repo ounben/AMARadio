@@ -4,11 +4,13 @@ import android.content.Context
 import android.os.Build
 import android.util.Log
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.material.icons.filled.Stop
@@ -16,12 +18,16 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -92,22 +98,58 @@ fun RecordButtonWithTimer(
     val isOtherStationRecording = recordState.isRecording &&
         currentStation != null && recordState.stationUuid != currentStation.StationUuid
 
+    val recordActionLabel = stringResource(R.string.action_record)
+    val stopActionLabel = stringResource(R.string.action_stop_recording)
+    val quickUnlimitedRecordLabel = "$recordActionLabel ($infiniteLabel)"
+    val canQuickRecordUnlimited = !isThisStationRecording && currentStation != null
+
     Box(modifier = modifier) {
-        IconButton(
-            onClick = {
-                try {
-                    when {
-                        isThisStationRecording -> recordManager.stopRecording()
-                        else -> showTimerMenu = true
-                    }
-                } catch (t: Throwable) {
-                    Log.e("RecordButtonWithTimer", "Record button click failed", t)
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .minimumInteractiveComponentSize()
+                .size(48.dp)
+                .clip(CircleShape)
+                .semantics {
+                    contentDescription = if (recordState.isRecording) stopActionLabel else recordActionLabel
                 }
-            }
+                .combinedClickable(
+                    role = Role.Button,
+                    onClickLabel = if (isThisStationRecording) stopActionLabel else recordActionLabel,
+                    onLongClickLabel = if (canQuickRecordUnlimited) quickUnlimitedRecordLabel else null,
+                    onClick = {
+                        try {
+                            when {
+                                isThisStationRecording -> recordManager.stopRecording()
+                                else -> showTimerMenu = true
+                            }
+                        } catch (t: Throwable) {
+                            Log.e("RecordButtonWithTimer", "Record button click failed", t)
+                        }
+                    },
+                    onLongClick = if (canQuickRecordUnlimited) {
+                        {
+                            try {
+                                showTimerMenu = false
+                                val liveState = recordManager.recordingState.value
+                                if (liveState.isRecording && liveState.stationUuid != currentStation.StationUuid) {
+                                    pendingReplaceRequest = Pair(0L, liveState.stationName)
+                                } else if (!liveState.isRecording) {
+                                    requestRecordingNotificationPermissionIfNeeded(context)
+                                    recordManager.startRecording(currentStation, 0L)
+                                }
+                            } catch (t: Throwable) {
+                                Log.e("RecordButtonWithTimer", "Quick unlimited recording long-click failed", t)
+                            }
+                        }
+                    } else {
+                        null
+                    }
+                )
         ) {
             Icon(
                 imageVector = if (recordState.isRecording) Icons.Filled.Stop else Icons.Filled.RadioButtonChecked,
-                contentDescription = stringResource(if (recordState.isRecording) R.string.action_stop_recording else R.string.action_record),
+                contentDescription = null,
                 modifier = Modifier.size(if (recordState.isRecording) iconSize * 1.22f else iconSize),
                 tint = if (recordState.isRecording) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
             )
