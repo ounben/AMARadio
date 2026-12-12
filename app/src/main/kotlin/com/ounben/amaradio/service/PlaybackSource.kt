@@ -158,6 +158,9 @@ object PlaybackSource {
                 pendingFilterId = lastFilterId
                 val loaded = withContext(Dispatchers.IO) { loadFilterStations(app, lastFilterId) }
                 setCachedFilterStations(lastFilterId, loaded)
+                if (Utils.isDebug) {
+                    Log.d(TAG, "awaitAndGetLastPlayedStation: preloaded ${loaded.size} stations for filterId=$lastFilterId")
+                }
             }
         } catch (e: CancellationException) {
             throw e
@@ -196,6 +199,14 @@ object PlaybackSource {
                 .putString(PREF_LAST_PLAYLIST_ID, recorded.playlistId)
                 .putString(PREF_LAST_FILTER_ID, recorded.filterId)
                 .apply()
+            if (Utils.isDebug) {
+                Log.d(
+                    TAG,
+                    "record: station='${station.Name}' (${station.StationUuid}), source=${recorded.source}, " +
+                        "playlistId=${recorded.playlistId}, filterId=${recorded.filterId}, " +
+                        "queueSize=${station.queue?.getList()?.size ?: 0}"
+                )
+            }
         } catch (t: Throwable) {
             Log.w(TAG, "record failed for ${station.StationUuid}", t)
         }
@@ -254,18 +265,35 @@ object PlaybackSource {
                 findHistory = { app.historyManager.getById(it) },
                 findCustom = { app.customStationManager.getById(it) },
                 findFilterStations = { getCachedFilterStations(it).orEmpty() }
-            ) ?: return null
+            ) ?: run {
+                if (Utils.isDebug) {
+                    Log.d(
+                        TAG,
+                        "getLastPlayedStation: no match for uuid=$lastUuid " +
+                            "(source=$lastSource, playlistId=$lastPlaylistId, filterId=$lastFilterId)"
+                    )
+                }
+                return null
+            }
 
             when (decision) {
                 is RestoreDecision.Playlist -> {
                     // Playlists should already be loaded via needsDeferredRestore/awaitLoaded;
                     // if empty (e.g. playlist deleted), queueForSkip falls back to favorites.
+                    val stations = playlistStations(app, decision.playlistId)
                     val queue = InMemoryStationQueue(
                         app,
-                        playlistStations(app, decision.playlistId),
+                        stations,
                         SOURCE_FAVORITES,
                         decision.playlistId
                     )
+                    if (Utils.isDebug) {
+                        Log.d(
+                            TAG,
+                            "getLastPlayedStation: restored Playlist(id=${decision.playlistId}, size=${stations.size}) " +
+                                "for '${decision.station.Name}' (${decision.station.StationUuid})"
+                        )
+                    }
                     withQueue(decision.station, queue)
                 }
                 is RestoreDecision.Filter -> {
@@ -278,6 +306,13 @@ object PlaybackSource {
                         source = SOURCE_FILTER,
                         filterId = decision.filterId
                     )
+                    if (Utils.isDebug) {
+                        Log.d(
+                            TAG,
+                            "getLastPlayedStation: restored Filter(id=${decision.filterId}, size=${isolatedStations.size}) " +
+                                "for '${decision.station.Name}' (${decision.station.StationUuid})"
+                        )
+                    }
                     isolatedStations.find { it.StationUuid == decision.station.StationUuid }
                         ?: withQueue(decision.station, queue)
                 }
@@ -286,6 +321,13 @@ object PlaybackSource {
                         SkipSource.FAVORITES -> app.favouriteManager
                         SkipSource.HISTORY -> app.historyManager
                         SkipSource.CUSTOM -> app.customStationManager
+                    }
+                    if (Utils.isDebug) {
+                        Log.d(
+                            TAG,
+                            "getLastPlayedStation: restored ManagedList(${decision.source}, size=${manager.getList().size}) " +
+                                "for '${decision.station.Name}' (${decision.station.StationUuid})"
+                        )
                     }
                     withQueue(decision.station, manager)
                 }
@@ -438,29 +480,51 @@ object PlaybackSource {
     fun queueForSkip(app: AMARadioApp, station: DataRadioStation): StationSaveManager {
         return try {
             val queue = station.queue
-            if (queue is InMemoryStationQueue && queue.playlistId != null && queue.isEmpty()) {
-                val stations = playlistStations(app, queue.playlistId)
-                if (stations.isNotEmpty()) queue.updateInMem(stations) else return app.favouriteManager
+            val resolved: StationSaveManager = when {
+                queue is InMemoryStationQueue && queue.playlistId != null && queue.isEmpty() -> {
+                    val stations = playlistStations(app, queue.playlistId)
+                    if (stations.isNotEmpty()) {
+                        queue.updateInMem(stations)
+                        queue
+                    } else {
+                        app.favouriteManager
+                    }
+                }
+                queue != null -> queue
+                else -> when (
+                    resolveFallbackSkipSource(
+                        isSourceMode = isSourceMode(app),
+                        inFavorites = app.favouriteManager.getById(station.StationUuid) != null,
+                        inHistory = app.historyManager.getById(station.StationUuid) != null,
+                        inCustom = app.customStationManager.getById(station.StationUuid) != null,
+                        historyNotEmpty = !app.historyManager.isEmpty()
+                    )
+                ) {
+                    SkipSource.FAVORITES -> app.favouriteManager
+                    SkipSource.HISTORY -> app.historyManager
+                    SkipSource.CUSTOM -> app.customStationManager
+                }
             }
-            if (queue != null) return queue
-
-            when (
-                resolveFallbackSkipSource(
-                    isSourceMode = isSourceMode(app),
-                    inFavorites = app.favouriteManager.getById(station.StationUuid) != null,
-                    inHistory = app.historyManager.getById(station.StationUuid) != null,
-                    inCustom = app.customStationManager.getById(station.StationUuid) != null,
-                    historyNotEmpty = !app.historyManager.isEmpty()
+            if (Utils.isDebug) {
+                Log.d(
+                    TAG,
+                    "queueForSkip: station='${station.Name}' (${station.StationUuid}) -> ${describeQueue(resolved, app)}"
                 )
-            ) {
-                SkipSource.FAVORITES -> app.favouriteManager
-                SkipSource.HISTORY -> app.historyManager
-                SkipSource.CUSTOM -> app.customStationManager
             }
+            resolved
         } catch (t: Throwable) {
             Log.w(TAG, "queueForSkip failed for ${station.StationUuid}, falling back", t)
             if (!app.historyManager.isEmpty()) app.historyManager else app.favouriteManager
         }
+    }
+
+    private fun describeQueue(queue: StationSaveManager, app: AMARadioApp): String = when {
+        queue === app.favouriteManager -> "favorites(size=${queue.getList().size})"
+        queue === app.historyManager -> "history(size=${queue.getList().size})"
+        queue === app.customStationManager -> "custom(size=${queue.getList().size})"
+        queue is InMemoryStationQueue ->
+            "inMemory(source=${queue.source}, playlistId=${queue.playlistId}, filterId=${queue.filterId}, size=${queue.getList().size})"
+        else -> "${queue::class.java.simpleName}(size=${queue.getList().size})"
     }
 
     internal fun resolveFallbackSkipSource(
