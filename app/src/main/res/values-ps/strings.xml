@@ -346,7 +346,7 @@
     <string name="error_no_file_manager">د سیسټم فایل مینیجر ونه موندل شو. مهرباني وکړئ ډاډ ترلاسه کړئ چې فایل اکسپلورر نصب او فعال دی.</string>
     <string name="error_no_browser">ویب براوزر ونه موندل شو. مهرباني وکړئ د دې لینک خلاصولو لپاره براوزر نصب کړئ.</string>
     <string name="error_no_homepage">د دې راډیو سټېشن لپاره هیڅ اصلي پاڼه شتون نلري</string>
-    <string name="tab_custom_stations">ځانګړي</string>
+    <string name="label_custom">ځانګړي</string>
     <string name="action_add_custom">ځانګړی راډیو سټېشن ورزیاتول</string>
     <string name="station_name">د راډیو سټېشن نوم</string>
     <string name="stream_url">د سټریم URL</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">ترتیبات به د غږولو له پیل سره پلي شي</string>
     <string name="eq_enable">ایکولایزر فعالول</string>
     <string name="eq_not_supported">په دې وسیله کې ایکولایزر نه ملاتړ کېږي</string>
-    <string name="eq_preset_custom">دودیز</string>
     <string name="eq_station_override">د دې سټېشن لپاره دودیز ایکولایزر</string>
     <string name="eq_using_global">نړیوال ایکولایزر کارول کېږي</string>
     <string name="fcast_connect">نښلول</string>

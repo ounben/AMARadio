@@ -343,7 +343,7 @@
     <string name="error_no_file_manager">تعذر العثور على مدير ملفات النظام. يرجى التأكد من تثبيت مستكشف الملفات وتمكينه.</string>
     <string name="error_no_browser">تعذر العثور على متصفح الويب. الرجاء تثبيت متصفح لفتح هذا الرابط.</string>
     <string name="error_no_homepage">لا توجد صفحة رئيسية متاحة لهذه المحطة</string>
-    <string name="tab_custom_stations">مخصص</string>
+    <string name="label_custom">مخصص</string>
     <string name="action_add_custom">إضافة محطة راديو مخصصة</string>
     <string name="station_name">اسم محطة الراديو</string>
     <string name="stream_url">عنوان URL للدفق</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">سيتم تطبيق الإعدادات عند بدء التشغيل</string>
     <string name="eq_enable">تفعيل معادل الصوت</string>
     <string name="eq_not_supported">معادل الصوت غير مدعوم على هذا الجهاز</string>
-    <string name="eq_preset_custom">مخصص</string>
     <string name="eq_station_override">معادل صوت مخصص لهذه المحطة</string>
     <string name="eq_using_global">استخدام معادل الصوت العام</string>
     <string name="fcast_connect">اتصال</string>

@@ -342,7 +342,7 @@
     <string name="error_no_file_manager">Níorbh fhéidir bainisteoir comhaid córais a aimsiú. Cinntigh le do thoil go bhfuil taiscéalaí comhad suiteáilte agus cumasaithe.</string>
     <string name="error_no_browser">Níorbh fhéidir brabhsálaí gréasáin a aimsiú. Suiteáil brabhsálaí chun an nasc seo a oscailt.</string>
     <string name="error_no_homepage">Níl aon leathanach baile ar fáil don stáisiún raidió seo</string>
-    <string name="tab_custom_stations">Saincheaptha</string>
+    <string name="label_custom">Saincheaptha</string>
     <string name="action_add_custom">Cuir stáisiún raidió saincheaptha leis</string>
     <string name="station_name">Ainm an stáisiúin raidió</string>
     <string name="stream_url">URL an tsrutha</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Cuirfear socruithe i bhfeidhm nuair a thosaíonn athsheinm</string>
     <string name="eq_enable">Cumasaigh cothromóir</string>
     <string name="eq_not_supported">Ní thacaítear le cothromóir ar an ngléas seo</string>
-    <string name="eq_preset_custom">Saincheaptha</string>
     <string name="eq_station_override">Cothromóir saincheaptha don stáisiún seo</string>
     <string name="eq_using_global">Cothromóir domhanda in úsáid</string>
     <string name="fcast_connect">Ceangail</string>

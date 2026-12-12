@@ -342,7 +342,7 @@
     <string name="error_no_file_manager">مدیر فایل سیستم پیدا نشد. لطفاً مطمئن شوید که فایل کاوشگر نصب و فعال است.</string>
     <string name="error_no_browser">مرورگر وب پیدا نشد. لطفا یک مرورگر برای باز کردن این لینک نصب کنید.</string>
     <string name="error_no_homepage">هیچ صفحه اصلی برای این ایستگاه موجود نیست</string>
-    <string name="tab_custom_stations">سفارشی</string>
+    <string name="label_custom">سفارشی</string>
     <string name="action_add_custom">اضافه کردن ایستگاه رادیویی سفارشی</string>
     <string name="station_name">نام ایستگاه رادیویی</string>
     <string name="stream_url">آدرس پخش زنده</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">تنظیمات با شروع پخش اعمال می‌شوند</string>
     <string name="eq_enable">فعال‌سازی اکولایزر</string>
     <string name="eq_not_supported">اکولایزر در این دستگاه پشتیبانی نمی‌شود</string>
-    <string name="eq_preset_custom">سفارشی</string>
     <string name="eq_station_override">اکولایزر سفارشی برای این ایستگاه</string>
     <string name="eq_using_global">استفاده از اکولایزر سراسری</string>
     <string name="fcast_connect">اتصال</string>

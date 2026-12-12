@@ -346,7 +346,7 @@
     <string name="error_no_file_manager">Kon nie \'n stelsellêerbestuurder kry nie. Maak asseblief seker dat \'n lêerverkenner geïnstalleer en geaktiveer is.</string>
     <string name="error_no_browser">Kon nie \'n webblaaier vind nie. Installeer asseblief \'n blaaier om hierdie skakel oop te maak.</string>
     <string name="error_no_homepage">Geen tuisblad beskikbaar vir hierdie stasie nie</string>
-    <string name="tab_custom_stations">Pasgemaak</string>
+    <string name="label_custom">Pasgemaak</string>
     <string name="action_add_custom">Voeg pasgemaakte radiostasie by</string>
     <string name="station_name">Radiostasienaam</string>
     <string name="stream_url">Stroom URL</string>
@@ -480,7 +480,6 @@
     <string name="eq_active_on_playback">Instellings sal van toepassing wees wanneer afspeel begin</string>
     <string name="eq_enable">Aktiveer gelykmaker</string>
     <string name="eq_not_supported">Gelykmaker word nie op hierdie toestel ondersteun nie</string>
-    <string name="eq_preset_custom">Pasgemaak</string>
     <string name="eq_station_override">Pasgemaakte gelykmaker vir hierdie stasie</string>
     <string name="eq_using_global">Gebruik globale gelykmaker</string>
     <string name="fcast_connect">Koppel</string>

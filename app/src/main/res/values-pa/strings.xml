@@ -346,7 +346,7 @@
     <string name="error_no_file_manager">ਸਿਸਟਮ ਫਾਈਲ ਮੈਨੇਜਰ ਨਹੀਂ ਮਿਲਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਫਾਈਲ ਐਕਸਪਲੋਰਰ ਸਥਾਪਤ ਅਤੇ ਸਮਰੱਥ ਹੈ।</string>
     <string name="error_no_browser">ਵੇਬ ਬ੍ਰਾਊਜ਼ਰ ਨਹੀਂ ਮਿਲਿਆ। ਇਸ ਲਿੰਕ ਨੂੰ ਖੋਲ੍ਹਣ ਲਈ ਬ੍ਰਾਊਜ਼ਰ ਸਥਾਪਤ ਕਰੋ।</string>
     <string name="error_no_homepage">ਇਸ ਰੇਡੀਓ ਸਟੇਸ਼ਨ ਲਈ ਕੋਈ ਮੁੱਖ ਸਫ਼ਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ</string>
-    <string name="tab_custom_stations">ਕਸਟਮ</string>
+    <string name="label_custom">ਕਸਟਮ</string>
     <string name="action_add_custom">ਕਸਟਮ ਰੇਡੀਓ ਸਟੇਸ਼ਨ ਜੋੜੋ</string>
     <string name="station_name">ਰੇਡੀਓ ਸਟੇਸ਼ਨ ਦਾ ਨਾਮ</string>
     <string name="stream_url">ਸਟ੍ਰੀਮ URL</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">ਪਲੇਬੈਕ ਸ਼ੁਰੂ ਹੋਣ \'ਤੇ ਸੈਟਿੰਗਾਂ ਲਾਗੂ ਹੋਣਗੀਆਂ</string>
     <string name="eq_enable">ਇਕੁਅਲਾਈਜ਼ਰ ਚਾਲੂ ਕਰੋ</string>
     <string name="eq_not_supported">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਇਕੁਅਲਾਈਜ਼ਰ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ</string>
-    <string name="eq_preset_custom">ਕਸਟਮ</string>
     <string name="eq_station_override">ਇਸ ਸਟੇਸ਼ਨ ਲਈ ਕਸਟਮ ਇਕੁਅਲਾਈਜ਼ਰ</string>
     <string name="eq_using_global">ਗਲੋਬਲ ਇਕੁਅਲਾਈਜ਼ਰ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ</string>
     <string name="fcast_connect">ਕਨੈਕਟ ਕਰੋ</string>

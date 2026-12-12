@@ -342,7 +342,7 @@
     <string name="error_no_file_manager">Kunne ikke finde en systemfilhåndtering. Sørg for, at en filstifinder er installeret og aktiveret.</string>
     <string name="error_no_browser">Kunne ikke finde en webbrowser. Installer venligst en browser for at åbne dette link.</string>
     <string name="error_no_homepage">Ingen hjemmeside tilgængelig for denne station</string>
-    <string name="tab_custom_stations">Brugerdefineret</string>
+    <string name="label_custom">Brugerdefineret</string>
     <string name="action_add_custom">Tilføj brugerdefineret radiostation</string>
     <string name="station_name">Radiostationsnavn</string>
     <string name="stream_url">Stream URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Indstillingerne træder i kraft, når afspilningen starter</string>
     <string name="eq_enable">Aktivér equalizer</string>
     <string name="eq_not_supported">Equalizer understøttes ikke på denne enhed</string>
-    <string name="eq_preset_custom">Brugerdefineret</string>
     <string name="eq_station_override">Brugerdefineret equalizer for denne station</string>
     <string name="eq_using_global">Bruger global equalizer</string>
     <string name="fcast_connect">Forbind</string>

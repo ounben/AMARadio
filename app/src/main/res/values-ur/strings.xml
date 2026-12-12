@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">سسٹم فائل مینیجر نہیں مل سکا۔ براہ کرم یقینی بنائیں کہ فائل ایکسپلورر انسٹال اور فعال ہے۔</string>
     <string name="error_no_browser">ویب براؤزر نہیں مل سکا۔ براہ کرم اس لنک کو کھولنے کے لیے براؤزر انسٹال کریں۔</string>
     <string name="error_no_homepage">اس ریڈیو اسٹیشن کے لیے کوئی ہوم پیج دستیاب نہیں ہے۔</string>
-    <string name="tab_custom_stations">حسب ضرورت</string>
+    <string name="label_custom">حسب ضرورت</string>
     <string name="action_add_custom">حسب ضرورت ریڈیو اسٹیشن شامل کریں</string>
     <string name="station_name">ریڈیو اسٹیشن کا نام</string>
     <string name="stream_url">اسٹریم URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">پلے بیک شروع ہونے پر ترتیبات لاگو ہوں گی</string>
     <string name="eq_enable">ایکولائزر فعال کریں</string>
     <string name="eq_not_supported">اس ڈیوائس پر ایکولائزر سپورٹ نہیں ہے</string>
-    <string name="eq_preset_custom">حسبِ ضرورت</string>
     <string name="eq_station_override">اس اسٹیشن کے لیے حسبِ ضرورت ایکولائزر</string>
     <string name="eq_using_global">گلوبل ایکولائزر استعمال ہو رہا ہے</string>
     <string name="fcast_connect">کنیکٹ کریں</string>

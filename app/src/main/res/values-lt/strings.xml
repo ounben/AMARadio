@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Nepavyko rasti sistemos failų tvarkyklės. Įsitikinkite, kad įdiegta ir įjungta failų naršyklė.</string>
     <string name="error_no_browser">Nepavyko rasti žiniatinklio naršyklės. Įdiekite naršyklę, kad atidarytumėte šią nuorodą.</string>
     <string name="error_no_homepage">Nėra šios radijo stoties pagrindinio puslapio</string>
-    <string name="tab_custom_stations">Pritaikytos</string>
+    <string name="label_custom">Pritaikytos</string>
     <string name="action_add_custom">Pridėti pasirinktinę radijo stotį</string>
     <string name="station_name">Radijo stoties pavadinimas</string>
     <string name="stream_url">Srauto URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Nustatymai bus pritaikyti prasidėjus atkūrimui</string>
     <string name="eq_enable">Įjungti ekvalaizerį</string>
     <string name="eq_not_supported">Šiame įrenginyje ekvalaizeris nepalaikomas</string>
-    <string name="eq_preset_custom">Pasirinktinis</string>
     <string name="eq_station_override">Pasirinktinis ekvalaizeris šiai stočiai</string>
     <string name="eq_using_global">Naudojamas visuotinis ekvalaizeris</string>
     <string name="fcast_connect">Prisijungti</string>

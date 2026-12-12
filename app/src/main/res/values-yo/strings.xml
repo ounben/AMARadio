@@ -346,7 +346,7 @@
     <string name="error_no_file_manager">Kò sí mọ̀ṣín fayìlì ti a rí. Jọ̀wọ́ ri i daju pé fọ́dà rẹ wà nípò.</string>
     <string name="error_no_browser">Kò sí yẹ́bù bọ̀rọ̀ọ̀sà ti a rí. Jọ̀wọ́ fi bọ̀rọ̀ọ̀sà sí i láti sí ìhon yìí.</string>
     <string name="error_no_homepage">Kò sí ojú-ewé ilé fún ilé-iṣẹ́ rédíò yìí</string>
-    <string name="tab_custom_stations">Ti ara ẹni</string>
+    <string name="label_custom">Ti ara ẹni</string>
     <string name="action_add_custom">Fi ilé-iṣẹ́ rédíò ti ara ẹni kún un</string>
     <string name="station_name">Orúkọ ilé-iṣẹ́ rédíò</string>
     <string name="stream_url">URL streamu</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">Àwọn ètò yóò ṣiṣẹ́ nígbà tí ṣíṣẹ̀ bá bẹ̀rẹ̀</string>
     <string name="eq_enable">Tan Equalizer</string>
     <string name="eq_not_supported">Equalizer kò ní àtìlẹ́yìn lórí ẹ̀rọ yìí</string>
-    <string name="eq_preset_custom">Àdáni</string>
     <string name="eq_station_override">Equalizer àdáni fún ibùdó yìí</string>
     <string name="eq_using_global">Equalizer gbogbogbò ń ṣiṣẹ́</string>
     <string name="fcast_connect">Sopọ̀</string>

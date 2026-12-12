@@ -342,7 +342,7 @@
     <string name="error_no_file_manager">Nem található rendszerfájlkezelő. Győződjön meg róla, hogy a fájlkezelő telepítve van és engedélyezve van.</string>
     <string name="error_no_browser">Nem található webböngésző. Kérjük, telepítsen egy böngészőt a hivatkozás megnyitásához.</string>
     <string name="error_no_homepage">Ehhez a rádióállomáshoz nem érhető el honlap</string>
-    <string name="tab_custom_stations">Egyéni</string>
+    <string name="label_custom">Egyéni</string>
     <string name="action_add_custom">Egyéni rádióállomás hozzáadása</string>
     <string name="station_name">Rádióállomás neve</string>
     <string name="stream_url">Stream URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">A beállítások a lejátszás indításakor lépnek életbe</string>
     <string name="eq_enable">Hangszínszabályzó engedélyezése</string>
     <string name="eq_not_supported">A hangszínszabályzó nem támogatott ezen az eszközön</string>
-    <string name="eq_preset_custom">Egyéni</string>
     <string name="eq_station_override">Egyéni hangszínszabályzó ehhez az állomáshoz</string>
     <string name="eq_using_global">Globális hangszínszabályzó aktív</string>
     <string name="fcast_connect">Csatlakozás</string>

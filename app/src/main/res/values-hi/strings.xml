@@ -342,7 +342,7 @@
     <string name="error_no_file_manager">सिस्टम फ़ाइल प्रबंधक नहीं मिल सका. कृपया सुनिश्चित करें कि फ़ाइल एक्सप्लोरर स्थापित और सक्षम है।</string>
     <string name="error_no_browser">वेब ब्राउज़र नहीं मिल सका. कृपया इस लिंक को खोलने के लिए एक ब्राउज़र इंस्टॉल करें।</string>
     <string name="error_no_homepage">इस रेडियो स्टेशन के लिए कोई मुखपृष्ठ उपलब्ध नहीं है</string>
-    <string name="tab_custom_stations">कस्टम</string>
+    <string name="label_custom">कस्टम</string>
     <string name="action_add_custom">कस्टम रेडियो स्टेशन जोड़ें</string>
     <string name="station_name">रेडियो स्टेशन का नाम</string>
     <string name="stream_url">स्ट्रीम यूआरएल</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">प्लेबैक शुरू होने पर सेटिंग्स लागू होंगी</string>
     <string name="eq_enable">इक्वलाइज़र सक्षम करें</string>
     <string name="eq_not_supported">इस डिवाइस पर इक्वलाइज़र समर्थित नहीं है</string>
-    <string name="eq_preset_custom">कस्टम</string>
     <string name="eq_station_override">इस स्टेशन के लिए कस्टम इक्वलाइज़र</string>
     <string name="eq_using_global">ग्लोबल इक्वलाइज़र का उपयोग</string>
     <string name="fcast_connect">कनेक्ट करें</string>

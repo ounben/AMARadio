@@ -85,7 +85,7 @@ fun StarredScreen(
             Tab(
                 selected = pagerState.currentPage == 1,
                 onClick = { coroutineScope.launch { pagerState.animateScrollToPage(1) } },
-                text = { Text(text = stringResource(R.string.tab_custom_stations)) }
+                text = { Text(text = stringResource(R.string.label_custom)) }
             )
         }
 

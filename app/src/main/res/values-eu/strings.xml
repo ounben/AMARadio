@@ -342,7 +342,7 @@
     <string name="error_no_file_manager">Ezin izan da sistemako fitxategi-kudeatzailerik aurkitu. Mesedez, ziurtatu fitxategi-esploratzailea instalatuta eta gaituta dagoela.</string>
     <string name="error_no_browser">Ezin izan da web arakatzailerik aurkitu. Mesedez, instalatu arakatzaile bat esteka hau irekitzeko.</string>
     <string name="error_no_homepage">Ez dago hasierako orririk irrati-etxe honetarako</string>
-    <string name="tab_custom_stations">Pertsonalizatua</string>
+    <string name="label_custom">Pertsonalizatua</string>
     <string name="action_add_custom">Gehitu irrati pertsonalizatua</string>
     <string name="station_name">Irrati-etxearen izena</string>
     <string name="stream_url">Igorpenaren URLa</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Ezarpenak erreprodukzioa hasten denean aplikatuko dira</string>
     <string name="eq_enable">Gaitu ekualizadorea</string>
     <string name="eq_not_supported">Gailu honetan ekualizadorea ez da onartzen</string>
-    <string name="eq_preset_custom">Pertsonalizatua</string>
     <string name="eq_station_override">Irrati honetarako ekualizadore pertsonalizatua</string>
     <string name="eq_using_global">Ekualizadore globala erabiltzen</string>
     <string name="fcast_connect">Konektatu</string>

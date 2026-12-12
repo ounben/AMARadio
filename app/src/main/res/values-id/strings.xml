@@ -342,7 +342,7 @@
     <string name="error_no_file_manager">Tidak dapat menemukan pengelola file sistem. Harap pastikan file explorer diinstal dan diaktifkan.</string>
     <string name="error_no_browser">Tidak dapat menemukan browser web. Silakan instal browser untuk membuka tautan ini.</string>
     <string name="error_no_homepage">Tidak ada beranda yang tersedia untuk stasiun radio ini</string>
-    <string name="tab_custom_stations">Kustom</string>
+    <string name="label_custom">Kustom</string>
     <string name="action_add_custom">Tambahkan stasiun radio kustom</string>
     <string name="station_name">Nama stasiun radio</string>
     <string name="stream_url">URL stream</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Pengaturan akan diterapkan saat pemutaran dimulai</string>
     <string name="eq_enable">Aktifkan equalizer</string>
     <string name="eq_not_supported">Equalizer tidak didukung di perangkat ini</string>
-    <string name="eq_preset_custom">Kustom</string>
     <string name="eq_station_override">Equalizer khusus untuk stasiun ini</string>
     <string name="eq_using_global">Menggunakan equalizer global</string>
     <string name="fcast_connect">Hubungkan</string>

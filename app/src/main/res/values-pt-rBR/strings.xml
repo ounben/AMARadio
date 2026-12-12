@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Não foi possível encontrar um gerenciador de arquivos do sistema. Certifique-se de que um explorador de arquivos esteja instalado e ativado.</string>
     <string name="error_no_browser">Não foi possível encontrar um navegador da web. Instale um navegador para abrir este link.</string>
     <string name="error_no_homepage">Nenhuma página inicial disponível para esta estação de rádio</string>
-    <string name="tab_custom_stations">Personalizadas</string>
+    <string name="label_custom">Personalizadas</string>
     <string name="action_add_custom">Adicionar estação de rádio personalizada</string>
     <string name="station_name">Nome da estação de rádio</string>
     <string name="stream_url">URL de transmissão</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">As configurações serão aplicadas quando a reprodução iniciar</string>
     <string name="eq_enable">Ativar equalizador</string>
     <string name="eq_not_supported">O equalizador não é compatível com este dispositivo</string>
-    <string name="eq_preset_custom">Personalizado</string>
     <string name="eq_station_override">Equalizador personalizado para esta estação</string>
     <string name="eq_using_global">Usando equalizador global</string>
     <string name="fcast_connect">Conectar</string>

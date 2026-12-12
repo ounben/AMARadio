@@ -346,7 +346,7 @@
     <string name="error_no_file_manager">ସିଷ୍ଟମ୍ ଫାଇଲ୍ ମ୍ୟାନେଜର୍ ମିଳିଲା ନାହିଁ। ଦୟାକରି ଫାଇଲ୍ ଏକ୍ସପ୍ଲୋରର୍ ସଂସ୍ଥାପିତ ଏବଂ ସକ୍ଷମ ଅଛି ବୋଲି ନିଶ୍ଚିତ କରନ୍ତୁ।</string>
     <string name="error_no_browser">ୱେବ୍ ବ୍ରାଉଜର୍ ମିଳିଲା ନାହିଁ। ଏହି ଲିଙ୍କ୍ ଖୋଲିବା ପାଇଁ ବ୍ରାଉଜର୍ ସଂସ୍ଥାପନ କରନ୍ତୁ।</string>
     <string name="error_no_homepage">ଏହି ରେଡିଓ ଷ୍ଟେସନ୍ ପାଇଁ କୌଣସି ମୁଖ୍ୟପୃଷ୍ଠା ଉପଲବ୍ଧ ନାହିଁ</string>
-    <string name="tab_custom_stations">ନିଜସ୍ୱ</string>
+    <string name="label_custom">ନିଜସ୍ୱ</string>
     <string name="action_add_custom">ନିଜସ୍ୱ ରେଡିଓ ଷ୍ଟେସନ୍ ଯୋଡ଼ନ୍ତୁ</string>
     <string name="station_name">ରେଡିଓ ଷ୍ଟେସନ୍ ନାମ</string>
     <string name="stream_url">ଷ୍ଟ୍ରିମ୍ URL</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">ପ୍ଲେବ୍ୟାକ୍ ଆରମ୍ଭ ହେଲେ ସେଟିଂସ୍ ଲାଗୁ ହେବ</string>
     <string name="eq_enable">ଇକ୍ୱାଲାଇଜର୍ ସକ୍ଷମ କରନ୍ତୁ</string>
     <string name="eq_not_supported">ଏହି ଡିଭାଇସରେ ଇକ୍ୱାଲାଇଜର୍ ସମର୍ଥିତ ନୁହେଁ</string>
-    <string name="eq_preset_custom">କଷ୍ଟମ୍</string>
     <string name="eq_station_override">ଏହି ଷ୍ଟେସନ୍ ପାଇଁ କଷ୍ଟମ୍ ଇକ୍ୱାଲାଇଜର୍</string>
     <string name="eq_using_global">ଗ୍ଲୋବାଲ୍ ଇକ୍ୱାଲାଇଜର୍ ବ୍ୟବହାର ହେଉଛି</string>
     <string name="fcast_connect">ସଂଯୋଗ କରନ୍ତୁ</string>

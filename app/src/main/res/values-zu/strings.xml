@@ -345,7 +345,7 @@
     <string name="error_no_file_manager">Ayikwazanga ukuthola isiphathi sefayela lesistimu. Sicela uqinisekise ukuthi isihloli sefayela sifakiwe futhi sinikwe amandla.</string>
     <string name="error_no_browser">Ayikwazanga ukuthola isiphequluli sewebhu. Sicela ufake isiphequluli ukuze uvule lesi sixhumanisi.</string>
     <string name="error_no_homepage">Alikho ikhasi eliyisiqalo elitholakalayo lalesi siteshi zomsakazo</string>
-    <string name="tab_custom_stations">Ezenziwe Ngokwezifiso</string>
+    <string name="label_custom">Ezenziwe Ngokwezifiso</string>
     <string name="action_add_custom">Engeza Isiteshi Zomsakazo Esingokwezifiso</string>
     <string name="station_name">Igama Lesiteshi Zomsakazo</string>
     <string name="stream_url">I-URL yokusakaza</string>
@@ -477,7 +477,6 @@
     <string name="eq_active_on_playback">Izilungiselelo zizosebenza uma ukudlala kuqala</string>
     <string name="eq_enable">Vula isilinganisi (Equalizer)</string>
     <string name="eq_not_supported">I-Equalizer ayisekelwe kule divayisi</string>
-    <string name="eq_preset_custom">Ngokwezifiso</string>
     <string name="eq_station_override">I-Equalizer ekhethekile yalesi siteshi</string>
     <string name="eq_using_global">Kusetshenziswa i-Equalizer jikelele</string>
     <string name="fcast_connect">Xhuma</string>

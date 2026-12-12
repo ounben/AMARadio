@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Det gick inte att hitta en systemfilhanterare. Se till att en filutforskare är installerad och aktiverad.</string>
     <string name="error_no_browser">Det gick inte att hitta en webbläsare. Installera en webbläsare för att öppna denna länk.</string>
     <string name="error_no_homepage">Ingen hemsida tillgänglig för denna radiostation</string>
-    <string name="tab_custom_stations">Eganpassade</string>
+    <string name="label_custom">Eganpassade</string>
     <string name="action_add_custom">Lägg till eganpassad radiostation</string>
     <string name="station_name">Radiostationens namn</string>
     <string name="stream_url">Strömnings-URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Inställningarna tillämpas när uppspelningen startar</string>
     <string name="eq_enable">Aktivera equalizer</string>
     <string name="eq_not_supported">Equalizer stöds inte på den här enheten</string>
-    <string name="eq_preset_custom">Anpassad</string>
     <string name="eq_station_override">Anpassad equalizer för denna station</string>
     <string name="eq_using_global">Global equalizer används</string>
     <string name="fcast_connect">Anslut</string>

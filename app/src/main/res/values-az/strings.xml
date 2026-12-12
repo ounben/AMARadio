@@ -340,7 +340,7 @@
     <string name="error_no_file_manager">Sistem fayl menecerini tapmaq mümkün olmadı. Lütfən, fayl tədqiqatçısının quraşdırıldığına və işə salındığına əmin olun.</string>
     <string name="error_no_browser">Veb brauzeri tapmaq mümkün olmadı. Bu linki açmaq üçün brauzer quraşdırın.</string>
     <string name="error_no_homepage">Bu stansiya üçün əsas səhifə yoxdur</string>
-    <string name="tab_custom_stations">Xüsusi</string>
+    <string name="label_custom">Xüsusi</string>
     <string name="action_add_custom">Fərdi radio stansiyası əlavə edin</string>
     <string name="station_name">Radio stansiyasının adı</string>
     <string name="stream_url">Yayım URL</string>
@@ -477,7 +477,6 @@
     <string name="eq_active_on_playback">Parametrlər oxutma başladıqda tətbiq olunacaq</string>
     <string name="eq_enable">Ekvalayzeri aktivləşdir</string>
     <string name="eq_not_supported">Ekvalayzer bu cihazda dəstəklənmir</string>
-    <string name="eq_preset_custom">Fərdi</string>
     <string name="eq_station_override">Bu stansiya üçün fərdi ekvalayzer</string>
     <string name="eq_using_global">Qlobal ekvalayzer istifadə olunur</string>
     <string name="fcast_connect">Qoşul</string>

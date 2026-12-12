@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">የስርዓት ፋይል አቀናባሪ ማግኘት አልተቻለም። እባክዎ የፋይል አሳሽ መጫኑን እና መንቃቱን ያረጋግጡ።</string>
     <string name="error_no_browser">የድር አሳሽ ማግኘት አልተቻለም። እባክዎ ይህን ሊንክ ለመክፈት አሳሽ ይጫኑ።</string>
     <string name="error_no_homepage">ለዚህ ጣቢያ ምንም መነሻ ገጽ የለም።</string>
-    <string name="tab_custom_stations">ብጁ</string>
+    <string name="label_custom">ብጁ</string>
     <string name="action_add_custom">ብጁ የሬዲዮ ጣቢያ ያክሉ</string>
     <string name="station_name">የሬዲዮ ጣቢያ ስም</string>
     <string name="stream_url">የዥረት URL</string>
@@ -477,7 +477,6 @@
     <string name="eq_active_on_playback">መልሶ ማጫወት ሲጀምር ቅንብሮች ይተገበራሉ</string>
     <string name="eq_enable">ኢኳላይዘር አንቃ</string>
     <string name="eq_not_supported">ኢኳላይዘር በዚህ መሳሪያ ላይ አይደገፍም</string>
-    <string name="eq_preset_custom">ብጁ</string>
     <string name="eq_station_override">ለዚህ ጣቢያ ብጁ ኢኳላይዘር</string>
     <string name="eq_using_global">ዓለም አቀፍ ኢኳላይዘር በመጠቀም ላይ</string>
     <string name="fcast_connect">አገናኝ</string>

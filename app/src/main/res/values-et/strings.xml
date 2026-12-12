@@ -353,7 +353,7 @@
     <string name="error_no_file_manager">Süsteemi failihaldurit ei leitud. Veenduge, et failiuurija oleks installitud ja lubatud.</string>
     <string name="error_no_browser">Veebibrauserit ei leitud. Selle lingi avamiseks installige brauser.</string>
     <string name="error_no_homepage">Selle jaama jaoks pole kodulehte saadaval</string>
-    <string name="tab_custom_stations">Kohandatud</string>
+    <string name="label_custom">Kohandatud</string>
     <string name="action_add_custom">Lisa kohandatud raadiojaam</string>
     <string name="station_name">Raadiojaama nimi</string>
     <string name="stream_url">Voo URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Seaded rakenduvad taasesituse alustamisel</string>
     <string name="eq_enable">Luba ekvalaiser</string>
     <string name="eq_not_supported">See seade ei toeta ekvalaiserit</string>
-    <string name="eq_preset_custom">Kohandatud</string>
     <string name="eq_station_override">Selle jaama kohandatud ekvalaiser</string>
     <string name="eq_using_global">Kasutusel on globaalne ekvalaiser</string>
     <string name="fcast_connect">Ühenda</string>

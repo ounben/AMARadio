@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Không thể tìm thấy trình quản lý tập tin hệ thống. Hãy đảm bảo rằng trình khám phá tệp đã được cài đặt và kích hoạt.</string>
     <string name="error_no_browser">Không thể tìm thấy trình duyệt web. Vui lòng cài đặt trình duyệt để mở liên kết này.</string>
     <string name="error_no_homepage">Không có trang chủ nào cho đài radio này</string>
-    <string name="tab_custom_stations">Tùy chỉnh</string>
+    <string name="label_custom">Tùy chỉnh</string>
     <string name="action_add_custom">Thêm đài radio tùy chỉnh</string>
     <string name="station_name">Tên đài radio</string>
     <string name="stream_url">URL luồng</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Cài đặt sẽ áp dụng khi bắt đầu phát</string>
     <string name="eq_enable">Bật bộ chỉnh âm</string>
     <string name="eq_not_supported">Thiết bị này không hỗ trợ bộ chỉnh âm</string>
-    <string name="eq_preset_custom">Tùy chỉnh</string>
     <string name="eq_station_override">Bộ chỉnh âm tùy chỉnh cho đài này</string>
     <string name="eq_using_global">Đang dùng bộ chỉnh âm chung</string>
     <string name="fcast_connect">Kết nối</string>

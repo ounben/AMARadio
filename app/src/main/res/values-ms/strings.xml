@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Tidak dapat mencari pengurus fail sistem. Sila pastikan penjelajah fail dipasang dan didayakan.</string>
     <string name="error_no_browser">Tidak dapat mencari pelayar web. Sila pasang pelayar untuk membuka pautan ini.</string>
     <string name="error_no_homepage">Tiada halaman utama tersedia untuk stesen radio ini</string>
-    <string name="tab_custom_stations">Tersuai</string>
+    <string name="label_custom">Tersuai</string>
     <string name="action_add_custom">Tambah stesen radio tersuai</string>
     <string name="station_name">Nama stesen radio</string>
     <string name="stream_url">URL strim</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Tetapan akan digunakan apabila main balik bermula</string>
     <string name="eq_enable">Aktifkan penyama</string>
     <string name="eq_not_supported">Penyama tidak disokong pada peranti ini</string>
-    <string name="eq_preset_custom">Tersuai</string>
     <string name="eq_station_override">Penyama tersuai untuk stesen ini</string>
     <string name="eq_using_global">Menggunakan penyama global</string>
     <string name="fcast_connect">Sambung</string>

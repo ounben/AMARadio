@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Не може да се најде системски управувач со датотеки. Проверете дали е инсталиран и овозможен истражувач на датотеки.</string>
     <string name="error_no_browser">Не можев да најдам веб-прелистувач. Инсталирајте прелистувач за да ја отворите оваа врска.</string>
     <string name="error_no_homepage">Нема достапна почетна страница за оваа радио станица</string>
-    <string name="tab_custom_stations">Прилагодени</string>
+    <string name="label_custom">Прилагодени</string>
     <string name="action_add_custom">Додај прилагодена радио станица</string>
     <string name="station_name">Име на радио станицата</string>
     <string name="stream_url">URL-адреса за пренос</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Поставките ќе се применат кога ќе започне репродукцијата</string>
     <string name="eq_enable">Овозможи еквилајзер</string>
     <string name="eq_not_supported">Еквилајзерот не е поддржан на овој уред</string>
-    <string name="eq_preset_custom">Прилагодено</string>
     <string name="eq_station_override">Прилагоден еквилајзер за оваа станица</string>
     <string name="eq_using_global">Се користи глобален еквилајзер</string>
     <string name="fcast_connect">Поврзи</string>

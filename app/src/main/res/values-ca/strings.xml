@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">No s\'ha pogut trobar un gestor de fitxers del sistema. Assegureu-vos que hi hagi instal·lat i activat un explorador de fitxers.</string>
     <string name="error_no_browser">No s\'ha pogut trobar un navegador web. Instal·leu un navegador per obrir aquest enllaç.</string>
     <string name="error_no_homepage">No hi ha cap pàgina d\'inici disponible per a aquesta estació</string>
-    <string name="tab_custom_stations">Personalitzat</string>
+    <string name="label_custom">Personalitzat</string>
     <string name="action_add_custom">Afegeix una emissora de ràdio personalitzada</string>
     <string name="station_name">Nom de l\'emissora de ràdio</string>
     <string name="stream_url">URL del flux</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">La configuració s\'aplicarà quan comenci la reproducció</string>
     <string name="eq_enable">Activa l\'equalitzador</string>
     <string name="eq_not_supported">L\'equalitzador no és compatible amb aquest dispositiu</string>
-    <string name="eq_preset_custom">Personalitzat</string>
     <string name="eq_station_override">Equalitzador personalitzat per a aquesta emissora</string>
     <string name="eq_using_global">S\'està utilitzant l\'equalitzador global</string>
     <string name="fcast_connect">Connecta</string>

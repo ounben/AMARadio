@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Не може да се намери системен файлов мениджър. Моля, уверете се, че File Explorer е инсталиран и активиран.</string>
     <string name="error_no_browser">Не можах да намеря уеб браузър. Моля, инсталирайте браузър, за да отворите тази връзка.</string>
     <string name="error_no_homepage">Няма налична начална страница за тази станция</string>
-    <string name="tab_custom_stations">Персонализирани</string>
+    <string name="label_custom">Персонализирани</string>
     <string name="action_add_custom">Добавете персонализирана радиостанция</string>
     <string name="station_name">Име на радиостанцията</string>
     <string name="stream_url">URL адрес на потока</string>
@@ -477,7 +477,6 @@
     <string name="eq_active_on_playback">Настройките ще се приложат при стартиране на възпроизвеждането</string>
     <string name="eq_enable">Активиране на еквалайзера</string>
     <string name="eq_not_supported">Еквалайзерът не се поддържа на това устройство</string>
-    <string name="eq_preset_custom">Персонализиран</string>
     <string name="eq_station_override">Персонализиран еквалайзер за тази станция</string>
     <string name="eq_using_global">Използване на глобалния еквалайзер</string>
     <string name="fcast_connect">Свързване</string>

@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Nevarēja atrast sistēmas failu pārvaldnieku. Lūdzu, pārliecinieties, vai ir instalēts un iespējots failu pārlūks.</string>
     <string name="error_no_browser">Nevarēja atrast tīmekļa pārlūkprogrammu. Lūdzu, instalējiet pārlūkprogrammu, lai atvērtu šo saiti.</string>
     <string name="error_no_homepage">Šai radio stacijai nav pieejama mājaslapa</string>
-    <string name="tab_custom_stations">Pielāgotās</string>
+    <string name="label_custom">Pielāgotās</string>
     <string name="action_add_custom">Pievienojiet pielāgotu radio staciju</string>
     <string name="station_name">Radio stacijas nosaukums</string>
     <string name="stream_url">Straumes URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Iestatījumi stāsies spēkā, sākoties atskaņošanai</string>
     <string name="eq_enable">Ieslēgt ekvalaizeru</string>
     <string name="eq_not_supported">Ekvalaizers šajā ierīcē netiek atbalstīts</string>
-    <string name="eq_preset_custom">Pielāgots</string>
     <string name="eq_station_override">Pielāgots ekvalaizers šai stacijai</string>
     <string name="eq_using_global">Tiek izmantots globālais ekvalaizers</string>
     <string name="fcast_connect">Savienot</string>

@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">找不到系统文件管理器。请确保已安装并启用文件浏览器。</string>
     <string name="error_no_browser">找不到网络浏览器。请安装浏览器来打开此链接。</string>
     <string name="error_no_homepage">该电台没有可用的主页</string>
-    <string name="tab_custom_stations">自定义</string>
+    <string name="label_custom">自定义</string>
     <string name="action_add_custom">添加自定义电台</string>
     <string name="station_name">电台名称</string>
     <string name="stream_url">流媒体 URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">设置将在开始播放时生效</string>
     <string name="eq_enable">启用均衡器</string>
     <string name="eq_not_supported">此设备不支持均衡器</string>
-    <string name="eq_preset_custom">自定义</string>
     <string name="eq_station_override">为此电台自定义均衡器</string>
     <string name="eq_using_global">正在使用全局均衡器</string>
     <string name="fcast_connect">连接</string>

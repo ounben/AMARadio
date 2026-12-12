@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">ვერ ვიპოვე სისტემის ფაილების მენეჯერი. გთხოვთ, დარწმუნდეთ, რომ ფაილების მკვლევარი დაინსტალირებული და ჩართულია.</string>
     <string name="error_no_browser">ვებ ბრაუზერი ვერ ვიპოვე. გთხოვთ დააინსტალიროთ ბრაუზერი ამ ბმულის გასახსნელად.</string>
     <string name="error_no_homepage">ამ რადიოსადგურისთვის მთავარი გვერდი არ არის ხელმისაწვდომი</string>
-    <string name="tab_custom_stations">საკუთარი</string>
+    <string name="label_custom">საკუთარი</string>
     <string name="action_add_custom">დაამატეთ საკუთარი რადიოსადგური</string>
     <string name="station_name">რადიოსადგურის სახელი</string>
     <string name="stream_url">ნაკადის URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">პარამეტრები დაკვრის დაწყებისას ამოქმედდება</string>
     <string name="eq_enable">ექვალაიზერის ჩართვა</string>
     <string name="eq_not_supported">ექვალაიზერი ამ მოწყობილობაზე მხარდაჭერილი არ არის</string>
-    <string name="eq_preset_custom">მორგებული</string>
     <string name="eq_station_override">მორგებული ექვალაიზერი ამ სადგურისთვის</string>
     <string name="eq_using_global">გლობალური ექვალაიზერი აქტიურია</string>
     <string name="fcast_connect">დაკავშირება</string>

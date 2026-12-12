@@ -2267,7 +2267,7 @@ internal fun ScheduleStationPickerDialog(
     val currentLabel = stringResource(R.string.accessibility_playing)
     val favoritesLabel = stringResource(R.string.nav_item_starred)
     val recentLabel = stringResource(R.string.nav_item_history)
-    val customLabel = stringResource(R.string.tab_custom_stations)
+    val customLabel = stringResource(R.string.label_custom)
 
     val sources = remember(
         currentStation,

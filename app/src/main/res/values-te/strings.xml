@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">సిస్టమ్ ఫైల్ మేనేజర్‌ని కనుగొనడం సాధ్యపడలేదు. దయచేసి ఫైల్ ఎక్స్‌ప్లోరర్ ఇన్‌స్టాల్ చేయబడిందని మరియు ప్రారంభించబడిందని నిర్ధారించుకోండి.</string>
     <string name="error_no_browser">వెబ్ బ్రౌజర్‌ని కనుగొనడం సాధ్యపడలేదు. దయచేసి ఈ లింక్‌ను తెరవడానికి బ్రౌజర్‌ను ఇన్‌స్టాల్ చేయండి.</string>
     <string name="error_no_homepage">ఈ రేడియో స్టేషన్ కోసం హోమ్‌పేజీ అందుబాటులో లేదు</string>
-    <string name="tab_custom_stations">కస్టమ్</string>
+    <string name="label_custom">కస్టమ్</string>
     <string name="action_add_custom">కస్టమ్ రేడియో స్టేషన్‌ని జోడించండి</string>
     <string name="station_name">రేడియో స్టేషన్ పేరు</string>
     <string name="stream_url">స్ట్రీమ్ URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">ప్లేబ్యాక్ ప్రారంభమైనప్పుడు సెట్టింగ్‌లు వర్తిస్తాయి</string>
     <string name="eq_enable">ఈక్వలైజర్‌ని ఆన్ చేయి</string>
     <string name="eq_not_supported">ఈ పరికరంలో ఈక్వలైజర్‌కు మద్దతు లేదు</string>
-    <string name="eq_preset_custom">కస్టమ్</string>
     <string name="eq_station_override">ఈ స్టేషన్ కోసం కస్టమ్ ఈక్వలైజర్</string>
     <string name="eq_using_global">గ్లోబల్ ఈక్వలైజర్ ఉపయోగించబడుతోంది</string>
     <string name="fcast_connect">కనెక్ట్ చేయి</string>

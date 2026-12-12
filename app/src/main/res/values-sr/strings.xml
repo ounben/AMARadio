@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Није могуће пронаћи системски менаџер датотека. Уверите се да је истраживач датотека инсталиран и омогућен.</string>
     <string name="error_no_browser">Није могуће пронаћи веб прегледач. Инсталирајте претраживач да бисте отворили ову везу.</string>
     <string name="error_no_homepage">Нема доступне почетне странице за ову радио станицу</string>
-    <string name="tab_custom_stations">Прилагођене</string>
+    <string name="label_custom">Прилагођене</string>
     <string name="action_add_custom">Додајте прилагођену радио станицу</string>
     <string name="station_name">Назив радио станице</string>
     <string name="stream_url">URL стрима</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Подешавања ће се применити када репродукција почне</string>
     <string name="eq_enable">Омогући еквилајзер</string>
     <string name="eq_not_supported">Еквилајзер није подржан на овом уређају</string>
-    <string name="eq_preset_custom">Прилагођено</string>
     <string name="eq_station_override">Прилагођени еквилајзер за ову станицу</string>
     <string name="eq_using_global">Користи се глобални еквилајзер</string>
     <string name="fcast_connect">Повежи</string>

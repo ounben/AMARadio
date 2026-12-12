@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">පද්ධති ගොනු කළමනාකරු සොයා ගැනීමට නොහැකි විය. කරුණාකර ගොනු ගවේෂකයක් ස්ථාපනය කර සබල කර ඇති බව සහතික කර ගන්න.</string>
     <string name="error_no_browser">වෙබ් බ්‍රවුසරයක් සොයා ගැනීමට නොහැකි විය. මෙම සබැඳිය විවෘත කිරීමට කරුණාකර බ්‍රවුසරයක් ස්ථාපනය කරන්න.</string>
     <string name="error_no_homepage">මෙම ගුවන් විදුලි නාලිකාව සඳහා මුල් පිටුවක් නොමැත</string>
-    <string name="tab_custom_stations">අභිරුචි</string>
+    <string name="label_custom">අභිරුචි</string>
     <string name="action_add_custom">අභිරුචි ගුවන් විදුලි නාලිකාවක් එක් කරන්න</string>
     <string name="station_name">ගුවන් විදුලි නාලිකාවේ නම</string>
     <string name="stream_url">ප්‍රවාහ URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">ධාවනය ආරම්භ වූ විට සැකසීම් ක්‍රියාත්මක වේ</string>
     <string name="eq_enable">Equalizer සබල කරන්න</string>
     <string name="eq_not_supported">මෙම උපාංගයේ Equalizer සහාය නොදක්වයි</string>
-    <string name="eq_preset_custom">අභිරුචි</string>
     <string name="eq_station_override">මෙම නාලිකාව සඳහා අභිරුචි Equalizer</string>
     <string name="eq_using_global">ගෝලීය Equalizer භාවිතා වේ</string>
     <string name="fcast_connect">සම්බන්ධ කරන්න</string>

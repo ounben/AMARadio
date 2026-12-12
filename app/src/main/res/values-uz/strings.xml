@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Tizim fayl boshqaruvchisi topilmadi. Iltimos, fayl tadqiqotchisi oʻrnatilgan va yoqilganligiga ishonch hosil qiling.</string>
     <string name="error_no_browser">Veb-brauzer topilmadi. Iltimos, ushbu havolani ochish uchun brauzerni oʻrnating.</string>
     <string name="error_no_homepage">Bu radio stansiya uchun bosh sahifa mavjud emas</string>
-    <string name="tab_custom_stations">Oʻzingizniki</string>
+    <string name="label_custom">Oʻzingizniki</string>
     <string name="action_add_custom">Shaxsiy radio stansiya qoʻshish</string>
     <string name="station_name">Radio stansiya nomi</string>
     <string name="stream_url">Strim URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Ijro boshlanganda sozlamalar qo‘llaniladi</string>
     <string name="eq_enable">Ekvalayzerni yoqish</string>
     <string name="eq_not_supported">Bu qurilmada ekvalayzer qo‘llab-quvvatlanmaydi</string>
-    <string name="eq_preset_custom">Maxsus</string>
     <string name="eq_station_override">Ushbu stansiya uchun maxsus ekvalayzer</string>
     <string name="eq_using_global">Global ekvalayzer faol</string>
     <string name="fcast_connect">Ulanish</string>

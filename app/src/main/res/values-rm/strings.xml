@@ -354,7 +354,7 @@
     <string name="error_no_file_manager">Nagin administratur da datotecas chattà sin il sistem. Controllescha p.s.v. sch\'in exploratur da datotecas è installà ed activà.</string>
     <string name="error_no_browser">Nagin navigatur web chattà. Installescha p.s.v. in navigatur per avrir questa colliaziun.</string>
     <string name="error_no_homepage">Nagina pagina principala disponibla per questa staziun</string>
-    <string name="tab_custom_stations">Persunalisadas</string>
+    <string name="label_custom">Persunalisadas</string>
     <string name="action_add_custom">Agiuntar ina staziun persunalisada</string>
     <string name="station_name">Num da la staziun</string>
     <string name="stream_url">URL dal stream</string>
@@ -475,7 +475,6 @@
     <string name="eq_active_on_playback">Ils parameters vegnan applitgads cura che la reproducziun cumenza</string>
     <string name="eq_enable">Activar l\'equalizer</string>
     <string name="eq_not_supported">L\'equalizer na vegn betg sustegnì sin quest apparat</string>
-    <string name="eq_preset_custom">Persunalisà</string>
     <string name="eq_station_override">Equalizer persunalisà per quest emettur</string>
     <string name="eq_using_global">Equalizer global activ</string>
     <string name="fcast_connect">Colliar</string>

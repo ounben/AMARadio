@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">システム ファイル マネージャーが見つかりませんでした。ファイル エクスプローラーがインストールされ、有効になっていることを確認してください。</string>
     <string name="error_no_browser">Web ブラウザが見つかりませんでした。このリンクを開くにはブラウザをインストールしてください。</string>
     <string name="error_no_homepage">このラジオ局にはホームページがありません</string>
-    <string name="tab_custom_stations">カスタム</string>
+    <string name="label_custom">カスタム</string>
     <string name="action_add_custom">カスタムラジオ局の追加</string>
     <string name="station_name">ラジオ局名</string>
     <string name="stream_url">ストリームURL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">設定は再生開始時に適用されます</string>
     <string name="eq_enable">イコライザーを有効にする</string>
     <string name="eq_not_supported">このデバイスではイコライザーに対応していません</string>
-    <string name="eq_preset_custom">カスタム</string>
     <string name="eq_station_override">この放送局専用のイコライザー</string>
     <string name="eq_using_global">グローバルイコライザーを使用中</string>
     <string name="fcast_connect">接続</string>

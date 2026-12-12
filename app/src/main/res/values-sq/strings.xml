@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Nuk mund të gjente një menaxher skedari të sistemit. Sigurohuni që një eksplorues skedari të jetë i instaluar dhe aktivizuar.</string>
     <string name="error_no_browser">Nuk mund të gjente një shfletues uebi. Ju lutemi instaloni një shfletues për të hapur këtë lidhje.</string>
     <string name="error_no_homepage">Nuk ka faqe kryesore të disponueshme për këtë stacion radiofonik</string>
-    <string name="tab_custom_stations">Të personalizuara</string>
+    <string name="label_custom">Të personalizuara</string>
     <string name="action_add_custom">Shto stacion radiofonik të personalizuar</string>
     <string name="station_name">Emri i stacionit radiofonik</string>
     <string name="stream_url">URL-ja e transmetimit</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Cilësimet do të zbatohen kur të fillojë luajtja</string>
     <string name="eq_enable">Aktivizo ekualizatorin</string>
     <string name="eq_not_supported">Ekualizatori nuk mbështetet në këtë pajisje</string>
-    <string name="eq_preset_custom">I personalizuar</string>
     <string name="eq_station_override">Ekualizator i personalizuar për këtë stacion</string>
     <string name="eq_using_global">Po përdoret ekualizatori global</string>
     <string name="fcast_connect">Lidhu</string>

@@ -346,7 +346,7 @@
     <string name="error_no_file_manager">Жүйөлүк файл менеджери табылбады. Файл издегич орнотулганын текшериңиз.</string>
     <string name="error_no_browser">Веб-браузер табылбады. Шилтемени ачуу үчүн браузер орнотуңуз.</string>
     <string name="error_no_homepage">Бул радиостанциянын башкы бети жок</string>
-    <string name="tab_custom_stations">Колдонуучу</string>
+    <string name="label_custom">Колдонуучу</string>
     <string name="action_add_custom">Колдонуучу радиостанциясын кошуу</string>
     <string name="station_name">Радиостанция аты</string>
     <string name="stream_url">Ағым URL</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">Орнотуулар ойнотуу башталганда колдонулат</string>
     <string name="eq_enable">Эквалайзерди иштетүү</string>
     <string name="eq_not_supported">Эквалайзер бул түзмөктө колдоого алынбайт</string>
-    <string name="eq_preset_custom">Ыңгайлаштырылган</string>
     <string name="eq_station_override">Бул станция үчүн ыңгайлаштырылган эквалайзер</string>
     <string name="eq_using_global">Глобалдык эквалайзер колдонулууда</string>
     <string name="fcast_connect">Туташуу</string>

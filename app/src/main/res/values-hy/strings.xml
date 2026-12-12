@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Չհաջողվեց գտնել համակարգի ֆայլերի կառավարիչ: Խնդրում ենք համոզվել, որ ֆայլերի ուսումնասիրիչը տեղադրված է և միացված է:</string>
     <string name="error_no_browser">Չհաջողվեց գտնել վեբ բրաուզեր: Խնդրում ենք տեղադրել զննարկիչ՝ այս հղումը բացելու համար:</string>
     <string name="error_no_homepage">Այս ռադիոկայանի համար հիմնական էջ չկա</string>
-    <string name="tab_custom_stations">Անհատական</string>
+    <string name="label_custom">Անհատական</string>
     <string name="action_add_custom">Ավելացնել անհատական ռադիոկայան</string>
     <string name="station_name">Ռադիոկայանի անվանումը</string>
     <string name="stream_url">Հոսքի URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Կարգավորումները կկիրառվեն նվագարկումը սկսելիս</string>
     <string name="eq_enable">Միացնել էկվալայզերը</string>
     <string name="eq_not_supported">Այս սարքում էկվալայզերը չի աջակցվում</string>
-    <string name="eq_preset_custom">Հատուկ</string>
     <string name="eq_station_override">Հատուկ էկվալայզեր այս կայանի համար</string>
     <string name="eq_using_global">Գլոբալ էկվալայզերը ակտիվ է</string>
     <string name="fcast_connect">Միացնել</string>

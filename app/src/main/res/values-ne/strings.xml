@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">प्रणाली फाइल प्रबन्धक फेला पार्न सकेन। कृपया फाइल एक्सप्लोरर स्थापना र सक्षम भएको सुनिश्चित गर्नुहोस्।</string>
     <string name="error_no_browser">वेब ब्राउजर फेला पार्न सकेन। कृपया यो लिङ्क खोल्न ब्राउजर स्थापना गर्नुहोस्।</string>
     <string name="error_no_homepage">यस रेडियो स्टेशनको लागि कुनै गृहपृष्ठ उपलब्ध छैन</string>
-    <string name="tab_custom_stations">अनुकूलन</string>
+    <string name="label_custom">अनुकूलन</string>
     <string name="action_add_custom">अनुकूलन रेडियो स्टेशन थप्नुहोस्</string>
     <string name="station_name">रेडियो स्टेशनको नाम</string>
     <string name="stream_url">स्ट्रिम URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">प्लेब्याक सुरु हुँदा सेटिङहरू लागू हुनेछन्</string>
     <string name="eq_enable">इक्वेलाइजर सक्षम गर्नुहोस्</string>
     <string name="eq_not_supported">यो यन्त्रमा इक्वेलाइजर समर्थित छैन</string>
-    <string name="eq_preset_custom">कस्टम</string>
     <string name="eq_station_override">यस स्टेसनका लागि कस्टम इक्वेलाइजर</string>
     <string name="eq_using_global">ग्लोबल इक्वेलाइजर प्रयोग हुँदैछ</string>
     <string name="fcast_connect">जडान गर्नुहोस्</string>

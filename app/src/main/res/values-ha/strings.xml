@@ -346,7 +346,7 @@
     <string name="error_no_file_manager">Ba a samu manhajar sarrafa fayiloli na na\'ura ba. Tabbatar cewa an girka ma\'adana.</string>
     <string name="error_no_browser">Ba a samu mai binciken yanar gizo ba. Da fatan za ku girka mai bincike don buɗe wannan haɗin.</string>
     <string name="error_no_homepage">Babu shafin gida don wannan gidan rediyon</string>
-    <string name="tab_custom_stations">Na kanku</string>
+    <string name="label_custom">Na kanku</string>
     <string name="action_add_custom">Ƙara gidan rediyo na kanku</string>
     <string name="station_name">Sunan gidan rediyo</string>
     <string name="stream_url">Hanyar haɗin sauti</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">Za a yi amfani da saituna da zarar kunnawa ta fara</string>
     <string name="eq_enable">Kunna mai daidaita sauti (Equalizer)</string>
     <string name="eq_not_supported">Ba a tallafawa Equalizer akan wannan na\'urar</string>
-    <string name="eq_preset_custom">Na musamman</string>
     <string name="eq_station_override">Equalizer na musamman don wannan tasha</string>
     <string name="eq_using_global">Amfani da Equalizer na gama-gari</string>
     <string name="fcast_connect">Haɗa</string>

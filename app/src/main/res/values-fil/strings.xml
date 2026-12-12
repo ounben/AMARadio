@@ -342,7 +342,7 @@
     <string name="error_no_file_manager">Hindi makahanap ng system file manager. Pakitiyak na naka-install at naka-enable ang isang file explorer.</string>
     <string name="error_no_browser">Hindi makahanap ng web browser. Mangyaring mag-install ng browser upang buksan ang link na ito.</string>
     <string name="error_no_homepage">Walang available na homepage para sa istasyong ito</string>
-    <string name="tab_custom_stations">Custom</string>
+    <string name="label_custom">Custom</string>
     <string name="action_add_custom">Magdagdag ng Custom na Istasyon ng Radyo</string>
     <string name="station_name">Pangalan ng Istasyon ng Radyo</string>
     <string name="stream_url">Stream URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Ilalapat ang mga setting kapag nagsimula ang playback</string>
     <string name="eq_enable">I-enable ang equalizer</string>
     <string name="eq_not_supported">Hindi sinusuportahan ang equalizer sa device na ito</string>
-    <string name="eq_preset_custom">Custom</string>
     <string name="eq_station_override">Custom na equalizer para sa istasyong ito</string>
     <string name="eq_using_global">Gumagamit ng global equalizer</string>
     <string name="fcast_connect">Kumonekta</string>

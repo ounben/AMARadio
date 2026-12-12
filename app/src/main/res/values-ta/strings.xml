@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">கணினி கோப்பு மேலாளரைக் கண்டுபிடிக்க முடியவில்லை. கோப்பு எக்ஸ்ப்ளோரர் நிறுவப்பட்டு இயக்கப்பட்டிருப்பதை உறுதி செய்யவும்.</string>
     <string name="error_no_browser">இணைய உலாவியைக் கண்டுபிடிக்க முடியவில்லை. இந்த இணைப்பைத் திறக்க உலாவியை நிறுவவும்.</string>
     <string name="error_no_homepage">இந்த வானொலி நிலையத்திற்கான முகப்புப்பக்கம் இல்லை</string>
-    <string name="tab_custom_stations">தனிப்பயன்</string>
+    <string name="label_custom">தனிப்பயன்</string>
     <string name="action_add_custom">தனிப்பயன் வானொலி நிலையத்தைச் சேர்க்கவும்</string>
     <string name="station_name">வானொலி நிலையத்தின் பெயர்</string>
     <string name="stream_url">ஸ்ட்ரீம் URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">இயக்கம் தொடங்கும் போது அமைப்புகள் செயல்படும்</string>
     <string name="eq_enable">ஈக்வலைசரை இயக்கு</string>
     <string name="eq_not_supported">இந்தச் சாதனத்தில் ஈக்வலைசர் ஆதரிக்கப்படவில்லை</string>
-    <string name="eq_preset_custom">தனிப்பயன்</string>
     <string name="eq_station_override">இந்த நிலையத்திற்கான தனிப்பயன் ஈக்வலைசர்</string>
     <string name="eq_using_global">பொதுவான ஈக்வலைசர் பயன்பாட்டில் உள்ளது</string>
     <string name="fcast_connect">இணை</string>

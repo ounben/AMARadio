@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Nie można znaleźć systemowego menedżera plików. Upewnij się, że eksplorator plików jest zainstalowany i włączony.</string>
     <string name="error_no_browser">Nie można znaleźć przeglądarki internetowej. Aby otworzyć ten link, zainstaluj przeglądarkę.</string>
     <string name="error_no_homepage">Brak strony głównej tej stacji radiowej</string>
-    <string name="tab_custom_stations">Własne</string>
+    <string name="label_custom">Własne</string>
     <string name="action_add_custom">Dodaj własną stację radiową</string>
     <string name="station_name">Nazwa stacji radiowej</string>
     <string name="stream_url">Adres URL strumienia</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Ustawienia zostaną zastosowane po rozpoczęciu odtwarzania</string>
     <string name="eq_enable">Włącz korektor</string>
     <string name="eq_not_supported">Korektor nie jest obsługiwany na tym urządzeniu</string>
-    <string name="eq_preset_custom">Własny</string>
     <string name="eq_station_override">Własny korektor dla tej stacji</string>
     <string name="eq_using_global">Używany jest globalny korektor</string>
     <string name="fcast_connect">Połącz</string>

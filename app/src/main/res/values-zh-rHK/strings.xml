@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">找不到系統檔案管理器。請確保已安裝並啟用文件瀏覽器。</string>
     <string name="error_no_browser">找不到網頁瀏覽器。請安裝瀏覽器來開啟此連結。</string>
     <string name="error_no_homepage">該電台沒有可用的首頁</string>
-    <string name="tab_custom_stations">自訂</string>
+    <string name="label_custom">自訂</string>
     <string name="action_add_custom">新增自訂電台</string>
     <string name="station_name">電台名稱</string>
     <string name="stream_url">串流網址</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">設定將於開始播放時套用</string>
     <string name="eq_enable">啟用等化器</string>
     <string name="eq_not_supported">此裝置不支援等化器</string>
-    <string name="eq_preset_custom">自訂</string>
     <string name="eq_station_override">為此電台自訂等化器</string>
     <string name="eq_using_global">正在使用全域等化器</string>
     <string name="fcast_connect">連線</string>

@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Haikuweza kupata kidhibiti faili cha mfumo. Tafadhali hakikisha kuwa kichunguzi cha faili kimesakinishwa na kuwezeshwa.</string>
     <string name="error_no_browser">Haikuweza kupata kivinjari. Tafadhali sakinisha kivinjari ili kufungua kiungo hiki.</string>
     <string name="error_no_homepage">Hakuna ukurasa wa nyumbani unaopatikana kwa kituo hiki cha redio</string>
-    <string name="tab_custom_stations">Maalum</string>
+    <string name="label_custom">Maalum</string>
     <string name="action_add_custom">Ongeza kituo cha redio maalum</string>
     <string name="station_name">Jina la kituo cha redio</string>
     <string name="stream_url">URL ya mtiririko</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Mipangilio itatumika uchezaji utakapoanza</string>
     <string name="eq_enable">Washa kisawazisha sauti (Equalizer)</string>
     <string name="eq_not_supported">Kisawazisha sauti hakitumiki kwenye kifaa hiki</string>
-    <string name="eq_preset_custom">Maalum</string>
     <string name="eq_station_override">Kisawazisha sauti maalum cha kituo hiki</string>
     <string name="eq_using_global">Kisawazisha sauti cha jumla kinatumika</string>
     <string name="fcast_connect">Unganisha</string>

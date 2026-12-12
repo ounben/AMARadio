@@ -334,7 +334,7 @@
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
 
-    <string name="tab_custom_stations">Eigene</string>
+    <string name="label_custom">Eigene</string>
     <string name="action_add_custom">Eigenen Radiosender hinzufügen</string>
     <string name="station_name">Radiosendername</string>
     <string name="stream_url">Stream-URL</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">Einstellungen werden angewendet, sobald die Wiedergabe startet</string>
     <string name="eq_enable">Equalizer aktivieren</string>
     <string name="eq_not_supported">Equalizer wird auf diesem Gerät nicht unterstützt</string>
-    <string name="eq_preset_custom">Benutzerdefiniert</string>
     <string name="eq_station_override">Eigener Equalizer für diesen Sender</string>
     <string name="eq_using_global">Globaler Equalizer aktiv</string>
     <string name="fcast_connect">Verbinden</string>

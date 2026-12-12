@@ -342,7 +342,7 @@
     <string name="error_no_file_manager">Impossible de trouver un gestionnaire de fichiers système. Veuillez vous assurer qu\'un explorateur de fichiers est installé et activé.</string>
     <string name="error_no_browser">Impossible de trouver un navigateur Web. Veuillez installer un navigateur pour ouvrir ce lien.</string>
     <string name="error_no_homepage">Aucune page d\'accueil disponible pour cette station de radio</string>
-    <string name="tab_custom_stations">Personnalisées</string>
+    <string name="label_custom">Personnalisées</string>
     <string name="action_add_custom">Ajouter une station de radio personnalisée</string>
     <string name="station_name">Nom de la station de radio</string>
     <string name="stream_url">URL du flux</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Les paramètres s\'appliqueront au démarrage de la lecture</string>
     <string name="eq_enable">Activer l\'égaliseur</string>
     <string name="eq_not_supported">L\'égaliseur n\'est pas pris en charge sur cet appareil</string>
-    <string name="eq_preset_custom">Personnalisé</string>
     <string name="eq_station_override">Égaliseur personnalisé pour cette station</string>
     <string name="eq_using_global">Égaliseur global utilisé</string>
     <string name="fcast_connect">Connecter</string>

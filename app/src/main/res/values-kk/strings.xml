@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Жүйелік файл менеджері табылмады. Файл шолғышының орнатылғанын және қосылғанын тексеріңіз.</string>
     <string name="error_no_browser">Веб-шолғыш табылмады. Осы сілтемені ашу үшін браузерді орнатыңыз.</string>
     <string name="error_no_homepage">Бұл радиостанцияның басты беті жоқ</string>
-    <string name="tab_custom_stations">Пайдаланушы</string>
+    <string name="label_custom">Пайдаланушы</string>
     <string name="action_add_custom">Пайдаланушы радиостанциясын қосу</string>
     <string name="station_name">Радиостанция атауы</string>
     <string name="stream_url">Ағын URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Параметрлер ойнату басталғанда қолданылады</string>
     <string name="eq_enable">Эквалайзерді қосу</string>
     <string name="eq_not_supported">Эквалайзер бұл құрылғыда қолдау көрсетілмейді</string>
-    <string name="eq_preset_custom">Арнаулы</string>
     <string name="eq_station_override">Осы станцияға арналған арнаулы эквалайзер</string>
     <string name="eq_using_global">Жаһандық эквалайзер қолданылуда</string>
     <string name="fcast_connect">Қосылу</string>

@@ -342,7 +342,7 @@
     <string name="error_no_file_manager">Non se puido atopar un xestor de ficheiros do sistema. Asegúrate de ter instalado e activado un explorador de ficheiros.</string>
     <string name="error_no_browser">Non se puido atopar un navegador web. Instala un navegador para abrir esta ligazón.</string>
     <string name="error_no_homepage">Non hai páxina de inicio dispoñible para esta emisora de radio</string>
-    <string name="tab_custom_stations">Personalizadas</string>
+    <string name="label_custom">Personalizadas</string>
     <string name="action_add_custom">Engadir emisora de radio personalizada</string>
     <string name="station_name">Nome da emisora de radio</string>
     <string name="stream_url">URL do fluxo</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">A configuración aplicarase cando comece a reprodución</string>
     <string name="eq_enable">Activar ecualizador</string>
     <string name="eq_not_supported">O ecualizador non é compatible con este dispositivo</string>
-    <string name="eq_preset_custom">Personalizado</string>
     <string name="eq_station_override">Ecualizador personalizado para esta emisora</string>
     <string name="eq_using_global">Usando ecualizador global</string>
     <string name="fcast_connect">Conectar</string>

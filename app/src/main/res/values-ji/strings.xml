@@ -346,7 +346,7 @@
     <string name="error_no_file_manager">קיין סיסטעם פאַיל מענעדזשער ניט געפונען. ביטע זיכערט אַז אַ פאַיל עקספּלאָרער איז אינסטאַלירט.</string>
     <string name="error_no_browser">קיין וועב בראַוזער ניט געפונען. ביטע אינסטאַלירט אַ בראַוזער צו עפֿענען דעם לינק.</string>
     <string name="error_no_homepage">קיין היים בלאַט ניט פאַראַן פֿאַר דער ראַדיאָ סטאנציע</string>
-    <string name="tab_custom_stations">אייגענע</string>
+    <string name="label_custom">אייגענע</string>
     <string name="action_add_custom">צולייגן אייגענע ראַדיאָ סטאנציע</string>
     <string name="station_name">ראַדיאָ סטאנציע נאָמען</string>
     <string name="stream_url">סטרים URL</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">אײַנשטעלונגען וועלן אַרבעטן ווען דאָס שפּילן הייבט זיך אָן</string>
     <string name="eq_enable">אַקטיווירן עקוואַלייזער</string>
     <string name="eq_not_supported">עקוואַלייזער ווערט נישט געשטיצט אויף דעם מכשיר</string>
-    <string name="eq_preset_custom">פּערזענלעך</string>
     <string name="eq_station_override">פּערזענלעכער עקוואַלייזער פֿאַר דער סטאַנציע</string>
     <string name="eq_using_global">גלאָבאַלער עקוואַלייזער אין באַנוץ</string>
     <string name="fcast_connect">פֿאַרבינדן</string>

@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Nu s-a putut găsi un manager de fișiere de sistem. Asigurați-vă că este instalat și activat un explorator de fișiere.</string>
     <string name="error_no_browser">Nu s-a putut găsi un browser web. Vă rugăm să instalați un browser pentru a deschide acest link.</string>
     <string name="error_no_homepage">Nicio pagină de pornire disponibilă pentru acest post radio</string>
-    <string name="tab_custom_stations">Personalizate</string>
+    <string name="label_custom">Personalizate</string>
     <string name="action_add_custom">Adăugați post radio personalizat</string>
     <string name="station_name">Numele postului radio</string>
     <string name="stream_url">Adresa URL a fluxului</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Setările se vor aplica la începerea redării</string>
     <string name="eq_enable">Activează egalizatorul</string>
     <string name="eq_not_supported">Egalizatorul nu este acceptat pe acest dispozitiv</string>
-    <string name="eq_preset_custom">Personalizat</string>
     <string name="eq_station_override">Egalizator personalizat pentru acest post</string>
     <string name="eq_using_global">Egalizator global activ</string>
     <string name="fcast_connect">Conectare</string>

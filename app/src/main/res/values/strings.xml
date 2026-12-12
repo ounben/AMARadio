@@ -201,7 +201,6 @@
     <string name="eq_enable">Enable equalizer</string>
     <string name="eq_station_override">Custom equalizer for this station</string>
     <string name="eq_using_global">Using global equalizer</string>
-    <string name="eq_preset_custom">Custom</string>
     <string name="eq_active_on_playback">Settings will apply when playback starts</string>
     <string name="eq_not_supported">Equalizer is not supported on this device</string>
     <string name="settings_cover_art_lookup">Online album art lookup</string>
@@ -414,7 +413,6 @@
 
     <string name="context_menu_delete">@string/action_delete</string>
 
-    <string name="tab_custom_stations">Custom</string>
     <string name="action_add_custom">Add Custom Radio Station</string>
     <string name="station_name">Radio Station Name</string>
     <string name="stream_url">Stream URL</string>

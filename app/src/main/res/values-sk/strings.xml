@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Nepodarilo sa nájsť správcu systémových súborov. Uistite sa, že je nainštalovaný a povolený prieskumník súborov.</string>
     <string name="error_no_browser">Nepodarilo sa nájsť webový prehliadač. Ak chcete otvoriť tento odkaz, nainštalujte si prehliadač.</string>
     <string name="error_no_homepage">Pre túto rádiostanicu nie je k dispozícii žiadna domovská stránka</string>
-    <string name="tab_custom_stations">Vlastné</string>
+    <string name="label_custom">Vlastné</string>
     <string name="action_add_custom">Pridať vlastnú rádiostanicu</string>
     <string name="station_name">Názov rádiostanice</string>
     <string name="stream_url">URL streamu</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Nastavenia sa použijú po spustení prehrávania</string>
     <string name="eq_enable">Povoliť ekvalizér</string>
     <string name="eq_not_supported">Ekvalizér nie je na tomto zariadení podporovaný</string>
-    <string name="eq_preset_custom">Vlastné</string>
     <string name="eq_station_override">Vlastný ekvalizér pre túto stanicu</string>
     <string name="eq_using_global">Používa sa globálny ekvalizér</string>
     <string name="fcast_connect">Pripojiť</string>

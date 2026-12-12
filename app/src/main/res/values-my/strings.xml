@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">စနစ်ဖိုင်မန်နေဂျာကို ရှာမတွေ့ပါ။ ဖိုင်ရှာဖွေသူအား ထည့်သွင်းပြီး ဖွင့်ထားကြောင်း သေချာပါစေ။</string>
     <string name="error_no_browser">ဝဘ်ဘရောက်ဆာကို ရှာမတွေ့ပါ။ ဤလင့်ခ်ကိုဖွင့်ရန် ဘရောက်ဆာတစ်ခုကို ထည့်သွင်းပါ။</string>
     <string name="error_no_homepage">ဤရေဒီယိုလိုင်းအတွက် ပင်မစာမျက်နှာမရှိပါ။</string>
-    <string name="tab_custom_stations">စိတ်ကြိုက်</string>
+    <string name="label_custom">စိတ်ကြိုက်</string>
     <string name="action_add_custom">စိတ်ကြိုက် ရေဒီယိုလိုင်း ထည့်ရန်</string>
     <string name="station_name">ရေဒီယိုလိုင်းအမည်</string>
     <string name="stream_url">တိုက်ရိုက်လွှင့် URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">ဖွင့်လိုက်သည့်အခါ ဆက်တင်များ သက်ရောက်ပါမည်</string>
     <string name="eq_enable">Equalizer ဖွင့်ရန်</string>
     <string name="eq_not_supported">ဤစက်ပစ္စည်းတွင် Equalizer ကို မပံ့ပိုးပါ</string>
-    <string name="eq_preset_custom">စိတ်ကြိုက်</string>
     <string name="eq_station_override">ဤဌာနအတွက် စိတ်ကြိုက် Equalizer</string>
     <string name="eq_using_global">အထွေထွေ Equalizer ကို အသုံးပြုနေသည်</string>
     <string name="fcast_connect">ချိတ်ဆက်ရန်</string>

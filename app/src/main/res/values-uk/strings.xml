@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Не вдалося знайти системний файловий менеджер. Переконайтеся, що файловий провідник встановлено та ввімкнено.</string>
     <string name="error_no_browser">Не вдалося знайти веб-браузер. Щоб відкрити це посилання, установіть браузер.</string>
     <string name="error_no_homepage">Для цієї радіостанції немає домашньої сторінки</string>
-    <string name="tab_custom_stations">Свої</string>
+    <string name="label_custom">Свої</string>
     <string name="action_add_custom">Додати свою радіостанцію</string>
     <string name="station_name">Назва радіостанції</string>
     <string name="stream_url">URL потоку</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Налаштування застосуються після початку відтворення</string>
     <string name="eq_enable">Увімкнути еквалайзер</string>
     <string name="eq_not_supported">Еквалайзер не підтримується на цьому пристрої</string>
-    <string name="eq_preset_custom">Власний</string>
     <string name="eq_station_override">Власний еквалайзер для цієї станції</string>
     <string name="eq_using_global">Використовується глобальний еквалайзер</string>
     <string name="fcast_connect">Підключити</string>

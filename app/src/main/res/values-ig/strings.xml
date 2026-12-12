@@ -346,7 +346,7 @@
     <string name="error_no_file_manager">A pụghị ihụ ngwa njikwa faịlụ. Biko hụ na atinyere explorer faịlụ.</string>
     <string name="error_no_browser">A pụghị ihụ brabhsara webụ. Biko tinye brabhsara iji meghee njikọ a.</string>
     <string name="error_no_homepage">Babu ihuenyo ụlọ maka ụlọ redio a</string>
-    <string name="tab_custom_stations">Nke gị</string>
+    <string name="label_custom">Nke gị</string>
     <string name="action_add_custom">Tinye ụlọ redio nke gị</string>
     <string name="station_name">Aha ụlọ redio</string>
     <string name="stream_url">URL iyi ụda</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">Ntọala ga-amalite mgbe egwu malitere</string>
     <string name="eq_enable">Kwado Equalizer</string>
     <string name="eq_not_supported">Akwadoghị Equalizer na ngwaọrụ a</string>
-    <string name="eq_preset_custom">Ahaziri ahazi</string>
     <string name="eq_station_override">Equalizer ahaziri maka ọdụ a</string>
     <string name="eq_using_global">Na-eji Equalizer zuru ụwa ọnụ</string>
     <string name="fcast_connect">Jikọọ</string>

@@ -343,7 +343,7 @@
     <string name="error_no_file_manager">Kunne ikkje finna ein filhandsamar i systemet. Sjå etter at ein filutforskar er installert og aktivert.</string>
     <string name="error_no_browser">Kunne ikkje finna ein nettlesar. Installer ein nettlesar for å opna denne lenkja.</string>
     <string name="error_no_homepage">Ingen heimeside tilgjengeleg for denne radiokanalen</string>
-    <string name="tab_custom_stations">Eigendefinert</string>
+    <string name="label_custom">Eigendefinert</string>
     <string name="action_add_custom">Legg til eigendefinert radiokanal</string>
     <string name="station_name">Radiokanalnamn</string>
     <string name="stream_url">Straum-URL</string>
@@ -475,7 +475,6 @@
     <string name="eq_active_on_playback">Innstillingane trer i kraft når avspelinga startar</string>
     <string name="eq_enable">Aktiver equalizer</string>
     <string name="eq_not_supported">Equalizer vert ikkje støtta på denne eininga</string>
-    <string name="eq_preset_custom">Eigendefinert</string>
     <string name="eq_station_override">Eigendefinert equalizer for denne stasjonen</string>
     <string name="eq_using_global">Brukar global equalizer</string>
     <string name="fcast_connect">Kople til</string>

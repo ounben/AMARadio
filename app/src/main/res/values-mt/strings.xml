@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Ma setgħetx issib maniġer tal-fajls tas-sistema. Jekk jogħġbok kun żgur li explorer tal-fajls huwa installat u attivat.</string>
     <string name="error_no_browser">Ma setgħetx issib web browser. Jekk jogħġbok installa browser biex tiftaħ din il-link.</string>
     <string name="error_no_homepage">L-ebda homepage disponibbli għal dan l-istazzjon tar-radju</string>
-    <string name="tab_custom_stations">Personalizzati</string>
+    <string name="label_custom">Personalizzati</string>
     <string name="action_add_custom">Żid stazzjon tar-radju personalizzat</string>
     <string name="station_name">Isem tal-Istazzjon tar-radju</string>
     <string name="stream_url">Stream URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Is-settings japplikaw meta jibda l-plejbek</string>
     <string name="eq_enable">Attiva l-equalizer</string>
     <string name="eq_not_supported">L-equalizer mhux appoġġjat fuq dan l-apparat</string>
-    <string name="eq_preset_custom">Personalizzat</string>
     <string name="eq_station_override">Equalizer personalizzat għal dan l-istazzjon</string>
     <string name="eq_using_global">Equalizer globali attiv</string>
     <string name="fcast_connect">Qabbad</string>

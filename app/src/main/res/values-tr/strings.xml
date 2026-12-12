@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Sistem dosya yöneticisi bulunamadı. Lütfen bir dosya gezgininin kurulu ve etkin olduğundan emin olun.</string>
     <string name="error_no_browser">Bir web tarayıcısı bulunamadı. Bu bağlantıyı açmak için lütfen bir tarayıcı yükleyin.</string>
     <string name="error_no_homepage">Bu radyo istasyonu için ana sayfa mevcut değil</string>
-    <string name="tab_custom_stations">Özel</string>
+    <string name="label_custom">Özel</string>
     <string name="action_add_custom">Özel radyo istasyonu ekle</string>
     <string name="station_name">Radyo istasyonu adı</string>
     <string name="stream_url">Akış URL\'si</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Ayarlar oynatma başladığında uygulanacaktır</string>
     <string name="eq_enable">Ekolayzırı etkinleştir</string>
     <string name="eq_not_supported">Ekolayzır bu cihazda desteklenmiyor</string>
-    <string name="eq_preset_custom">Özel</string>
     <string name="eq_station_override">Bu istasyon için özel ekolayzır</string>
     <string name="eq_using_global">Genel ekolayzır kullanılıyor</string>
     <string name="fcast_connect">Bağlan</string>

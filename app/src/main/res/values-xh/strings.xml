@@ -346,7 +346,7 @@
     <string name="error_no_file_manager">Akufunyanwanga mmenejali wefayile ye-system. Nceda uqinisekise ukuba isihloli sefayile sifakiwe kwaye sivuliwe.</string>
     <string name="error_no_browser">Akufunyanwanga bhrawuza yewebhu. Nceda ufake ibhrawuza ukuze uvule le linki.</string>
     <string name="error_no_homepage">Akukho khasi lasekhaya lifumanekayo kulesi sikhululo</string>
-    <string name="tab_custom_stations">Ezakho</string>
+    <string name="label_custom">Ezakho</string>
     <string name="action_add_custom">Faka isikhululo esitsha</string>
     <string name="station_name">Igama lesikhululo seradiyo</string>
     <string name="stream_url">I-URL yokusasaza</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">Iisetingi ziya kusebenza xa ukudlala kuqala</string>
     <string name="eq_enable">Vula isilinganisi (Equalizer)</string>
     <string name="eq_not_supported">I-Equalizer ayixhaswa kwesi sixhobo</string>
-    <string name="eq_preset_custom">Ngokwezifiso</string>
     <string name="eq_station_override">I-Equalizer ekhethekileyo yesi sitishi</string>
     <string name="eq_using_global">Kusetyenziswa i-Equalizer jikelele</string>
     <string name="fcast_connect">Qhagamshela</string>

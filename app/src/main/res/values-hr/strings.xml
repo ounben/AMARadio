@@ -342,7 +342,7 @@
     <string name="error_no_file_manager">Nije moguće pronaći upravitelja sistemskih datoteka. Provjerite je li file explorer instaliran i omogućen.</string>
     <string name="error_no_browser">Nije moguće pronaći web preglednik. Molimo instalirajte preglednik kako biste otvorili ovu vezu.</string>
     <string name="error_no_homepage">Nema dostupne početne stranice za ovu radio stanicu</string>
-    <string name="tab_custom_stations">Prilagođeno</string>
+    <string name="label_custom">Prilagođeno</string>
     <string name="action_add_custom">Dodaj prilagođenu radio stanicu</string>
     <string name="station_name">Naziv radio stanice</string>
     <string name="stream_url">URL streama</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Postavke će se primijeniti kada započne reprodukcija</string>
     <string name="eq_enable">Omogući ekvilizator</string>
     <string name="eq_not_supported">Ekvilizator nije podržan na ovom uređaju</string>
-    <string name="eq_preset_custom">Prilagođeno</string>
     <string name="eq_station_override">Prilagođeni ekvilizator za ovu stanicu</string>
     <string name="eq_using_global">Korištenje globalnog ekvilizatora</string>
     <string name="fcast_connect">Poveži</string>

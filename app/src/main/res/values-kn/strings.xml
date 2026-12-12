@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">ಸಿಸ್ಟಮ್ ಫೈಲ್ ಮ್ಯಾನೇಜರ್ ಅನ್ನು ಕಂಡುಹಿಡಿಯಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಫೈಲ್ ಎಕ್ಸ್‌ಪ್ಲೋರರ್ ಅನ್ನು ಸ್ಥಾಪಿಸಲಾಗಿದೆ ಮತ್ತು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.</string>
     <string name="error_no_browser">ವೆಬ್ ಬ್ರೌಸರ್ ಹುಡುಕಲಾಗಲಿಲ್ಲ. ಈ ಲಿಂಕ್ ಅನ್ನು ತೆರೆಯಲು ದಯವಿಟ್ಟು ಬ್ರೌಸರ್ ಅನ್ನು ಸ್ಥಾಪಿಸಿ.</string>
     <string name="error_no_homepage">ಈ ರೇಡಿಯೋ ಸ್ಟೇಷನ್‌ಗೆ ಯಾವುದೇ ಮುಖಪುಟ ಲಭ್ಯವಿಲ್ಲ</string>
-    <string name="tab_custom_stations">ಕಸ್ಟಮ್</string>
+    <string name="label_custom">ಕಸ್ಟಮ್</string>
     <string name="action_add_custom">ಕಸ್ಟಮ್ ರೇಡಿಯೋ ಸ್ಟೇಷನ್ ಸೇರಿಸಿ</string>
     <string name="station_name">ರೇಡಿಯೋ ಸ್ಟೇಷನ್ ಹೆಸರು</string>
     <string name="stream_url">ಸ್ಟ್ರೀಮ್ URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">ಪ್ಲೇಬ್ಯಾಕ್ ಪ್ರಾರಂಭವಾದಾಗ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಅನ್ವಯಿಸುತ್ತವೆ</string>
     <string name="eq_enable">ಈಕ್ವಲೈಜರ್ ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
     <string name="eq_not_supported">ಈ ಸಾಧನದಲ್ಲಿ ಈಕ್ವಲೈಜರ್ ಬೆಂಬಲಿತವಾಗಿಲ್ಲ</string>
-    <string name="eq_preset_custom">ಕಸ್ಟಮ್</string>
     <string name="eq_station_override">ಈ ನಿಲ್ದಾಣಕ್ಕಾಗಿ ಕಸ್ಟಮ್ ಈಕ್ವಲೈಜರ್</string>
     <string name="eq_using_global">ಜಾಗತಿಕ ಈಕ್ವಲೈಜರ್ ಬಳಸಲಾಗುತ್ತಿದೆ</string>
     <string name="fcast_connect">ಸಂಪರ್ಕಿಸಿ</string>

@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">सिस्टम फाइल व्यवस्थापक शोधू शकलो नाही. कृपया फाइल एक्सप्लोरर स्थापित आणि सक्षम असल्याची खात्री करा.</string>
     <string name="error_no_browser">वेब ब्राउझर शोधू शकलो नाही. ही लिंक उघडण्यासाठी कृपया ब्राउझर इन्स्टॉल करा.</string>
     <string name="error_no_homepage">या रेडिओ स्टेशनसाठी कोणतेही मुख्यपृष्ठ उपलब्ध नाही</string>
-    <string name="tab_custom_stations">सानुकूल</string>
+    <string name="label_custom">सानुकूल</string>
     <string name="action_add_custom">कस्टम रेडिओ स्टेशन जोडा</string>
     <string name="station_name">रेडिओ स्टेशनचे नाव</string>
     <string name="stream_url">प्रवाह URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">प्लेबॅक सुरू झाल्यावर सेटिंग्ज लागू होतील</string>
     <string name="eq_enable">इक्वेलायझर सुरू करा</string>
     <string name="eq_not_supported">या डिव्हाइसवर इक्वेलायझर समर्थित नाही</string>
-    <string name="eq_preset_custom">सानुकूल</string>
     <string name="eq_station_override">या स्टेशनसाठी सानुकूल इक्वेलायझर</string>
     <string name="eq_using_global">ग्लोबल इक्वेलायझर वापरत आहे</string>
     <string name="fcast_connect">कनेक्ट करा</string>

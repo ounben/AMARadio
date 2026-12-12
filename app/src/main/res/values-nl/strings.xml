@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Kon geen systeembestandsbeheerder vinden. Zorg ervoor dat een bestandsverkenner is geïnstalleerd en ingeschakeld.</string>
     <string name="error_no_browser">Kon geen webbrowser vinden. Installeer een browser om deze link te openen.</string>
     <string name="error_no_homepage">Er is geen homepage beschikbaar voor dit radiostation</string>
-    <string name="tab_custom_stations">Aangepast</string>
+    <string name="label_custom">Aangepast</string>
     <string name="action_add_custom">Aangepast radiostation toevoegen</string>
     <string name="station_name">Radiostationsnaam</string>
     <string name="stream_url">Stream-URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Instellingen worden toegepast zodra het afspelen start</string>
     <string name="eq_enable">Equalizer inschakelen</string>
     <string name="eq_not_supported">Equalizer wordt niet ondersteund op dit apparaat</string>
-    <string name="eq_preset_custom">Aangepast</string>
     <string name="eq_station_override">Aangepaste equalizer voor deze zender</string>
     <string name="eq_using_global">Globale equalizer actief</string>
     <string name="fcast_connect">Verbinden</string>

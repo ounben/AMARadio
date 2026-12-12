@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Kunne ikke finne en systemfilbehandling. Sørg for at en filutforsker er installert og aktivert.</string>
     <string name="error_no_browser">Kunne ikke finne en nettleser. Installer en nettleser for å åpne denne linken.</string>
     <string name="error_no_homepage">Ingen hjemmeside tilgjengelig for denne radiokanalen</string>
-    <string name="tab_custom_stations">Egendefinert</string>
+    <string name="label_custom">Egendefinert</string>
     <string name="action_add_custom">Legg til egendefinert radiokanal</string>
     <string name="station_name">Radiokanalnavn</string>
     <string name="stream_url">Strøm-URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">Innstillingene trer i kraft når avspillingen starter</string>
     <string name="eq_enable">Aktiver equalizer</string>
     <string name="eq_not_supported">Equalizer støttes ikke på denne enheten</string>
-    <string name="eq_preset_custom">Egendefinert</string>
     <string name="eq_station_override">Egendefinert equalizer for denne stasjonen</string>
     <string name="eq_using_global">Bruker global equalizer</string>
     <string name="fcast_connect">Koble til</string>

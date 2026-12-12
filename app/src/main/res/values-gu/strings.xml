@@ -342,7 +342,7 @@
     <string name="error_no_file_manager">સિસ્ટમ ફાઇલ મેનેજર શોધી શક્યા નથી. કૃપા કરીને ખાતરી કરો કે ફાઇલ એક્સપ્લોરર ઇન્સ્ટોલ કરેલું અને સક્ષમ છે.</string>
     <string name="error_no_browser">વેબ બ્રાઉઝર શોધી શકાયું નથી. કૃપા કરીને આ લિંક ખોલવા માટે બ્રાઉઝર ઇન્સ્ટોલ કરો.</string>
     <string name="error_no_homepage">આ સ્ટેશન માટે કોઈ હોમપેજ ઉપલબ્ધ નથી</string>
-    <string name="tab_custom_stations">કસ્ટમ</string>
+    <string name="label_custom">કસ્ટમ</string>
     <string name="action_add_custom">કસ્ટમ રેડિયો સ્ટેશન ઉમેરો</string>
     <string name="station_name">રેડિયો સ્ટેશનનું નામ</string>
     <string name="stream_url">સ્ટ્રીમ URL</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">પ્લેબેક શરૂ થાય ત્યારે સેટિંગ્સ લાગુ થશે</string>
     <string name="eq_enable">ઇક્વલાઇઝર ચાલુ કરો</string>
     <string name="eq_not_supported">આ ઉપકરણ પર ઇક્વલાઇઝર સમર્થિત નથી</string>
-    <string name="eq_preset_custom">કસ્ટમ</string>
     <string name="eq_station_override">આ સ્ટેશન માટે કસ્ટમ ઇક્વલાઇઝર</string>
     <string name="eq_using_global">ગ્લોબલ ઇક્વલાઇઝરનો ઉપયોગ</string>
     <string name="fcast_connect">કનેક્ટ કરો</string>

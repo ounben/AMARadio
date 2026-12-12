@@ -346,7 +346,7 @@
     <string name="error_no_file_manager">ບໍ່ພົບແອັບຈັດການໄຟລ໌ລະບົບ. ກະລຸນາກວດສອບວ່າໄດ້ຕິດຕັ້ງ ແລະ ເປີດໃຊ້ງານແອັບຈັດການໄຟລ໌ແລ້ວ.</string>
     <string name="error_no_browser">ບໍ່ພົບເວັບບຣາວເຊີ. ກະລຸນາຕິດຕັ້ງບຣາວເຊີເພື່ອເປີດລິ້ງນີ້.</string>
     <string name="error_no_homepage">ບໍ່ມີໜ້າຫຼັກສຳລັບສະຖານີວິທະຍຸນີ້</string>
-    <string name="tab_custom_stations">ກຳນົດເອງ</string>
+    <string name="label_custom">ກຳນົດເອງ</string>
     <string name="action_add_custom">ເພີ່ມສະຖານີວິທະຍຸທີ່ກຳນົດເອງ</string>
     <string name="station_name">ຊື່ສະຖານີວິທະຍຸ</string>
     <string name="stream_url">URL ສະຕຣີມ</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">ການຕັ້ງຄ່າຈະມີຜົນເມື່ອເລີ່ມການຫຼິ້ນ</string>
     <string name="eq_enable">ເປີດໃຊ້ Equalizer</string>
     <string name="eq_not_supported">ອຸປະກອນນີ້ບໍ່ຮອງຮັບ Equalizer</string>
-    <string name="eq_preset_custom">ກຳນົດເອງ</string>
     <string name="eq_station_override">Equalizer ແບບກຳນົດເອງສຳລັບສະຖານີນີ້</string>
     <string name="eq_using_global">ກຳລັງໃຊ້ Equalizer ທົ່ວໄປ</string>
     <string name="fcast_connect">ເຊື່ອມຕໍ່</string>

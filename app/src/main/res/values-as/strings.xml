@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">ছিষ্টেম ফাইল মেনেজাৰ পোৱা নগ\'ল। অনুগ্ৰহ কৰি এটা ফাইল এক্সপ্লোৰাৰ ইনষ্টল আৰু সক্ৰিয় থকাটো নিশ্চিত কৰক।</string>
     <string name="error_no_browser">ৱেব ব্ৰাউজাৰ পোৱা নগ\'ল। এই লিংক খুলিবলৈ অনুগ্ৰহ কৰি ব্ৰাউজাৰ ইনষ্টল কৰক।</string>
     <string name="error_no_homepage">এই ষ্টেচনৰ বাবে কোনো হோம்পেজ উপলব্ধ নহয়</string>
-    <string name="tab_custom_stations">নিজস্ব</string>
+    <string name="label_custom">নিজস্ব</string>
     <string name="action_add_custom">নিজস্ব ৰেডিঅ\' ষ্টেচন যোগ কৰক</string>
     <string name="station_name">ৰেডিঅ\' ষ্টেচনৰ নাম</string>
     <string name="stream_url">ষ্ট্ৰীম URL</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">প্লেবেক আৰম্ভ হ\'লে ছেটিংছ প্ৰযোজ্য হ\'ব</string>
     <string name="eq_enable">ইকুৱেলাইজাৰ সক্ৰিয় কৰক</string>
     <string name="eq_not_supported">এই ডিভাইচত ইকুৱেলাইজাৰ সমৰ্থিত নহয়</string>
-    <string name="eq_preset_custom">কাষ্টম</string>
     <string name="eq_station_override">এই ষ্টেচনৰ বাবে কাষ্টম ইকুৱেলাইজাৰ</string>
     <string name="eq_using_global">গ্ল\'বেল ইকুৱেলাইজাৰ ব্যৱহাৰ হৈছে</string>
     <string name="fcast_connect">সংযোগ কৰক</string>

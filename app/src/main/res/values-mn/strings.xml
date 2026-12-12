@@ -346,7 +346,7 @@
     <string name="error_no_file_manager">Системийн файл менежер олдсонгүй. Файл браузер суулгаж, идэвхжүүлсэн эсэхээ шалгана уу.</string>
     <string name="error_no_browser">Веб браузер олдсонгүй. Энэ холбоосыг нээхийн тулд браузер суулгана уу.</string>
     <string name="error_no_homepage">Энэ радио станцад зориулсан нүүр хуудас байхгүй байна</string>
-    <string name="tab_custom_stations">Өөрийн</string>
+    <string name="label_custom">Өөрийн</string>
     <string name="action_add_custom">Өөрийн радио станц нэмэх</string>
     <string name="station_name">Радио станцын нэр</string>
     <string name="stream_url">Урсгалын URL</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">Тоглуулалт эхлэх үед тохиргоо хэрэгжинэ</string>
     <string name="eq_enable">Эквалайзер идэвхжүүлэх</string>
     <string name="eq_not_supported">Энэ төхөөрөмж дээр эквалайзер дэмжигдэхгүй</string>
-    <string name="eq_preset_custom">Захиалгат</string>
     <string name="eq_station_override">Энэ станцын захиалгат эквалайзер</string>
     <string name="eq_using_global">Ерөнхий эквалайзер ашиглаж байна</string>
     <string name="fcast_connect">Холбогдох</string>

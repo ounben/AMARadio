@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">ไม่พบตัวจัดการไฟล์ระบบ โปรดตรวจสอบให้แน่ใจว่าได้ติดตั้งและเปิดใช้งาน File Explorer แล้ว</string>
     <string name="error_no_browser">ไม่พบเว็บเบราว์เซอร์ กรุณาติดตั้งเบราว์เซอร์เพื่อเปิดลิงก์นี้</string>
     <string name="error_no_homepage">ไม่มีหน้าแรกสำหรับสถานีวิทยุนี้</string>
-    <string name="tab_custom_stations">กำหนดเอง</string>
+    <string name="label_custom">กำหนดเอง</string>
     <string name="action_add_custom">เพิ่มสถานีวิทยุแบบกำหนดเอง</string>
     <string name="station_name">ชื่อสถานีวิทยุ</string>
     <string name="stream_url">URL สตรีม</string>
@@ -476,7 +476,6 @@
     <string name="eq_active_on_playback">การตั้งค่าจะมีผลเมื่อเริ่มเล่น</string>
     <string name="eq_enable">เปิดใช้งานอีควอไลเซอร์</string>
     <string name="eq_not_supported">อุปกรณ์นี้ไม่รองรับอีควอไลเซอร์</string>
-    <string name="eq_preset_custom">กำหนดเอง</string>
     <string name="eq_station_override">อีควอไลเซอร์แบบกำหนดเองสำหรับสถานีนี้</string>
     <string name="eq_using_global">กำลังใช้อีควอไลเซอร์ส่วนกลาง</string>
     <string name="fcast_connect">เชื่อมต่อ</string>

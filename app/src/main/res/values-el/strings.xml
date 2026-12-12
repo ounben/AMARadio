@@ -344,7 +344,7 @@
     <string name="error_no_file_manager">Δεν ήταν δυνατή η εύρεση διαχειριστή αρχείων συστήματος. Βεβαιωθείτε ότι έχει εγκατασταθεί και ενεργοποιηθεί ένας εξερευνητής αρχείων.</string>
     <string name="error_no_browser">Δεν ήταν δυνατή η εύρεση προγράμματος περιήγησης ιστού. Εγκαταστήστε ένα πρόγραμμα περιήγησης για να ανοίξετε αυτόν τον σύνδεσμο.</string>
     <string name="error_no_homepage">Δεν υπάρχει διαθέσιμη αρχική σελίδα για αυτόν τον σταθμό</string>
-    <string name="tab_custom_stations">Προσαρμοσμένα</string>
+    <string name="label_custom">Προσαρμοσμένα</string>
     <string name="action_add_custom">Προσθήκη προσαρμοσμένου ραδιοφωνικού σταθμού</string>
     <string name="station_name">Όνομα ραδιοφωνικού σταθμού</string>
     <string name="stream_url">URL ροής</string>
@@ -478,7 +478,6 @@
     <string name="eq_active_on_playback">Οι ρυθμίσεις θα εφαρμοστούν με την έναρξη της αναπαραγωγής</string>
     <string name="eq_enable">Ενεργοποίηση ισοσταθμιστή</string>
     <string name="eq_not_supported">Ο ισοσταθμιστής δεν υποστηρίζεται σε αυτήν τη συσκευή</string>
-    <string name="eq_preset_custom">Προσαρμοσμένο</string>
     <string name="eq_station_override">Προσαρμοσμένος ισοσταθμιστής για αυτόν τον σταθμό</string>
     <string name="eq_using_global">Χρήση καθολικού ισοσταθμιστή</string>
     <string name="fcast_connect">Σύνδεση</string>
