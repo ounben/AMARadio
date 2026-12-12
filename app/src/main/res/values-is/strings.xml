@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Rafhlöðubestun getur stöðvað áætlaðar upptökur á meðan síminn er læstur. Stilltu AMARadio á Ótakmarkað í rafhlöðustillingum fyrir áreiðanlega bakgrunnsupptöku.</string>
     <string name="schedule_recording_battery_title">Bakgrunnsrafhlöðutakmörkun virk</string>
     <string name="schedule_recording_cancelled">Áætlaðri upptöku aflýst</string>
-    <string name="schedule_recording_choose_station">Veldu stöð</string>
-    <string name="schedule_recording_duration_summary">Lengd: %1$s</string>
-    <string name="schedule_recording_end_time">Lokatími</string>
+    <string name="action_choose_station">Veldu stöð</string>
+    <string name="label_duration_summary">Lengd: %1$s</string>
+    <string name="label_end_time">Lokatími</string>
     <string name="schedule_recording_error_duration_long">Upptaka má ekki vera lengri en 24 klst.</string>
     <string name="schedule_recording_error_duration_short">Upptaka verður að vera að minnsta kosti 1 mínútu löng.</string>
     <string name="schedule_recording_error_failed">Ekki tókst að áætla upptöku.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Til að hefja upptökur á nákvæmum áætluðum tíma skaltu leyfa nákvæmar viðvaranir fyrir AMARadio í kerfisstillingum.</string>
     <string name="schedule_recording_permission_title">Nákvæmt viðvörunarleyfi krafist</string>
     <string name="schedule_recording_saved">Upptaka áætluð: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Upphafstími</string>
-    <string name="schedule_recording_station">Stöð</string>
+    <string name="label_start_time">Upphafstími</string>
+    <string name="label_station">Stöð</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Skipta yfir í klukkuskífu</string>
     <string name="schedule_recording_time_picker_switch_to_input">Skipta yfir í lyklaborðsinnslátt</string>
     <string name="schedule_recording_upcoming_title">Áætlaðar upptökur</string>

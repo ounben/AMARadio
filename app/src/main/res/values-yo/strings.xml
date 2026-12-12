@@ -541,9 +541,9 @@
     <string name="schedule_recording_battery_message">Ìmúṣiṣẹ́ bátìrì lè dá gbigbasilẹ tí a ṣètò dúró nígbà tí fóònù bá wà ní títìpa. Ṣètò AMARadio sí Aláìnídíwọ̀n nínú àwọn ètò bátìrì fún gbigbasilẹ lẹ́yìn ètò tí ó ṣeé gbẹ́kẹ̀lé.</string>
     <string name="schedule_recording_battery_title">Ìdíwọ̀n bátìrì lẹ́yìn ètò ṣiṣẹ́</string>
     <string name="schedule_recording_cancelled">A ti fagilé gbigbasilẹ tí a ṣètò</string>
-    <string name="schedule_recording_choose_station">Yan ibùdó</string>
-    <string name="schedule_recording_duration_summary">Àkókò ìpẹ̀: %1$s</string>
-    <string name="schedule_recording_end_time">Àkókò ìparí</string>
+    <string name="action_choose_station">Yan ibùdó</string>
+    <string name="label_duration_summary">Àkókò ìpẹ̀: %1$s</string>
+    <string name="label_end_time">Àkókò ìparí</string>
     <string name="schedule_recording_error_duration_long">Gbigbasilẹ kò lè ju wákàtí 24 lọ.</string>
     <string name="schedule_recording_error_duration_short">Gbigbasilẹ gbọ́dọ̀ jẹ́ ìṣẹ́jú 1 ó kéré jù.</string>
     <string name="schedule_recording_error_failed">Kò lè ṣètò gbigbasilẹ.</string>
@@ -555,8 +555,8 @@
     <string name="schedule_recording_permission_message">Láti bẹ̀rẹ̀ gbigbasilẹ ní àkókò gangan tí a ṣètò, gba àwọn ìtanijípẹ̀ gangan fún AMARadio nínú àwọn ètò ètò.</string>
     <string name="schedule_recording_permission_title">A nílò àṣẹ ìtanijípẹ̀ gangan</string>
     <string name="schedule_recording_saved">A ti ṣètò gbigbasilẹ: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Àkókò ìbẹ̀rẹ̀</string>
-    <string name="schedule_recording_station">Ibùdó</string>
+    <string name="label_start_time">Àkókò ìbẹ̀rẹ̀</string>
+    <string name="label_station">Ibùdó</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Yí padà sí ojú aago</string>
     <string name="schedule_recording_time_picker_switch_to_input">Yí padà sí ìtẹ̀wọlé bọ́ọ̀dù ìkọ̀wé</string>
     <string name="schedule_recording_upcoming_title">Àwọn gbigbasilẹ tí a ṣètò</string>

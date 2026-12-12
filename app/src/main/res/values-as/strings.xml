@@ -541,9 +541,9 @@
     <string name="schedule_recording_battery_message">ফোন লক হৈ থাকোঁতে বেটাৰী অপ্টিমাইজেচনে নিৰ্ধাৰিত ৰেকৰ্ডিং বন্ধ কৰিব পাৰে। নিৰ্ভৰযোগ্য পটভূমি ৰেকৰ্ডিঙৰ বাবে বেটাৰী ছেটিংছত AMARadio ক অসীমিত (Unrestricted) হিচাপে ছেট কৰক।</string>
     <string name="schedule_recording_battery_title">পটভূমি বেটাৰী সীমাবদ্ধতা সক্ৰিয়</string>
     <string name="schedule_recording_cancelled">নিৰ্ধাৰিত ৰেকৰ্ডিং বাতিল কৰা হ\'ল</string>
-    <string name="schedule_recording_choose_station">ষ্টেচন বাছক</string>
-    <string name="schedule_recording_duration_summary">সময়কাল: %1$s</string>
-    <string name="schedule_recording_end_time">শেষৰ সময়</string>
+    <string name="action_choose_station">ষ্টেচন বাছক</string>
+    <string name="label_duration_summary">সময়কাল: %1$s</string>
+    <string name="label_end_time">শেষৰ সময়</string>
     <string name="schedule_recording_error_duration_long">ৰেকৰ্ডিং ২৪ ঘণ্টাতকৈ অধিক হ\'ব নোৱাৰে।</string>
     <string name="schedule_recording_error_duration_short">ৰেকৰ্ডিং কমেও ১ মিনিট দীঘল হ\'ব লাগিব।</string>
     <string name="schedule_recording_error_failed">ৰেকৰ্ডিং শ্বেডিউল কৰিব পৰা নগ\'ল।</string>
@@ -555,8 +555,8 @@
     <string name="schedule_recording_permission_message">সঠিক নিৰ্ধাৰিত সময়ত ৰেকৰ্ডিং আৰম্ভ কৰিবলৈ, চিষ্টেম ছেটিংছত AMARadio-ৰ বাবে সঠিক এলাৰ্মৰ অনুমতি দিয়ক।</string>
     <string name="schedule_recording_permission_title">সঠিক এলাৰ্ম অনুমতিৰ প্ৰয়োজন</string>
     <string name="schedule_recording_saved">ৰেকৰ্ডিং নিৰ্ধাৰিত হ\'ল: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">আৰম্ভণিৰ সময়</string>
-    <string name="schedule_recording_station">ষ্টেচন</string>
+    <string name="label_start_time">আৰম্ভণিৰ সময়</string>
+    <string name="label_station">ষ্টেচন</string>
     <string name="schedule_recording_time_picker_switch_to_clock">ঘড়ীৰ ডায়েললৈ সলনি কৰক</string>
     <string name="schedule_recording_time_picker_switch_to_input">কীবৰ্ড ইনপুটলৈ সলনি কৰক</string>
     <string name="schedule_recording_upcoming_title">নিৰ্ধাৰিত ৰেকৰ্ডিংসমূহ</string>

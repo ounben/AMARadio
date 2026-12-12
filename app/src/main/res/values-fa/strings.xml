@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">بهینه‌سازی باتری ممکن است در زمان قفل بودن گوشی، ضبط‌های زمان‌بندی‌شده را متوقف کند. برای ضبط پس‌زمینه مطمئن، در تنظیمات باتری AMARadio را روی نامحدود قرار دهید.</string>
     <string name="schedule_recording_battery_title">محدودیت باتری پس‌زمینه فعال است</string>
     <string name="schedule_recording_cancelled">ضبط زمان‌بندی‌شده لغو شد</string>
-    <string name="schedule_recording_choose_station">انتخاب ایستگاه</string>
-    <string name="schedule_recording_duration_summary">مدت: %1$s</string>
-    <string name="schedule_recording_end_time">زمان پایان</string>
+    <string name="action_choose_station">انتخاب ایستگاه</string>
+    <string name="label_duration_summary">مدت: %1$s</string>
+    <string name="label_end_time">زمان پایان</string>
     <string name="schedule_recording_error_duration_long">مدت ضبط نمی‌تواند بیش از ۲۴ ساعت باشد.</string>
     <string name="schedule_recording_error_duration_short">مدت ضبط باید حداقل ۱ دقیقه باشد.</string>
     <string name="schedule_recording_error_failed">امکان زمان‌بندی ضبط وجود نداشت.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">برای شروع ضبط در زمان دقیق زمان‌بندی‌شده، در تنظیمات سیستم اجازه هشدارهای دقیق را به AMARadio بدهید.</string>
     <string name="schedule_recording_permission_title">مجوز هشدار دقیق لازم است</string>
     <string name="schedule_recording_saved">ضبط زمان‌بندی شد: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">زمان شروع</string>
-    <string name="schedule_recording_station">ایستگاه</string>
+    <string name="label_start_time">زمان شروع</string>
+    <string name="label_station">ایستگاه</string>
     <string name="schedule_recording_time_picker_switch_to_clock">تغییر به صفحه‌ساعت</string>
     <string name="schedule_recording_time_picker_switch_to_input">تغییر به ورودی صفحه‌کلید</string>
     <string name="schedule_recording_upcoming_title">ضبط‌های زمان‌بندی‌شده</string>

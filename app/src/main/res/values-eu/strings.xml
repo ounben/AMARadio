@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Bateriaren optimizazioak programatutako grabazioak geldi ditzake telefonoa blokeatuta dagoenean. Ezarri AMARadio Mugarik gabe gisa bateriaren ezarpenetan atzeko planoko grabaketa fidagarrirako.</string>
     <string name="schedule_recording_battery_title">Atzeko planoko bateria-murrizketa aktibo</string>
     <string name="schedule_recording_cancelled">Programatutako grabaketa bertan behera utzi da</string>
-    <string name="schedule_recording_choose_station">Aukeratu irratia</string>
-    <string name="schedule_recording_duration_summary">Iraupena: %1$s</string>
-    <string name="schedule_recording_end_time">Amaiera-ordua</string>
+    <string name="action_choose_station">Aukeratu irratia</string>
+    <string name="label_duration_summary">Iraupena: %1$s</string>
+    <string name="label_end_time">Amaiera-ordua</string>
     <string name="schedule_recording_error_duration_long">Grabaketak ezin du 24 ordu baino gehiago iraun.</string>
     <string name="schedule_recording_error_duration_short">Grabaketak minutu 1 iraun behar du gutxienez.</string>
     <string name="schedule_recording_error_failed">Ezin izan da grabaketa programatu.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Grabaketak programatutako ordu zehatzean hasteko, baimendu alarma zehatzak AMARadiorako sistemaren ezarpenetan.</string>
     <string name="schedule_recording_permission_title">Alarma zehatzen baimena behar da</string>
     <string name="schedule_recording_saved">Grabaketa programatua: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Hasiera-ordua</string>
-    <string name="schedule_recording_station">Irratia</string>
+    <string name="label_start_time">Hasiera-ordua</string>
+    <string name="label_station">Irratia</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Aldatu erloju-markaketara</string>
     <string name="schedule_recording_time_picker_switch_to_input">Aldatu teklatu-sarrerara</string>
     <string name="schedule_recording_upcoming_title">Programatutako grabaketak</string>

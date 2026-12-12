@@ -541,9 +541,9 @@
     <string name="schedule_recording_battery_message">ການປັບແຕ່ງແບັດເຕີຣີສາມາດຢຸດການບັນທຶກຕາມກຳນົດໄດ້ຂະນະທີ່ໂທລະສັບຖືກລັອກ. ຕັ້ງ AMARadio ເປັນ ບໍ່ຈຳກັດ ໃນການຕັ້ງຄ່າແບັດເຕີຣີເພື່ອການບັນທຶກພື້ນຫຼັງທີ່ໜ້າເຊື່ອຖື.</string>
     <string name="schedule_recording_battery_title">ການຈຳກັດແບັດເຕີຣີໃນພື້ນຫຼັງເປີດຢູ່</string>
     <string name="schedule_recording_cancelled">ຍົກເລີກການບັນທຶກຕາມກຳນົດແລ້ວ</string>
-    <string name="schedule_recording_choose_station">ເລືອກສະຖານີ</string>
-    <string name="schedule_recording_duration_summary">ໄລຍະເວລາ: %1$s</string>
-    <string name="schedule_recording_end_time">ເວລາສິ້ນສຸດ</string>
+    <string name="action_choose_station">ເລືອກສະຖານີ</string>
+    <string name="label_duration_summary">ໄລຍະເວລາ: %1$s</string>
+    <string name="label_end_time">ເວລາສິ້ນສຸດ</string>
     <string name="schedule_recording_error_duration_long">ການບັນທຶກບໍ່ສາມາດເກີນ 24 ຊົ່ວໂມງໄດ້.</string>
     <string name="schedule_recording_error_duration_short">ການບັນທຶກຕ້ອງຍາວຢ່າງໜ້ອຍ 1 ນາທີ.</string>
     <string name="schedule_recording_error_failed">ບໍ່ສາມາດກຳນົດເວລາບັນທຶກໄດ້.</string>
@@ -555,8 +555,8 @@
     <string name="schedule_recording_permission_message">ເພື່ອເລີ່ມບັນທຶກຕາມເວລາກຳນົດທີ່ແນ່ນອນ, ໃຫ້ອະນຸຍາດການແຈ້ງເຕືອນທີ່ແນ່ນອນສຳລັບ AMARadio ໃນການຕັ້ງຄ່າລະບົບ.</string>
     <string name="schedule_recording_permission_title">ຕ້ອງການສິດອະນຸຍາດປຸກແບບແນ່ນອນ</string>
     <string name="schedule_recording_saved">ກຳນົດເວລາບັນທຶກແລ້ວ: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">ເວລາເລີ່ມຕົ້ນ</string>
-    <string name="schedule_recording_station">ສະຖານີ</string>
+    <string name="label_start_time">ເວລາເລີ່ມຕົ້ນ</string>
+    <string name="label_station">ສະຖານີ</string>
     <string name="schedule_recording_time_picker_switch_to_clock">ປ່ຽນໄປໃຊ້ໜ້າປັດໂມງ</string>
     <string name="schedule_recording_time_picker_switch_to_input">ປ່ຽນໄປໃຊ້ການພິມແປ້ນພິມ</string>
     <string name="schedule_recording_upcoming_title">ການບັນທຶກຕາມກຳນົດ</string>

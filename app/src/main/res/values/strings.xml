@@ -565,15 +565,22 @@
     <string name="settings_ignore_battery_optimization_summary_on" translatable="false">settings_ignore_battery_optimization_summary_on</string>
     <string name="settings_ignore_battery_optimization_summary_off" translatable="false">settings_ignore_battery_optimization_summary_off</string>
 
+    <!-- General Labels & Actions -->
+    <string name="label_station">Station</string>
+    <string name="action_choose_station">Choose station</string>
+    <string name="label_start_date">Start date</string>
+    <string name="label_start_time">Start time</string>
+    <string name="label_end_time">End time</string>
+    <string name="label_duration">Duration</string>
+    <string name="label_custom">Custom</string>
+    <string name="label_hours">Hours</string>
+    <string name="label_minutes">Minutes</string>
+    <string name="label_duration_summary">Duration: %1$s</string>
+
     <!-- Scheduled Recording & Active Recording End Time -->
     <string name="action_schedule_recording">Schedule recording</string>
-    <string name="schedule_recording_station">Station</string>
-    <string name="schedule_recording_choose_station">Choose station</string>
     <string name="schedule_recording_no_station_selected">No station selected</string>
     <string name="schedule_recording_no_stations_available">No favorite or recent stations available. Play or star a station first.</string>
-    <string name="schedule_recording_start_time">Start time</string>
-    <string name="schedule_recording_end_time">End time</string>
-    <string name="schedule_recording_duration_summary">Duration: %1$s</string>
     <string name="schedule_recording_next_day_note">Ends next day (%1$s)</string>
     <string name="schedule_recording_saved">Recording scheduled: %1$s (%2$s)</string>
     <string name="schedule_recording_cancelled">Scheduled recording cancelled</string>

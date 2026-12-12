@@ -541,9 +541,9 @@
     <string name="schedule_recording_battery_message">ଫୋନ୍ ଲକ୍ ଥିବାବେଳେ ବ୍ୟାଟେରୀ ଅପ୍ଟିମାଇଜେସନ୍ ଶେଡ୍ୟୁଲ୍ ହୋଇଥିବା ରେକର୍ଡିଂ ବନ୍ଦ କରିପାରେ। ନିର୍ଭରଯୋଗ୍ୟ ବ୍ୟାକଗ୍ରାଉଣ୍ଡ୍ ରେକର୍ଡିଂ ପାଇଁ ବ୍ୟାଟେରୀ ସେଟିଂସ୍‌ରେ AMARadio କୁ ଅସୀମିତ (Unrestricted) ରେ ସେଟ୍ କରନ୍ତୁ।</string>
     <string name="schedule_recording_battery_title">ବ୍ୟାକଗ୍ରାଉଣ୍ଡ୍ ବ୍ୟାଟେରୀ ପ୍ରତିବନ୍ଧକ ସକ୍ରିୟ</string>
     <string name="schedule_recording_cancelled">ଶେଡ୍ୟୁଲ୍ ହୋଇଥିବା ରେକର୍ଡିଂ ବାତିଲ୍ ହେଲା</string>
-    <string name="schedule_recording_choose_station">ଷ୍ଟେସନ୍ ବାଛନ୍ତୁ</string>
-    <string name="schedule_recording_duration_summary">ଅବଧି: %1$s</string>
-    <string name="schedule_recording_end_time">ଶେଷ ସମୟ</string>
+    <string name="action_choose_station">ଷ୍ଟେସନ୍ ବାଛନ୍ତୁ</string>
+    <string name="label_duration_summary">ଅବଧି: %1$s</string>
+    <string name="label_end_time">ଶେଷ ସମୟ</string>
     <string name="schedule_recording_error_duration_long">ରେକର୍ଡିଂ ୨୪ ଘଣ୍ଟାରୁ ଅଧିକ ହୋଇପାରିବ ନାହିଁ।</string>
     <string name="schedule_recording_error_duration_short">ରେକର୍ଡିଂ ଅତିକମରେ ୧ ମିନିଟ୍ ଲମ୍ବା ହେବା ଆବଶ୍ୟକ।</string>
     <string name="schedule_recording_error_failed">ରେକର୍ଡିଂ ଶେଡ୍ୟୁଲ୍ କରିପାରିଲା ନାହିଁ।</string>
@@ -555,8 +555,8 @@
     <string name="schedule_recording_permission_message">ସଠିକ୍ ନିର୍ଦ୍ଧାରିତ ସମୟରେ ରେକର୍ଡିଂ ଆରମ୍ଭ କରିବାକୁ, ସିଷ୍ଟମ୍ ସେଟିଂସ୍‌ରେ AMARadio ପାଇଁ ସଠିକ୍ ଆଲାର୍ମକୁ ଅନୁମତି ଦିଅନ୍ତୁ।</string>
     <string name="schedule_recording_permission_title">ସଠିକ୍ ଆଲାର୍ମ ଅନୁମତି ଆବଶ୍ୟକ</string>
     <string name="schedule_recording_saved">ରେକର୍ଡିଂ ଶେଡ୍ୟୁଲ୍ ହେଲା: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">ଆରମ୍ଭ ସମୟ</string>
-    <string name="schedule_recording_station">ଷ୍ଟେସନ୍</string>
+    <string name="label_start_time">ଆରମ୍ଭ ସମୟ</string>
+    <string name="label_station">ଷ୍ଟେସନ୍</string>
     <string name="schedule_recording_time_picker_switch_to_clock">ଘଣ୍ଟା ଡାଏଲ୍‌କୁ ବଦଳାନ୍ତୁ</string>
     <string name="schedule_recording_time_picker_switch_to_input">କୀବୋର୍ଡ୍ ଇନପୁଟ୍‌କୁ ବଦଳାନ୍ତୁ</string>
     <string name="schedule_recording_upcoming_title">ଶେଡ୍ୟୁଲ୍ ହୋଇଥିବା ରେକର୍ଡିଂ</string>

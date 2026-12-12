@@ -538,9 +538,9 @@
     <string name="schedule_recording_battery_message">L\'optimisaziun da la batteria po fermar registraziuns planisadas durant che il telefon è blocà. Tscherne per AMARadio l\'opziun «Senza restregziuns» en las configuraziuns da la batteria per ina registraziun fidada en il fund.</string>
     <string name="schedule_recording_battery_title">Restregziun da la batteria en il fund activa</string>
     <string name="schedule_recording_cancelled">Registraziun planisada annullada</string>
-    <string name="schedule_recording_choose_station">Tscherner in emettur</string>
-    <string name="schedule_recording_duration_summary">Durada: %1$s</string>
-    <string name="schedule_recording_end_time">Temp da fin</string>
+    <string name="action_choose_station">Tscherner in emettur</string>
+    <string name="label_duration_summary">Durada: %1$s</string>
+    <string name="label_end_time">Temp da fin</string>
     <string name="schedule_recording_error_duration_long">La registraziun na po betg durer pli ditg che 24 uras.</string>
     <string name="schedule_recording_error_duration_short">La registraziun sto durer almain 1 minuta.</string>
     <string name="schedule_recording_error_failed">Impussibel da planisar la registraziun.</string>
@@ -552,8 +552,8 @@
     <string name="schedule_recording_permission_message">Per cumenzar registraziuns exact a l\'ura planisada, permetta alarmas exactas per AMARadio en las configuraziuns dal sistem.</string>
     <string name="schedule_recording_permission_title">Permissiun d\'alarma exacta necessaria</string>
     <string name="schedule_recording_saved">Registraziun planisada: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Temp da cumenzament</string>
-    <string name="schedule_recording_station">Emettur</string>
+    <string name="label_start_time">Temp da cumenzament</string>
+    <string name="label_station">Emettur</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Midar sin il quadran da l\'ura</string>
     <string name="schedule_recording_time_picker_switch_to_input">Midar sin l\'endataziun da tastatura</string>
     <string name="schedule_recording_upcoming_title">Registraziuns planisadas</string>

@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">فون لاک ہونے کے دوران بیٹری آپٹیمائزیشن مقررہ ریکارڈنگز کو روک سکتی ہے۔ قابلِ اعتماد بیک گراؤنڈ ریکارڈنگ کے لیے بیٹری سیٹنگز میں AMARadio کو غیر محدود (Unrestricted) پر سیٹ کریں۔</string>
     <string name="schedule_recording_battery_title">بیک گراؤنڈ بیٹری کی پابندی فعال ہے</string>
     <string name="schedule_recording_cancelled">مقررہ ریکارڈنگ منسوخ کر دی گئی</string>
-    <string name="schedule_recording_choose_station">اسٹیشن منتخب کریں</string>
-    <string name="schedule_recording_duration_summary">دورانیہ: %1$s</string>
-    <string name="schedule_recording_end_time">اختتامی وقت</string>
+    <string name="action_choose_station">اسٹیشن منتخب کریں</string>
+    <string name="label_duration_summary">دورانیہ: %1$s</string>
+    <string name="label_end_time">اختتامی وقت</string>
     <string name="schedule_recording_error_duration_long">ریکارڈنگ 24 گھنٹوں سے زیادہ نہیں ہو سکتی۔</string>
     <string name="schedule_recording_error_duration_short">ریکارڈنگ کم از کم 1 منٹ طویل ہونی چاہیے۔</string>
     <string name="schedule_recording_error_failed">ریکارڈنگ کا وقت مقرر نہیں کیا جا سکا۔</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">درست مقررہ وقت پر ریکارڈنگ شروع کرنے کے لیے، سسٹم سیٹنگز میں AMARadio کے لیے درست الارمز کی اجازت دیں۔</string>
     <string name="schedule_recording_permission_title">درست الارم کی اجازت درکار ہے</string>
     <string name="schedule_recording_saved">ریکارڈنگ مقرر ہو گئی: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">آغاز کا وقت</string>
-    <string name="schedule_recording_station">اسٹیشن</string>
+    <string name="label_start_time">آغاز کا وقت</string>
+    <string name="label_station">اسٹیشن</string>
     <string name="schedule_recording_time_picker_switch_to_clock">گھڑی کے ڈائل پر جائیں</string>
     <string name="schedule_recording_time_picker_switch_to_input">کی بورڈ ان پٹ پر جائیں</string>
     <string name="schedule_recording_upcoming_title">مقررہ ریکارڈنگز</string>

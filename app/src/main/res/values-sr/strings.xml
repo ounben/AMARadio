@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Оптимизација батерије може зауставити заказана снимања док је телефон закључан. Подесите AMARadio на Неограничено у подешавањима батерије за поуздано снимање у позадини.</string>
     <string name="schedule_recording_battery_title">Ограничење батерије у позадини је активно</string>
     <string name="schedule_recording_cancelled">Заказано снимање је отказано</string>
-    <string name="schedule_recording_choose_station">Изабери станицу</string>
-    <string name="schedule_recording_duration_summary">Трајање: %1$s</string>
-    <string name="schedule_recording_end_time">Време завршетка</string>
+    <string name="action_choose_station">Изабери станицу</string>
+    <string name="label_duration_summary">Трајање: %1$s</string>
+    <string name="label_end_time">Време завршетка</string>
     <string name="schedule_recording_error_duration_long">Снимање не може трајати дуже од 24 сата.</string>
     <string name="schedule_recording_error_duration_short">Снимање мора трајати најмање 1 минут.</string>
     <string name="schedule_recording_error_failed">Није могуће заказати снимање.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Да бисте започели снимање у тачно заказано време, дозволите тачне аларме за AMARadio у подешавањима система.</string>
     <string name="schedule_recording_permission_title">Потребна је дозвола за тачне аларме</string>
     <string name="schedule_recording_saved">Заказано снимање: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Време почетка</string>
-    <string name="schedule_recording_station">Станица</string>
+    <string name="label_start_time">Време почетка</string>
+    <string name="label_station">Станица</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Пребаци на бројчаник сата</string>
     <string name="schedule_recording_time_picker_switch_to_input">Пребаци на унос са тастатуре</string>
     <string name="schedule_recording_upcoming_title">Заказана снимања</string>

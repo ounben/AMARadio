@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Uboreshaji wa betri unaweza kusimamisha rekodi zilizoratibiwa simu ikiwa imefungwa. Weka AMARadio kuwa Isiyo na kikomo katika mipangilio ya betri kwa kurekodi chinichini kwa uhakika.</string>
     <string name="schedule_recording_battery_title">Kizuizi cha betri chinichini kinatumika</string>
     <string name="schedule_recording_cancelled">Rekodi iliyoratibiwa imeghairiwa</string>
-    <string name="schedule_recording_choose_station">Chagua kituo</string>
-    <string name="schedule_recording_duration_summary">Muda: %1$s</string>
-    <string name="schedule_recording_end_time">Muda wa mwisho</string>
+    <string name="action_choose_station">Chagua kituo</string>
+    <string name="label_duration_summary">Muda: %1$s</string>
+    <string name="label_end_time">Muda wa mwisho</string>
     <string name="schedule_recording_error_duration_long">Kurekodi hakuwezi kuzidi saa 24.</string>
     <string name="schedule_recording_error_duration_short">Kurekodi lazima kuwe na urefu wa angalau dakika 1.</string>
     <string name="schedule_recording_error_failed">Haikuweza kuratibu kurekodi.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Ili kuanza kurekodi kwa muda kamili uliopangwa, ruhusu kengele kamili za AMARadio katika mipangilio ya mfumo.</string>
     <string name="schedule_recording_permission_title">Ruhusa ya kengele kamili inahitajika</string>
     <string name="schedule_recording_saved">Rekodi imeratibiwa: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Muda wa kuanza</string>
-    <string name="schedule_recording_station">Kituo</string>
+    <string name="label_start_time">Muda wa kuanza</string>
+    <string name="label_station">Kituo</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Badili hadi piga ya saa</string>
     <string name="schedule_recording_time_picker_switch_to_input">Badili hadi ingizo la kibodi</string>
     <string name="schedule_recording_upcoming_title">Rekodi zilizoratibiwa</string>

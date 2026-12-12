@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Az akkumulátor-optimalizálás leállíthatja az ütemezett felvételeket, amíg a telefon zárolva van. A megbízható háttérfelvételhez állítsa az AMARadio alkalmazást Korlátlan módra az akkumulátorbeállításokban.</string>
     <string name="schedule_recording_battery_title">Háttér-akkumulátorkorlátozás aktív</string>
     <string name="schedule_recording_cancelled">Ütemezett felvétel törölve</string>
-    <string name="schedule_recording_choose_station">Állomás kiválasztása</string>
-    <string name="schedule_recording_duration_summary">Időtartam: %1$s</string>
-    <string name="schedule_recording_end_time">Befejezési időpont</string>
+    <string name="action_choose_station">Állomás kiválasztása</string>
+    <string name="label_duration_summary">Időtartam: %1$s</string>
+    <string name="label_end_time">Befejezési időpont</string>
     <string name="schedule_recording_error_duration_long">A felvétel nem haladhatja meg a 24 órát.</string>
     <string name="schedule_recording_error_duration_short">A felvételnek legalább 1 perc hosszúnak kell lennie.</string>
     <string name="schedule_recording_error_failed">Nem sikerült ütemezni a felvételt.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">A felvételek pontos ütemezett időpontban történő indításához engedélyezze a pontos riasztásokat az AMARadio számára a rendszerbeállításokban.</string>
     <string name="schedule_recording_permission_title">Pontos riasztási engedély szükséges</string>
     <string name="schedule_recording_saved">Felvétel ütemezve: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Kezdési időpont</string>
-    <string name="schedule_recording_station">Állomás</string>
+    <string name="label_start_time">Kezdési időpont</string>
+    <string name="label_station">Állomás</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Váltás óralapra</string>
     <string name="schedule_recording_time_picker_switch_to_input">Váltás billentyűzetes bevitelre</string>
     <string name="schedule_recording_upcoming_title">Ütemezett felvételek</string>

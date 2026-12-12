@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">ફોન લૉક હોય ત્યારે બેટરી ઑપ્ટિમાઇઝેશન શેડ્યૂલ કરેલા રેકોર્ડિંગ્સને રોકી શકે છે. વિશ્વસનીય બેકગ્રાઉન્ડ રેકોર્ડિંગ માટે બેટરી સેટિંગ્સમાં AMARadio ને અપ્રતિબંધિત (Unrestricted) પર સેટ કરો.</string>
     <string name="schedule_recording_battery_title">બેકગ્રાઉન્ડ બેટરી પ્રતિબંધ સક્રિય</string>
     <string name="schedule_recording_cancelled">શેડ્યૂલ કરેલ રેકોર્ડિંગ રદ કર્યું</string>
-    <string name="schedule_recording_choose_station">સ્ટેશન પસંદ કરો</string>
-    <string name="schedule_recording_duration_summary">અવધિ: %1$s</string>
-    <string name="schedule_recording_end_time">સમાપ્તિ સમય</string>
+    <string name="action_choose_station">સ્ટેશન પસંદ કરો</string>
+    <string name="label_duration_summary">અવધિ: %1$s</string>
+    <string name="label_end_time">સમાપ્તિ સમય</string>
     <string name="schedule_recording_error_duration_long">રેકોર્ડિંગ 24 કલાકથી વધુ ન હોઈ શકે.</string>
     <string name="schedule_recording_error_duration_short">રેકોર્ડિંગ ઓછામાં ઓછી 1 મિનિટ લાંબી હોવી જોઈએ.</string>
     <string name="schedule_recording_error_failed">રેકોર્ડિંગ શેડ્યૂલ કરી શકાયું નથી.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">ચોક્કસ નિર્ધારિત સમયે રેકોર્ડિંગ શરૂ કરવા માટે, સિસ્ટમ સેટિંગ્સમાં AMARadio માટે ચોક્કસ અલાર્મને મંજૂરી આપો.</string>
     <string name="schedule_recording_permission_title">ચોક્કસ અલાર્મ પરવાનગી જરૂરી છે</string>
     <string name="schedule_recording_saved">રેકોર્ડિંગ શેડ્યૂલ થયું: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">પ્રારંભ સમય</string>
-    <string name="schedule_recording_station">સ્ટેશન</string>
+    <string name="label_start_time">પ્રારંભ સમય</string>
+    <string name="label_station">સ્ટેશન</string>
     <string name="schedule_recording_time_picker_switch_to_clock">ઘડિયાળ ડાયલ પર સ્વિચ કરો</string>
     <string name="schedule_recording_time_picker_switch_to_input">કીબોર્ડ ઇનપુટ પર સ્વિચ કરો</string>
     <string name="schedule_recording_upcoming_title">શેડ્યૂલ કરેલા રેકોર્ડિંગ્સ</string>

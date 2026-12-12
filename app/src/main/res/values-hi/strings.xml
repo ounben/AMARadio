@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">फ़ोन लॉक होने पर बैटरी ऑप्टिमाइज़ेशन शेड्यूल की गई रिकॉर्डिंग रोक सकता है। भरोसेमंद बैकग्राउंड रिकॉर्डिंग के लिए बैटरी सेटिंग में AMARadio को अप्रतिबंधित (Unrestricted) पर सेट करें।</string>
     <string name="schedule_recording_battery_title">बैकग्राउंड बैटरी प्रतिबंध सक्रिय</string>
     <string name="schedule_recording_cancelled">शेड्यूल की गई रिकॉर्डिंग रद्द की गई</string>
-    <string name="schedule_recording_choose_station">स्टेशन चुनें</string>
-    <string name="schedule_recording_duration_summary">अवधि: %1$s</string>
-    <string name="schedule_recording_end_time">समाप्ति समय</string>
+    <string name="action_choose_station">स्टेशन चुनें</string>
+    <string name="label_duration_summary">अवधि: %1$s</string>
+    <string name="label_end_time">समाप्ति समय</string>
     <string name="schedule_recording_error_duration_long">रिकॉर्डिंग 24 घंटे से अधिक नहीं हो सकती।</string>
     <string name="schedule_recording_error_duration_short">रिकॉर्डिंग कम से कम 1 मिनट लंबी होनी चाहिए।</string>
     <string name="schedule_recording_error_failed">रिकॉर्डिंग शेड्यूल नहीं की जा सकी।</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">सटीक निर्धारित समय पर रिकॉर्डिंग शुरू करने के लिए, सिस्टम सेटिंग में AMARadio के लिए सटीक अलार्म की अनुमति दें।</string>
     <string name="schedule_recording_permission_title">सटीक अलार्म अनुमति आवश्यक है</string>
     <string name="schedule_recording_saved">रिकॉर्डिंग शेड्यूल की गई: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">प्रारंभ समय</string>
-    <string name="schedule_recording_station">स्टेशन</string>
+    <string name="label_start_time">प्रारंभ समय</string>
+    <string name="label_station">स्टेशन</string>
     <string name="schedule_recording_time_picker_switch_to_clock">घड़ी डायल पर स्विच करें</string>
     <string name="schedule_recording_time_picker_switch_to_input">कीबोर्ड इनपुट पर स्विच करें</string>
     <string name="schedule_recording_upcoming_title">शेड्यूल की गई रिकॉर्डिंग</string>

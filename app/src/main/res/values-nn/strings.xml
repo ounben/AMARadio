@@ -538,9 +538,9 @@
     <string name="schedule_recording_battery_message">Batterioptimalisering kan stoppa planlagde opptak medan telefonen er låst. Set AMARadio til Ubegrensa i batteriinnstillingane for påliteleg bakgrunnsopptak.</string>
     <string name="schedule_recording_battery_title">Bakgrunnsbatteriavgrensing aktiv</string>
     <string name="schedule_recording_cancelled">Planlagt opptak avbrote</string>
-    <string name="schedule_recording_choose_station">Vel stasjon</string>
-    <string name="schedule_recording_duration_summary">Varigheit: %1$s</string>
-    <string name="schedule_recording_end_time">Sluttidspunkt</string>
+    <string name="action_choose_station">Vel stasjon</string>
+    <string name="label_duration_summary">Varigheit: %1$s</string>
+    <string name="label_end_time">Sluttidspunkt</string>
     <string name="schedule_recording_error_duration_long">Opptaket kan ikkje vera lengre enn 24 timar.</string>
     <string name="schedule_recording_error_duration_short">Opptaket må vera minst 1 minutt langt.</string>
     <string name="schedule_recording_error_failed">Kunne ikkje planleggja opptak.</string>
@@ -552,8 +552,8 @@
     <string name="schedule_recording_permission_message">For å starta opptak på nøyaktig planlagt tidspunkt, tillat nøyaktige alarmar for AMARadio i systeminnstillingane.</string>
     <string name="schedule_recording_permission_title">Løyve for nøyaktige alarmar krevst</string>
     <string name="schedule_recording_saved">Opptak planlagt: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Starttidspunkt</string>
-    <string name="schedule_recording_station">Stasjon</string>
+    <string name="label_start_time">Starttidspunkt</string>
+    <string name="label_station">Stasjon</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Byt til klokkeskive</string>
     <string name="schedule_recording_time_picker_switch_to_input">Byt til tastaturinndata</string>
     <string name="schedule_recording_upcoming_title">Planlagde opptak</string>

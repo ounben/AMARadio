@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">ফোন লক থাকা অবস্থায় ব্যাটারি অপ্টিমাইজেশন শিডিউল করা রেকর্ডিং বন্ধ করতে পারে। নির্ভরযোগ্য ব্যাকগ্রাউন্ড রেকর্ডিংয়ের জন্য ব্যাটারি সেটিংসে AMARadio-কে সীমাহীন (Unrestricted) করুন।</string>
     <string name="schedule_recording_battery_title">ব্যাকগ্রাউন্ড ব্যাটারি সীমাবদ্ধতা সক্রিয়</string>
     <string name="schedule_recording_cancelled">শিডিউল করা রেকর্ডিং বাতিল করা হয়েছে</string>
-    <string name="schedule_recording_choose_station">স্টেশন বেছে নিন</string>
-    <string name="schedule_recording_duration_summary">সময়কাল: %1$s</string>
-    <string name="schedule_recording_end_time">শেষ সময়</string>
+    <string name="action_choose_station">স্টেশন বেছে নিন</string>
+    <string name="label_duration_summary">সময়কাল: %1$s</string>
+    <string name="label_end_time">শেষ সময়</string>
     <string name="schedule_recording_error_duration_long">রেকর্ডিং ২৪ ঘণ্টার বেশি হতে পারবে না।</string>
     <string name="schedule_recording_error_duration_short">রেকর্ডিং অন্তত ১ মিনিট দীর্ঘ হতে হবে।</string>
     <string name="schedule_recording_error_failed">রেকর্ডিং শিডিউল করা যায়নি।</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">নির্ধারিত সঠিক সময়ে রেকর্ডিং শুরু করতে, সিস্টেম সেটিংসে AMARadio-এর জন্য সঠিক অ্যালার্ম অনুমতি দিন।</string>
     <string name="schedule_recording_permission_title">সঠিক অ্যালার্ম অনুমতি প্রয়োজন</string>
     <string name="schedule_recording_saved">রেকর্ডিং শিডিউল করা হয়েছে: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">শুরুর সময়</string>
-    <string name="schedule_recording_station">স্টেশন</string>
+    <string name="label_start_time">শুরুর সময়</string>
+    <string name="label_station">স্টেশন</string>
     <string name="schedule_recording_time_picker_switch_to_clock">ঘড়ির ডায়ালে স্যুইচ করুন</string>
     <string name="schedule_recording_time_picker_switch_to_input">কীবোর্ড ইনপুটে স্যুইচ করুন</string>
     <string name="schedule_recording_upcoming_title">শিডিউল করা রেকর্ডিং</string>

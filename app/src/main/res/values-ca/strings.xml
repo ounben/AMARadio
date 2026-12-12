@@ -541,9 +541,9 @@
     <string name="schedule_recording_battery_message">L\'optimització de la bateria pot aturar les gravacions programades mentre el telèfon està bloquejat. Configura AMARadio sense restriccions a la bateria per a una gravació en segon pla fiable.</string>
     <string name="schedule_recording_battery_title">Restricció de bateria en segon pla activa</string>
     <string name="schedule_recording_cancelled">S\'ha cancel·lat la gravació programada</string>
-    <string name="schedule_recording_choose_station">Tria una emissora</string>
-    <string name="schedule_recording_duration_summary">Durada: %1$s</string>
-    <string name="schedule_recording_end_time">Hora de finalització</string>
+    <string name="action_choose_station">Tria una emissora</string>
+    <string name="label_duration_summary">Durada: %1$s</string>
+    <string name="label_end_time">Hora de finalització</string>
     <string name="schedule_recording_error_duration_long">La gravació no pot superar les 24 hores.</string>
     <string name="schedule_recording_error_duration_short">La gravació ha de durar com a mínim 1 minut.</string>
     <string name="schedule_recording_error_failed">No s\'ha pogut programar la gravació.</string>
@@ -555,8 +555,8 @@
     <string name="schedule_recording_permission_message">Per iniciar les gravacions a l\'hora programada exacta, permet les alarmes exactes per a AMARadio a la configuració del sistema.</string>
     <string name="schedule_recording_permission_title">Cal permís d\'alarma exacte</string>
     <string name="schedule_recording_saved">Gravació programada: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Hora d\'inici</string>
-    <string name="schedule_recording_station">Emissora</string>
+    <string name="label_start_time">Hora d\'inici</string>
+    <string name="label_station">Emissora</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Canvia al selector de rellotge</string>
     <string name="schedule_recording_time_picker_switch_to_input">Canvia a l\'entrada de teclat</string>
     <string name="schedule_recording_upcoming_title">Gravacions programades</string>

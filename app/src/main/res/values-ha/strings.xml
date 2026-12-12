@@ -541,9 +541,9 @@
     <string name="schedule_recording_battery_message">Inganta baturi na iya dakatar da rikodin da aka tsara yayin da waya ke kulle. Saita AMARadio zuwa Mara iyaka a saitunan baturi don ingantaccen rikodi a bango.</string>
     <string name="schedule_recording_battery_title">Ƙuntata baturi a bango yana aiki</string>
     <string name="schedule_recording_cancelled">An soke rikodin da aka tsara</string>
-    <string name="schedule_recording_choose_station">Zaɓi tasha</string>
-    <string name="schedule_recording_duration_summary">Tsawon lokaci: %1$s</string>
-    <string name="schedule_recording_end_time">Lokacin ƙarewa</string>
+    <string name="action_choose_station">Zaɓi tasha</string>
+    <string name="label_duration_summary">Tsawon lokaci: %1$s</string>
+    <string name="label_end_time">Lokacin ƙarewa</string>
     <string name="schedule_recording_error_duration_long">Rikodi ba zai iya wuce awanni 24 ba.</string>
     <string name="schedule_recording_error_duration_short">Dole ne rikodin ya kai aƙalla minti 1.</string>
     <string name="schedule_recording_error_failed">Ba a iya tsara rikodi ba.</string>
@@ -555,8 +555,8 @@
     <string name="schedule_recording_permission_message">Don fara rikodi a daidai lokacin da aka tsara, ba da damar ƙararrawa madaidaiciya ga AMARadio a saitunan tsarin.</string>
     <string name="schedule_recording_permission_title">Ana buƙatar izinin ƙararrawa madaidaiciya</string>
     <string name="schedule_recording_saved">An tsara rikodi: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Lokacin farawa</string>
-    <string name="schedule_recording_station">Tasha</string>
+    <string name="label_start_time">Lokacin farawa</string>
+    <string name="label_station">Tasha</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Canja zuwa agogon bugun kira</string>
     <string name="schedule_recording_time_picker_switch_to_input">Canja zuwa shigar da madannai</string>
     <string name="schedule_recording_upcoming_title">Rikodin da aka tsara</string>

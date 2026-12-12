@@ -543,9 +543,9 @@
     <string name="schedule_recording_battery_message">Batteryoptimalisering kan geskeduleerde opnames stop terwyl die foon gesluit is. Stel AMARadio op Onbeperk in die batteryinstellings vir betroubare agtergrondopname.</string>
     <string name="schedule_recording_battery_title">Agtergrondbatterybeperking aktief</string>
     <string name="schedule_recording_cancelled">Geskeduleerde opname gekanselleer</string>
-    <string name="schedule_recording_choose_station">Kies stasie</string>
-    <string name="schedule_recording_duration_summary">Tydsduur: %1$s</string>
-    <string name="schedule_recording_end_time">Eindtyd</string>
+    <string name="action_choose_station">Kies stasie</string>
+    <string name="label_duration_summary">Tydsduur: %1$s</string>
+    <string name="label_end_time">Eindtyd</string>
     <string name="schedule_recording_error_duration_long">Opname kan nie langer as 24 uur wees nie.</string>
     <string name="schedule_recording_error_duration_short">Opname moet minstens 1 minuut lank wees.</string>
     <string name="schedule_recording_error_failed">Kon nie opname skeduleer nie.</string>
@@ -557,8 +557,8 @@
     <string name="schedule_recording_permission_message">Om opnames op die presiese geskeduleerde tyd te begin, laat presiese alarms vir AMARadio in die stelselinstellings toe.</string>
     <string name="schedule_recording_permission_title">Presiese alarmtoestemming vereis</string>
     <string name="schedule_recording_saved">Opname geskeduleer: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Begintyd</string>
-    <string name="schedule_recording_station">Stasie</string>
+    <string name="label_start_time">Begintyd</string>
+    <string name="label_station">Stasie</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Skakel oor na horlosiewyser</string>
     <string name="schedule_recording_time_picker_switch_to_input">Skakel oor na sleutelbordinvoer</string>
     <string name="schedule_recording_upcoming_title">Geskeduleerde opnames</string>

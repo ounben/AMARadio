@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Pil optimizasyonu, telefon kilitliyken zamanlanmış kayıtları durdurabilir. Güvenilir arka plan kaydı için pil ayarlarında AMARadio\'yu Kısıtlanmamış olarak ayarlayın.</string>
     <string name="schedule_recording_battery_title">Arka plan pil kısıtlaması etkin</string>
     <string name="schedule_recording_cancelled">Zamanlanmış kayıt iptal edildi</string>
-    <string name="schedule_recording_choose_station">İstasyon seç</string>
-    <string name="schedule_recording_duration_summary">Süre: %1$s</string>
-    <string name="schedule_recording_end_time">Bitiş saati</string>
+    <string name="action_choose_station">İstasyon seç</string>
+    <string name="label_duration_summary">Süre: %1$s</string>
+    <string name="label_end_time">Bitiş saati</string>
     <string name="schedule_recording_error_duration_long">Kayıt süresi 24 saati geçemez.</string>
     <string name="schedule_recording_error_duration_short">Kayıt en az 1 dakika uzunluğunda olmalıdır.</string>
     <string name="schedule_recording_error_failed">Kayıt zamanlanamadı.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Kayıtları tam planlanan saatte başlatmak için sistem ayarlarında AMARadio için tam alarmlara izin verin.</string>
     <string name="schedule_recording_permission_title">Tam alarm izni gerekli</string>
     <string name="schedule_recording_saved">Kayıt zamanlandı: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Başlangıç saati</string>
-    <string name="schedule_recording_station">İstasyon</string>
+    <string name="label_start_time">Başlangıç saati</string>
+    <string name="label_station">İstasyon</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Saat kadranına geç</string>
     <string name="schedule_recording_time_picker_switch_to_input">Klavye girişine geç</string>
     <string name="schedule_recording_upcoming_title">Zamanlanmış kayıtlar</string>

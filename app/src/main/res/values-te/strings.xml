@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">ఫోన్ లాక్‌లో ఉన్నప్పుడు బ్యాటరీ ఆప్టిమైజేషన్ షెడ్యూల్ చేసిన రికార్డింగ్‌లను ఆపివేయవచ్చు. నమ్మదగిన బ్యాక్‌గ్రౌండ్ రికార్డింగ్ కోసం బ్యాటరీ సెట్టింగ్‌లలో AMARadio ని అపరిమితం (Unrestricted) గా సెట్ చేయండి.</string>
     <string name="schedule_recording_battery_title">బ్యాక్‌గ్రౌండ్ బ్యాటరీ పరిమితి క్రియాశీలంగా ఉంది</string>
     <string name="schedule_recording_cancelled">షెడ్యూల్ చేసిన రికార్డింగ్ రద్దు చేయబడింది</string>
-    <string name="schedule_recording_choose_station">స్టేషన్‌ను ఎంచుకోండి</string>
-    <string name="schedule_recording_duration_summary">వ్యవధి: %1$s</string>
-    <string name="schedule_recording_end_time">ముగింపు సమయం</string>
+    <string name="action_choose_station">స్టేషన్‌ను ఎంచుకోండి</string>
+    <string name="label_duration_summary">వ్యవధి: %1$s</string>
+    <string name="label_end_time">ముగింపు సమయం</string>
     <string name="schedule_recording_error_duration_long">రికార్డింగ్ 24 గంటలకు మించకూడదు.</string>
     <string name="schedule_recording_error_duration_short">రికార్డింగ్ కనీసం 1 నిమిషం నిడివి ఉండాలి.</string>
     <string name="schedule_recording_error_failed">రికార్డింగ్‌ను షెడ్యూల్ చేయడం సాధ్యపడలేదు.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">ఖచ్చితమైన షెడ్యూల్ సమయంలో రికార్డింగ్‌లను ప్రారంభించడానికి, సిస్టమ్ సెట్టింగ్‌లలో AMARadio కోసం ఖచ్చితమైన అలారాలను అనుమతించండి.</string>
     <string name="schedule_recording_permission_title">ఖచ్చితమైన అలారం అనుమతి అవసరం</string>
     <string name="schedule_recording_saved">రికార్డింగ్ షెడ్యూల్ చేయబడింది: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">ప్రారంభ సమయం</string>
-    <string name="schedule_recording_station">స్టేషన్</string>
+    <string name="label_start_time">ప్రారంభ సమయం</string>
+    <string name="label_station">స్టేషన్</string>
     <string name="schedule_recording_time_picker_switch_to_clock">క్లాక్ డయల్‌కు మార్చండి</string>
     <string name="schedule_recording_time_picker_switch_to_input">కీబోర్డ్ ఇన్‌పుట్‌కు మార్చండి</string>
     <string name="schedule_recording_upcoming_title">షెడ్యూల్ చేసిన రికార్డింగ్‌లు</string>

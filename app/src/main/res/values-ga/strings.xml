@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Is féidir le leas iomlán a bhaint ceallraí stop a chur le taifeadtaí sceidealta fad is atá an fón faoi ghlas. Socraigh AMARadio go Neamhshrianta i socruithe na ceallraí le haghaidh taifeadadh cúlra iontaofa.</string>
     <string name="schedule_recording_battery_title">Srian ceallraí cúlra gníomhach</string>
     <string name="schedule_recording_cancelled">Taifeadadh sceidealta curtha ar ceal</string>
-    <string name="schedule_recording_choose_station">Roghnaigh stáisiún</string>
-    <string name="schedule_recording_duration_summary">Fad: %1$s</string>
-    <string name="schedule_recording_end_time">Am deiridh</string>
+    <string name="action_choose_station">Roghnaigh stáisiún</string>
+    <string name="label_duration_summary">Fad: %1$s</string>
+    <string name="label_end_time">Am deiridh</string>
     <string name="schedule_recording_error_duration_long">Ní féidir leis an taifeadadh a bheith níos faide ná 24 uair an chloig.</string>
     <string name="schedule_recording_error_duration_short">Caithfidh an taifeadadh a bheith 1 nóiméad ar a laghad ar fad.</string>
     <string name="schedule_recording_error_failed">Níorbh fhéidir an taifeadadh a sceidealú.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Chun taifeadtaí a thosú ag an am beacht sceidealta, ceadaigh aláraim chruinne do AMARadio i socruithe an chórais.</string>
     <string name="schedule_recording_permission_title">Teastaíonn cead aláraim chruinn</string>
     <string name="schedule_recording_saved">Taifeadadh sceidealta: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Am tosaithe</string>
-    <string name="schedule_recording_station">Stáisiún</string>
+    <string name="label_start_time">Am tosaithe</string>
+    <string name="label_station">Stáisiún</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Athraigh chuig dhiail an chloig</string>
     <string name="schedule_recording_time_picker_switch_to_input">Athraigh chuig ionchur méarchláir</string>
     <string name="schedule_recording_upcoming_title">Taifeadtaí sceidealta</string>

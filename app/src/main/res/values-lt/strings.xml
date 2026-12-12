@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Baterijos optimizavimas gali sustabdyti suplanuotus įrašus, kai telefonas užrakintas. Kad įrašymas fone būtų patikimas, baterijos nustatymuose nustatykite AMARadio kaip „Neribojama“.</string>
     <string name="schedule_recording_battery_title">Aktyvus foninis baterijos apribojimas</string>
     <string name="schedule_recording_cancelled">Suplanuotas įrašas atšauktas</string>
-    <string name="schedule_recording_choose_station">Pasirinkti stotį</string>
-    <string name="schedule_recording_duration_summary">Trukmė: %1$s</string>
-    <string name="schedule_recording_end_time">Pabaigos laikas</string>
+    <string name="action_choose_station">Pasirinkti stotį</string>
+    <string name="label_duration_summary">Trukmė: %1$s</string>
+    <string name="label_end_time">Pabaigos laikas</string>
     <string name="schedule_recording_error_duration_long">Įrašas negali viršyti 24 valandų.</string>
     <string name="schedule_recording_error_duration_short">Įrašas turi būti bent 1 minutės trukmės.</string>
     <string name="schedule_recording_error_failed">Nepavyko suplanuoti įrašo.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Kad įrašymas prasidėtų tiksliai suplanuotu laiku, sistemos nustatymuose leiskite tikslius AMARadio žadintuvus.</string>
     <string name="schedule_recording_permission_title">Reikalingas tikslaus žadintuvo leidimas</string>
     <string name="schedule_recording_saved">Įrašas suplanuotas: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Pradžios laikas</string>
-    <string name="schedule_recording_station">Stotis</string>
+    <string name="label_start_time">Pradžios laikas</string>
+    <string name="label_station">Stotis</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Perjungti į laikrodžio ciferblatą</string>
     <string name="schedule_recording_time_picker_switch_to_input">Perjungti į įvestį klaviatūra</string>
     <string name="schedule_recording_upcoming_title">Suplanuoti įrašai</string>

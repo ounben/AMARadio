@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">फोन लॉक असताना बॅटरी ऑप्टिमायझेशन शेड्यूल केलेली रेकॉर्डिंग थांबवू शकते. विश्वसनीय पार्श्वभूमी रेकॉर्डिंगसाठी बॅटरी सेटिंग्जमध्ये AMARadio ला अमर्यादित (Unrestricted) वर सेट करा.</string>
     <string name="schedule_recording_battery_title">पार्श्वभूमी बॅटरी मर्यादा सक्रिय</string>
     <string name="schedule_recording_cancelled">शेड्यूल केलेले रेकॉर्डिंग रद्द केले</string>
-    <string name="schedule_recording_choose_station">स्टेशन निवडा</string>
-    <string name="schedule_recording_duration_summary">कालावधी: %1$s</string>
-    <string name="schedule_recording_end_time">समाप्ती वेळ</string>
+    <string name="action_choose_station">स्टेशन निवडा</string>
+    <string name="label_duration_summary">कालावधी: %1$s</string>
+    <string name="label_end_time">समाप्ती वेळ</string>
     <string name="schedule_recording_error_duration_long">रेकॉर्डिंग 24 तासांपेक्षा जास्त असू शकत नाही.</string>
     <string name="schedule_recording_error_duration_short">रेकॉर्डिंग किमान 1 मिनिटाचे असणे आवश्यक आहे.</string>
     <string name="schedule_recording_error_failed">रेकॉर्डिंग शेड्यूल करता आले नाही.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">अचूक नियोजित वेळी रेकॉर्डिंग सुरू करण्यासाठी, सिस्टम सेटिंग्जमध्ये AMARadio साठी अचूक अलार्मना अनुमती द्या.</string>
     <string name="schedule_recording_permission_title">अचूक अलार्म परवानगी आवश्यक आहे</string>
     <string name="schedule_recording_saved">रेकॉर्डिंग शेड्यूल केले: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">सुरुवातीची वेळ</string>
-    <string name="schedule_recording_station">स्टेशन</string>
+    <string name="label_start_time">सुरुवातीची वेळ</string>
+    <string name="label_station">स्टेशन</string>
     <string name="schedule_recording_time_picker_switch_to_clock">घड्याळ डायलवर स्विच करा</string>
     <string name="schedule_recording_time_picker_switch_to_input">कीबोर्ड इनपुटवर स्विच करा</string>
     <string name="schedule_recording_upcoming_title">शेड्यूल केलेली रेकॉर्डिंग्ज</string>

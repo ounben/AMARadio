@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">L\'ottimizzazione della batteria può interrompere le registrazioni pianificate a schermo bloccato. Imposta AMARadio su Senza restrizioni nelle impostazioni batteria per registrazioni in background affidabili.</string>
     <string name="schedule_recording_battery_title">Limitazione batteria in background attiva</string>
     <string name="schedule_recording_cancelled">Registrazione pianificata annullata</string>
-    <string name="schedule_recording_choose_station">Scegli stazione</string>
-    <string name="schedule_recording_duration_summary">Durata: %1$s</string>
-    <string name="schedule_recording_end_time">Ora di fine</string>
+    <string name="action_choose_station">Scegli stazione</string>
+    <string name="label_duration_summary">Durata: %1$s</string>
+    <string name="label_end_time">Ora di fine</string>
     <string name="schedule_recording_error_duration_long">La registrazione non può superare le 24 ore.</string>
     <string name="schedule_recording_error_duration_short">La registrazione deve durare almeno 1 minuto.</string>
     <string name="schedule_recording_error_failed">Impossibile pianificare la registrazione.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Per avviare le registrazioni all\'ora esatta pianificata, consenti gli allarmi esatti per AMARadio nelle impostazioni di sistema.</string>
     <string name="schedule_recording_permission_title">È richiesta l\'autorizzazione per allarmi esatti</string>
     <string name="schedule_recording_saved">Registrazione pianificata: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Ora di inizio</string>
-    <string name="schedule_recording_station">Stazione</string>
+    <string name="label_start_time">Ora di inizio</string>
+    <string name="label_station">Stazione</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Passa al quadrante dell\'orologio</string>
     <string name="schedule_recording_time_picker_switch_to_input">Passa alla tastiera</string>
     <string name="schedule_recording_upcoming_title">Registrazioni pianificate</string>

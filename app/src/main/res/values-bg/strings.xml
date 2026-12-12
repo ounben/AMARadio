@@ -540,9 +540,9 @@
     <string name="schedule_recording_battery_message">Оптимизацията на батерията може да спре насрочените записи, докато телефонът е заключен. Задайте „Без ограничения“ за AMARadio в настройките на батерията за надежден запис във фона.</string>
     <string name="schedule_recording_battery_title">Активно ограничение на батерията във фона</string>
     <string name="schedule_recording_cancelled">Насроченият запис е отменен</string>
-    <string name="schedule_recording_choose_station">Изберете станция</string>
-    <string name="schedule_recording_duration_summary">Продължителност: %1$s</string>
-    <string name="schedule_recording_end_time">Краен час</string>
+    <string name="action_choose_station">Изберете станция</string>
+    <string name="label_duration_summary">Продължителност: %1$s</string>
+    <string name="label_end_time">Краен час</string>
     <string name="schedule_recording_error_duration_long">Записът не може да надвишава 24 часа.</string>
     <string name="schedule_recording_error_duration_short">Записът трябва да е с продължителност поне 1 минута.</string>
     <string name="schedule_recording_error_failed">Записът не можа да бъде насрочен.</string>
@@ -554,8 +554,8 @@
     <string name="schedule_recording_permission_message">За да стартирате записите в точния насрочен час, разрешете точните аларми за AMARadio в системните настройки.</string>
     <string name="schedule_recording_permission_title">Изисква се разрешение за точни аларми</string>
     <string name="schedule_recording_saved">Насрочен запис: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Начален час</string>
-    <string name="schedule_recording_station">Станция</string>
+    <string name="label_start_time">Начален час</string>
+    <string name="label_station">Станция</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Превключване към циферблат</string>
     <string name="schedule_recording_time_picker_switch_to_input">Превключване към въвеждане от клавиатура</string>
     <string name="schedule_recording_upcoming_title">Насрочени записи</string>

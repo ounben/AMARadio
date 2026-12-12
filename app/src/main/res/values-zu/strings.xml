@@ -540,9 +540,9 @@
     <string name="schedule_recording_battery_message">Ukuthuthukiswa kwebhethri kungamisa ukuqopha okuhleliwe ngenkathi ifoni ikhiyiwe. Setha i-AMARadio ibe Engakhawulelwe (Unrestricted) kuzilungiselelo zebhethri ukuze uthole ukuqopha okuthembekile ngemuva.</string>
     <string name="schedule_recording_battery_title">Umkhawulo webhethri ongemuva uyasebenza</string>
     <string name="schedule_recording_cancelled">Ukuqopha okuhleliwe kukhanseliwe</string>
-    <string name="schedule_recording_choose_station">Khetha isiteshi</string>
-    <string name="schedule_recording_duration_summary">Ubude besikhathi: %1$s</string>
-    <string name="schedule_recording_end_time">Isikhathi sokuqeda</string>
+    <string name="action_choose_station">Khetha isiteshi</string>
+    <string name="label_duration_summary">Ubude besikhathi: %1$s</string>
+    <string name="label_end_time">Isikhathi sokuqeda</string>
     <string name="schedule_recording_error_duration_long">Ukuqopha akukwazi ukweqa amahora angu-24.</string>
     <string name="schedule_recording_error_duration_short">Ukuqopha kufanele kube okungenani umzuzu o-1 ubude.</string>
     <string name="schedule_recording_error_failed">Akukwazanga ukuhlela ukuqopha.</string>
@@ -554,8 +554,8 @@
     <string name="schedule_recording_permission_message">Ukuze uqale ukuqopha ngesikhathi esiqondile esihleliwe, vumela ama-alamu aqondile e-AMARadio kuzilungiselelo zesistimu.</string>
     <string name="schedule_recording_permission_title">Imvume ye-alamu eqondile iyadingeka</string>
     <string name="schedule_recording_saved">Ukuqopha kuhleliwe: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Isikhathi sokuqala</string>
-    <string name="schedule_recording_station">Isiteshi</string>
+    <string name="label_start_time">Isikhathi sokuqala</string>
+    <string name="label_station">Isiteshi</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Shintshela kokudayela kwewashi</string>
     <string name="schedule_recording_time_picker_switch_to_input">Shintshela kokufaka kwekhibhodi</string>
     <string name="schedule_recording_upcoming_title">Okuqoshiwe okuhleliwe</string>

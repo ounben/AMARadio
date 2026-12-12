@@ -541,9 +541,9 @@
     <string name="schedule_recording_battery_message">Утас түгжигдсэн үед батерей оновчлол төлөвлөсөн бичлэгийг зогсоож болзошгүй. Дэвсгэр дээр найдвартай бичихийн тулд батерейны тохиргооноос AMARadio-г Хязгааргүй болгож тохируулна уу.</string>
     <string name="schedule_recording_battery_title">Дэвсгэр батерейн хязгаарлалт идэвхтэй</string>
     <string name="schedule_recording_cancelled">Төлөвлөсөн бичлэг цуцлагдлаа</string>
-    <string name="schedule_recording_choose_station">Станц сонгох</string>
-    <string name="schedule_recording_duration_summary">Үргэлжлэх хугацаа: %1$s</string>
-    <string name="schedule_recording_end_time">Дуусах цаг</string>
+    <string name="action_choose_station">Станц сонгох</string>
+    <string name="label_duration_summary">Үргэлжлэх хугацаа: %1$s</string>
+    <string name="label_end_time">Дуусах цаг</string>
     <string name="schedule_recording_error_duration_long">Бичлэг 24 цагаас хэтрэхгүй байх ёстой.</string>
     <string name="schedule_recording_error_duration_short">Бичлэг дор хаяж 1 минут урт байх ёстой.</string>
     <string name="schedule_recording_error_failed">Бичлэгийг төлөвлөж чадсангүй.</string>
@@ -555,8 +555,8 @@
     <string name="schedule_recording_permission_message">Бичлэгийг яг төлөвлөсөн цагт эхлүүлэхийн тулд системийн тохиргооноос AMARadio-д нарийн дохиолол зөвшөөрнө үү.</string>
     <string name="schedule_recording_permission_title">Нарийн дохиоллын зөвшөөрөл шаардлагатай</string>
     <string name="schedule_recording_saved">Бичлэг төлөвлөгдлөө: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Эхлэх цаг</string>
-    <string name="schedule_recording_station">Станц</string>
+    <string name="label_start_time">Эхлэх цаг</string>
+    <string name="label_station">Станц</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Цагийн нүүр рүү шилжих</string>
     <string name="schedule_recording_time_picker_switch_to_input">Гарын оролт руу шилжих</string>
     <string name="schedule_recording_upcoming_title">Төлөвлөсөн бичлэгүүд</string>

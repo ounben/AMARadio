@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Telefon qulflangan paytda batareyani optimallashtirish rejalashtirilgan yozuvlarni to‘xtatishi mumkin. Fonda ishonchli yozish uchun batareya sozlamalarida AMARadio ni Cheklanmagan holatga sozlang.</string>
     <string name="schedule_recording_battery_title">Orqa fonda batareya cheklovi faol</string>
     <string name="schedule_recording_cancelled">Rejalashtirilgan yozuv bekor qilindi</string>
-    <string name="schedule_recording_choose_station">Stansiyani tanlang</string>
-    <string name="schedule_recording_duration_summary">Davomiyligi: %1$s</string>
-    <string name="schedule_recording_end_time">Tugash vaqti</string>
+    <string name="action_choose_station">Stansiyani tanlang</string>
+    <string name="label_duration_summary">Davomiyligi: %1$s</string>
+    <string name="label_end_time">Tugash vaqti</string>
     <string name="schedule_recording_error_duration_long">Yozuv 24 soatdan oshmasligi kerak.</string>
     <string name="schedule_recording_error_duration_short">Yozuv kamida 1 daqiqa davom etishi kerak.</string>
     <string name="schedule_recording_error_failed">Yozuvni rejalashtirib bo‘lmadi.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Yozuvlarni aniq rejalashtirilgan vaqtda boshlash uchun tizim sozlamalarida AMARadio uchun aniq signallarga ruxsat bering.</string>
     <string name="schedule_recording_permission_title">Aniq signal ruxsati talab qilinadi</string>
     <string name="schedule_recording_saved">Yozuv rejalashtirildi: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Boshlanish vaqti</string>
-    <string name="schedule_recording_station">Stansiya</string>
+    <string name="label_start_time">Boshlanish vaqti</string>
+    <string name="label_station">Stansiya</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Soat siferblatiga o‘tish</string>
     <string name="schedule_recording_time_picker_switch_to_input">Klaviatura kiritishiga o‘tish</string>
     <string name="schedule_recording_upcoming_title">Rejalashtirilgan yozuvlar</string>

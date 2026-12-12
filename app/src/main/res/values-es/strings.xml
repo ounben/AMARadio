@@ -538,9 +538,9 @@
     <string name="schedule_recording_battery_message">La optimización de batería puede detener las grabaciones programadas mientras el teléfono está bloqueado. Configura AMARadio en Sin restricciones en los ajustes de batería para grabar en segundo plano de forma fiable.</string>
     <string name="schedule_recording_battery_title">Restricción de batería en segundo plano activa</string>
     <string name="schedule_recording_cancelled">Grabación programada cancelada</string>
-    <string name="schedule_recording_choose_station">Elegir emisora</string>
-    <string name="schedule_recording_duration_summary">Duración: %1$s</string>
-    <string name="schedule_recording_end_time">Hora de fin</string>
+    <string name="action_choose_station">Elegir emisora</string>
+    <string name="label_duration_summary">Duración: %1$s</string>
+    <string name="label_end_time">Hora de fin</string>
     <string name="schedule_recording_error_duration_long">La grabación no puede superar las 24 horas.</string>
     <string name="schedule_recording_error_duration_short">La grabación debe durar al menos 1 minuto.</string>
     <string name="schedule_recording_error_failed">No se pudo programar la grabación.</string>
@@ -552,8 +552,8 @@
     <string name="schedule_recording_permission_message">Para iniciar las grabaciones a la hora exacta programada, permite alarmas exactas para AMARadio en los ajustes del sistema.</string>
     <string name="schedule_recording_permission_title">Se requiere permiso de alarma exacta</string>
     <string name="schedule_recording_saved">Grabación programada: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Hora de inicio</string>
-    <string name="schedule_recording_station">Emisora</string>
+    <string name="label_start_time">Hora de inicio</string>
+    <string name="label_station">Emisora</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Cambiar a esfera de reloj</string>
     <string name="schedule_recording_time_picker_switch_to_input">Cambiar a entrada de teclado</string>
     <string name="schedule_recording_upcoming_title">Grabaciones programadas</string>

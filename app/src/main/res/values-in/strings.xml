@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Pengoptimalan baterai dapat menghentikan rekaman terjadwal saat ponsel terkunci. Atur AMARadio ke Tidak terbatas di setelan baterai untuk perekaman latar belakang yang andal.</string>
     <string name="schedule_recording_battery_title">Pembatasan baterai latar belakang aktif</string>
     <string name="schedule_recording_cancelled">Rekaman terjadwal dibatalkan</string>
-    <string name="schedule_recording_choose_station">Pilih stasiun</string>
-    <string name="schedule_recording_duration_summary">Durasi: %1$s</string>
-    <string name="schedule_recording_end_time">Waktu selesai</string>
+    <string name="action_choose_station">Pilih stasiun</string>
+    <string name="label_duration_summary">Durasi: %1$s</string>
+    <string name="label_end_time">Waktu selesai</string>
     <string name="schedule_recording_error_duration_long">Rekaman tidak boleh lebih dari 24 jam.</string>
     <string name="schedule_recording_error_duration_short">Rekaman harus berdurasi minimal 1 menit.</string>
     <string name="schedule_recording_error_failed">Tidak dapat menjadwalkan rekaman.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Untuk memulai rekaman pada waktu terjadwal yang tepat, izinkan alarm tepat untuk AMARadio di setelan sistem.</string>
     <string name="schedule_recording_permission_title">Diperlukan izin alarm tepat</string>
     <string name="schedule_recording_saved">Rekaman dijadwalkan: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Waktu mulai</string>
-    <string name="schedule_recording_station">Stasiun</string>
+    <string name="label_start_time">Waktu mulai</string>
+    <string name="label_station">Stasiun</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Beralih ke tombol jam</string>
     <string name="schedule_recording_time_picker_switch_to_input">Beralih ke input keyboard</string>
     <string name="schedule_recording_upcoming_title">Rekaman terjadwal</string>

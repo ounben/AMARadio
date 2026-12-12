@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Оптимизацијата на батеријата може да ги запре закажаните снимања додека телефонот е заклучен. За сигурно снимање во заднина, поставете го AMARadio на „Неограничено“ во поставките за батерија.</string>
     <string name="schedule_recording_battery_title">Активно ограничување на батеријата во заднина</string>
     <string name="schedule_recording_cancelled">Закажаното снимање е откажано</string>
-    <string name="schedule_recording_choose_station">Избери станица</string>
-    <string name="schedule_recording_duration_summary">Времетраење: %1$s</string>
-    <string name="schedule_recording_end_time">Време на завршување</string>
+    <string name="action_choose_station">Избери станица</string>
+    <string name="label_duration_summary">Времетраење: %1$s</string>
+    <string name="label_end_time">Време на завршување</string>
     <string name="schedule_recording_error_duration_long">Снимањето не може да трае подолго од 24 часа.</string>
     <string name="schedule_recording_error_duration_short">Снимањето мора да трае најмалку 1 минута.</string>
     <string name="schedule_recording_error_failed">Снимањето не можеше да се закаже.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">За да започне снимањето во точно закажаното време, дозволете точни аларми за AMARadio во системските поставки.</string>
     <string name="schedule_recording_permission_title">Потребна е дозвола за точни аларми</string>
     <string name="schedule_recording_saved">Снимањето е закажано: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Време на почеток</string>
-    <string name="schedule_recording_station">Станица</string>
+    <string name="label_start_time">Време на почеток</string>
+    <string name="label_station">Станица</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Префрли на бројчаник на часовник</string>
     <string name="schedule_recording_time_picker_switch_to_input">Префрли на внесување со тастатура</string>
     <string name="schedule_recording_upcoming_title">Закажани снимања</string>

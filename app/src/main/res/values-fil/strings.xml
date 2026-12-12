@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Maaaring ihinto ng pag-optimize ng baterya ang mga naka-iskedyul na pag-record habang naka-lock ang telepono. Itakda ang AMARadio sa Walang limitasyon sa mga setting ng baterya para sa maaasahang background recording.</string>
     <string name="schedule_recording_battery_title">Aktibo ang paghihigpit sa baterya sa background</string>
     <string name="schedule_recording_cancelled">Kinansela ang nakaiskedyul na pag-record</string>
-    <string name="schedule_recording_choose_station">Pumili ng istasyon</string>
-    <string name="schedule_recording_duration_summary">Tagal: %1$s</string>
-    <string name="schedule_recording_end_time">Oras ng pagtatapos</string>
+    <string name="action_choose_station">Pumili ng istasyon</string>
+    <string name="label_duration_summary">Tagal: %1$s</string>
+    <string name="label_end_time">Oras ng pagtatapos</string>
     <string name="schedule_recording_error_duration_long">Hindi maaaring lumampas sa 24 oras ang pag-record.</string>
     <string name="schedule_recording_error_duration_short">Dapat na hindi bababa sa 1 minuto ang haba ng pag-record.</string>
     <string name="schedule_recording_error_failed">Hindi na-iskedyul ang pag-record.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Upang masimulan ang mga pag-record sa eksaktong nakaiskedyul na oras, payagan ang mga eksaktong alarma para sa AMARadio sa mga setting ng system.</string>
     <string name="schedule_recording_permission_title">Kinakailangan ang pahintulot sa eksaktong alarma</string>
     <string name="schedule_recording_saved">Naka-iskedyul ang pag-record: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Oras ng pagsisimula</string>
-    <string name="schedule_recording_station">Istasyon</string>
+    <string name="label_start_time">Oras ng pagsisimula</string>
+    <string name="label_station">Istasyon</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Lumipat sa dial ng orasan</string>
     <string name="schedule_recording_time_picker_switch_to_input">Lumipat sa keyboard input</string>
     <string name="schedule_recording_upcoming_title">Mga naka-iskedyul na pag-record</string>

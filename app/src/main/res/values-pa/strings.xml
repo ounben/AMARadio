@@ -541,9 +541,9 @@
     <string name="schedule_recording_battery_message">ਫ਼ੋਨ ਲਾਕ ਹੋਣ ਵੇਲੇ ਬੈਟਰੀ ਔਪਟੀਮਾਈਜ਼ੇਸ਼ਨ ਸ਼ਡਿਊਲ ਕੀਤੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਨੂੰ ਰੋਕ ਸਕਦੀ ਹੈ। ਭਰੋਸੇਯੋਗ ਬੈਕਗ੍ਰਾਊਂਡ ਰਿਕਾਰਡਿੰਗ ਲਈ ਬੈਟਰੀ ਸੈਟਿੰਗਾਂ ਵਿੱਚ AMARadio ਨੂੰ ਬੇਰੋਕ (Unrestricted) \'ਤੇ ਸੈੱਟ ਕਰੋ।</string>
     <string name="schedule_recording_battery_title">ਬੈਕਗ੍ਰਾਊਂਡ ਬੈਟਰੀ ਪਾਬੰਦੀ ਸਰਗਰਮ</string>
     <string name="schedule_recording_cancelled">ਸ਼ਡਿਊਲ ਕੀਤੀ ਰਿਕਾਰਡਿੰਗ ਰੱਦ ਕੀਤੀ ਗਈ</string>
-    <string name="schedule_recording_choose_station">ਸਟੇਸ਼ਨ ਚੁਣੋ</string>
-    <string name="schedule_recording_duration_summary">ਮਿਆਦ: %1$s</string>
-    <string name="schedule_recording_end_time">ਸਮਾਪਤੀ ਸਮਾਂ</string>
+    <string name="action_choose_station">ਸਟੇਸ਼ਨ ਚੁਣੋ</string>
+    <string name="label_duration_summary">ਮਿਆਦ: %1$s</string>
+    <string name="label_end_time">ਸਮਾਪਤੀ ਸਮਾਂ</string>
     <string name="schedule_recording_error_duration_long">ਰਿਕਾਰਡਿੰਗ 24 ਘੰਟਿਆਂ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦੀ।</string>
     <string name="schedule_recording_error_duration_short">ਰਿਕਾਰਡਿੰਗ ਘੱਟੋ-ਘੱਟ 1 ਮਿੰਟ ਲੰਬੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।</string>
     <string name="schedule_recording_error_failed">ਰਿਕਾਰਡਿੰਗ ਸ਼ਡਿਊਲ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।</string>
@@ -555,8 +555,8 @@
     <string name="schedule_recording_permission_message">ਨਿਰਧਾਰਤ ਸਹੀ ਸਮੇਂ \'ਤੇ ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਕਰਨ ਲਈ, ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਵਿੱਚ AMARadio ਲਈ ਸਹੀ ਅਲਾਰਮ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।</string>
     <string name="schedule_recording_permission_title">ਸਹੀ ਅਲਾਰਮ ਇਜਾਜ਼ਤ ਲੋੜੀਂਦੀ ਹੈ</string>
     <string name="schedule_recording_saved">ਰਿਕਾਰਡਿੰਗ ਸ਼ਡਿਊਲ ਹੋਈ: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">ਸ਼ੁਰੂਆਤੀ ਸਮਾਂ</string>
-    <string name="schedule_recording_station">ਸਟੇਸ਼ਨ</string>
+    <string name="label_start_time">ਸ਼ੁਰੂਆਤੀ ਸਮਾਂ</string>
+    <string name="label_station">ਸਟੇਸ਼ਨ</string>
     <string name="schedule_recording_time_picker_switch_to_clock">ਘੜੀ ਡਾਇਲ \'ਤੇ ਜਾਓ</string>
     <string name="schedule_recording_time_picker_switch_to_input">ਕੀਬੋਰਡ ਇਨਪੁਟ \'ਤੇ ਜਾਓ</string>
     <string name="schedule_recording_upcoming_title">ਸ਼ਡਿਊਲ ਕੀਤੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ</string>

@@ -540,9 +540,9 @@
     <string name="schedule_recording_battery_message">ስልኩ ሲቆለፍ የባትሪ ማመቻቸት የታቀዱ ቀረጻዎችን ሊያቆም ይችላል። አስተማማኝ የጀርባ ቀረጻ ለማግኘት በባትሪ ቅንብሮች ውስጥ AMARadioን ወደ ያልተገደበ ያቀናብሩ።</string>
     <string name="schedule_recording_battery_title">የበስተጀርባ የባትሪ ገደብ ንቁ ነው</string>
     <string name="schedule_recording_cancelled">የታቀደ ቀረጻ ተሰርዟል</string>
-    <string name="schedule_recording_choose_station">ጣቢያ ይምረጡ</string>
-    <string name="schedule_recording_duration_summary">ቆይታ፦ %1$s</string>
-    <string name="schedule_recording_end_time">የማብቂያ ሰዓት</string>
+    <string name="action_choose_station">ጣቢያ ይምረጡ</string>
+    <string name="label_duration_summary">ቆይታ፦ %1$s</string>
+    <string name="label_end_time">የማብቂያ ሰዓት</string>
     <string name="schedule_recording_error_duration_long">ቀረጻ ከ24 ሰዓታት መብለጥ አይችልም።</string>
     <string name="schedule_recording_error_duration_short">ቀረጻ ቢያንስ 1 ደቂቃ ርዝመት ሊኖረው ይገባል።</string>
     <string name="schedule_recording_error_failed">ቀረጻን መርሐግብር ማስያዝ አልተቻለም።</string>
@@ -554,8 +554,8 @@
     <string name="schedule_recording_permission_message">ቀረጻዎችን በትክክለኛው መርሐግብር ለመጀመር በስርዓት ቅንብሮች ውስጥ ለAMARadio ትክክለኛ ማንቂያዎችን ይፍቀዱ።</string>
     <string name="schedule_recording_permission_title">ትክክለኛ የማንቂያ ፈቃድ ያስፈልጋል</string>
     <string name="schedule_recording_saved">ቀረጻ መርሐግብር ተይዞለታል፦ %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">የመጀመሪያ ሰዓት</string>
-    <string name="schedule_recording_station">ጣቢያ</string>
+    <string name="label_start_time">የመጀመሪያ ሰዓት</string>
+    <string name="label_station">ጣቢያ</string>
     <string name="schedule_recording_time_picker_switch_to_clock">ወደ ሰዓት መደወያ ቀይር</string>
     <string name="schedule_recording_time_picker_switch_to_input">ወደ ቁልፍ ሰሌዳ ግቤት ቀይር</string>
     <string name="schedule_recording_upcoming_title">የታቀዱ ቀረጻዎች</string>

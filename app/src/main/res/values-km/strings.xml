@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">ការបង្កើនប្រសិទ្ធភាពថ្មអាចបញ្ឈប់ការថតតាមកាលវិភាគខណៈពេលទូរស័ព្ទជាប់សោ។ កំណត់ AMARadio ជា «គ្មានដែនកំណត់» ក្នុងការកំណត់ថ្ម ដើម្បីថតនៅផ្ទៃខាងក្រោយដោយទុកចិត្តបាន។</string>
     <string name="schedule_recording_battery_title">ការរឹតបន្តឹងថ្មនៅផ្ទៃខាងក្រោយសកម្ម</string>
     <string name="schedule_recording_cancelled">បានបោះបង់ការថតតាមកាលវិភាគ</string>
-    <string name="schedule_recording_choose_station">ជ្រើសរើសស្ថានីយ</string>
-    <string name="schedule_recording_duration_summary">រយៈពេល៖ %1$s</string>
-    <string name="schedule_recording_end_time">ម៉ោងបញ្ចប់</string>
+    <string name="action_choose_station">ជ្រើសរើសស្ថានីយ</string>
+    <string name="label_duration_summary">រយៈពេល៖ %1$s</string>
+    <string name="label_end_time">ម៉ោងបញ្ចប់</string>
     <string name="schedule_recording_error_duration_long">ការថតមិនអាចលើសពី 24 ម៉ោងបានទេ។</string>
     <string name="schedule_recording_error_duration_short">ការថតត្រូវមានរយៈពេលយ៉ាងហោចណាស់ 1 នាទី។</string>
     <string name="schedule_recording_error_failed">មិនអាចកំណត់ពេលថតបានទេ។</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">ដើម្បីចាប់ផ្តើមថតនៅពេលវេលាកំណត់ពិតប្រាកដ សូមអនុញ្ញាតការជូនដំណឹងច្បាស់លាស់សម្រាប់ AMARadio ក្នុងការកំណត់ប្រព័ន្ធ។</string>
     <string name="schedule_recording_permission_title">ទាមទារការអនុញ្ញាតសំឡេងរោទិ៍ច្បាស់លាស់</string>
     <string name="schedule_recording_saved">បានកំណត់ពេលថត៖ %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">ម៉ោងចាប់ផ្តើម</string>
-    <string name="schedule_recording_station">ស្ថានីយ</string>
+    <string name="label_start_time">ម៉ោងចាប់ផ្តើម</string>
+    <string name="label_station">ស្ថានីយ</string>
     <string name="schedule_recording_time_picker_switch_to_clock">ប្ដូរទៅផ្ទៃនាឡិកា</string>
     <string name="schedule_recording_time_picker_switch_to_input">ប្ដូរទៅបញ្ចូលដោយក្តារចុច</string>
     <string name="schedule_recording_upcoming_title">ការថតតាមកាលវិភាគ</string>

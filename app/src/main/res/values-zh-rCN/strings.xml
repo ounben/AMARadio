@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">锁屏时电池优化可能会停止定时录音。为保证后台可靠录音，请在电池设置中将 AMARadio 设为“无限制”。</string>
     <string name="schedule_recording_battery_title">后台电池限制已启用</string>
     <string name="schedule_recording_cancelled">已取消定时录音</string>
-    <string name="schedule_recording_choose_station">选择电台</string>
-    <string name="schedule_recording_duration_summary">时长：%1$s</string>
-    <string name="schedule_recording_end_time">结束时间</string>
+    <string name="action_choose_station">选择电台</string>
+    <string name="label_duration_summary">时长：%1$s</string>
+    <string name="label_end_time">结束时间</string>
     <string name="schedule_recording_error_duration_long">录音时长不能超过 24 小时。</string>
     <string name="schedule_recording_error_duration_short">录音时长必须至少为 1 分钟。</string>
     <string name="schedule_recording_error_failed">无法安排定时录音。</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">要在准确的预定时间开始录音，请在系统设置中允许 AMARadio 使用精确闹钟。</string>
     <string name="schedule_recording_permission_title">需要精确闹钟权限</string>
     <string name="schedule_recording_saved">已安排录音：%1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">开始时间</string>
-    <string name="schedule_recording_station">电台</string>
+    <string name="label_start_time">开始时间</string>
+    <string name="label_station">电台</string>
     <string name="schedule_recording_time_picker_switch_to_clock">切换到时钟表盘</string>
     <string name="schedule_recording_time_picker_switch_to_input">切换到键盘输入</string>
     <string name="schedule_recording_upcoming_title">定时录音</string>

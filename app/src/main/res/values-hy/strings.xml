@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Մարտկոցի օպտիմալացումը կարող է դադարեցնել պլանավորված ձայնագրությունները, երբ հեռախոսը կողպված է։ Ֆոնային հուսալի ձայնագրման համար մարտկոցի կարգավորումներում AMARadio-ն դրեք «Անսահմանափակ»։</string>
     <string name="schedule_recording_battery_title">Ֆոնային մարտկոցի սահմանափակումն ակտիվ է</string>
     <string name="schedule_recording_cancelled">Պլանավորված ձայնագրությունը չեղարկվեց</string>
-    <string name="schedule_recording_choose_station">Ընտրել կայանը</string>
-    <string name="schedule_recording_duration_summary">Տևողությունը. %1$s</string>
-    <string name="schedule_recording_end_time">Ավարտի ժամանակը</string>
+    <string name="action_choose_station">Ընտրել կայանը</string>
+    <string name="label_duration_summary">Տևողությունը. %1$s</string>
+    <string name="label_end_time">Ավարտի ժամանակը</string>
     <string name="schedule_recording_error_duration_long">Ձայնագրությունը չի կարող գերազանցել 24 ժամը։</string>
     <string name="schedule_recording_error_duration_short">Ձայնագրությունը պետք է տևի առնվազն 1 րոպե։</string>
     <string name="schedule_recording_error_failed">Չհաջողվեց պլանավորել ձայնագրությունը։</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Ձայնագրությունները ճիշտ պլանավորված ժամին սկսելու համար համակարգի կարգավորումներում թույլատրեք ճշգրիտ ահազանգեր AMARadio-ի համար։</string>
     <string name="schedule_recording_permission_title">Պահանջվում է ճշգրիտ ահազանգի թույլտվություն</string>
     <string name="schedule_recording_saved">Ձայնագրությունը պլանավորվեց. %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Սկսելու ժամանակը</string>
-    <string name="schedule_recording_station">Կայան</string>
+    <string name="label_start_time">Սկսելու ժամանակը</string>
+    <string name="label_station">Կայան</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Անցնել ժամացույցի թվատախտակին</string>
     <string name="schedule_recording_time_picker_switch_to_input">Անցնել ստեղնաշարով մուտքագրմանը</string>
     <string name="schedule_recording_upcoming_title">Պլանավորված ձայնագրություններ</string>

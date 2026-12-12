@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">फोन लक हुँदा ब्याट्री अप्टिमाइजेसनले निर्धारित रेकर्डिङ रोक्न सक्छ। भरपर्दो पृष्ठभूमि रेकर्डिङका लागि ब्याट्री सेटिङमा AMARadio लाई अप्रतिबन्धित (Unrestricted) मा सेट गर्नुहोस्।</string>
     <string name="schedule_recording_battery_title">पृष्ठभूमि ब्याट्री प्रतिबन्ध सक्रिय</string>
     <string name="schedule_recording_cancelled">निर्धारित रेकर्डिङ रद्द गरियो</string>
-    <string name="schedule_recording_choose_station">स्टेसन छान्नुहोस्</string>
-    <string name="schedule_recording_duration_summary">अवधि: %1$s</string>
-    <string name="schedule_recording_end_time">अन्त्य समय</string>
+    <string name="action_choose_station">स्टेसन छान्नुहोस्</string>
+    <string name="label_duration_summary">अवधि: %1$s</string>
+    <string name="label_end_time">अन्त्य समय</string>
     <string name="schedule_recording_error_duration_long">रेकर्डिङ २४ घण्टाभन्दा लामो हुन सक्दैन।</string>
     <string name="schedule_recording_error_duration_short">रेकर्डिङ कम्तीमा १ मिनेट लामो हुनुपर्छ।</string>
     <string name="schedule_recording_error_failed">रेकर्डिङ तालिका बनाउन सकिएन।</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">ठिक निर्धारित समयमा रेकर्डिङ सुरु गर्न, प्रणाली सेटिङमा AMARadio का लागि यकिन अलार्महरूलाई अनुमति दिनुहोस्।</string>
     <string name="schedule_recording_permission_title">यकिन अलार्म अनुमति आवश्यक छ</string>
     <string name="schedule_recording_saved">रेकर्डिङ तालिका बनाइयो: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">सुरु समय</string>
-    <string name="schedule_recording_station">स्टेसन</string>
+    <string name="label_start_time">सुरु समय</string>
+    <string name="label_station">स्टेसन</string>
     <string name="schedule_recording_time_picker_switch_to_clock">घडी डायलमा स्विच गर्नुहोस्</string>
     <string name="schedule_recording_time_picker_switch_to_input">किबोर्ड इनपुटमा स्विच गर्नुहोस्</string>
     <string name="schedule_recording_upcoming_title">निर्धारित रेकर्डिङहरू</string>

@@ -541,9 +541,9 @@
     <string name="schedule_recording_battery_message">Телефон кулпуланып турганда батареяны оптималдаштыруу пландаштырылган жаздырууларды токтотушу мүмкүн. Фондо ишенимдүү жаздыруу үчүн батарея жөндөөлөрүнөн AMARadioну «Чексиз» деп коюңуз.</string>
     <string name="schedule_recording_battery_title">Фондук батарея чектөөсү активдүү</string>
     <string name="schedule_recording_cancelled">Пландаштырылган жаздыруу жокко чыгарылды</string>
-    <string name="schedule_recording_choose_station">Станцияны тандоо</string>
-    <string name="schedule_recording_duration_summary">Узактыгы: %1$s</string>
-    <string name="schedule_recording_end_time">Аяктоо убактысы</string>
+    <string name="action_choose_station">Станцияны тандоо</string>
+    <string name="label_duration_summary">Узактыгы: %1$s</string>
+    <string name="label_end_time">Аяктоо убактысы</string>
     <string name="schedule_recording_error_duration_long">Жаздыруу 24 сааттан ашпашы керек.</string>
     <string name="schedule_recording_error_duration_short">Жаздыруунун узактыгы кеминде 1 мүнөт болушу керек.</string>
     <string name="schedule_recording_error_failed">Жаздырууну пландаштыруу мүмкүн болгон жок.</string>
@@ -555,8 +555,8 @@
     <string name="schedule_recording_permission_message">Жаздырууларды так пландаштырылган убакта баштоо үчүн тутум жөндөөлөрүнөн AMARadio үчүн так ойготкучтарга уруксат бериңиз.</string>
     <string name="schedule_recording_permission_title">Так ойготкуч уруксаты талап кылынат</string>
     <string name="schedule_recording_saved">Жаздыруу пландаштырылды: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Башталуу убактысы</string>
-    <string name="schedule_recording_station">Станция</string>
+    <string name="label_start_time">Башталуу убактысы</string>
+    <string name="label_station">Станция</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Саат циферблатына которулуу</string>
     <string name="schedule_recording_time_picker_switch_to_input">Баскычтоп киргизүүгө которулуу</string>
     <string name="schedule_recording_upcoming_title">Пландаштырылган жаздыруулар</string>

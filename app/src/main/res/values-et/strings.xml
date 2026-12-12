@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Aku optimeerimine võib lukustatud telefoni korral ajastatud salvestused peatada. Usaldusväärseks taustasalvestuseks määra AMARadio akuseadetes olekusse Piiramatu.</string>
     <string name="schedule_recording_battery_title">Taustaaku piirang on aktiivne</string>
     <string name="schedule_recording_cancelled">Ajastatud salvestus tühistati</string>
-    <string name="schedule_recording_choose_station">Vali jaam</string>
-    <string name="schedule_recording_duration_summary">Kestus: %1$s</string>
-    <string name="schedule_recording_end_time">Lõppaeg</string>
+    <string name="action_choose_station">Vali jaam</string>
+    <string name="label_duration_summary">Kestus: %1$s</string>
+    <string name="label_end_time">Lõppaeg</string>
     <string name="schedule_recording_error_duration_long">Salvestus ei tohi ületada 24 tundi.</string>
     <string name="schedule_recording_error_duration_short">Salvestus peab olema vähemalt 1 minut pikk.</string>
     <string name="schedule_recording_error_failed">Salvestust ei saanud ajastada.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Salvestuste täpsel ajastatud ajal alustamiseks luba süsteemiseadetes AMARadio jaoks täpsed äratused.</string>
     <string name="schedule_recording_permission_title">Vajalik on täpse äratuse luba</string>
     <string name="schedule_recording_saved">Salvestus ajastatud: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Algusaeg</string>
-    <string name="schedule_recording_station">Jaam</string>
+    <string name="label_start_time">Algusaeg</string>
+    <string name="label_station">Jaam</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Lülitu kellakuvale</string>
     <string name="schedule_recording_time_picker_switch_to_input">Lülitu klaviatuurisisendile</string>
     <string name="schedule_recording_upcoming_title">Ajastatud salvestused</string>

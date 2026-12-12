@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Аптымізацыя батарэі можа спыняць запланаваныя запісы, калі тэлефон заблакіраваны. Для надзейнага фонавага запісу ўкажыце для AMARadio рэжым «Без абмежаванняў» у наладах батарэі.</string>
     <string name="schedule_recording_battery_title">Фонавае абмежаванне батарэі актыўнае</string>
     <string name="schedule_recording_cancelled">Запланаваны запіс скасаваны</string>
-    <string name="schedule_recording_choose_station">Выбраць станцыю</string>
-    <string name="schedule_recording_duration_summary">Працягласць: %1$s</string>
-    <string name="schedule_recording_end_time">Час заканчэння</string>
+    <string name="action_choose_station">Выбраць станцыю</string>
+    <string name="label_duration_summary">Працягласць: %1$s</string>
+    <string name="label_end_time">Час заканчэння</string>
     <string name="schedule_recording_error_duration_long">Запіс не можа перавышаць 24 гадзіны.</string>
     <string name="schedule_recording_error_duration_short">Запіс павінен доўжыцца не менш за 1 хвіліну.</string>
     <string name="schedule_recording_error_failed">Не ўдалося запланаваць запіс.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Каб пачынаць запісы ў дакладна запланаваны час, дазвольце дакладныя будзільнікі для AMARadio ў наладах сістэмы.</string>
     <string name="schedule_recording_permission_title">Патрабуецца дазвол на дакладныя будзільнікі</string>
     <string name="schedule_recording_saved">Запіс запланаваны: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Час пачатку</string>
-    <string name="schedule_recording_station">Станцыя</string>
+    <string name="label_start_time">Час пачатку</string>
+    <string name="label_station">Станцыя</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Пераключыцца на цыферблат</string>
     <string name="schedule_recording_time_picker_switch_to_input">Пераключыцца на ўвод з клавіятуры</string>
     <string name="schedule_recording_upcoming_title">Запланаваныя запісы</string>

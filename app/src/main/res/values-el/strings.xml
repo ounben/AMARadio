@@ -541,9 +541,9 @@
     <string name="schedule_recording_battery_message">Η βελτιστοποίηση μπαταρίας μπορεί να σταματήσει τις προγραμματισμένες εγγραφές όσο το τηλέφωνο είναι κλειδωμένο. Ορίστε το AMARadio ως Χωρίς περιορισμούς στις ρυθμίσεις μπαταρίας για αξιόπιστη εγγραφή στο παρασκήνιο.</string>
     <string name="schedule_recording_battery_title">Ενεργός περιορισμός μπαταρίας στο παρασκήνιο</string>
     <string name="schedule_recording_cancelled">Η προγραμματισμένη εγγραφή ακυρώθηκε</string>
-    <string name="schedule_recording_choose_station">Επιλογή σταθμού</string>
-    <string name="schedule_recording_duration_summary">Διάρκεια: %1$s</string>
-    <string name="schedule_recording_end_time">Ώρα λήξης</string>
+    <string name="action_choose_station">Επιλογή σταθμού</string>
+    <string name="label_duration_summary">Διάρκεια: %1$s</string>
+    <string name="label_end_time">Ώρα λήξης</string>
     <string name="schedule_recording_error_duration_long">Η εγγραφή δεν μπορεί να υπερβαίνει τις 24 ώρες.</string>
     <string name="schedule_recording_error_duration_short">Η εγγραφή πρέπει να διαρκεί τουλάχιστον 1 λεπτό.</string>
     <string name="schedule_recording_error_failed">Δεν ήταν δυνατός ο προγραμματισμός της εγγραφής.</string>
@@ -555,8 +555,8 @@
     <string name="schedule_recording_permission_message">Για να ξεκινούν οι εγγραφές την ακριβή προγραμματισμένη ώρα, επιτρέψτε τους ακριβείς συναγερμούς για το AMARadio στις ρυθμίσεις συστήματος.</string>
     <string name="schedule_recording_permission_title">Απαιτείται άδεια ακριβών συναγερμών</string>
     <string name="schedule_recording_saved">Η εγγραφή προγραμματίστηκε: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Ώρα έναρξης</string>
-    <string name="schedule_recording_station">Σταθμός</string>
+    <string name="label_start_time">Ώρα έναρξης</string>
+    <string name="label_station">Σταθμός</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Μετάβαση σε επιλογέα ρολογιού</string>
     <string name="schedule_recording_time_picker_switch_to_input">Μετάβαση σε πληκτρολόγηση</string>
     <string name="schedule_recording_upcoming_title">Προγραμματισμένες εγγραφές</string>

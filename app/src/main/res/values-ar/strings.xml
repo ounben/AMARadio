@@ -541,9 +541,9 @@
     <string name="schedule_recording_battery_message">يمكن أن يؤدي تحسين البطارية إلى إيقاف التسجيلات المجدولة أثناء قفل الهاتف. اضبط AMARadio على غير مقيد في إعدادات البطارية لتسجيل موثوق في الخلفية.</string>
     <string name="schedule_recording_battery_title">تقييد البطارية في الخلفية نشط</string>
     <string name="schedule_recording_cancelled">تم إلغاء التسجيل المجدول</string>
-    <string name="schedule_recording_choose_station">اختر المحطة</string>
-    <string name="schedule_recording_duration_summary">المدة: %1$s</string>
-    <string name="schedule_recording_end_time">وقت الانتهاء</string>
+    <string name="action_choose_station">اختر المحطة</string>
+    <string name="label_duration_summary">المدة: %1$s</string>
+    <string name="label_end_time">وقت الانتهاء</string>
     <string name="schedule_recording_error_duration_long">لا يمكن أن يتجاوز التسجيل 24 ساعة.</string>
     <string name="schedule_recording_error_duration_short">يجب أن تكون مدة التسجيل دقيقة واحدة على الأقل.</string>
     <string name="schedule_recording_error_failed">تعذرت جدولة التسجيل.</string>
@@ -555,8 +555,8 @@
     <string name="schedule_recording_permission_message">لبدء التسجيلات في الوقت المجدول بدقة، اسمح بالمنبهات الدقيقة لتطبيق AMARadio في إعدادات النظام.</string>
     <string name="schedule_recording_permission_title">يلزم إذن المنبه الدقيق</string>
     <string name="schedule_recording_saved">تمت جدولة التسجيل: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">وقت البدء</string>
-    <string name="schedule_recording_station">المحطة</string>
+    <string name="label_start_time">وقت البدء</string>
+    <string name="label_station">المحطة</string>
     <string name="schedule_recording_time_picker_switch_to_clock">التبديل إلى قرص الساعة</string>
     <string name="schedule_recording_time_picker_switch_to_input">التبديل إلى إدخال لوحة المفاتيح</string>
     <string name="schedule_recording_upcoming_title">التسجيلات المجدولة</string>

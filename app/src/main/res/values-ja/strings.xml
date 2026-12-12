@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">画面ロック中、バッテリー最適化によって予約録音が停止されることがあります。安定したバックグラウンド録音のため、バッテリー設定で AMARadio を「制限なし」に設定してください。</string>
     <string name="schedule_recording_battery_title">バックグラウンドのバッテリー制限が有効です</string>
     <string name="schedule_recording_cancelled">予約録音をキャンセルしました</string>
-    <string name="schedule_recording_choose_station">放送局を選択</string>
-    <string name="schedule_recording_duration_summary">長さ: %1$s</string>
-    <string name="schedule_recording_end_time">終了時刻</string>
+    <string name="action_choose_station">放送局を選択</string>
+    <string name="label_duration_summary">長さ: %1$s</string>
+    <string name="label_end_time">終了時刻</string>
     <string name="schedule_recording_error_duration_long">録音時間は 24 時間を超えることはできません。</string>
     <string name="schedule_recording_error_duration_short">録音時間は 1 分以上にしてください。</string>
     <string name="schedule_recording_error_failed">録音を予約できませんでした。</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">予約した正確な時刻に録音を開始するには、システム設定で AMARadio の正確なアラームを許可してください。</string>
     <string name="schedule_recording_permission_title">正確なアラームの許可が必要です</string>
     <string name="schedule_recording_saved">録音を予約しました: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">開始時刻</string>
-    <string name="schedule_recording_station">放送局</string>
+    <string name="label_start_time">開始時刻</string>
+    <string name="label_station">放送局</string>
     <string name="schedule_recording_time_picker_switch_to_clock">時計の文字盤に切り替え</string>
     <string name="schedule_recording_time_picker_switch_to_input">キーボード入力に切り替え</string>
     <string name="schedule_recording_upcoming_title">予約済みの録音</string>

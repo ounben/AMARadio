@@ -541,9 +541,9 @@
     <string name="schedule_recording_battery_message">Ukuphucula ibhetri kunokumisa ushicilelo olucwangcisiweyo xa ifowuni itshixiwe. Cwangcisa i-AMARadio ukuba ingabinamda (Unrestricted) kwisetingi zebhetri ukuze urekhode ngasemva ngokuthembekileyo.</string>
     <string name="schedule_recording_battery_title">Isithintelo sebhetri yangasemva siyasebenza</string>
     <string name="schedule_recording_cancelled">Ushicilelo olucwangcisiweyo lurhoxisiwe</string>
-    <string name="schedule_recording_choose_station">Khetha isitishi</string>
-    <string name="schedule_recording_duration_summary">Ubude bexesha: %1$s</string>
-    <string name="schedule_recording_end_time">Ixesha lokuphela</string>
+    <string name="action_choose_station">Khetha isitishi</string>
+    <string name="label_duration_summary">Ubude bexesha: %1$s</string>
+    <string name="label_end_time">Ixesha lokuphela</string>
     <string name="schedule_recording_error_duration_long">Ukurekhoda akunakudlula kwiiyure ezingama-24.</string>
     <string name="schedule_recording_error_duration_short">Ukurekhoda kufuneka kube ngumzuzu omnye ubuncinane.</string>
     <string name="schedule_recording_error_failed">Akukwazanga kucwangciswa ukurekhoda.</string>
@@ -555,8 +555,8 @@
     <string name="schedule_recording_permission_message">Ukuqala ukurekhoda ngexesha elichanekileyo elicwangcisiweyo, vumela ii-alamu ezichanekileyo ze-AMARadio kwisetingi zesistim.</string>
     <string name="schedule_recording_permission_title">Kufuneka imvume ye-alamu echanekileyo</string>
     <string name="schedule_recording_saved">Ushicilelo lucwangcisiwe: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Ixesha lokuqala</string>
-    <string name="schedule_recording_station">Isitishi</string>
+    <string name="label_start_time">Ixesha lokuqala</string>
+    <string name="label_station">Isitishi</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Tshintshela kwisileyile sewotshi</string>
     <string name="schedule_recording_time_picker_switch_to_input">Tshintshela kwigalelo lekhhibhodi</string>
     <string name="schedule_recording_upcoming_title">Ushicilelo olucwangcisiweyo</string>

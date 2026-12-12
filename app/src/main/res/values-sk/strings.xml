@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Optimalizácia batérie môže pri zamknutom telefóne zastaviť plánované nahrávania. Pre spoľahlivé nahrávanie na pozadí nastavte pre AMARadio v nastaveniach batérie režim Bez obmedzení.</string>
     <string name="schedule_recording_battery_title">Obmedzenie batérie na pozadí je aktívne</string>
     <string name="schedule_recording_cancelled">Plánované nahrávanie zrušené</string>
-    <string name="schedule_recording_choose_station">Vybrať stanicu</string>
-    <string name="schedule_recording_duration_summary">Trvanie: %1$s</string>
-    <string name="schedule_recording_end_time">Čas ukončenia</string>
+    <string name="action_choose_station">Vybrať stanicu</string>
+    <string name="label_duration_summary">Trvanie: %1$s</string>
+    <string name="label_end_time">Čas ukončenia</string>
     <string name="schedule_recording_error_duration_long">Nahrávanie nesmie presiahnuť 24 hodín.</string>
     <string name="schedule_recording_error_duration_short">Nahrávanie musí trvať aspoň 1 minútu.</string>
     <string name="schedule_recording_error_failed">Nahrávanie sa nepodarilo naplánovať.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Ak chcete nahrávania spúšťať v presne naplánovanom čase, povoľte v nastaveniach systému pre AMARadio presné alarmy.</string>
     <string name="schedule_recording_permission_title">Vyžaduje sa povolenie pre presné alarmy</string>
     <string name="schedule_recording_saved">Nahrávanie naplánované: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Čas začiatku</string>
-    <string name="schedule_recording_station">Stanica</string>
+    <string name="label_start_time">Čas začiatku</string>
+    <string name="label_station">Stanica</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Prepnúť na ciferník</string>
     <string name="schedule_recording_time_picker_switch_to_input">Prepnúť na zadávanie z klávesnice</string>
     <string name="schedule_recording_upcoming_title">Plánované nahrávania</string>

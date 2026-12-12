@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">מיטוב סוללה עלול לעצור הקלטות מתוזמנות כשהטלפון נעול. הגדר את AMARadio כ-ללא הגבלה בהגדרות הסוללה להקלטת רקע אמינה.</string>
     <string name="schedule_recording_battery_title">הגבלת סוללה ברקע פעילה</string>
     <string name="schedule_recording_cancelled">ההקלטה המתוזמנת בוטלה</string>
-    <string name="schedule_recording_choose_station">בחר תחנה</string>
-    <string name="schedule_recording_duration_summary">משך: %1$s</string>
-    <string name="schedule_recording_end_time">שעת סיום</string>
+    <string name="action_choose_station">בחר תחנה</string>
+    <string name="label_duration_summary">משך: %1$s</string>
+    <string name="label_end_time">שעת סיום</string>
     <string name="schedule_recording_error_duration_long">ההקלטה לא יכולה לעלות על 24 שעות.</string>
     <string name="schedule_recording_error_duration_short">ההקלטה חייבת להיות באורך של דקה אחת לפחות.</string>
     <string name="schedule_recording_error_failed">לא ניתן היה לתזמן הקלטה.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">כדי להתחיל הקלטות בזמן המתוזמן המדויק, אפשר התראות מדויקות עבור AMARadio בהגדרות המערכת.</string>
     <string name="schedule_recording_permission_title">נדרשת הרשאת התראה מדויקת</string>
     <string name="schedule_recording_saved">ההקלטה תוזמנה: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">שעת התחלה</string>
-    <string name="schedule_recording_station">תחנה</string>
+    <string name="label_start_time">שעת התחלה</string>
+    <string name="label_station">תחנה</string>
     <string name="schedule_recording_time_picker_switch_to_clock">עבור לחוגת השעון</string>
     <string name="schedule_recording_time_picker_switch_to_input">עבור להקלדה במקלדת</string>
     <string name="schedule_recording_upcoming_title">הקלטות מתוזמנות</string>

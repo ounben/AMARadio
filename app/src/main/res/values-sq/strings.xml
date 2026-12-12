@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Optimizimi i baterisë mund të ndalojë regjistrimet e planifikuara kur telefoni është i kyçur. Cakto AMARadio si Pa kufizime te cilësimet e baterisë për regjistrim të besueshëm në sfond.</string>
     <string name="schedule_recording_battery_title">Kufizimi i baterisë në sfond aktiv</string>
     <string name="schedule_recording_cancelled">Regjistrimi i planifikuar u anulua</string>
-    <string name="schedule_recording_choose_station">Zgjidh stacionin</string>
-    <string name="schedule_recording_duration_summary">Kohëzgjatja: %1$s</string>
-    <string name="schedule_recording_end_time">Ora e përfundimit</string>
+    <string name="action_choose_station">Zgjidh stacionin</string>
+    <string name="label_duration_summary">Kohëzgjatja: %1$s</string>
+    <string name="label_end_time">Ora e përfundimit</string>
     <string name="schedule_recording_error_duration_long">Regjistrimi nuk mund të kalojë 24 orë.</string>
     <string name="schedule_recording_error_duration_short">Regjistrimi duhet të jetë të paktën 1 minutë i gjatë.</string>
     <string name="schedule_recording_error_failed">Regjistrimi nuk mund të planifikohej.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Për të nisur regjistrimet në orën e saktë të planifikuar, lejo alarmet e sakta për AMARadio te cilësimet e sistemit.</string>
     <string name="schedule_recording_permission_title">Kërkohet leje për alarme të sakta</string>
     <string name="schedule_recording_saved">Regjistrimi u planifikua: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Ora e fillimit</string>
-    <string name="schedule_recording_station">Stacioni</string>
+    <string name="label_start_time">Ora e fillimit</string>
+    <string name="label_station">Stacioni</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Kalo te numëratori i orës</string>
     <string name="schedule_recording_time_picker_switch_to_input">Kalo te hyrja me tastierë</string>
     <string name="schedule_recording_upcoming_title">Regjistrime të planifikuara</string>

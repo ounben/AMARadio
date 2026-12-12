@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Optimizacija baterije može zaustaviti zakazana snimanja dok je telefon zaključan. Postavite AMARadio na Neograničeno u postavkama baterije za pouzdano snimanje u pozadini.</string>
     <string name="schedule_recording_battery_title">Ograničenje baterije u pozadini je aktivno</string>
     <string name="schedule_recording_cancelled">Zakazano snimanje je otkazano</string>
-    <string name="schedule_recording_choose_station">Odaberi postaju</string>
-    <string name="schedule_recording_duration_summary">Trajanje: %1$s</string>
-    <string name="schedule_recording_end_time">Vrijeme završetka</string>
+    <string name="action_choose_station">Odaberi postaju</string>
+    <string name="label_duration_summary">Trajanje: %1$s</string>
+    <string name="label_end_time">Vrijeme završetka</string>
     <string name="schedule_recording_error_duration_long">Snimanje ne može trajati dulje od 24 sata.</string>
     <string name="schedule_recording_error_duration_short">Snimanje mora trajati najmanje 1 minutu.</string>
     <string name="schedule_recording_error_failed">Nije moguće zakazati snimanje.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Da biste započeli snimanja u točno zakazano vrijeme, omogućite točne alarme za AMARadio u postavkama sustava.</string>
     <string name="schedule_recording_permission_title">Potrebno je dopuštenje za točne alarme</string>
     <string name="schedule_recording_saved">Zakazano snimanje: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Vrijeme početka</string>
-    <string name="schedule_recording_station">Postaja</string>
+    <string name="label_start_time">Vrijeme početka</string>
+    <string name="label_station">Postaja</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Prebaci na brojčanik sata</string>
     <string name="schedule_recording_time_picker_switch_to_input">Prebaci na unos tipkovnicom</string>
     <string name="schedule_recording_upcoming_title">Zakazana snimanja</string>

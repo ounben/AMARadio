@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Batterioptimalisering kan stoppe planlagte opptak mens telefonen er låst. Sett AMARadio til Ubegrenset i batteriinnstillingene for pålitelig bakgrunnsopptak.</string>
     <string name="schedule_recording_battery_title">Bakgrunnsbatteribegrensning aktiv</string>
     <string name="schedule_recording_cancelled">Planlagt opptak avbrutt</string>
-    <string name="schedule_recording_choose_station">Velg stasjon</string>
-    <string name="schedule_recording_duration_summary">Varighet: %1$s</string>
-    <string name="schedule_recording_end_time">Sluttidspunkt</string>
+    <string name="action_choose_station">Velg stasjon</string>
+    <string name="label_duration_summary">Varighet: %1$s</string>
+    <string name="label_end_time">Sluttidspunkt</string>
     <string name="schedule_recording_error_duration_long">Opptaket kan ikke være lengre enn 24 timer.</string>
     <string name="schedule_recording_error_duration_short">Opptaket må være minst 1 minutt langt.</string>
     <string name="schedule_recording_error_failed">Kunne ikke planlegge opptak.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">For å starte opptak på nøyaktig planlagt tidspunkt, tillat nøyaktige alarmer for AMARadio i systeminnstillingene.</string>
     <string name="schedule_recording_permission_title">Tillatelse for nøyaktige alarmer kreves</string>
     <string name="schedule_recording_saved">Opptak planlagt: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Starttidspunkt</string>
-    <string name="schedule_recording_station">Stasjon</string>
+    <string name="label_start_time">Starttidspunkt</string>
+    <string name="label_station">Stasjon</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Bytt til klokkeskive</string>
     <string name="schedule_recording_time_picker_switch_to_input">Bytt til tastaturinndata</string>
     <string name="schedule_recording_upcoming_title">Planlagte opptak</string>

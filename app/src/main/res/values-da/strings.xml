@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Batterioptimering kan stoppe planlagte optagelser, mens telefonen er låst. Sæt AMARadio til Ubegrænset i batteriindstillingerne for pålidelig baggrundsoptagelse.</string>
     <string name="schedule_recording_battery_title">Baggrundsbatteribegrænsning aktiv</string>
     <string name="schedule_recording_cancelled">Planlagt optagelse annulleret</string>
-    <string name="schedule_recording_choose_station">Vælg station</string>
-    <string name="schedule_recording_duration_summary">Varighed: %1$s</string>
-    <string name="schedule_recording_end_time">Sluttidspunkt</string>
+    <string name="action_choose_station">Vælg station</string>
+    <string name="label_duration_summary">Varighed: %1$s</string>
+    <string name="label_end_time">Sluttidspunkt</string>
     <string name="schedule_recording_error_duration_long">Optagelsen må ikke overstige 24 timer.</string>
     <string name="schedule_recording_error_duration_short">Optagelsen skal være mindst 1 minut lang.</string>
     <string name="schedule_recording_error_failed">Kunne ikke planlægge optagelse.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">For at starte optagelser på det nøjagtige planlagte tidspunkt skal du tillade præcise alarmer for AMARadio i systemindstillingerne.</string>
     <string name="schedule_recording_permission_title">Tilladelse til præcise alarmer kræves</string>
     <string name="schedule_recording_saved">Optagelse planlagt: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Starttidspunkt</string>
-    <string name="schedule_recording_station">Station</string>
+    <string name="label_start_time">Starttidspunkt</string>
+    <string name="label_station">Station</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Skift til urskive</string>
     <string name="schedule_recording_time_picker_switch_to_input">Skift til tastaturinput</string>
     <string name="schedule_recording_upcoming_title">Planlagte optagelser</string>

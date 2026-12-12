@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Pengoptimuman bateri boleh menghentikan rakaman berjadual semasa telefon dikunci. Tetapkan AMARadio kepada Tanpa Had dalam tetapan bateri untuk rakaman latar belakang yang boleh dipercayai.</string>
     <string name="schedule_recording_battery_title">Sekatan bateri latar belakang aktif</string>
     <string name="schedule_recording_cancelled">Rakaman berjadual dibatalkan</string>
-    <string name="schedule_recording_choose_station">Pilih stesen</string>
-    <string name="schedule_recording_duration_summary">Tempoh: %1$s</string>
-    <string name="schedule_recording_end_time">Masa tamat</string>
+    <string name="action_choose_station">Pilih stesen</string>
+    <string name="label_duration_summary">Tempoh: %1$s</string>
+    <string name="label_end_time">Masa tamat</string>
     <string name="schedule_recording_error_duration_long">Rakaman tidak boleh melebihi 24 jam.</string>
     <string name="schedule_recording_error_duration_short">Rakaman mestilah sekurang-kurangnya 1 minit panjang.</string>
     <string name="schedule_recording_error_failed">Tidak dapat menjadualkan rakaman.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Untuk memulakan rakaman pada masa berjadual yang tepat, benarkan penggera tepat untuk AMARadio dalam tetapan sistem.</string>
     <string name="schedule_recording_permission_title">Kebenaran penggera tepat diperlukan</string>
     <string name="schedule_recording_saved">Rakaman dijadualkan: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Masa mula</string>
-    <string name="schedule_recording_station">Stesen</string>
+    <string name="label_start_time">Masa mula</string>
+    <string name="label_station">Stesen</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Tukar kepada dail jam</string>
     <string name="schedule_recording_time_picker_switch_to_input">Tukar kepada input papan kekunci</string>
     <string name="schedule_recording_upcoming_title">Rakaman berjadual</string>

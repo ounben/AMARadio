@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">화면이 잠겨 있을 때 배터리 최적화로 인해 예약 녹음이 중단될 수 있습니다. 안정적인 백그라운드 녹음을 위해 배터리 설정에서 AMARadio를 제한 없음으로 설정하세요.</string>
     <string name="schedule_recording_battery_title">백그라운드 배터리 제한 활성화됨</string>
     <string name="schedule_recording_cancelled">예약 녹음이 취소되었습니다</string>
-    <string name="schedule_recording_choose_station">방송국 선택</string>
-    <string name="schedule_recording_duration_summary">길이: %1$s</string>
-    <string name="schedule_recording_end_time">종료 시간</string>
+    <string name="action_choose_station">방송국 선택</string>
+    <string name="label_duration_summary">길이: %1$s</string>
+    <string name="label_end_time">종료 시간</string>
     <string name="schedule_recording_error_duration_long">녹음 시간은 24시간을 초과할 수 없습니다.</string>
     <string name="schedule_recording_error_duration_short">녹음 길이는 최소 1분 이상이어야 합니다.</string>
     <string name="schedule_recording_error_failed">녹음을 예약할 수 없습니다.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">정확한 예약 시간에 녹음을 시작하려면 시스템 설정에서 AMARadio의 정확한 알람을 허용하세요.</string>
     <string name="schedule_recording_permission_title">정확한 알람 권한 필요</string>
     <string name="schedule_recording_saved">녹음 예약됨: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">시작 시간</string>
-    <string name="schedule_recording_station">방송국</string>
+    <string name="label_start_time">시작 시간</string>
+    <string name="label_station">방송국</string>
     <string name="schedule_recording_time_picker_switch_to_clock">시계 다이얼로 전환</string>
     <string name="schedule_recording_time_picker_switch_to_input">키보드 입력으로 전환</string>
     <string name="schedule_recording_upcoming_title">예약된 녹음</string>

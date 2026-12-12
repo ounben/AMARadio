@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">දුරකථනය අගුළු දමා ඇති විට බැටරි ප්‍රශස්තකරණය මඟින් උපලේඛනගත පටිගත කිරීම් නැවැත්විය හැක. විශ්වාසදායක පසුබිම් පටිගත කිරීම සඳහා බැටරි සැකසීම් තුළ AMARadio සීමා රහිත (Unrestricted) ලෙස සකසන්න.</string>
     <string name="schedule_recording_battery_title">පසුබිම් බැටරි සීමාව සක්‍රියයි</string>
     <string name="schedule_recording_cancelled">උපලේඛනගත පටිගත කිරීම අවලංගු කරන ලදී</string>
-    <string name="schedule_recording_choose_station">නාලිකාව තෝරන්න</string>
-    <string name="schedule_recording_duration_summary">කාලසීමාව: %1$s</string>
-    <string name="schedule_recording_end_time">අවසන් වේලාව</string>
+    <string name="action_choose_station">නාලිකාව තෝරන්න</string>
+    <string name="label_duration_summary">කාලසීමාව: %1$s</string>
+    <string name="label_end_time">අවසන් වේලාව</string>
     <string name="schedule_recording_error_duration_long">පටිගත කිරීම පැය 24 ඉක්මවිය නොහැක.</string>
     <string name="schedule_recording_error_duration_short">පටිගත කිරීම අවම වශයෙන් මිනිත්තු 1 ක් වත් දිගු විය යුතුය.</string>
     <string name="schedule_recording_error_failed">පටිගත කිරීම උපලේඛනගත කළ නොහැකි විය.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">නියමිත උපලේඛනගත වේලාවට පටිගත කිරීම් ආරම්භ කිරීමට, පද්ධති සැකසීම් තුළ AMARadio සඳහා නිශ්චිත ඇඟවීම් වලට ඉඩ දෙන්න.</string>
     <string name="schedule_recording_permission_title">නිශ්චිත ඇඟවීම් අවසරය අවශ්‍යයි</string>
     <string name="schedule_recording_saved">පටිගත කිරීම උපලේඛනගත කෙරිණි: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">ආරම්භක වේලාව</string>
-    <string name="schedule_recording_station">නාලිකාව</string>
+    <string name="label_start_time">ආරම්භක වේලාව</string>
+    <string name="label_station">නාලිකාව</string>
     <string name="schedule_recording_time_picker_switch_to_clock">ඔරලෝසු ඩයලයට මාරු වන්න</string>
     <string name="schedule_recording_time_picker_switch_to_input">යතුරුපුවරු ආදානයට මාරු වන්න</string>
     <string name="schedule_recording_upcoming_title">උපලේඛනගත පටිගත කිරීම්</string>

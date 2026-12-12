@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Batterioptimering kan stoppa schemalagda inspelningar medan telefonen är låst. Ange AMARadio som Obegränsad i batteriinställningarna för pålitlig bakgrundsinspelning.</string>
     <string name="schedule_recording_battery_title">Bakgrundsbatteribegränsning aktiv</string>
     <string name="schedule_recording_cancelled">Schemalagd inspelning avbröts</string>
-    <string name="schedule_recording_choose_station">Välj station</string>
-    <string name="schedule_recording_duration_summary">Varaktighet: %1$s</string>
-    <string name="schedule_recording_end_time">Sluttid</string>
+    <string name="action_choose_station">Välj station</string>
+    <string name="label_duration_summary">Varaktighet: %1$s</string>
+    <string name="label_end_time">Sluttid</string>
     <string name="schedule_recording_error_duration_long">Inspelningen får inte överstiga 24 timmar.</string>
     <string name="schedule_recording_error_duration_short">Inspelningen måste vara minst 1 minut lång.</string>
     <string name="schedule_recording_error_failed">Det gick inte att schemalägga inspelningen.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">För att starta inspelningar vid den exakta schemalagda tiden, tillåt exakta larm för AMARadio i systeminställningarna.</string>
     <string name="schedule_recording_permission_title">Tillstånd för exakta larm krävs</string>
     <string name="schedule_recording_saved">Inspelning schemalagd: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Starttid</string>
-    <string name="schedule_recording_station">Station</string>
+    <string name="label_start_time">Starttid</string>
+    <string name="label_station">Station</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Byt till klockratt</string>
     <string name="schedule_recording_time_picker_switch_to_input">Byt till tangentbordsinmatning</string>
     <string name="schedule_recording_upcoming_title">Schemalagda inspelningar</string>

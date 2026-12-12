@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">ဖုန်းလော့ခ်ချထားချိန်တွင် ဘက်ထရီ ပိုမိုကောင်းမွန်အောင်ပြုလုပ်ခြင်းက အချိန်ဇယားဆွဲထားသော အသံသွင်းမှုများကို ရပ်တန့်စေနိုင်သည်။ နောက်ခံတွင် ယုံကြည်စိတ်ချရစွာ အသံသွင်းနိုင်ရန် ဘက်ထရီဆက်တင်များတွင် AMARadio ကို ကန့်သတ်မထားဘဲ (Unrestricted) ထားပါ။</string>
     <string name="schedule_recording_battery_title">နောက်ခံ ဘက်ထရီကန့်သတ်ချက် အသက်ဝင်နေသည်</string>
     <string name="schedule_recording_cancelled">အချိန်ဇယားဆွဲထားသော အသံသွင်းမှုကို ပယ်ဖျက်လိုက်သည်</string>
-    <string name="schedule_recording_choose_station">ဌာနကို ရွေးပါ</string>
-    <string name="schedule_recording_duration_summary">ကြာချိန်- %1$s</string>
-    <string name="schedule_recording_end_time">ပြီးဆုံးချိန်</string>
+    <string name="action_choose_station">ဌာနကို ရွေးပါ</string>
+    <string name="label_duration_summary">ကြာချိန်- %1$s</string>
+    <string name="label_end_time">ပြီးဆုံးချိန်</string>
     <string name="schedule_recording_error_duration_long">အသံသွင်းချိန်သည် ၂၄ နာရီထက် မပိုနိုင်ပါ။</string>
     <string name="schedule_recording_error_duration_short">အသံသွင်းချိန်သည် အနည်းဆုံး ၁ မိနစ် ရှိရပါမည်။</string>
     <string name="schedule_recording_error_failed">အသံသွင်းရန် အချိန်ဇယားဆွဲ၍ မရပါ။</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">သတ်မှတ်ထားသော အချိန်အတိအကျတွင် အသံသွင်းမှု စတင်ရန် စနစ်ဆက်တင်များတွင် AMARadio အတွက် တိကျသောနှိုးစက်များကို ခွင့်ပြုပါ။</string>
     <string name="schedule_recording_permission_title">တိကျသော နှိုးစက်ခွင့်ပြုချက် လိုအပ်သည်</string>
     <string name="schedule_recording_saved">အသံသွင်းရန် စီစဉ်ပြီးပါပြီ- %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">စတင်ချိန်</string>
-    <string name="schedule_recording_station">ဌာန</string>
+    <string name="label_start_time">စတင်ချိန်</string>
+    <string name="label_station">ဌာန</string>
     <string name="schedule_recording_time_picker_switch_to_clock">နာရီဒိုင်ခွက်သို့ ပြောင်းရန်</string>
     <string name="schedule_recording_time_picker_switch_to_input">ကီးဘုတ်ထည့်သွင်းမှုသို့ ပြောင်းရန်</string>
     <string name="schedule_recording_upcoming_title">စီစဉ်ထားသော အသံသွင်းမှုများ</string>

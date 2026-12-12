@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Batterijoptimalisatie kan geplande opnames stoppen wanneer de telefoon is vergrendeld. Stel AMARadio in op Onbeperkt in de batterij-instellingen voor betrouwbare achtergrondopnamen.</string>
     <string name="schedule_recording_battery_title">Achtergrondbatterijbeperking actief</string>
     <string name="schedule_recording_cancelled">Geplande opname geannuleerd</string>
-    <string name="schedule_recording_choose_station">Zender kiezen</string>
-    <string name="schedule_recording_duration_summary">Duur: %1$s</string>
-    <string name="schedule_recording_end_time">Eindtijd</string>
+    <string name="action_choose_station">Zender kiezen</string>
+    <string name="label_duration_summary">Duur: %1$s</string>
+    <string name="label_end_time">Eindtijd</string>
     <string name="schedule_recording_error_duration_long">De opname mag niet langer duren dan 24 uur.</string>
     <string name="schedule_recording_error_duration_short">De opname moet minstens 1 minuut duren.</string>
     <string name="schedule_recording_error_failed">Kon opname niet plannen.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Sta exacte alarmen voor AMARadio toe in de systeeminstellingen om opnames op het exact geplande tijdstip te starten.</string>
     <string name="schedule_recording_permission_title">Toestemming voor exacte alarmen vereist</string>
     <string name="schedule_recording_saved">Opname gepland: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Starttijd</string>
-    <string name="schedule_recording_station">Zender</string>
+    <string name="label_start_time">Starttijd</string>
+    <string name="label_station">Zender</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Overschakelen naar klokwijzerplaat</string>
     <string name="schedule_recording_time_picker_switch_to_input">Overschakelen naar toetsenbord</string>
     <string name="schedule_recording_upcoming_title">Geplande opnames</string>

@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">L-ottimizzazzjoni tal-batterija tista\' twaqqaf reġistrazzjonijiet skedati waqt li t-telefon ikun imsakkar. Issettja AMARadio għal Mhux ristrett fis-settings tal-batterija għal reġistrazzjoni affidabbli fl-isfond.</string>
     <string name="schedule_recording_battery_title">Restrizzjoni tal-batterija fl-isfond attiva</string>
     <string name="schedule_recording_cancelled">Reġistrazzjoni skedata kkanċellata</string>
-    <string name="schedule_recording_choose_station">Agħżel stazzjon</string>
-    <string name="schedule_recording_duration_summary">Tul: %1$s</string>
-    <string name="schedule_recording_end_time">Ħin tat-tmiem</string>
+    <string name="action_choose_station">Agħżel stazzjon</string>
+    <string name="label_duration_summary">Tul: %1$s</string>
+    <string name="label_end_time">Ħin tat-tmiem</string>
     <string name="schedule_recording_error_duration_long">Ir-reġistrazzjoni ma tistax taqbeż l-24 siegħa.</string>
     <string name="schedule_recording_error_duration_short">Ir-reġistrazzjoni trid tkun twila mill-inqas minuta.</string>
     <string name="schedule_recording_error_failed">Ma setgħetx tiġi skedata r-reġistrazzjoni.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Biex tibda r-reġistrazzjonijiet fil-ħin eżatt skedat, ħalli allarmi eżatti għal AMARadio fis-settings tas-sistema.</string>
     <string name="schedule_recording_permission_title">Meħtieġ permess ta\' allarm eżatt</string>
     <string name="schedule_recording_saved">Reġistrazzjoni skedata: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Ħin tal-bidu</string>
-    <string name="schedule_recording_station">Stazzjon</string>
+    <string name="label_start_time">Ħin tal-bidu</string>
+    <string name="label_station">Stazzjon</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Aqleb għall-arloġġ</string>
     <string name="schedule_recording_time_picker_switch_to_input">Aqleb għad-dħul mit-tastiera</string>
     <string name="schedule_recording_upcoming_title">Reġistrazzjonijiet skedati</string>

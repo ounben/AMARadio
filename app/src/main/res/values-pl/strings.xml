@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Optymalizacja baterii może zatrzymywać zaplanowane nagrania, gdy telefon jest zablokowany. Ustaw AMARadio na Bez ograniczeń w ustawieniach baterii, aby zapewnić niezawodne nagrywanie w tle.</string>
     <string name="schedule_recording_battery_title">Ograniczenie baterii w tle jest aktywne</string>
     <string name="schedule_recording_cancelled">Zaplanowane nagrywanie anulowane</string>
-    <string name="schedule_recording_choose_station">Wybierz stację</string>
-    <string name="schedule_recording_duration_summary">Czas trwania: %1$s</string>
-    <string name="schedule_recording_end_time">Czas zakończenia</string>
+    <string name="action_choose_station">Wybierz stację</string>
+    <string name="label_duration_summary">Czas trwania: %1$s</string>
+    <string name="label_end_time">Czas zakończenia</string>
     <string name="schedule_recording_error_duration_long">Nagranie nie może przekraczać 24 godzin.</string>
     <string name="schedule_recording_error_duration_short">Nagranie musi trwać co najmniej 1 minutę.</string>
     <string name="schedule_recording_error_failed">Nie udało się zaplanować nagrania.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Aby rozpoczynać nagrania o dokładnej zaplanowanej godzinie, zezwól na dokładne alarmy dla AMARadio w ustawieniach systemu.</string>
     <string name="schedule_recording_permission_title">Wymagane zezwolenie na dokładne alarmy</string>
     <string name="schedule_recording_saved">Zaplanowano nagrywanie: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Czas rozpoczęcia</string>
-    <string name="schedule_recording_station">Stacja</string>
+    <string name="label_start_time">Czas rozpoczęcia</string>
+    <string name="label_station">Stacja</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Przełącz na tarczę zegara</string>
     <string name="schedule_recording_time_picker_switch_to_input">Przełącz na klawiaturę</string>
     <string name="schedule_recording_upcoming_title">Zaplanowane nagrania</string>

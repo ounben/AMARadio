@@ -540,9 +540,9 @@
     <string name="schedule_recording_battery_message">Batareya optimallaşdırılması telefon kilidli olduqda planlaşdırılan yazıları dayandıra bilər. Etibarlı fon yazması üçün batareya parametrlərində AMARadio-nu Məhdudiyyətsiz olaraq təyin edin.</string>
     <string name="schedule_recording_battery_title">Fon batareya məhdudiyyəti aktivdir</string>
     <string name="schedule_recording_cancelled">Planlaşdırılan yazı ləğv edildi</string>
-    <string name="schedule_recording_choose_station">Stansiya seç</string>
-    <string name="schedule_recording_duration_summary">Müddət: %1$s</string>
-    <string name="schedule_recording_end_time">Bitmə vaxtı</string>
+    <string name="action_choose_station">Stansiya seç</string>
+    <string name="label_duration_summary">Müddət: %1$s</string>
+    <string name="label_end_time">Bitmə vaxtı</string>
     <string name="schedule_recording_error_duration_long">Yazma 24 saatdan çox ola bilməz.</string>
     <string name="schedule_recording_error_duration_short">Yazma ən azı 1 dəqiqə uzunluğunda olmalıdır.</string>
     <string name="schedule_recording_error_failed">Yazmanı planlaşdırmaq mümkün olmadı.</string>
@@ -554,8 +554,8 @@
     <string name="schedule_recording_permission_message">Yazmaları dəqiq planlaşdırılan vaxtda başlatmaq üçün sistem parametrlərində AMARadio üçün dəqiq siqnallara icazə verin.</string>
     <string name="schedule_recording_permission_title">Dəqiq siqnal icazəsi tələb olunur</string>
     <string name="schedule_recording_saved">Yazma planlaşdırıldı: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Başlama vaxtı</string>
-    <string name="schedule_recording_station">Stansiya</string>
+    <string name="label_start_time">Başlama vaxtı</string>
+    <string name="label_station">Stansiya</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Saat siferblatına keç</string>
     <string name="schedule_recording_time_picker_switch_to_input">Klaviatura daxiletməsinə keç</string>
     <string name="schedule_recording_upcoming_title">Planlaşdırılan yazılar</string>

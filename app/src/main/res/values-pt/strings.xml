@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">A otimização da bateria pode parar gravações agendadas enquanto o telemóvel está bloqueado. Defina AMARadio como Sem restrições nas definições da bateria para uma gravação em segundo plano fiável.</string>
     <string name="schedule_recording_battery_title">Restrição de bateria em segundo plano ativa</string>
     <string name="schedule_recording_cancelled">Gravação agendada cancelada</string>
-    <string name="schedule_recording_choose_station">Escolher estação</string>
-    <string name="schedule_recording_duration_summary">Duração: %1$s</string>
-    <string name="schedule_recording_end_time">Hora de fim</string>
+    <string name="action_choose_station">Escolher estação</string>
+    <string name="label_duration_summary">Duração: %1$s</string>
+    <string name="label_end_time">Hora de fim</string>
     <string name="schedule_recording_error_duration_long">A gravação não pode exceder 24 horas.</string>
     <string name="schedule_recording_error_duration_short">A gravação tem de ter pelo menos 1 minuto de duração.</string>
     <string name="schedule_recording_error_failed">Não foi possível agendar a gravação.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Para iniciar gravações à hora exata agendada, permita alarmes exatos para AMARadio nas definições do sistema.</string>
     <string name="schedule_recording_permission_title">Permissão de alarme exato necessária</string>
     <string name="schedule_recording_saved">Gravação agendada: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Hora de início</string>
-    <string name="schedule_recording_station">Estação</string>
+    <string name="label_start_time">Hora de início</string>
+    <string name="label_station">Estação</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Mudar para mostrador do relógio</string>
     <string name="schedule_recording_time_picker_switch_to_input">Mudar para entrada de teclado</string>
     <string name="schedule_recording_upcoming_title">Gravações agendadas</string>

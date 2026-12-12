@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">A optimización da batería pode deter as gravacións programadas mentres o teléfono está bloqueado. Establece AMARadio en Sen restricións na configuración da batería para unha gravación en segundo plano fiable.</string>
     <string name="schedule_recording_battery_title">Restrición de batería en segundo plano activa</string>
     <string name="schedule_recording_cancelled">Cancelouse a gravación programada</string>
-    <string name="schedule_recording_choose_station">Escoller emisora</string>
-    <string name="schedule_recording_duration_summary">Duración: %1$s</string>
-    <string name="schedule_recording_end_time">Hora de fin</string>
+    <string name="action_choose_station">Escoller emisora</string>
+    <string name="label_duration_summary">Duración: %1$s</string>
+    <string name="label_end_time">Hora de fin</string>
     <string name="schedule_recording_error_duration_long">A gravación non pode exceder as 24 horas.</string>
     <string name="schedule_recording_error_duration_short">A gravación debe durar polo menos 1 minuto.</string>
     <string name="schedule_recording_error_failed">Non se puido programar a gravación.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Para iniciar as gravacións á hora exacta programada, permite alarmas exactas para AMARadio na configuración do sistema.</string>
     <string name="schedule_recording_permission_title">Requírese permiso de alarma exacto</string>
     <string name="schedule_recording_saved">Gravación programada: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Hora de inicio</string>
-    <string name="schedule_recording_station">Emisora</string>
+    <string name="label_start_time">Hora de inicio</string>
+    <string name="label_station">Emisora</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Cambiar ao dial do reloxo</string>
     <string name="schedule_recording_time_picker_switch_to_input">Cambiar á entrada de teclado</string>
     <string name="schedule_recording_upcoming_title">Gravacións programadas</string>

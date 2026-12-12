@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Akumulatora optimizācija var apturēt ieplānotos ierakstus, kamēr tālrunis ir bloķēts. Lai ierakstīšana fonā būtu uzticama, akumulatora iestatījumos iestatiet AMARadio uz „Neierobežots”.</string>
     <string name="schedule_recording_battery_title">Aktīvs fona akumulatora ierobežojums</string>
     <string name="schedule_recording_cancelled">Ieplānotais ieraksts atcelts</string>
-    <string name="schedule_recording_choose_station">Izvēlēties staciju</string>
-    <string name="schedule_recording_duration_summary">Ilgums: %1$s</string>
-    <string name="schedule_recording_end_time">Beigu laiks</string>
+    <string name="action_choose_station">Izvēlēties staciju</string>
+    <string name="label_duration_summary">Ilgums: %1$s</string>
+    <string name="label_end_time">Beigu laiks</string>
     <string name="schedule_recording_error_duration_long">Ieraksts nedrīkst pārsniegt 24 stundas.</string>
     <string name="schedule_recording_error_duration_short">Ierakstam jābūt vismaz 1 minūti garam.</string>
     <string name="schedule_recording_error_failed">Neizdevās ieplānot ierakstu.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Lai sāktu ierakstīšanu precīzi ieplānotajā laikā, sistēmas iestatījumos atļaujiet precīzus trauksmes signālus AMARadio.</string>
     <string name="schedule_recording_permission_title">Nepieciešama precīza trauksmes atļauja</string>
     <string name="schedule_recording_saved">Ieraksts ieplānots: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Sākuma laiks</string>
-    <string name="schedule_recording_station">Stacija</string>
+    <string name="label_start_time">Sākuma laiks</string>
+    <string name="label_station">Stacija</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Pārslēgt uz pulksteņa ciparnīcu</string>
     <string name="schedule_recording_time_picker_switch_to_input">Pārslēgt uz ievadi ar tastatūru</string>
     <string name="schedule_recording_upcoming_title">Ieplānotie ieraksti</string>

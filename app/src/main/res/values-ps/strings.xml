@@ -541,9 +541,9 @@
     <string name="schedule_recording_battery_message">د بیټرۍ اصلاح کول کولی شي د تلیفون د بندېدو پر مهال مهالوېش شوي ثبتونه ودروي. په شالید کې د باوري ثبتولو لپاره د بیټرۍ په ترتیباتو کې AMARadio بې محدودیته (Unrestricted) کړئ.</string>
     <string name="schedule_recording_battery_title">د شالید بیټرۍ محدودیت فعال دی</string>
     <string name="schedule_recording_cancelled">مهالوېش شوی ثبتول لغوه شو</string>
-    <string name="schedule_recording_choose_station">سټیشن وټاکئ</string>
-    <string name="schedule_recording_duration_summary">موده: %1$s</string>
-    <string name="schedule_recording_end_time">د پای وخت</string>
+    <string name="action_choose_station">سټیشن وټاکئ</string>
+    <string name="label_duration_summary">موده: %1$s</string>
+    <string name="label_end_time">د پای وخت</string>
     <string name="schedule_recording_error_duration_long">ثبتول له ۲۴ ساعتونو زیات نشي کېدای.</string>
     <string name="schedule_recording_error_duration_short">ثبتول باید لږ تر لږه ۱ دقیقه اوږد وي.</string>
     <string name="schedule_recording_error_failed">ثبتول مهالوېش نشول.</string>
@@ -555,8 +555,8 @@
     <string name="schedule_recording_permission_message">په دقیق ټاکلي وخت د ثبتولو پیلولو لپاره، د سیسټم په ترتیباتو کې AMARadio ته دقیق الارمونه ومنئ.</string>
     <string name="schedule_recording_permission_title">د دقیق الارم اجازه اړینه ده</string>
     <string name="schedule_recording_saved">ثبتول مهالوېش شو: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">د پیل وخت</string>
-    <string name="schedule_recording_station">سټیشن</string>
+    <string name="label_start_time">د پیل وخت</string>
+    <string name="label_station">سټیشن</string>
     <string name="schedule_recording_time_picker_switch_to_clock">د ساعت ډایل ته واړوئ</string>
     <string name="schedule_recording_time_picker_switch_to_input">د کیبورډ ان پټ ته واړوئ</string>
     <string name="schedule_recording_upcoming_title">مهالوېش شوي ثبتونه</string>

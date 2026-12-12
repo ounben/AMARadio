@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Optimizarea bateriei poate opri înregistrările programate cât timp telefonul este blocat. Setează AMARadio la Fără restricții în setările bateriei pentru înregistrare fiabilă în fundal.</string>
     <string name="schedule_recording_battery_title">Restricție de baterie în fundal activă</string>
     <string name="schedule_recording_cancelled">Înregistrare programată anulată</string>
-    <string name="schedule_recording_choose_station">Alege postul</string>
-    <string name="schedule_recording_duration_summary">Durată: %1$s</string>
-    <string name="schedule_recording_end_time">Ora de încheiere</string>
+    <string name="action_choose_station">Alege postul</string>
+    <string name="label_duration_summary">Durată: %1$s</string>
+    <string name="label_end_time">Ora de încheiere</string>
     <string name="schedule_recording_error_duration_long">Înregistrarea nu poate depăși 24 de ore.</string>
     <string name="schedule_recording_error_duration_short">Înregistrarea trebuie să dureze cel puțin 1 minut.</string>
     <string name="schedule_recording_error_failed">Înregistrarea nu a putut fi programată.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Pentru a porni înregistrările la ora exactă programată, permite alarmele exacte pentru AMARadio în setările sistemului.</string>
     <string name="schedule_recording_permission_title">Este necesară permisiunea pentru alarme exacte</string>
     <string name="schedule_recording_saved">Înregistrare programată: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Ora de începere</string>
-    <string name="schedule_recording_station">Post</string>
+    <string name="label_start_time">Ora de începere</string>
+    <string name="label_station">Post</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Comută la cadranul ceasului</string>
     <string name="schedule_recording_time_picker_switch_to_input">Comută la introducerea de la tastatură</string>
     <string name="schedule_recording_upcoming_title">Înregistrări programate</string>

@@ -541,9 +541,9 @@
     <string name="schedule_recording_battery_message">באַטעריע-אָפּטימיזאַציע קען אָפּשטעלן געפּלאַנטע רעקאָרדינגס ווען דער טעלעפֿאָן איז פֿאַרשפּאַרט. שטעלט AMARadio אויף „אָן באַגרענעצונג“ אין די באַטעריע-אײַנשטעלונגען פֿאַר פֿאַרלעסלעכן הינטערגרונט-רעקאָרדינג.</string>
     <string name="schedule_recording_battery_title">הינטערגרונט-באַטעריע באַגרענעצונג אַקטיוו</string>
     <string name="schedule_recording_cancelled">געפּלאַנטע רעקאָרדינג אָפּגערופֿן</string>
-    <string name="schedule_recording_choose_station">אויסקלײַבן סטאַנציע</string>
-    <string name="schedule_recording_duration_summary">געדויער: %1$s</string>
-    <string name="schedule_recording_end_time">סוף-צײַט</string>
+    <string name="action_choose_station">אויסקלײַבן סטאַנציע</string>
+    <string name="label_duration_summary">געדויער: %1$s</string>
+    <string name="label_end_time">סוף-צײַט</string>
     <string name="schedule_recording_error_duration_long">רעקאָרדינג מעג נישט זײַן לענגער פֿון 24 שעה.</string>
     <string name="schedule_recording_error_duration_short">רעקאָרדינג מוז דויערן לפּחות 1 מינוט.</string>
     <string name="schedule_recording_error_failed">מען האָט נישט געקענט פּלאַנירן רעקאָרדינג.</string>
@@ -555,8 +555,8 @@
     <string name="schedule_recording_permission_message">כּדי אָנצוהייבן רעקאָרדינגס אין דער פּינקטלעכער געפּלאַנטער צײַט, דערלויבט פּינקטלעכע אַלאַרמען פֿאַר AMARadio אין די סיסטעם-אײַנשטעלונגען.</string>
     <string name="schedule_recording_permission_title">פּינקטלעכע אַלאַרם-דערלויבעניש פֿאָדערט זיך</string>
     <string name="schedule_recording_saved">רעקאָרדינג געפּלאַנט: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">אָנהייב-צײַט</string>
-    <string name="schedule_recording_station">סטאַנציע</string>
+    <string name="label_start_time">אָנהייב-צײַט</string>
+    <string name="label_station">סטאַנציע</string>
     <string name="schedule_recording_time_picker_switch_to_clock">איבערגיין צום זייגער-ציפֿערבלעט</string>
     <string name="schedule_recording_time_picker_switch_to_input">איבערגיין צו קלאַוויאַטור-אַרײַנגאַנג</string>
     <string name="schedule_recording_upcoming_title">געפּלאַנטע רעקאָרדינגס</string>

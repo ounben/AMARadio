@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Akun optimointi voi pysäyttää ajastetut tallennukset puhelimen ollessa lukittuna. Aseta AMARadio akkuasetuksissa tilaan Rajoittamaton luotettavaa taustatallennusta varten.</string>
     <string name="schedule_recording_battery_title">Tausta-akun rajoitus aktiivinen</string>
     <string name="schedule_recording_cancelled">Ajastettu tallennus peruutettu</string>
-    <string name="schedule_recording_choose_station">Valitse asema</string>
-    <string name="schedule_recording_duration_summary">Kesto: %1$s</string>
-    <string name="schedule_recording_end_time">Päättymisaika</string>
+    <string name="action_choose_station">Valitse asema</string>
+    <string name="label_duration_summary">Kesto: %1$s</string>
+    <string name="label_end_time">Päättymisaika</string>
     <string name="schedule_recording_error_duration_long">Tallennus voi kestää enintään 24 tuntia.</string>
     <string name="schedule_recording_error_duration_short">Tallennuksen on oltava vähintään 1 minuutin mittainen.</string>
     <string name="schedule_recording_error_failed">Tallennusta ei voitu ajastaa.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Jotta tallennukset alkavat täsmälleen ajastettuna aikana, salli tarkat hälytykset AMARadiolle järjestelmäasetuksista.</string>
     <string name="schedule_recording_permission_title">Tarkan hälytyksen lupa vaaditaan</string>
     <string name="schedule_recording_saved">Tallennus ajastettu: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Aloitusaika</string>
-    <string name="schedule_recording_station">Asema</string>
+    <string name="label_start_time">Aloitusaika</string>
+    <string name="label_station">Asema</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Vaihda kellotauluun</string>
     <string name="schedule_recording_time_picker_switch_to_input">Vaihda näppäimistösyötteeseen</string>
     <string name="schedule_recording_upcoming_title">Ajastetut tallennukset</string>

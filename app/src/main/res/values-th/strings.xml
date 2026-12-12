@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">การปรับให้เหมาะสมของแบตเตอรี่อาจหยุดการบันทึกที่ตั้งเวลาไว้ขณะที่ล็อกหน้าจออยู่ ตั้งค่า AMARadio เป็น ไม่จำกัด ในการตั้งค่าแบตเตอรี่เพื่อการบันทึกเบื้องหลังที่เสถียร</string>
     <string name="schedule_recording_battery_title">การจำกัดแบตเตอรี่เบื้องหลังทำงานอยู่</string>
     <string name="schedule_recording_cancelled">ยกเลิกการบันทึกที่ตั้งเวลาไว้แล้ว</string>
-    <string name="schedule_recording_choose_station">เลือกสถานี</string>
-    <string name="schedule_recording_duration_summary">ระยะเวลา: %1$s</string>
-    <string name="schedule_recording_end_time">เวลาสิ้นสุด</string>
+    <string name="action_choose_station">เลือกสถานี</string>
+    <string name="label_duration_summary">ระยะเวลา: %1$s</string>
+    <string name="label_end_time">เวลาสิ้นสุด</string>
     <string name="schedule_recording_error_duration_long">ระยะเวลาบันทึกต้องไม่เกิน 24 ชั่วโมง</string>
     <string name="schedule_recording_error_duration_short">ระยะเวลาบันทึกต้องอย่างน้อย 1 นาที</string>
     <string name="schedule_recording_error_failed">ไม่สามารถตั้งเวลาบันทึกได้</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">หากต้องการเริ่มบันทึกตามเวลาที่ตั้งไว้ ให้อนุญาตการปลุกที่แม่นยำสำหรับ AMARadio ในการตั้งค่าระบบ</string>
     <string name="schedule_recording_permission_title">ต้องได้รับอนุญาตการปลุกที่แม่นยำ</string>
     <string name="schedule_recording_saved">ตั้งเวลาบันทึกแล้ว: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">เวลาเริ่มต้น</string>
-    <string name="schedule_recording_station">สถานี</string>
+    <string name="label_start_time">เวลาเริ่มต้น</string>
+    <string name="label_station">สถานี</string>
     <string name="schedule_recording_time_picker_switch_to_clock">สลับเป็นหน้าปัดนาฬิกา</string>
     <string name="schedule_recording_time_picker_switch_to_input">สลับเป็นการป้อนด้วยแป้นพิมพ์</string>
     <string name="schedule_recording_upcoming_title">รายการบันทึกที่ตั้งเวลาไว้</string>

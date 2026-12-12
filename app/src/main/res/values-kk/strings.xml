@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Телефон құлыптаулы тұрғанда батареяны оңтайландыру жоспарланған жазбаларды тоқтатуы мүмкін. Фондық режимде сенімді жазу үшін батарея параметрлерінде AMARadio-ға «Шектеусіз» күйін орнатыңыз.</string>
     <string name="schedule_recording_battery_title">Фондық батарея шектеуі белсенді</string>
     <string name="schedule_recording_cancelled">Жоспарланған жазба тоқтатылды</string>
-    <string name="schedule_recording_choose_station">Станцияны таңдау</string>
-    <string name="schedule_recording_duration_summary">Ұзақтығы: %1$s</string>
-    <string name="schedule_recording_end_time">Аяқталу уақыты</string>
+    <string name="action_choose_station">Станцияны таңдау</string>
+    <string name="label_duration_summary">Ұзақтығы: %1$s</string>
+    <string name="label_end_time">Аяқталу уақыты</string>
     <string name="schedule_recording_error_duration_long">Жазу 24 сағаттан аспауы керек.</string>
     <string name="schedule_recording_error_duration_short">Жазу ұзақтығы кемінде 1 минут болуы керек.</string>
     <string name="schedule_recording_error_failed">Жазуды жоспарлау мүмкін болмады.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Жазбаларды дәл жоспарланған уақытта бастау үшін жүйе параметрлерінде AMARadio үшін нақты дабылдарға рұқсат беріңіз.</string>
     <string name="schedule_recording_permission_title">Нақты дабыл рұқсаты қажет</string>
     <string name="schedule_recording_saved">Жазу жоспарланды: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Басталу уақыты</string>
-    <string name="schedule_recording_station">Станция</string>
+    <string name="label_start_time">Басталу уақыты</string>
+    <string name="label_station">Станция</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Сағат циферблатына ауысу</string>
     <string name="schedule_recording_time_picker_switch_to_input">Пернетақтадан енгізуге ауысу</string>
     <string name="schedule_recording_upcoming_title">Жоспарланған жазбалар</string>

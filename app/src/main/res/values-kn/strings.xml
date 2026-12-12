@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">ಫೋನ್ ಲಾಕ್ ಆಗಿರುವಾಗ ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಶನ್ ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳನ್ನು ನಿಲ್ಲಿಸಬಹುದು. ವಿಶ್ವಾಸಾರ್ಹ ಹಿನ್ನೆಲೆ ರೆಕಾರ್ಡಿಂಗ್‌ಗಾಗಿ ಬ್ಯಾಟರಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ AMARadio ಅನ್ನು ನಿರ್ಬಂಧರಹಿತ (Unrestricted) ಗೆ ಹೊಂದಿಸಿ.</string>
     <string name="schedule_recording_battery_title">ಹಿನ್ನೆಲೆ ಬ್ಯಾಟರಿ ನಿರ್ಬಂಧ ಸಕ್ರಿಯವಾಗಿದೆ</string>
     <string name="schedule_recording_cancelled">ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ರೆಕಾರ್ಡಿಂಗ್ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ</string>
-    <string name="schedule_recording_choose_station">ನಿಲ್ದಾಣವನ್ನು ಆರಿಸಿ</string>
-    <string name="schedule_recording_duration_summary">ಅವಧಿ: %1$s</string>
-    <string name="schedule_recording_end_time">ಅಂತಿಮ ಸಮಯ</string>
+    <string name="action_choose_station">ನಿಲ್ದಾಣವನ್ನು ಆರಿಸಿ</string>
+    <string name="label_duration_summary">ಅವಧಿ: %1$s</string>
+    <string name="label_end_time">ಅಂತಿಮ ಸಮಯ</string>
     <string name="schedule_recording_error_duration_long">ರೆಕಾರ್ಡಿಂಗ್ 24 ಗಂಟೆಗಳನ್ನು ಮೀರಬಾರದು.</string>
     <string name="schedule_recording_error_duration_short">ರೆಕಾರ್ಡಿಂಗ್ ಕನಿಷ್ಠ 1 ನಿಮಿಷ ಇರಬೇಕು.</string>
     <string name="schedule_recording_error_failed">ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಶೆಡ್ಯೂಲ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">ನಿಖರವಾದ ನಿಗದಿತ ಸಮಯದಲ್ಲಿ ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಲು, ಸಿಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ AMARadio ಗೆ ನಿಖರ ಅಲಾರಮ್‌ಗಳನ್ನು ಅನುಮತಿಸಿ.</string>
     <string name="schedule_recording_permission_title">ನಿಖರ ಅಲಾರಮ್ ಅನುಮತಿ ಅಗತ್ಯವಿದೆ</string>
     <string name="schedule_recording_saved">ರೆಕಾರ್ಡಿಂಗ್ ಶೆಡ್ಯೂಲ್ ಆಗಿದೆ: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">ಪ್ರಾರಂಭದ ಸಮಯ</string>
-    <string name="schedule_recording_station">ನಿಲ್ದಾಣ</string>
+    <string name="label_start_time">ಪ್ರಾರಂಭದ ಸಮಯ</string>
+    <string name="label_station">ನಿಲ್ದಾಣ</string>
     <string name="schedule_recording_time_picker_switch_to_clock">ಗಡಿಯಾರ ಡಯಲ್‌ಗೆ ಬದಲಿಸಿ</string>
     <string name="schedule_recording_time_picker_switch_to_input">ಕೀಬೋರ್ಡ್ ಇನ್‌ಪುಟ್‌ಗೆ ಬದಲಿಸಿ</string>
     <string name="schedule_recording_upcoming_title">ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು</string>

@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Optimizacija baterije lahko ustavi načrtovana snemanja, ko je telefon zaklenjen. V nastavitvah baterije nastavite AMARadio na Neomejeno za zanesljivo snemanje v ozadju.</string>
     <string name="schedule_recording_battery_title">Omejitev baterije v ozadju je aktivna</string>
     <string name="schedule_recording_cancelled">Načrtovano snemanje preklicano</string>
-    <string name="schedule_recording_choose_station">Izberi postajo</string>
-    <string name="schedule_recording_duration_summary">Trajanje: %1$s</string>
-    <string name="schedule_recording_end_time">Čas konca</string>
+    <string name="action_choose_station">Izberi postajo</string>
+    <string name="label_duration_summary">Trajanje: %1$s</string>
+    <string name="label_end_time">Čas konca</string>
     <string name="schedule_recording_error_duration_long">Snemanje ne sme presegati 24 ur.</string>
     <string name="schedule_recording_error_duration_short">Snemanje mora trajati vsaj 1 minuto.</string>
     <string name="schedule_recording_error_failed">Snemanja ni bilo mogoče načrtovati.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Za zagon snemanja ob točno načrtovanem času v sistemskih nastavitvah dovolite natančne alarme za AMARadio.</string>
     <string name="schedule_recording_permission_title">Zahtevano je dovoljenje za natančne alarme</string>
     <string name="schedule_recording_saved">Snemanje načrtovano: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Začetni čas</string>
-    <string name="schedule_recording_station">Postaja</string>
+    <string name="label_start_time">Začetni čas</string>
+    <string name="label_station">Postaja</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Preklopi na številčnico ure</string>
     <string name="schedule_recording_time_picker_switch_to_input">Preklopi na vnos s tipkovnico</string>
     <string name="schedule_recording_upcoming_title">Načrtovana snemanja</string>

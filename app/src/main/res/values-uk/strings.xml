@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">Оптимізація батареї може зупиняти заплановані записи, коли телефон заблоковано. Для надійного запису у фоні вкажіть для AMARadio режим «Без обмежень» у налаштуваннях батареї.</string>
     <string name="schedule_recording_battery_title">Фонове обмеження батареї активне</string>
     <string name="schedule_recording_cancelled">Запланований запис скасовано</string>
-    <string name="schedule_recording_choose_station">Вибрати станцію</string>
-    <string name="schedule_recording_duration_summary">Тривалість: %1$s</string>
-    <string name="schedule_recording_end_time">Час завершення</string>
+    <string name="action_choose_station">Вибрати станцію</string>
+    <string name="label_duration_summary">Тривалість: %1$s</string>
+    <string name="label_end_time">Час завершення</string>
     <string name="schedule_recording_error_duration_long">Запис не може перевищувати 24 години.</string>
     <string name="schedule_recording_error_duration_short">Запис має тривати щонайменше 1 хвилину.</string>
     <string name="schedule_recording_error_failed">Не вдалося запланувати запис.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">Щоб запускати записи в точно запланований час, дозвольте точні будильники для AMARadio у налаштуваннях системи.</string>
     <string name="schedule_recording_permission_title">Потрібен дозвіл на точні будильники</string>
     <string name="schedule_recording_saved">Запис заплановано: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">Час початку</string>
-    <string name="schedule_recording_station">Станція</string>
+    <string name="label_start_time">Час початку</string>
+    <string name="label_station">Станція</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Переключитися на циферблат</string>
     <string name="schedule_recording_time_picker_switch_to_input">Переключитися на введення з клавіатури</string>
     <string name="schedule_recording_upcoming_title">Заплановані записи</string>

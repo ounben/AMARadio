@@ -539,9 +539,9 @@
     <string name="schedule_recording_battery_message">ბატარეის ოპტიმიზაციამ შესაძლოა გააჩეროს დაგეგმილი ჩანაწერები ტელეფონის დაბლოკვისას. საიმედო ფონური ჩაწერისთვის ბატარეის პარამეტრებში AMARadio დააყენეთ რეჟიმზე „შეუზღუდავი“.</string>
     <string name="schedule_recording_battery_title">ფონური ბატარეის შეზღუდვა აქტიურია</string>
     <string name="schedule_recording_cancelled">დაგეგმილი ჩაწერა გაუქმდა</string>
-    <string name="schedule_recording_choose_station">სადგურის არჩევა</string>
-    <string name="schedule_recording_duration_summary">ხანგრძლივობა: %1$s</string>
-    <string name="schedule_recording_end_time">დასრულების დრო</string>
+    <string name="action_choose_station">სადგურის არჩევა</string>
+    <string name="label_duration_summary">ხანგრძლივობა: %1$s</string>
+    <string name="label_end_time">დასრულების დრო</string>
     <string name="schedule_recording_error_duration_long">ჩაწერა არ შეიძლება აღემატებოდეს 24 საათს.</string>
     <string name="schedule_recording_error_duration_short">ჩაწერის ხანგრძლივობა უნდა იყოს მინიმუმ 1 წუთი.</string>
     <string name="schedule_recording_error_failed">ჩაწერის დაგეგმვა ვერ მოხერხდა.</string>
@@ -553,8 +553,8 @@
     <string name="schedule_recording_permission_message">ჩაწერის ზუსტ დაგეგმილ დროს დასაწყებად სისტემის პარამეტრებში დაუშვით ზუსტი სიგნალები AMARadio-სთვის.</string>
     <string name="schedule_recording_permission_title">საჭიროა ზუსტი განგაშის ნებართვა</string>
     <string name="schedule_recording_saved">ჩაწერა დაიგეგმა: %1$s (%2$s)</string>
-    <string name="schedule_recording_start_time">დაწყების დრო</string>
-    <string name="schedule_recording_station">სადგური</string>
+    <string name="label_start_time">დაწყების დრო</string>
+    <string name="label_station">სადგური</string>
     <string name="schedule_recording_time_picker_switch_to_clock">საათის ციფერბლატზე გადართვა</string>
     <string name="schedule_recording_time_picker_switch_to_input">კლავიატურით შეყვანაზე გადართვა</string>
     <string name="schedule_recording_upcoming_title">დაგეგმილი ჩანაწერები</string>
