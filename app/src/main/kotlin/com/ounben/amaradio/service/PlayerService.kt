@@ -714,6 +714,53 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                                 com.ounben.amaradio.alarm.RadioAlarmWakeLock.releaseTransitionLock()
                             }
                         }
+                        ACTION_PLAY_SCHEDULED_RECORDING -> {
+                            val scheduleId = it.getStringExtra(EXTRA_SCHEDULE_ID)
+                            val fallbackStationId = it.getStringExtra(EXTRA_STATION_ID).orEmpty()
+                            val scheduleStationName = it.getStringExtra(EXTRA_ALARM_STATION_NAME).orEmpty()
+                            if (!scheduleId.isNullOrBlank()) {
+                                val placeholderStation = DataRadioStation(
+                                    StationUuid = fallbackStationId.ifBlank { scheduleId },
+                                    Name = scheduleStationName.ifBlank { getString(R.string.action_schedule_recording) }
+                                )
+                                if (itsCurrentStation == null) {
+                                    itsCurrentStation = placeholderStation
+                                }
+                                updateNotification(PlayState.PrePlaying)
+
+                                serviceScope.launch {
+                                    try {
+                                        val scheduledStation = com.ounben.amaradio.recorder.schedule.RecordingScheduleManager
+                                            .getInstance(applicationContext)
+                                            .prepareScheduledAudioPlayback(scheduleId)
+                                        if (scheduledStation != null) {
+                                            val app = application as? AMARadioApp
+                                            val resolvedStation = amaradioBrowser.getStationById(scheduledStation.StationUuid)
+                                                ?: app?.favouriteManager?.getById(scheduledStation.StationUuid)
+                                                ?: app?.historyManager?.getById(scheduledStation.StationUuid)
+                                                ?: scheduledStation
+                                            val stationToPlay = if (resolvedStation.StreamUrl.isBlank() && scheduledStation.StreamUrl.isNotBlank()) {
+                                                scheduledStation
+                                            } else {
+                                                resolvedStation
+                                            }
+                                            try {
+                                                app?.historyManager?.add(stationToPlay)
+                                            } catch (t: Throwable) {
+                                                Log.w(tag, "Failed adding scheduled recording station to history", t)
+                                            }
+                                            withContext(Dispatchers.Main) {
+                                                playWithoutWarnings(stationToPlay)
+                                            }
+                                        }
+                                    } catch (e: CancellationException) {
+                                        throw e
+                                    } catch (t: Throwable) {
+                                        Log.e(tag, "Failed to start scheduled recording playback for scheduleId=$scheduleId", t)
+                                    }
+                                }
+                            }
+                        }
                         Intent.ACTION_MEDIA_BUTTON -> {
                             val keyEvent = IntentCompat.getParcelableExtra(it, Intent.EXTRA_KEY_EVENT, KeyEvent::class.java)
                             if (keyEvent != null && keyEvent.action == KeyEvent.ACTION_UP) {
@@ -2525,11 +2572,13 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         const val ACTION_TOGGLE_PLAY_PAUSE = "com.ounben.amaradio.toggle"
         const val ACTION_PLAY_STATION = "com.ounben.amaradio.play_station"
         const val ACTION_PLAY_ALARM = "com.ounben.amaradio.play_alarm"
+        const val ACTION_PLAY_SCHEDULED_RECORDING = "com.ounben.amaradio.play_scheduled_recording"
         const val EXTRA_STATION_ID = "STATION_ID"
         const val EXTRA_PLAYLIST_ID = "PLAYLIST_ID"
         const val EXTRA_LIST_ID = "LIST_ID"
         const val EXTRA_ALARM_ID = "ALARM_ID"
         const val EXTRA_ALARM_STATION_NAME = "ALARM_STATION_NAME"
+        const val EXTRA_SCHEDULE_ID = "SCHEDULE_ID"
         private const val FULL_VOLUME = 100f; private const val DUCK_VOLUME = 40f
         private const val METERED_CONNECTION_WARNING_COOLDOWN = 20 * 1000
         private const val AUDIO_WARNING_DURATION = 2000

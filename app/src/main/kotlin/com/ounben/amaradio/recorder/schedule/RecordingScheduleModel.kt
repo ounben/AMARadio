@@ -64,6 +64,7 @@ data class RecordingSchedule(
      * Empty means a one-shot scheduled recording for a specific date.
      */
     val repeatDays: Set<Int> = emptySet(),
+    val playAudio: Boolean = false,
     val enabled: Boolean = true,
     val createdAtMs: Long = System.currentTimeMillis()
 ) {
@@ -117,6 +118,7 @@ data class RecordingSchedule(
             endHour: Int = -1,
             endMinute: Int = -1,
             repeatDays: Set<Int> = emptySet(),
+            playAudio: Boolean = false,
             enabled: Boolean = true,
             id: String = UUID.randomUUID().toString(),
             createdAtMs: Long = System.currentTimeMillis()
@@ -153,6 +155,7 @@ data class RecordingSchedule(
                 endHour = resolvedEnd.first,
                 endMinute = resolvedEnd.second,
                 repeatDays = repeatDays.filter { it in Calendar.SUNDAY..Calendar.SATURDAY }.toSet(),
+                playAudio = playAudio,
                 enabled = enabled,
                 createdAtMs = createdAtMs
             )

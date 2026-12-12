@@ -38,6 +38,8 @@ class RecordingScheduleReceiver : BroadcastReceiver() {
                         RECORDING_SCHEDULE_TAG,
                         "Start alarm received for [$scheduleId] ('$stationName'); acquiring transition WakeLock"
                     )
+                    val scheduleManager = RecordingScheduleManager.getInstance(context)
+                    val pendingSchedule = scheduleManager.getPendingSchedule(scheduleId)
                     RecordingScheduleWakeLock.acquireTransitionLock(context)
                     val started = RecordService.startScheduledService(
                         context = context,
@@ -50,11 +52,12 @@ class RecordingScheduleReceiver : BroadcastReceiver() {
                             "Failed to launch RecordService for [$scheduleId]; releasing transition WakeLock"
                         )
                         RecordingScheduleWakeLock.releaseTransitionLock()
-                        RecordingScheduleManager.getInstance(context)
-                            .handleBackgroundStartBlocked(
-                                scheduleId = scheduleId,
-                                fallbackStationName = stationName
-                            )
+                        scheduleManager.handleBackgroundStartBlocked(
+                            scheduleId = scheduleId,
+                            fallbackStationName = stationName
+                        )
+                    } else if (pendingSchedule != null && pendingSchedule.enabled && pendingSchedule.playAudio) {
+                        scheduleManager.triggerScheduledAudioPlayback(pendingSchedule)
                     }
                 }
 

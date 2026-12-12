@@ -576,6 +576,7 @@
     <string name="label_hours">Hours</string>
     <string name="label_minutes">Minutes</string>
     <string name="label_duration_summary">Duration: %1$s</string>
+    <string name="label_play_audio">Play audio</string>
 
     <!-- Scheduled Recording & Active Recording End Time -->
     <string name="action_schedule_recording">Schedule recording</string>

@@ -25,12 +25,15 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.QueueMusic
+import androidx.compose.material.icons.automirrored.filled.VolumeOff
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BatteryAlert
@@ -512,6 +515,7 @@ private fun RecordingScheduleCard(
     val editLabel = stringResource(R.string.action_edit)
     val deleteLabel = stringResource(R.string.action_delete)
     val repeatLabel = stringResource(R.string.image_button_repeat)
+    val playAudioLabel = stringResource(R.string.label_play_audio)
 
     val clockRange = remember(schedule, is24Hour, locale) {
         val startHm = schedule.effectiveStartHourMinute()
@@ -535,7 +539,12 @@ private fun RecordingScheduleCard(
             locale = locale
         )
     }
-    val timeSummaryDesc = "$accessibleWindow, $durationText, ${schedule.stationName}"
+    val timeSummaryDesc = buildString {
+        append("$accessibleWindow, $durationText, ${schedule.stationName}")
+        if (schedule.playAudio) {
+            append(", $playAudioLabel")
+        }
+    }
     val switchDesc = "$scheduleLabel: $clockRange, ${schedule.stationName}"
     val stationEditDesc = "${schedule.stationName}, $clockRange"
     val deleteDesc = "$deleteLabel: $clockRange, ${schedule.stationName}"
@@ -600,8 +609,17 @@ private fun RecordingScheduleCard(
                             fontWeight = FontWeight.Medium,
                             color = contentColor,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
                         )
+                        if (schedule.playAudio) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                contentDescription = null,
+                                tint = if (schedule.enabled) AmaradioAmber else contentColor,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
                     }
                 }
 
@@ -788,6 +806,9 @@ fun RecordingScheduleEditorSheet(
     }
     var repeatDays by remember(editingSchedule?.id) {
         mutableStateOf(editingSchedule?.repeatDays ?: emptySet())
+    }
+    var playAudio by remember(editingSchedule?.id) {
+        mutableStateOf(editingSchedule?.playAudio ?: false)
     }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
@@ -1322,6 +1343,58 @@ fun RecordingScheduleEditorSheet(
                 }
             }
 
+            // Play Audio While Recording Toggle (full-row 56dp+ TalkBack Switch target)
+            val playAudioLabel = stringResource(R.string.label_play_audio)
+            Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp)
+                    .semantics(mergeDescendants = true) {}
+                    .toggleable(
+                        value = playAudio,
+                        role = Role.Switch,
+                        onValueChange = { playAudio = it }
+                    )
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Icon(
+                        imageVector = if (playAudio) {
+                            Icons.AutoMirrored.Filled.VolumeUp
+                        } else {
+                            Icons.AutoMirrored.Filled.VolumeOff
+                        },
+                        contentDescription = null,
+                        tint = if (playAudio) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.size(22.dp)
+                    )
+                    Text(
+                        text = playAudioLabel,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Switch(
+                        checked = playAudio,
+                        onCheckedChange = null,
+                        modifier = Modifier.clearAndSetSemantics {},
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = Color.Black,
+                            checkedTrackColor = AmaradioAmber
+                        )
+                    )
+                }
+            }
+
             if (displayedError != null) {
                 Text(
                     text = displayedError,
@@ -1383,6 +1456,7 @@ fun RecordingScheduleEditorSheet(
                                     endHour = endHour,
                                     endMinute = endMinute,
                                     repeatDays = repeatDays,
+                                    playAudio = playAudio,
                                     existingScheduleId = editingSchedule?.id
                                 )
                             ) {

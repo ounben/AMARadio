@@ -10,6 +10,7 @@ import com.ounben.amaradio.database.user.RecordTrackEntity
 import com.ounben.amaradio.recorder.schedule.RECORDING_SCHEDULE_TAG
 import com.ounben.amaradio.recorder.schedule.RecordingScheduleFailureReason
 import com.ounben.amaradio.recorder.schedule.RecordingScheduleManager
+import com.ounben.amaradio.service.PlayerServiceUtil
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.ui.showAppToast
 import kotlinx.coroutines.CancellationException
@@ -71,7 +72,8 @@ class RecordManager private constructor(private val context: Context) {
         val plannedDurationMs: Long,
         val plannedEndTimeMs: Long,
         val isScheduled: Boolean,
-        val scheduleId: String? = null
+        val scheduleId: String? = null,
+        val playAudio: Boolean = false
     ) {
         @Volatile var isActive: Boolean = true
         @Volatile var stoppedByUser: Boolean = false
@@ -139,7 +141,8 @@ class RecordManager private constructor(private val context: Context) {
         station: DataRadioStation,
         plannedEndTimeMs: Long,
         scheduleId: String,
-        scheduledStartTimeMs: Long = 0L
+        scheduledStartTimeMs: Long = 0L,
+        playAudio: Boolean = false
     ): Long? = withContext(Dispatchers.IO) {
         try {
             val previousSession = synchronized(sessionLock) {
@@ -182,6 +185,7 @@ class RecordManager private constructor(private val context: Context) {
                     explicitEndTimeMs = plannedEndTimeMs,
                     isScheduled = true,
                     scheduleId = scheduleId,
+                    playAudio = playAudio,
                     alreadyInForegroundService = true
                 )
             }
@@ -205,6 +209,7 @@ class RecordManager private constructor(private val context: Context) {
         explicitEndTimeMs: Long = 0L,
         isScheduled: Boolean = false,
         scheduleId: String? = null,
+        playAudio: Boolean = false,
         alreadyInForegroundService: Boolean = false
     ): RecordingSession {
         val startTimeMs = System.currentTimeMillis()
@@ -227,7 +232,8 @@ class RecordManager private constructor(private val context: Context) {
             plannedDurationMs = effectiveDurationMs,
             plannedEndTimeMs = computedEndTimeMs,
             isScheduled = isScheduled,
-            scheduleId = scheduleId
+            scheduleId = scheduleId,
+            playAudio = playAudio
         )
         activeSession = session
 
@@ -684,6 +690,20 @@ class RecordManager private constructor(private val context: Context) {
                 RecordService.stopService(context)
             } catch (t: Throwable) {
                 Log.w(TAG, "Failed to stop RecordService", t)
+            }
+            if (session.isScheduled && session.playAudio && !session.stoppedByUser) {
+                try {
+                    val currentStation = PlayerServiceUtil.getCurrentStation()
+                    if (PlayerServiceUtil.isPlaying() && currentStation?.StationUuid == session.station.StationUuid) {
+                        Log.i(
+                            RECORDING_SCHEDULE_TAG,
+                            "Stopping scheduled audio playback for '${session.station.Name}' after recording finished"
+                        )
+                        PlayerServiceUtil.stop()
+                    }
+                } catch (t: Throwable) {
+                    Log.w(RECORDING_SCHEDULE_TAG, "Failed stopping scheduled audio playback", t)
+                }
             }
         }
         return session

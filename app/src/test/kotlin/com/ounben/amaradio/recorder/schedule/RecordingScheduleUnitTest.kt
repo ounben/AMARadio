@@ -685,4 +685,43 @@ class RecordingScheduleUnitTest {
         )
         assertFalse(RecordingScheduleTimeCalculator.isElapsedDisabledOneShot(elapsedDisabledRepeating, now))
     }
+
+    @Test
+    fun scheduleCodec_preservesPlayAudioFlagAndDefaultsLegacyToFalse() {
+        val station = DataRadioStation(Name = "SRF 1", StationUuid = "u1", StreamUrl = "https://example.com/srf1")
+        val withAudio = RecordingSchedule.fromStation(
+            id = "with-audio",
+            station = station,
+            startTimeMs = 1_900_000_000_000L,
+            endTimeMs = 1_900_003_600_000L,
+            playAudio = true
+        )
+        val silent = RecordingSchedule.fromStation(
+            id = "silent",
+            station = station,
+            startTimeMs = 1_900_007_200_000L,
+            endTimeMs = 1_900_010_800_000L
+        )
+
+        val decoded = RecordingScheduleCodec.decode(RecordingScheduleCodec.encode(listOf(withAudio, silent)))
+        assertEquals(2, decoded.size)
+        assertTrue(decoded.first { it.id == "with-audio" }.playAudio)
+        assertFalse(decoded.first { it.id == "silent" }.playAudio)
+
+        val legacyJson = """
+            [
+              {
+                "id": "legacy-no-audio",
+                "stationUuid": "u1",
+                "stationName": "SRF 1",
+                "streamUrl": "https://example.com/srf1",
+                "startTimeMs": 1900000000000,
+                "endTimeMs": 1900003600000
+              }
+            ]
+        """.trimIndent()
+        val decodedLegacy = RecordingScheduleCodec.decode(legacyJson)
+        assertEquals(1, decodedLegacy.size)
+        assertFalse(decodedLegacy[0].playAudio)
+    }
 }

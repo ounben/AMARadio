@@ -15,14 +15,17 @@ import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import com.ounben.amaradio.ActivityMain
 import com.ounben.amaradio.R
 import com.ounben.amaradio.recorder.RecordManager
 import com.ounben.amaradio.recorder.RecordService
+import com.ounben.amaradio.service.PlayerService
 import com.ounben.amaradio.station.DataRadioStation
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Coordinates scheduling, cancelling, rescheduling, and executing exact-time radio recordings.
@@ -44,8 +47,14 @@ class RecordingScheduleManager private constructor(context: Context) {
         data class Failure(val reason: String) : ScheduleResult()
     }
 
+    private data class ScheduledPlaybackRequest(
+        val station: DataRadioStation,
+        val plannedEndTimeMs: Long
+    )
+
     private val appContext = context.applicationContext
     private val store = RecordingScheduleStore(appContext)
+    private val pendingPlaybackRequests = ConcurrentHashMap<String, ScheduledPlaybackRequest>()
     val schedules: StateFlow<List<RecordingSchedule>> = store.schedules
     val failures: StateFlow<List<RecordingScheduleFailure>> = store.failures
 
@@ -193,6 +202,7 @@ class RecordingScheduleManager private constructor(context: Context) {
         endHour: Int,
         endMinute: Int,
         repeatDays: Set<Int> = emptySet(),
+        playAudio: Boolean = false,
         existingScheduleId: String? = null
     ): ScheduleResult {
         return try {
@@ -242,6 +252,7 @@ class RecordingScheduleManager private constructor(context: Context) {
                 endHour = endHour,
                 endMinute = endMinute,
                 repeatDays = validRepeatDays,
+                playAudio = playAudio,
                 enabled = true,
                 id = existing?.id ?: existingScheduleId ?: java.util.UUID.randomUUID().toString(),
                 createdAtMs = existing?.createdAtMs ?: now
@@ -262,7 +273,7 @@ class RecordingScheduleManager private constructor(context: Context) {
                 "${if (existing != null) "Updated" else "Scheduled"} recording [${schedule.id}] for '${schedule.stationName}' " +
                     "from ${schedule.startTimeMs} to ${schedule.endTimeMs} " +
                     "(duration=${schedule.durationMs / 1000L}s, repeating=${schedule.isRepeating}, days=${schedule.repeatDays}, " +
-                    "batteryUnrestricted=${isIgnoringBatteryOptimizations()})"
+                    "playAudio=${schedule.playAudio}, batteryUnrestricted=${isIgnoringBatteryOptimizations()})"
             )
             ScheduleResult.Success(schedule)
         } catch (t: Throwable) {
@@ -464,6 +475,8 @@ class RecordingScheduleManager private constructor(context: Context) {
                     if (!started) {
                         RecordingScheduleWakeLock.releaseTransitionLock()
                         handleBackgroundStartBlocked(schedule.id, schedule.stationName)
+                    } else if (schedule.playAudio) {
+                        triggerScheduledAudioPlayback(schedule)
                     }
                 } else if (schedule.startTimeMs > now) {
                     val targetSchedule = if (schedule.isRepeating) {
@@ -585,7 +598,8 @@ class RecordingScheduleManager private constructor(context: Context) {
                 station = schedule.toDataRadioStation(),
                 scheduledStartTimeMs = occurrenceStartMs,
                 plannedEndTimeMs = occurrenceEndMs,
-                scheduleId = schedule.id
+                scheduleId = schedule.id,
+                playAudio = schedule.playAudio
             )
             if (startedSessionId == null) {
                 Log.e(RECORDING_SCHEDULE_TAG, "RecordManager did not start scheduled recording [${schedule.id}]")
@@ -626,6 +640,76 @@ class RecordingScheduleManager private constructor(context: Context) {
                 )
             }
             false
+        }
+    }
+
+    /**
+     * Launches [PlayerService] in the foreground to play the scheduled recording's station aloud.
+     * Should be called synchronously during the exact-alarm broadcast / catchup window so Android
+     * 12+ background foreground-service start exemptions apply to [PlayerService] as well.
+     */
+    fun triggerScheduledAudioPlayback(schedule: RecordingSchedule): Boolean {
+        return try {
+            if (!isRecordingFeatureEnabled(appContext)) return false
+            if (schedule.endTimeMs <= System.currentTimeMillis() + MIN_EXECUTION_REMAINING_MS) {
+                return false
+            }
+            pendingPlaybackRequests[schedule.id] = ScheduledPlaybackRequest(
+                station = schedule.toDataRadioStation(),
+                plannedEndTimeMs = schedule.endTimeMs
+            )
+            val serviceIntent = Intent(appContext, PlayerService::class.java).apply {
+                action = PlayerService.ACTION_PLAY_SCHEDULED_RECORDING
+                putExtra(PlayerService.EXTRA_SCHEDULE_ID, schedule.id)
+                putExtra(PlayerService.EXTRA_STATION_ID, schedule.stationUuid)
+                putExtra(PlayerService.EXTRA_ALARM_STATION_NAME, schedule.stationName)
+            }
+            ContextCompat.startForegroundService(appContext, serviceIntent)
+            Log.i(
+                RECORDING_SCHEDULE_TAG,
+                "Dispatched ACTION_PLAY_SCHEDULED_RECORDING to PlayerService for [${schedule.id}] ('${schedule.stationName}')"
+            )
+            true
+        } catch (t: Throwable) {
+            pendingPlaybackRequests.remove(schedule.id)
+            Log.w(
+                RECORDING_SCHEDULE_TAG,
+                "Failed starting PlayerService for scheduled recording [${schedule.id}] ('${schedule.stationName}')",
+                t
+            )
+            false
+        }
+    }
+
+    /**
+     * Called from [PlayerService] after foreground promotion to wait for network reactivation
+     * after Deep Doze and obtain the station snapshot to play for [scheduleId].
+     */
+    suspend fun prepareScheduledAudioPlayback(scheduleId: String): DataRadioStation? {
+        return try {
+            val request = pendingPlaybackRequests.remove(scheduleId)
+                ?: store.getById(scheduleId)?.takeIf { it.playAudio }?.let {
+                    ScheduledPlaybackRequest(
+                        station = it.toDataRadioStation(),
+                        plannedEndTimeMs = it.endTimeMs
+                    )
+                }
+                ?: return null
+
+            awaitNetworkReady(maxWaitMs = NETWORK_WAKEUP_WAIT_MS)
+            if (request.plannedEndTimeMs <= System.currentTimeMillis() + MIN_EXECUTION_REMAINING_MS) {
+                Log.w(
+                    RECORDING_SCHEDULE_TAG,
+                    "Skipping scheduled audio playback for [$scheduleId]: recording window already expired"
+                )
+                return null
+            }
+            request.station
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(RECORDING_SCHEDULE_TAG, "Error preparing scheduled audio playback for [$scheduleId]", t)
+            null
         }
     }
 
