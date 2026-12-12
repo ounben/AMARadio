@@ -144,6 +144,11 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     private val playbackGeneration = java.util.concurrent.atomic.AtomicLong(0L)
     private val audioFocusDispatcher = Dispatchers.IO.limitedParallelism(1)
     private var playJob: Job? = null
+    @Volatile
+    private var alarmWatchdogGeneration: Long = -1L
+    @Volatile
+    private var alarmWatchdogStationName: String = ""
+    private var alarmWatchdogJob: Job? = null
     private var liveInfo = StreamLiveInfo(null)
     private var streamInfo: ShoutcastInfo? = null
     private var isHls = false
@@ -667,6 +672,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                         ACTION_PLAY_ALARM -> {
                             val alarmId = it.getStringExtra(EXTRA_ALARM_ID)
                             val alarmStationName = it.getStringExtra(EXTRA_ALARM_STATION_NAME).orEmpty()
+                            disarmAlarmWatchdog(stopTone = true)
                             if (!alarmId.isNullOrBlank()) {
                                 val placeholderStation = DataRadioStation(
                                     StationUuid = alarmId,
@@ -698,14 +704,32 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                                             } catch (t: Throwable) {
                                                 Log.w(tag, "Failed adding alarm station to history", t)
                                             }
-                                            withContext(Dispatchers.Main) {
-                                                playWithoutWarnings(stationToPlay)
+                                            if (stationToPlay.StreamUrl.isBlank()) {
+                                                withContext(Dispatchers.Main) {
+                                                    triggerAlarmFallbackTone(
+                                                        reason = "empty_stream_url",
+                                                        fallbackName = stationToPlay.Name.ifBlank { alarmStationName }
+                                                    )
+                                                }
+                                            } else {
+                                                withContext(Dispatchers.Main) {
+                                                    playAlarmWithoutWarnings(
+                                                        station = stationToPlay,
+                                                        fallbackName = stationToPlay.Name.ifBlank { alarmStationName }
+                                                    )
+                                                }
                                             }
                                         }
                                     } catch (e: CancellationException) {
                                         throw e
                                     } catch (t: Throwable) {
                                         Log.e(tag, "Failed to start alarm playback for alarmId=$alarmId", t)
+                                        withContext(Dispatchers.Main) {
+                                            triggerAlarmFallbackTone(
+                                                reason = "exception:${t.javaClass.simpleName}",
+                                                fallbackName = alarmStationName
+                                            )
+                                        }
                                     } finally {
                                         com.ounben.amaradio.alarm.RadioAlarmWakeLock.releaseTransitionLock()
                                     }
@@ -869,6 +893,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     }
 
     private fun playWithoutWarnings(station: DataRadioStation) {
+        disarmAlarmWatchdog(stopTone = true)
         val generation = playbackGeneration.incrementAndGet()
         playJob?.cancel()
         playJob = serviceScope.launch {
@@ -877,6 +902,63 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             this@PlayerService.itsCurrentStation = fullStation
             startPlaybackForGeneration(generation)
         }
+    }
+
+    private fun playAlarmWithoutWarnings(station: DataRadioStation, fallbackName: String) {
+        val generation = playbackGeneration.incrementAndGet()
+        armAlarmPlaybackWatchdog(generation, fallbackName.ifBlank { station.Name })
+        playJob?.cancel()
+        playJob = serviceScope.launch {
+            val fullStation = ensureFullStation(station)
+            if (playbackGeneration.get() != generation) return@launch
+            this@PlayerService.itsCurrentStation = fullStation
+            startPlaybackForGeneration(generation)
+        }
+    }
+
+    private fun armAlarmPlaybackWatchdog(generation: Long, stationName: String) {
+        disarmAlarmWatchdog(stopTone = true)
+        alarmWatchdogGeneration = generation
+        alarmWatchdogStationName = stationName
+        alarmWatchdogJob = serviceScope.launch {
+            delay(ALARM_FALLBACK_TIMEOUT_MS)
+            if (alarmWatchdogGeneration == generation &&
+                playbackGeneration.get() == generation &&
+                radioPlayer?.isPlaying() != true
+            ) {
+                triggerAlarmFallbackTone(reason = "timeout")
+            }
+        }
+    }
+
+    private fun isAlarmWatchdogArmedForCurrentGeneration(): Boolean {
+        val armed = alarmWatchdogGeneration
+        return armed > 0L && armed == playbackGeneration.get()
+    }
+
+    private fun disarmAlarmWatchdog(stopTone: Boolean = false) {
+        alarmWatchdogGeneration = -1L
+        alarmWatchdogStationName = ""
+        alarmWatchdogJob?.cancel()
+        alarmWatchdogJob = null
+        if (stopTone) {
+            com.ounben.amaradio.alarm.RadioAlarmFallbackTone.stop(applicationContext)
+        }
+    }
+
+    private fun triggerAlarmFallbackTone(reason: String, fallbackName: String? = null) {
+        val stationName = fallbackName?.takeIf { it.isNotBlank() }
+            ?: alarmWatchdogStationName.takeIf { it.isNotBlank() }
+            ?: itsCurrentStation?.Name.orEmpty()
+        disarmAlarmWatchdog(stopTone = false)
+        Log.w(tag, "Alarm playback failed ($reason) for '$stationName' — triggering fallback alarm tone")
+        try {
+            radioPlayer?.stop()
+        } catch (t: Throwable) {
+            Log.w(tag, "Failed stopping radioPlayer before fallback alarm tone", t)
+        }
+        releaseWakeLockAndWifiLock()
+        com.ounben.amaradio.alarm.RadioAlarmFallbackTone.start(applicationContext, stationName)
     }
 
     private fun playAndWarnIfMetered(station: DataRadioStation) {
@@ -1099,6 +1181,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 Log.e(tag, "acquiring audio focus failed!")
                 toastOnUi(R.string.error_grant_audiofocus)
                 updateNotification(PlayState.Paused)
+                if (alarmWatchdogGeneration == generation) {
+                    triggerAlarmFallbackTone(reason = "audio_focus_failed")
+                }
             } else {
                 updateNotification(PlayState.Paused)
             }
@@ -1107,11 +1192,15 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         } catch (t: Throwable) {
             Log.e(tag, "startPlaybackForGeneration failed", t)
             updateNotification(PlayState.Error)
+            if (alarmWatchdogGeneration == generation) {
+                triggerAlarmFallbackTone(reason = "start_exception:${t.javaClass.simpleName}")
+            }
         }
     }
 
     fun pause(reason: PauseReason) {
         if (Utils.isDebug) Log.d(tag, "pausing playback, reason $reason")
+        disarmAlarmWatchdog(stopTone = true)
         playbackGeneration.incrementAndGet()
         playJob?.cancel()
         this.pauseReason = reason
@@ -1195,6 +1284,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     fun resume() {
         try {
             if (Utils.isDebug) Log.d(tag, "resuming playback.")
+            disarmAlarmWatchdog(stopTone = true)
             forceStopAudioWarning()
             var bypass = false
             if (pauseReason == PauseReason.METERED_CONNECTION) {
@@ -1220,6 +1310,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
     fun stop() {
         if (Utils.isDebug) Log.d(tag, "stopping playback.")
+        disarmAlarmWatchdog(stopTone = true)
         playbackGeneration.incrementAndGet()
         playJob?.cancel()
         isTransitioning = false
@@ -2236,6 +2327,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 lastWarningFromPlayer = -1
             }
             if (status == PlayState.Playing) {
+                if (isAlarmWatchdogArmedForCurrentGeneration()) {
+                    disarmAlarmWatchdog(stopTone = false)
+                }
                 if (lastPlayStartTime <= 0) {
                     lastPlayStartTime = android.os.SystemClock.elapsedRealtime()
                 }
@@ -2258,6 +2352,13 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 closeAudioEffectControlSession()
                 if (status == PlayState.Idle || status == PlayState.Error) {
                     (applicationContext as? AMARadioApp)?.inAppEqualizerManager?.releaseSession()
+                }
+            }
+            if (status == PlayState.Error && isAlarmWatchdogArmedForCurrentGeneration()) {
+                handler?.post {
+                    if (isAlarmWatchdogArmedForCurrentGeneration()) {
+                        triggerAlarmFallbackTone(reason = "state_error")
+                    }
                 }
             }
             if ((status != PlayState.Paused) && (status != PlayState.Idle)) startMeteredConnectionListener() else stopMeteredConnectionListener()
@@ -2307,6 +2408,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     putExtra(PLAYER_SERVICE_STATE_EXTRA_KEY, PlayState.Error as Parcelable)
                 }
                 AppEventManager.sendEvent(intent)
+                if (isAlarmWatchdogArmedForCurrentGeneration()) {
+                    triggerAlarmFallbackTone(reason = "player_error:$messageId")
+                }
             } catch (t: Throwable) {
                 Log.w(tag, "Failed to dispatch onPlayerError update", t)
             }
@@ -2582,5 +2686,6 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         private const val FULL_VOLUME = 100f; private const val DUCK_VOLUME = 40f
         private const val METERED_CONNECTION_WARNING_COOLDOWN = 20 * 1000
         private const val AUDIO_WARNING_DURATION = 2000
+        private const val ALARM_FALLBACK_TIMEOUT_MS = 25_000L
     }
 }

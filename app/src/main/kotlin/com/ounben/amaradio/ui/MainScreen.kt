@@ -893,6 +893,48 @@ fun MainScreen(
             }
         )
     }
+
+    val activeFallbackAlarmStation by com.ounben.amaradio.alarm.RadioAlarmFallbackTone.activeStationName.collectAsStateWithLifecycle()
+    activeFallbackAlarmStation?.let { alarmStationName ->
+        AlertDialog(
+            onDismissRequest = {
+                com.ounben.amaradio.alarm.RadioAlarmFallbackTone.stop(context)
+            },
+            containerColor = MaterialTheme.colorScheme.surface,
+            tonalElevation = 0.dp,
+            title = {
+                Text(
+                    text = "${stringResource(R.string.action_alarm)}: $alarmStationName",
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            },
+            text = {
+                Text(
+                    text = stringResource(R.string.alarm_fallback_tone_message),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        com.ounben.amaradio.alarm.RadioAlarmFallbackTone.stop(context)
+                    },
+                    shape = RoundedCornerShape(8.dp),
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = AmaradioAmber,
+                        contentColor = Color.Black
+                    )
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_stop),
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        )
+    }
 }
 
 @Composable

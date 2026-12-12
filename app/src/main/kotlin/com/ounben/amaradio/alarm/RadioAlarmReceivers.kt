@@ -19,23 +19,32 @@ class RadioAlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         try {
             val action = intent?.action ?: return
-            if (action != ACTION_TRIGGER_RADIO_ALARM) {
-                Log.d(RADIO_ALARM_TAG, "Ignoring unknown radio alarm action: $action")
-                return
-            }
+            when (action) {
+                ACTION_STOP_FALLBACK_TONE -> {
+                    Log.i(RADIO_ALARM_TAG, "Stopping fallback alarm tone from notification action")
+                    RadioAlarmFallbackTone.stop(context)
+                    return
+                }
 
-            val alarmId = intent.getStringExtra(EXTRA_ALARM_ID)
-            val stationName = intent.getStringExtra(EXTRA_STATION_NAME).orEmpty()
-            if (alarmId.isNullOrBlank()) {
-                Log.w(RADIO_ALARM_TAG, "Radio alarm received without alarmId")
-                return
-            }
+                ACTION_TRIGGER_RADIO_ALARM -> {
+                    val alarmId = intent.getStringExtra(EXTRA_ALARM_ID)
+                    val stationName = intent.getStringExtra(EXTRA_STATION_NAME).orEmpty()
+                    if (alarmId.isNullOrBlank()) {
+                        Log.w(RADIO_ALARM_TAG, "Radio alarm received without alarmId")
+                        return
+                    }
 
-            Log.i(RADIO_ALARM_TAG, "Radio alarm received for [$alarmId] ('$stationName')")
-            RadioAlarmManager.getInstance(context).triggerAlarmPlayback(
-                alarmId = alarmId,
-                stationName = stationName
-            )
+                    Log.i(RADIO_ALARM_TAG, "Radio alarm received for [$alarmId] ('$stationName')")
+                    RadioAlarmManager.getInstance(context).triggerAlarmPlayback(
+                        alarmId = alarmId,
+                        stationName = stationName
+                    )
+                }
+
+                else -> {
+                    Log.d(RADIO_ALARM_TAG, "Ignoring unknown radio alarm action: $action")
+                }
+            }
         } catch (t: Throwable) {
             Log.e(RADIO_ALARM_TAG, "Unhandled error in RadioAlarmReceiver.onReceive", t)
             RadioAlarmWakeLock.releaseTransitionLock()
@@ -44,6 +53,7 @@ class RadioAlarmReceiver : BroadcastReceiver() {
 
     companion object {
         const val ACTION_TRIGGER_RADIO_ALARM = "com.ounben.amaradio.alarm.ACTION_TRIGGER_RADIO_ALARM"
+        const val ACTION_STOP_FALLBACK_TONE = "com.ounben.amaradio.alarm.ACTION_STOP_FALLBACK_TONE"
         const val EXTRA_ALARM_ID = "extra_alarm_id"
         const val EXTRA_STATION_NAME = "extra_station_name"
     }
