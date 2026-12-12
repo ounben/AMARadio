@@ -96,9 +96,13 @@ object PlaybackSource {
         }
     }
 
-    fun isSourceMode(context: Context): Boolean =
+    fun isSourceMode(context: Context): Boolean = try {
         PreferenceManager.getDefaultSharedPreferences(context)
             .getString(PREF_KEY_MODE, MODE_HISTORY) == MODE_SOURCE
+    } catch (t: Throwable) {
+        Log.w(TAG, "Failed to read $PREF_KEY_MODE preference", t)
+        false
+    }
 
     /**
      * Source mode, but favorites/history/custom stations/playlists (or a recorded filter list)
@@ -118,7 +122,8 @@ object PlaybackSource {
             val lastFilterId = prefs.getString(PREF_LAST_FILTER_ID, null)
             lastSource == SOURCE_FILTER && !lastFilterId.isNullOrEmpty() &&
                 getCachedFilterStations(lastFilterId) == null
-        } catch (_: Throwable) {
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to check filter restore state", t)
             false
         }
     }
@@ -130,12 +135,19 @@ object PlaybackSource {
      */
     suspend fun awaitAndGetLastPlayedStation(app: AMARadioApp): DataRadioStation? {
         if (!isSourceMode(app)) return null
-        app.userDbMigrationJob?.join()
-        app.historyManager.awaitLoaded()
-        app.favouriteManager.awaitLoaded()
-        app.customStationManager.awaitLoaded()
-        app.favoriteListManager.awaitLoaded()
+        try {
+            app.userDbMigrationJob?.join()
+            app.historyManager.awaitLoaded()
+            app.favouriteManager.awaitLoaded()
+            app.customStationManager.awaitLoaded()
+            app.favoriteListManager.awaitLoaded()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed awaiting station managers during restore", t)
+        }
 
+        var pendingFilterId: String? = null
         try {
             val prefs = PreferenceManager.getDefaultSharedPreferences(app)
             val lastSource = prefs.getString(PREF_LAST_QUEUE_SOURCE, SOURCE_OTHER)
@@ -143,6 +155,7 @@ object PlaybackSource {
             if (lastSource == SOURCE_FILTER && !lastFilterId.isNullOrEmpty() &&
                 getCachedFilterStations(lastFilterId) == null
             ) {
+                pendingFilterId = lastFilterId
                 val loaded = withContext(Dispatchers.IO) { loadFilterStations(app, lastFilterId) }
                 setCachedFilterStations(lastFilterId, loaded)
             }
@@ -150,6 +163,7 @@ object PlaybackSource {
             throw e
         } catch (t: Throwable) {
             Log.w(TAG, "Failed to preload filter stations during restore", t)
+            pendingFilterId?.let { setCachedFilterStations(it, emptyList()) }
         }
 
         return getLastPlayedStation(app)
@@ -422,25 +436,30 @@ object PlaybackSource {
      * empty); source mode uses the list containing the station.
      */
     fun queueForSkip(app: AMARadioApp, station: DataRadioStation): StationSaveManager {
-        val queue = station.queue
-        if (queue is InMemoryStationQueue && queue.playlistId != null && queue.isEmpty()) {
-            val stations = playlistStations(app, queue.playlistId)
-            if (stations.isNotEmpty()) queue.updateInMem(stations) else return app.favouriteManager
-        }
-        if (queue != null) return queue
+        return try {
+            val queue = station.queue
+            if (queue is InMemoryStationQueue && queue.playlistId != null && queue.isEmpty()) {
+                val stations = playlistStations(app, queue.playlistId)
+                if (stations.isNotEmpty()) queue.updateInMem(stations) else return app.favouriteManager
+            }
+            if (queue != null) return queue
 
-        return when (
-            resolveFallbackSkipSource(
-                isSourceMode = isSourceMode(app),
-                inFavorites = app.favouriteManager.getById(station.StationUuid) != null,
-                inHistory = app.historyManager.getById(station.StationUuid) != null,
-                inCustom = app.customStationManager.getById(station.StationUuid) != null,
-                historyNotEmpty = !app.historyManager.isEmpty()
-            )
-        ) {
-            SkipSource.FAVORITES -> app.favouriteManager
-            SkipSource.HISTORY -> app.historyManager
-            SkipSource.CUSTOM -> app.customStationManager
+            when (
+                resolveFallbackSkipSource(
+                    isSourceMode = isSourceMode(app),
+                    inFavorites = app.favouriteManager.getById(station.StationUuid) != null,
+                    inHistory = app.historyManager.getById(station.StationUuid) != null,
+                    inCustom = app.customStationManager.getById(station.StationUuid) != null,
+                    historyNotEmpty = !app.historyManager.isEmpty()
+                )
+            ) {
+                SkipSource.FAVORITES -> app.favouriteManager
+                SkipSource.HISTORY -> app.historyManager
+                SkipSource.CUSTOM -> app.customStationManager
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "queueForSkip failed for ${station.StationUuid}, falling back", t)
+            if (!app.historyManager.isEmpty()) app.historyManager else app.favouriteManager
         }
     }
 
