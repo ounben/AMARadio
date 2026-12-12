@@ -13,6 +13,10 @@ import com.ounben.amaradio.database.user.StationAudioEntity
 import com.ounben.amaradio.station.DataRadioStation
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -47,6 +51,9 @@ object BackupManager {
     private const val MAX_BACKUP_JSON_BYTES = 20L * 1024L * 1024L
     private const val MAX_ICON_BYTES = 10L * 1024L * 1024L
     private const val MAX_TOTAL_ICON_BYTES = 100L * 1024L * 1024L
+
+    private val _filterTabsImportVersion = MutableStateFlow(0L)
+    val filterTabsImportVersion: StateFlow<Long> = _filterTabsImportVersion.asStateFlow()
 
     private val json = Json {
         prettyPrint = true
@@ -281,6 +288,8 @@ object BackupManager {
             if (data.filterTabs.isNotEmpty()) {
                 try {
                     userDb.filterTabDao().updateAllTabs(data.filterTabs)
+                    com.ounben.amaradio.service.PlaybackSource.clearFilterCache()
+                    _filterTabsImportVersion.update { it + 1L }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (t: Throwable) {

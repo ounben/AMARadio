@@ -13,10 +13,12 @@ import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.utils.EmojiUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -111,9 +113,20 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private var isFirstTabsLoad = true
+    private val searchJobs = mutableMapOf<String, Job>()
 
     companion object {
         private const val TAG = "FilterViewModel"
+    }
+
+    private fun FilterTabItem.hasSearchCriteria(): Boolean =
+        name.isNotEmpty() || countryCode.isNotEmpty() || tag.isNotEmpty() || languageCode.isNotEmpty()
+
+    private fun normalizeSortBy(sortBy: String): String = when (sortBy) {
+        "lastchange", "lastchangetime" -> "LastChangeTime"
+        "name" -> "Name"
+        "votes" -> "Votes"
+        else -> sortBy
     }
 
     init {
@@ -124,16 +137,11 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
                     try {
                         val dbTabs = entities.map { it.toItem() }
                         val currentTabs = _uiState.value.tabs
+                        val knownIds = currentTabs.mapTo(HashSet()) { it.id }
 
                         // SMART MERGE: Preserve stations in memory ONLY if criteria haven't changed
                         val mergedTabs = dbTabs.map { dbTab ->
-                            // Normalize sort keys for comparison
-                            val fixedSortBy = when (dbTab.sortBy) {
-                                "lastchange", "lastchangetime" -> "LastChangeTime"
-                                "name" -> "Name"
-                                "votes" -> "Votes"
-                                else -> dbTab.sortBy
-                            }
+                            val fixedSortBy = normalizeSortBy(dbTab.sortBy)
                             val tab = if (fixedSortBy != dbTab.sortBy) dbTab.copy(sortBy = fixedSortBy) else dbTab
 
                             val existing = currentTabs.find { it.id == tab.id }
@@ -141,7 +149,13 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
                                 existing.name != tab.name ||
                                 existing.countryCode != tab.countryCode ||
                                 existing.tag != tab.tag ||
+                                existing.tag2 != tab.tag2 ||
+                                existing.tag3 != tab.tag3 ||
+                                existing.tagOperator != tab.tagOperator ||
                                 existing.languageCode != tab.languageCode ||
+                                existing.codec != tab.codec ||
+                                existing.bitrate != tab.bitrate ||
+                                existing.bitrateOperator != tab.bitrateOperator ||
                                 existing.sortBy != tab.sortBy ||
                                 existing.reverse != tab.reverse
                             )
@@ -175,11 +189,17 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
                             )
                         }
 
-                        // Trigger initial search ONLY on first load
+                        // Auto-search on initial load and for newly introduced external tabs with criteria
                         if (isFirstTabsLoad) {
                             isFirstTabsLoad = false
                             finalTabs.forEachIndexed { index, tab ->
-                                if (tab.stations.isEmpty() && (tab.name.isNotEmpty() || tab.countryCode.isNotEmpty() || tab.tag.isNotEmpty())) {
+                                if (tab.stations.isEmpty() && tab.hasSearchCriteria()) {
+                                    performSearch(index)
+                                }
+                            }
+                        } else {
+                            finalTabs.forEachIndexed { index, tab ->
+                                if (tab.id !in knownIds && tab.stations.isEmpty() && tab.hasSearchCriteria()) {
                                     performSearch(index)
                                 }
                             }
@@ -194,6 +214,48 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
                 throw e
             } catch (t: Throwable) {
                 Log.e(TAG, "Filter tabs flow collection failed", t)
+            }
+        }
+
+        // Reload and search all configured filter tabs immediately after a backup import
+        viewModelScope.launch {
+            try {
+                com.ounben.amaradio.backup.BackupManager.filterTabsImportVersion
+                    .drop(1)
+                    .collect {
+                        try {
+                            val importedEntities = withContext(Dispatchers.IO) {
+                                AMARadioUserDatabase.getDatabase(app).filterTabDao().getAllTabs()
+                            }
+                            if (importedEntities.isEmpty()) return@collect
+
+                            val importedTabs = importedEntities.map { entity ->
+                                val item = entity.toItem()
+                                val fixedSortBy = normalizeSortBy(item.sortBy)
+                                if (fixedSortBy != item.sortBy) item.copy(sortBy = fixedSortBy) else item
+                            }
+                            _uiState.update {
+                                it.copy(
+                                    tabs = importedTabs,
+                                    selectedTabIndex = it.selectedTabIndex.coerceIn(0, importedTabs.size - 1),
+                                    isLoadedFromDb = true
+                                )
+                            }
+                            importedTabs.forEachIndexed { index, tab ->
+                                if (tab.hasSearchCriteria()) {
+                                    performSearch(index)
+                                }
+                            }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (t: Throwable) {
+                            Log.e(TAG, "Failed to refresh filter tabs after backup import", t)
+                        }
+                    }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Backup import filter observer failed", t)
             }
         }
 
@@ -564,15 +626,21 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun performSearch(index: Int) {
-        viewModelScope.launch {
+        val targetTab = _uiState.value.tabs.getOrNull(index) ?: run {
+            _uiState.update { it.copy(isSearching = false) }
+            return
+        }
+        val tabId = targetTab.id
+        searchJobs[tabId]?.cancel()
+        searchJobs[tabId] = viewModelScope.launch {
             try {
-                val tab = _uiState.value.tabs.getOrNull(index) ?: run {
+                val tab = _uiState.value.tabs.find { it.id == tabId } ?: run {
                     _uiState.update { it.copy(isSearching = false) }
                     return@launch
                 }
 
                 // 1. Clear current stations immediately to force a full reload and show loading
-                updateTabAt(index) { it.copy(stations = emptyList()) }
+                updateTabById(tabId) { it.copy(stations = emptyList()) }
                 _uiState.update { it.copy(isSearching = true, error = null) }
 
                 val nameQuery = tab.name.trim()
@@ -626,12 +694,12 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
                 }
 
                 // 3. Atomic update to ensure we don't overwrite other tab changes
-                updateTabAt(index) { it.copy(stations = decoded) }
+                updateTabById(tabId) { it.copy(stations = decoded) }
                 _uiState.update { it.copy(isSearching = false) }
             } catch (e: CancellationException) {
                 throw e
             } catch (t: Throwable) {
-                Log.e(TAG, "Filter search failed for tab index=$index", t)
+                Log.e(TAG, "Filter search failed for tab id=$tabId", t)
                 _uiState.update {
                     it.copy(
                         isSearching = false,
@@ -639,6 +707,16 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
                     )
                 }
             }
+        }
+    }
+
+    private fun updateTabById(tabId: String, update: (FilterTabItem) -> FilterTabItem) {
+        _uiState.update { state ->
+            val targetIndex = state.tabs.indexOfFirst { it.id == tabId }
+            if (targetIndex == -1) return@update state
+            val newTabs = state.tabs.toMutableList()
+            newTabs[targetIndex] = update(newTabs[targetIndex])
+            state.copy(tabs = newTabs)
         }
     }
 }
