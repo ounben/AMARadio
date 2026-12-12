@@ -565,4 +565,7 @@
     <string name="label_play_audio">Reproducir audio</string>
     <string name="label_start_date">Fecha de inicio</string>
     <string name="alarm_fallback_tone_message">No se pudo reproducir la emisora. Se está reproduciendo el tono de alarma.</string>
+    <string name="settings_skip_queue_after_restart">Anterior/siguiente tras reiniciar</string>
+    <string name="settings_skip_queue_history">Historial de reproducción (clásico)</string>
+    <string name="settings_skip_queue_source">Lista desde la que se reprodujo la emisora</string>
 </resources>

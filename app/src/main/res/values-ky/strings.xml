@@ -568,4 +568,7 @@
     <string name="label_play_audio">Аудио ойнотуу</string>
     <string name="label_start_date">Башталуу күнү</string>
     <string name="alarm_fallback_tone_message">Станцияны ойнотуу мүмкүн болгон жок. Ойготкучтун үнү жаңырууда.</string>
+    <string name="settings_skip_queue_after_restart">Кайра иштетилгенден кийинки мурунку/кийинки</string>
+    <string name="settings_skip_queue_history">Ойнотуу тарыхы (классикалык)</string>
+    <string name="settings_skip_queue_source">Станция ойнотулган тизме</string>
 </resources>

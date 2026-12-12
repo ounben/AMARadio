@@ -566,4 +566,7 @@
     <string name="label_play_audio">Atskaņot audio</string>
     <string name="label_start_date">Sākuma datums</string>
     <string name="alarm_fallback_tone_message">Nevarēja atskaņot staciju. Atskan modinātāja signāls.</string>
+    <string name="settings_skip_queue_after_restart">Iepriekšējais/nākamais pēc restartēšanas</string>
+    <string name="settings_skip_queue_history">Atskaņošanas vēsture (klasiskā)</string>
+    <string name="settings_skip_queue_source">Saraksts, no kura stacija tika atskaņota</string>
 </resources>

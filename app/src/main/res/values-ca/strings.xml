@@ -568,4 +568,7 @@
     <string name="label_play_audio">Reprodueix l\'àudio</string>
     <string name="label_start_date">Data d\'inici</string>
     <string name="alarm_fallback_tone_message">No s\'ha pogut reproduir l\'emissora. S\'està reproduint el to d\'alarma.</string>
+    <string name="settings_skip_queue_after_restart">Anterior/següent després de reiniciar</string>
+    <string name="settings_skip_queue_history">Historial de reproducció (clàssic)</string>
+    <string name="settings_skip_queue_source">Llista des d\'on s\'ha reproduït l\'emissora</string>
 </resources>

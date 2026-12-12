@@ -566,4 +566,7 @@
     <string name="label_play_audio">オーディオを再生</string>
     <string name="label_start_date">開始日</string>
     <string name="alarm_fallback_tone_message">放送局を再生できませんでした。アラーム音を再生しています。</string>
+    <string name="settings_skip_queue_after_restart">再起動後の前へ/次へ</string>
+    <string name="settings_skip_queue_history">再生履歴（クラシック）</string>
+    <string name="settings_skip_queue_source">放送局が再生されたリスト</string>
 </resources>

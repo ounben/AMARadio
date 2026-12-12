@@ -566,4 +566,7 @@
     <string name="label_play_audio">अडियो बजाउनुहोस्</string>
     <string name="label_start_date">सुरु मिति</string>
     <string name="alarm_fallback_tone_message">स्टेसन बजाउन सकिएन। अलार्म टोन बजिरहेको छ।</string>
+    <string name="settings_skip_queue_after_restart">रिस्टार्ट पछि अघिल्लो/अर्को</string>
+    <string name="settings_skip_queue_history">प्लेब्याक इतिहास (क्लासिक)</string>
+    <string name="settings_skip_queue_source">जुन सूचीबाट स्टेसन बजाइएको थियो</string>
 </resources>

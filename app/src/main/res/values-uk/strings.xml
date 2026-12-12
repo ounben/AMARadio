@@ -566,4 +566,7 @@
     <string name="label_play_audio">Відтворити аудіо</string>
     <string name="label_start_date">Дата початку</string>
     <string name="alarm_fallback_tone_message">Не вдалося відтворити станцію. Лунає сигнал будильника.</string>
+    <string name="settings_skip_queue_after_restart">Назад/вперед після перезапуску</string>
+    <string name="settings_skip_queue_history">Історія відтворення (класична)</string>
+    <string name="settings_skip_queue_source">Список, з якого відтворювалася станція</string>
 </resources>

@@ -568,4 +568,7 @@
     <string name="label_play_audio">غږ غږول</string>
     <string name="label_start_date">د پیل نېټه</string>
     <string name="alarm_fallback_tone_message">سټېشن ونه غږول شو. د الارم غږ غږېږي.</string>
+    <string name="settings_skip_queue_after_restart">له بیا پیل وروسته مخکینی/راتلونکی</string>
+    <string name="settings_skip_queue_history">د غږولو تاریخچه (کلاسیک)</string>
+    <string name="settings_skip_queue_source">هغه لېست چې سټېشن ترې غږول شوی و</string>
 </resources>

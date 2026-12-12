@@ -566,4 +566,7 @@
     <string name="label_play_audio">Cheza sauti</string>
     <string name="label_start_date">Tarehe ya kuanza</string>
     <string name="alarm_fallback_tone_message">Haikuweza kucheza kituo. Toni ya kengele inacheza.</string>
+    <string name="settings_skip_queue_after_restart">Iliyotangulia/ijayo baada ya kuanzisha upya</string>
+    <string name="settings_skip_queue_history">Historia ya uchezaji (ya kawaida)</string>
+    <string name="settings_skip_queue_source">Orodha ambayo kituo kilichezwa kutoka kwake</string>
 </resources>

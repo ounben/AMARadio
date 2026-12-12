@@ -568,4 +568,7 @@
     <string name="label_play_audio">Kunna sauti</string>
     <string name="label_start_date">Ranar farawa</string>
     <string name="alarm_fallback_tone_message">An kasa kunna tasha. Ana kunna sautin ƙararrawa.</string>
+    <string name="settings_skip_queue_after_restart">Na baya/na gaba bayan sake farawa</string>
+    <string name="settings_skip_queue_history">Tarihin sake kunnawa (na gargajiya)</string>
+    <string name="settings_skip_queue_source">Jerin da aka kunna tashar daga ciki</string>
 </resources>

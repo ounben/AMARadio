@@ -566,4 +566,7 @@
     <string name="label_play_audio">Esita heli</string>
     <string name="label_start_date">Alguskuupäev</string>
     <string name="alarm_fallback_tone_message">Jaama ei saanud esitada. Kõlab äratuse toon.</string>
+    <string name="settings_skip_queue_after_restart">Eelmine/järgmine pärast taaskäivitamist</string>
+    <string name="settings_skip_queue_history">Taasesituse ajalugu (klassikaline)</string>
+    <string name="settings_skip_queue_source">Loend, kust jaama esitati</string>
 </resources>

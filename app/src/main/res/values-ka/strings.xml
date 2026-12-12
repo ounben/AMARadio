@@ -566,4 +566,7 @@
     <string name="label_play_audio">აუდიოს დაკვრა</string>
     <string name="label_start_date">დაწყების თარიღი</string>
     <string name="alarm_fallback_tone_message">სადგურის დაკვრა ვერ მოხერხდა. მაღვიძარას ხმა ისმის.</string>
+    <string name="settings_skip_queue_after_restart">წინა/შემდეგი გადატვირთვის შემდეგ</string>
+    <string name="settings_skip_queue_history">დაკვრის ისტორია (კლასიკური)</string>
+    <string name="settings_skip_queue_source">სია, საიდანაც ჩაირთო სადგური</string>
 </resources>

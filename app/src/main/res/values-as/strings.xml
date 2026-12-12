@@ -568,4 +568,7 @@
     <string name="label_play_audio">অডিঅ\' প্লে কৰক</string>
     <string name="label_start_date">আৰম্ভণিৰ তাৰিখ</string>
     <string name="alarm_fallback_tone_message">ষ্টেচন চলাব পৰা নগ\'ল। এলাৰ্ম টোন বাজি আছে।</string>
+    <string name="settings_skip_queue_after_restart">পুনৰাৰম্ভ কৰাৰ পিছত পূৰ্বৰ/পৰৱৰ্তী</string>
+    <string name="settings_skip_queue_history">প্লেবেক ইতিহাস (ক্লাছিক)</string>
+    <string name="settings_skip_queue_source">যি তালিকাৰ পৰা ষ্টেচন চলোৱা হৈছিল</string>
 </resources>

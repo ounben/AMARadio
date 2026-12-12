@@ -566,4 +566,7 @@
     <string name="label_play_audio">ഓഡിയോ പ്ലേ ചെയ്യുക</string>
     <string name="label_start_date">ആരംഭ തീയതി</string>
     <string name="alarm_fallback_tone_message">സ്റ്റേഷൻ പ്ലേ ചെയ്യാനായില്ല. അലാറം ടോൺ പ്ലേ ചെയ്യുന്നു.</string>
+    <string name="settings_skip_queue_after_restart">റീസ്റ്റാർട്ടിന് ശേഷം മുമ്പത്തേത്/അടുത്തത്</string>
+    <string name="settings_skip_queue_history">പ്ലേബാക്ക് ചരിത്രം (ക്ലാസിക്)</string>
+    <string name="settings_skip_queue_source">സ്റ്റേഷൻ പ്ലേ ചെയ്ത പട്ടിക</string>
 </resources>

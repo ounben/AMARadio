@@ -566,4 +566,7 @@
     <string name="label_play_audio">ශ්‍රව්‍ය වාදනය කරන්න</string>
     <string name="label_start_date">ආරම්භක දිනය</string>
     <string name="alarm_fallback_tone_message">නාලිකාව වාදනය කිරීමට නොහැකි විය. අනතුරු ඇඟවීමේ නාදය වාදනය වේ.</string>
+    <string name="settings_skip_queue_after_restart">නැවත ආරම්භ කිරීමෙන් පසු පෙර/ඊළඟ</string>
+    <string name="settings_skip_queue_history">පසුධාවන ඉතිහාසය (සම්භාව්‍ය)</string>
+    <string name="settings_skip_queue_source">නාලිකාව වාදනය කළ ලැයිස්තුව</string>
 </resources>

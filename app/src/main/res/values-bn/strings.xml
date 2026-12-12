@@ -566,4 +566,7 @@
     <string name="label_play_audio">অডিও চালান</string>
     <string name="label_start_date">শুরুর তারিখ</string>
     <string name="alarm_fallback_tone_message">স্টেশন চালানো যায়নি। অ্যালার্ম টোন বাজছে।</string>
+    <string name="settings_skip_queue_after_restart">রিস্টার্টের পরে পূর্ববর্তী/পরবর্তী</string>
+    <string name="settings_skip_queue_history">প্লেব্যাক ইতিহাস (ক্লাসিক)</string>
+    <string name="settings_skip_queue_source">যে তালিকা থেকে স্টেশন চালানো হয়েছিল</string>
 </resources>

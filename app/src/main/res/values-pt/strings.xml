@@ -566,4 +566,7 @@
     <string name="label_play_audio">Reproduzir áudio</string>
     <string name="label_start_date">Data de início</string>
     <string name="alarm_fallback_tone_message">Não foi possível reproduzir a estação. O som do alarme está a tocar.</string>
+    <string name="settings_skip_queue_after_restart">Anterior/seguinte após reiniciar</string>
+    <string name="settings_skip_queue_history">Histórico de reprodução (clássico)</string>
+    <string name="settings_skip_queue_source">Lista a partir da qual a estação foi reproduzida</string>
 </resources>

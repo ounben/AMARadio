@@ -566,4 +566,7 @@
     <string name="label_play_audio">Iddoqq l-awdjo</string>
     <string name="label_start_date">Data tal-bidu</string>
     <string name="alarm_fallback_tone_message">Ma setgħetx tindaqq l-istazzjon. Qed jindaqq it-ton tal-allarm.</string>
+    <string name="settings_skip_queue_after_restart">Preċedenti/li jmiss wara l-bidu mill-ġdid</string>
+    <string name="settings_skip_queue_history">Storja tal-daqq (klassika)</string>
+    <string name="settings_skip_queue_source">Lista minn fejn indaqq l-istazzjon</string>
 </resources>

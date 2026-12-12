@@ -567,4 +567,7 @@
     <string name="label_play_audio">Възпроизвеждане на аудио</string>
     <string name="label_start_date">Начална дата</string>
     <string name="alarm_fallback_tone_message">Станцията не можа да бъде възпроизведена. Звучи алармен сигнал.</string>
+    <string name="settings_skip_queue_after_restart">Предишен/следващ след рестартиране</string>
+    <string name="settings_skip_queue_history">История на възпроизвеждането (класическа)</string>
+    <string name="settings_skip_queue_source">Списък, от който е пусната станцията</string>
 </resources>

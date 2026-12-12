@@ -566,4 +566,7 @@
     <string name="label_play_audio">ఆడియో ప్లే చేయి</string>
     <string name="label_start_date">ప్రారంభ తేదీ</string>
     <string name="alarm_fallback_tone_message">స్టేషన్‌ను ప్లే చేయడం సాధ్యపడలేదు. అలారం టోన్ ప్లే అవుతోంది.</string>
+    <string name="settings_skip_queue_after_restart">పునఃప్రారంభించిన తర్వాత మునుపటి/తదుపరి</string>
+    <string name="settings_skip_queue_history">ప్లేబ్యాక్ చరిత్ర (క్లాసిక్)</string>
+    <string name="settings_skip_queue_source">స్టేషన్ ప్లే చేయబడిన జాబితా</string>
 </resources>

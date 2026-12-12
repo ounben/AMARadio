@@ -566,4 +566,7 @@
     <string name="label_play_audio">Luaj audion</string>
     <string name="label_start_date">Data e fillimit</string>
     <string name="alarm_fallback_tone_message">Stacioni nuk mund të luhej. Po luhet toni i alarmit.</string>
+    <string name="settings_skip_queue_after_restart">E mëparshme/tjetra pas rinisjes</string>
+    <string name="settings_skip_queue_history">Historia e luajtjes (klasike)</string>
+    <string name="settings_skip_queue_source">Lista nga e cila u luajt stacioni</string>
 </resources>

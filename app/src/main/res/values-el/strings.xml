@@ -568,4 +568,7 @@
     <string name="label_play_audio">Αναπαραγωγή ήχου</string>
     <string name="label_start_date">Ημερομηνία έναρξης</string>
     <string name="alarm_fallback_tone_message">Δεν ήταν δυνατή η αναπαραγωγή του σταθμού. Αναπαράγεται ο ήχος ειδοποίησης.</string>
+    <string name="settings_skip_queue_after_restart">Προηγούμενο/επόμενο μετά την επανεκκίνηση</string>
+    <string name="settings_skip_queue_history">Ιστορικό αναπαραγωγής (κλασικό)</string>
+    <string name="settings_skip_queue_source">Λίστα από την οποία αναπαράχθηκε ο σταθμός</string>
 </resources>

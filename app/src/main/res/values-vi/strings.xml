@@ -566,4 +566,7 @@
     <string name="label_play_audio">Phát âm thanh</string>
     <string name="label_start_date">Ngày bắt đầu</string>
     <string name="alarm_fallback_tone_message">Không thể phát đài. Đang phát âm báo thức.</string>
+    <string name="settings_skip_queue_after_restart">Trước/tiếp theo sau khi khởi động lại</string>
+    <string name="settings_skip_queue_history">Lịch sử phát lại (cổ điển)</string>
+    <string name="settings_skip_queue_source">Danh sách đài được phát từ đó</string>
 </resources>

@@ -566,4 +566,7 @@
     <string name="label_play_audio">آڈیو چلائیں</string>
     <string name="label_start_date">آغاز کی تاریخ</string>
     <string name="alarm_fallback_tone_message">اسٹیشن نہیں چلایا جا سکا۔ الارم ٹون بج رہی ہے۔</string>
+    <string name="settings_skip_queue_after_restart">دوبارہ شروع کرنے کے بعد پچھلا/اگلا</string>
+    <string name="settings_skip_queue_history">پلے بیک ہسٹری (کلاسک)</string>
+    <string name="settings_skip_queue_source">وہ فہرست جس سے اسٹیشن چلایا گیا تھا</string>
 </resources>

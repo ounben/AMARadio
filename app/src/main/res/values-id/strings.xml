@@ -566,4 +566,7 @@
     <string name="label_play_audio">Putar audio</string>
     <string name="label_start_date">Tanggal mulai</string>
     <string name="alarm_fallback_tone_message">Tidak dapat memutar stasiun. Nada alarm sedang diputar.</string>
+    <string name="settings_skip_queue_after_restart">Sebelumnya/berikutnya setelah mulai ulang</string>
+    <string name="settings_skip_queue_history">Riwayat pemutaran (klasik)</string>
+    <string name="settings_skip_queue_source">Daftar tempat stasiun diputar</string>
 </resources>

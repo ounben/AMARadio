@@ -566,4 +566,7 @@
     <string name="label_play_audio">အသံဖွင့်ရန်</string>
     <string name="label_start_date">စတင်သည့်ရက်စွဲ</string>
     <string name="alarm_fallback_tone_message">ဌာနကို ဖွင့်၍ မရပါ။ နှိုးစက်သံ ထွက်ပေါ်နေသည်။</string>
+    <string name="settings_skip_queue_after_restart">ပြန်လည်စတင်ပြီးနောက် ယခင်/နောက်တစ်ခု</string>
+    <string name="settings_skip_queue_history">ပြန်ဖွင့်ခြင်း မှတ်တမ်း (ဂန္ထဝင်)</string>
+    <string name="settings_skip_queue_source">ဌာနကို ဖွင့်ခဲ့သည့် စာရင်း</string>
 </resources>

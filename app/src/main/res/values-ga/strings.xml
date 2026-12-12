@@ -566,4 +566,7 @@
     <string name="label_play_audio">Seinn fuaim</string>
     <string name="label_start_date">Dáta tosaithe</string>
     <string name="alarm_fallback_tone_message">Níorbh fhéidir an stáisiún a sheinm. Tá ton aláraim ag seinm.</string>
+    <string name="settings_skip_queue_after_restart">Roimhe/ar aghaidh tar éis atosaithe</string>
+    <string name="settings_skip_queue_history">Stair athsheinm (clasaiceach)</string>
+    <string name="settings_skip_queue_source">Liosta ar seinneadh an stáisiún as</string>
 </resources>

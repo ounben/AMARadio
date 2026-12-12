@@ -570,4 +570,7 @@
     <string name="label_play_audio">Speel oudio</string>
     <string name="label_start_date">Begindatum</string>
     <string name="alarm_fallback_tone_message">Kon nie stasie speel nie. Alarmtoon klink.</string>
+    <string name="settings_skip_queue_after_restart">Vorige/volgende na herbegin</string>
+    <string name="settings_skip_queue_history">Terugspeelgeskiedenis (klassiek)</string>
+    <string name="settings_skip_queue_source">Lys waaruit die stasie gespeel is</string>
 </resources>

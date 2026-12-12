@@ -566,4 +566,7 @@
     <string name="label_play_audio">ចាក់សំឡេង</string>
     <string name="label_start_date">កាលបរិច្ឆេទចាប់ផ្តើម</string>
     <string name="alarm_fallback_tone_message">មិនអាចចាក់ស្ថានីយបានទេ។ សំឡេងរោទិ៍កំពុងលេង។</string>
+    <string name="settings_skip_queue_after_restart">មុន/បន្ទាប់ បន្ទាប់ពីចាប់ផ្តើមឡើងវិញ</string>
+    <string name="settings_skip_queue_history">ប្រវត្តិចាក់ (បុរាណ)</string>
+    <string name="settings_skip_queue_source">បញ្ជីដែលស្ថានីយត្រូវបានចាក់ពី</string>
 </resources>

@@ -566,4 +566,7 @@
     <string name="label_play_audio">ઑડિયો ચલાવો</string>
     <string name="label_start_date">પ્રારંભ તારીખ</string>
     <string name="alarm_fallback_tone_message">સ્ટેશન ચલાવી શકાયું નથી. અલાર્મ ટોન વાગી રહ્યો છે.</string>
+    <string name="settings_skip_queue_after_restart">પુનઃપ્રારંભ કર્યા પછી પાછલું/આગલું</string>
+    <string name="settings_skip_queue_history">પ્લેબેક ઇતિહાસ (ક્લાસિક)</string>
+    <string name="settings_skip_queue_source">જે સૂચિમાંથી સ્ટેશન ચલાવવામાં આવ્યું હતું</string>
 </resources>

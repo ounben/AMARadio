@@ -568,4 +568,7 @@
     <string name="label_play_audio">ଅଡିଓ ଚଲାନ୍ତୁ</string>
     <string name="label_start_date">ଆରମ୍ଭ ତାରିଖ</string>
     <string name="alarm_fallback_tone_message">ଷ୍ଟେସନ୍ ଚଲାଇ ପାରିଲା ନାହିଁ। ଆଲାର୍ମ ସ୍ୱର ବାଜୁଛି।</string>
+    <string name="settings_skip_queue_after_restart">ପୁନଃଆରମ୍ଭ ପରେ ପୂର୍ବ/ପରବର୍ତ୍ତୀ</string>
+    <string name="settings_skip_queue_history">ପ୍ଲେବ୍ୟାକ୍ ଇତିହାସ (କ୍ଲାସିକ୍)</string>
+    <string name="settings_skip_queue_source">ଯେଉଁ ତାଲିକାରୁ ଷ୍ଟେସନ୍ ଚାଲିଥିଲା</string>
 </resources>

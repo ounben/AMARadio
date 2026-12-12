@@ -568,4 +568,7 @@
     <string name="label_play_audio">ਆਡੀਓ ਚਲਾਓ</string>
     <string name="label_start_date">ਸ਼ੁਰੂਆਤੀ ਤਾਰੀਖ਼</string>
     <string name="alarm_fallback_tone_message">ਸਟੇਸ਼ਨ ਚਲਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਅਲਾਰਮ ਟੋਨ ਵੱਜ ਰਹੀ ਹੈ।</string>
+    <string name="settings_skip_queue_after_restart">ਰੀਸਟਾਰਟ ਤੋਂ ਬਾਅਦ ਪਿਛਲਾ/ਅਗਲਾ</string>
+    <string name="settings_skip_queue_history">ਪਲੇਬੈਕ ਇਤਿਹਾਸ (ਕਲਾਸਿਕ)</string>
+    <string name="settings_skip_queue_source">ਉਹ ਸੂਚੀ ਜਿਸ ਤੋਂ ਸਟੇਸ਼ਨ ਚਲਾਇਆ ਗਿਆ ਸੀ</string>
 </resources>

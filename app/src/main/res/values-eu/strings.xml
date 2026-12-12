@@ -566,4 +566,7 @@
     <string name="label_play_audio">Erreproduzitu audioa</string>
     <string name="label_start_date">Hasiera-data</string>
     <string name="alarm_fallback_tone_message">Ezin izan da irratia erreproduzitu. Alarma-tonua jotzen ari da.</string>
+    <string name="settings_skip_queue_after_restart">Aurrekoa/hurrengoa berrabiarazi ondoren</string>
+    <string name="settings_skip_queue_history">Erreprodukzio-historia (klasikoa)</string>
+    <string name="settings_skip_queue_source">Irratia erreproduzitu zeneko zerrenda</string>
 </resources>

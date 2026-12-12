@@ -566,4 +566,7 @@
     <string name="label_play_audio">Predvajaj zvok</string>
     <string name="label_start_date">Začetni datum</string>
     <string name="alarm_fallback_tone_message">Postaje ni bilo mogoče predvajati. Predvaja se ton alarma.</string>
+    <string name="settings_skip_queue_after_restart">Prejšnji/naslednji po ponovnem zagonu</string>
+    <string name="settings_skip_queue_history">Zgodovina predvajanja (klasična)</string>
+    <string name="settings_skip_queue_source">Seznam, iz katerega je bila predvajana postaja</string>
 </resources>

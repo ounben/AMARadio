@@ -566,4 +566,7 @@
     <string name="label_play_audio">ऑडिओ प्ले करा</string>
     <string name="label_start_date">प्रारंभ तारीख</string>
     <string name="alarm_fallback_tone_message">स्टेशन चालवता आले नाही. अलार्म टोन वाजत आहे.</string>
+    <string name="settings_skip_queue_after_restart">रीस्टार्ट केल्यानंतर मागील/पुढील</string>
+    <string name="settings_skip_queue_history">प्लेबॅक इतिहास (क्लासिक)</string>
+    <string name="settings_skip_queue_source">ज्या यादीतून स्टेशन चालवले होते</string>
 </resources>

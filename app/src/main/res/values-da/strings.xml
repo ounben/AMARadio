@@ -566,4 +566,7 @@
     <string name="label_play_audio">Afspil lyd</string>
     <string name="label_start_date">Startdato</string>
     <string name="alarm_fallback_tone_message">Kunne ikke afspille stationen. Alarmtonen afspilles.</string>
+    <string name="settings_skip_queue_after_restart">Forrige/næste efter genstart</string>
+    <string name="settings_skip_queue_history">Afspilningshistorik (klassisk)</string>
+    <string name="settings_skip_queue_source">Liste, som stationen blev afspillet fra</string>
 </resources>

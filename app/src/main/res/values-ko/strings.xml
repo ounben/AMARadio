@@ -566,4 +566,7 @@
     <string name="label_play_audio">오디오 재생</string>
     <string name="label_start_date">시작일</string>
     <string name="alarm_fallback_tone_message">방송국을 재생할 수 없습니다. 알람음이 재생 중입니다.</string>
+    <string name="settings_skip_queue_after_restart">다시 시작한 후 이전/다음</string>
+    <string name="settings_skip_queue_history">재생 기록 (클래식)</string>
+    <string name="settings_skip_queue_source">방송국이 재생된 목록</string>
 </resources>

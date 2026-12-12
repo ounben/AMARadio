@@ -566,4 +566,7 @@
     <string name="label_play_audio">Riproduci audio</string>
     <string name="label_start_date">Data di inizio</string>
     <string name="alarm_fallback_tone_message">Impossibile riprodurre la stazione. Riproduzione del tono di allarme in corso.</string>
+    <string name="settings_skip_queue_after_restart">Precedente/successivo dopo il riavvio</string>
+    <string name="settings_skip_queue_history">Cronologia riproduzione (classica)</string>
+    <string name="settings_skip_queue_source">Elenco da cui è stata riprodotta la stazione</string>
 </resources>

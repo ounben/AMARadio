@@ -566,4 +566,7 @@
     <string name="label_play_audio">Прайграць аўдыя</string>
     <string name="label_start_date">Дата пачатку</string>
     <string name="alarm_fallback_tone_message">Не ўдалося прайграць станцыю. Гучыць сігнал будзільніка.</string>
+    <string name="settings_skip_queue_after_restart">Папярэдні/наступны пасля перазапуску</string>
+    <string name="settings_skip_queue_history">Гісторыя прайгравання (класічная)</string>
+    <string name="settings_skip_queue_source">Спіс, з якога прайгравалася станцыя</string>
 </resources>

@@ -566,4 +566,7 @@
     <string name="label_play_audio">เล่นเสียง</string>
     <string name="label_start_date">วันที่เริ่มต้น</string>
     <string name="alarm_fallback_tone_message">ไม่สามารถเล่นสถานีได้ กำลังเล่นเสียงปลุก</string>
+    <string name="settings_skip_queue_after_restart">ก่อนหน้า/ถัดไปหลังจากรีสตาร์ท</string>
+    <string name="settings_skip_queue_history">ประวัติการเล่น (คลาสสิก)</string>
+    <string name="settings_skip_queue_source">รายการที่เล่นสถานีจาก</string>
 </resources>

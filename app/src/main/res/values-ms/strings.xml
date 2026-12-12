@@ -566,4 +566,7 @@
     <string name="label_play_audio">Mainkan audio</string>
     <string name="label_start_date">Tarikh mula</string>
     <string name="alarm_fallback_tone_message">Tidak dapat memainkan stesen. Nada penggera sedang dimainkan.</string>
+    <string name="settings_skip_queue_after_restart">Sebelum/seterusnya selepas mula semula</string>
+    <string name="settings_skip_queue_history">Sejarah main balik (klasik)</string>
+    <string name="settings_skip_queue_source">Senarai tempat stesen dimainkan</string>
 </resources>

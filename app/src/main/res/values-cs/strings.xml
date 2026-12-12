@@ -566,4 +566,7 @@
     <string name="label_play_audio">Přehrát zvuk</string>
     <string name="label_start_date">Datum zahájení</string>
     <string name="alarm_fallback_tone_message">Stanici se nepodařilo přehrát. Přehrává se tón budíku.</string>
+    <string name="settings_skip_queue_after_restart">Předchozí/další po restartu</string>
+    <string name="settings_skip_queue_history">Historie přehrávání (klasická)</string>
+    <string name="settings_skip_queue_source">Seznam, ze kterého byla stanice přehrána</string>
 </resources>

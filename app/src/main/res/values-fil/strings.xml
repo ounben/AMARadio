@@ -566,4 +566,7 @@
     <string name="label_play_audio">I-play ang audio</string>
     <string name="label_start_date">Petsa ng pagsisimula</string>
     <string name="alarm_fallback_tone_message">Hindi mapatugtog ang istasyon. Tumutugtog ang tono ng alarma.</string>
+    <string name="settings_skip_queue_after_restart">Nakaraan/susunod pagkatapos i-restart</string>
+    <string name="settings_skip_queue_history">History ng pag-playback (classic)</string>
+    <string name="settings_skip_queue_source">Listahan kung saan pinatugtog ang istasyon</string>
 </resources>

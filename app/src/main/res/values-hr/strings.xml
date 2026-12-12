@@ -566,4 +566,7 @@
     <string name="label_play_audio">Reproduciraj zvuk</string>
     <string name="label_start_date">Datum početka</string>
     <string name="alarm_fallback_tone_message">Nije moguće reproducirati postaju. Reproducira se ton alarma.</string>
+    <string name="settings_skip_queue_after_restart">Prethodno/sljedeće nakon ponovnog pokretanja</string>
+    <string name="settings_skip_queue_history">Povijest reprodukcije (klasična)</string>
+    <string name="settings_skip_queue_source">Popis s kojeg je postaja reproducirana</string>
 </resources>

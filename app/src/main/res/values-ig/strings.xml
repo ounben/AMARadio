@@ -568,4 +568,7 @@
     <string name="label_play_audio">Kpọọ ọdịyo</string>
     <string name="label_start_date">Ụbọchị mmalite</string>
     <string name="alarm_fallback_tone_message">Enweghị ike ịkpọ ọdụ. Ụda mkpu na-akpọ.</string>
+    <string name="settings_skip_queue_after_restart">Nke gara aga/na-esote mgbe amalitegharịrị</string>
+    <string name="settings_skip_queue_history">Akụkọ ọkpụkpọ (ochie)</string>
+    <string name="settings_skip_queue_source">Ndepụta ebe a kpọrọ ọdụ site na ya</string>
 </resources>

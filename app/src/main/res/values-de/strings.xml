@@ -134,10 +134,7 @@
 
     <string name="startup_action_title">Start-Aktion</string>
     <string name="startup_action_title_desc">%s</string>
-    <string name="settings_skip_queue_after_restart">Vorheriger/nächster Sender nach Neustart</string>
-    <string name="settings_skip_queue_history">Wiedergabeverlauf (klassisch)</string>
-    <string name="settings_skip_queue_source">Liste, aus der der Sender gestartet wurde</string>
-    <string name="startup_show_all_stations">Alle Radiosender anzeigen</string>
+<string name="startup_show_all_stations">Alle Radiosender anzeigen</string>
     <string name="startup_show_favorites">Favoriten anzeigen</string>
     <string name="startup_show_history">Verlauf anzeigen</string>
     <string name="startup_show_last_view">Letzte Ansicht</string>
@@ -571,4 +568,7 @@
     <string name="label_play_audio">Audio abspielen</string>
     <string name="label_start_date">Startdatum</string>
     <string name="alarm_fallback_tone_message">Sender konnte nicht abgespielt werden. Alarmton ertönt.</string>
+    <string name="settings_skip_queue_after_restart">Zurück/Weiter nach Neustart</string>
+    <string name="settings_skip_queue_history">Wiedergabeverlauf (klassisch)</string>
+    <string name="settings_skip_queue_source">Liste, aus der der Sender abgespielt wurde</string>
 </resources>

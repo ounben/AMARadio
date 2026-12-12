@@ -567,4 +567,7 @@
     <string name="label_play_audio">Audionu oxut</string>
     <string name="label_start_date">Başlama tarixi</string>
     <string name="alarm_fallback_tone_message">Stansiya oxudula bilmədi. Siqnal səsi səslənir.</string>
+    <string name="settings_skip_queue_after_restart">Yenidən başladıqdan sonra əvvəlki/sonrakı</string>
+    <string name="settings_skip_queue_history">Oxutma tarixçəsi (klassik)</string>
+    <string name="settings_skip_queue_source">Stansiyanın oxudulduğu siyahı</string>
 </resources>

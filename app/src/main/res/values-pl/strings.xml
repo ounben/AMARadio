@@ -566,4 +566,7 @@
     <string name="label_play_audio">Odtwórz dźwięk</string>
     <string name="label_start_date">Data rozpoczęcia</string>
     <string name="alarm_fallback_tone_message">Nie udało się odtworzyć stacji. Odtwarzany jest dźwięk alarmu.</string>
+    <string name="settings_skip_queue_after_restart">Poprzedni/następny po ponownym uruchomieniu</string>
+    <string name="settings_skip_queue_history">Historia odtwarzania (klasyczna)</string>
+    <string name="settings_skip_queue_source">Lista, z której odtwarzano stację</string>
 </resources>

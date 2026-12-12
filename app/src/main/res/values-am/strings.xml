@@ -567,4 +567,7 @@
     <string name="label_play_audio">ኦዲዮ አጫውት</string>
     <string name="label_start_date">የመጀመሪያ ቀን</string>
     <string name="alarm_fallback_tone_message">ጣቢያውን ማጫወት አልተቻለም። የማንቂያ ድምጽ እየተሰማ ነው።</string>
+    <string name="settings_skip_queue_after_restart">ቀዳሚ/ቀጣይ እንደገና ከተጀመረ በኋላ</string>
+    <string name="settings_skip_queue_history">የመልሶ ማጫወት ታሪክ (ክላሲክ)</string>
+    <string name="settings_skip_queue_source">ጣቢያው የተጫወተበት ዝርዝር</string>
 </resources>

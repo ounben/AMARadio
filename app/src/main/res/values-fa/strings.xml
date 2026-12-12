@@ -566,4 +566,7 @@
     <string name="label_play_audio">پخش صدا</string>
     <string name="label_start_date">تاریخ شروع</string>
     <string name="alarm_fallback_tone_message">پخش ایستگاه ممکن نشد. صدای هشدار در حال پخش است.</string>
+    <string name="settings_skip_queue_after_restart">قبلی/بعدی پس از راه‌اندازی مجدد</string>
+    <string name="settings_skip_queue_history">تاریخچه پخش (کلاسیک)</string>
+    <string name="settings_skip_queue_source">فهرستی که ایستگاه از آن پخش شده است</string>
 </resources>

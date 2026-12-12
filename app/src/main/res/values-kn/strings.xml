@@ -566,4 +566,7 @@
     <string name="label_play_audio">ಆಡಿಯೋ ಪ್ಲೇ ಮಾಡಿ</string>
     <string name="label_start_date">ಪ್ರಾರಂಭದ ದಿನಾಂಕ</string>
     <string name="alarm_fallback_tone_message">ನಿಲ್ದಾಣವನ್ನು ಪ್ಲೇ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಅಲಾರಂ ಟೋನ್ ಪ್ಲೇ ಆಗುತ್ತಿದೆ.</string>
+    <string name="settings_skip_queue_after_restart">ಮರುಪ್ರಾರಂಭಿಸಿದ ನಂತರ ಹಿಂದಿನ/ಮುಂದಿನ</string>
+    <string name="settings_skip_queue_history">ಪ್ಲೇಬ್ಯಾಕ್ ಇತಿಹಾಸ (ಕ್ಲಾಸಿಕ್)</string>
+    <string name="settings_skip_queue_source">ನಿಲ್ದಾಣವನ್ನು ಪ್ಲೇ ಮಾಡಲಾದ ಪಟ್ಟಿ</string>
 </resources>

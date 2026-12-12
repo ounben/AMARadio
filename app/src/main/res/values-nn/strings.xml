@@ -565,4 +565,7 @@
     <string name="label_play_audio">Spel av lyd</string>
     <string name="label_start_date">Startdato</string>
     <string name="alarm_fallback_tone_message">Kunne ikkje spela av stasjonen. Alarmtone vert spela av.</string>
+    <string name="settings_skip_queue_after_restart">Førre/neste etter omstart</string>
+    <string name="settings_skip_queue_history">Avspelingshistorikk (klassisk)</string>
+    <string name="settings_skip_queue_source">Liste stasjonen vart spela frå</string>
 </resources>

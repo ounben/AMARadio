@@ -565,4 +565,7 @@
     <string name="label_play_audio">Far ir l\'audio</string>
     <string name="label_start_date">Data da cumenzament</string>
     <string name="alarm_fallback_tone_message">Impussibel da far ir l\'emettur. Il tun d\'alarma vegn sunà.</string>
+    <string name="settings_skip_queue_after_restart">Precedent/proxim suenter reaviar</string>
+    <string name="settings_skip_queue_history">Cronologia da reproducziun (classic)</string>
+    <string name="settings_skip_queue_source">Glista nua che l\'emettur è vegnì fatg ir</string>
 </resources>

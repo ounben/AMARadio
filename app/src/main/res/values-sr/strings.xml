@@ -566,4 +566,7 @@
     <string name="label_play_audio">Пусти аудио</string>
     <string name="label_start_date">Датум почетка</string>
     <string name="alarm_fallback_tone_message">Није могуће репродуковати станицу. Репродукује се тон аларма.</string>
+    <string name="settings_skip_queue_after_restart">Претходно/следеће након поновног покретања</string>
+    <string name="settings_skip_queue_history">Историја репродукције (класична)</string>
+    <string name="settings_skip_queue_source">Листа са које је станица пуштана</string>
 </resources>

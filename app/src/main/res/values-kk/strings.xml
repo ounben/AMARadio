@@ -566,4 +566,7 @@
     <string name="label_play_audio">Аудио ойнату</string>
     <string name="label_start_date">Басталу күні</string>
     <string name="alarm_fallback_tone_message">Станцияны ойнату мүмкін болмады. Дабыл дыбысы ойнап тұр.</string>
+    <string name="settings_skip_queue_after_restart">Қайта іске қосудан кейінгі алдыңғы/келесі</string>
+    <string name="settings_skip_queue_history">Ойнату тарихы (классикалық)</string>
+    <string name="settings_skip_queue_source">Станция қосылған тізім</string>
 </resources>

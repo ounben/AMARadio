@@ -566,4 +566,7 @@
     <string name="label_play_audio">Sesi oynat</string>
     <string name="label_start_date">Başlangıç tarihi</string>
     <string name="alarm_fallback_tone_message">İstasyon oynatılamadı. Alarm sesi çalıyor.</string>
+    <string name="settings_skip_queue_after_restart">Yeniden başlatmanın ardından önceki/sonraki</string>
+    <string name="settings_skip_queue_history">Oynatma geçmişi (klasik)</string>
+    <string name="settings_skip_queue_source">İstasyonun çalındığı liste</string>
 </resources>

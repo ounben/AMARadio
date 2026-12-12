@@ -568,4 +568,7 @@
     <string name="label_play_audio">שפּילן אַודיאָ</string>
     <string name="label_start_date">אָנהייב-דאַטע</string>
     <string name="alarm_fallback_tone_message">נישט געקענט שפּילן די סטאַנציע. אַלאַרם-טאָן שפּילט.</string>
+    <string name="settings_skip_queue_after_restart">פֿריִערדיק/ווײַטער נאָך ריסטאַרט</string>
+    <string name="settings_skip_queue_history">שפּיל-היסטאָריע (קלאַסיש)</string>
+    <string name="settings_skip_queue_source">ליסטע פֿון וועלכער די סטאַנציע איז געשפּילט געוואָרן</string>
 </resources>

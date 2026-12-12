@@ -566,4 +566,7 @@
     <string name="label_play_audio">Redă audio</string>
     <string name="label_start_date">Data de începere</string>
     <string name="alarm_fallback_tone_message">Nu s-a putut reda postul. Se redă tonul de alarmă.</string>
+    <string name="settings_skip_queue_after_restart">Anterior/următor după repornire</string>
+    <string name="settings_skip_queue_history">Istoric redare (clasic)</string>
+    <string name="settings_skip_queue_source">Lista din care a fost redat postul</string>
 </resources>

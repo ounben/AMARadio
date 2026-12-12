@@ -566,4 +566,7 @@
     <string name="label_play_audio">Lire l\'audio</string>
     <string name="label_start_date">Date de début</string>
     <string name="alarm_fallback_tone_message">Impossible de lire la station. La tonalité d\'alarme retentit.</string>
+    <string name="settings_skip_queue_after_restart">Précédent/suivant après redémarrage</string>
+    <string name="settings_skip_queue_history">Historique de lecture (classique)</string>
+    <string name="settings_skip_queue_source">Liste à partir de laquelle la station a été lue</string>
 </resources>

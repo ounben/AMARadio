@@ -566,4 +566,7 @@
     <string name="label_play_audio">הפעל שמע</string>
     <string name="label_start_date">תאריך התחלה</string>
     <string name="alarm_fallback_tone_message">לא ניתן היה להפעיל את התחנה. צליל התראה מתנגן.</string>
+    <string name="settings_skip_queue_after_restart">הקודם/הבא לאחר הפעלה מחדש</string>
+    <string name="settings_skip_queue_history">היסטוריית השמעה (קלאסית)</string>
+    <string name="settings_skip_queue_source">הרשימה שממנה הושמעה התחנה</string>
 </resources>

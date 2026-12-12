@@ -566,4 +566,7 @@
     <string name="label_play_audio">Hang lejátszása</string>
     <string name="label_start_date">Kezdés dátuma</string>
     <string name="alarm_fallback_tone_message">Nem sikerült lejátszani az állomást. Riasztási hang szól.</string>
+    <string name="settings_skip_queue_after_restart">Előző/következő újraindítás után</string>
+    <string name="settings_skip_queue_history">Lejátszási előzmények (klasszikus)</string>
+    <string name="settings_skip_queue_source">Lista, amelyből az állomást lejátszották</string>
 </resources>

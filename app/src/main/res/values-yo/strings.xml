@@ -568,4 +568,7 @@
     <string name="label_play_audio">Mu ohùn ṣiṣẹ́</string>
     <string name="label_start_date">Ọjọ́ ìbẹ̀rẹ̀</string>
     <string name="alarm_fallback_tone_message">Ko le mu ibudo ṣiṣẹ. Ohun ìtanijì ń dún.</string>
+    <string name="settings_skip_queue_after_restart">Tẹ́lẹ̀/tẹ̀lé lẹ́yìn àtúnbẹ̀rẹ̀</string>
+    <string name="settings_skip_queue_history">Ìtàn ṣíṣiṣẹ́ (àtijọ́)</string>
+    <string name="settings_skip_queue_source">Àkójọ ibi tí a ti mu ibùdó ṣiṣẹ́</string>
 </resources>

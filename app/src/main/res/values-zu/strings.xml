@@ -567,4 +567,7 @@
     <string name="label_play_audio">Dlala umsindo</string>
     <string name="label_start_date">Usuku lokuqala</string>
     <string name="alarm_fallback_tone_message">Ayikwazanga ukudlala isiteshi. Ithoni ye-alamu iyadlala.</string>
+    <string name="settings_skip_queue_after_restart">Okudlule/okulandelayo ngemva kokuqala kabusha</string>
+    <string name="settings_skip_queue_history">Umlando wokudlala (okwakudala)</string>
+    <string name="settings_skip_queue_source">Uhlu ekwadlalwe kulo isiteshi</string>
 </resources>

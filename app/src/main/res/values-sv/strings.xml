@@ -566,4 +566,7 @@
     <string name="label_play_audio">Spela upp ljud</string>
     <string name="label_start_date">Startdatum</string>
     <string name="alarm_fallback_tone_message">Det gick inte att spela upp stationen. Alarmtonen spelas.</string>
+    <string name="settings_skip_queue_after_restart">Föregående/nästa efter omstart</string>
+    <string name="settings_skip_queue_history">Uppspelningshistorik (klassisk)</string>
+    <string name="settings_skip_queue_source">Lista som stationen spelades från</string>
 </resources>

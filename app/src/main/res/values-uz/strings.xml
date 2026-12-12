@@ -566,4 +566,7 @@
     <string name="label_play_audio">Audioni ijro etish</string>
     <string name="label_start_date">Boshlanish sanasi</string>
     <string name="alarm_fallback_tone_message">Stansiyani ijro etib bo‘lmadi. Signal ohangi yangramoqda.</string>
+    <string name="settings_skip_queue_after_restart">Qayta ishga tushirilgandan keyin oldingi/keyingi</string>
+    <string name="settings_skip_queue_history">Ijro tarixi (klassik)</string>
+    <string name="settings_skip_queue_source">Stansiya ijro etilgan ro‘yxat</string>
 </resources>

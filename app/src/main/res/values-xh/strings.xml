@@ -568,4 +568,7 @@
     <string name="label_play_audio">Dlala isandi</string>
     <string name="label_start_date">Umhla wokuqala</string>
     <string name="alarm_fallback_tone_message">Ayikwazanga ukudlala isitishi. Ithowuni ye-alam iyadlala.</string>
+    <string name="settings_skip_queue_after_restart">Okwangaphambili/okulandelayo emva kokuqalisa kwakhona</string>
+    <string name="settings_skip_queue_history">Imbali yokudlala (yakudala)</string>
+    <string name="settings_skip_queue_source">Uluhlu ekwadlalwe kulo isitishi</string>
 </resources>

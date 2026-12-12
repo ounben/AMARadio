@@ -568,4 +568,7 @@
     <string name="label_play_audio">تشغيل الصوت</string>
     <string name="label_start_date">تاريخ البدء</string>
     <string name="alarm_fallback_tone_message">تعذر تشغيل المحطة. يتم تشغيل نغمة المنبه.</string>
+    <string name="settings_skip_queue_after_restart">السابق/التالي بعد إعادة التشغيل</string>
+    <string name="settings_skip_queue_history">سجل التشغيل (كلاسيكي)</string>
+    <string name="settings_skip_queue_source">القائمة التي تم تشغيل المحطة منها</string>
 </resources>

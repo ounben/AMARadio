@@ -568,4 +568,7 @@
     <string name="label_play_audio">Аудио тоглуулах</string>
     <string name="label_start_date">Эхлэх огноо</string>
     <string name="alarm_fallback_tone_message">Станц тоглуулж чадсангүй. Сэрүүлгийн ая явж байна.</string>
+    <string name="settings_skip_queue_after_restart">Дахин эхлүүлсний дараа өмнөх/дараагийн</string>
+    <string name="settings_skip_queue_history">Тоглуулах түүх (сонгодог)</string>
+    <string name="settings_skip_queue_source">Станц тоглуулсан жагсаалт</string>
 </resources>
