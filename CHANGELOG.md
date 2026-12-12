@@ -5,6 +5,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.65] - 2026-12-12
+### Added
+- **Radio Alarm Fallback Wake-Up Tone**: Added `RadioAlarmFallbackTone` with a 25-second playback watchdog in `PlayerService` so if a scheduled radio alarm cannot play its station (empty URL, startup/player error, denied audio focus, or connection stall), a looping alarm warning tone automatically plays on `AudioAttributes.USAGE_ALARM` (system alarm ringtone with `ToneGenerator` fallback, `PARTIAL_WAKE_LOCK`, and 5-minute safety auto-stop) along with a high-priority `CATEGORY_ALARM` **Stop** notification (`RadioAlarmReceiver.ACTION_STOP_FALLBACK_TONE`) and an in-app **Stop** dialog (`MainScreen.kt`).
+- **Scheduled Recording "Play Audio" Option (FOSS)**: Added an optional `playAudio` ("Play audio") toggle in `RecordingScheduleEditorSheet`, `RecordingScheduleCoordinator`, `RecordingScheduleReceivers`, `PlayerService`, and `RecordManager` (with unit tests in `RecordingScheduleUnitTest`) allowing scheduled recordings to play live audio aloud while recording.
+- **Quick Unlimited Recording via Long-Press (FOSS)**: Updated `RecordButtonWithTimer` (`Modifier.combinedClickable` with accessible `onLongClickLabel`) so long-pressing the record button immediately starts an unlimited recording in both standard touch and TalkBack modes.
+
+### Changed
+- **Auto-Removal of Completed One-Shot Scheduled Recordings**: Automatically removes elapsed/completed one-shot scheduled recordings from the Scheduled Recordings overview (`RecordingScheduleCoordinator`, `RecordingScheduleModel`, `RecordingScheduleUi`, `RecordingScheduleUnitTest`).
+- **Scheduled Recording & Alarm Editor Accessibility & Layout**: Updated `AccessibleTimePickerDialog` to default to keyboard time entry (`TimeInput`), distributed duration preset buttons (`30m`, `60m`, `120m`) evenly across the full width with an always-visible static Minutes input field, refined localized editor labels (`Minutes`, `Start time`, etc.), unified `"Custom"` labels to `label_custom`, and synchronized all new alarm/recorder strings across 89 supported languages (`values-*/strings.xml`).
+- **CI & F-Droid Reproducible Build Workflow**: Added and refined the F-Droid reproducible APK verification workflow (`.github/workflows/fdroid.yml`) and renamed the FOSS CI workflow to `AMARadio-FOSS-ci.yml`.
+
+### Fixed
+- **HLS Playback via `.pls` / `.m3u` Playlists (#192)**: Added `PlaylistParser.isHlsContent` detection and `forceHls` propagation across `PlayStationTask`, `RadioPlayer`, `PlayerWrapper`, `ExoPlayerWrapper`, and `MediaPlayerWrapper` (with unit tests in `PlaylistParserTest`) so `.pls`/`.m3u` URLs delivering HLS manifests play reliably.
+- **HLS Audio Streams with Embedded H.264 MPEG-TS Tracks**: Configured `DefaultHlsExtractorFactory` with `DefaultTsPayloadReaderFactory.FLAG_IGNORE_H264_STREAM` in `ExoPlayerWrapper` to fix playback of HLS radio streams containing H.264 TS payloads (such as Chinese HLS stations).
+
 ## [1.64] - 2026-12-08
 ### Added
 - **Radio Alarm Clock**: Added a dedicated full-screen radio alarm manager (`RadioAlarmScreen`, `RadioAlarmEditorSheet`, `RadioAlarmManager`, `RadioAlarmReceiver`, `RadioAlarmBootReceiver`) available in both FOSS and Google Play builds, featuring one-shot date and repeating weekday alarms, per-alarm enable/disable switches sorted strictly by clock time, tap-to-edit and delete confirmation dialogs, Doze-resilient `AlarmManager.setAlarmClock` wakeup with `RadioAlarmWakeLock` and network readiness wait before starting `PlayerService`, and unit tests (`RadioAlarmUnitTest`).

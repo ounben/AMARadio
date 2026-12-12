@@ -1,0 +1,5 @@
+New in 1.65 (since 1.64):
+- Alarm Fallback Tone: Plays a wake-up warning tone with Stop controls if an alarm station fails to play.
+- Scheduled Recordings (FOSS): Added "Play audio" option, auto-removal of elapsed one-shot schedules, and long-press record for unlimited recording.
+- Accessibility & UI: Keyboard-first time entry, static duration fields, and TalkBack improvements.
+- HLS Fixes: Fixed HLS playback for .pls playlists (#192) and HLS streams with H.264 tracks.
