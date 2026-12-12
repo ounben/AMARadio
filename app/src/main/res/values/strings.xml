@@ -148,6 +148,9 @@
 
     <string name="startup_action_title">Start action</string>
     <string name="startup_action_title_desc">%s</string>
+    <string name="settings_skip_queue_after_restart">Previous/next after restart</string>
+    <string name="settings_skip_queue_history">Playback history (classic)</string>
+    <string name="settings_skip_queue_source">List the station was played from</string>
     <string name="startup_show_all_stations">Show all radio stations</string>
     <string name="startup_show_favorites">Show favorites</string>
     <string name="startup_show_history">Show history</string>

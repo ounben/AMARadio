@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed
+- **Previous/Next Order After Restart**: New setting *Startup behaviour → Previous/next after restart*. "Playback history (classic)" (default) keeps the previous behavior. "List the station was played from" restores the last station together with its list (favorites, favorite playlist, history or custom stations), so previous/next from the notification, media keys or Android Auto keep that order after the app or `PlayerService` was restarted (`PlaybackSource`). Ported from the RadioDroid fork by xueshi86 (Issue #57 there).
+- **Duplicate Skips**: One media key press that starts `PlayerService` could skip two stations; repeated skip requests within 300 ms are now ignored.
+
 ## [1.65] - 2026-12-12
 ### Added
 - **Radio Alarm Fallback Wake-Up Tone**: Added `RadioAlarmFallbackTone` with a 25-second playback watchdog in `PlayerService` so if a scheduled radio alarm cannot play its station (empty URL, startup/player error, denied audio focus, or connection stall), a looping alarm warning tone automatically plays on `AudioAttributes.USAGE_ALARM` (system alarm ringtone with `ToneGenerator` fallback, `PARTIAL_WAKE_LOCK`, and 5-minute safety auto-stop) along with a high-priority `CATEGORY_ALARM` **Stop** notification (`RadioAlarmReceiver.ACTION_STOP_FALLBACK_TONE`) and an in-app **Stop** dialog (`MainScreen.kt`).

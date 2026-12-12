@@ -210,6 +210,7 @@ class MediaSessionCallback(
                 val app = context.applicationContext as? com.ounben.amaradio.AMARadioApp
                 val service = context as? PlayerService
                 val station = service?.itsCurrentStation
+                    ?: app?.let { PlaybackSource.getLastPlayedStation(it) }
                     ?: app?.historyManager?.first
                     ?: app?.favouriteManager?.first
                     ?: app?.customStationManager?.first
