@@ -10,6 +10,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Calendar
+import java.util.Locale
 import java.util.TimeZone
 
 class RecordingScheduleUnitTest {
@@ -567,5 +568,121 @@ class RecordingScheduleUnitTest {
         RecordingScheduleFailureReason.entries.forEach { reason ->
             assertTrue("Missing string resource for $reason", reason.messageResId() != 0)
         }
+    }
+
+    @Test
+    fun computeEndHourMinute_handlesSameDayOvernightAndFullDay() {
+        assertEquals(14 to 30, RecordingScheduleTimeCalculator.computeEndHourMinute(14, 0, 30))
+        assertEquals(15 to 0, RecordingScheduleTimeCalculator.computeEndHourMinute(14, 0, 60))
+        assertEquals(0 to 30, RecordingScheduleTimeCalculator.computeEndHourMinute(23, 30, 60))
+        // 24 hours wraps back to the same clock time so computeWindow rolls to +24h
+        assertEquals(14 to 15, RecordingScheduleTimeCalculator.computeEndHourMinute(14, 15, 24 * 60))
+        // Clamped to minimum 1 minute
+        assertEquals(14 to 16, RecordingScheduleTimeCalculator.computeEndHourMinute(14, 15, 0))
+    }
+
+    @Test
+    fun durationMinutesOf_derivesClampedMinutes() {
+        val base = 1_900_000_000_000L
+        val station = DataRadioStation(Name = "Test", StationUuid = "u1", StreamUrl = "https://example.com/stream")
+
+        val thirtyMin = RecordingSchedule.fromStation(
+            id = "s-30",
+            station = station,
+            startTimeMs = base,
+            endTimeMs = base + 30L * 60_000L
+        )
+        assertEquals(30, RecordingScheduleTimeCalculator.durationMinutesOf(thirtyMin))
+
+        val ninetyMin = RecordingSchedule.fromStation(
+            id = "s-90",
+            station = station,
+            startTimeMs = base,
+            endTimeMs = base + 90L * 60_000L
+        )
+        assertEquals(90, RecordingScheduleTimeCalculator.durationMinutesOf(ninetyMin))
+
+        val fullDay = RecordingSchedule.fromStation(
+            id = "s-24h",
+            station = station,
+            startTimeMs = base,
+            endTimeMs = base + 24L * 60L * 60_000L
+        )
+        assertEquals(24 * 60, RecordingScheduleTimeCalculator.durationMinutesOf(fullDay))
+    }
+
+    @Test
+    fun isStartInPast_blocksPastDatesAndPastTimesTodayAllowsFuture() {
+        val tz = TimeZone.getTimeZone("Europe/Zurich")
+        val nowCal = Calendar.getInstance(tz).apply {
+            set(2026, Calendar.DECEMBER, 12, 14, 30, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        val nowMs = nowCal.timeInMillis
+        val yesterdayUtc = RecordingScheduleTimeCalculator.localDateToUtcMidnightMillis(2026, Calendar.DECEMBER, 11)
+        val todayUtc = RecordingScheduleTimeCalculator.todayUtcMidnightMillis(nowMs, tz)
+        val tomorrowUtc = RecordingScheduleTimeCalculator.localDateToUtcMidnightMillis(2026, Calendar.DECEMBER, 13)
+
+        assertTrue(RecordingScheduleTimeCalculator.isStartInPast(yesterdayUtc, 23, 59, nowMs, tz))
+        assertTrue(RecordingScheduleTimeCalculator.isStartInPast(todayUtc, 14, 29, nowMs, tz))
+        assertTrue(RecordingScheduleTimeCalculator.isStartInPast(todayUtc, 14, 30, nowMs, tz))
+        assertFalse(RecordingScheduleTimeCalculator.isStartInPast(todayUtc, 14, 31, nowMs, tz))
+        assertFalse(RecordingScheduleTimeCalculator.isStartInPast(tomorrowUtc, 0, 0, nowMs, tz))
+    }
+
+    @Test
+    fun formatAccessibleDate_includesWeekdayAndDate() {
+        val tz = TimeZone.getTimeZone("UTC")
+        val dateUtc = RecordingScheduleTimeCalculator.localDateToUtcMidnightMillis(2026, Calendar.DECEMBER, 12)
+
+        val accessibleUtc = RecordingScheduleTimeCalculator.formatAccessibleDateUtc(dateUtc, Locale.US)
+        assertTrue("Expected weekday in '$accessibleUtc'", accessibleUtc.contains("Saturday"))
+        assertTrue("Expected month in '$accessibleUtc'", accessibleUtc.contains("December"))
+        assertTrue("Expected year in '$accessibleUtc'", accessibleUtc.contains("2026"))
+
+        val accessibleLocal = RecordingScheduleTimeCalculator.formatAccessibleLocalDate(dateUtc, Locale.US, tz)
+        assertTrue("Expected weekday in '$accessibleLocal'", accessibleLocal.contains("Saturday"))
+    }
+
+    @Test
+    fun isElapsedDisabledOneShot_matchesOnlyElapsedDisabledOneShots() {
+        val now = 1_900_000_000_000L
+        val station = DataRadioStation(Name = "SRF 1", StationUuid = "u1", StreamUrl = "https://example.com/srf1")
+
+        val elapsedDisabledOneShot = RecordingSchedule.fromStation(
+            id = "s-elapsed-disabled",
+            station = station,
+            startTimeMs = now - 60_000L,
+            endTimeMs = now + 3_540_000L,
+            repeatDays = emptySet(),
+            enabled = false
+        )
+        assertTrue(RecordingScheduleTimeCalculator.isElapsedDisabledOneShot(elapsedDisabledOneShot, now))
+
+        val exactBoundaryDisabledOneShot = elapsedDisabledOneShot.copy(
+            id = "s-boundary-disabled",
+            startTimeMs = now,
+            endTimeMs = now + 3_600_000L
+        )
+        assertTrue(RecordingScheduleTimeCalculator.isElapsedDisabledOneShot(exactBoundaryDisabledOneShot, now))
+
+        val futureDisabledOneShot = elapsedDisabledOneShot.copy(
+            id = "s-future-disabled",
+            startTimeMs = now + 60_000L,
+            endTimeMs = now + 3_660_000L
+        )
+        assertFalse(RecordingScheduleTimeCalculator.isElapsedDisabledOneShot(futureDisabledOneShot, now))
+
+        val elapsedEnabledOneShot = elapsedDisabledOneShot.copy(
+            id = "s-elapsed-enabled",
+            enabled = true
+        )
+        assertFalse(RecordingScheduleTimeCalculator.isElapsedDisabledOneShot(elapsedEnabledOneShot, now))
+
+        val elapsedDisabledRepeating = elapsedDisabledOneShot.copy(
+            id = "s-elapsed-repeating",
+            repeatDays = setOf(Calendar.MONDAY)
+        )
+        assertFalse(RecordingScheduleTimeCalculator.isElapsedDisabledOneShot(elapsedDisabledRepeating, now))
     }
 }

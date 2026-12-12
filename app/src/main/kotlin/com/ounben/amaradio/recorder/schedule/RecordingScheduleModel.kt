@@ -1,6 +1,9 @@
 package com.ounben.amaradio.recorder.schedule
 
 import android.content.Context
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
 import android.text.format.DateFormat
 import android.util.Log
 import com.ounben.amaradio.R
@@ -191,6 +194,10 @@ object RecordingScheduleTimeCalculator {
     const val MIN_LEAD_TIME_MS: Long = 5_000L
     const val MIN_DURATION_MS: Long = 60_000L
     const val MAX_DURATION_MS: Long = 24L * 60L * 60L * 1000L
+    const val MIN_DURATION_MINUTES: Int = 1
+    const val MAX_DURATION_MINUTES: Int = 24 * 60
+    const val DEFAULT_DURATION_MINUTES: Int = 60
+    val DURATION_PRESET_MINUTES: List<Int> = listOf(30, 60, 120)
 
     private fun computeWindowForLocalDate(
         year: Int,
@@ -402,6 +409,71 @@ object RecordingScheduleTimeCalculator {
         )
     }
 
+    fun todayUtcMidnightMillis(
+        nowMs: Long = System.currentTimeMillis(),
+        timeZone: TimeZone = TimeZone.getDefault()
+    ): Long = dateUtcMillisFromLocalTimestamp(nowMs, timeZone)
+
+    /**
+     * Computes the end clock (hour, minute) resulting from starting at [startHour]:[startMinute]
+     * and recording for [durationMinutes] (clamped to 1..1440 minutes).
+     */
+    fun computeEndHourMinute(
+        startHour: Int,
+        startMinute: Int,
+        durationMinutes: Int
+    ): Pair<Int, Int> {
+        val clampedStartMinutes = startHour.coerceIn(0, 23) * 60 + startMinute.coerceIn(0, 59)
+        val clampedDuration = durationMinutes.coerceIn(MIN_DURATION_MINUTES, MAX_DURATION_MINUTES)
+        val endTotalMinutes = (clampedStartMinutes + clampedDuration) % (24 * 60)
+        return (endTotalMinutes / 60) to (endTotalMinutes % 60)
+    }
+
+    /**
+     * Derives the duration in whole minutes from an existing [RecordingSchedule], clamped to the
+     * supported range [MIN_DURATION_MINUTES]..[MAX_DURATION_MINUTES].
+     */
+    fun durationMinutesOf(schedule: RecordingSchedule): Int {
+        return ((schedule.durationMs + 30_000L) / 60_000L)
+            .toInt()
+            .coerceIn(MIN_DURATION_MINUTES, MAX_DURATION_MINUTES)
+    }
+
+    /**
+     * Returns true if the local date/time combination ([selectedDateUtcMillis], [startHour],
+     * [startMinute]) is already at or before [nowMs] in [timeZone].
+     */
+    fun isStartInPast(
+        selectedDateUtcMillis: Long,
+        startHour: Int,
+        startMinute: Int,
+        nowMs: Long = System.currentTimeMillis(),
+        timeZone: TimeZone = TimeZone.getDefault()
+    ): Boolean {
+        val utcCal = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            timeInMillis = selectedDateUtcMillis
+        }
+        val startCal = Calendar.getInstance(timeZone).apply {
+            set(Calendar.YEAR, utcCal.get(Calendar.YEAR))
+            set(Calendar.MONTH, utcCal.get(Calendar.MONTH))
+            set(Calendar.DAY_OF_MONTH, utcCal.get(Calendar.DAY_OF_MONTH))
+            set(Calendar.HOUR_OF_DAY, startHour.coerceIn(0, 23))
+            set(Calendar.MINUTE, startMinute.coerceIn(0, 59))
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        return startCal.timeInMillis <= nowMs
+    }
+
+    /**
+     * Returns true if a disabled one-shot schedule's start time has passed and it should be
+     * pruned from the scheduled recordings overview.
+     */
+    fun isElapsedDisabledOneShot(
+        schedule: RecordingSchedule,
+        nowMs: Long = System.currentTimeMillis()
+    ): Boolean = !schedule.isRepeating && !schedule.enabled && schedule.startTimeMs <= nowMs
+
     fun extractLocalHourMinute(
         timestampMs: Long,
         timeZone: TimeZone = TimeZone.getDefault()
@@ -496,6 +568,47 @@ object RecordingScheduleTimeCalculator {
             SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
                 this.timeZone = timeZone
             }.format(Date(epochMs))
+        }
+    }
+
+    /**
+     * Full localized date string (including weekday, e.g. "Saturday, December 12, 2026")
+     * suitable for clear TalkBack screen reader announcements.
+     */
+    fun formatAccessibleDateUtc(dateUtcMillis: Long, locale: Locale = Locale.getDefault()): String {
+        return try {
+            val sdf = java.text.DateFormat.getDateInstance(java.text.DateFormat.FULL, locale)
+            sdf.timeZone = TimeZone.getTimeZone("UTC")
+            sdf.format(Date(dateUtcMillis))
+        } catch (_: Throwable) {
+            formatDateUtc(dateUtcMillis, locale)
+        }
+    }
+
+    fun formatAccessibleLocalDate(
+        epochMs: Long,
+        locale: Locale = Locale.getDefault(),
+        timeZone: TimeZone = TimeZone.getDefault()
+    ): String {
+        return try {
+            val df = java.text.DateFormat.getDateInstance(java.text.DateFormat.FULL, locale)
+            df.timeZone = timeZone
+            df.format(Date(epochMs))
+        } catch (_: Throwable) {
+            formatLocalDate(epochMs, locale, timeZone)
+        }
+    }
+
+    /**
+     * Localized minute-only duration string (e.g. "60 minutes" / "60 Minuten") for TalkBack and UI.
+     */
+    fun formatAccessibleMinutes(minutes: Int, locale: Locale = Locale.getDefault()): String {
+        val safeMinutes = minutes.coerceAtLeast(0)
+        return try {
+            MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.WIDE)
+                .formatMeasures(Measure(safeMinutes, MeasureUnit.MINUTE))
+        } catch (_: Throwable) {
+            "$safeMinutes min"
         }
     }
 

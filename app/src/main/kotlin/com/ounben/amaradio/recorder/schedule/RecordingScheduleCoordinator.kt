@@ -282,8 +282,16 @@ class RecordingScheduleManager private constructor(context: Context) {
             if (!enabled) {
                 cancelStartAlarmOnly(scheduleId)
                 val disabled = existing.copy(enabled = false)
-                store.upsert(disabled)
-                Log.i(RECORDING_SCHEDULE_TAG, "Disabled scheduled recording [$scheduleId] ('${existing.stationName}')")
+                if (RecordingScheduleTimeCalculator.isElapsedDisabledOneShot(disabled, System.currentTimeMillis())) {
+                    store.remove(scheduleId)
+                    Log.i(
+                        RECORDING_SCHEDULE_TAG,
+                        "Removed elapsed one-shot scheduled recording [$scheduleId] ('${existing.stationName}') on disable"
+                    )
+                } else {
+                    store.upsert(disabled)
+                    Log.i(RECORDING_SCHEDULE_TAG, "Disabled scheduled recording [$scheduleId] ('${existing.stationName}')")
+                }
                 return ScheduleResult.Success(disabled)
             }
 
@@ -364,6 +372,28 @@ class RecordingScheduleManager private constructor(context: Context) {
         }
     }
 
+    fun pruneExpiredOneShotSchedules(nowMs: Long = System.currentTimeMillis()): Int {
+        return try {
+            var pruned = 0
+            for (schedule in store.getAll()) {
+                if (RecordingScheduleTimeCalculator.isElapsedDisabledOneShot(schedule, nowMs)) {
+                    cancelStartAlarmOnly(schedule.id)
+                    if (store.remove(schedule.id) != null) {
+                        pruned++
+                        Log.i(
+                            RECORDING_SCHEDULE_TAG,
+                            "Pruned elapsed one-shot schedule [${schedule.id}] ('${schedule.stationName}')"
+                        )
+                    }
+                }
+            }
+            pruned
+        } catch (t: Throwable) {
+            Log.e(RECORDING_SCHEDULE_TAG, "Failed pruning elapsed one-shot schedules", t)
+            0
+        }
+    }
+
     fun handleBackgroundStartBlocked(
         scheduleId: String,
         fallbackStationName: String,
@@ -377,7 +407,7 @@ class RecordingScheduleManager private constructor(context: Context) {
                     reason = RecordingScheduleFailureReason.BACKGROUND_START_BLOCKED,
                     detail = detail
                 )
-                advanceOrDisableSchedule(
+                advanceOrRemoveSchedule(
                     schedule = pending,
                     referenceNowMs = maxOf(System.currentTimeMillis(), pending.startTimeMs) + 1_000L
                 )
@@ -410,6 +440,13 @@ class RecordingScheduleManager private constructor(context: Context) {
             for (schedule in allSchedules) {
                 if (!schedule.enabled) {
                     cancelStartAlarmOnly(schedule.id)
+                    if (RecordingScheduleTimeCalculator.isElapsedDisabledOneShot(schedule, now)) {
+                        store.remove(schedule.id)
+                        Log.i(
+                            RECORDING_SCHEDULE_TAG,
+                            "Removed elapsed disabled one-shot schedule [${schedule.id}] ('${schedule.stationName}')"
+                        )
+                    }
                     continue
                 }
 
@@ -472,7 +509,7 @@ class RecordingScheduleManager private constructor(context: Context) {
                             RecordingScheduleFailureReason.MISSED_WINDOW
                         }
                     )
-                    advanceOrDisableSchedule(schedule = schedule, referenceNowMs = now)
+                    advanceOrRemoveSchedule(schedule = schedule, referenceNowMs = now)
                 }
             }
         } catch (t: Throwable) {
@@ -509,7 +546,7 @@ class RecordingScheduleManager private constructor(context: Context) {
                     schedule = schedule,
                     reason = RecordingScheduleFailureReason.MISSED_WINDOW
                 )
-                advanceOrDisableSchedule(schedule = schedule, referenceNowMs = now)
+                advanceOrRemoveSchedule(schedule = schedule, referenceNowMs = now)
                 return false
             }
 
@@ -519,8 +556,8 @@ class RecordingScheduleManager private constructor(context: Context) {
                     "(remaining=${(occurrenceEndMs - now) / 1000L}s, repeating=${schedule.isRepeating})"
             )
 
-            // Advance repeating schedule to next occurrence or disable one-shot so it cannot double-fire
-            advanceOrDisableSchedule(
+            // Advance repeating schedule to next occurrence or remove completed one-shot so it cannot double-fire
+            advanceOrRemoveSchedule(
                 schedule = schedule,
                 referenceNowMs = maxOf(now, occurrenceStartMs) + 1_000L
             )
@@ -592,7 +629,7 @@ class RecordingScheduleManager private constructor(context: Context) {
         }
     }
 
-    private fun advanceOrDisableSchedule(schedule: RecordingSchedule, referenceNowMs: Long) {
+    private fun advanceOrRemoveSchedule(schedule: RecordingSchedule, referenceNowMs: Long) {
         if (schedule.isRepeating) {
             val (sH, sM) = schedule.effectiveStartHourMinute()
             val (eH, eM) = schedule.effectiveEndHourMinute()
@@ -623,10 +660,10 @@ class RecordingScheduleManager private constructor(context: Context) {
             )
         } else {
             cancelStartAlarmOnly(schedule.id)
-            store.upsert(schedule.copy(enabled = false))
+            store.remove(schedule.id)
             Log.i(
                 RECORDING_SCHEDULE_TAG,
-                "Marked one-shot schedule [${schedule.id}] ('${schedule.stationName}') as disabled"
+                "Removed elapsed one-shot schedule [${schedule.id}] ('${schedule.stationName}')"
             )
         }
     }
