@@ -129,6 +129,8 @@ fun FilterScreen(
                 onStationClick = onStationClick,
                 onFavoriteClick = onFavoriteClick,
                 isFavorite = { uuid -> uiState.favoriteIds.contains(uuid) },
+                queueSource = com.ounben.amaradio.service.PlaybackSource.SOURCE_FILTER,
+                queueFilterId = currentTab.id,
                 modifier = Modifier.weight(1f)
             )
         }

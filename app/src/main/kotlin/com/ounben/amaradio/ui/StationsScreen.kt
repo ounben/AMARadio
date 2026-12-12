@@ -11,7 +11,9 @@ fun StationsScreen(
     viewModel: StationsViewModel,
     url: String?,
     onStationClick: (DataRadioStation) -> Unit,
-    onFavoriteClick: (DataRadioStation) -> Unit
+    onFavoriteClick: (DataRadioStation) -> Unit,
+    queueSource: String? = null,
+    queueFilterId: String? = null
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     
@@ -29,6 +31,8 @@ fun StationsScreen(
         onRefresh = { url?.let { viewModel.loadStations(it, forceUpdate = true) } },
         onStationClick = onStationClick,
         onFavoriteClick = onFavoriteClick,
-        isFavorite = { uuid -> uiState.favoriteIds.contains(uuid) }
+        isFavorite = { uuid -> uiState.favoriteIds.contains(uuid) },
+        queueSource = queueSource,
+        queueFilterId = queueFilterId
     )
 }

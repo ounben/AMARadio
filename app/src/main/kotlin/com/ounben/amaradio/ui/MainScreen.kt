@@ -169,7 +169,23 @@ fun MainScreen(
                             val currentFilterTab = filterState.tabs.getOrNull(filterState.selectedTabIndex)
                             val filterStations = currentFilterTab?.stations
                             if (!filterStations.isNullOrEmpty()) {
-                                filterStations.randomOrNull()
+                                val picked = filterStations.randomOrNull()
+                                if (picked != null) {
+                                    val isolated = filterStations.map { s -> s.copy().apply { playableUrl = s.playableUrl } }
+                                    val queue = com.ounben.amaradio.InMemoryStationQueue(
+                                        context,
+                                        isolated,
+                                        source = com.ounben.amaradio.service.PlaybackSource.SOURCE_FILTER,
+                                        filterId = currentFilterTab.id
+                                    )
+                                    isolated.find { it.StationUuid == picked.StationUuid }
+                                        ?: picked.copy().apply {
+                                            playableUrl = picked.playableUrl
+                                            this.queue = queue
+                                        }
+                                } else {
+                                    null
+                                }
                             } else {
                                 AMARadioDatabase.getDatabase(context).stationDao().getRandomStation()?.toDataStation()
                             }

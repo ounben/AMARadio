@@ -191,7 +191,9 @@ fun TabsScreen(
                                 onFavoriteClick = { station ->
                                     if (app.favouriteManager.has(station.StationUuid)) app.favouriteManager.remove(station.StationUuid)
                                     else app.favouriteManager.add(station)
-                                }
+                                },
+                                queueSource = com.ounben.amaradio.service.PlaybackSource.SOURCE_FILTER,
+                                queueFilterId = com.ounben.amaradio.service.PlaybackSource.FILTER_ID_LOCAL
                             )
                         }
                         is MainTab.Filter -> {

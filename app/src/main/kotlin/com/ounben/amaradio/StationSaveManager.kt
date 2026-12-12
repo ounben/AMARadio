@@ -446,14 +446,16 @@ open class StationSaveManager(protected val context: Context) {
 
 /**
  * Temporary queue for a displayed list. [source] tells which persistent list it was
- * built from (PlaybackSource.SOURCE_*) and [playlistId] which favorite playlist, so
- * it can be restored after a restart (PlaybackSource).
+ * built from (PlaybackSource.SOURCE_*), [playlistId] which favorite playlist, and
+ * [filterId] which filter tab (or [PlaybackSource.FILTER_ID_LOCAL]), so it can be
+ * restored after a restart (PlaybackSource).
  */
 class InMemoryStationQueue(
     context: Context,
     stations: List<DataRadioStation>,
     val source: String? = null,
-    val playlistId: String? = null
+    val playlistId: String? = null,
+    val filterId: String? = null
 ) : StationSaveManager(context) {
     init {
         updateInMem(stations)

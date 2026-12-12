@@ -233,4 +233,118 @@ class PlaybackSourceUnitTest {
             ) == PlaybackSource.SkipSource.FAVORITES
         )
     }
+
+    @Test
+    fun resolveRestoreDecision_restoresRecordedFilterListEvenWithoutHistoryOrFavorites() {
+        val f1 = station("f1", "Alpha")
+        val f2 = station("f2", "Beta")
+        val filterList = listOf(f1, f2)
+
+        val result = PlaybackSource.resolveRestoreDecision(
+            isSourceMode = true,
+            lastUuid = "f2",
+            lastSource = PlaybackSource.SOURCE_FILTER,
+            lastPlaylistId = null,
+            findFavorite = { null },
+            findHistory = { null },
+            findCustom = { null },
+            lastFilterId = "filter-tab-1",
+            findFilterStations = { id -> if (id == "filter-tab-1") filterList else emptyList() }
+        )
+
+        assertEquals(PlaybackSource.RestoreDecision.Filter(f2, "filter-tab-1", filterList), result)
+    }
+
+    @Test
+    fun resolveRestoreDecision_prefersFilterListOverHistoryWhenRecordedFromFilter() {
+        val filterStation = station("s1", "Filter Copy")
+        val histStation = station("s1", "History Copy")
+        val filterList = listOf(filterStation, station("s2"))
+
+        val result = PlaybackSource.resolveRestoreDecision(
+            isSourceMode = true,
+            lastUuid = "s1",
+            lastSource = PlaybackSource.SOURCE_FILTER,
+            lastPlaylistId = null,
+            findFavorite = { null },
+            findHistory = { if (it == "s1") histStation else null },
+            findCustom = { null },
+            lastFilterId = PlaybackSource.FILTER_ID_LOCAL,
+            findFilterStations = { id -> if (id == PlaybackSource.FILTER_ID_LOCAL) filterList else emptyList() }
+        )
+
+        assertEquals(
+            PlaybackSource.RestoreDecision.Filter(filterStation, PlaybackSource.FILTER_ID_LOCAL, filterList),
+            result
+        )
+    }
+
+    @Test
+    fun resolveRestoreDecision_deletedOrChangedFilterFallsBackToHistory() {
+        val histStation = station("s1")
+
+        val deletedFilter = PlaybackSource.resolveRestoreDecision(
+            isSourceMode = true,
+            lastUuid = "s1",
+            lastSource = PlaybackSource.SOURCE_FILTER,
+            lastPlaylistId = null,
+            findFavorite = { null },
+            findHistory = { if (it == "s1") histStation else null },
+            findCustom = { null },
+            lastFilterId = "deleted-tab",
+            findFilterStations = { emptyList() }
+        )
+        assertEquals(
+            PlaybackSource.RestoreDecision.ManagedList(histStation, PlaybackSource.SkipSource.HISTORY),
+            deletedFilter
+        )
+
+        val stationNoLongerMatches = PlaybackSource.resolveRestoreDecision(
+            isSourceMode = true,
+            lastUuid = "s1",
+            lastSource = PlaybackSource.SOURCE_FILTER,
+            lastPlaylistId = null,
+            findFavorite = { null },
+            findHistory = { if (it == "s1") histStation else null },
+            findCustom = { null },
+            lastFilterId = "tab-1",
+            findFilterStations = { listOf(station("other")) }
+        )
+        assertEquals(
+            PlaybackSource.RestoreDecision.ManagedList(histStation, PlaybackSource.SkipSource.HISTORY),
+            stationNoLongerMatches
+        )
+    }
+
+    @Test
+    fun resolveRestoreDecision_filterSourceReturnsNullInClassicHistoryMode() {
+        val f1 = station("f1")
+
+        val result = PlaybackSource.resolveRestoreDecision(
+            isSourceMode = false,
+            lastUuid = "f1",
+            lastSource = PlaybackSource.SOURCE_FILTER,
+            lastPlaylistId = null,
+            findFavorite = { null },
+            findHistory = { f1 },
+            findCustom = { null },
+            lastFilterId = "tab-1",
+            findFilterStations = { listOf(f1) }
+        )
+
+        assertNull(result)
+    }
+
+    @Test
+    fun sortFilterStations_normalizesLegacySortKeysAndAppliesSecondarySort() {
+        val a = station("a", "Bravo").apply { ClickCount = 10; Votes = 5 }
+        val b = station("b", "alpha").apply { ClickCount = 50; Votes = 2 }
+        val c = station("c", "Alpha").apply { ClickCount = 100; Votes = 2 }
+
+        val byNameAsc = PlaybackSource.sortFilterStations(listOf(a, b, c), "name", reverse = false)
+        assertEquals(listOf("c", "b", "a"), byNameAsc.map { it.StationUuid })
+
+        val byVotesDesc = PlaybackSource.sortFilterStations(listOf(a, b, c), "votes", reverse = true)
+        assertEquals(listOf("a", "b", "c"), byVotesDesc.map { it.StationUuid })
+    }
 }

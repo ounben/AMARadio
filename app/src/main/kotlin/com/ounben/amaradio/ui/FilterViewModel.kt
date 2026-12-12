@@ -323,6 +323,7 @@ class FilterViewModel(application: Application) : AndroidViewModel(application) 
                 val entities = state.tabs.mapIndexed { index, item -> item.toEntity(index) }
                 // ATOMIC UPDATE: Use the transaction method to prevent empty emission flickering
                 userDb.filterTabDao().updateAllTabs(entities)
+                com.ounben.amaradio.service.PlaybackSource.clearFilterCache()
 
                 sharedPref.edit {
                     putInt("filter_selected_index", state.selectedTabIndex)

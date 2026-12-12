@@ -429,7 +429,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     app.customStationManager.awaitLoaded()
                     app.favoriteListManager.awaitLoaded()
 
-                    val restoredStation = PlaybackSource.getLastPlayedStation(app)
+                    val restoredStation = PlaybackSource.awaitAndGetLastPlayedStation(app)
                         ?: app.historyManager.first
                         ?: app.favouriteManager.first
                         ?: app.customStationManager.first
@@ -597,6 +597,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
     override fun onDestroy() {
         if (Utils.isDebug) Log.d(tag, "PlayService should be destroyed.")
+        PlaybackSource.clearFilterCache()
         try { sharedPref?.unregisterOnSharedPreferenceChangeListener(coverArtPrefListener) } catch (t: Throwable) { Log.w(tag, "Failed to unregister pref listener", t) }
         clearTrackCoverArt()
         try { serviceScope.cancel() } catch (t: Throwable) { Log.w(tag, "Failed to cancel serviceScope", t) }
@@ -893,13 +894,19 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             val listStations = withContext(Dispatchers.IO) {
                 amaradioBrowser.getStationsForList(listId)
             }
-            val source = when (listId) {
-                AMARadioBrowser.MEDIA_ID_MUSICS_FAVORITE -> PlaybackSource.SOURCE_FAVORITES
-                AMARadioBrowser.MEDIA_ID_MUSICS_HISTORY -> PlaybackSource.SOURCE_HISTORY
-                AMARadioBrowser.MEDIA_ID_MUSICS_CUSTOM -> PlaybackSource.SOURCE_CUSTOM
+            val filterId = if (listId.startsWith(AMARadioBrowser.MEDIA_ID_FILTER_PREFIX)) {
+                listId.substring(AMARadioBrowser.MEDIA_ID_FILTER_PREFIX.length).ifEmpty { null }
+            } else {
+                null
+            }
+            val source = when {
+                listId == AMARadioBrowser.MEDIA_ID_MUSICS_FAVORITE -> PlaybackSource.SOURCE_FAVORITES
+                listId == AMARadioBrowser.MEDIA_ID_MUSICS_HISTORY -> PlaybackSource.SOURCE_HISTORY
+                listId == AMARadioBrowser.MEDIA_ID_MUSICS_CUSTOM -> PlaybackSource.SOURCE_CUSTOM
+                filterId != null -> PlaybackSource.SOURCE_FILTER
                 else -> null
             }
-            attachQueueToStation(stationId, listStations, fallback, source)
+            attachQueueToStation(stationId, listStations, fallback, source, filterId = filterId)
         } catch (e: CancellationException) {
             throw e
         } catch (t: Throwable) {
@@ -913,13 +920,14 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         stations: List<DataRadioStation>,
         fallback: DataRadioStation,
         source: String? = null,
-        playlistId: String? = null
+        playlistId: String? = null,
+        filterId: String? = null
     ): DataRadioStation {
         if (stations.isEmpty()) return fallback
         val isolatedStations = stations.map { s ->
             s.copy().apply { playableUrl = s.playableUrl }
         }
-        val queue = InMemoryStationQueue(this@PlayerService, isolatedStations, source, playlistId)
+        val queue = InMemoryStationQueue(this@PlayerService, isolatedStations, source, playlistId, filterId)
         val matched = isolatedStations.find { it.StationUuid == stationId }
         if (matched != null) {
             if (matched.playableUrl.isNullOrEmpty() && !fallback.playableUrl.isNullOrEmpty()) {

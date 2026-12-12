@@ -6,7 +6,15 @@ import androidx.preference.PreferenceManager
 import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.InMemoryStationQueue
 import com.ounben.amaradio.StationSaveManager
+import com.ounben.amaradio.Utils
+import com.ounben.amaradio.database.AMARadioDatabase
+import com.ounben.amaradio.database.toDataStation
+import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import com.ounben.amaradio.station.DataRadioStation
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.util.Locale
 
 /**
  * Which list previous/next walk after the app or PlayerService was restarted.
@@ -14,7 +22,7 @@ import com.ounben.amaradio.station.DataRadioStation
  * - [MODE_HISTORY] (default, classic behavior): the last station is restored from the
  *   playback history and previous/next cycle through the history.
  * - [MODE_SOURCE]: the station is restored together with the list it was last played
- *   from (favorites, a favorite playlist, history or custom stations).
+ *   from (favorites, a favorite playlist, a filter/local list, history or custom stations).
  *
  * In history mode all callers keep their original `historyManager.first` fallback:
  * [getLastPlayedStation] returns null there, see the call sites.
@@ -31,16 +39,25 @@ object PlaybackSource {
     private const val PREF_LAST_STATION_UUID = "last_played_station_uuid"
     private const val PREF_LAST_QUEUE_SOURCE = "last_played_queue_source"
     private const val PREF_LAST_PLAYLIST_ID = "last_played_playlist_id"
+    private const val PREF_LAST_FILTER_ID = "last_played_filter_id"
 
     const val SOURCE_FAVORITES = "favorites"
     const val SOURCE_PLAYLIST = "playlist"
+    const val SOURCE_FILTER = "filter"
     const val SOURCE_HISTORY = "history"
     const val SOURCE_CUSTOM = "custom"
     const val SOURCE_OTHER = "other"
 
+    const val FILTER_ID_LOCAL = "local"
+
+    private val filterCacheLock = Any()
+    private var cachedFilterId: String? = null
+    private var cachedFilterStations: List<DataRadioStation>? = null
+
     internal data class RecordedSource(
         val source: String,
-        val playlistId: String? = null
+        val playlistId: String? = null,
+        val filterId: String? = null
     )
 
     internal enum class SkipSource {
@@ -51,7 +68,32 @@ object PlaybackSource {
 
     internal sealed class RestoreDecision {
         data class Playlist(val station: DataRadioStation, val playlistId: String) : RestoreDecision()
+        data class Filter(
+            val station: DataRadioStation,
+            val filterId: String,
+            val stations: List<DataRadioStation>
+        ) : RestoreDecision()
         data class ManagedList(val station: DataRadioStation, val source: SkipSource) : RestoreDecision()
+    }
+
+    fun clearFilterCache() {
+        synchronized(filterCacheLock) {
+            cachedFilterId = null
+            cachedFilterStations = null
+        }
+    }
+
+    private fun getCachedFilterStations(filterId: String): List<DataRadioStation>? =
+        synchronized(filterCacheLock) {
+            if (cachedFilterId == filterId) cachedFilterStations else null
+        }
+
+    private fun setCachedFilterStations(filterId: String, stations: List<DataRadioStation>) {
+        val snapshot = stations.map { s -> s.copy().apply { playableUrl = s.playableUrl } }
+        synchronized(filterCacheLock) {
+            cachedFilterId = filterId
+            cachedFilterStations = snapshot
+        }
     }
 
     fun isSourceMode(context: Context): Boolean =
@@ -59,20 +101,32 @@ object PlaybackSource {
             .getString(PREF_KEY_MODE, MODE_HISTORY) == MODE_SOURCE
 
     /**
-     * Source mode, but favorites/history/custom stations/playlists aren't loaded yet:
-     * restoring now could pick the history copy of a favorite or an empty playlist.
-     * Callers restore after awaitLoaded().
+     * Source mode, but favorites/history/custom stations/playlists (or a recorded filter list)
+     * aren't loaded yet: restoring now could pick the history copy of a favorite, an empty
+     * playlist, or miss a filter list. Callers restore after [awaitAndGetLastPlayedStation].
      */
-    fun needsDeferredRestore(app: AMARadioApp): Boolean =
-        isSourceMode(app) && !(app.favouriteManager.isLoaded &&
+    fun needsDeferredRestore(app: AMARadioApp): Boolean {
+        if (!isSourceMode(app)) return false
+        val managersLoaded = app.favouriteManager.isLoaded &&
             app.historyManager.isLoaded &&
             app.customStationManager.isLoaded &&
-            app.favoriteListManager.isLoaded)
+            app.favoriteListManager.isLoaded
+        if (!managersLoaded) return true
+        return try {
+            val prefs = PreferenceManager.getDefaultSharedPreferences(app)
+            val lastSource = prefs.getString(PREF_LAST_QUEUE_SOURCE, SOURCE_OTHER)
+            val lastFilterId = prefs.getString(PREF_LAST_FILTER_ID, null)
+            lastSource == SOURCE_FILTER && !lastFilterId.isNullOrEmpty() &&
+                getCachedFilterStations(lastFilterId) == null
+        } catch (_: Throwable) {
+            false
+        }
+    }
 
     /**
-     * Source mode only: waits until user station lists and playlists are loaded, then
-     * returns the last played station bound to its recorded list. Returns null immediately
-     * in classic history mode.
+     * Source mode only: waits until user station lists, playlists, and (if needed) the
+     * recorded filter list are loaded, then returns the last played station bound to its
+     * recorded list. Returns null immediately in classic history mode.
      */
     suspend fun awaitAndGetLastPlayedStation(app: AMARadioApp): DataRadioStation? {
         if (!isSourceMode(app)) return null
@@ -81,6 +135,23 @@ object PlaybackSource {
         app.favouriteManager.awaitLoaded()
         app.customStationManager.awaitLoaded()
         app.favoriteListManager.awaitLoaded()
+
+        try {
+            val prefs = PreferenceManager.getDefaultSharedPreferences(app)
+            val lastSource = prefs.getString(PREF_LAST_QUEUE_SOURCE, SOURCE_OTHER)
+            val lastFilterId = prefs.getString(PREF_LAST_FILTER_ID, null)
+            if (lastSource == SOURCE_FILTER && !lastFilterId.isNullOrEmpty() &&
+                getCachedFilterStations(lastFilterId) == null
+            ) {
+                val loaded = withContext(Dispatchers.IO) { loadFilterStations(app, lastFilterId) }
+                setCachedFilterStations(lastFilterId, loaded)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to preload filter stations during restore", t)
+        }
+
         return getLastPlayedStation(app)
     }
 
@@ -95,10 +166,21 @@ object PlaybackSource {
                 historyManager = app.historyManager,
                 customStationManager = app.customStationManager
             )
+            if (recorded.source == SOURCE_FILTER && !recorded.filterId.isNullOrEmpty()) {
+                val queue = station.queue
+                if (queue is InMemoryStationQueue && !queue.isEmpty()) {
+                    setCachedFilterStations(recorded.filterId, queue.getList())
+                } else if (getCachedFilterStations(recorded.filterId) == null) {
+                    clearFilterCache()
+                }
+            } else {
+                clearFilterCache()
+            }
             PreferenceManager.getDefaultSharedPreferences(app).edit()
                 .putString(PREF_LAST_STATION_UUID, station.StationUuid)
                 .putString(PREF_LAST_QUEUE_SOURCE, recorded.source)
                 .putString(PREF_LAST_PLAYLIST_ID, recorded.playlistId)
+                .putString(PREF_LAST_FILTER_ID, recorded.filterId)
                 .apply()
         } catch (t: Throwable) {
             Log.w(TAG, "record failed for ${station.StationUuid}", t)
@@ -116,13 +198,14 @@ object PlaybackSource {
             queue === favouriteManager -> RecordedSource(SOURCE_FAVORITES)
             queue === historyManager -> RecordedSource(SOURCE_HISTORY)
             queue === customStationManager -> RecordedSource(SOURCE_CUSTOM)
-            // Displayed lists, favorite playlists, Android Auto folders
+            // Displayed lists, favorite playlists, filter tabs, Android Auto folders
             queue is InMemoryStationQueue -> {
                 val playlistId = queue.playlistId
-                if (playlistId != null) {
-                    RecordedSource(SOURCE_PLAYLIST, playlistId)
-                } else {
-                    RecordedSource(queue.source ?: SOURCE_OTHER)
+                val filterId = queue.filterId
+                when {
+                    playlistId != null -> RecordedSource(SOURCE_PLAYLIST, playlistId = playlistId)
+                    filterId != null -> RecordedSource(SOURCE_FILTER, filterId = filterId)
+                    else -> RecordedSource(queue.source ?: SOURCE_OTHER)
                 }
             }
             else -> RecordedSource(SOURCE_OTHER)
@@ -145,15 +228,18 @@ object PlaybackSource {
             if (lastUuid.isNullOrEmpty()) return null
             val lastSource = prefs.getString(PREF_LAST_QUEUE_SOURCE, SOURCE_OTHER)
             val lastPlaylistId = prefs.getString(PREF_LAST_PLAYLIST_ID, null)
+            val lastFilterId = prefs.getString(PREF_LAST_FILTER_ID, null)
 
             val decision = resolveRestoreDecision(
                 isSourceMode = true,
                 lastUuid = lastUuid,
                 lastSource = lastSource,
                 lastPlaylistId = lastPlaylistId,
+                lastFilterId = lastFilterId,
                 findFavorite = { app.favouriteManager.getById(it) },
                 findHistory = { app.historyManager.getById(it) },
-                findCustom = { app.customStationManager.getById(it) }
+                findCustom = { app.customStationManager.getById(it) },
+                findFilterStations = { getCachedFilterStations(it).orEmpty() }
             ) ?: return null
 
             when (decision) {
@@ -167,6 +253,19 @@ object PlaybackSource {
                         decision.playlistId
                     )
                     withQueue(decision.station, queue)
+                }
+                is RestoreDecision.Filter -> {
+                    val isolatedStations = decision.stations.map { s ->
+                        s.copy().apply { playableUrl = s.playableUrl }
+                    }
+                    val queue = InMemoryStationQueue(
+                        app,
+                        isolatedStations,
+                        source = SOURCE_FILTER,
+                        filterId = decision.filterId
+                    )
+                    isolatedStations.find { it.StationUuid == decision.station.StationUuid }
+                        ?: withQueue(decision.station, queue)
                 }
                 is RestoreDecision.ManagedList -> {
                     val manager = when (decision.source) {
@@ -190,7 +289,9 @@ object PlaybackSource {
         lastPlaylistId: String?,
         findFavorite: (String) -> DataRadioStation?,
         findHistory: (String) -> DataRadioStation?,
-        findCustom: (String) -> DataRadioStation?
+        findCustom: (String) -> DataRadioStation?,
+        lastFilterId: String? = null,
+        findFilterStations: (String) -> List<DataRadioStation> = { emptyList() }
     ): RestoreDecision? {
         if (!isSourceMode || lastUuid.isNullOrEmpty()) return null
 
@@ -198,6 +299,14 @@ object PlaybackSource {
             val favourite = findFavorite(lastUuid)
             if (favourite != null) {
                 return RestoreDecision.Playlist(favourite, lastPlaylistId)
+            }
+        }
+
+        if (lastSource == SOURCE_FILTER && !lastFilterId.isNullOrEmpty()) {
+            val filterStations = findFilterStations(lastFilterId)
+            val match = filterStations.find { it.StationUuid == lastUuid }
+            if (match != null) {
+                return RestoreDecision.Filter(match, lastFilterId, filterStations)
             }
         }
 
@@ -209,7 +318,7 @@ object PlaybackSource {
         }
 
         // Favorites / custom stations only when recorded explicitly; everything else
-        // (history, search results, ...) is restored from the history first.
+        // (history, search results, deleted filter, ...) is restored from history first.
         val candidates = listOfNotNull(
             preferred,
             SkipSource.HISTORY,
@@ -228,6 +337,82 @@ object PlaybackSource {
             }
         }
         return null
+    }
+
+    /**
+     * Loads the stations for a persisted filter tab ID (or [FILTER_ID_LOCAL] for local stations),
+     * matching the exact query and sorting used in the Filter / Local UI screens.
+     */
+    suspend fun loadFilterStations(app: AMARadioApp, filterId: String): List<DataRadioStation> {
+        return try {
+            val stationDao = AMARadioDatabase.getDatabase(app).stationDao()
+            if (filterId == FILTER_ID_LOCAL) {
+                val countryCode = Utils.getCountryCode(app).uppercase(Locale.ROOT)
+                if (countryCode.isBlank()) return emptyList()
+                var results = stationDao.getStationsByCountryCode(countryCode)
+                if (results.isEmpty() && countryCode != "US") {
+                    results = stationDao.getStationsByCountryCode("US")
+                }
+                return results.map { it.toDataStation() }
+            }
+
+            val userDb = AMARadioUserDatabase.getDatabase(app)
+            val tab = userDb.filterTabDao().getAllTabs().find { it.id == filterId }
+                ?: return emptyList()
+            val words = tab.name.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+            val normalizedSortBy = normalizeFilterSortBy(tab.sortBy)
+            val results = stationDao.getStationsFiltered(
+                w1 = words.getOrNull(0),
+                w2 = words.getOrNull(1),
+                w3 = words.getOrNull(2),
+                countryCode = tab.countryCode.ifEmpty { null },
+                language = tab.languageCode.ifEmpty { null },
+                tag1 = tab.tag.ifEmpty { null },
+                tag2 = tab.tag2.ifEmpty { null },
+                tag3 = tab.tag3.ifEmpty { null },
+                tagOperator = tab.tagOperator,
+                codec = tab.codec.ifEmpty { null },
+                bitrate = tab.bitrate,
+                bitrateOperator = tab.bitrateOperator,
+                orderBy = normalizedSortBy,
+                reverse = if (tab.reverse) 1 else 0
+            )
+            sortFilterStations(results.map { it.toDataStation() }, normalizedSortBy, tab.reverse)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to load stations for filter $filterId", t)
+            emptyList()
+        }
+    }
+
+    internal fun normalizeFilterSortBy(sortBy: String): String = when (sortBy) {
+        "lastchange", "lastchangetime" -> "LastChangeTime"
+        "name" -> "Name"
+        "votes" -> "Votes"
+        else -> sortBy
+    }
+
+    internal fun sortFilterStations(
+        stations: List<DataRadioStation>,
+        sortBy: String,
+        reverse: Boolean
+    ): List<DataRadioStation> {
+        val normalizedSortBy = normalizeFilterSortBy(sortBy)
+        val baseComparator = when (normalizedSortBy) {
+            "Name" -> compareBy<DataRadioStation> { it.Name.trim().lowercase(Locale.ROOT) }
+            "Votes" -> compareBy<DataRadioStation> { it.Votes }
+            "clickcount" -> compareBy<DataRadioStation> { it.ClickCount }
+            "LastChangeTime" -> compareBy<DataRadioStation> { it.LastChangeTime }
+            else -> compareBy<DataRadioStation> { it.ClickCount }
+        }
+        val userComparator = if (reverse) baseComparator.reversed() else baseComparator
+        val finalComparator = if (normalizedSortBy == "Name") {
+            userComparator.thenByDescending { it.ClickCount }
+        } else {
+            userComparator.thenBy { it.Name.trim().lowercase(Locale.ROOT) }
+        }
+        return stations.sortedWith(finalComparator)
     }
 
     /**

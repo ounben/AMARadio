@@ -306,48 +306,11 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         }
     }
 
-    private suspend fun fetchStationsForFilter(filterId: String): List<DataRadioStation> {
-        return try {
-            val tab = userDb.filterTabDao().getAllTabs().find { it.id == filterId } ?: return emptyList()
-            val words = tab.name.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
-            val results = stationDao.getStationsFiltered(
-                w1 = words.getOrNull(0),
-                w2 = words.getOrNull(1),
-                w3 = words.getOrNull(2),
-                countryCode = tab.countryCode.ifEmpty { null },
-                language = tab.languageCode.ifEmpty { null },
-                tag1 = tab.tag.ifEmpty { null },
-                tag2 = tab.tag2.ifEmpty { null },
-                tag3 = tab.tag3.ifEmpty { null },
-                tagOperator = tab.tagOperator,
-                codec = tab.codec.ifEmpty { null },
-                bitrate = tab.bitrate,
-                bitrateOperator = tab.bitrateOperator,
-                orderBy = tab.sortBy,
-                reverse = if (tab.reverse) 1 else 0
-            )
-            results.map { it.toDataStation() }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (t: Throwable) {
-            Log.e(TAG, "Failed to fetch stations for filter $filterId", t)
-            emptyList()
-        }
-    }
+    private suspend fun fetchStationsForFilter(filterId: String): List<DataRadioStation> =
+        PlaybackSource.loadFilterStations(app, filterId)
 
-    private suspend fun fetchLocalStations(): List<DataRadioStation> {
-        return try {
-            val countryCode = com.ounben.amaradio.Utils.getCountryCode(app).uppercase(Locale.ROOT)
-            if (countryCode.isBlank()) return emptyList()
-            val results = stationDao.getStationsByCountryCode(countryCode)
-            results.map { it.toDataStation() }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (t: Throwable) {
-            Log.e(TAG, "Failed to fetch local stations", t)
-            emptyList()
-        }
-    }
+    private suspend fun fetchLocalStations(): List<DataRadioStation> =
+        PlaybackSource.loadFilterStations(app, PlaybackSource.FILTER_ID_LOCAL)
 
     private suspend fun fetchStationsForQuery(query: String): List<DataRadioStation> {
         return try {
