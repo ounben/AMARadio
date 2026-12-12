@@ -214,7 +214,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         override fun getLastWarningMessageId(): Int = this@PlayerService.lastWarningFromPlayer
     }
 
-    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? = mediaSession
+    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? = ensureMediaSession()
 
     /**
      * Override onUpdateNotification to prevent Media3 from showing its own default notification.
@@ -320,13 +320,55 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         }
     }
 
-    override fun onBind(intent: Intent?): IBinder {
+    private fun isMediaServiceBindAction(action: String?): Boolean =
+        action == SERVICE_INTERFACE ||
+            action == androidx.media3.session.MediaSessionService.SERVICE_INTERFACE ||
+            action == "android.media.browse.MediaBrowserService"
+
+    private fun ensureMediaSession(): MediaLibrarySession? {
+        mediaSession?.let { return it }
+        val initialPlayer = currentForwardingPlayer ?: radioPlayer?.player
+        if (initialPlayer == null) {
+            Log.e(tag, "Skipping MediaLibrarySession creation: initial player is null")
+            return null
+        }
+        if (!::amaradioBrowser.isInitialized) {
+            amaradioBrowser = AMARadioBrowser(applicationContext as AMARadioApp)
+        }
+        val startActivityIntent = Intent(this, ActivityMain::class.java)
+        val sessionActivityPendingIntent = PendingIntent.getActivity(
+            this,
+            0,
+            startActivityIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or pendingIntentFlag
+        )
+        val sessionId = "AMARadioSession_${System.currentTimeMillis()}"
+        return try {
+            MediaLibrarySession.Builder(this, initialPlayer, MediaSessionCallback(this, amaradioBrowser))
+                .setId(sessionId)
+                .setSessionActivity(sessionActivityPendingIntent)
+                .setBitmapLoader(CoilBitmapLoader(this))
+                .setSessionExtras(Bundle().apply { putString("android.media.metadata.ATTRIBUTION_TAG", "player_service") })
+                .build()
+                .also { mediaSession = it }
+        } catch (t: Throwable) {
+            Log.e(tag, "Failed to build MediaLibrarySession", t)
+            null
+        }
+    }
+
+    override fun onBind(intent: Intent?): IBinder? {
         if (Utils.isDebug) {
             Log.d(tag, "onBind: intent action=${intent?.action}")
         }
+        ensureMediaSession()
         val superBinder = super.onBind(intent)
         if (superBinder != null) {
             return superBinder
+        }
+        if (isMediaServiceBindAction(intent?.action)) {
+            Log.w(tag, "onBind: Media3 returned null binder for media action=${intent?.action}; refusing AIDL fallback")
+            return null
         }
         return itsBinder
     }
@@ -366,27 +408,8 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
         amaradioBrowser = AMARadioBrowser(applicationContext as AMARadioApp)
 
-        // 2. Setup Session Activity
-        val startActivityIntent = Intent(this, ActivityMain::class.java)
-        val sessionActivityPendingIntent = PendingIntent.getActivity(this, 0, startActivityIntent, PendingIntent.FLAG_UPDATE_CURRENT or pendingIntentFlag)
-
-        // 3. Create MediaSession with a unique ID to avoid IllegalStateException on rapid restarts
-        val sessionId = "AMARadioSession_${System.currentTimeMillis()}"
-        val initialPlayer = currentForwardingPlayer ?: radioPlayer?.player
-        if (initialPlayer != null) {
-            try {
-                mediaSession = MediaLibrarySession.Builder(this, initialPlayer, MediaSessionCallback(this, amaradioBrowser))
-                    .setId(sessionId)
-                    .setSessionActivity(sessionActivityPendingIntent)
-                    .setBitmapLoader(CoilBitmapLoader(this))
-                    .setSessionExtras(Bundle().apply { putString("android.media.metadata.ATTRIBUTION_TAG", "player_service") })
-                    .build()
-            } catch (t: Throwable) {
-                Log.e(tag, "Failed to build MediaLibrarySession", t)
-            }
-        } else {
-            Log.e(tag, "Skipping MediaLibrarySession creation: initial player is null")
-        }
+        // 2 & 3. Create MediaSession with a unique ID to avoid IllegalStateException on rapid restarts
+        ensureMediaSession()
 
         // 4. Load initial station to ensure non-empty state (wait for migration & user DB load before SQL fallback)
         val app = application as AMARadioApp
@@ -565,6 +588,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             val manager = getSystemService(NOTIFICATION_SERVICE) as? NotificationManager
             manager?.cancel(NOTIFY_ID)
             notificationIsActive = false
+            PlayerServiceUtil.shutdownService()
             stopSelf()
         } catch (t: Throwable) {
             Log.e(tag, "Error in onTaskRemoved", t)
@@ -623,6 +647,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        ensureMediaSession()
         super.onStartCommand(intent, flags, startId)
         PlayerServiceUtil.bindService(applicationContext)
         if (Utils.isDebug) {
