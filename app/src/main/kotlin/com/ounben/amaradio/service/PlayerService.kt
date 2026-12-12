@@ -658,7 +658,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             val app = application as? AMARadioApp
             if (app != null && !PlaybackSource.needsDeferredRestore(app)) {
                 itsCurrentStation = PlaybackSource.getLastPlayedStation(app)
-                    ?: app.historyManager.first ?: app.favouriteManager.first
+                    ?: app.historyManager.first
+                    ?: app.favouriteManager.first
+                    ?: app.customStationManager.first
             }
         }
 
@@ -1307,6 +1309,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                                 ?: PlaybackSource.awaitAndGetLastPlayedStation(app)
                                 ?: app.historyManager.first
                                 ?: app.favouriteManager.first
+                                ?: app.customStationManager.first
                                 ?: return@launch
                             withContext(Dispatchers.Main) {
                                 if (itsCurrentStation == null) {
@@ -1362,6 +1365,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                                 ?: PlaybackSource.awaitAndGetLastPlayedStation(app)
                                 ?: app.historyManager.first
                                 ?: app.favouriteManager.first
+                                ?: app.customStationManager.first
                                 ?: return@launch
                             withContext(Dispatchers.Main) {
                                 if (itsCurrentStation == null) {
@@ -1424,6 +1428,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                             ?: PlaybackSource.awaitAndGetLastPlayedStation(app)
                             ?: app.historyManager.first
                             ?: app.favouriteManager.first
+                            ?: app.customStationManager.first
                             ?: return@launch
                         withContext(Dispatchers.Main) {
                             if (playbackGeneration.get() != generation || pauseReason != PauseReason.NONE) {
@@ -1448,6 +1453,8 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             }
             val station = current ?: app?.let { PlaybackSource.getLastPlayedStation(it) }
                 ?: app?.historyManager?.first
+                ?: app?.favouriteManager?.first
+                ?: app?.customStationManager?.first
             if ((radioPlayer?.isPlaying() == false) && (station != null)) {
                 if (bypass) {
                     startMeteredConnectionListener()

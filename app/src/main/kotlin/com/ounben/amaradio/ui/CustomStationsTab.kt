@@ -31,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.R
 import com.ounben.amaradio.Utils
 import com.ounben.amaradio.players.PlayStationTask
@@ -46,6 +47,7 @@ fun CustomStationsTab(
     onFavoriteClick: (DataRadioStation) -> Unit,
     isFavorite: (String) -> Boolean
 ) {
+    val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var showAddDialog by remember { mutableStateOf(false) }
     var stationToEdit by remember { mutableStateOf<DataRadioStation?>(null) }
@@ -64,7 +66,13 @@ fun CustomStationsTab(
             ReorderableStationList(
                 stations = uiState.filteredStations,
                 isGrid = uiState.isGrid,
-                onStationClick = onStationClick,
+                onStationClick = { station ->
+                    val stationToPlay = station.copy().apply {
+                        playableUrl = station.playableUrl
+                        queue = (context.applicationContext as? AMARadioApp)?.customStationManager
+                    }
+                    onStationClick(stationToPlay)
+                },
                 onFavoriteClick = onFavoriteClick,
                 isFavorite = isFavorite,
                 onReorder = { viewModel.updateAllOrder(it) },

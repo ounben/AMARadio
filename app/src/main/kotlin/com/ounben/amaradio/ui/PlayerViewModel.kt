@@ -136,11 +136,14 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
             var state = PlayerServiceUtil.getPlayerState()
             var station = PlayerServiceUtil.getCurrentStation()
 
-            // Initial fallback chain: PlaybackSource (when enabled & loaded) -> History -> Favorites
+            // Initial fallback chain: PlaybackSource (when enabled & loaded) -> History -> Favorites -> Custom
             if (station == null) {
                 val app = getApplication<AMARadioApp>()
                 if (!PlaybackSource.needsDeferredRestore(app)) {
-                    station = PlaybackSource.getLastPlayedStation(app) ?: app.historyManager.first ?: app.favouriteManager.first
+                    station = PlaybackSource.getLastPlayedStation(app)
+                        ?: app.historyManager.first
+                        ?: app.favouriteManager.first
+                        ?: app.customStationManager.first
                 }
                 state = PlayState.Idle
             }
@@ -249,6 +252,7 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
                             val station = PlaybackSource.awaitAndGetLastPlayedStation(app)
                                 ?: app.historyManager.first
                                 ?: app.favouriteManager.first
+                                ?: app.customStationManager.first
                             if (station != null && !PlayerServiceUtil.isPlaying()) {
                                 play(station)
                             }
@@ -261,6 +265,8 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
                 } else {
                     val station = PlaybackSource.getLastPlayedStation(app)
                         ?: app.historyManager.first
+                        ?: app.favouriteManager.first
+                        ?: app.customStationManager.first
                     if (station != null) {
                         play(station)
                     }
