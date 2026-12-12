@@ -276,12 +276,18 @@ class AMARadioFullWidget : GlanceAppWidget() {
                 }
             } else {
                 val activeListForQueue = if (activeTab == "favorites") effectiveSelectedId else ""
+                val activeListId = if (activeTab == "favorites") {
+                    com.ounben.amaradio.service.AMARadioBrowser.MEDIA_ID_MUSICS_FAVORITE
+                } else {
+                    com.ounben.amaradio.service.AMARadioBrowser.MEDIA_ID_MUSICS_HISTORY
+                }
                 LazyColumn(modifier = GlanceModifier.fillMaxSize()) {
                     items(items = stations, itemId = { it.StationUuid.hashCode().toLong() }) { station ->
                         StationRow(
                             context = context,
                             station = station,
                             playlistId = activeListForQueue,
+                            listId = activeListId,
                             isActive = station.StationUuid == playingUuid && isPlaying,
                             textColor = textColor,
                             secondaryColor = secondaryColor,
@@ -546,6 +552,7 @@ class AMARadioFullWidget : GlanceAppWidget() {
         context: Context,
         station: DataRadioStation,
         playlistId: String,
+        listId: String,
         isActive: Boolean,
         textColor: ColorProvider,
         secondaryColor: ColorProvider,
@@ -561,6 +568,8 @@ class AMARadioFullWidget : GlanceAppWidget() {
                         putExtra(AMARadioWidgetActionReceiver.EXTRA_STATION_UUID, station.StationUuid)
                         if (playlistId.isNotEmpty()) {
                             putExtra(AMARadioWidgetActionReceiver.EXTRA_PLAYLIST_ID, playlistId)
+                        } else if (listId.isNotEmpty()) {
+                            putExtra(AMARadioWidgetActionReceiver.EXTRA_LIST_ID, listId)
                         }
                     })
                 ),

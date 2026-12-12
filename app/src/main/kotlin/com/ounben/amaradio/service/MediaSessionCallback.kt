@@ -206,32 +206,31 @@ class MediaSessionCallback(
             if (currentItem != null) {
                 Futures.immediateFuture(MediaSession.MediaItemsWithStartPosition(listOf(currentItem), 0, 0))
             } else {
-                // Fallback: If no item is set, query most recent station from history or favorites
+                // Fallback: If no item is set, query most recent station from saved source or history/favorites
                 val app = context.applicationContext as? com.ounben.amaradio.AMARadioApp
                 val service = context as? PlayerService
+
+                if (service?.itsCurrentStation == null && app != null && PlaybackSource.needsDeferredRestore(app)) {
+                    return scope.future {
+                        val station = service?.itsCurrentStation
+                            ?: PlaybackSource.awaitAndGetLastPlayedStation(app)
+                            ?: app.historyManager.first
+                            ?: app.favouriteManager.first
+                            ?: app.customStationManager.first
+                        buildResumptionResult(service, station)
+                            ?: throw UnsupportedOperationException("No media item to resume")
+                    }
+                }
+
                 val station = service?.itsCurrentStation
                     ?: app?.let { PlaybackSource.getLastPlayedStation(it) }
                     ?: app?.historyManager?.first
                     ?: app?.favouriteManager?.first
                     ?: app?.customStationManager?.first
 
-                val streamUrl = if (station != null) {
-                    (if (!station.playableUrl.isNullOrEmpty()) station.playableUrl else station.StreamUrl) ?: ""
-                } else {
-                    ""
-                }
-
-                if (station != null && streamUrl.isNotEmpty()) {
-                    if (service?.itsCurrentStation == null) {
-                        service?.setStation(station)
-                    }
-                    val fullMetadata = com.ounben.amaradio.players.exoplayer.Media3Utils.buildMetadata(station)
-                    val item = com.ounben.amaradio.players.exoplayer.Media3Utils.buildLiveMediaItem(
-                        streamUrl.toUri(),
-                        fullMetadata,
-                        station.StationUuid
-                    )
-                    Futures.immediateFuture(MediaSession.MediaItemsWithStartPosition(listOf(item), 0, 0))
+                val result = buildResumptionResult(service, station)
+                if (result != null) {
+                    Futures.immediateFuture(result)
                 } else {
                     Futures.immediateFailedFuture(UnsupportedOperationException("No media item to resume"))
                 }
@@ -240,6 +239,28 @@ class MediaSessionCallback(
             Log.e(TAG, "onPlaybackResumption failed", t)
             Futures.immediateFailedFuture(UnsupportedOperationException("Failed to resume playback", t))
         }
+    }
+
+    private fun buildResumptionResult(
+        service: PlayerService?,
+        station: com.ounben.amaradio.station.DataRadioStation?
+    ): MediaSession.MediaItemsWithStartPosition? {
+        val streamUrl = if (station != null) {
+            (if (!station.playableUrl.isNullOrEmpty()) station.playableUrl else station.StreamUrl) ?: ""
+        } else {
+            ""
+        }
+        if (station == null || streamUrl.isEmpty()) return null
+        if (service?.itsCurrentStation == null) {
+            service?.setStation(station)
+        }
+        val fullMetadata = com.ounben.amaradio.players.exoplayer.Media3Utils.buildMetadata(station)
+        val item = com.ounben.amaradio.players.exoplayer.Media3Utils.buildLiveMediaItem(
+            streamUrl.toUri(),
+            fullMetadata,
+            station.StationUuid
+        )
+        return MediaSession.MediaItemsWithStartPosition(listOf(item), 0, 0)
     }
 
     companion object {

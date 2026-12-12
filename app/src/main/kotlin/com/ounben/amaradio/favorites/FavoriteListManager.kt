@@ -1,11 +1,14 @@
 package com.ounben.amaradio.favorites
 
 import android.content.Context
+import android.util.Log
 import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import com.ounben.amaradio.database.user.FavoriteListEntity
 import com.ounben.amaradio.database.user.FavoriteListItemEntity
 import com.ounben.amaradio.station.DataRadioStation
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -113,18 +116,56 @@ class FavoriteListManager(private val context: Context) {
     private val _allItemsFlow = MutableStateFlow<List<FavoriteListItemEntity>>(emptyList())
     val allItemsFlow: StateFlow<List<FavoriteListItemEntity>> = _allItemsFlow.asStateFlow()
 
+    private val listsLoaded = CompletableDeferred<Unit>()
+    private val itemsLoaded = CompletableDeferred<Unit>()
+
+    val isLoaded: Boolean get() = listsLoaded.isCompleted && itemsLoaded.isCompleted
+
+    suspend fun awaitLoaded() {
+        listsLoaded.await()
+        itemsLoaded.await()
+    }
+
     init {
         scope.launch {
-            (context.applicationContext as? AMARadioApp)?.userDbMigrationJob?.join()
-            launch {
-                dao.getAllListsFlow().collect { lists ->
-                    _listsFlow.value = lists
+            try {
+                (context.applicationContext as? AMARadioApp)?.userDbMigrationJob?.join()
+                launch {
+                    try {
+                        dao.getAllListsFlow().collect { lists ->
+                            _listsFlow.value = lists
+                            listsLoaded.complete(Unit)
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("FavoriteListManager", "Failed loading favorite lists", t)
+                    } finally {
+                        listsLoaded.complete(Unit)
+                    }
                 }
-            }
-            launch {
-                dao.getAllItemsFlow().collect { items ->
-                    _allItemsFlow.value = items
+                launch {
+                    try {
+                        dao.getAllItemsFlow().collect { items ->
+                            _allItemsFlow.value = items
+                            itemsLoaded.complete(Unit)
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("FavoriteListManager", "Failed loading favorite list items", t)
+                    } finally {
+                        itemsLoaded.complete(Unit)
+                    }
                 }
+            } catch (e: CancellationException) {
+                listsLoaded.complete(Unit)
+                itemsLoaded.complete(Unit)
+                throw e
+            } catch (t: Throwable) {
+                Log.e("FavoriteListManager", "Failed initializing FavoriteListManager", t)
+                listsLoaded.complete(Unit)
+                itemsLoaded.complete(Unit)
             }
         }
     }

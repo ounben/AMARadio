@@ -112,7 +112,8 @@ fun HistoryScreen(
                                 isFavorite = isFavorite,
                                 onDeleteClick = { station ->
                                     stationToDelete = station
-                                }
+                                },
+                                queueSource = com.ounben.amaradio.service.PlaybackSource.SOURCE_HISTORY
                             )
                         }
                         1 -> {

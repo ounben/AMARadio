@@ -355,10 +355,14 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         // 1. Initialize RadioPlayer & Pre-initialize station from History for Cold Starts (Android Auto MediaResume)
         radioPlayer = RadioPlayer(this).apply { setPlayerListener(this@PlayerService) }
         val resumeApp = applicationContext as? AMARadioApp
-        // In source mode (setting) restored with the list it was last played from
-        itsCurrentStation = resumeApp?.let { PlaybackSource.getLastPlayedStation(it) }
-            ?: resumeApp?.historyManager?.first ?: resumeApp?.favouriteManager?.first ?: resumeApp?.customStationManager?.first
-        val preInitStation = itsCurrentStation
+        val deferredRestore = resumeApp != null && PlaybackSource.needsDeferredRestore(resumeApp)
+        // In source mode (setting) restored with the list it was last played from once loaded
+        itsCurrentStation = if (deferredRestore) {
+            null
+        } else {
+            resumeApp?.let { PlaybackSource.getLastPlayedStation(it) }
+                ?: resumeApp?.historyManager?.first ?: resumeApp?.favouriteManager?.first ?: resumeApp?.customStationManager?.first
+        }
 
         amaradioBrowser = AMARadioBrowser(applicationContext as AMARadioApp)
 
@@ -387,7 +391,6 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         // 4. Load initial station to ensure non-empty state (wait for migration & user DB load before SQL fallback)
         val app = application as AMARadioApp
         // Source mode with lists still loading: restore below once they are loaded
-        val deferredRestore = PlaybackSource.needsDeferredRestore(app)
         val initialStation = if (deferredRestore) null else PlaybackSource.getLastPlayedStation(app)
             ?: app.historyManager.first
             ?: app.favouriteManager.first
@@ -401,6 +404,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     app.historyManager.awaitLoaded()
                     app.favouriteManager.awaitLoaded()
                     app.customStationManager.awaitLoaded()
+                    app.favoriteListManager.awaitLoaded()
 
                     val restoredStation = PlaybackSource.getLastPlayedStation(app)
                         ?: app.historyManager.first
@@ -415,10 +419,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
                     stationToSet?.let { station ->
                         withContext(Dispatchers.Main) {
-                            // Deferred restore may replace the provisional pre-init station,
-                            // but not one the user started in the meantime
-                            if (itsCurrentStation == null ||
-                                (deferredRestore && itsCurrentStation === preInitStation)) {
+                            if (itsCurrentStation == null) {
                                 setStation(station)
                             }
                         }
@@ -629,8 +630,10 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         }
         if (itsCurrentStation == null) {
             val app = application as? AMARadioApp
-            itsCurrentStation = app?.let { PlaybackSource.getLastPlayedStation(it) }
-                ?: app?.historyManager?.first ?: app?.favouriteManager?.first
+            if (app != null && !PlaybackSource.needsDeferredRestore(app)) {
+                itsCurrentStation = PlaybackSource.getLastPlayedStation(app)
+                    ?: app.historyManager.first ?: app.favouriteManager.first
+            }
         }
 
         // CRITICAL FAST-PATH: Always call ensureForegroundStarted() immediately to satisfy Android 12-16 5s FGS contract
@@ -936,6 +939,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             val fullStation = ensureFullStation(station)
             if (playbackGeneration.get() != generation) return@launch
             this@PlayerService.itsCurrentStation = fullStation
+            PlaybackSource.record(this@PlayerService, fullStation)
             startPlaybackForGeneration(generation)
         }
     }
@@ -1259,21 +1263,35 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             if (Utils.isDebug) {
                 Log.d(tag, "next() called")
             }
-            val station = itsCurrentStation ?: return
             if (isDuplicateSkip(next = true)) return
-
-            // Station's list; without one (e.g. from search) depends on the setting
             val app = application as? AMARadioApp ?: return
-            val queue = PlaybackSource.queueForSkip(app, station)
-
-            val nextStation = queue.getNextById(station.StationUuid) ?: run {
-                if (Utils.isDebug) {
-                    Log.w(tag, "next() - no station found in queue")
+            val station = itsCurrentStation
+            if (station == null) {
+                if (PlaybackSource.needsDeferredRestore(app)) {
+                    serviceScope.launch {
+                        try {
+                            val restored = itsCurrentStation
+                                ?: PlaybackSource.awaitAndGetLastPlayedStation(app)
+                                ?: app.historyManager.first
+                                ?: app.favouriteManager.first
+                                ?: return@launch
+                            withContext(Dispatchers.Main) {
+                                if (itsCurrentStation == null) {
+                                    itsCurrentStation = restored
+                                }
+                                performSkip(app, itsCurrentStation ?: restored, next = true)
+                            }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (t: Throwable) {
+                            Log.e(tag, "Deferred next() failed", t)
+                        }
+                    }
                 }
                 return
             }
 
-            if (radioPlayer?.isPlaying() == true) playWithoutWarnings(nextStation) else playAndWarnIfMetered(nextStation)
+            performSkip(app, station, next = true)
         } catch (t: Throwable) {
             Log.e(tag, "next() failed", t)
         }
@@ -1300,24 +1318,55 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             if (Utils.isDebug) {
                 Log.d(tag, "previous() called")
             }
-            val station = itsCurrentStation ?: return
             if (isDuplicateSkip(next = false)) return
-
-            // Station's list; without one (e.g. from search) depends on the setting
             val app = application as? AMARadioApp ?: return
-            val queue = PlaybackSource.queueForSkip(app, station)
-
-            val prevStation = queue.getPreviousById(station.StationUuid) ?: run {
-                if (Utils.isDebug) {
-                    Log.w(tag, "previous() - no station found in queue")
+            val station = itsCurrentStation
+            if (station == null) {
+                if (PlaybackSource.needsDeferredRestore(app)) {
+                    serviceScope.launch {
+                        try {
+                            val restored = itsCurrentStation
+                                ?: PlaybackSource.awaitAndGetLastPlayedStation(app)
+                                ?: app.historyManager.first
+                                ?: app.favouriteManager.first
+                                ?: return@launch
+                            withContext(Dispatchers.Main) {
+                                if (itsCurrentStation == null) {
+                                    itsCurrentStation = restored
+                                }
+                                performSkip(app, itsCurrentStation ?: restored, next = false)
+                            }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (t: Throwable) {
+                            Log.e(tag, "Deferred previous() failed", t)
+                        }
+                    }
                 }
                 return
             }
 
-            if (radioPlayer?.isPlaying() == true) playWithoutWarnings(prevStation) else playAndWarnIfMetered(prevStation)
+            performSkip(app, station, next = false)
         } catch (t: Throwable) {
             Log.e(tag, "previous() failed", t)
         }
+    }
+
+    private fun performSkip(app: AMARadioApp, station: DataRadioStation, next: Boolean) {
+        // Station's list; without one (e.g. from search) depends on the setting
+        val queue = PlaybackSource.queueForSkip(app, station)
+        val targetStation = if (next) {
+            queue.getNextById(station.StationUuid)
+        } else {
+            queue.getPreviousById(station.StationUuid)
+        } ?: run {
+            if (Utils.isDebug) {
+                Log.w(tag, "${if (next) "next" else "previous"}() - no station found in queue")
+            }
+            return
+        }
+
+        if (radioPlayer?.isPlaying() == true) playWithoutWarnings(targetStation) else playAndWarnIfMetered(targetStation)
     }
 
     fun resume() {
@@ -1333,7 +1382,38 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             pauseReason = PauseReason.NONE
             lastMeteredConnectionWarningTime = 0
             val app = application as? AMARadioApp
-            val station = itsCurrentStation ?: app?.let { PlaybackSource.getLastPlayedStation(it) }
+            val current = itsCurrentStation
+            if (current == null && app != null && PlaybackSource.needsDeferredRestore(app)) {
+                val generation = playbackGeneration.get()
+                serviceScope.launch {
+                    try {
+                        val restored = itsCurrentStation
+                            ?: PlaybackSource.awaitAndGetLastPlayedStation(app)
+                            ?: app.historyManager.first
+                            ?: app.favouriteManager.first
+                            ?: return@launch
+                        withContext(Dispatchers.Main) {
+                            if (playbackGeneration.get() != generation || pauseReason != PauseReason.NONE) {
+                                return@withContext
+                            }
+                            if (radioPlayer?.isPlaying() == false) {
+                                if (bypass) {
+                                    startMeteredConnectionListener()
+                                    playWithoutWarnings(restored)
+                                } else {
+                                    playAndWarnIfMetered(restored)
+                                }
+                            }
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e(tag, "Deferred resume() failed", t)
+                    }
+                }
+                return
+            }
+            val station = current ?: app?.let { PlaybackSource.getLastPlayedStation(it) }
                 ?: app?.historyManager?.first
             if ((radioPlayer?.isPlaying() == false) && (station != null)) {
                 if (bypass) {

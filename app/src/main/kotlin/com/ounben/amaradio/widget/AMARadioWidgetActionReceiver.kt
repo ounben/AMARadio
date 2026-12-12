@@ -29,6 +29,7 @@ class AMARadioWidgetActionReceiver : BroadcastReceiver() {
 
         const val EXTRA_STATION_UUID = "extra_station_uuid"
         const val EXTRA_PLAYLIST_ID = "extra_playlist_id"
+        const val EXTRA_LIST_ID = "extra_list_id"
         const val EXTRA_TAB = "extra_tab"
 
         private val receiverScope = CoroutineScope(
@@ -51,11 +52,14 @@ class AMARadioWidgetActionReceiver : BroadcastReceiver() {
                         return
                     }
                     val playlistId = intent.getStringExtra(EXTRA_PLAYLIST_ID)
+                    val listId = intent.getStringExtra(EXTRA_LIST_ID)
                     val serviceIntent = Intent(context, PlayerService::class.java).apply {
                         this.action = PlayerService.ACTION_PLAY_STATION
                         putExtra(PlayerService.EXTRA_STATION_ID, uuid)
                         if (!playlistId.isNullOrEmpty()) {
                             putExtra(PlayerService.EXTRA_PLAYLIST_ID, playlistId)
+                        } else if (!listId.isNullOrEmpty()) {
+                            putExtra(PlayerService.EXTRA_LIST_ID, listId)
                         }
                     }
                     startPlayerServiceSafely(context, serviceIntent, "PLAY_STATION")

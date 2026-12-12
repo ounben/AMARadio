@@ -308,6 +308,7 @@ fun StationListTemplate(
     onFavoriteClick: (DataRadioStation) -> Unit,
     isFavorite: (String) -> Boolean,
     onDeleteClick: ((DataRadioStation) -> Unit)? = null,
+    queueSource: String? = null,
     modifier: Modifier = Modifier
 ) {
     PullToRefreshBox(
@@ -345,7 +346,8 @@ fun StationListTemplate(
                 onStationClick = onStationClick,
                 onFavoriteClick = onFavoriteClick,
                 isFavorite = isFavorite,
-                onDeleteClick = onDeleteClick
+                onDeleteClick = onDeleteClick,
+                queueSource = queueSource
             )
         }
     }
@@ -359,6 +361,7 @@ fun StationList(
     onFavoriteClick: (DataRadioStation) -> Unit,
     isFavorite: (String) -> Boolean,
     onDeleteClick: ((DataRadioStation) -> Unit)? = null,
+    queueSource: String? = null,
     modifier: Modifier = Modifier,
     playerViewModel: PlayerViewModel = viewModel()
 ) {
@@ -367,8 +370,8 @@ fun StationList(
     val playingStationUuid = playerUiState.currentStation?.StationUuid
     var stationWithOptions by remember { mutableStateOf<DataRadioStation?>(null) }
 
-    val activeQueue = remember(stations) {
-        com.ounben.amaradio.InMemoryStationQueue(context, stations)
+    val activeQueue = remember(stations, queueSource) {
+        com.ounben.amaradio.InMemoryStationQueue(context, stations, source = queueSource)
     }
 
     val listState = rememberLazyListState()

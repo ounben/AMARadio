@@ -117,6 +117,18 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
                 Log.e(TAG, "History flow collection failed", t)
             }
         }
+        viewModelScope.launch {
+            try {
+                if (PlaybackSource.needsDeferredRestore(app)) {
+                    PlaybackSource.awaitAndGetLastPlayedStation(app)
+                    if (_uiState.value.currentStation == null) updateState()
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.w(TAG, "Deferred PlaybackSource restore in PlayerViewModel failed", t)
+            }
+        }
     }
 
     private fun updateState() {
@@ -124,10 +136,12 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
             var state = PlayerServiceUtil.getPlayerState()
             var station = PlayerServiceUtil.getCurrentStation()
 
-            // Initial fallback chain: History -> Favorites
+            // Initial fallback chain: PlaybackSource (when enabled & loaded) -> History -> Favorites
             if (station == null) {
                 val app = getApplication<AMARadioApp>()
-                station = PlaybackSource.getLastPlayedStation(app) ?: app.historyManager.first ?: app.favouriteManager.first
+                if (!PlaybackSource.needsDeferredRestore(app)) {
+                    station = PlaybackSource.getLastPlayedStation(app) ?: app.historyManager.first ?: app.favouriteManager.first
+                }
                 state = PlayState.Idle
             }
 
@@ -225,11 +239,31 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
             if (PlayerServiceUtil.isPlaying()) {
                 PlayerServiceUtil.pause(PauseReason.USER)
             } else {
-                val station = _uiState.value.currentStation
-                    ?: PlaybackSource.getLastPlayedStation(getApplication())
-                    ?: getApplication<AMARadioApp>().historyManager.first
-                if (station != null) {
-                    play(station)
+                val app = getApplication<AMARadioApp>()
+                val current = _uiState.value.currentStation
+                if (current != null) {
+                    play(current)
+                } else if (PlaybackSource.needsDeferredRestore(app)) {
+                    viewModelScope.launch {
+                        try {
+                            val station = PlaybackSource.awaitAndGetLastPlayedStation(app)
+                                ?: app.historyManager.first
+                                ?: app.favouriteManager.first
+                            if (station != null && !PlayerServiceUtil.isPlaying()) {
+                                play(station)
+                            }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (t: Throwable) {
+                            Log.e(TAG, "Deferred togglePlayPause() failed", t)
+                        }
+                    }
+                } else {
+                    val station = PlaybackSource.getLastPlayedStation(app)
+                        ?: app.historyManager.first
+                    if (station != null) {
+                        play(station)
+                    }
                 }
             }
         } catch (t: Throwable) {

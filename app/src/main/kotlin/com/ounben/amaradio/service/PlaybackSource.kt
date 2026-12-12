@@ -38,44 +38,94 @@ object PlaybackSource {
     const val SOURCE_CUSTOM = "custom"
     const val SOURCE_OTHER = "other"
 
+    internal data class RecordedSource(
+        val source: String,
+        val playlistId: String? = null
+    )
+
+    internal enum class SkipSource {
+        FAVORITES,
+        HISTORY,
+        CUSTOM
+    }
+
+    internal sealed class RestoreDecision {
+        data class Playlist(val station: DataRadioStation, val playlistId: String) : RestoreDecision()
+        data class ManagedList(val station: DataRadioStation, val source: SkipSource) : RestoreDecision()
+    }
+
     fun isSourceMode(context: Context): Boolean =
         PreferenceManager.getDefaultSharedPreferences(context)
             .getString(PREF_KEY_MODE, MODE_HISTORY) == MODE_SOURCE
 
     /**
-     * Source mode, but favorites/history/custom stations aren't loaded yet: restoring now
-     * could pick the history copy of a favorite. Callers restore after awaitLoaded().
+     * Source mode, but favorites/history/custom stations/playlists aren't loaded yet:
+     * restoring now could pick the history copy of a favorite or an empty playlist.
+     * Callers restore after awaitLoaded().
      */
     fun needsDeferredRestore(app: AMARadioApp): Boolean =
-        isSourceMode(app) && !(app.favouriteManager.isLoaded && app.historyManager.isLoaded &&
-            app.customStationManager.isLoaded)
+        isSourceMode(app) && !(app.favouriteManager.isLoaded &&
+            app.historyManager.isLoaded &&
+            app.customStationManager.isLoaded &&
+            app.favoriteListManager.isLoaded)
+
+    /**
+     * Source mode only: waits until user station lists and playlists are loaded, then
+     * returns the last played station bound to its recorded list. Returns null immediately
+     * in classic history mode.
+     */
+    suspend fun awaitAndGetLastPlayedStation(app: AMARadioApp): DataRadioStation? {
+        if (!isSourceMode(app)) return null
+        app.userDbMigrationJob?.join()
+        app.historyManager.awaitLoaded()
+        app.favouriteManager.awaitLoaded()
+        app.customStationManager.awaitLoaded()
+        app.favoriteListManager.awaitLoaded()
+        return getLastPlayedStation(app)
+    }
 
     /** Saves the station that is being played (or selected) and the list it belongs to. */
     fun record(context: Context, station: DataRadioStation?) {
         if (station == null || station.StationUuid.isEmpty()) return
         val app = context.applicationContext as? AMARadioApp ?: return
         try {
-            val queue = station.queue
-            var playlistId: String? = null
-            val source = when {
-                queue == null -> SOURCE_OTHER
-                queue === app.favouriteManager -> SOURCE_FAVORITES
-                queue === app.historyManager -> SOURCE_HISTORY
-                queue === app.customStationManager -> SOURCE_CUSTOM
-                // Displayed lists, favorite playlists, Android Auto folders
-                queue is InMemoryStationQueue -> {
-                    playlistId = queue.playlistId
-                    if (playlistId != null) SOURCE_PLAYLIST else queue.source ?: SOURCE_OTHER
-                }
-                else -> SOURCE_OTHER
-            }
+            val recorded = classifyQueue(
+                queue = station.queue,
+                favouriteManager = app.favouriteManager,
+                historyManager = app.historyManager,
+                customStationManager = app.customStationManager
+            )
             PreferenceManager.getDefaultSharedPreferences(app).edit()
                 .putString(PREF_LAST_STATION_UUID, station.StationUuid)
-                .putString(PREF_LAST_QUEUE_SOURCE, source)
-                .putString(PREF_LAST_PLAYLIST_ID, playlistId)
+                .putString(PREF_LAST_QUEUE_SOURCE, recorded.source)
+                .putString(PREF_LAST_PLAYLIST_ID, recorded.playlistId)
                 .apply()
         } catch (t: Throwable) {
             Log.w(TAG, "record failed for ${station.StationUuid}", t)
+        }
+    }
+
+    internal fun classifyQueue(
+        queue: StationSaveManager?,
+        favouriteManager: StationSaveManager,
+        historyManager: StationSaveManager,
+        customStationManager: StationSaveManager
+    ): RecordedSource {
+        return when {
+            queue == null -> RecordedSource(SOURCE_OTHER)
+            queue === favouriteManager -> RecordedSource(SOURCE_FAVORITES)
+            queue === historyManager -> RecordedSource(SOURCE_HISTORY)
+            queue === customStationManager -> RecordedSource(SOURCE_CUSTOM)
+            // Displayed lists, favorite playlists, Android Auto folders
+            queue is InMemoryStationQueue -> {
+                val playlistId = queue.playlistId
+                if (playlistId != null) {
+                    RecordedSource(SOURCE_PLAYLIST, playlistId)
+                } else {
+                    RecordedSource(queue.source ?: SOURCE_OTHER)
+                }
+            }
+            else -> RecordedSource(SOURCE_OTHER)
         }
     }
 
@@ -94,31 +144,90 @@ object PlaybackSource {
             val lastUuid = prefs.getString(PREF_LAST_STATION_UUID, null)
             if (lastUuid.isNullOrEmpty()) return null
             val lastSource = prefs.getString(PREF_LAST_QUEUE_SOURCE, SOURCE_OTHER)
+            val lastPlaylistId = prefs.getString(PREF_LAST_PLAYLIST_ID, null)
 
-            if (lastSource == SOURCE_PLAYLIST) {
-                val playlistId = prefs.getString(PREF_LAST_PLAYLIST_ID, null)
-                val favourite = app.favouriteManager.getById(lastUuid)
-                if (playlistId != null && favourite != null) {
-                    // May still be empty right after a cold start (playlists load
-                    // asynchronously); queueForSkip() fills it on the first skip.
-                    val queue = InMemoryStationQueue(app, playlistStations(app, playlistId),
-                        SOURCE_FAVORITES, playlistId)
-                    return withQueue(favourite, queue)
+            val decision = resolveRestoreDecision(
+                isSourceMode = true,
+                lastUuid = lastUuid,
+                lastSource = lastSource,
+                lastPlaylistId = lastPlaylistId,
+                findFavorite = { app.favouriteManager.getById(it) },
+                findHistory = { app.historyManager.getById(it) },
+                findCustom = { app.customStationManager.getById(it) }
+            ) ?: return null
+
+            when (decision) {
+                is RestoreDecision.Playlist -> {
+                    // Playlists should already be loaded via needsDeferredRestore/awaitLoaded;
+                    // if empty (e.g. playlist deleted), queueForSkip falls back to favorites.
+                    val queue = InMemoryStationQueue(
+                        app,
+                        playlistStations(app, decision.playlistId),
+                        SOURCE_FAVORITES,
+                        decision.playlistId
+                    )
+                    withQueue(decision.station, queue)
+                }
+                is RestoreDecision.ManagedList -> {
+                    val manager = when (decision.source) {
+                        SkipSource.FAVORITES -> app.favouriteManager
+                        SkipSource.HISTORY -> app.historyManager
+                        SkipSource.CUSTOM -> app.customStationManager
+                    }
+                    withQueue(decision.station, manager)
                 }
             }
-
-            // Favorites / custom stations only when recorded explicitly; everything else
-            // (history, search results, ...) is restored from the history.
-            val candidates = listOfNotNull(managerFor(app, lastSource), app.historyManager,
-                app.favouriteManager, app.customStationManager)
-            for (queue in candidates) {
-                queue.getById(lastUuid)?.let { return withQueue(it, queue) }
-            }
-            null
         } catch (t: Throwable) {
             Log.w(TAG, "getLastPlayedStation failed", t)
             null
         }
+    }
+
+    internal fun resolveRestoreDecision(
+        isSourceMode: Boolean,
+        lastUuid: String?,
+        lastSource: String?,
+        lastPlaylistId: String?,
+        findFavorite: (String) -> DataRadioStation?,
+        findHistory: (String) -> DataRadioStation?,
+        findCustom: (String) -> DataRadioStation?
+    ): RestoreDecision? {
+        if (!isSourceMode || lastUuid.isNullOrEmpty()) return null
+
+        if (lastSource == SOURCE_PLAYLIST && !lastPlaylistId.isNullOrEmpty()) {
+            val favourite = findFavorite(lastUuid)
+            if (favourite != null) {
+                return RestoreDecision.Playlist(favourite, lastPlaylistId)
+            }
+        }
+
+        val preferred = when (lastSource) {
+            SOURCE_FAVORITES -> SkipSource.FAVORITES
+            SOURCE_HISTORY -> SkipSource.HISTORY
+            SOURCE_CUSTOM -> SkipSource.CUSTOM
+            else -> null
+        }
+
+        // Favorites / custom stations only when recorded explicitly; everything else
+        // (history, search results, ...) is restored from the history first.
+        val candidates = listOfNotNull(
+            preferred,
+            SkipSource.HISTORY,
+            SkipSource.FAVORITES,
+            SkipSource.CUSTOM
+        ).distinct()
+
+        for (source in candidates) {
+            val station = when (source) {
+                SkipSource.FAVORITES -> findFavorite(lastUuid)
+                SkipSource.HISTORY -> findHistory(lastUuid)
+                SkipSource.CUSTOM -> findCustom(lastUuid)
+            }
+            if (station != null) {
+                return RestoreDecision.ManagedList(station, source)
+            }
+        }
+        return null
     }
 
     /**
@@ -135,23 +244,42 @@ object PlaybackSource {
         }
         if (queue != null) return queue
 
-        val classic = if (!app.historyManager.isEmpty()) app.historyManager else app.favouriteManager
-        if (!isSourceMode(app)) return classic
-        return listOf<StationSaveManager>(app.favouriteManager, app.historyManager, app.customStationManager)
-            .firstOrNull { it.getById(station.StationUuid) != null } ?: classic
+        return when (
+            resolveFallbackSkipSource(
+                isSourceMode = isSourceMode(app),
+                inFavorites = app.favouriteManager.getById(station.StationUuid) != null,
+                inHistory = app.historyManager.getById(station.StationUuid) != null,
+                inCustom = app.customStationManager.getById(station.StationUuid) != null,
+                historyNotEmpty = !app.historyManager.isEmpty()
+            )
+        ) {
+            SkipSource.FAVORITES -> app.favouriteManager
+            SkipSource.HISTORY -> app.historyManager
+            SkipSource.CUSTOM -> app.customStationManager
+        }
+    }
+
+    internal fun resolveFallbackSkipSource(
+        isSourceMode: Boolean,
+        inFavorites: Boolean,
+        inHistory: Boolean,
+        inCustom: Boolean,
+        historyNotEmpty: Boolean
+    ): SkipSource {
+        val classic = if (historyNotEmpty) SkipSource.HISTORY else SkipSource.FAVORITES
+        if (!isSourceMode) return classic
+        return when {
+            inFavorites -> SkipSource.FAVORITES
+            inHistory -> SkipSource.HISTORY
+            inCustom -> SkipSource.CUSTOM
+            else -> classic
+        }
     }
 
     /** Copies of the playlist's stations in playlist order (empty if not loaded yet). */
     private fun playlistStations(app: AMARadioApp, playlistId: String): List<DataRadioStation> =
         app.favoriteListManager.getOrderedStationsForListSync(playlistId, app.favouriteManager.getList())
             .map { s -> s.copy().apply { playableUrl = s.playableUrl } }
-
-    private fun managerFor(app: AMARadioApp, source: String?): StationSaveManager? = when (source) {
-        SOURCE_FAVORITES -> app.favouriteManager
-        SOURCE_HISTORY -> app.historyManager
-        SOURCE_CUSTOM -> app.customStationManager
-        else -> null
-    }
 
     private fun withQueue(station: DataRadioStation, queue: StationSaveManager): DataRadioStation =
         station.copy().apply {
