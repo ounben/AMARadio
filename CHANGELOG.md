@@ -3,11 +3,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [1.66] - 2026-12-13
+### Added
+- **Previous/Next Order After Restart Setting (#193 by @jmozmoz)**: Added *Startup behaviour → Previous/next after restart* (`PlaybackSource`, `SettingsScreen`, `SettingsViewModel`), keeping *"Playback history (classic)"* as the default while *"List the station was played from"* restores the last station together with its source list (favorites, favorite playlists, custom & local filter lists, playback history, or custom stations) across app restarts, widgets, alarms, media keys, and Android Auto, with localized strings across 89 languages and unit tests (`PlaybackSourceUnitTest`). Originally contributed by @jmozmoz (ported from the RadioDroid fork by @xueshi86).
 
 ### Fixed
-- **Previous/Next Order After Restart**: New setting *Startup behaviour → Previous/next after restart*. "Playback history (classic)" (default) keeps the previous behavior. "List the station was played from" restores the last station together with its list (favorites, favorite playlist, history or custom stations), so previous/next from the notification, media keys or Android Auto keep that order after the app or `PlayerService` was restarted (`PlaybackSource`). Ported from the RadioDroid fork by xueshi86 (Issue #57 there).
-- **Duplicate Skips**: One media key press that starts `PlayerService` could skip two stations; repeated skip requests within 300 ms are now ignored.
+- **Duplicate Media Key Skips (#193 by @jmozmoz)**: Ignored repeated skip requests within 300 ms when media keys start `PlayerService`, ensuring a single key press skips one station.
+- **Android Auto Reconnection After Swiping App Away**: Updated `PlayerService` (`onTaskRemoved`, `ensureMediaSession`, `onBind`) to unbind cleanly on task removal, recreate `MediaLibrarySession` on demand, and never return the internal AIDL binder for `MediaBrowserService`/`MediaLibraryService`/`MediaSessionService` intents.
+- **Queue Restoration, Filter Lists & Isolated Copies (#193)**: Resolved cold-start restore races across `PlayerService`, `MediaSessionCallback`, `PlayerViewModel`, and `FavoriteListManager`; unified filter/local list loading and sorting (`PlaybackSource`, `AMARadioBrowser`, `FilterScreen`, `TabsScreen`); isolated station copies in `StarredScreen`, `CustomStationsTab`, and `MainScreen` shuffle; aligned `customStationManager` fallbacks; and hardened `PlaybackSource` error handling and debug logging.
+- **Auto-Load Filter Lists After Backup Import**: Automatically reloads and populates all configured custom filter tabs (including language-only filters) immediately after `BackupManager.importBackup()` without manual re-confirmation, and invalidates cached filter queues.
 
 ## [1.65] - 2026-12-12
 ### Added

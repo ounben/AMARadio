@@ -1,0 +1,4 @@
+New in 1.66 (since 1.65):
+- Previous/Next After Restart (#193 by @jmozmoz): New Startup setting to keep skipping within the station's original list (favorites, playlists, filter/local lists, history, or custom stations) after restart; classic history mode remains the default.
+- Android Auto Reliability: Fixed Android Auto reconnection after swiping the app out of Recents and prevented duplicate media key skips.
+- Backup Import: Imported custom filter tabs now populate automatically.
