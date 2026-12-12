@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">పునరావృతం సక్రియంగా ఉన్నందున తేదీ నిలిపివేయబడింది</string>
     <string name="action_add_alarm">అలారం జోడించు</string>
     <string name="action_alarm">అలారం</string>
+    <string name="label_duration">వ్యవధి</string>
+    <string name="label_hours">గంటలు</string>
+    <string name="label_minutes">నిమిషాలు</string>
+    <string name="label_play_audio">ఆడియో ప్లే చేయి</string>
+    <string name="label_start_date">ప్రారంభ తేదీ</string>
+    <string name="alarm_fallback_tone_message">స్టేషన్‌ను ప్లే చేయడం సాధ్యపడలేదు. అలారం టోన్ ప్లే అవుతోంది.</string>
 </resources>

@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Takrorlash faol bo‘lgani sababli sana o‘chirilgan</string>
     <string name="action_add_alarm">Signal qo‘shish</string>
     <string name="action_alarm">Signal</string>
+    <string name="label_duration">Davomiyligi</string>
+    <string name="label_hours">Soat</string>
+    <string name="label_minutes">Daqiqa</string>
+    <string name="label_play_audio">Audioni ijro etish</string>
+    <string name="label_start_date">Boshlanish sanasi</string>
+    <string name="alarm_fallback_tone_message">Stansiyani ijro etib bo‘lmadi. Signal ohangi yangramoqda.</string>
 </resources>

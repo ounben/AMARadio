@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Data išjungta, nes aktyvus kartojimas</string>
     <string name="action_add_alarm">Pridėti žadintuvą</string>
     <string name="action_alarm">Žadintuvas</string>
+    <string name="label_duration">Trukmė</string>
+    <string name="label_hours">Valandos</string>
+    <string name="label_minutes">Minutės</string>
+    <string name="label_play_audio">Leisti garsą</string>
+    <string name="label_start_date">Pradžios data</string>
+    <string name="alarm_fallback_tone_message">Nepavyko paleisti stoties. Skamba žadintuvo signalas.</string>
 </resources>

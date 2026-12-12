@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Datums ir atspējots, jo atkārtošana ir aktīva</string>
     <string name="action_add_alarm">Pievienot modinātāju</string>
     <string name="action_alarm">Modinātājs</string>
+    <string name="label_duration">Ilgums</string>
+    <string name="label_hours">Stundas</string>
+    <string name="label_minutes">Minūtes</string>
+    <string name="label_play_audio">Atskaņot audio</string>
+    <string name="label_start_date">Sākuma datums</string>
+    <string name="alarm_fallback_tone_message">Nevarēja atskaņot staciju. Atskan modinātāja signāls.</string>
 </resources>

@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Dátum je zakázaný, pretože je aktívne opakovanie</string>
     <string name="action_add_alarm">Pridať budík</string>
     <string name="action_alarm">Budík</string>
+    <string name="label_duration">Trvanie</string>
+    <string name="label_hours">Hodiny</string>
+    <string name="label_minutes">Minúty</string>
+    <string name="label_play_audio">Prehrať zvuk</string>
+    <string name="label_start_date">Dátum začiatku</string>
+    <string name="alarm_fallback_tone_message">Stanicu sa nepodarilo prehrať. Prehráva sa tón budíka.</string>
 </resources>

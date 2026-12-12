@@ -561,4 +561,10 @@
     <string name="accessibility_date_disabled_repeat">Təkrarlama aktiv olduğu üçün tarix deaktiv edilib</string>
     <string name="action_add_alarm">Siqnal əlavə et</string>
     <string name="action_alarm">Siqnal</string>
+    <string name="label_duration">Müddət</string>
+    <string name="label_hours">Saat</string>
+    <string name="label_minutes">Dəqiqə</string>
+    <string name="label_play_audio">Audionu oxut</string>
+    <string name="label_start_date">Başlama tarixi</string>
+    <string name="alarm_fallback_tone_message">Stansiya oxudula bilmədi. Siqnal səsi səslənir.</string>
 </resources>

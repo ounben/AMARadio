@@ -562,4 +562,10 @@
     <string name="accessibility_date_disabled_repeat">ପୁନରାବୃତ୍ତି ସକ୍ରିୟ ଥିବାରୁ ତାରିଖ ଅକ୍ଷମ ଅଛି</string>
     <string name="action_add_alarm">ଆଲାର୍ମ ଯୋଡ଼ନ୍ତୁ</string>
     <string name="action_alarm">ଆଲାର୍ମ</string>
+    <string name="label_duration">ଅବଧି</string>
+    <string name="label_hours">ଘଣ୍ଟା</string>
+    <string name="label_minutes">ମିନିଟ୍</string>
+    <string name="label_play_audio">ଅଡିଓ ଚଲାନ୍ତୁ</string>
+    <string name="label_start_date">ଆରମ୍ଭ ତାରିଖ</string>
+    <string name="alarm_fallback_tone_message">ଷ୍ଟେସନ୍ ଚଲାଇ ପାରିଲା ନାହିଁ। ଆଲାର୍ମ ସ୍ୱର ବାଜୁଛି।</string>
 </resources>

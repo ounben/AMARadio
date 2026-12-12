@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Дата отключена, так как включён повтор</string>
     <string name="action_add_alarm">Добавить будильник</string>
     <string name="action_alarm">Будильник</string>
+    <string name="label_duration">Длительность</string>
+    <string name="label_hours">Часы</string>
+    <string name="label_minutes">Минуты</string>
+    <string name="label_play_audio">Воспроизвести аудио</string>
+    <string name="label_start_date">Дата начала</string>
+    <string name="alarm_fallback_tone_message">Не удалось воспроизвести станцию. Звучит сигнал будильника.</string>
 </resources>

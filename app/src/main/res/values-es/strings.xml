@@ -559,4 +559,10 @@
     <string name="accessibility_date_disabled_repeat">La fecha está desactivada porque la repetición está activa</string>
     <string name="action_add_alarm">Añadir alarma</string>
     <string name="action_alarm">Alarma</string>
+    <string name="label_duration">Duración</string>
+    <string name="label_hours">Horas</string>
+    <string name="label_minutes">Minutos</string>
+    <string name="label_play_audio">Reproducir audio</string>
+    <string name="label_start_date">Fecha de inicio</string>
+    <string name="alarm_fallback_tone_message">No se pudo reproducir la emisora. Se está reproduciendo el tono de alarma.</string>
 </resources>

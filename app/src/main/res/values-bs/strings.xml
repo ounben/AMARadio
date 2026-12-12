@@ -561,4 +561,10 @@
     <string name="accessibility_date_disabled_repeat">Datum je onemogućen jer je ponavljanje aktivno</string>
     <string name="action_add_alarm">Dodaj alarm</string>
     <string name="action_alarm">Alarm</string>
+    <string name="label_duration">Trajanje</string>
+    <string name="label_hours">Sati</string>
+    <string name="label_minutes">Minute</string>
+    <string name="label_play_audio">Pusti audio</string>
+    <string name="label_start_date">Datum početka</string>
+    <string name="alarm_fallback_tone_message">Nije moguće reproducirati stanicu. Reproducira se ton alarma.</string>
 </resources>

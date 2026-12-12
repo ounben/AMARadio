@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Tanggal dinonaktifkan karena pengulangan aktif</string>
     <string name="action_add_alarm">Tambah alarm</string>
     <string name="action_alarm">Alarm</string>
+    <string name="label_duration">Durasi</string>
+    <string name="label_hours">Jam</string>
+    <string name="label_minutes">Menit</string>
+    <string name="label_play_audio">Putar audio</string>
+    <string name="label_start_date">Tanggal mulai</string>
+    <string name="alarm_fallback_tone_message">Tidak dapat memutar stasiun. Nada alarm sedang diputar.</string>
 </resources>

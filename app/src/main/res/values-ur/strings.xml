@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">تکرار فعال ہونے کی وجہ سے تاریخ غیر فعال ہے</string>
     <string name="action_add_alarm">الارم شامل کریں</string>
     <string name="action_alarm">الارم</string>
+    <string name="label_duration">دورانیہ</string>
+    <string name="label_hours">گھنٹے</string>
+    <string name="label_minutes">منٹ</string>
+    <string name="label_play_audio">آڈیو چلائیں</string>
+    <string name="label_start_date">آغاز کی تاریخ</string>
+    <string name="alarm_fallback_tone_message">اسٹیشن نہیں چلایا جا سکا۔ الارم ٹون بج رہی ہے۔</string>
 </resources>

@@ -564,4 +564,10 @@
     <string name="accessibility_date_disabled_repeat">Datum is gedeaktiveer omdat herhaling aktief is</string>
     <string name="action_add_alarm">Voeg alarm by</string>
     <string name="action_alarm">Alarm</string>
+    <string name="label_duration">Duur</string>
+    <string name="label_hours">Ure</string>
+    <string name="label_minutes">Minute</string>
+    <string name="label_play_audio">Speel oudio</string>
+    <string name="label_start_date">Begindatum</string>
+    <string name="alarm_fallback_tone_message">Kon nie stasie speel nie. Alarmtoon klink.</string>
 </resources>

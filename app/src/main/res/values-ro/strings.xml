@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Data este dezactivată deoarece repetarea este activă</string>
     <string name="action_add_alarm">Adaugă alarmă</string>
     <string name="action_alarm">Alarmă</string>
+    <string name="label_duration">Durată</string>
+    <string name="label_hours">Ore</string>
+    <string name="label_minutes">Minute</string>
+    <string name="label_play_audio">Redă audio</string>
+    <string name="label_start_date">Data de începere</string>
+    <string name="alarm_fallback_tone_message">Nu s-a putut reda postul. Se redă tonul de alarmă.</string>
 </resources>

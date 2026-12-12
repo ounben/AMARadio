@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">반복이 활성화되어 날짜가 비활성화되었습니다</string>
     <string name="action_add_alarm">알람 추가</string>
     <string name="action_alarm">알람</string>
+    <string name="label_duration">길이</string>
+    <string name="label_hours">시간</string>
+    <string name="label_minutes">분</string>
+    <string name="label_play_audio">오디오 재생</string>
+    <string name="label_start_date">시작일</string>
+    <string name="alarm_fallback_tone_message">방송국을 재생할 수 없습니다. 알람음이 재생 중입니다.</string>
 </resources>

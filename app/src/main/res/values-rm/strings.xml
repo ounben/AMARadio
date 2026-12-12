@@ -559,4 +559,10 @@
     <string name="accessibility_date_disabled_repeat">La data è deactivada perquai che la repetiziun è activa</string>
     <string name="action_add_alarm">Agiuntar alarma</string>
     <string name="action_alarm">Alarma</string>
+    <string name="label_duration">Durada</string>
+    <string name="label_hours">Uras</string>
+    <string name="label_minutes">Minutas</string>
+    <string name="label_play_audio">Far ir l\'audio</string>
+    <string name="label_start_date">Data da cumenzament</string>
+    <string name="alarm_fallback_tone_message">Impussibel da far ir l\'emettur. Il tun d\'alarma vegn sunà.</string>
 </resources>

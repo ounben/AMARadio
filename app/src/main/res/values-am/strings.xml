@@ -561,4 +561,10 @@
     <string name="accessibility_date_disabled_repeat">መድገም ገቢር ስለሆነ ቀኑ ተሰናክሏል</string>
     <string name="action_add_alarm">ማንቂያ ያክሉ</string>
     <string name="action_alarm">ማንቂያ</string>
+    <string name="label_duration">ቆይታ</string>
+    <string name="label_hours">ሰዓታት</string>
+    <string name="label_minutes">ደቂቃዎች</string>
+    <string name="label_play_audio">ኦዲዮ አጫውት</string>
+    <string name="label_start_date">የመጀመሪያ ቀን</string>
+    <string name="alarm_fallback_tone_message">ጣቢያውን ማጫወት አልተቻለም። የማንቂያ ድምጽ እየተሰማ ነው።</string>
 </resources>

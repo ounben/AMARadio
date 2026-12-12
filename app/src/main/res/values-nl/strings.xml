@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Datum is uitgeschakeld omdat herhalen actief is</string>
     <string name="action_add_alarm">Alarm toevoegen</string>
     <string name="action_alarm">Alarm</string>
+    <string name="label_duration">Duur</string>
+    <string name="label_hours">Uren</string>
+    <string name="label_minutes">Minuten</string>
+    <string name="label_play_audio">Audio afspelen</string>
+    <string name="label_start_date">Startdatum</string>
+    <string name="alarm_fallback_tone_message">Kan zender niet afspelen. Er wordt een alarmtoon afgespeeld.</string>
 </resources>

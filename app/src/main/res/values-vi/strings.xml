@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Ngày bị tắt vì chế độ lặp lại đang bật</string>
     <string name="action_add_alarm">Thêm báo thức</string>
     <string name="action_alarm">Báo thức</string>
+    <string name="label_duration">Thời lượng</string>
+    <string name="label_hours">Giờ</string>
+    <string name="label_minutes">Phút</string>
+    <string name="label_play_audio">Phát âm thanh</string>
+    <string name="label_start_date">Ngày bắt đầu</string>
+    <string name="alarm_fallback_tone_message">Không thể phát đài. Đang phát âm báo thức.</string>
 </resources>

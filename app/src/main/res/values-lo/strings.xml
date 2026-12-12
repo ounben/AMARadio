@@ -562,4 +562,10 @@
     <string name="accessibility_date_disabled_repeat">ວັນທີຖືກປິດການນຳໃຊ້ເນື່ອງຈາກການເຮັດຊ້ຳເຮັດວຽກຢູ່</string>
     <string name="action_add_alarm">ເພີ່ມໂມງປຸກ</string>
     <string name="action_alarm">ໂມງປຸກ</string>
+    <string name="label_duration">ໄລຍະເວລາ</string>
+    <string name="label_hours">ຊົ່ວໂມງ</string>
+    <string name="label_minutes">ນາທີ</string>
+    <string name="label_play_audio">ຫຼິ້ນສຽງ</string>
+    <string name="label_start_date">ວັນທີເລີ່ມຕົ້ນ</string>
+    <string name="alarm_fallback_tone_message">ບໍ່ສາມາດຫຼິ້ນສະຖານີໄດ້. ກຳລັງຫຼິ້ນສຽງປຸກ.</string>
 </resources>

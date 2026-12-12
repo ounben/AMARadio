@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Datum är inaktiverat eftersom upprepning är aktiv</string>
     <string name="action_add_alarm">Lägg till larm</string>
     <string name="action_alarm">Larm</string>
+    <string name="label_duration">Varaktighet</string>
+    <string name="label_hours">Timmar</string>
+    <string name="label_minutes">Minuter</string>
+    <string name="label_play_audio">Spela upp ljud</string>
+    <string name="label_start_date">Startdatum</string>
+    <string name="alarm_fallback_tone_message">Det gick inte att spela upp stationen. Alarmtonen spelas.</string>
 </resources>

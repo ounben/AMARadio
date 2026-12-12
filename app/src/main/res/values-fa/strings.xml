@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">تاریخ غیرفعال است زیرا تکرار فعال است</string>
     <string name="action_add_alarm">افزودن هشدار</string>
     <string name="action_alarm">هشدار</string>
+    <string name="label_duration">مدت</string>
+    <string name="label_hours">ساعت</string>
+    <string name="label_minutes">دقیقه</string>
+    <string name="label_play_audio">پخش صدا</string>
+    <string name="label_start_date">تاریخ شروع</string>
+    <string name="alarm_fallback_tone_message">پخش ایستگاه ممکن نشد. صدای هشدار در حال پخش است.</string>
 </resources>

@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">পুনরাবৃত্তি সক্রিয় থাকায় তারিখ নিষ্ক্রিয় করা হয়েছে</string>
     <string name="action_add_alarm">অ্যালার্ম যোগ করুন</string>
     <string name="action_alarm">অ্যালার্ম</string>
+    <string name="label_duration">সময়কাল</string>
+    <string name="label_hours">ঘণ্টা</string>
+    <string name="label_minutes">মিনিট</string>
+    <string name="label_play_audio">অডিও চালান</string>
+    <string name="label_start_date">শুরুর তারিখ</string>
+    <string name="alarm_fallback_tone_message">স্টেশন চালানো যায়নি। অ্যালার্ম টোন বাজছে।</string>
 </resources>

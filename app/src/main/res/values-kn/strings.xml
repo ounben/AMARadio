@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">ಪುನರಾವರ್ತನೆ ಸಕ್ರಿಯವಾಗಿರುವುದರಿಂದ ದಿನಾಂಕ ನಿಷ್ಕ್ರಿಯಗೊಂಡಿದೆ</string>
     <string name="action_add_alarm">ಅಲಾರಂ ಸೇರಿಸಿ</string>
     <string name="action_alarm">ಅಲಾರಂ</string>
+    <string name="label_duration">ಅವಧಿ</string>
+    <string name="label_hours">ಗಂಟೆಗಳು</string>
+    <string name="label_minutes">ನಿಮಿಷಗಳು</string>
+    <string name="label_play_audio">ಆಡಿಯೋ ಪ್ಲೇ ಮಾಡಿ</string>
+    <string name="label_start_date">ಪ್ರಾರಂಭದ ದಿನಾಂಕ</string>
+    <string name="alarm_fallback_tone_message">ನಿಲ್ದಾಣವನ್ನು ಪ್ಲೇ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಅಲಾರಂ ಟೋನ್ ಪ್ಲೇ ಆಗುತ್ತಿದೆ.</string>
 </resources>

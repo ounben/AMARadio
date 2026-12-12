@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Datum je zakázáno, protože je aktivní opakování</string>
     <string name="action_add_alarm">Přidat budík</string>
     <string name="action_alarm">Budík</string>
+    <string name="label_duration">Délka</string>
+    <string name="label_hours">Hodiny</string>
+    <string name="label_minutes">Minuty</string>
+    <string name="label_play_audio">Přehrát zvuk</string>
+    <string name="label_start_date">Datum zahájení</string>
+    <string name="alarm_fallback_tone_message">Stanici se nepodařilo přehrát. Přehrává se tón budíku.</string>
 </resources>

@@ -562,4 +562,10 @@
     <string name="accessibility_date_disabled_repeat">Datum ist deaktiviert, da Wiederholung aktiv ist</string>
     <string name="action_add_alarm">Alarm hinzufügen</string>
     <string name="action_alarm">Alarm</string>
+    <string name="label_duration">Dauer</string>
+    <string name="label_hours">Stunden</string>
+    <string name="label_minutes">Minuten</string>
+    <string name="label_play_audio">Audio abspielen</string>
+    <string name="label_start_date">Startdatum</string>
+    <string name="alarm_fallback_tone_message">Sender konnte nicht abgespielt werden. Alarmton ertönt.</string>
 </resources>

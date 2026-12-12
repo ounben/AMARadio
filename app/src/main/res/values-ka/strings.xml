@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">თარიღი გამორთულია, რადგან გამეორება აქტიურია</string>
     <string name="action_add_alarm">მაღვიძარას დამატება</string>
     <string name="action_alarm">მაღვიძარა</string>
+    <string name="label_duration">ხანგრძლივობა</string>
+    <string name="label_hours">საათი</string>
+    <string name="label_minutes">წუთი</string>
+    <string name="label_play_audio">აუდიოს დაკვრა</string>
+    <string name="label_start_date">დაწყების თარიღი</string>
+    <string name="alarm_fallback_tone_message">სადგურის დაკვრა ვერ მოხერხდა. მაღვიძარას ხმა ისმის.</string>
 </resources>

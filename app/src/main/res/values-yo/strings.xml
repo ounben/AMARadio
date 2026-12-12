@@ -562,4 +562,10 @@
     <string name="accessibility_date_disabled_repeat">A ti mu ọjọ́ kúrò nítorí pé àtúnpè ń ṣiṣẹ́</string>
     <string name="action_add_alarm">Fi ìtanijì kún un</string>
     <string name="action_alarm">Ìtanijì</string>
+    <string name="label_duration">Àkókò</string>
+    <string name="label_hours">Wákàtí</string>
+    <string name="label_minutes">Ìṣẹ́jú</string>
+    <string name="label_play_audio">Mu ohùn ṣiṣẹ́</string>
+    <string name="label_start_date">Ọjọ́ ìbẹ̀rẹ̀</string>
+    <string name="alarm_fallback_tone_message">Ko le mu ibudo ṣiṣẹ. Ohun ìtanijì ń dún.</string>
 </resources>

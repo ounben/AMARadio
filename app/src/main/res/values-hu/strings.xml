@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">A dátum le van tiltva, mert az ismétlés aktív</string>
     <string name="action_add_alarm">Riasztás hozzáadása</string>
     <string name="action_alarm">Riasztás</string>
+    <string name="label_duration">Időtartam</string>
+    <string name="label_hours">Óra</string>
+    <string name="label_minutes">Perc</string>
+    <string name="label_play_audio">Hang lejátszása</string>
+    <string name="label_start_date">Kezdés dátuma</string>
+    <string name="alarm_fallback_tone_message">Nem sikerült lejátszani az állomást. Riasztási hang szól.</string>
 </resources>

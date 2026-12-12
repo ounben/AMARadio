@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">પુનરાવર્તન સક્રિય હોવાથી તારીખ અક્ષમ છે</string>
     <string name="action_add_alarm">અલાર્મ ઉમેરો</string>
     <string name="action_alarm">અલાર્મ</string>
+    <string name="label_duration">અવધિ</string>
+    <string name="label_hours">કલાક</string>
+    <string name="label_minutes">મિનિટ</string>
+    <string name="label_play_audio">ઑડિયો ચલાવો</string>
+    <string name="label_start_date">પ્રારંભ તારીખ</string>
+    <string name="alarm_fallback_tone_message">સ્ટેશન ચલાવી શકાયું નથી. અલાર્મ ટોન વાગી રહ્યો છે.</string>
 </resources>

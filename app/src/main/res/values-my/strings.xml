@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">ထပ်ခါတလဲလဲ လုပ်ဆောင်နေသဖြင့် ရက်စွဲကို ပိတ်ထားသည်</string>
     <string name="action_add_alarm">နှိုးစက်ထည့်ရန်</string>
     <string name="action_alarm">နှိုးစက်</string>
+    <string name="label_duration">ကြာချိန်</string>
+    <string name="label_hours">နာရီ</string>
+    <string name="label_minutes">မိနစ်</string>
+    <string name="label_play_audio">အသံဖွင့်ရန်</string>
+    <string name="label_start_date">စတင်သည့်ရက်စွဲ</string>
+    <string name="alarm_fallback_tone_message">ဌာနကို ဖွင့်၍ မရပါ။ နှိုးစက်သံ ထွက်ပေါ်နေသည်။</string>
 </resources>

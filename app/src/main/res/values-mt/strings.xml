@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Id-data hija diżattivata minħabba li r-repetizzjoni hija attiva</string>
     <string name="action_add_alarm">Żid allarm</string>
     <string name="action_alarm">Allarm</string>
+    <string name="label_duration">Tul</string>
+    <string name="label_hours">Sigħat</string>
+    <string name="label_minutes">Minuti</string>
+    <string name="label_play_audio">Iddoqq l-awdjo</string>
+    <string name="label_start_date">Data tal-bidu</string>
+    <string name="alarm_fallback_tone_message">Ma setgħetx tindaqq l-istazzjon. Qed jindaqq it-ton tal-allarm.</string>
 </resources>

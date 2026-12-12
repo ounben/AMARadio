@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Naka-disable ang petsa dahil aktibo ang pag-uulit</string>
     <string name="action_add_alarm">Magdagdag ng alarma</string>
     <string name="action_alarm">Alarma</string>
+    <string name="label_duration">Tagal</string>
+    <string name="label_hours">Oras</string>
+    <string name="label_minutes">Minuto</string>
+    <string name="label_play_audio">I-play ang audio</string>
+    <string name="label_start_date">Petsa ng pagsisimula</string>
+    <string name="alarm_fallback_tone_message">Hindi mapatugtog ang istasyon. Tumutugtog ang tono ng alarma.</string>
 </resources>

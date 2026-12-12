@@ -561,4 +561,10 @@
     <string name="accessibility_date_disabled_repeat">Датата е деактивирана, защото повторението е активно</string>
     <string name="action_add_alarm">Добавяне на аларма</string>
     <string name="action_alarm">Аларма</string>
+    <string name="label_duration">Продължителност</string>
+    <string name="label_hours">Часове</string>
+    <string name="label_minutes">Минути</string>
+    <string name="label_play_audio">Възпроизвеждане на аудио</string>
+    <string name="label_start_date">Начална дата</string>
+    <string name="alarm_fallback_tone_message">Станцията не можа да бъде възпроизведена. Звучи алармен сигнал.</string>
 </resources>

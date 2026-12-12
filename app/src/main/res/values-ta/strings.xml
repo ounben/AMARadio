@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">மீண்டும் செய்வது செயலில் இருப்பதால் தேதி முடக்கப்பட்டுள்ளது</string>
     <string name="action_add_alarm">அலாரம் சேர்</string>
     <string name="action_alarm">அலாரம்</string>
+    <string name="label_duration">கால அளவு</string>
+    <string name="label_hours">மணிநேரம்</string>
+    <string name="label_minutes">நிமிடங்கள்</string>
+    <string name="label_play_audio">ஆடியோவை இயக்கு</string>
+    <string name="label_start_date">தொடக்க தேதி</string>
+    <string name="alarm_fallback_tone_message">நிலையத்தை இயக்க முடியவில்லை. அலாரம் ஒலி ஒலிக்கிறது.</string>
 </resources>

@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">La data è disabilitata perché la ripetizione è attiva</string>
     <string name="action_add_alarm">Aggiungi allarme</string>
     <string name="action_alarm">Allarme</string>
+    <string name="label_duration">Durata</string>
+    <string name="label_hours">Ore</string>
+    <string name="label_minutes">Minuti</string>
+    <string name="label_play_audio">Riproduci audio</string>
+    <string name="label_start_date">Data di inizio</string>
+    <string name="alarm_fallback_tone_message">Impossibile riprodurre la stazione. Riproduzione del tono di allarme in corso.</string>
 </resources>

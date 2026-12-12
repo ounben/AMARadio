@@ -562,4 +562,10 @@
     <string name="accessibility_date_disabled_repeat">Agbanyụrụ ụbọchị n\'ihi na ikwugharị na-arụ ọrụ</string>
     <string name="action_add_alarm">Tinye mkpu</string>
     <string name="action_alarm">Mkpu</string>
+    <string name="label_duration">Ogologo oge</string>
+    <string name="label_hours">Awa</string>
+    <string name="label_minutes">Nkeji</string>
+    <string name="label_play_audio">Kpọọ ọdịyo</string>
+    <string name="label_start_date">Ụbọchị mmalite</string>
+    <string name="alarm_fallback_tone_message">Enweghị ike ịkpọ ọdụ. Ụda mkpu na-akpọ.</string>
 </resources>

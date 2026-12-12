@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Dagsetning er óvirk vegna þess að endurtaka er virk</string>
     <string name="action_add_alarm">Bæta við vekjara</string>
     <string name="action_alarm">Vekjari</string>
+    <string name="label_duration">Lengd</string>
+    <string name="label_hours">Klukkustundir</string>
+    <string name="label_minutes">Mínútur</string>
+    <string name="label_play_audio">Spila hljóð</string>
+    <string name="label_start_date">Upphafsdagur</string>
+    <string name="alarm_fallback_tone_message">Gat ekki spilað stöð. Vekjaratónn í spilun.</string>
 </resources>

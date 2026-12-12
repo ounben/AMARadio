@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Tarikh dilumpuhkan kerana ulangan aktif</string>
     <string name="action_add_alarm">Tambah penggera</string>
     <string name="action_alarm">Penggera</string>
+    <string name="label_duration">Tempoh</string>
+    <string name="label_hours">Jam</string>
+    <string name="label_minutes">Minit</string>
+    <string name="label_play_audio">Mainkan audio</string>
+    <string name="label_start_date">Tarikh mula</string>
+    <string name="alarm_fallback_tone_message">Tidak dapat memainkan stesen. Nada penggera sedang dimainkan.</string>
 </resources>

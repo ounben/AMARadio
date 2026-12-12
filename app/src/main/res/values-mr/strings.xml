@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">पुनरावृत्ती सक्रिय असल्याने तारीख अक्षम केली आहे</string>
     <string name="action_add_alarm">अलार्म जोडा</string>
     <string name="action_alarm">अलार्म</string>
+    <string name="label_duration">कालावधी</string>
+    <string name="label_hours">तास</string>
+    <string name="label_minutes">मिनिटे</string>
+    <string name="label_play_audio">ऑडिओ प्ले करा</string>
+    <string name="label_start_date">प्रारंभ तारीख</string>
+    <string name="alarm_fallback_tone_message">स्टेशन चालवता आले नाही. अलार्म टोन वाजत आहे.</string>
 </resources>

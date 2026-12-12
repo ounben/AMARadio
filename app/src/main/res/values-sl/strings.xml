@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Datum je onemogočen, ker je ponavljanje aktivno</string>
     <string name="action_add_alarm">Dodaj alarm</string>
     <string name="action_alarm">Alarm</string>
+    <string name="label_duration">Trajanje</string>
+    <string name="label_hours">Ure</string>
+    <string name="label_minutes">Minute</string>
+    <string name="label_play_audio">Predvajaj zvok</string>
+    <string name="label_start_date">Začetni datum</string>
+    <string name="alarm_fallback_tone_message">Postaje ni bilo mogoče predvajati. Predvaja se ton alarma.</string>
 </resources>

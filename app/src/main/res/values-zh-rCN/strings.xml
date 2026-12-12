@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">由于重复处于启用状态，日期已禁用</string>
     <string name="action_add_alarm">添加闹钟</string>
     <string name="action_alarm">闹钟</string>
+    <string name="label_duration">时长</string>
+    <string name="label_hours">小时</string>
+    <string name="label_minutes">分钟</string>
+    <string name="label_play_audio">播放音频</string>
+    <string name="label_start_date">开始日期</string>
+    <string name="alarm_fallback_tone_message">无法播放电台。正在播放闹钟提示音。</string>
 </resources>

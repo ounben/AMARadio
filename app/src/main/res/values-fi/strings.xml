@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Päivämäärä on poistettu käytöstä, koska toisto on aktiivinen</string>
     <string name="action_add_alarm">Lisää hälytys</string>
     <string name="action_alarm">Hälytys</string>
+    <string name="label_duration">Kesto</string>
+    <string name="label_hours">Tunnit</string>
+    <string name="label_minutes">Minuutit</string>
+    <string name="label_play_audio">Toista ääni</string>
+    <string name="label_start_date">Aloituspäivä</string>
+    <string name="alarm_fallback_tone_message">Asemaa ei voitu toistaa. Hälytysääni soi.</string>
 </resources>

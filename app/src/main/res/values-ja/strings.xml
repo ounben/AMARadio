@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">リピートが有効なため、日付は無効です</string>
     <string name="action_add_alarm">アラームを追加</string>
     <string name="action_alarm">アラーム</string>
+    <string name="label_duration">長さ</string>
+    <string name="label_hours">時間</string>
+    <string name="label_minutes">分</string>
+    <string name="label_play_audio">オーディオを再生</string>
+    <string name="label_start_date">開始日</string>
+    <string name="alarm_fallback_tone_message">放送局を再生できませんでした。アラーム音を再生しています。</string>
 </resources>

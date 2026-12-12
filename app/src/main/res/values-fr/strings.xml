@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">La date est désactivée car la répétition est active</string>
     <string name="action_add_alarm">Ajouter une alarme</string>
     <string name="action_alarm">Alarme</string>
+    <string name="label_duration">Durée</string>
+    <string name="label_hours">Heures</string>
+    <string name="label_minutes">Minutes</string>
+    <string name="label_play_audio">Lire l\'audio</string>
+    <string name="label_start_date">Date de début</string>
+    <string name="alarm_fallback_tone_message">Impossible de lire la station. La tonalité d\'alarme retentit.</string>
 </resources>

@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Датумот е оневозможен бидејќи повторувањето е активно</string>
     <string name="action_add_alarm">Додај аларм</string>
     <string name="action_alarm">Аларм</string>
+    <string name="label_duration">Времетраење</string>
+    <string name="label_hours">Часови</string>
+    <string name="label_minutes">Минути</string>
+    <string name="label_play_audio">Пушти аудио</string>
+    <string name="label_start_date">Датум на почеток</string>
+    <string name="alarm_fallback_tone_message">Не можеше да се репродуцира станицата. Се репродуцира тон за аларм.</string>
 </resources>

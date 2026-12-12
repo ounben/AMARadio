@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Қайталау белсенді болғандықтан күн өшірілген</string>
     <string name="action_add_alarm">Дабыл қосу</string>
     <string name="action_alarm">Дабыл</string>
+    <string name="label_duration">Ұзақтығы</string>
+    <string name="label_hours">Сағат</string>
+    <string name="label_minutes">Минут</string>
+    <string name="label_play_audio">Аудио ойнату</string>
+    <string name="label_start_date">Басталу күні</string>
+    <string name="alarm_fallback_tone_message">Станцияны ойнату мүмкін болмады. Дабыл дыбысы ойнап тұр.</string>
 </resources>

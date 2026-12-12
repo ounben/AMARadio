@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Kuupäev on keelatud, kuna kordus on aktiivne</string>
     <string name="action_add_alarm">Lisa äratus</string>
     <string name="action_alarm">Äratus</string>
+    <string name="label_duration">Kestus</string>
+    <string name="label_hours">Tunnid</string>
+    <string name="label_minutes">Minutid</string>
+    <string name="label_play_audio">Esita heli</string>
+    <string name="label_start_date">Alguskuupäev</string>
+    <string name="alarm_fallback_tone_message">Jaama ei saanud esitada. Kõlab äratuse toon.</string>
 </resources>

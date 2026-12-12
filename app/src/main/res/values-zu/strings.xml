@@ -561,4 +561,10 @@
     <string name="accessibility_date_disabled_repeat">Idethi ikhutshaziwe ngoba ukuphindaphinda kuyasebenza</string>
     <string name="action_add_alarm">Engeza i-alamu</string>
     <string name="action_alarm">I-alamu</string>
+    <string name="label_duration">Ubude besikhathi</string>
+    <string name="label_hours">Amahora</string>
+    <string name="label_minutes">Amaminithi</string>
+    <string name="label_play_audio">Dlala umsindo</string>
+    <string name="label_start_date">Usuku lokuqala</string>
+    <string name="alarm_fallback_tone_message">Ayikwazanga ukudlala isiteshi. Ithoni ye-alamu iyadlala.</string>
 </resources>

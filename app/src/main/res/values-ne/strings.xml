@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">दोहोर्‍याइ सक्रिय भएकाले मिति असक्षम छ</string>
     <string name="action_add_alarm">अलार्म थप्नुहोस्</string>
     <string name="action_alarm">अलार्म</string>
+    <string name="label_duration">अवधि</string>
+    <string name="label_hours">घण्टा</string>
+    <string name="label_minutes">मिनेट</string>
+    <string name="label_play_audio">अडियो बजाउनुहोस्</string>
+    <string name="label_start_date">सुरु मिति</string>
+    <string name="alarm_fallback_tone_message">स्टेसन बजाउन सकिएन। अलार्म टोन बजिरहेको छ।</string>
 </resources>

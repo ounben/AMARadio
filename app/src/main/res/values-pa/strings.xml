@@ -562,4 +562,10 @@
     <string name="accessibility_date_disabled_repeat">ਦੁਹਰਾਓ ਕਿਰਿਆਸ਼ੀਲ ਹੋਣ ਕਾਰਨ ਤਾਰੀਖ਼ ਅਯੋਗ ਹੈ</string>
     <string name="action_add_alarm">ਅਲਾਰਮ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="action_alarm">ਅਲਾਰਮ</string>
+    <string name="label_duration">ਮਿਆਦ</string>
+    <string name="label_hours">ਘੰਟੇ</string>
+    <string name="label_minutes">ਮਿੰਟ</string>
+    <string name="label_play_audio">ਆਡੀਓ ਚਲਾਓ</string>
+    <string name="label_start_date">ਸ਼ੁਰੂਆਤੀ ਤਾਰੀਖ਼</string>
+    <string name="alarm_fallback_tone_message">ਸਟੇਸ਼ਨ ਚਲਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਅਲਾਰਮ ਟੋਨ ਵੱਜ ਰਹੀ ਹੈ।</string>
 </resources>

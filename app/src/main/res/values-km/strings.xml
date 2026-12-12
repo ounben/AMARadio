@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">កាលបរិច្ឆេទត្រូវបានបិទ ដោយសារការធ្វើម្តងទៀតសកម្ម</string>
     <string name="action_add_alarm">បន្ថែមសំឡេងរោទិ៍</string>
     <string name="action_alarm">សំឡេងរោទិ៍</string>
+    <string name="label_duration">រយៈពេល</string>
+    <string name="label_hours">ម៉ោង</string>
+    <string name="label_minutes">នាទី</string>
+    <string name="label_play_audio">ចាក់សំឡេង</string>
+    <string name="label_start_date">កាលបរិច្ឆេទចាប់ផ្តើម</string>
+    <string name="alarm_fallback_tone_message">មិនអាចចាក់ស្ថានីយបានទេ។ សំឡេងរោទិ៍កំពុងលេង។</string>
 </resources>

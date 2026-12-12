@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">A data está desactivada porque a repetición está activa</string>
     <string name="action_add_alarm">Engadir alarma</string>
     <string name="action_alarm">Alarma</string>
+    <string name="label_duration">Duración</string>
+    <string name="label_hours">Horas</string>
+    <string name="label_minutes">Minutos</string>
+    <string name="label_play_audio">Reproducir audio</string>
+    <string name="label_start_date">Data de inicio</string>
+    <string name="alarm_fallback_tone_message">Non se puido reproducir a emisora. Está a soar o ton de alarma.</string>
 </resources>

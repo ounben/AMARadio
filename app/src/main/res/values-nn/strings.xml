@@ -559,4 +559,10 @@
     <string name="accessibility_date_disabled_repeat">Dato er deaktivert fordi gjentakelse er aktiv</string>
     <string name="action_add_alarm">Legg til alarm</string>
     <string name="action_alarm">Alarm</string>
+    <string name="label_duration">Varigheit</string>
+    <string name="label_hours">Timar</string>
+    <string name="label_minutes">Minutt</string>
+    <string name="label_play_audio">Spel av lyd</string>
+    <string name="label_start_date">Startdato</string>
+    <string name="alarm_fallback_tone_message">Kunne ikkje spela av stasjonen. Alarmtone vert spela av.</string>
 </resources>

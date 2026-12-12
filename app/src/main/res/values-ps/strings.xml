@@ -562,4 +562,10 @@
     <string name="accessibility_date_disabled_repeat">نېټه غیر فعاله ده ځکه چې تکرار فعال دی</string>
     <string name="action_add_alarm">الارم اضافه کړئ</string>
     <string name="action_alarm">الارم</string>
+    <string name="label_duration">موده</string>
+    <string name="label_hours">ساعتونه</string>
+    <string name="label_minutes">دقيقې</string>
+    <string name="label_play_audio">غږ غږول</string>
+    <string name="label_start_date">د پیل نېټه</string>
+    <string name="alarm_fallback_tone_message">سټېشن ونه غږول شو. د الارم غږ غږېږي.</string>
 </resources>

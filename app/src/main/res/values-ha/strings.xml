@@ -562,4 +562,10 @@
     <string name="accessibility_date_disabled_repeat">An kashe kwanan wata saboda maimaitawa yana aiki</string>
     <string name="action_add_alarm">Ƙara ƙararrawa</string>
     <string name="action_alarm">Ƙararrawa</string>
+    <string name="label_duration">Tsawon lokaci</string>
+    <string name="label_hours">Awanni</string>
+    <string name="label_minutes">Mintuna</string>
+    <string name="label_play_audio">Kunna sauti</string>
+    <string name="label_start_date">Ranar farawa</string>
+    <string name="alarm_fallback_tone_message">An kasa kunna tasha. Ana kunna sautin ƙararrawa.</string>
 </resources>

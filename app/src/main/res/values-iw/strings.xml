@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">התאריך מושבת מכיוון שהחזרה פעילה</string>
     <string name="action_add_alarm">הוסף התראה</string>
     <string name="action_alarm">התראה</string>
+    <string name="label_duration">משך</string>
+    <string name="label_hours">שעות</string>
+    <string name="label_minutes">דקות</string>
+    <string name="label_play_audio">הפעל שמע</string>
+    <string name="label_start_date">תאריך התחלה</string>
+    <string name="alarm_fallback_tone_message">לא ניתן היה להפעיל את התחנה. צליל התראה מתנגן.</string>
 </resources>

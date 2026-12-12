@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Data desgaituta dago errepikapena aktibo dagoelako</string>
     <string name="action_add_alarm">Gehitu alarma</string>
     <string name="action_alarm">Alarma</string>
+    <string name="label_duration">Iraupena</string>
+    <string name="label_hours">Orduak</string>
+    <string name="label_minutes">Minutuak</string>
+    <string name="label_play_audio">Erreproduzitu audioa</string>
+    <string name="label_start_date">Hasiera-data</string>
+    <string name="alarm_fallback_tone_message">Ezin izan da irratia erreproduzitu. Alarma-tonua jotzen ari da.</string>
 </resources>

@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">පුනරාවර්තනය සක්‍රිය බැවින් දිනය අබල කර ඇත</string>
     <string name="action_add_alarm">අනතුරු ඇඟවීම එක් කරන්න</string>
     <string name="action_alarm">අනතුරු ඇඟවීම</string>
+    <string name="label_duration">කාලසීමාව</string>
+    <string name="label_hours">පැය</string>
+    <string name="label_minutes">මිනිත්තු</string>
+    <string name="label_play_audio">ශ්‍රව්‍ය වාදනය කරන්න</string>
+    <string name="label_start_date">ආරම්භක දිනය</string>
+    <string name="alarm_fallback_tone_message">නාලිකාව වාදනය කිරීමට නොහැකි විය. අනතුරු ඇඟවීමේ නාදය වාදනය වේ.</string>
 </resources>

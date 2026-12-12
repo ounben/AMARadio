@@ -562,4 +562,10 @@
     <string name="accessibility_date_disabled_repeat">Umhla uvaliwe kuba ukuphinda kuyasebenza</string>
     <string name="action_add_alarm">Yongeza i-alam</string>
     <string name="action_alarm">I-alam</string>
+    <string name="label_duration">Ubude bexesha</string>
+    <string name="label_hours">Iiyure</string>
+    <string name="label_minutes">Imizuzu</string>
+    <string name="label_play_audio">Dlala isandi</string>
+    <string name="label_start_date">Umhla wokuqala</string>
+    <string name="alarm_fallback_tone_message">Ayikwazanga ukudlala isitishi. Ithowuni ye-alam iyadlala.</string>
 </resources>

@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Tekrarlama etkin olduğu için tarih devre dışı</string>
     <string name="action_add_alarm">Alarm ekle</string>
     <string name="action_alarm">Alarm</string>
+    <string name="label_duration">Süre</string>
+    <string name="label_hours">Saat</string>
+    <string name="label_minutes">Dakika</string>
+    <string name="label_play_audio">Sesi oynat</string>
+    <string name="label_start_date">Başlangıç tarihi</string>
+    <string name="alarm_fallback_tone_message">İstasyon oynatılamadı. Alarm sesi çalıyor.</string>
 </resources>

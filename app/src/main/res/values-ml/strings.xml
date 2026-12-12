@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">ആവർത്തനം സജീവമായതിനാൽ തീയതി പ്രവർത്തനരഹിതമാക്കി</string>
     <string name="action_add_alarm">അലാറം ചേർക്കുക</string>
     <string name="action_alarm">അലാറം</string>
+    <string name="label_duration">ദൈർഘ്യം</string>
+    <string name="label_hours">മണിക്കൂറുകൾ</string>
+    <string name="label_minutes">മിനിറ്റുകൾ</string>
+    <string name="label_play_audio">ഓഡിയോ പ്ലേ ചെയ്യുക</string>
+    <string name="label_start_date">ആരംഭ തീയതി</string>
+    <string name="alarm_fallback_tone_message">സ്റ്റേഷൻ പ്ലേ ചെയ്യാനായില്ല. അലാറം ടോൺ പ്ലേ ചെയ്യുന്നു.</string>
 </resources>

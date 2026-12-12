@@ -560,4 +560,10 @@
     <string name="accessibility_date_disabled_repeat">Tá an dáta díchumasaithe mar gheall go bhfuil athrá gníomhach</string>
     <string name="action_add_alarm">Cuir aláram leis</string>
     <string name="action_alarm">Aláram</string>
+    <string name="label_duration">Fad</string>
+    <string name="label_hours">Uaireanta</string>
+    <string name="label_minutes">Nóiméid</string>
+    <string name="label_play_audio">Seinn fuaim</string>
+    <string name="label_start_date">Dáta tosaithe</string>
+    <string name="alarm_fallback_tone_message">Níorbh fhéidir an stáisiún a sheinm. Tá ton aláraim ag seinm.</string>
 </resources>
