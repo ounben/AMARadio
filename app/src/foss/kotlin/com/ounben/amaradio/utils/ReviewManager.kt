@@ -41,12 +41,6 @@ class ReviewManager(context: Context) {
     }
 
     private fun openGitHub(activity: Activity) {
-        try {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_URL))
-            activity.startActivity(intent)
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to open GitHub in browser", e)
-            Utils.showToast(activity, R.string.error_no_browser)
-        }
+        Utils.openExternalUrl(activity, GITHUB_URL, R.string.error_no_browser)
     }
 }

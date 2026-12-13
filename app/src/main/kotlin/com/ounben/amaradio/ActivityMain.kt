@@ -29,6 +29,7 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -297,10 +298,12 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                 Log.w("MAIN", "CastManager eager initialization failed", t)
             }
 
-            try {
-                (application as? AMARadioApp)?.reviewManager?.maybeRequestReview(this)
-            } catch (t: Throwable) {
-                Log.w("MAIN", "ReviewManager.maybeRequestReview failed", t)
+            if (intent?.getBooleanExtra(EXTRA_OPENED_IN_NEW_WINDOW, false) != true) {
+                try {
+                    (application as? AMARadioApp)?.reviewManager?.maybeRequestReview(this)
+                } catch (t: Throwable) {
+                    Log.w("MAIN", "ReviewManager.maybeRequestReview failed", t)
+                }
             }
 
             setContent {
@@ -415,6 +418,11 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                 KeyEvent.KEYCODE_G,
                 KeyEvent.META_CTRL_ON,
             ),
+            KeyboardShortcutInfo(
+                getString(R.string.action_fullscreen_cover),
+                KeyEvent.KEYCODE_F11,
+                0,
+            ),
         )
         data.add(KeyboardShortcutGroup(getString(R.string.nav_item_stations), navigationShortcuts))
     }
@@ -422,19 +430,131 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
     private fun handleIntent(intent: Intent?) {
         if (intent == null) return
         try {
-            if (intent.action == MediaSessionCallback.ACTION_PLAY_STATION_BY_UUID) {
-                val uuid = intent.getStringExtra(MediaSessionCallback.EXTRA_STATION_UUID)
-                if (!uuid.isNullOrEmpty()) {
-                    Log.d("MAIN", "Handling shortcut for station: $uuid")
-                    val playIntent = Intent(this, PlayerService::class.java).apply {
-                        action = PlayerService.ACTION_PLAY_STATION
-                        putExtra(PlayerService.EXTRA_STATION_ID, uuid)
+            when (intent.action) {
+                MediaSessionCallback.ACTION_PLAY_STATION_BY_UUID -> {
+                    val uuid = intent.getStringExtra(MediaSessionCallback.EXTRA_STATION_UUID)
+                    if (!uuid.isNullOrEmpty()) {
+                        Log.d("MAIN", "Handling shortcut for station: $uuid")
+                        val playIntent = Intent(this, PlayerService::class.java).apply {
+                            action = PlayerService.ACTION_PLAY_STATION
+                            putExtra(PlayerService.EXTRA_STATION_ID, uuid)
+                        }
+                        startService(playIntent)
                     }
-                    startService(playIntent)
+                    intent.action = null
+                }
+
+                Intent.ACTION_VIEW -> {
+                    val uri = intent.data ?: return
+                    intent.action = null
+                    importAndPlayPlaylistUri(uri)
                 }
             }
         } catch (t: Throwable) {
             Log.e("MAIN", "Failed to handle incoming intent: ${intent.action}", t)
+        }
+    }
+
+    private fun resolveDisplayName(uri: android.net.Uri): String? {
+        return try {
+            contentResolver.query(
+                uri,
+                arrayOf(android.provider.OpenableColumns.DISPLAY_NAME),
+                null,
+                null,
+                null
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val idx = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+                    if (idx >= 0) cursor.getString(idx) else null
+                } else {
+                    null
+                }
+            } ?: uri.lastPathSegment
+        } catch (t: Throwable) {
+            Log.w("MAIN", "Failed resolving display name for uri=$uri", t)
+            uri.lastPathSegment
+        }
+    }
+
+    private fun importAndPlayPlaylistUri(uri: android.net.Uri) {
+        val app = application as? AMARadioApp ?: return
+        scope.launch {
+            try {
+                val displayName = withContext(Dispatchers.IO) { resolveDisplayName(uri) }
+                val imported = withContext(Dispatchers.IO) {
+                    try {
+                        contentResolver.openInputStream(uri)?.use { stream ->
+                            app.favouriteManager.importM3UWithMetadata(stream.bufferedReader(Charsets.UTF_8))
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("MAIN", "Failed importing playlist from ACTION_VIEW uri=$uri", t)
+                        null
+                    }
+                }
+                val loadedStations = imported?.stations
+                if (!loadedStations.isNullOrEmpty()) {
+                    val playlistId = imported.amaradioPlaylistId
+                    if (!playlistId.isNullOrBlank() && app.favoriteListManager.findListByIdSync(playlistId) == null) {
+                        val fallbackName = com.ounben.amaradio.favorites.FavoritePlaylistM3U
+                            .extractPlaylistNameFromFilename(displayName)
+                            ?: getString(R.string.favorite_list_imported_default_name)
+                        val resolvedName = imported.playlistName?.ifBlank { null } ?: fallbackName
+                        val (importedListId, finalName) = app.favoriteListManager.importPlaylist(
+                            requestedListId = playlistId,
+                            playlistName = resolvedName,
+                            stations = loadedStations,
+                            replaceExisting = false
+                        )
+                        val toastMsg = try {
+                            getString(R.string.notify_playlist_imported, finalName, loadedStations.size)
+                        } catch (_: Throwable) {
+                            "$finalName (${loadedStations.size})"
+                        }
+                        Utils.showToast(this@ActivityMain, toastMsg)
+
+                        val isolated = loadedStations.map { s -> s.copy().apply { playableUrl = s.playableUrl } }
+                        val queue = InMemoryStationQueue(
+                            applicationContext,
+                            isolated,
+                            source = com.ounben.amaradio.service.PlaybackSource.SOURCE_FAVORITES,
+                            playlistId = importedListId
+                        )
+                        val firstToPlay = isolated.first().apply { this.queue = queue }
+                        PlayerServiceUtil.play(firstToPlay)
+                    } else {
+                        app.favouriteManager.addMultiple(loadedStations)
+                        val msg = try {
+                            val template = getString(R.string.notify_load_playlist_ok)
+                            String.format(
+                                java.util.Locale.getDefault(),
+                                template,
+                                loadedStations.size,
+                                "",
+                                displayName.orEmpty()
+                            )
+                        } catch (_: Throwable) {
+                            "${loadedStations.size}"
+                        }
+                        Utils.showToast(this@ActivityMain, msg)
+
+                        val firstToPlay = loadedStations.first().copy().apply {
+                            playableUrl = loadedStations.first().playableUrl
+                            queue = app.favouriteManager
+                        }
+                        PlayerServiceUtil.play(firstToPlay)
+                    }
+                } else {
+                    Utils.showToast(this@ActivityMain, R.string.notify_load_playlist_nok)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e("MAIN", "ACTION_VIEW playlist handler failed for uri=$uri", t)
+                Utils.showToast(this@ActivityMain, R.string.notify_load_playlist_nok)
+            }
         }
     }
 
@@ -535,12 +655,14 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
         } catch (t: Throwable) {
             Log.w("MAIN", "Failed to unregister SharedPreferences listener", t)
         }
+        scope.cancel()
         super.onDestroy()
     }
 
     companion object {
         const val ACTION_SHOW_LOADING = "com.ounben.amaradio.show_loading"
         const val ACTION_HIDE_LOADING = "com.ounben.amaradio.hide_loading"
+        const val EXTRA_OPENED_IN_NEW_WINDOW = "com.ounben.amaradio.extra_opened_in_new_window"
         const val LAUNCH_EQUALIZER_REQUEST = 1
         const val MAX_DYNAMIC_LAUNCHER_SHORTCUTS = 4
         const val FRAGMENT_FROM_BACKSTACK = 777

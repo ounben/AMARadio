@@ -941,6 +941,7 @@ fun TrackOptionsDialog(
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
+            com.ounben.amaradio.Utils.applyAdjacentMultiWindowFlags(context, intent)
             context.startActivity(intent)
         } catch (t: Throwable) {
             android.util.Log.w("Dialogs", "Failed to open external track search URL: $url", t)
@@ -953,6 +954,7 @@ fun TrackOptionsDialog(
                 putExtra(SearchManager.QUERY, cleanQuery)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
+            com.ounben.amaradio.Utils.applyAdjacentMultiWindowFlags(context, intent)
             context.startActivity(intent)
         } catch (_: Throwable) {
             openExternalUrl("https://duckduckgo.com/?q=$encodedQuery")
@@ -967,6 +969,7 @@ fun TrackOptionsDialog(
                 setPackage("com.spotify.music")
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
+            com.ounben.amaradio.Utils.applyAdjacentMultiWindowFlags(context, appIntent)
             context.startActivity(appIntent)
             return
         } catch (_: Throwable) {

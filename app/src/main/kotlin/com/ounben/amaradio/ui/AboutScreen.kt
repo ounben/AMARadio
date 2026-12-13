@@ -29,7 +29,6 @@ import com.ounben.amaradio.R
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
     val context = LocalContext.current
-    val uriHandler = LocalUriHandler.current
     val version = stringResource(R.string.version_name)
     val versionCode = remember(context) {
         try {
@@ -164,11 +163,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 color = AmaradioAmber,
                 textDecoration = TextDecoration.Underline,
                 modifier = Modifier.clickable {
-                    try {
-                        uriHandler.openUri(websiteUrl)
-                    } catch (t: Throwable) {
-                        android.util.Log.w("AboutScreen", "Failed to open website URL: $websiteUrl", t)
-                    }
+                    com.ounben.amaradio.Utils.openExternalUrl(context, websiteUrl)
                 }
             )
             
@@ -185,11 +180,7 @@ fun AboutScreen(onBack: () -> Unit) {
                     onClick = { offset ->
                         annotatedString.getStringAnnotations(tag = "URL", start = offset, end = offset)
                             .firstOrNull()?.let { annotation ->
-                                try {
-                                    uriHandler.openUri(annotation.item)
-                                } catch (t: Throwable) {
-                                    android.util.Log.w("AboutScreen", "Failed to open URL: ${annotation.item}", t)
-                                }
+                                com.ounben.amaradio.Utils.openExternalUrl(context, annotation.item)
                             }
                         
                         annotatedString.getStringAnnotations(tag = "EMAIL", start = offset, end = offset)

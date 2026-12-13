@@ -228,7 +228,8 @@ fun FullPlayer(
     onStationClick: (com.ounben.amaradio.station.DataRadioStation) -> Unit = { playerViewModel.play(it) },
     showScrollButtons: Boolean = true,
     showShuffleButton: Boolean = false,
-    onShuffle: (() -> Unit)? = null
+    onShuffle: (() -> Unit)? = null,
+    onOpenFullscreenCover: (() -> Unit)? = null,
 ) {
     val uiState by playerViewModel.uiState.collectAsStateWithLifecycle()
     val tracks = trackHistoryViewModel.allHistoryPaged.collectAsLazyPagingItems()
@@ -830,6 +831,35 @@ fun FullPlayer(
                                     )
                                 }
                             }
+                            if (onOpenFullscreenCover != null && station != null) {
+                                val fullscreenDesc = stringResource(R.string.action_fullscreen_cover)
+                                AmaradioTooltip(
+                                    text = "$fullscreenDesc (F11)",
+                                    above = false,
+                                    modifier = Modifier
+                                        .align(Alignment.TopEnd)
+                                        .padding(4.dp),
+                                ) {
+                                    IconButton(
+                                        onClick = onOpenFullscreenCover,
+                                        modifier = Modifier
+                                            .size(48.dp)
+                                            .background(
+                                                MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
+                                                CircleShape,
+                                            )
+                                            .amaradioFocusHover(shape = CircleShape)
+                                            .clearAndSetSemantics { contentDescription = fullscreenDesc },
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Fullscreen,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurface,
+                                            modifier = Modifier.size(24.dp),
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -936,6 +966,11 @@ fun FullPlayer(
                 com.ounben.amaradio.recorder.RecordButtonWithTimer(
                     currentStation = station,
                     iconSize = 28.dp
+                )
+
+                AudioOutputSwitcherButton(
+                    iconSize = 26.dp,
+                    tooltipAbove = true,
                 )
 
                 AmaradioTooltip(text = favDesc, above = true) {
@@ -1047,6 +1082,7 @@ fun SidePanelPlayer(
     trackHistoryViewModel: TrackHistoryViewModel,
     modifier: Modifier = Modifier,
     onCollapse: (() -> Unit)? = null,
+    onOpenFullscreenCover: (() -> Unit)? = null,
 ) {
     val uiState by playerViewModel.uiState.collectAsStateWithLifecycle()
     val historyFlow = remember(trackHistoryViewModel) { trackHistoryViewModel.allHistoryPaged }
@@ -1112,24 +1148,49 @@ fun SidePanelPlayer(
                         )
                     }
 
-                    if (onCollapse != null) {
-                        val collapseDesc = stringResource(R.string.accessibility_minimize_player)
-                        AmaradioTooltip(
-                            text = collapseDesc,
-                            modifier = Modifier.align(Alignment.TopEnd),
-                        ) {
-                            IconButton(
-                                onClick = onCollapse,
-                                modifier = Modifier
-                                    .size(48.dp)
-                                    .amaradioFocusHover(shape = CircleShape)
-                                    .clearAndSetSemantics { contentDescription = collapseDesc }
-                            ) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurface
-                                )
+                    Row(
+                        modifier = Modifier.align(Alignment.TopEnd),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        AudioOutputSwitcherButton(
+                            iconSize = 22.dp,
+                            tooltipAbove = false,
+                        )
+                        if (onOpenFullscreenCover != null && station != null) {
+                            val fullscreenDesc = stringResource(R.string.action_fullscreen_cover)
+                            AmaradioTooltip(text = "$fullscreenDesc (F11)", above = false) {
+                                IconButton(
+                                    onClick = onOpenFullscreenCover,
+                                    modifier = Modifier
+                                        .size(48.dp)
+                                        .amaradioFocusHover(shape = CircleShape)
+                                        .clearAndSetSemantics { contentDescription = fullscreenDesc },
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Fullscreen,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.size(22.dp),
+                                    )
+                                }
+                            }
+                        }
+                        if (onCollapse != null) {
+                            val collapseDesc = stringResource(R.string.accessibility_minimize_player)
+                            AmaradioTooltip(text = collapseDesc, above = false) {
+                                IconButton(
+                                    onClick = onCollapse,
+                                    modifier = Modifier
+                                        .size(48.dp)
+                                        .amaradioFocusHover(shape = CircleShape)
+                                        .clearAndSetSemantics { contentDescription = collapseDesc }
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
                             }
                         }
                     }

@@ -72,6 +72,7 @@ fun MainTopBar(
     onImportPlaylist: () -> Unit = {},
     onExportBackup: () -> Unit = {},
     onImportBackup: () -> Unit = {},
+    onOpenInNewWindow: () -> Unit = {},
     searchFocusTrigger: Int = 0,
     onSearchFieldFocusChanged: (Boolean) -> Unit = {},
 ) {
@@ -368,6 +369,30 @@ fun MainTopBar(
                             onClick = {
                                 onEqualizerClick()
                                 showMenu = false
+                            }
+                        )
+                        val topBarContext = androidx.compose.ui.platform.LocalContext.current
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.action_audio_output)) },
+                            leadingIcon = { Icon(Icons.Default.SpeakerGroup, contentDescription = null) },
+                            onClick = {
+                                showMenu = false
+                                if (!launchSystemAudioOutputSwitcher(topBarContext)) {
+                                    val volIntent = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                                        android.content.Intent(android.provider.Settings.Panel.ACTION_VOLUME)
+                                    } else {
+                                        android.content.Intent(android.provider.Settings.ACTION_SOUND_SETTINGS)
+                                    }
+                                    com.ounben.amaradio.Utils.safeStartActivity(topBarContext, volIntent)
+                                }
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.action_open_in_new_window)) },
+                            leadingIcon = { Icon(Icons.Default.OpenInNew, contentDescription = null) },
+                            onClick = {
+                                showMenu = false
+                                onOpenInNewWindow()
                             }
                         )
                         HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp), color = MaterialTheme.colorScheme.outline)

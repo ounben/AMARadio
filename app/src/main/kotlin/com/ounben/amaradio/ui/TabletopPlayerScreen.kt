@@ -703,6 +703,11 @@ private fun TabletopControlDeck(
             iconSize = 28.dp,
         )
 
+        AudioOutputSwitcherButton(
+            iconSize = 26.dp,
+            tooltipAbove = true,
+        )
+
         AmaradioTooltip(text = "$shuffleDesc (Ctrl+Shift+S)", above = true) {
             IconButton(
                 onClick = onShuffle,

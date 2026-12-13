@@ -309,7 +309,7 @@ open class StationSaveManager(protected val context: Context) {
         try {
             val app = context.applicationContext as? AMARadioApp
             val catalogDao = AMARadioDatabase.getDatabase(context).stationDao()
-            val parsed = com.ounben.amaradio.favorites.FavoritePlaylistM3U.parseM3U(reader)
+            val parsed = com.ounben.amaradio.favorites.FavoritePlaylistM3U.parseM3UOrPLS(reader)
             val resultStations = mutableListOf<DataRadioStation>()
 
             for (entry in parsed.entries) {

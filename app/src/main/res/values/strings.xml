@@ -617,5 +617,10 @@
     <string name="action_add_alarm">Add alarm</string>
     <string name="alarm_fallback_tone_message">Could not play station. Alarm tone is playing.</string>
     <string name="accessibility_date_disabled_repeat">Date is disabled because repeat is active</string>
+    <string name="action_open_in_new_window">Open in new window</string>
+    <string name="action_audio_output">Audio output</string>
+    <string name="action_fullscreen_cover">Fullscreen cover</string>
+    <string name="action_exit_fullscreen">Exit fullscreen</string>
+    <string name="audio_output_open_system_settings">Bluetooth &amp; audio settings</string>
 
 </resources>

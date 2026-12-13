@@ -379,6 +379,7 @@ fun MainScreen(
     var isNavDrawerCollapsed by rememberSaveable { mutableStateOf(false) }
     var isSidePlayerCollapsed by rememberSaveable { mutableStateOf(false) }
     var isTabletopOverlayDismissed by rememberSaveable { mutableStateOf(false) }
+    var isFullscreenCoverActive by rememberSaveable { mutableStateOf(false) }
     var isSearchFieldFocused by remember { mutableStateOf(false) }
     var searchFocusTrigger by remember { mutableIntStateOf(0) }
 
@@ -409,6 +410,10 @@ fun MainScreen(
                 when {
                     keyEvent.key == Key.Escape && hasNoModifiers -> {
                         when {
+                            isFullscreenCoverActive -> {
+                                isFullscreenCoverActive = false
+                                true
+                            }
                             mainUiState.isSearching -> {
                                 mainViewModel.setSearchActive(false)
                                 searchViewModel.clearResults()
@@ -426,6 +431,11 @@ fun MainScreen(
                             }
                             else -> false
                         }
+                    }
+
+                    keyEvent.key == Key.F11 && hasNoModifiers && playerUiState.currentStation != null -> {
+                        isFullscreenCoverActive = !isFullscreenCoverActive
+                        true
                     }
 
                     keyEvent.key == Key.Spacebar && hasNoModifiers && !isSearchFieldFocused -> {
@@ -594,7 +604,12 @@ fun MainScreen(
                 null
             }
         ) {
-        if (isTabletopModeActive) {
+        if (isFullscreenCoverActive && playerUiState.currentStation != null) {
+            FullscreenCoverOverlay(
+                playerViewModel = playerViewModel,
+                onExitFullscreen = { isFullscreenCoverActive = false },
+            )
+        } else if (isTabletopModeActive) {
             TabletopPlayerScreen(
                 foldablePosture = adaptiveInfo.foldablePosture,
                 playerViewModel = playerViewModel,
@@ -681,6 +696,7 @@ fun MainScreen(
                     onImportPlaylist = { playlistM3UActions.importPlaylist() },
                     onExportBackup = onExportBackup,
                     onImportBackup = onImportBackup,
+                    onOpenInNewWindow = { Utils.openInNewWindow(context) },
                     searchFocusTrigger = searchFocusTrigger,
                     onSearchFieldFocusChanged = { focused -> isSearchFieldFocused = focused },
                 )
@@ -1209,7 +1225,8 @@ fun MainScreen(
                                     },
                                     showScrollButtons = settingsUiState.showScrollButtons,
                                     showShuffleButton = settingsUiState.showShuffleButton,
-                                    onShuffle = { performShufflePlay() }
+                                    onShuffle = { performShufflePlay() },
+                                    onOpenFullscreenCover = { isFullscreenCoverActive = true },
                                 )
                             }
                         } else {
@@ -1250,6 +1267,7 @@ fun MainScreen(
                                                     } else {
                                                         { isSidePlayerCollapsed = true }
                                                     },
+                                                    onOpenFullscreenCover = { isFullscreenCoverActive = true },
                                                 )
                                             } else {
                                                 EmptySidePanelPlayer(

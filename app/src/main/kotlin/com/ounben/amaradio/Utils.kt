@@ -502,6 +502,64 @@ object Utils {
         PlayerServiceUtil.play(station)
     }
 
+    private tailrec fun findActivity(context: Context): Activity? = when (context) {
+        is Activity -> context
+        is android.content.ContextWrapper -> findActivity(context.baseContext)
+        else -> null
+    }
+
+    /**
+     * When the current Activity is running in multi-window / split-screen / desktop windowing mode,
+     * attaches [Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT] + [Intent.FLAG_ACTIVITY_NEW_TASK] so external
+     * apps (browser, Play Store, system settings) open side-by-side instead of covering AMARadio.
+     */
+    @JvmStatic
+    fun applyAdjacentMultiWindowFlags(context: Context, intent: Intent) {
+        val activity = findActivity(context)
+        if (activity?.isInMultiWindowMode == true) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT or Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+    }
+
+    /**
+     * Opens an external URL in the user's browser, launching adjacent when AMARadio is in
+     * multi-window mode (Tier 1 Multitasking_Scenarios).
+     */
+    @JvmStatic
+    fun openExternalUrl(context: Context, url: String, errorResId: Int = R.string.error_no_browser) {
+        try {
+            val trimmed = url.trim()
+            if (trimmed.isEmpty()) return
+            val intent = Intent(Intent.ACTION_VIEW, trimmed.toUri())
+            applyAdjacentMultiWindowFlags(context, intent)
+            safeStartActivity(context, intent, errorResId)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to open external URL: $url", t)
+            showToast(context, errorResId)
+        }
+    }
+
+    /**
+     * Opens a second independent AMARadio window side-by-side (Tier 1 Multi-Instance).
+     * Both ActivityMain instances safely observe the single shared PlayerService.
+     */
+    @JvmStatic
+    fun openInNewWindow(context: Context) {
+        try {
+            val intent = Intent(context, ActivityMain::class.java).apply {
+                addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_MULTIPLE_TASK or
+                        Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT
+                )
+                putExtra(ActivityMain.EXTRA_OPENED_IN_NEW_WINDOW, true)
+            }
+            context.startActivity(intent)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to open AMARadio in new window", t)
+        }
+    }
+
     /**
      * Safely starts an activity and catches ActivityNotFoundException.
      * Shows a toast to the user if no app can handle the intent.
@@ -509,7 +567,10 @@ object Utils {
     @JvmStatic
     fun safeStartActivity(context: Context, intent: Intent, errorResId: Int = R.string.error_no_browser) {
         try {
-            if (context !is Activity) {
+            if (intent.action == Intent.ACTION_VIEW || intent.action == Intent.ACTION_WEB_SEARCH) {
+                applyAdjacentMultiWindowFlags(context, intent)
+            }
+            if (findActivity(context) == null) {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             context.startActivity(intent)

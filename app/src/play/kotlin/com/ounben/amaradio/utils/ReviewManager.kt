@@ -91,16 +91,18 @@ class ReviewManager(private val context: Context) {
     private fun openPlayStore(activity: Activity) {
         val packageName = activity.packageName
         try {
-            activity.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, 
-                android.net.Uri.parse("market://details?id=$packageName")))
+            val marketIntent = android.content.Intent(
+                android.content.Intent.ACTION_VIEW,
+                android.net.Uri.parse("market://details?id=$packageName")
+            )
+            Utils.applyAdjacentMultiWindowFlags(activity, marketIntent)
+            activity.startActivity(marketIntent)
         } catch (e: Exception) {
-            try {
-                activity.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, 
-                    android.net.Uri.parse("https://play.google.com/store/apps/details?id=$packageName")))
-            } catch (e2: Exception) {
-                Log.e(TAG, "Failed to open Play Store or Browser", e2)
-                Utils.showToast(activity, R.string.error_no_browser)
-            }
+            Utils.openExternalUrl(
+                activity,
+                "https://play.google.com/store/apps/details?id=$packageName",
+                R.string.error_no_browser
+            )
         }
     }
 }

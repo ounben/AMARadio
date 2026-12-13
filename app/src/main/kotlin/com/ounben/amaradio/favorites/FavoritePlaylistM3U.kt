@@ -151,6 +151,82 @@ object FavoritePlaylistM3U {
         )
     }
 
+    /**
+     * Parses either an extended M3U/M3U8 playlist or a Shoutcast/Icecast PLS playlist (`[playlist]`).
+     */
+    fun parseM3UOrPLS(reader: Reader): ParsedM3U {
+        val buffered = if (reader is BufferedReader) reader else BufferedReader(reader)
+        val lines = mutableListOf<String>()
+        var lineCount = 0
+        var totalChars = 0L
+        while (true) {
+            val rawLine = buffered.readLine() ?: break
+            lineCount++
+            totalChars += rawLine.length
+            if (lineCount > MAX_M3U_LINES || totalChars > MAX_M3U_CHARS) break
+            val cleaned = if (lineCount == 1) rawLine.removePrefix("\uFEFF") else rawLine
+            lines.add(cleaned)
+        }
+
+        val firstNonEmpty = lines.firstOrNull { it.trim().isNotEmpty() }?.trim().orEmpty()
+        val looksLikePls = firstNonEmpty.equals("[playlist]", ignoreCase = true) ||
+            lines.any { line ->
+                val t = line.trim()
+                t.matches(Regex("""^File\d+\s*=\s*https?://.*""", RegexOption.IGNORE_CASE))
+            }
+
+        return if (looksLikePls) {
+            parsePlsLines(lines)
+        } else {
+            parseM3U(lines.joinToString("\n").reader())
+        }
+    }
+
+    private fun parsePlsLines(lines: List<String>): ParsedM3U {
+        val fileRegex = Regex("""^File(\d+)\s*=\s*(.+)$""", RegexOption.IGNORE_CASE)
+        val titleRegex = Regex("""^Title(\d+)\s*=\s*(.+)$""", RegexOption.IGNORE_CASE)
+        val filesByIndex = linkedMapOf<Int, String>()
+        val titlesByIndex = hashMapOf<Int, String>()
+
+        for (rawLine in lines) {
+            val line = rawLine.trim()
+            if (line.isEmpty() || line.startsWith("#") || line.startsWith(";")) continue
+            val fileMatch = fileRegex.matchEntire(line)
+            if (fileMatch != null) {
+                val index = fileMatch.groupValues[1].toIntOrNull() ?: continue
+                val url = fileMatch.groupValues[2].trim()
+                if (url.isNotEmpty()) {
+                    filesByIndex[index] = url
+                }
+                continue
+            }
+            val titleMatch = titleRegex.matchEntire(line)
+            if (titleMatch != null) {
+                val index = titleMatch.groupValues[1].toIntOrNull() ?: continue
+                val title = sanitizeSingleLine(titleMatch.groupValues[2], 500)
+                if (title != null) {
+                    titlesByIndex[index] = title
+                }
+            }
+        }
+
+        val entries = filesByIndex.entries
+            .sortedBy { it.key }
+            .map { (idx, url) ->
+                RawEntry(
+                    uuid = null,
+                    title = titlesByIndex[idx],
+                    streamUrl = url
+                )
+            }
+
+        return ParsedM3U(
+            amaradioPlaylistId = null,
+            playlistName = null,
+            entries = entries
+        )
+    }
+
     fun suggestExportFilename(playlistName: String): String {
         val cleaned = playlistName
             .replace(Regex("""[\\/:*?"<>|\r\n]+"""), "_")
@@ -167,7 +243,7 @@ object FavoritePlaylistM3U {
             .substringAfterLast('/')
             .substringAfterLast('\\')
             .substringAfterLast(':')
-            .replace(Regex("""\.m3u8?$""", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("""\.(m3u8?|pls)$""", RegexOption.IGNORE_CASE), "")
             .trim()
         return sanitizeSingleLine(base, MAX_PLAYLIST_NAME_LENGTH)
     }

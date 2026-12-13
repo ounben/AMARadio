@@ -34,6 +34,10 @@ object PlayerServiceUtil {
     fun startService(context: Context) {
         val appCtx = context.applicationContext ?: context
         applicationContext = appCtx
+        if (mBound && itsPlayerService != null) {
+            // Already connected to the singleton PlayerService (e.g., second multi-instance window).
+            return
+        }
         val anIntent = Intent(appCtx, PlayerService::class.java)
 
         // Use regular startService to avoid background-start restrictions during app launch.
