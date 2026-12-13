@@ -9,6 +9,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -119,6 +120,8 @@ fun MiniPlayer(
                 Row(
                     modifier = Modifier
                         .weight(1f)
+                        .clip(RoundedCornerShape(8.dp))
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
                         .clickable(
                             onClickLabel = maximizeLabel,
                             onClick = { onToggleBottomSheet() }
@@ -193,20 +196,23 @@ fun MiniPlayer(
 
                 // Right: Separate Focusable Play/Pause Button
                 val playPauseDesc = stringResource(if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) R.string.detail_pause else R.string.detail_play)
-                IconButton(
-                    onClick = { viewModel.togglePlayPause() },
-                    modifier = Modifier
-                        .size(64.dp)
-                        .clearAndSetSemantics { contentDescription = playPauseDesc }
-                ) {
-                    Icon(
-                        imageVector = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) 
-                            Icons.Default.PauseCircle 
-                        else Icons.Default.PlayCircle,
-                        contentDescription = null,
-                        modifier = Modifier.size(52.dp),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
+                AmaradioTooltip(text = "$playPauseDesc (Space)", above = true) {
+                    IconButton(
+                        onClick = { viewModel.togglePlayPause() },
+                        modifier = Modifier
+                            .size(64.dp)
+                            .amaradioFocusHover(shape = CircleShape)
+                            .clearAndSetSemantics { contentDescription = playPauseDesc }
+                    ) {
+                        Icon(
+                            imageVector = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) 
+                                Icons.Default.PauseCircle 
+                            else Icons.Default.PlayCircle,
+                            contentDescription = null,
+                            modifier = Modifier.size(52.dp),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
                 }
             }
         }
@@ -488,14 +494,13 @@ fun FullPlayer(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(twoChipRowsHeight),
+                    .heightIn(min = twoChipRowsHeight),
                 verticalAlignment = Alignment.Bottom
             ) {
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .fillMaxHeight()
-                        .clipToBounds(),
+                        .wrapContentHeight(),
                     contentAlignment = Alignment.TopStart
                 ) {
                     if (hasCountryChip || hasTags) {
@@ -515,7 +520,9 @@ fun FullPlayer(
                                 val countryLabel = stationCountryName.ifBlank { countryCode }
                                 Surface(
                                     modifier = Modifier
+                                        .minimumInteractiveComponentSize()
                                         .clip(MaterialTheme.shapes.small)
+                                        .amaradioFocusHover(shape = MaterialTheme.shapes.small)
                                         .clickable(
                                             role = Role.Button,
                                             onClickLabel = tagSearchLabel
@@ -548,7 +555,9 @@ fun FullPlayer(
                             tags.forEach { tag ->
                                 Surface(
                                     modifier = Modifier
+                                        .minimumInteractiveComponentSize()
                                         .clip(MaterialTheme.shapes.small)
+                                        .amaradioFocusHover(shape = MaterialTheme.shapes.small)
                                         .clickable(
                                             role = Role.Button,
                                             onClickLabel = tagSearchLabel
@@ -574,42 +583,48 @@ fun FullPlayer(
                 }
                 Spacer(modifier = Modifier.width(6.dp))
                 val playlistAddLabel = stringResource(R.string.favorite_list_assign_title)
-                IconButton(
-                    onClick = { if (station != null) showAssignPlaylistsDialog = true },
-                    enabled = station != null,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .semantics { contentDescription = playlistAddLabel }
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.PlaylistAdd,
-                        contentDescription = null,
-                        tint = if (station != null) {
-                            MaterialTheme.colorScheme.onSurface
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-                        },
-                        modifier = Modifier.size(24.dp)
-                    )
+                AmaradioTooltip(text = playlistAddLabel, above = true) {
+                    IconButton(
+                        onClick = { if (station != null) showAssignPlaylistsDialog = true },
+                        enabled = station != null,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .amaradioFocusHover(shape = CircleShape)
+                            .semantics { contentDescription = playlistAddLabel }
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.PlaylistAdd,
+                            contentDescription = null,
+                            tint = if (station != null) {
+                                MaterialTheme.colorScheme.onSurface
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                            },
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
                 }
                 Spacer(modifier = Modifier.width(2.dp))
-                IconButton(
-                    onClick = { if (hasTrackInfo) trackInfoWithOptions = currentTrackInfo },
-                    enabled = hasTrackInfo,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .semantics { contentDescription = trackShareLabel }
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Share,
-                        contentDescription = null,
-                        tint = if (hasTrackInfo) {
-                            MaterialTheme.colorScheme.onSurface
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-                        },
-                        modifier = Modifier.size(24.dp)
-                    )
+                AmaradioTooltip(text = trackShareLabel, above = true) {
+                    IconButton(
+                        onClick = { if (hasTrackInfo) trackInfoWithOptions = currentTrackInfo },
+                        enabled = hasTrackInfo,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .amaradioFocusHover(shape = CircleShape)
+                            .semantics { contentDescription = trackShareLabel }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Share,
+                            contentDescription = null,
+                            tint = if (hasTrackInfo) {
+                                MaterialTheme.colorScheme.onSurface
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                            },
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
                 }
             }
         }
@@ -864,44 +879,57 @@ fun FullPlayer(
                 val nextDesc = stringResource(R.string.description_btn_skip_to_next)
                 val favDesc = stringResource(if (uiState.isFavorite) R.string.accessibility_favorite_selected else R.string.accessibility_favorite_not_selected)
 
-                IconButton(
-                    onClick = { playerViewModel.skipToPrevious() },
-                    modifier = Modifier.clearAndSetSemantics { contentDescription = prevDesc }
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.SkipPrevious,
-                        contentDescription = null,
-                        modifier = Modifier.size(32.dp),
-                        tint = MaterialTheme.colorScheme.onSurface
-                    )
+                AmaradioTooltip(text = "$prevDesc (Ctrl+←)", above = true) {
+                    IconButton(
+                        onClick = { playerViewModel.skipToPrevious() },
+                        modifier = Modifier
+                            .size(48.dp)
+                            .amaradioFocusHover(shape = CircleShape)
+                            .clearAndSetSemantics { contentDescription = prevDesc }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.SkipPrevious,
+                            contentDescription = null,
+                            modifier = Modifier.size(32.dp),
+                            tint = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
                 }
 
-                IconButton(
-                    onClick = { playerViewModel.togglePlayPause() },
-                    modifier = Modifier
-                        .size(64.dp)
-                        .clearAndSetSemantics { contentDescription = playPauseDesc }
-                ) {
-                    Icon(
-                        imageVector = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) 
-                            Icons.Default.PauseCircle 
-                        else Icons.Default.PlayCircle,
-                        contentDescription = null,
-                        modifier = Modifier.size(56.dp),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
+                AmaradioTooltip(text = "$playPauseDesc (Space)", above = true) {
+                    IconButton(
+                        onClick = { playerViewModel.togglePlayPause() },
+                        modifier = Modifier
+                            .size(64.dp)
+                            .amaradioFocusHover(shape = CircleShape)
+                            .clearAndSetSemantics { contentDescription = playPauseDesc }
+                    ) {
+                        Icon(
+                            imageVector = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) 
+                                Icons.Default.PauseCircle 
+                            else Icons.Default.PlayCircle,
+                            contentDescription = null,
+                            modifier = Modifier.size(56.dp),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
                 }
 
-                IconButton(
-                    onClick = { playerViewModel.skipToNext() },
-                    modifier = Modifier.clearAndSetSemantics { contentDescription = nextDesc }
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.SkipNext,
-                        contentDescription = null,
-                        modifier = Modifier.size(32.dp),
-                        tint = MaterialTheme.colorScheme.onSurface
-                    )
+                AmaradioTooltip(text = "$nextDesc (Ctrl+→)", above = true) {
+                    IconButton(
+                        onClick = { playerViewModel.skipToNext() },
+                        modifier = Modifier
+                            .size(48.dp)
+                            .amaradioFocusHover(shape = CircleShape)
+                            .clearAndSetSemantics { contentDescription = nextDesc }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.SkipNext,
+                            contentDescription = null,
+                            modifier = Modifier.size(32.dp),
+                            tint = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
                 }
 
                 // Record Button (🔴 / 🛑) with Timer Selection
@@ -910,22 +938,27 @@ fun FullPlayer(
                     iconSize = 28.dp
                 )
 
-                IconButton(
-                    onClick = {
-                        if (uiState.isFavorite) {
-                            showRemoveFavoriteDialog = true
-                        } else {
-                            playerViewModel.toggleFavorite()
-                        }
-                    },
-                    modifier = Modifier.clearAndSetSemantics { contentDescription = favDesc }
-                ) {
-                    Icon(
-                        imageVector = if (uiState.isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                        contentDescription = null,
-                        modifier = Modifier.size(28.dp),
-                        tint = if (uiState.isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
-                    )
+                AmaradioTooltip(text = favDesc, above = true) {
+                    IconButton(
+                        onClick = {
+                            if (uiState.isFavorite) {
+                                showRemoveFavoriteDialog = true
+                            } else {
+                                playerViewModel.toggleFavorite()
+                            }
+                        },
+                        modifier = Modifier
+                            .size(48.dp)
+                            .amaradioFocusHover(shape = CircleShape)
+                            .clearAndSetSemantics { contentDescription = favDesc }
+                    ) {
+                        Icon(
+                            imageVector = if (uiState.isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                            contentDescription = null,
+                            modifier = Modifier.size(28.dp),
+                            tint = if (uiState.isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
+                        )
+                    }
                 }
             }
         }
@@ -1081,18 +1114,23 @@ fun SidePanelPlayer(
 
                     if (onCollapse != null) {
                         val collapseDesc = stringResource(R.string.accessibility_minimize_player)
-                        IconButton(
-                            onClick = onCollapse,
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .size(48.dp)
-                                .clearAndSetSemantics { contentDescription = collapseDesc }
+                        AmaradioTooltip(
+                            text = collapseDesc,
+                            modifier = Modifier.align(Alignment.TopEnd),
                         ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurface
-                            )
+                            IconButton(
+                                onClick = onCollapse,
+                                modifier = Modifier
+                                    .size(48.dp)
+                                    .amaradioFocusHover(shape = CircleShape)
+                                    .clearAndSetSemantics { contentDescription = collapseDesc }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
                         }
                     }
                 }
@@ -1170,23 +1208,26 @@ fun SidePanelPlayer(
                             maxLines = 2
                         )
                     }
-                    IconButton(
-                        onClick = { if (sideHasTrackInfo) trackInfoWithOptions = currentTrackInfo },
-                        enabled = sideHasTrackInfo,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .semantics { contentDescription = sideTrackShareLabel }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Share,
-                            contentDescription = null,
-                            tint = if (sideHasTrackInfo) {
-                                MaterialTheme.colorScheme.onSurface
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-                            },
-                            modifier = Modifier.size(24.dp)
-                        )
+                    AmaradioTooltip(text = sideTrackShareLabel, above = true) {
+                        IconButton(
+                            onClick = { if (sideHasTrackInfo) trackInfoWithOptions = currentTrackInfo },
+                            enabled = sideHasTrackInfo,
+                            modifier = Modifier
+                                .size(48.dp)
+                                .amaradioFocusHover(shape = CircleShape)
+                                .semantics { contentDescription = sideTrackShareLabel }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Share,
+                                contentDescription = null,
+                                tint = if (sideHasTrackInfo) {
+                                    MaterialTheme.colorScheme.onSurface
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                                },
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
                     }
                 }
 
@@ -1222,46 +1263,55 @@ fun SidePanelPlayer(
                 val nextDesc = stringResource(R.string.description_btn_skip_to_next)
                 val favDesc = stringResource(if (uiState.isFavorite) R.string.accessibility_favorite_selected else R.string.accessibility_favorite_not_selected)
 
-                IconButton(
-                    onClick = { playerViewModel.skipToPrevious() },
-                    modifier = Modifier
-                        .size(48.dp)
-                        .clearAndSetSemantics { contentDescription = prevDesc }
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.SkipPrevious,
-                        contentDescription = null,
-                        modifier = Modifier.size(36.dp),
-                        tint = MaterialTheme.colorScheme.onSurface
-                    )
+                AmaradioTooltip(text = "$prevDesc (Ctrl+←)", above = true) {
+                    IconButton(
+                        onClick = { playerViewModel.skipToPrevious() },
+                        modifier = Modifier
+                            .size(48.dp)
+                            .amaradioFocusHover(shape = CircleShape)
+                            .clearAndSetSemantics { contentDescription = prevDesc }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.SkipPrevious,
+                            contentDescription = null,
+                            modifier = Modifier.size(36.dp),
+                            tint = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
                 }
 
-                IconButton(
-                    onClick = { playerViewModel.togglePlayPause() },
-                    modifier = Modifier
-                        .size(72.dp)
-                        .clearAndSetSemantics { contentDescription = playPauseDesc }
-                ) {
-                    Icon(
-                        imageVector = if (isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
-                        contentDescription = null,
-                        modifier = Modifier.size(60.dp),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
+                AmaradioTooltip(text = "$playPauseDesc (Space)", above = true) {
+                    IconButton(
+                        onClick = { playerViewModel.togglePlayPause() },
+                        modifier = Modifier
+                            .size(72.dp)
+                            .amaradioFocusHover(shape = CircleShape)
+                            .clearAndSetSemantics { contentDescription = playPauseDesc }
+                    ) {
+                        Icon(
+                            imageVector = if (isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
+                            contentDescription = null,
+                            modifier = Modifier.size(60.dp),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
                 }
 
-                IconButton(
-                    onClick = { playerViewModel.skipToNext() },
-                    modifier = Modifier
-                        .size(48.dp)
-                        .clearAndSetSemantics { contentDescription = nextDesc }
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.SkipNext,
-                        contentDescription = null,
-                        modifier = Modifier.size(36.dp),
-                        tint = MaterialTheme.colorScheme.onSurface
-                    )
+                AmaradioTooltip(text = "$nextDesc (Ctrl+→)", above = true) {
+                    IconButton(
+                        onClick = { playerViewModel.skipToNext() },
+                        modifier = Modifier
+                            .size(48.dp)
+                            .amaradioFocusHover(shape = CircleShape)
+                            .clearAndSetSemantics { contentDescription = nextDesc }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.SkipNext,
+                            contentDescription = null,
+                            modifier = Modifier.size(36.dp),
+                            tint = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
                 }
 
                 // Record Button (🔴 / 🛑) with Timer Selection
@@ -1270,25 +1320,28 @@ fun SidePanelPlayer(
                     iconSize = 26.dp
                 )
 
-                IconButton(
-                    onClick = {
-                        // Same as FullPlayer: removing a favourite asks for confirmation
-                        if (uiState.isFavorite) {
-                            showRemoveFavoriteDialog = true
-                        } else {
-                            playerViewModel.toggleFavorite()
-                        }
-                    },
-                    modifier = Modifier
-                        .size(44.dp)
-                        .clearAndSetSemantics { contentDescription = favDesc }
-                ) {
-                    Icon(
-                        imageVector = if (uiState.isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                        contentDescription = null,
-                        modifier = Modifier.size(26.dp),
-                        tint = if (uiState.isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
-                    )
+                AmaradioTooltip(text = favDesc, above = true) {
+                    IconButton(
+                        onClick = {
+                            // Same as FullPlayer: removing a favourite asks for confirmation
+                            if (uiState.isFavorite) {
+                                showRemoveFavoriteDialog = true
+                            } else {
+                                playerViewModel.toggleFavorite()
+                            }
+                        },
+                        modifier = Modifier
+                            .size(48.dp)
+                            .amaradioFocusHover(shape = CircleShape)
+                            .clearAndSetSemantics { contentDescription = favDesc }
+                    ) {
+                        Icon(
+                            imageVector = if (uiState.isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                            contentDescription = null,
+                            modifier = Modifier.size(26.dp),
+                            tint = if (uiState.isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
+                        )
+                    }
                 }
             }
         }
@@ -1373,17 +1426,20 @@ fun CollapsedSidePlayerStrip(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        IconButton(
-            onClick = onExpand,
-            modifier = Modifier
-                .size(48.dp)
-                .clearAndSetSemantics { contentDescription = expandDesc },
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurface,
-            )
+        AmaradioTooltip(text = expandDesc) {
+            IconButton(
+                onClick = onExpand,
+                modifier = Modifier
+                    .size(48.dp)
+                    .amaradioFocusHover(shape = CircleShape)
+                    .clearAndSetSemantics { contentDescription = expandDesc },
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurface,
+                )
+            }
         }
 
         Column(
@@ -1392,9 +1448,11 @@ fun CollapsedSidePlayerStrip(
         ) {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
-                    .clip(RoundedCornerShape(6.dp))
-                    .clickable(role = Role.Button, onClickLabel = expandDesc, onClick = onExpand),
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                    .clickable(role = Role.Button, onClickLabel = expandDesc, onClick = onExpand)
+                    .padding(4.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 TrackOrStationArtwork(
@@ -1407,18 +1465,21 @@ fun CollapsedSidePlayerStrip(
                 )
             }
 
-            IconButton(
-                onClick = { playerViewModel.togglePlayPause() },
-                modifier = Modifier
-                    .size(48.dp)
-                    .clearAndSetSemantics { contentDescription = playPauseDesc },
-            ) {
-                Icon(
-                    imageVector = if (isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
-                    contentDescription = null,
-                    modifier = Modifier.size(36.dp),
-                    tint = MaterialTheme.colorScheme.primary,
-                )
+            AmaradioTooltip(text = "$playPauseDesc (Space)", above = true) {
+                IconButton(
+                    onClick = { playerViewModel.togglePlayPause() },
+                    modifier = Modifier
+                        .size(48.dp)
+                        .amaradioFocusHover(shape = CircleShape)
+                        .clearAndSetSemantics { contentDescription = playPauseDesc },
+                ) {
+                    Icon(
+                        imageVector = if (isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
+                        contentDescription = null,
+                        modifier = Modifier.size(36.dp),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
         }
     }

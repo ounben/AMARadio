@@ -5,6 +5,10 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.Log
+import android.view.KeyEvent
+import android.view.KeyboardShortcutGroup
+import android.view.KeyboardShortcutInfo
+import android.view.Menu
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -321,6 +325,98 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
         super.onNewIntent(intent)
         setIntent(intent)
         handleIntent(intent)
+    }
+
+    override fun onProvideKeyboardShortcuts(
+        data: MutableList<KeyboardShortcutGroup>?,
+        menu: Menu?,
+        deviceId: Int,
+    ) {
+        super.onProvideKeyboardShortcuts(data, menu, deviceId)
+        if (data == null) return
+
+        val showRecorder = try {
+            resources.getBoolean(R.bool.show_recorder_button)
+        } catch (_: Exception) {
+            false
+        }
+
+        val playbackShortcuts = mutableListOf(
+            KeyboardShortcutInfo(
+                "${getString(R.string.detail_play)} / ${getString(R.string.detail_pause)}",
+                KeyEvent.KEYCODE_SPACE,
+                0,
+            ),
+            KeyboardShortcutInfo(
+                getString(R.string.description_btn_skip_to_previous),
+                KeyEvent.KEYCODE_DPAD_LEFT,
+                KeyEvent.META_CTRL_ON,
+            ),
+            KeyboardShortcutInfo(
+                getString(R.string.description_btn_skip_to_next),
+                KeyEvent.KEYCODE_DPAD_RIGHT,
+                KeyEvent.META_CTRL_ON,
+            ),
+            KeyboardShortcutInfo(
+                getString(R.string.action_shuffle_play),
+                KeyEvent.KEYCODE_S,
+                KeyEvent.META_CTRL_ON or KeyEvent.META_SHIFT_ON,
+            ),
+        )
+        if (showRecorder) {
+            playbackShortcuts.add(
+                KeyboardShortcutInfo(
+                    "${getString(R.string.action_record)} / ${getString(R.string.action_stop_recording)}",
+                    KeyEvent.KEYCODE_R,
+                    KeyEvent.META_CTRL_ON,
+                )
+            )
+        }
+        data.add(KeyboardShortcutGroup(getString(R.string.app_name), playbackShortcuts))
+
+        val navigationShortcuts = listOf(
+            KeyboardShortcutInfo(
+                getString(R.string.action_search),
+                KeyEvent.KEYCODE_F,
+                KeyEvent.META_CTRL_ON,
+            ),
+            KeyboardShortcutInfo(
+                getString(R.string.action_search),
+                KeyEvent.KEYCODE_SLASH,
+                0,
+            ),
+            KeyboardShortcutInfo(
+                getString(R.string.accessibility_close),
+                KeyEvent.KEYCODE_ESCAPE,
+                0,
+            ),
+            KeyboardShortcutInfo(
+                getString(R.string.nav_item_stations),
+                KeyEvent.KEYCODE_1,
+                KeyEvent.META_CTRL_ON,
+            ),
+            KeyboardShortcutInfo(
+                getString(R.string.nav_item_starred),
+                KeyEvent.KEYCODE_2,
+                KeyEvent.META_CTRL_ON,
+            ),
+            KeyboardShortcutInfo(
+                getString(R.string.nav_item_history),
+                KeyEvent.KEYCODE_3,
+                KeyEvent.META_CTRL_ON,
+            ),
+            KeyboardShortcutInfo(
+                getString(R.string.nav_item_settings),
+                KeyEvent.KEYCODE_4,
+                KeyEvent.META_CTRL_ON,
+            ),
+            KeyboardShortcutInfo(
+                "${getString(R.string.action_list_view)} / ${getString(R.string.action_grid_view)}",
+                KeyEvent.KEYCODE_G,
+                KeyEvent.META_CTRL_ON,
+            ),
+        )
+        data.add(KeyboardShortcutGroup(getString(R.string.nav_item_stations), navigationShortcuts))
     }
 
     private fun handleIntent(intent: Intent?) {

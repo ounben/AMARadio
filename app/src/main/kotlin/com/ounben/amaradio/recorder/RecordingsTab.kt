@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Launch
@@ -28,9 +29,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CollectionItemInfo
@@ -40,6 +43,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ounben.amaradio.R
@@ -52,11 +56,14 @@ import com.ounben.amaradio.recorder.schedule.RecordingScheduleFailure
 import com.ounben.amaradio.recorder.schedule.RecordingScheduleManager
 import com.ounben.amaradio.recorder.schedule.isRecordingFeatureEnabled
 import com.ounben.amaradio.ui.AmaradioAmber
+import com.ounben.amaradio.ui.AmaradioTooltip
 import com.ounben.amaradio.ui.BindListScrollRangeAccessibility
 import com.ounben.amaradio.ui.BindScrollNavigation
 import com.ounben.amaradio.ui.SolidRedError
 import com.ounben.amaradio.ui.StationIcon
+import com.ounben.amaradio.ui.amaradioFocusHover
 import com.ounben.amaradio.ui.listItemCollectionInfo
+import com.ounben.amaradio.ui.onSecondaryClick
 import com.ounben.amaradio.ui.verticalScrollbar
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -225,6 +232,10 @@ fun RecordingsTab() {
                                     record = record,
                                     onPlay = { recordingToPlay = record },
                                     onLongClick = { recordingWithOptions = record },
+                                    onPlayExternal = { openRecordingFile(context, record.fileUri) },
+                                    onOpenFolder = { openRecordingFolder(context, record) },
+                                    onShare = { shareRecordingFile(context, record) },
+                                    onDeleteClick = { recordingToDelete = record },
                                     focusRequester = if ((index == 0) && failedSchedules.isEmpty()) firstItemFocusRequester else null,
                                     itemCollectionInfo = listItemCollectionInfo(index)
                                 )
@@ -466,12 +477,14 @@ fun RecordingFilterHeader(
 
                 IconButton(
                     onClick = { onStationSelected(null) },
-                    modifier = Modifier.size(28.dp)
+                    modifier = Modifier
+                        .size(48.dp)
+                        .amaradioFocusHover(shape = CircleShape)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = stringResource(R.string.action_clear_station_filter),
-                        modifier = Modifier.size(18.dp),
+                        modifier = Modifier.size(20.dp),
                         tint = if (isStationFiltered) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
                     )
                 }
@@ -557,12 +570,14 @@ fun RecordingFilterHeader(
 
                 IconButton(
                     onClick = { onDateRangeSelected(0L, 0L) },
-                    modifier = Modifier.size(28.dp)
+                    modifier = Modifier
+                        .size(48.dp)
+                        .amaradioFocusHover(shape = CircleShape)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = stringResource(R.string.action_clear_date_filter),
-                        modifier = Modifier.size(18.dp),
+                        modifier = Modifier.size(20.dp),
                         tint = if (startDateMs > 0L || endDateMs > 0L) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
                     )
                 }
@@ -684,12 +699,18 @@ fun RecordingListItem(
     record: RecordEntity,
     onPlay: () -> Unit,
     onLongClick: () -> Unit,
+    onPlayExternal: (() -> Unit)? = null,
+    onOpenFolder: (() -> Unit)? = null,
+    onShare: (() -> Unit)? = null,
+    onDeleteClick: (() -> Unit)? = null,
     focusRequester: FocusRequester? = null,
     itemCollectionInfo: CollectionItemInfo? = null
 ) {
     val context = LocalContext.current
+    val density = LocalDensity.current
     val db = remember { AMARadioUserDatabase.getDatabase(context) }
     var expanded by remember { mutableStateOf(false) }
+    var contextMenuOffset by remember { mutableStateOf<Offset?>(null) }
     val tracks by db.recordDao().getTracksForRecordingFlow(record.id).collectAsStateWithLifecycle(initialValue = emptyList())
 
     val dateStr = remember(record.timestamp) {
@@ -698,97 +719,174 @@ fun RecordingListItem(
     val durationStr = remember(record.durationMs) { formatDuration(record.durationMs) }
     val sizeStr = remember(record.fileSizeBytes) { Formatter.formatShortFileSize(context, record.fileSizeBytes) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
-            .combinedClickable(
-                onClick = onPlay,
-                onLongClick = onLongClick
-            )
-            .then(
-                if (itemCollectionInfo != null) {
-                    Modifier.semantics { collectionItemInfo = itemCollectionInfo }
-                } else Modifier
-            )
-            .padding(vertical = 8.dp, horizontal = 12.dp)
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
+    Box(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+                .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                .onSecondaryClick { offset -> contextMenuOffset = offset }
+                .combinedClickable(
+                    onClick = onPlay,
+                    onLongClick = onLongClick
+                )
+                .then(
+                    if (itemCollectionInfo != null) {
+                        Modifier.semantics { collectionItemInfo = itemCollectionInfo }
+                    } else Modifier
+                )
+                .padding(vertical = 8.dp, horizontal = 12.dp)
         ) {
-            Box(modifier = Modifier.size(52.dp), contentAlignment = Alignment.Center) {
-                StationIcon(
-                    stationName = record.Name,
-                    stationUuid = record.StationUuid,
-                    iconUrl = record.Favicon.ifEmpty { null },
-                    modifier = Modifier.fillMaxSize()
-                )
-            }
-            Spacer(modifier = Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = record.Name,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = "$dateStr • $durationStr • $sizeStr (${record.format.uppercase(Locale.ROOT)})",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1
-                )
-                if (tracks.isNotEmpty()) {
-                    Row(
-                        modifier = Modifier
-                            .clickable { expanded = !expanded }
-                            .padding(top = 2.dp),
-                        verticalAlignment = Alignment.CenterVertically
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(modifier = Modifier.size(52.dp), contentAlignment = Alignment.Center) {
+                    StationIcon(
+                        stationName = record.Name,
+                        stationUuid = record.StationUuid,
+                        iconUrl = record.Favicon.ifEmpty { null },
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = record.Name,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = "$dateStr • $durationStr • $sizeStr (${record.format.uppercase(Locale.ROOT)})",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1
+                    )
+                    if (tracks.isNotEmpty()) {
+                        Row(
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                                .clickable { expanded = !expanded }
+                                .padding(horizontal = 4.dp, vertical = 2.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "Tracks (${tracks.size})",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = AmaradioAmber,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Spacer(modifier = Modifier.width(2.dp))
+                            Icon(
+                                imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                                contentDescription = null,
+                                tint = AmaradioAmber,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    }
+                }
+
+                AmaradioTooltip(text = stringResource(R.string.action_play_recording)) {
+                    IconButton(
+                        onClick = onPlay,
+                        modifier = Modifier.amaradioFocusHover(shape = CircleShape)
                     ) {
-                        Text(
-                            text = "Tracks (${tracks.size})",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = AmaradioAmber,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Spacer(modifier = Modifier.width(2.dp))
                         Icon(
-                            imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                            contentDescription = null,
+                            imageVector = Icons.Default.PlayArrow,
+                            contentDescription = "${stringResource(R.string.action_play_recording)}: ${record.Name}",
                             tint = AmaradioAmber,
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(28.dp)
                         )
                     }
                 }
             }
 
-            IconButton(onClick = onPlay) {
-                Icon(
-                    imageVector = Icons.Default.PlayArrow,
-                    contentDescription = "${stringResource(R.string.action_play_recording)}: ${record.Name}",
-                    tint = AmaradioAmber,
-                    modifier = Modifier.size(28.dp)
-                )
+            AnimatedVisibility(visible = expanded && tracks.isNotEmpty()) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 64.dp, top = 6.dp, bottom = 4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    tracks.forEach { track ->
+                        Text(
+                            text = "${formatDuration(track.offsetMs)} - ${track.trackTitle}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
             }
         }
 
-        AnimatedVisibility(visible = expanded && tracks.isNotEmpty()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 64.dp, top = 6.dp, bottom = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+        contextMenuOffset?.let { offset ->
+            val dpOffset = with(density) { DpOffset(offset.x.toDp(), offset.y.toDp()) }
+            DropdownMenu(
+                expanded = true,
+                onDismissRequest = { contextMenuOffset = null },
+                offset = dpOffset,
+                modifier = Modifier.background(MaterialTheme.colorScheme.surface)
             ) {
-                tracks.forEach { track ->
-                    Text(
-                        text = "${formatDuration(track.offsetMs)} - ${track.trackTitle}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.action_play_recording)) },
+                    leadingIcon = { Icon(Icons.Default.PlayCircle, contentDescription = null, tint = AmaradioAmber) },
+                    onClick = {
+                        contextMenuOffset = null
+                        onPlay()
+                    }
+                )
+                if (onPlayExternal != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.action_play_in_external)) },
+                        leadingIcon = { Icon(Icons.AutoMirrored.Filled.Launch, contentDescription = null) },
+                        onClick = {
+                            contextMenuOffset = null
+                            onPlayExternal()
+                        }
+                    )
+                }
+                if (onOpenFolder != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.action_open_file_location)) },
+                        leadingIcon = { Icon(Icons.Default.FolderOpen, contentDescription = null) },
+                        onClick = {
+                            contextMenuOffset = null
+                            onOpenFolder()
+                        }
+                    )
+                }
+                if (onShare != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.action_station_share)) },
+                        leadingIcon = { Icon(Icons.Default.Share, contentDescription = null) },
+                        onClick = {
+                            contextMenuOffset = null
+                            onShare()
+                        }
+                    )
+                }
+                if (onDeleteClick != null) {
+                    HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.action_delete), color = SolidRedError) },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(R.drawable.delete_24),
+                                contentDescription = null,
+                                tint = SolidRedError
+                            )
+                        },
+                        onClick = {
+                            contextMenuOffset = null
+                            onDeleteClick()
+                        }
                     )
                 }
             }

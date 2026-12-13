@@ -28,12 +28,22 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.MenuOpen
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isAltPressed
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.layout.AnimatedPane
 import androidx.compose.material3.adaptive.layout.PaneAdaptedValue
@@ -368,8 +378,136 @@ fun MainScreen(
 
     var isNavDrawerCollapsed by rememberSaveable { mutableStateOf(false) }
     var isSidePlayerCollapsed by rememberSaveable { mutableStateOf(false) }
+    var isSearchFieldFocused by remember { mutableStateOf(false) }
+    var searchFocusTrigger by remember { mutableIntStateOf(0) }
 
-    BoxWithConstraints(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    fun toggleRecordingShortcut() {
+        if (!showRecorderFeature) return
+        val recordManager = RecordManager.getInstance(context)
+        val recState = recordManager.recordingState.value
+        if (recState.isRecording) {
+            recordManager.stopRecording()
+        } else {
+            val station = playerUiState.currentStation ?: return
+            com.ounben.amaradio.recorder.requestRecordingNotificationPermissionIfNeeded(context)
+            recordManager.startRecording(station, 0L)
+        }
+    }
+
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .onPreviewKeyEvent { keyEvent ->
+                if (keyEvent.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+
+                val hasCtrl = keyEvent.isCtrlPressed && !keyEvent.isAltPressed && !keyEvent.isMetaPressed
+                val hasNoModifiers = !keyEvent.isCtrlPressed && !keyEvent.isAltPressed &&
+                    !keyEvent.isShiftPressed && !keyEvent.isMetaPressed
+
+                when {
+                    keyEvent.key == Key.Escape && hasNoModifiers -> {
+                        when {
+                            mainUiState.isSearching -> {
+                                mainViewModel.setSearchActive(false)
+                                searchViewModel.clearResults()
+                                true
+                            }
+                            isPlayerExpanded -> {
+                                isPlayerExpanded = false
+                                true
+                            }
+                            isSettingsSubScreen ||
+                                currentRoute == Screen.Alarm.route ||
+                                currentRoute == Screen.ScheduledRecordings.route -> {
+                                navController.popBackStack()
+                                true
+                            }
+                            else -> false
+                        }
+                    }
+
+                    keyEvent.key == Key.Spacebar && hasNoModifiers && !isSearchFieldFocused -> {
+                        playerViewModel.togglePlayPause()
+                        true
+                    }
+
+                    (hasCtrl && !keyEvent.isShiftPressed && keyEvent.key == Key.F) ||
+                        (hasNoModifiers && !isSearchFieldFocused && keyEvent.key == Key.Slash) -> {
+                        isPlayerExpanded = false
+                        mainViewModel.setSearchActive(true)
+                        if (mainUiState.searchQuery.isNotEmpty()) {
+                            searchViewModel.search(mainUiState.searchQuery)
+                        }
+                        searchFocusTrigger++
+                        true
+                    }
+
+                    hasCtrl && !keyEvent.isShiftPressed && keyEvent.key == Key.DirectionLeft -> {
+                        playerViewModel.skipToPrevious()
+                        true
+                    }
+
+                    hasCtrl && !keyEvent.isShiftPressed && keyEvent.key == Key.DirectionRight -> {
+                        playerViewModel.skipToNext()
+                        true
+                    }
+
+                    hasCtrl && !keyEvent.isShiftPressed && keyEvent.key == Key.One -> {
+                        if (mainUiState.isSearching) {
+                            mainViewModel.setSearchActive(false)
+                            searchViewModel.clearResults()
+                        }
+                        onNavItemClick(Screen.Stations)
+                        true
+                    }
+
+                    hasCtrl && !keyEvent.isShiftPressed && keyEvent.key == Key.Two -> {
+                        if (mainUiState.isSearching) {
+                            mainViewModel.setSearchActive(false)
+                            searchViewModel.clearResults()
+                        }
+                        onNavItemClick(Screen.Favourites)
+                        true
+                    }
+
+                    hasCtrl && !keyEvent.isShiftPressed && keyEvent.key == Key.Three -> {
+                        if (mainUiState.isSearching) {
+                            mainViewModel.setSearchActive(false)
+                            searchViewModel.clearResults()
+                        }
+                        onNavItemClick(Screen.History)
+                        true
+                    }
+
+                    hasCtrl && !keyEvent.isShiftPressed && keyEvent.key == Key.Four -> {
+                        if (mainUiState.isSearching) {
+                            mainViewModel.setSearchActive(false)
+                            searchViewModel.clearResults()
+                        }
+                        onNavItemClick(Screen.Settings)
+                        true
+                    }
+
+                    hasCtrl && !keyEvent.isShiftPressed && keyEvent.key == Key.G -> {
+                        mainViewModel.toggleGridView()
+                        true
+                    }
+
+                    hasCtrl && !keyEvent.isShiftPressed && keyEvent.key == Key.R && showRecorderFeature -> {
+                        toggleRecordingShortcut()
+                        true
+                    }
+
+                    hasCtrl && keyEvent.isShiftPressed && keyEvent.key == Key.S -> {
+                        performShufflePlay()
+                        true
+                    }
+
+                    else -> false
+                }
+            }
+    ) {
         // WindowSizeClass-driven adaptive layout (Compact < 600dp, Medium 600..839dp, Expanded >= 840dp).
         // currentWindowAdaptiveInfoV2() and maxWidth/maxHeight both honor AMARadioTheme's scaled LocalDensity.
         val adaptiveInfo = rememberAmaradioAdaptiveInfo(
@@ -507,7 +645,9 @@ fun MainScreen(
                     onExportPlaylist = { showExportPlaylistDialog = true },
                     onImportPlaylist = { playlistM3UActions.importPlaylist() },
                     onExportBackup = onExportBackup,
-                    onImportBackup = onImportBackup
+                    onImportBackup = onImportBackup,
+                    searchFocusTrigger = searchFocusTrigger,
+                    onSearchFieldFocusChanged = { focused -> isSearchFieldFocused = focused },
                 )
             },
         ) { innerPadding ->
@@ -532,25 +672,28 @@ fun MainScreen(
                             val toggleDesc = stringResource(
                                 if (isNavDrawerCollapsed) R.string.accessibility_menu else R.string.accessibility_close
                             )
-                            IconButton(
-                                onClick = { isNavDrawerCollapsed = !isNavDrawerCollapsed },
-                                modifier = Modifier
-                                    .padding(
-                                        start = if (showNavLabels) 12.dp else 0.dp,
-                                        top = 4.dp,
-                                        bottom = 4.dp,
+                            AmaradioTooltip(text = toggleDesc) {
+                                IconButton(
+                                    onClick = { isNavDrawerCollapsed = !isNavDrawerCollapsed },
+                                    modifier = Modifier
+                                        .padding(
+                                            start = if (showNavLabels) 12.dp else 0.dp,
+                                            top = 4.dp,
+                                            bottom = 4.dp,
+                                        )
+                                        .size(48.dp)
+                                        .amaradioFocusHover(shape = CircleShape)
+                                ) {
+                                    Icon(
+                                        imageVector = if (isNavDrawerCollapsed) {
+                                            Icons.Default.Menu
+                                        } else {
+                                            Icons.AutoMirrored.Filled.MenuOpen
+                                        },
+                                        contentDescription = toggleDesc,
+                                        tint = MaterialTheme.colorScheme.onSurface,
                                     )
-                                    .size(48.dp)
-                            ) {
-                                Icon(
-                                    imageVector = if (isNavDrawerCollapsed) {
-                                        Icons.Default.Menu
-                                    } else {
-                                        Icons.AutoMirrored.Filled.MenuOpen
-                                    },
-                                    contentDescription = toggleDesc,
-                                    tint = MaterialTheme.colorScheme.onSurface,
-                                )
+                                }
                             }
                         }
                     },

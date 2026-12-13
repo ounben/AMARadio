@@ -39,6 +39,8 @@ import com.ounben.amaradio.recorder.schedule.RecordingScheduleEditorSheet
 import com.ounben.amaradio.recorder.schedule.RecordingScheduleTimeCalculator
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.ui.AmaradioAmber
+import com.ounben.amaradio.ui.AmaradioTooltip
+import com.ounben.amaradio.ui.amaradioFocusHover
 import java.util.Locale
 
 @Composable
@@ -103,56 +105,65 @@ fun RecordButtonWithTimer(
     val quickUnlimitedRecordLabel = "$recordActionLabel ($infiniteLabel)"
     val canQuickRecordUnlimited = !isThisStationRecording && currentStation != null
 
+    val tooltipText = if (recordState.isRecording) {
+        "$stopActionLabel (Ctrl+R)"
+    } else {
+        "$recordActionLabel (Ctrl+R)"
+    }
+
     Box(modifier = modifier) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .minimumInteractiveComponentSize()
-                .size(48.dp)
-                .clip(CircleShape)
-                .semantics {
-                    contentDescription = if (recordState.isRecording) stopActionLabel else recordActionLabel
-                }
-                .combinedClickable(
-                    role = Role.Button,
-                    onClickLabel = if (isThisStationRecording) stopActionLabel else recordActionLabel,
-                    onLongClickLabel = if (canQuickRecordUnlimited) quickUnlimitedRecordLabel else null,
-                    onClick = {
-                        try {
-                            when {
-                                isThisStationRecording -> recordManager.stopRecording()
-                                else -> showTimerMenu = true
-                            }
-                        } catch (t: Throwable) {
-                            Log.e("RecordButtonWithTimer", "Record button click failed", t)
-                        }
-                    },
-                    onLongClick = if (canQuickRecordUnlimited) {
-                        {
+        AmaradioTooltip(text = tooltipText) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .minimumInteractiveComponentSize()
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .amaradioFocusHover(shape = CircleShape)
+                    .semantics {
+                        contentDescription = if (recordState.isRecording) stopActionLabel else recordActionLabel
+                    }
+                    .combinedClickable(
+                        role = Role.Button,
+                        onClickLabel = if (isThisStationRecording) stopActionLabel else recordActionLabel,
+                        onLongClickLabel = if (canQuickRecordUnlimited) quickUnlimitedRecordLabel else null,
+                        onClick = {
                             try {
-                                showTimerMenu = false
-                                val liveState = recordManager.recordingState.value
-                                if (liveState.isRecording && liveState.stationUuid != currentStation.StationUuid) {
-                                    pendingReplaceRequest = Pair(0L, liveState.stationName)
-                                } else if (!liveState.isRecording) {
-                                    requestRecordingNotificationPermissionIfNeeded(context)
-                                    recordManager.startRecording(currentStation, 0L)
+                                when {
+                                    isThisStationRecording -> recordManager.stopRecording()
+                                    else -> showTimerMenu = true
                                 }
                             } catch (t: Throwable) {
-                                Log.e("RecordButtonWithTimer", "Quick unlimited recording long-click failed", t)
+                                Log.e("RecordButtonWithTimer", "Record button click failed", t)
                             }
+                        },
+                        onLongClick = if (canQuickRecordUnlimited) {
+                            {
+                                try {
+                                    showTimerMenu = false
+                                    val liveState = recordManager.recordingState.value
+                                    if (liveState.isRecording && liveState.stationUuid != currentStation.StationUuid) {
+                                        pendingReplaceRequest = Pair(0L, liveState.stationName)
+                                    } else if (!liveState.isRecording) {
+                                        requestRecordingNotificationPermissionIfNeeded(context)
+                                        recordManager.startRecording(currentStation, 0L)
+                                    }
+                                } catch (t: Throwable) {
+                                    Log.e("RecordButtonWithTimer", "Quick unlimited recording long-click failed", t)
+                                }
+                            }
+                        } else {
+                            null
                         }
-                    } else {
-                        null
-                    }
+                    )
+            ) {
+                Icon(
+                    imageVector = if (recordState.isRecording) Icons.Filled.Stop else Icons.Filled.RadioButtonChecked,
+                    contentDescription = null,
+                    modifier = Modifier.size(if (recordState.isRecording) iconSize * 1.22f else iconSize),
+                    tint = if (recordState.isRecording) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
                 )
-        ) {
-            Icon(
-                imageVector = if (recordState.isRecording) Icons.Filled.Stop else Icons.Filled.RadioButtonChecked,
-                contentDescription = null,
-                modifier = Modifier.size(if (recordState.isRecording) iconSize * 1.22f else iconSize),
-                tint = if (recordState.isRecording) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-            )
+            }
         }
 
         DropdownMenu(

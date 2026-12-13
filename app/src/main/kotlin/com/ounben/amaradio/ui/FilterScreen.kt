@@ -719,12 +719,14 @@ fun CustomFilterField(
 
             IconButton(
                 onClick = { onClear() },
-                modifier = Modifier.size(28.dp)
+                modifier = Modifier
+                    .size(48.dp)
+                    .amaradioFocusHover(shape = androidx.compose.foundation.shape.CircleShape)
             ) {
                 Icon(
                     imageVector = Icons.Default.Close,
                     contentDescription = clearDescription,
-                    modifier = Modifier.size(18.dp),
+                    modifier = Modifier.size(20.dp),
                     tint = if (isFilled) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
                 )
             }
@@ -803,7 +805,9 @@ fun MultiSearchableSelectionDialog(
                     )
                     IconButton(
                         onClick = onDismiss,
-                        modifier = Modifier.size(36.dp)
+                        modifier = Modifier
+                            .size(48.dp)
+                            .amaradioFocusHover(shape = androidx.compose.foundation.shape.CircleShape)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close, 
@@ -973,7 +977,9 @@ fun SearchableSelectionDialog(
                     )
                     IconButton(
                         onClick = onDismiss,
-                        modifier = Modifier.size(36.dp)
+                        modifier = Modifier
+                            .size(48.dp)
+                            .amaradioFocusHover(shape = androidx.compose.foundation.shape.CircleShape)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close, 
@@ -1150,12 +1156,14 @@ fun DropdownFilterField(
 
             IconButton(
                 onClick = { onClear() },
-                modifier = Modifier.size(28.dp)
+                modifier = Modifier
+                    .size(48.dp)
+                    .amaradioFocusHover(shape = androidx.compose.foundation.shape.CircleShape)
             ) {
                 Icon(
                     imageVector = Icons.Default.Close,
                     contentDescription = clearDescription,
-                    modifier = Modifier.size(18.dp),
+                    modifier = Modifier.size(20.dp),
                     tint = if (isFilled) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
                 )
             }

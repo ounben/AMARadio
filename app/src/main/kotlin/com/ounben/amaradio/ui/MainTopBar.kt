@@ -2,6 +2,7 @@ package com.ounben.amaradio.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.ounben.amaradio.station.DataRadioStation
 import androidx.compose.foundation.text.KeyboardActions
@@ -20,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -69,7 +71,9 @@ fun MainTopBar(
     onExportPlaylist: () -> Unit = {},
     onImportPlaylist: () -> Unit = {},
     onExportBackup: () -> Unit = {},
-    onImportBackup: () -> Unit = {}
+    onImportBackup: () -> Unit = {},
+    searchFocusTrigger: Int = 0,
+    onSearchFieldFocusChanged: (Boolean) -> Unit = {},
 ) {
     val focusManager = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
@@ -83,9 +87,11 @@ fun MainTopBar(
         )
     }
 
-    LaunchedEffect(isSearching) {
+    LaunchedEffect(isSearching, searchFocusTrigger) {
         if (isSearching) {
-            focusRequester.requestFocus()
+            runCatching { focusRequester.requestFocus() }
+        } else {
+            onSearchFieldFocusChanged(false)
         }
     }
 
@@ -101,7 +107,11 @@ fun MainTopBar(
                                 onSearchQueryChange(newValue.text)
                             }
                         },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).focusRequester(focusRequester),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 56.dp)
+                            .focusRequester(focusRequester)
+                            .onFocusChanged { onSearchFieldFocusChanged(it.isFocused) },
                         placeholder = { Text(stringResource(R.string.searchpreference_search), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                         singleLine = true,
                         colors = TextFieldDefaults.colors(
@@ -167,33 +177,43 @@ fun MainTopBar(
             },
             navigationIcon = {
                 if (isSearching) {
-                    IconButton(
-                        onClick = { onSearchToggle(false) },
-                        modifier = Modifier.size(48.dp)
-                    ) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.accessibility_search_back),
-                            modifier = Modifier.size(24.dp)
-                        )
+                    val backDesc = stringResource(R.string.accessibility_search_back)
+                    AmaradioTooltip(text = backDesc) {
+                        IconButton(
+                            onClick = { onSearchToggle(false) },
+                            modifier = Modifier
+                                .size(48.dp)
+                                .amaradioFocusHover(shape = CircleShape)
+                        ) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = backDesc,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
                     }
                 }
             },
             actions = {
                 if (isSearching) {
                     if (searchQuery.isNotEmpty()) {
-                        IconButton(
-                            onClick = {
-                                textFieldValue = TextFieldValue("", TextRange(0))
-                                onSearchQueryChange("")
-                            },
-                            modifier = Modifier.size(48.dp)
-                        ) {
-                            Icon(
-                                Icons.Default.Clear,
-                                contentDescription = stringResource(R.string.accessibility_clear_text),
-                                modifier = Modifier.size(24.dp)
-                            )
+                        val clearDesc = stringResource(R.string.accessibility_clear_text)
+                        AmaradioTooltip(text = clearDesc) {
+                            IconButton(
+                                onClick = {
+                                    textFieldValue = TextFieldValue("", TextRange(0))
+                                    onSearchQueryChange("")
+                                },
+                                modifier = Modifier
+                                    .size(48.dp)
+                                    .amaradioFocusHover(shape = CircleShape)
+                            ) {
+                                Icon(
+                                    Icons.Default.Clear,
+                                    contentDescription = clearDesc,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                            }
                         }
                     }
                 } else {
@@ -201,24 +221,29 @@ fun MainTopBar(
                         horizontalArrangement = Arrangement.End,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        CastButton(modifier = Modifier.size(48.dp))
+                        CastButton(modifier = Modifier.size(48.dp).amaradioFocusHover(shape = CircleShape))
 
                         // Record Button with Timer
                         com.ounben.amaradio.recorder.RecordButtonWithTimer(
                             currentStation = currentStation,
                             iconSize = 24.dp,
-                            modifier = Modifier.size(48.dp)
+                            modifier = Modifier.size(48.dp).amaradioFocusHover(shape = CircleShape)
                         )
 
-                        IconButton(
-                            onClick = { onSearchToggle(true) },
-                            modifier = Modifier.size(48.dp)
-                        ) {
-                            Icon(
-                                Icons.Default.Search,
-                                contentDescription = stringResource(R.string.action_search),
-                                modifier = Modifier.size(24.dp)
-                            )
+                        val searchDesc = stringResource(R.string.action_search)
+                        AmaradioTooltip(text = "$searchDesc (Ctrl+F)") {
+                            IconButton(
+                                onClick = { onSearchToggle(true) },
+                                modifier = Modifier
+                                    .size(48.dp)
+                                    .amaradioFocusHover(shape = CircleShape)
+                            ) {
+                                Icon(
+                                    Icons.Default.Search,
+                                    contentDescription = searchDesc,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                            }
                         }
 
                         val isSleepTimerActive = sleepTimerRemainingMinutes > 0
@@ -237,44 +262,53 @@ fun MainTopBar(
                         } else {
                             null
                         }
-                        IconButton(
-                            onClick = onSleepTimerClick,
-                            modifier = Modifier
-                                .size(48.dp)
-                                .semantics {
-                                    if (sleepTimerStateDescription != null) {
-                                        stateDescription = sleepTimerStateDescription
+                        val sleepTimerDesc = stringResource(R.string.nav_item_add_sleep)
+                        AmaradioTooltip(text = sleepTimerStateDescription ?: sleepTimerDesc) {
+                            IconButton(
+                                onClick = onSleepTimerClick,
+                                modifier = Modifier
+                                    .size(48.dp)
+                                    .amaradioFocusHover(shape = CircleShape)
+                                    .semantics {
+                                        if (sleepTimerStateDescription != null) {
+                                            stateDescription = sleepTimerStateDescription
+                                        }
                                     }
+                            ) {
+                                if (isSleepTimerActive) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_timer_play_24dp),
+                                        contentDescription = sleepTimerDesc,
+                                        tint = AmaradioAmber,
+                                        modifier = Modifier.size(24.dp)
+                                    )
+                                } else {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Timer,
+                                        contentDescription = sleepTimerDesc,
+                                        tint = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.size(24.dp)
+                                    )
                                 }
-                        ) {
-                            if (isSleepTimerActive) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_timer_play_24dp),
-                                    contentDescription = stringResource(R.string.nav_item_add_sleep),
-                                    tint = AmaradioAmber,
-                                    modifier = Modifier.size(24.dp)
-                                )
-                            } else {
-                                Icon(
-                                    imageVector = Icons.Outlined.Timer,
-                                    contentDescription = stringResource(R.string.nav_item_add_sleep),
-                                    tint = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.size(24.dp)
-                                )
                             }
                         }
 
                         var showMenu by remember { mutableStateOf(false) }
+                        val menuDesc = stringResource(R.string.accessibility_menu)
                         Box {
-                            IconButton(
-                                onClick = { showMenu = true },
-                                modifier = Modifier.size(48.dp)
-                            ) {
-                                Icon(
-                                    Icons.Default.MoreVert,
-                                    contentDescription = stringResource(R.string.accessibility_menu),
-                                    modifier = Modifier.size(24.dp)
-                                )
+                            AmaradioTooltip(text = menuDesc) {
+                                IconButton(
+                                    onClick = { showMenu = true },
+                                    modifier = Modifier
+                                        .size(48.dp)
+                                        .amaradioFocusHover(shape = CircleShape)
+                                ) {
+                                    Icon(
+                                        Icons.Default.MoreVert,
+                                        contentDescription = menuDesc,
+                                        modifier = Modifier.size(24.dp)
+                                    )
+                                }
                             }
 
                             DropdownMenu(

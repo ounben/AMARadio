@@ -199,28 +199,35 @@ private fun ScrollEdgeButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Surface(
-        onClick = onClick,
-        modifier = modifier
-            .size(48.dp)
-            .semantics { role = Role.Button },
-        shape = RoundedCornerShape(8.dp),
-        color = MaterialTheme.colorScheme.surface,
-        contentColor = AmaradioAmber,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-        tonalElevation = 0.dp,
-        shadowElevation = 0.dp,
+    AmaradioTooltip(
+        text = contentDescription,
+        modifier = modifier,
+        above = true,
     ) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center,
+        Surface(
+            onClick = onClick,
+            modifier = Modifier
+                .size(48.dp)
+                .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                .semantics { role = Role.Button },
+            shape = RoundedCornerShape(8.dp),
+            color = MaterialTheme.colorScheme.surface,
+            contentColor = AmaradioAmber,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+            tonalElevation = 0.dp,
+            shadowElevation = 0.dp,
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = contentDescription,
-                tint = AmaradioAmber,
-                modifier = Modifier.size(28.dp),
-            )
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = contentDescription,
+                    tint = AmaradioAmber,
+                    modifier = Modifier.size(28.dp),
+                )
+            }
         }
     }
 }

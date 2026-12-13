@@ -8,7 +8,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.draganddrop.dragAndDropSource
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.ui.draganddrop.DragAndDropEvent
@@ -37,15 +36,21 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Radio
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.VerticalAlignTop
 import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
@@ -557,60 +562,100 @@ fun TrackListItem(
     itemCollectionInfo: CollectionItemInfo? = null
 ) {
     val context = LocalContext.current
-    Row(
+    val density = LocalDensity.current
+    var contextMenuOffset by remember { mutableStateOf<Offset?>(null) }
+
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
-            .combinedClickable(
-                onClickLabel = stringResource(R.string.detail_share),
-                onClick = onClick,
-                onLongClick = onLongClick
-            )
-            .then(
-                if (itemCollectionInfo != null) {
-                    Modifier.semantics { collectionItemInfo = itemCollectionInfo }
-                } else Modifier
-            )
-            .padding(vertical = 8.dp, horizontal = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .onSecondaryClick { offset -> contextMenuOffset = offset }
     ) {
-        Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-            TrackOrStationArtwork(
-                artUrl = track.artUrl,
-                stationName = track.stationName.ifEmpty { track.stationUuid },
-                stationUuid = track.stationUuid,
-                stationIconUrl = track.stationIconUrl,
-                modifier = Modifier.fillMaxSize()
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+                .amaradioFocusHover(shape = RoundedCornerShape(6.dp))
+                .combinedClickable(
+                    onClickLabel = stringResource(R.string.detail_share),
+                    onClick = onClick,
+                    onLongClick = onLongClick
+                )
+                .then(
+                    if (itemCollectionInfo != null) {
+                        Modifier.semantics { collectionItemInfo = itemCollectionInfo }
+                    } else Modifier
+                )
+                .padding(vertical = 8.dp, horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                TrackOrStationArtwork(
+                    artUrl = track.artUrl,
+                    stationName = track.stationName.ifEmpty { track.stationUuid },
+                    stationUuid = track.stationUuid,
+                    stationIconUrl = track.stationIconUrl,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                val displayTitle = track.track.ifBlank { track.title }
+                val displayArtist = if (track.track.isNotBlank()) track.artist else ""
+
+                Text(
+                    text = displayTitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                if (displayArtist.isNotBlank() && displayArtist != displayTitle) {
+                    Text(
+                        text = displayArtist,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+            Text(
+                text = track.getFormattedTime(context),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        Spacer(modifier = Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            val displayTitle = track.track.ifBlank { track.title }
-            val displayArtist = if (track.track.isNotBlank()) track.artist else ""
 
-            Text(
-                text = displayTitle,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            if (displayArtist.isNotBlank() && displayArtist != displayTitle) {
-                Text(
-                    text = displayArtist,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+        contextMenuOffset?.let { offset ->
+            val dpOffset = with(density) { DpOffset(offset.x.toDp(), offset.y.toDp()) }
+            DropdownMenu(
+                expanded = true,
+                onDismissRequest = { contextMenuOffset = null },
+                offset = dpOffset,
+                modifier = Modifier.background(MaterialTheme.colorScheme.surface)
+            ) {
+                val formatted = remember(track) { formatTrackInfo(track) }
+                DropdownMenuItem(
+                    text = { Text(stringResource(android.R.string.copy)) },
+                    leadingIcon = { Icon(Icons.Default.ContentCopy, contentDescription = null) },
+                    onClick = {
+                        val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+                        clipboard?.setPrimaryClip(ClipData.newPlainText("Track", formatted))
+                        showAppToast(context, R.string.notify_track_info_copied)
+                        contextMenuOffset = null
+                    }
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.detail_share)) },
+                    leadingIcon = { Icon(Icons.Default.Share, contentDescription = null) },
+                    onClick = {
+                        contextMenuOffset = null
+                        onLongClick()
+                    }
                 )
             }
         }
-        Text(
-            text = track.getFormattedTime(context),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
     }
 }
 
@@ -657,98 +702,191 @@ fun StationListItem(
         parts.joinToString(", ")
     }
     
-    Row(
+    val density = LocalDensity.current
+    var contextMenuOffset by remember { mutableStateOf<Offset?>(null) }
+
+    Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .padding(vertical = 8.dp, horizontal = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .onSecondaryClick { offset -> contextMenuOffset = offset }
     ) {
         Row(
             modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
-                .then(
-                    if (useInternalClickable) {
-                        Modifier.combinedClickable(
-                            onClick = onClick,
-                            onLongClick = onLongClick
-                        )
-                    } else Modifier.focusable()
-                )
-                .clearAndSetSemantics {
-                    contentDescription = accessibilityDesc
-                    if (itemCollectionInfo != null) {
-                        collectionItemInfo = itemCollectionInfo
-                    }
-                },
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min)
+                .padding(vertical = 8.dp, horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(modifier = Modifier.size(52.dp), contentAlignment = Alignment.Center) {
-                StationIcon(
-                    stationName = station.Name,
-                    stationUuid = station.StationUuid,
-                    iconUrl = station.IconUrl,
-                    modifier = Modifier.fillMaxSize()
-                )
-            }
-            Spacer(modifier = Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = station.Name,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    color = if (isPlaying) AmaradioAmber else MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = if (flagEmoji.isNotEmpty()) "$flagEmoji $details" else details,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    modifier = Modifier.clearAndSetSemantics {}
-                )
-                if (station.TagsAll.isNotEmpty()) {
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(8.dp))
+                    .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+                    .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                    .then(
+                        if (useInternalClickable) {
+                            Modifier.combinedClickable(
+                                onClick = onClick,
+                                onLongClick = onLongClick
+                            )
+                        } else Modifier.focusable()
+                    )
+                    .clearAndSetSemantics {
+                        contentDescription = accessibilityDesc
+                        if (itemCollectionInfo != null) {
+                            collectionItemInfo = itemCollectionInfo
+                        }
+                    },
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(modifier = Modifier.size(52.dp), contentAlignment = Alignment.Center) {
+                    StationIcon(
+                        stationName = station.Name,
+                        stationUuid = station.StationUuid,
+                        iconUrl = station.IconUrl,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = station.TagsAll,
-                        style = MaterialTheme.typography.labelSmall,
+                        text = station.Name,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        color = if (isPlaying) AmaradioAmber else MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = if (flagEmoji.isNotEmpty()) "$flagEmoji $details" else details,
+                        style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        modifier = Modifier.clearAndSetSemantics {}
                     )
+                    if (station.TagsAll.isNotEmpty()) {
+                        Text(
+                            text = station.TagsAll,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+            
+            if (dragHandle != null) {
+                dragHandle(Modifier.fillMaxHeight())
+            }
+
+            if (showFavoriteIcon) {
+                val favTooltip = stringResource(
+                    if (isFavorite) R.string.accessibility_favorite_selected
+                    else R.string.accessibility_favorite_not_selected
+                )
+                AmaradioTooltip(text = favTooltip, above = true) {
+                    Box(
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .size(48.dp)
+                            .clip(CircleShape)
+                            .amaradioFocusHover(shape = CircleShape)
+                            .combinedClickable(
+                                onClick = { 
+                                    if (!isFavorite) onFavoriteClick() 
+                                },
+                                onLongClick = onLongClick
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                            contentDescription = favTooltip,
+                            tint = if (isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
+                        )
+                    }
                 }
             }
         }
-        
-        if (dragHandle != null) {
-            dragHandle(Modifier.fillMaxHeight())
-        }
 
-        if (showFavoriteIcon) {
-            Box(
-                modifier = Modifier
-                    .minimumInteractiveComponentSize()
-                    .size(48.dp)
-                    .combinedClickable(
-                        onClick = { 
-                            if (!isFavorite) onFavoriteClick() 
-                        },
-                        onLongClick = onLongClick
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
+        contextMenuOffset?.let { offset ->
+            StationContextMenuDropdown(
+                station = station,
+                isFavorite = isFavorite,
+                offset = with(density) { DpOffset(offset.x.toDp(), offset.y.toDp()) },
+                onPlay = onClick,
+                onFavoriteClick = onFavoriteClick,
+                onMoreOptions = onLongClick,
+                onDismiss = { contextMenuOffset = null },
+            )
+        }
+    }
+}
+
+@Composable
+private fun StationContextMenuDropdown(
+    station: DataRadioStation,
+    isFavorite: Boolean,
+    offset: DpOffset,
+    onPlay: () -> Unit,
+    onFavoriteClick: () -> Unit,
+    onMoreOptions: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val context = LocalContext.current
+    DropdownMenu(
+        expanded = true,
+        onDismissRequest = onDismiss,
+        offset = offset,
+        modifier = Modifier.background(MaterialTheme.colorScheme.surface),
+    ) {
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.detail_play)) },
+            leadingIcon = { Icon(Icons.Default.PlayCircle, contentDescription = null, tint = AmaradioAmber) },
+            onClick = {
+                onDismiss()
+                onPlay()
+            },
+        )
+        DropdownMenuItem(
+            text = {
+                Text(
+                    stringResource(
+                        if (isFavorite) R.string.action_starred_remove else R.string.action_starred_add
+                    )
+                )
+            },
+            leadingIcon = {
                 Icon(
                     imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                    contentDescription = stringResource(
-                        if (isFavorite) R.string.accessibility_favorite_selected 
-                        else R.string.accessibility_favorite_not_selected
-                    ),
-                    tint = if (isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
+                    contentDescription = null,
+                    tint = if (isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-            }
-        }
+            },
+            onClick = {
+                onDismiss()
+                onFavoriteClick()
+            },
+        )
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.action_station_share)) },
+            leadingIcon = { Icon(Icons.Default.Share, contentDescription = null) },
+            onClick = {
+                onDismiss()
+                com.ounben.amaradio.station.StationActions.share(context, station)
+            },
+        )
+        HorizontalDivider(color = MaterialTheme.colorScheme.outline, thickness = 0.5.dp)
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.accessibility_menu)) },
+            leadingIcon = { Icon(Icons.Default.MoreVert, contentDescription = null) },
+            onClick = {
+                onDismiss()
+                onMoreOptions()
+            },
+        )
     }
 }
 
@@ -781,6 +919,8 @@ fun StationGridItem(
         station.Country
     }
     val context = LocalContext.current
+    val density = LocalDensity.current
+    var contextMenuOffset by remember { mutableStateOf<Offset?>(null) }
     val details = remember(station.ClickCount, station.Votes, station.Language, station.Bitrate, station.Codec) { 
         station.getShortDetails(context) 
     }
@@ -796,7 +936,8 @@ fun StationGridItem(
     Card(
         modifier = modifier
             .padding(4.dp)
-            .height(IntrinsicSize.Min),
+            .height(IntrinsicSize.Min)
+            .onSecondaryClick { offset -> contextMenuOffset = offset },
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         shape = RoundedCornerShape(12.dp)
@@ -805,7 +946,9 @@ fun StationGridItem(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
                     .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+                    .amaradioFocusHover(shape = RoundedCornerShape(12.dp))
                     .then(
                         if (useInternalClickable) {
                             Modifier.combinedClickable(
@@ -850,28 +993,48 @@ fun StationGridItem(
             }
 
             if (showFavoriteIcon) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .minimumInteractiveComponentSize()
-                        .size(48.dp)
-                        .combinedClickable(
-                            onClick = {
-                                if (!isFavorite) onFavoriteClick()
-                            },
-                            onLongClick = onLongClick
-                        ),
-                    contentAlignment = Alignment.Center
+                val favTooltip = stringResource(
+                    if (isFavorite) R.string.accessibility_favorite_selected
+                    else R.string.accessibility_favorite_not_selected
+                )
+                AmaradioTooltip(
+                    text = favTooltip,
+                    modifier = Modifier.align(Alignment.TopEnd),
+                    above = true,
                 ) {
-                    Icon(
-                        imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                        contentDescription = stringResource(
-                            if (isFavorite) R.string.accessibility_favorite_selected 
-                            else R.string.accessibility_favorite_not_selected
-                        ),
-                        tint = if (isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
-                    )
+                    Box(
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .size(48.dp)
+                            .clip(CircleShape)
+                            .amaradioFocusHover(shape = CircleShape)
+                            .combinedClickable(
+                                onClick = {
+                                    if (!isFavorite) onFavoriteClick()
+                                },
+                                onLongClick = onLongClick
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                            contentDescription = favTooltip,
+                            tint = if (isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
+                        )
+                    }
                 }
+            }
+
+            contextMenuOffset?.let { offset ->
+                StationContextMenuDropdown(
+                    station = station,
+                    isFavorite = isFavorite,
+                    offset = with(density) { DpOffset(offset.x.toDp(), offset.y.toDp()) },
+                    onPlay = onClick,
+                    onFavoriteClick = onFavoriteClick,
+                    onMoreOptions = onLongClick,
+                    onDismiss = { contextMenuOffset = null },
+                )
             }
         }
     }
@@ -1371,6 +1534,7 @@ fun CategoryListItem(
         modifier = Modifier
             .fillMaxWidth()
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+            .amaradioFocusHover(shape = RoundedCornerShape(6.dp))
             .clickable(onClick = onClick)
             .then(
                 if (itemCollectionInfo != null) {
