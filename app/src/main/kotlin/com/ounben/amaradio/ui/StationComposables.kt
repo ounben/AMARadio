@@ -740,7 +740,12 @@ fun StationListItem(
                     },
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(modifier = Modifier.size(52.dp), contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier
+                        .size(52.dp)
+                        .stationDragSource(station),
+                    contentAlignment = Alignment.Center
+                ) {
                     StationIcon(
                         stationName = station.Name,
                         stationUuid = station.StationUuid,
@@ -966,12 +971,19 @@ fun StationGridItem(
                     .padding(8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                StationIcon(
-                    stationName = station.Name,
-                    stationUuid = station.StationUuid,
-                    iconUrl = station.IconUrl,
-                    modifier = Modifier.size(80.dp)
-                )
+                Box(
+                    modifier = Modifier
+                        .size(80.dp)
+                        .stationDragSource(station),
+                    contentAlignment = Alignment.Center
+                ) {
+                    StationIcon(
+                        stationName = station.Name,
+                        stationUuid = station.StationUuid,
+                        iconUrl = station.IconUrl,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
                 Text(
                     text = station.Name,
                     style = MaterialTheme.typography.labelMedium,

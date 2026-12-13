@@ -49,13 +49,29 @@ fun CustomStationsTab(
     isFavorite: (String) -> Boolean
 ) {
     val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var showAddDialog by rememberSaveable { mutableStateOf(false) }
+    var droppedStreamName by rememberSaveable { mutableStateOf<String?>(null) }
+    var droppedStreamUrl by rememberSaveable { mutableStateOf<String?>(null) }
     var stationToEdit by rememberSaveable { mutableStateOf<DataRadioStation?>(null) }
     var stationToDelete by rememberSaveable { mutableStateOf<DataRadioStation?>(null) }
     var stationWithOptions by rememberSaveable { mutableStateOf<DataRadioStation?>(null) }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .externalMediaDropTarget(
+                context = context,
+                coroutineScope = coroutineScope,
+                onStreamUrlDropped = { dropped ->
+                    droppedStreamName = dropped.suggestedName
+                    droppedStreamUrl = dropped.streamUrl
+                    showAddDialog = true
+                },
+                onPlaylistFirstStationReady = onStationClick,
+            )
+    ) {
         if (uiState.filteredStations.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
                 Text(
@@ -112,11 +128,30 @@ fun CustomStationsTab(
 
     if (showAddDialog) {
         AddEditCustomStationDialog(
-            onDismiss = { showAddDialog = false },
+            initialName = droppedStreamName,
+            initialUrl = droppedStreamUrl,
+            onDismiss = {
+                showAddDialog = false
+                droppedStreamName = null
+                droppedStreamUrl = null
+            },
             onConfirm = { name, url, iconUri ->
                 viewModel.addCustomStation(name, url, iconUri)
                 showAddDialog = false
-            }
+                droppedStreamName = null
+                droppedStreamUrl = null
+            },
+            onPlayDirectly = { name, url ->
+                val directStation = DataRadioStation(
+                    Name = name.ifBlank { suggestStationNameFromUrl(url) },
+                    StationUuid = com.ounben.amaradio.CustomStationManager.generateUuidFromUrl(url),
+                    StreamUrl = url.trim(),
+                )
+                showAddDialog = false
+                droppedStreamName = null
+                droppedStreamUrl = null
+                onStationClick(directStation)
+            },
         )
     }
 
@@ -310,12 +345,16 @@ fun CustomStationOptionsDialog(
 @Composable
 fun AddEditCustomStationDialog(
     station: DataRadioStation? = null,
+    initialName: String? = null,
+    initialUrl: String? = null,
     onDismiss: () -> Unit,
-    onConfirm: (String, String, Uri?) -> Unit
+    onConfirm: (String, String, Uri?) -> Unit,
+    onPlayDirectly: ((String, String) -> Unit)? = null,
 ) {
-    var name by rememberSaveable(station?.StationUuid) { mutableStateOf(station?.Name ?: "") }
-    var url by rememberSaveable(station?.StationUuid) { mutableStateOf(station?.StreamUrl ?: "") }
-    var iconUri by rememberSaveable(station?.StationUuid) { mutableStateOf<Uri?>(null) }
+    val stateKey = station?.StationUuid ?: initialUrl ?: ""
+    var name by rememberSaveable(stateKey) { mutableStateOf(station?.Name ?: initialName ?: "") }
+    var url by rememberSaveable(stateKey) { mutableStateOf(station?.StreamUrl ?: initialUrl ?: "") }
+    var iconUri by rememberSaveable(stateKey) { mutableStateOf<Uri?>(null) }
     
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -423,19 +462,37 @@ fun AddEditCustomStationDialog(
         },
         confirmButton = {
             val isEnabled = name.isNotBlank() && url.isNotBlank()
-            TextButton(
-                onClick = { if (isEnabled) onConfirm(name, url, iconUri) },
-                enabled = isEnabled,
-                colors = ButtonDefaults.textButtonColors(
-                    contentColor = AmaradioAmber,
-                    disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                )
-            ) {
-                Text(
-                    text = stringResource(R.string.action_save),
-                    fontWeight = FontWeight.Bold,
-                    color = if (isEnabled) AmaradioAmber else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                )
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (onPlayDirectly != null) {
+                    TextButton(
+                        onClick = { if (url.isNotBlank()) onPlayDirectly(name, url) },
+                        enabled = url.isNotBlank(),
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                            disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        )
+                    ) {
+                        Text(
+                            text = stringResource(R.string.detail_play),
+                            fontWeight = FontWeight.Bold,
+                            color = if (url.isNotBlank()) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        )
+                    }
+                }
+                TextButton(
+                    onClick = { if (isEnabled) onConfirm(name, url, iconUri) },
+                    enabled = isEnabled,
+                    colors = ButtonDefaults.textButtonColors(
+                        contentColor = AmaradioAmber,
+                        disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                    )
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_save),
+                        fontWeight = FontWeight.Bold,
+                        color = if (isEnabled) AmaradioAmber else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                    )
+                }
             }
         },
         dismissButton = {

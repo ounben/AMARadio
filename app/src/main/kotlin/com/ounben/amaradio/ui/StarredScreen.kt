@@ -54,6 +54,8 @@ fun StarredScreen(
     onFavoriteClick: (DataRadioStation) -> Unit,
     isFavorite: (String) -> Boolean
 ) {
+    val context = LocalContext.current
+    val app = context.applicationContext as AMARadioApp
     val coroutineScope = rememberCoroutineScope()
     val pagerState = rememberPagerState(pageCount = { 2 })
 
@@ -68,6 +70,17 @@ fun StarredScreen(
     )
 
     val favUiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val onDropStationToList: (DataRadioStation, String?) -> Unit = { station, listId ->
+        if (listId != null) {
+            app.favoriteListManager.addStationToList(station, listId)
+            val listName = favUiState.favoriteLists.find { it.id == listId }?.name
+            val msg = if (!listName.isNullOrBlank()) "${station.Name} → $listName" else station.Name
+            showAppToast(context, msg)
+        } else {
+            app.favouriteManager.add(station)
+            showAppToast(context, "${station.Name} ★")
+        }
+    }
     val listToRename = remember(favUiState.favoriteLists, listToRenameId) {
         listToRenameId?.let { id -> favUiState.favoriteLists.find { it.id == id } }
     }
@@ -136,6 +149,7 @@ fun StarredScreen(
                                         onCreateListClick = { showCreateListDialog = true },
                                         onImportListClick = { playlistM3UActions.importPlaylist() },
                                         onManageListsClick = { showManageListsDialog = true },
+                                        onStationDroppedOnList = onDropStationToList,
                                         modifier = Modifier.width(240.dp).fillMaxHeight(),
                                     )
                                     VerticalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
@@ -162,7 +176,8 @@ fun StarredScreen(
                                         onSelectList = { viewModel.selectFavoriteList(it) },
                                         onCreateListClick = { showCreateListDialog = true },
                                         onImportListClick = { playlistM3UActions.importPlaylist() },
-                                        onManageListsClick = { showManageListsDialog = true }
+                                        onManageListsClick = { showManageListsDialog = true },
+                                        onStationDroppedOnList = onDropStationToList,
                                     )
                                     Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                                         StarredStationsListPane(
@@ -372,6 +387,7 @@ private fun FavoritePlaylistsSidebar(
     onCreateListClick: () -> Unit,
     onImportListClick: () -> Unit,
     onManageListsClick: () -> Unit,
+    onStationDroppedOnList: (DataRadioStation, String?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
@@ -459,6 +475,7 @@ private fun FavoritePlaylistsSidebar(
                     count = totalFavoritesCount,
                     isSelected = selectedListId == null,
                     onClick = { onSelectList(null) },
+                    onStationDropped = { station -> onStationDroppedOnList(station, null) },
                 )
             }
             items(lists, key = { it.id }) { list ->
@@ -467,6 +484,7 @@ private fun FavoritePlaylistsSidebar(
                     count = listItemCounts[list.id] ?: 0,
                     isSelected = selectedListId == list.id,
                     onClick = { onSelectList(list.id) },
+                    onStationDropped = { station -> onStationDroppedOnList(station, list.id) },
                 )
             }
         }
@@ -479,6 +497,7 @@ private fun FavoriteSidebarRow(
     count: Int,
     isSelected: Boolean,
     onClick: () -> Unit,
+    onStationDropped: ((DataRadioStation) -> Unit)? = null,
 ) {
     val containerColor = if (isSelected) {
         MaterialTheme.colorScheme.primaryContainer
@@ -496,6 +515,11 @@ private fun FavoriteSidebarRow(
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(8.dp))
             .background(containerColor)
+            .stationDropTarget(
+                enabled = onStationDropped != null,
+                highlightShape = RoundedCornerShape(8.dp),
+                onStationDropped = { station -> onStationDropped?.invoke(station) },
+            )
             .selectable(
                 selected = isSelected,
                 role = Role.Tab,

@@ -276,6 +276,31 @@ class FavoriteListManager(private val context: Context) {
         }
     }
 
+    /**
+     * Adds [station] to the target playlist [listId] (and to Favorites if not yet starred),
+     * preserving all other playlist assignments (used by Drag & Drop onto playlist targets).
+     */
+    fun addStationToList(station: DataRadioStation, listId: String) {
+        val app = context.applicationContext as? AMARadioApp
+        if (app != null && !app.favouriteManager.has(station.StationUuid)) {
+            app.favouriteManager.add(station)
+        }
+        scope.launch(Dispatchers.IO) {
+            val currentIds = dao.getListIdsForStation(station.StationUuid)
+            if (listId !in currentIds) {
+                val nextOrder = (dao.getMaxItemOrder(listId) ?: -1) + 1
+                dao.insertItem(
+                    FavoriteListItemEntity(
+                        listId = listId,
+                        stationUuid = station.StationUuid,
+                        displayOrder = nextOrder,
+                        addedAt = System.currentTimeMillis()
+                    )
+                )
+            }
+        }
+    }
+
     fun setListStations(
         listId: String,
         allFavoritesOrdered: List<DataRadioStation>,

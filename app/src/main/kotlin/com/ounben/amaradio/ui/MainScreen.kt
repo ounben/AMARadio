@@ -380,8 +380,16 @@ fun MainScreen(
     var isSidePlayerCollapsed by rememberSaveable { mutableStateOf(false) }
     var isTabletopOverlayDismissed by rememberSaveable { mutableStateOf(false) }
     var isFullscreenCoverActive by rememberSaveable { mutableStateOf(false) }
+    var droppedStreamNameForDialog by rememberSaveable { mutableStateOf<String?>(null) }
+    var droppedStreamUrlForDialog by rememberSaveable { mutableStateOf<String?>(null) }
+    val customStationsViewModel: CustomStationsViewModel = viewModel()
     var isSearchFieldFocused by remember { mutableStateOf(false) }
     var searchFocusTrigger by remember { mutableIntStateOf(0) }
+
+    val playStationRespectingExternal: (DataRadioStation) -> Unit = { station ->
+        if (sharedPrefHasExternalPlayer(context)) showPlayerSelectorDialog = station
+        else playerViewModel.play(station)
+    }
 
     fun toggleRecordingShortcut() {
         if (!showRecorderFeature) return
@@ -400,6 +408,17 @@ fun MainScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .externalMediaDropTarget(
+                context = context,
+                coroutineScope = coroutineScope,
+                onStreamUrlDropped = { dropped ->
+                    droppedStreamNameForDialog = dropped.suggestedName
+                    droppedStreamUrlForDialog = dropped.streamUrl
+                },
+                onPlaylistFirstStationReady = { station ->
+                    playStationRespectingExternal(station)
+                },
+            )
             .onPreviewKeyEvent { keyEvent ->
                 if (keyEvent.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
 
@@ -754,6 +773,14 @@ fun MainScreen(
                             NavigationSuiteItem(
                                 navigationSuiteType = navigationSuiteType,
                                 selected = isNavItemSelected(screen),
+                                modifier = Modifier.stationDropTarget(
+                                    enabled = screen == Screen.Favourites,
+                                    highlightShape = RoundedCornerShape(12.dp),
+                                    onStationDropped = { station ->
+                                        app.favouriteManager.add(station)
+                                        showAppToast(context, "${station.Name} ★")
+                                    },
+                                ),
                                 onClick = {
                                     // Side navigation stays visible while searching: leave search before navigating
                                     if (isSideNavigation && mainUiState.isSearching) {
@@ -1171,6 +1198,12 @@ fun MainScreen(
                             )
                             .align(Alignment.BottomCenter)
                             .background(MaterialTheme.colorScheme.surfaceVariant)
+                            .stationDropTarget(
+                                highlightShape = RoundedCornerShape(4.dp),
+                                onStationDropped = { station ->
+                                    playStationRespectingExternal(station)
+                                },
+                            )
                             .draggable(
                                 orientation = Orientation.Vertical,
                                 state = rememberDraggableState { /* ignore delta */ },
@@ -1255,7 +1288,16 @@ fun MainScreen(
                                 },
                                 supportingPane = {
                                     AnimatedPane(modifier = Modifier.fillMaxSize()) {
-                                        Column(modifier = Modifier.fillMaxSize()) {
+                                        Column(
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .stationDropTarget(
+                                                    highlightShape = RoundedCornerShape(4.dp),
+                                                    onStationDropped = { station ->
+                                                        playStationRespectingExternal(station)
+                                                    },
+                                                )
+                                        ) {
                                             RecordingStatusBar()
                                             if (playerUiState.currentStation != null) {
                                                 SidePanelPlayer(
@@ -1285,7 +1327,14 @@ fun MainScreen(
                                 CollapsedSidePlayerStrip(
                                     playerViewModel = playerViewModel,
                                     onExpand = { isSidePlayerCollapsed = false },
-                                    modifier = Modifier.fillMaxHeight(),
+                                    modifier = Modifier
+                                        .fillMaxHeight()
+                                        .stationDropTarget(
+                                            highlightShape = RoundedCornerShape(4.dp),
+                                            onStationDropped = { station ->
+                                                playStationRespectingExternal(station)
+                                            },
+                                        ),
                                 )
                             }
                         }
@@ -1362,6 +1411,31 @@ fun MainScreen(
             playerViewModel = playerViewModel,
             onDismiss = { showPlayerSelectorDialog = null }
         ) 
+    }
+    droppedStreamUrlForDialog?.let { droppedUrl ->
+        AddEditCustomStationDialog(
+            initialName = droppedStreamNameForDialog,
+            initialUrl = droppedUrl,
+            onDismiss = {
+                droppedStreamNameForDialog = null
+                droppedStreamUrlForDialog = null
+            },
+            onConfirm = { name, url, iconUri ->
+                customStationsViewModel.addCustomStation(name, url, iconUri)
+                droppedStreamNameForDialog = null
+                droppedStreamUrlForDialog = null
+            },
+            onPlayDirectly = { name, url ->
+                val directStation = DataRadioStation(
+                    Name = name.ifBlank { suggestStationNameFromUrl(url) },
+                    StationUuid = com.ounben.amaradio.CustomStationManager.generateUuidFromUrl(url),
+                    StreamUrl = url.trim(),
+                )
+                droppedStreamNameForDialog = null
+                droppedStreamUrlForDialog = null
+                playStationRespectingExternal(directStation)
+            },
+        )
     }
     showDeleteConfirmDialog?.let { msgRes ->
         val isDark = isSystemInDarkTheme()

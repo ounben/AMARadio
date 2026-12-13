@@ -6,6 +6,7 @@ import android.provider.OpenableColumns
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -22,8 +23,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
@@ -92,8 +96,10 @@ import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.ui.AmaradioAmber
 import com.ounben.amaradio.ui.BindListScrollRangeAccessibility
 import com.ounben.amaradio.ui.DialogScrollNavigationRow
+import com.ounben.amaradio.ui.StationDragSessionState
 import com.ounben.amaradio.ui.StationIcon
 import com.ounben.amaradio.ui.listItemSemantics
+import com.ounben.amaradio.ui.stationDropTarget
 import com.ounben.amaradio.ui.verticalScrollbar
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -112,6 +118,7 @@ fun FavoritePlaylistFilterBar(
     onCreateListClick: () -> Unit,
     onImportListClick: () -> Unit = {},
     onManageListsClick: () -> Unit,
+    onStationDroppedOnList: ((DataRadioStation, String?) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     var showDropdown by remember { mutableStateOf(false) }
@@ -129,6 +136,7 @@ fun FavoritePlaylistFilterBar(
         modifier = modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.secondary
     ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -142,6 +150,13 @@ fun FavoritePlaylistFilterBar(
                     onClick = { showDropdown = true },
                     modifier = Modifier
                         .fillMaxWidth()
+                        .stationDropTarget(
+                            enabled = onStationDroppedOnList != null,
+                            highlightShape = RoundedCornerShape(8.dp),
+                            onStationDropped = { station ->
+                                onStationDroppedOnList?.invoke(station, selectedListId)
+                            },
+                        )
                         .semantics(mergeDescendants = true) {
                             contentDescription = filterSemanticsDesc
                         },
@@ -297,6 +312,57 @@ fun FavoritePlaylistFilterBar(
                     modifier = Modifier.size(20.dp)
                 )
             }
+        }
+
+        AnimatedVisibility(
+            visible = onStationDroppedOnList != null &&
+                StationDragSessionState.isDraggingStation &&
+                lists.isNotEmpty()
+        ) {
+            LazyRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 6.dp),
+                contentPadding = PaddingValues(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                items(lists, key = { it.id }) { list ->
+                    FilterChip(
+                        selected = selectedListId == list.id,
+                        onClick = { onSelectList(list.id) },
+                        modifier = Modifier.stationDropTarget(
+                            highlightShape = RoundedCornerShape(8.dp),
+                            onStationDropped = { station ->
+                                onStationDroppedOnList?.invoke(station, list.id)
+                            },
+                        ),
+                        label = {
+                            Text(
+                                text = list.name,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.PlaylistAdd,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            labelColor = MaterialTheme.colorScheme.onSurface,
+                            iconColor = AmaradioAmber,
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = AmaradioAmber,
+                            selectedLeadingIconColor = AmaradioAmber,
+                        ),
+                    )
+                }
+            }
+        }
         }
     }
 }
