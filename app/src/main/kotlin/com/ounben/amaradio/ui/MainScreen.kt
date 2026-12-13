@@ -26,8 +26,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.MenuOpen
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItem
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -40,6 +45,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.content.edit
 import com.ounben.amaradio.Utils
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -346,21 +352,71 @@ fun MainScreen(
         searchViewModel.clearResults()
     }
 
-    BoxWithConstraints(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        // Landscape screens (car tablets, tablets, phones held sideways) use a wide layout:
-        // navigation rail on the left and a permanent player column on the right, instead of
-        // bottom bar + mini player, which together take almost half of a landscape screen's height.
-        // maxWidth/maxHeight already include the app's own UI scale (see Theme.kt).
-        val useWideLayout = maxWidth > maxHeight && maxWidth >= 560.dp
-        val sidePanelWidth = (maxWidth * 0.36f).coerceIn(300.dp, 440.dp)
-        val showSidePlayer = useWideLayout && playerUiState.currentStation != null
+    var isNavDrawerCollapsed by rememberSaveable { mutableStateOf(false) }
 
-        // The expandable full-screen player is not used in the wide layout
-        LaunchedEffect(useWideLayout) {
-            if (useWideLayout) isPlayerExpanded = false
+    BoxWithConstraints(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        // WindowSizeClass-driven adaptive layout (Compact < 600dp, Medium 600..839dp, Expanded >= 840dp).
+        // currentWindowAdaptiveInfoV2() and maxWidth/maxHeight both honor AMARadioTheme's scaled LocalDensity.
+        val adaptiveInfo = rememberAmaradioAdaptiveInfo(
+            availableWidth = maxWidth,
+            availableHeight = maxHeight,
+        )
+        val navigationSuiteType = adaptiveInfo.resolveNavigationSuiteType(
+            isSearching = mainUiState.isSearching,
+            isExpandedDrawerCollapsed = isNavDrawerCollapsed,
+        )
+        val isSideNavigation =
+            navigationSuiteType == NavigationSuiteType.WideNavigationRailCollapsed ||
+                navigationSuiteType == NavigationSuiteType.WideNavigationRailExpanded
+        val showNavLabels = navigationSuiteType == NavigationSuiteType.WideNavigationRailExpanded
+        val useSidePlayer = adaptiveInfo.useSidePlayerLayout
+        val showSidePlayer = useSidePlayer && playerUiState.currentStation != null
+
+        // The expandable full-screen player is not used when the permanent side player column is active
+        LaunchedEffect(useSidePlayer) {
+            if (useSidePlayer) isPlayerExpanded = false
+        }
+
+        val navigationSuiteColors = NavigationSuiteDefaults.colors(
+            shortNavigationBarContainerColor = MaterialTheme.colorScheme.surface,
+            shortNavigationBarContentColor = MaterialTheme.colorScheme.onSurface,
+            wideNavigationRailColors = WideNavigationRailDefaults.colors(
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+            ),
+            navigationBarContainerColor = MaterialTheme.colorScheme.surface,
+            navigationBarContentColor = MaterialTheme.colorScheme.onSurface,
+            navigationRailContainerColor = MaterialTheme.colorScheme.surface,
+            navigationRailContentColor = MaterialTheme.colorScheme.onSurface,
+            navigationDrawerContainerColor = MaterialTheme.colorScheme.surface,
+            navigationDrawerContentColor = MaterialTheme.colorScheme.onSurface,
+        )
+        val navItemColors = if (isSideNavigation) {
+            WideNavigationRailItemDefaults.colors(
+                selectedIconColor = AmaradioAmber,
+                selectedTextColorTopIconPosition = AmaradioAmber,
+                selectedTextColorStartIconPosition = AmaradioAmber,
+                selectedIndicatorColor = if (showNavLabels) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    Color.Transparent
+                },
+                unselectedIconColor = MaterialTheme.colorScheme.onSurface,
+                unselectedTextColor = MaterialTheme.colorScheme.onSurface,
+            )
+        } else {
+            ShortNavigationBarItemDefaults.colors(
+                selectedIconColor = AmaradioAmber,
+                selectedTextColorTopIconPosition = AmaradioAmber,
+                selectedTextColorStartIconPosition = AmaradioAmber,
+                selectedIndicatorColor = Color.Transparent,
+                unselectedIconColor = MaterialTheme.colorScheme.onSurface,
+                unselectedTextColor = MaterialTheme.colorScheme.onSurface,
+            )
         }
 
         CompositionLocalProvider(
+            LocalAmaradioAdaptiveInfo provides adaptiveInfo,
             LocalScrollNavigationController provides scrollNavigationController,
             com.ounben.amaradio.recorder.schedule.LocalOpenScheduledRecordings provides if (showRecorderFeature) {
                 { openScheduledRecordings() }
@@ -369,6 +425,7 @@ fun MainScreen(
             }
         ) {
         Scaffold(
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
                 MainTopBar(
                     isSearching = mainUiState.isSearching,
@@ -436,69 +493,104 @@ fun MainScreen(
                     onImportBackup = onImportBackup
                 )
             },
-            bottomBar = {
-                if (!useWideLayout && !mainUiState.isSearching) {
-                    NavigationBar(
-                        modifier = Modifier
-                            .navigationBarsPadding()
-                            .height(64.dp),
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        contentColor = MaterialTheme.colorScheme.onSurface,
-                        tonalElevation = 0.dp,
-                        windowInsets = WindowInsets(0, 0, 0, 0)
-                    ) {
-                        navItems.forEach { screen ->
-                            NavigationBarItem(
-                                icon = { Icon(screen.icon, contentDescription = stringResource(screen.titleRes)) },
-                                selected = isNavItemSelected(screen),
-                                onClick = { onNavItemClick(screen) },
-                                colors = NavigationBarItemDefaults.colors(
-                                    selectedIconColor = AmaradioAmber,
-                                    selectedTextColor = AmaradioAmber,
-                                    indicatorColor = Color.Transparent,
-                                    unselectedIconColor = MaterialTheme.colorScheme.onSurface
-                                )
-                            )
-                        }
-                    }
-                }
-            }
         ) { innerPadding ->
-            Row(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
-                if (useWideLayout) {
-                    // Landscape: vertical navigation rail with icons only (no text labels)
-                    NavigationRail(
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        contentColor = MaterialTheme.colorScheme.onSurface,
-                        windowInsets = WindowInsets(0, 0, 0, 0)
-                    ) {
-                        Spacer(modifier = Modifier.weight(1f))
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .consumeWindowInsets(WindowInsets.statusBars)
+            ) {
+                NavigationSuiteScaffold(
+                    navigationSuiteType = navigationSuiteType,
+                    navigationSuiteColors = navigationSuiteColors,
+                    containerColor = MaterialTheme.colorScheme.background,
+                    contentColor = MaterialTheme.colorScheme.onBackground,
+                    navigationItemVerticalArrangement = if (adaptiveInfo.supportsExpandedNavDrawer) {
+                        Arrangement.Top
+                    } else {
+                        Arrangement.Center
+                    },
+                    primaryActionContent = {
+                        if (adaptiveInfo.supportsExpandedNavDrawer) {
+                            val toggleDesc = stringResource(
+                                if (isNavDrawerCollapsed) R.string.accessibility_menu else R.string.accessibility_close
+                            )
+                            IconButton(
+                                onClick = { isNavDrawerCollapsed = !isNavDrawerCollapsed },
+                                modifier = Modifier
+                                    .padding(
+                                        start = if (showNavLabels) 12.dp else 0.dp,
+                                        top = 4.dp,
+                                        bottom = 4.dp,
+                                    )
+                                    .size(48.dp)
+                            ) {
+                                Icon(
+                                    imageVector = if (isNavDrawerCollapsed) {
+                                        Icons.Default.Menu
+                                    } else {
+                                        Icons.AutoMirrored.Filled.MenuOpen
+                                    },
+                                    contentDescription = toggleDesc,
+                                    tint = MaterialTheme.colorScheme.onSurface,
+                                )
+                            }
+                        }
+                    },
+                    navigationItems = {
                         navItems.forEach { screen ->
-                            NavigationRailItem(
-                                icon = { Icon(screen.icon, contentDescription = stringResource(screen.titleRes)) },
+                            val titleText = stringResource(screen.titleRes)
+                            NavigationSuiteItem(
+                                navigationSuiteType = navigationSuiteType,
                                 selected = isNavItemSelected(screen),
                                 onClick = {
-                                    // The rail stays visible while searching: leave search before navigating
-                                    if (mainUiState.isSearching) {
+                                    // Side navigation stays visible while searching: leave search before navigating
+                                    if (isSideNavigation && mainUiState.isSearching) {
                                         mainViewModel.setSearchActive(false)
                                         searchViewModel.clearResults()
                                     }
                                     onNavItemClick(screen)
                                 },
-                                alwaysShowLabel = false,
-                                colors = NavigationRailItemDefaults.colors(
-                                    selectedIconColor = AmaradioAmber,
-                                    indicatorColor = Color.Transparent,
-                                    unselectedIconColor = MaterialTheme.colorScheme.onSurface
-                                )
+                                icon = {
+                                    Icon(
+                                        imageVector = screen.icon,
+                                        contentDescription = if (showNavLabels) null else titleText,
+                                    )
+                                },
+                                label = if (showNavLabels) {
+                                    {
+                                        Text(
+                                            text = titleText,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                } else {
+                                    null
+                                },
+                                colors = navItemColors,
                             )
                         }
-                        Spacer(modifier = Modifier.weight(1f))
-                    }
-                    VerticalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
-                }
+                    },
+                ) {
+                    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                        val sidePanelWidth = (maxWidth * 0.36f).coerceIn(280.dp, 440.dp)
+                        val contentRowModifier = Modifier
+                            .fillMaxSize()
+                            .then(
+                                if (isSideNavigation || navigationSuiteType == NavigationSuiteType.None) {
+                                    Modifier.navigationBarsPadding()
+                                } else {
+                                    Modifier
+                                }
+                            )
 
-                Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                        Row(modifier = contentRowModifier) {
+                            if (isSideNavigation) {
+                                VerticalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
+                            }
+
+                            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
                     val showRecorder = remember(context) {
                         try {
                             context.resources.getBoolean(R.bool.show_recorder_button)
@@ -519,7 +611,7 @@ fun MainScreen(
 
                     // Dynamically track the measured MiniPlayer + RecordingStatusBar height so content
                     // never clips or overlaps at large font/UI scales or in split-screen windows.
-                    // In the wide layout the player has its own column, so nothing overlaps the content.
+                    // When the permanent side player column is active, nothing overlaps the content.
                     val density = LocalDensity.current
                     var miniPlayerHeightPx by remember { mutableIntStateOf(0) }
                     val miniPlayerHeightDp = with(density) { miniPlayerHeightPx.toDp() }
@@ -527,11 +619,11 @@ fun MainScreen(
                     val wideRecordingBarHeightDp = with(density) { wideRecordingBarHeightPx.toDp() }
                     val fallbackBottomPadding = if (isRecording) 158.dp else 110.dp
                     val contentBottomPadding = when {
-                        useWideLayout -> 0.dp
+                        useSidePlayer -> 0.dp
                         miniPlayerHeightDp > 0.dp -> miniPlayerHeightDp
                         else -> fallbackBottomPadding
                     }
-                    val contentTopPadding = if (useWideLayout && !showSidePlayer && isRecording) {
+                    val contentTopPadding = if (useSidePlayer && !showSidePlayer && isRecording) {
                         if (wideRecordingBarHeightDp > 0.dp) wideRecordingBarHeightDp else 48.dp
                     } else {
                         0.dp
@@ -703,7 +795,7 @@ fun MainScreen(
                     }
 
                     // Permanently visible bottom-right Scroll-to-Top / Scroll-to-Bottom buttons positioned above the MiniPlayer
-                    val baseBottomPadding = if (useWideLayout) {
+                    val baseBottomPadding = if (useSidePlayer) {
                         16.dp
                     } else if (miniPlayerHeightDp > 0.dp) {
                         miniPlayerHeightDp + 12.dp
@@ -742,7 +834,7 @@ fun MainScreen(
                     }
 
                     // MiniPlayer / FullPlayer Container (portrait and narrow screens only)
-                    if (!useWideLayout) Box(
+                    if (!useSidePlayer) Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .then(
@@ -830,25 +922,28 @@ fun MainScreen(
                         }
                     }
 
-                    if (useWideLayout && !showSidePlayer) {
+                    if (useSidePlayer && !showSidePlayer) {
                         RecordingStatusBar(
                             modifier = Modifier
                                 .align(Alignment.TopCenter)
                                 .onSizeChanged { wideRecordingBarHeightPx = it.height }
                         )
                     }
-                }
+                            }
 
-                // Wide layout: the player is always visible in its own column on the right
-                if (showSidePlayer) {
-                    VerticalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
-                    Column(modifier = Modifier.width(sidePanelWidth).fillMaxHeight()) {
-                        RecordingStatusBar()
-                        SidePanelPlayer(
-                            playerViewModel = playerViewModel,
-                            trackHistoryViewModel = trackHistoryViewModel,
-                            modifier = Modifier.weight(1f).fillMaxWidth()
-                        )
+                            // Wide layout: the player is always visible in its own column on the right
+                            if (showSidePlayer) {
+                                VerticalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
+                                Column(modifier = Modifier.width(sidePanelWidth).fillMaxHeight()) {
+                                    RecordingStatusBar()
+                                    SidePanelPlayer(
+                                        playerViewModel = playerViewModel,
+                                        trackHistoryViewModel = trackHistoryViewModel,
+                                        modifier = Modifier.weight(1f).fillMaxWidth()
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
