@@ -190,36 +190,39 @@ fun AudioOutputSwitcherButton(
     tooltipAbove: Boolean = true,
 ) {
     val context = LocalContext.current
+    val isInPreview = androidx.compose.ui.platform.LocalInspectionMode.current
     var deviceRefreshTick by remember { mutableIntStateOf(0) }
     var showFallbackDialog by remember { mutableStateOf(false) }
 
-    DisposableEffect(context) {
-        val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-        val callback = object : AudioDeviceCallback() {
-            override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>?) {
-                deviceRefreshTick++
-            }
+    if (!isInPreview) {
+        DisposableEffect(context) {
+            val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+            val callback = object : AudioDeviceCallback() {
+                override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>?) {
+                    deviceRefreshTick++
+                }
 
-            override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>?) {
-                deviceRefreshTick++
+                override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>?) {
+                    deviceRefreshTick++
+                }
             }
-        }
-        try {
-            audioManager?.registerAudioDeviceCallback(callback, null)
-        } catch (t: Throwable) {
-            Log.w(AUDIO_SWITCHER_TAG, "Failed registering AudioDeviceCallback", t)
-        }
-        onDispose {
             try {
-                audioManager?.unregisterAudioDeviceCallback(callback)
+                audioManager?.registerAudioDeviceCallback(callback, null)
             } catch (t: Throwable) {
-                Log.w(AUDIO_SWITCHER_TAG, "Failed unregistering AudioDeviceCallback", t)
+                Log.w(AUDIO_SWITCHER_TAG, "Failed registering AudioDeviceCallback", t)
+            }
+            onDispose {
+                try {
+                    audioManager?.unregisterAudioDeviceCallback(callback)
+                } catch (t: Throwable) {
+                    Log.w(AUDIO_SWITCHER_TAG, "Failed unregistering AudioDeviceCallback", t)
+                }
             }
         }
     }
 
-    val outputDevices = remember(context, deviceRefreshTick) {
-        queryOutputDevices(context)
+    val outputDevices = remember(context, deviceRefreshTick, isInPreview) {
+        if (isInPreview) emptyList() else queryOutputDevices(context)
     }
     val actionLabel = stringResource(R.string.action_audio_output)
 

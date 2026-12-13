@@ -216,13 +216,13 @@ fun Modifier.stationDropTarget(
 
 fun suggestStationNameFromUrl(url: String): String {
     return try {
-        val uri = Uri.parse(url)
-        val lastSeg = uri.lastPathSegment
-            ?.substringBefore('?')
-            ?.replace(Regex("""\.(m3u8?|pls|mp3|aac|ogg|opus)$""", RegexOption.IGNORE_CASE), "")
-            ?.replace(Regex("""[_-]+"""), " ")
-            ?.trim()
-            .orEmpty()
+        val uri = java.net.URI(url.trim())
+        val rawPath = uri.path?.trimEnd('/').orEmpty()
+        val lastSeg = rawPath
+            .substringAfterLast('/', "")
+            .replace(Regex("""\.(m3u8?|pls|mp3|aac|ogg|opus)$""", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("""[_-]+"""), " ")
+            .trim()
         if (lastSeg.length >= 2) {
             lastSeg
         } else {

@@ -141,6 +141,23 @@ fun StationIcon(
     val placeholderText = remember(stationName) { StationPlaceholderUtils.extractPlaceholderText(stationName) }
     val placeholderColor = remember(stationUuid) { Color(StationPlaceholderUtils.getPlaceholderColor(stationUuid)) }
 
+    if (androidx.compose.ui.platform.LocalInspectionMode.current) {
+        Box(
+            modifier = modifier
+                .clip(RoundedCornerShape(cornerRadius))
+                .background(placeholderColor),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = placeholderText,
+                color = Color.White,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+        }
+        return
+    }
+
     val finalIconUri = remember(stationUuid, iconUrl) {
         try {
             val iconDir = File(context.filesDir, "station_icons")

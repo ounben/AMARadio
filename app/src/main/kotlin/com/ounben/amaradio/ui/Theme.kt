@@ -153,17 +153,22 @@ fun AMARadioTheme(
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
+    val isInPreview = androidx.compose.ui.platform.LocalInspectionMode.current
 
-    val useDarkTheme = when (Utils.getTheme(context)) {
-        "dark" -> true
-        "light" -> false
-        else -> darkTheme
+    val useDarkTheme = if (isInPreview) {
+        darkTheme
+    } else {
+        when (Utils.getTheme(context)) {
+            "dark" -> true
+            "light" -> false
+            else -> darkTheme
+        }
     }
 
     val colorScheme = if (useDarkTheme) AmaradioDarkColorScheme else AmaradioLightColorScheme
 
     val view = LocalView.current
-    if (!view.isInEditMode) {
+    if (!view.isInEditMode && !isInPreview) {
         SideEffect {
             try {
                 val window = view.context.findActivity()?.window ?: return@SideEffect
@@ -177,29 +182,33 @@ fun AMARadioTheme(
         }
     }
 
-    var scale by remember(context) { mutableFloatStateOf(UiScaler.getScaleFactor(context)) }
-    DisposableEffect(context) {
-        val prefs = try {
-            PreferenceManager.getDefaultSharedPreferences(context)
-        } catch (t: Throwable) {
-            Log.w("AMARadioTheme", "Failed to access SharedPreferences for UI scale", t)
-            null
-        }
-        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-            if (key == UiScaler.PREF_KEY_UI_SCALE) {
-                scale = UiScaler.getScaleFactor(context)
-            }
-        }
-        try {
-            prefs?.registerOnSharedPreferenceChangeListener(listener)
-        } catch (t: Throwable) {
-            Log.w("AMARadioTheme", "Failed to register UI scale preference listener", t)
-        }
-        onDispose {
-            try {
-                prefs?.unregisterOnSharedPreferenceChangeListener(listener)
+    var scale by remember(context, isInPreview) {
+        mutableFloatStateOf(if (isInPreview) 1f else UiScaler.getScaleFactor(context))
+    }
+    if (!isInPreview) {
+        DisposableEffect(context) {
+            val prefs = try {
+                PreferenceManager.getDefaultSharedPreferences(context)
             } catch (t: Throwable) {
-                Log.w("AMARadioTheme", "Failed to unregister UI scale preference listener", t)
+                Log.w("AMARadioTheme", "Failed to access SharedPreferences for UI scale", t)
+                null
+            }
+            val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+                if (key == UiScaler.PREF_KEY_UI_SCALE) {
+                    scale = UiScaler.getScaleFactor(context)
+                }
+            }
+            try {
+                prefs?.registerOnSharedPreferenceChangeListener(listener)
+            } catch (t: Throwable) {
+                Log.w("AMARadioTheme", "Failed to register UI scale preference listener", t)
+            }
+            onDispose {
+                try {
+                    prefs?.unregisterOnSharedPreferenceChangeListener(listener)
+                } catch (t: Throwable) {
+                    Log.w("AMARadioTheme", "Failed to unregister UI scale preference listener", t)
+                }
             }
         }
     }

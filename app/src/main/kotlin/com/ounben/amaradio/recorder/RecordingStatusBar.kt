@@ -70,6 +70,7 @@ private data class RecordingBannerSnapshot(
 fun RecordingStatusBar(
     modifier: Modifier = Modifier
 ) {
+    if (androidx.compose.ui.platform.LocalInspectionMode.current) return
     val context = LocalContext.current
     val showRecorder = remember(context) {
         try {

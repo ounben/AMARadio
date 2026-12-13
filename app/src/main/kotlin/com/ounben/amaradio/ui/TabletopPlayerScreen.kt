@@ -66,14 +66,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.ounben.amaradio.R
+import com.ounben.amaradio.history.TrackHistoryEntry
 import com.ounben.amaradio.history.TrackHistoryViewModel
 import com.ounben.amaradio.players.PlayState
 import com.ounben.amaradio.recorder.RecordButtonWithTimer
 import com.ounben.amaradio.recorder.RecordingStatusBar
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.utils.EmojiUtils
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * Dedicated Tabletop-posture player experience for foldables with a horizontal HALF_OPENED hinge
@@ -100,12 +103,51 @@ fun TabletopPlayerScreen(
     onExitTabletop: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val density = LocalDensity.current
-
     val playerUiState by playerViewModel.uiState.collectAsStateWithLifecycle()
     val starredUiState by starredViewModel.uiState.collectAsStateWithLifecycle()
     val historyUiState by historyViewModel.uiState.collectAsStateWithLifecycle()
     val tracks = trackHistoryViewModel.allHistoryPaged.collectAsLazyPagingItems()
+
+    TabletopPlayerContent(
+        foldablePosture = foldablePosture,
+        playerUiState = playerUiState,
+        bandwidthFlow = playerViewModel.bandwidth,
+        favoriteStations = starredUiState.filteredStations,
+        historyStations = historyUiState.filteredStations,
+        tracks = tracks,
+        onPrevious = { playerViewModel.skipToPrevious() },
+        onPlayPause = { playerViewModel.togglePlayPause() },
+        onNext = { playerViewModel.skipToNext() },
+        onToggleCurrentFavorite = { playerViewModel.toggleFavorite() },
+        onStationClick = onStationClick,
+        onFavoriteClick = onFavoriteClick,
+        isFavorite = isFavorite,
+        onShuffle = onShuffle,
+        onExitTabletop = onExitTabletop,
+        modifier = modifier,
+    )
+}
+
+@Composable
+internal fun TabletopPlayerContent(
+    foldablePosture: FoldablePostureState,
+    playerUiState: PlayerViewModel.PlayerUiState,
+    bandwidthFlow: StateFlow<String>,
+    favoriteStations: List<DataRadioStation>,
+    historyStations: List<DataRadioStation>,
+    tracks: LazyPagingItems<TrackHistoryEntry>,
+    onPrevious: () -> Unit,
+    onPlayPause: () -> Unit,
+    onNext: () -> Unit,
+    onToggleCurrentFavorite: () -> Unit,
+    onStationClick: (DataRadioStation) -> Unit,
+    onFavoriteClick: (DataRadioStation) -> Unit,
+    isFavorite: (String) -> Boolean,
+    onShuffle: () -> Unit,
+    onExitTabletop: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val density = LocalDensity.current
 
     var containerTopInWindowPx by remember { mutableFloatStateOf(0f) }
     var containerHeightPx by remember { mutableFloatStateOf(0f) }
@@ -196,7 +238,7 @@ fun TabletopPlayerScreen(
                         playState = playerUiState.playState,
                         errorMessageResId = playerUiState.errorMessageResId,
                         warningMessageResId = playerUiState.warningMessageResId,
-                        playerViewModel = playerViewModel,
+                        bandwidthFlow = bandwidthFlow,
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth()
@@ -255,14 +297,14 @@ fun TabletopPlayerScreen(
                             station = station,
                             isPlaying = isPlaying,
                             isFavorite = playerUiState.isFavorite,
-                            onPrevious = { playerViewModel.skipToPrevious() },
-                            onPlayPause = { playerViewModel.togglePlayPause() },
-                            onNext = { playerViewModel.skipToNext() },
+                            onPrevious = onPrevious,
+                            onPlayPause = onPlayPause,
+                            onNext = onNext,
                             onToggleFavorite = {
                                 if (playerUiState.isFavorite) {
                                     showRemoveFavoriteDialog = true
                                 } else {
-                                    playerViewModel.toggleFavorite()
+                                    onToggleCurrentFavorite()
                                 }
                             },
                             onShuffle = onShuffle,
@@ -341,7 +383,7 @@ fun TabletopPlayerScreen(
                             ) {
                                 when (safeTabIndex) {
                                     0 -> TabletopQuickStationList(
-                                        stations = starredUiState.filteredStations,
+                                        stations = favoriteStations,
                                         currentStationUuid = station?.StationUuid,
                                         isPlaying = isPlaying,
                                         emptyText = stringResource(R.string.searchpreference_no_results),
@@ -357,7 +399,7 @@ fun TabletopPlayerScreen(
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                     else -> TabletopQuickStationList(
-                                        stations = historyUiState.filteredStations,
+                                        stations = historyStations,
                                         currentStationUuid = station?.StationUuid,
                                         isPlaying = isPlaying,
                                         emptyText = stringResource(R.string.searchpreference_no_results),
@@ -396,7 +438,7 @@ fun TabletopPlayerScreen(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        playerViewModel.toggleFavorite()
+                        onToggleCurrentFavorite()
                         showRemoveFavoriteDialog = false
                     }
                 ) {
@@ -442,7 +484,7 @@ private fun TabletopUpperDisplay(
     playState: PlayState,
     errorMessageResId: Int?,
     warningMessageResId: Int?,
-    playerViewModel: PlayerViewModel,
+    bandwidthFlow: StateFlow<String>,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -573,7 +615,7 @@ private fun TabletopUpperDisplay(
                     ) {
                         PlayerStatusRow(
                             playState = playState,
-                            bandwidthFlow = playerViewModel.bandwidth,
+                            bandwidthFlow = bandwidthFlow,
                             errorMessageResId = errorMessageResId,
                             warningMessageResId = warningMessageResId,
                             maxLines = 1,

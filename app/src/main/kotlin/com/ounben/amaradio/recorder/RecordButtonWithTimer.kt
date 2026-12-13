@@ -61,6 +61,21 @@ fun RecordButtonWithTimer(
 
     if (!showRecorder) return
 
+    if (androidx.compose.ui.platform.LocalInspectionMode.current) {
+        IconButton(
+            onClick = {},
+            modifier = modifier.size(48.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.RadioButtonChecked,
+                contentDescription = null,
+                tint = androidx.compose.ui.graphics.Color(0xFFE53935),
+                modifier = Modifier.size(iconSize)
+            )
+        }
+        return
+    }
+
     val recordManager = remember { RecordManager.getInstance(context) }
     val recordState by recordManager.recordingState.collectAsStateWithLifecycle()
     val openScheduledRecordings = LocalOpenScheduledRecordings.current

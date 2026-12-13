@@ -265,16 +265,30 @@ fun rememberAmaradioAdaptiveInfo(
 ): AmaradioAdaptiveInfo {
     val windowAdaptiveInfo = currentWindowAdaptiveInfoV2()
     val foldablePosture = rememberFoldablePostureState(windowAdaptiveInfo.windowPosture)
+    val isInPreview = androidx.compose.ui.platform.LocalInspectionMode.current
     val sizeClass = windowAdaptiveInfo.windowSizeClass
-    val widthClass = when {
-        sizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND) ->
-            AdaptiveWidthClass.Expanded
-        sizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND) ->
-            AdaptiveWidthClass.Medium
-        else -> AdaptiveWidthClass.Compact
+    val widthClass = if (isInPreview) {
+        when {
+            availableWidth >= WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND.dp ->
+                AdaptiveWidthClass.Expanded
+            availableWidth >= WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND.dp ->
+                AdaptiveWidthClass.Medium
+            else -> AdaptiveWidthClass.Compact
+        }
+    } else {
+        when {
+            sizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND) ->
+                AdaptiveWidthClass.Expanded
+            sizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND) ->
+                AdaptiveWidthClass.Medium
+            else -> AdaptiveWidthClass.Compact
+        }
     }
-    val isHeightCompact =
+    val isHeightCompact = if (isInPreview) {
+        availableHeight < WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND.dp
+    } else {
         !sizeClass.isHeightAtLeastBreakpoint(WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND)
+    }
 
     return AmaradioAdaptiveInfo(
         windowAdaptiveInfo = windowAdaptiveInfo,

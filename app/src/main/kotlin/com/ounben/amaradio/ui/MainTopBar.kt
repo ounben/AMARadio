@@ -222,7 +222,9 @@ fun MainTopBar(
                         horizontalArrangement = Arrangement.End,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        CastButton(modifier = Modifier.size(48.dp).amaradioFocusHover(shape = CircleShape))
+                        if (!androidx.compose.ui.platform.LocalInspectionMode.current) {
+                            CastButton(modifier = Modifier.size(48.dp).amaradioFocusHover(shape = CircleShape))
+                        }
 
                         // Record Button with Timer
                         com.ounben.amaradio.recorder.RecordButtonWithTimer(

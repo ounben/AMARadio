@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.content.SharedPreferences
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.preference.PreferenceManager
 import coil.compose.AsyncImage
@@ -73,14 +74,30 @@ fun MiniPlayer(
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    
+    MiniPlayerContent(
+        uiState = uiState,
+        bandwidthFlow = viewModel.bandwidth,
+        onToggleBottomSheet = onToggleBottomSheet,
+        onTogglePlayPause = { viewModel.togglePlayPause() },
+        modifier = modifier,
+    )
+}
+
+@Composable
+internal fun MiniPlayerContent(
+    uiState: PlayerViewModel.PlayerUiState,
+    bandwidthFlow: StateFlow<String>,
+    onToggleBottomSheet: () -> Unit,
+    onTogglePlayPause: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val station = uiState.currentStation
     val liveInfo = uiState.liveInfo
     val stationName = station?.Name ?: ""
-    
+
     val songTitle = if (liveInfo.track.isNotEmpty()) liveInfo.track else if (liveInfo.title.isNotEmpty()) liveInfo.title else ""
     val artistName = if (liveInfo.track.isNotEmpty()) liveInfo.artist else ""
-    
+
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -159,7 +176,7 @@ fun MiniPlayer(
                             overflow = TextOverflow.Ellipsis,
                             modifier = if (stationName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier
                         )
-                        
+
                         // Row 2: Song Title
                         Text(
                             text = songTitle.ifBlank { " " },
@@ -170,7 +187,7 @@ fun MiniPlayer(
                             overflow = TextOverflow.Ellipsis,
                             modifier = if (songTitle.isBlank()) Modifier.clearAndSetSemantics {} else Modifier
                         )
-                        
+
                         // Row 3: Artist
                         Text(
                             text = artistName.ifBlank { " " },
@@ -180,12 +197,12 @@ fun MiniPlayer(
                             overflow = TextOverflow.Ellipsis,
                             modifier = if (artistName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier
                         )
-                        
+
                         // Row 4: Status Indicator
                         Box(modifier = Modifier.wrapContentHeight().padding(top = 2.dp), contentAlignment = Alignment.CenterStart) {
                             PlayerStatusRow(
                                 playState = uiState.playState,
-                                bandwidthFlow = viewModel.bandwidth,
+                                bandwidthFlow = bandwidthFlow,
                                 errorMessageResId = uiState.errorMessageResId,
                                 warningMessageResId = uiState.warningMessageResId,
                                 maxLines = 1
@@ -198,15 +215,15 @@ fun MiniPlayer(
                 val playPauseDesc = stringResource(if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) R.string.detail_pause else R.string.detail_play)
                 AmaradioTooltip(text = "$playPauseDesc (Space)", above = true) {
                     IconButton(
-                        onClick = { viewModel.togglePlayPause() },
+                        onClick = onTogglePlayPause,
                         modifier = Modifier
                             .size(64.dp)
                             .amaradioFocusHover(shape = CircleShape)
                             .clearAndSetSemantics { contentDescription = playPauseDesc }
                     ) {
                         Icon(
-                            imageVector = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) 
-                                Icons.Default.PauseCircle 
+                            imageVector = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying)
+                                Icons.Default.PauseCircle
                             else Icons.Default.PlayCircle,
                             contentDescription = null,
                             modifier = Modifier.size(52.dp),
@@ -1087,6 +1104,33 @@ fun SidePanelPlayer(
     val uiState by playerViewModel.uiState.collectAsStateWithLifecycle()
     val historyFlow = remember(trackHistoryViewModel) { trackHistoryViewModel.allHistoryPaged }
     val tracks = historyFlow.collectAsLazyPagingItems()
+    SidePanelPlayerContent(
+        uiState = uiState,
+        bandwidthFlow = playerViewModel.bandwidth,
+        tracks = tracks,
+        onPrevious = { playerViewModel.skipToPrevious() },
+        onPlayPause = { playerViewModel.togglePlayPause() },
+        onNext = { playerViewModel.skipToNext() },
+        onToggleFavorite = { playerViewModel.toggleFavorite() },
+        modifier = modifier,
+        onCollapse = onCollapse,
+        onOpenFullscreenCover = onOpenFullscreenCover,
+    )
+}
+
+@Composable
+internal fun SidePanelPlayerContent(
+    uiState: PlayerViewModel.PlayerUiState,
+    bandwidthFlow: StateFlow<String>,
+    tracks: LazyPagingItems<TrackHistoryEntry>,
+    onPrevious: () -> Unit,
+    onPlayPause: () -> Unit,
+    onNext: () -> Unit,
+    onToggleFavorite: () -> Unit,
+    modifier: Modifier = Modifier,
+    onCollapse: (() -> Unit)? = null,
+    onOpenFullscreenCover: (() -> Unit)? = null,
+) {
     var trackInfoWithOptions by rememberSaveable { mutableStateOf<String?>(null) }
     var showRemoveFavoriteDialog by rememberSaveable { mutableStateOf(false) }
 
@@ -1263,7 +1307,7 @@ fun SidePanelPlayer(
                     Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                         PlayerStatusRow(
                             playState = uiState.playState,
-                            bandwidthFlow = playerViewModel.bandwidth,
+                            bandwidthFlow = bandwidthFlow,
                             errorMessageResId = uiState.errorMessageResId,
                             warningMessageResId = uiState.warningMessageResId,
                             maxLines = 2
@@ -1311,7 +1355,7 @@ fun SidePanelPlayer(
 
             HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
 
-            // Controls: still comfortable touch targets (>= 44dp), but compact enough for small panels
+            // Controls: still comfortable touch targets (>= 48dp), compact enough for small panels
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1326,7 +1370,7 @@ fun SidePanelPlayer(
 
                 AmaradioTooltip(text = "$prevDesc (Ctrl+←)", above = true) {
                     IconButton(
-                        onClick = { playerViewModel.skipToPrevious() },
+                        onClick = onPrevious,
                         modifier = Modifier
                             .size(48.dp)
                             .amaradioFocusHover(shape = CircleShape)
@@ -1343,7 +1387,7 @@ fun SidePanelPlayer(
 
                 AmaradioTooltip(text = "$playPauseDesc (Space)", above = true) {
                     IconButton(
-                        onClick = { playerViewModel.togglePlayPause() },
+                        onClick = onPlayPause,
                         modifier = Modifier
                             .size(72.dp)
                             .amaradioFocusHover(shape = CircleShape)
@@ -1360,7 +1404,7 @@ fun SidePanelPlayer(
 
                 AmaradioTooltip(text = "$nextDesc (Ctrl+→)", above = true) {
                     IconButton(
-                        onClick = { playerViewModel.skipToNext() },
+                        onClick = onNext,
                         modifier = Modifier
                             .size(48.dp)
                             .amaradioFocusHover(shape = CircleShape)
@@ -1388,7 +1432,7 @@ fun SidePanelPlayer(
                             if (uiState.isFavorite) {
                                 showRemoveFavoriteDialog = true
                             } else {
-                                playerViewModel.toggleFavorite()
+                                onToggleFavorite()
                             }
                         },
                         modifier = Modifier
@@ -1429,7 +1473,7 @@ fun SidePanelPlayer(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        playerViewModel.toggleFavorite()
+                        onToggleFavorite()
                         showRemoveFavoriteDialog = false
                     }
                 ) {
