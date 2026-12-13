@@ -14,9 +14,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Refresh
@@ -351,10 +353,12 @@ private fun FCastConnectedDialog(
     }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetScrollState = rememberScrollState()
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        sheetMaxWidth = MAX_BOTTOM_SHEET_WIDTH,
         sheetGesturesEnabled = false,
         dragHandle = null,
         containerColor = MaterialTheme.colorScheme.surface,
@@ -363,6 +367,8 @@ private fun FCastConnectedDialog(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScrollbar(sheetScrollState)
+                .verticalScroll(sheetScrollState)
                 .padding(horizontal = 20.dp)
                 .padding(top = 20.dp, bottom = 16.dp)
                 .navigationBarsPadding(),

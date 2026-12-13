@@ -96,35 +96,44 @@ fun AboutScreen(onBack: () -> Unit) {
     val scrollState = rememberScrollState()
     BindScrollNavigation(scrollState = scrollState)
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScrollbar(scrollState)
-            .verticalScroll(scrollState)
-    ) {
-        // Internal Back Button Header
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.accessibility_back))
-            }
-            Text(
-                text = stringResource(R.string.settings_about),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
-            )
-        }
-
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val headerHorizontalPadding = adaptiveHorizontalContentPadding(
+            availableWidth = maxWidth,
+            baseHorizontalPadding = 8.dp,
+        )
+        val contentHorizontalPadding = adaptiveHorizontalContentPadding(
+            availableWidth = maxWidth,
+            baseHorizontalPadding = 24.dp,
+        )
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp, vertical = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .fillMaxSize()
+                .verticalScrollbar(scrollState)
+                .verticalScroll(scrollState)
         ) {
+            // Internal Back Button Header
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = headerHorizontalPadding, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.accessibility_back))
+                }
+                Text(
+                    text = stringResource(R.string.settings_about),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = contentHorizontalPadding, vertical = 16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineLarge,
@@ -197,6 +206,7 @@ fun AboutScreen(onBack: () -> Unit) {
                     }
                 )
             }
+        }
         }
     }
 }

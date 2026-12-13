@@ -1346,7 +1346,9 @@ fun TagStationsDialog(
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 0.dp,
             modifier = Modifier
-                .fillMaxWidth(0.94f)
+                .padding(horizontal = 16.dp)
+                .widthIn(max = MAX_DIALOG_WIDTH)
+                .fillMaxWidth()
                 .fillMaxHeight(0.85f)
         ) {
             Column(modifier = Modifier.fillMaxSize()) {

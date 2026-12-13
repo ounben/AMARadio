@@ -12,6 +12,29 @@ import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
 
 /**
+ * Ergonomic content width limits aligned with Material 3 & Android Adaptive App Quality Guidelines
+ * (Tier 2): prevents excessively long reading lines and stretched dialogs/sheets on tablets,
+ * foldables, and desktop windows while remaining edge-to-edge on compact screens.
+ */
+val MAX_READABLE_CONTENT_WIDTH: Dp = 840.dp
+val MAX_BOTTOM_SHEET_WIDTH: Dp = 640.dp
+val MAX_DIALOG_WIDTH: Dp = 560.dp
+
+/**
+ * Computes horizontal padding that centers content within [maxContentWidth] inside a full-width
+ * scrollable container so scrollbars stay flush at the pane edge and mouse-wheel scrolling works
+ * anywhere across the pane.
+ */
+fun adaptiveHorizontalContentPadding(
+    availableWidth: Dp,
+    maxContentWidth: Dp = MAX_READABLE_CONTENT_WIDTH,
+    baseHorizontalPadding: Dp = 0.dp,
+): Dp {
+    val extraInset = ((availableWidth - maxContentWidth) / 2).coerceAtLeast(0.dp)
+    return baseHorizontalPadding + extraInset
+}
+
+/**
  * Width classes aligned with the official Material 3 / Android WindowSizeClass breakpoints:
  * - [Compact]: < 600dp (phones in portrait, narrow split-screen)
  * - [Medium]: 600dp .. 839dp (tablets in portrait, unfolded foldables, phones in landscape)

@@ -51,10 +51,12 @@ fun StationGainDialog(
     }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetScrollState = rememberScrollState()
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        sheetMaxWidth = MAX_BOTTOM_SHEET_WIDTH,
         sheetGesturesEnabled = false,
         dragHandle = null,
         containerColor = MaterialTheme.colorScheme.surface,
@@ -63,6 +65,8 @@ fun StationGainDialog(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScrollbar(sheetScrollState)
+                .verticalScroll(sheetScrollState)
                 .padding(horizontal = 20.dp)
                 .padding(top = 20.dp, bottom = 16.dp)
                 .navigationBarsPadding(),
@@ -235,6 +239,7 @@ fun InAppEqualizerDialog(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        sheetMaxWidth = MAX_BOTTOM_SHEET_WIDTH,
         sheetGesturesEnabled = false,
         dragHandle = null,
         containerColor = MaterialTheme.colorScheme.surface,

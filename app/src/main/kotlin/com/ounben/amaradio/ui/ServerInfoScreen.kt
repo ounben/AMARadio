@@ -131,14 +131,19 @@ fun GlobalStatsTab(uiState: ServerInfoViewModel.ServerInfoUiState, onRefresh: ()
             val statsListState = rememberLazyListState()
             BindScrollNavigation(listState = statsListState, enabled = uiState.statistics.isNotEmpty())
             BindListScrollRangeAccessibility(listState = statsListState, enabled = uiState.statistics.isNotEmpty())
-            LazyColumn(
-                state = statsListState,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScrollbar(statsListState),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
+            BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                val horizontalPadding = adaptiveHorizontalContentPadding(
+                    availableWidth = maxWidth,
+                    baseHorizontalPadding = 16.dp,
+                )
+                LazyColumn(
+                    state = statsListState,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScrollbar(statsListState),
+                    contentPadding = PaddingValues(horizontal = horizontalPadding, vertical = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
                 itemsIndexed(uiState.statistics) { index, item ->
                     Column(modifier = Modifier.listItemSemantics(index)) {
                         Text(
@@ -167,6 +172,7 @@ fun GlobalStatsTab(uiState: ServerInfoViewModel.ServerInfoUiState, onRefresh: ()
                     }
                 }
             }
+            }
         }
     }
 }
@@ -185,13 +191,15 @@ fun LocalDbTab(
     BindScrollNavigation(listState = localDbListState, enabled = true)
     BindListScrollRangeAccessibility(listState = localDbListState, enabled = uiState.recentChanges.isNotEmpty())
 
-    LazyColumn(
-        state = localDbListState,
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScrollbar(localDbListState),
-        contentPadding = PaddingValues(bottom = 16.dp)
-    ) {
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val horizontalPadding = adaptiveHorizontalContentPadding(availableWidth = maxWidth)
+        LazyColumn(
+            state = localDbListState,
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScrollbar(localDbListState),
+            contentPadding = PaddingValues(start = horizontalPadding, end = horizontalPadding, bottom = 16.dp)
+        ) {
         item {
             Card(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -251,6 +259,7 @@ fun LocalDbTab(
                 }
             }
         }
+    }
     }
 
     stationWithOptions?.let { station ->

@@ -14,7 +14,12 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -29,6 +34,15 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.MenuOpen
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.layout.AnimatedPane
+import androidx.compose.material3.adaptive.layout.PaneAdaptedValue
+import androidx.compose.material3.adaptive.layout.PaneExpansionAnchor
+import androidx.compose.material3.adaptive.layout.PaneExpansionStateKey
+import androidx.compose.material3.adaptive.layout.PaneScaffoldDirective
+import androidx.compose.material3.adaptive.layout.SupportingPaneScaffold
+import androidx.compose.material3.adaptive.layout.ThreePaneScaffoldValue
+import androidx.compose.material3.adaptive.layout.rememberPaneExpansionState
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItem
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
@@ -83,7 +97,7 @@ sealed class Screen(val route: String, val titleRes: Int, val icon: androidx.com
     object ScheduledRecordings : Screen("scheduled_recordings", R.string.action_schedule_recording, Icons.Default.Schedule)
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3AdaptiveApi::class)
 @Composable
 fun MainScreen(
     onSaveM3U: () -> Unit,
@@ -353,6 +367,7 @@ fun MainScreen(
     }
 
     var isNavDrawerCollapsed by rememberSaveable { mutableStateOf(false) }
+    var isSidePlayerCollapsed by rememberSaveable { mutableStateOf(false) }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         // WindowSizeClass-driven adaptive layout (Compact < 600dp, Medium 600..839dp, Expanded >= 840dp).
@@ -370,7 +385,9 @@ fun MainScreen(
                 navigationSuiteType == NavigationSuiteType.WideNavigationRailExpanded
         val showNavLabels = navigationSuiteType == NavigationSuiteType.WideNavigationRailExpanded
         val useSidePlayer = adaptiveInfo.useSidePlayerLayout
-        val showSidePlayer = useSidePlayer && playerUiState.currentStation != null
+        val hasSidePlayerStation = useSidePlayer && playerUiState.currentStation != null
+        val showSidePlayer = hasSidePlayerStation && !isSidePlayerCollapsed
+        val showCollapsedSideStrip = hasSidePlayerStation && isSidePlayerCollapsed
 
         // The expandable full-screen player is not used when the permanent side player column is active
         LaunchedEffect(useSidePlayer) {
@@ -574,7 +591,6 @@ fun MainScreen(
                     },
                 ) {
                     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                        val sidePanelWidth = (maxWidth * 0.36f).coerceIn(280.dp, 440.dp)
                         val contentRowModifier = Modifier
                             .fillMaxSize()
                             .then(
@@ -584,13 +600,107 @@ fun MainScreen(
                                     Modifier
                                 }
                             )
+                        val isWidePaneContainer = maxWidth >= 760.dp
+                        val paneExpansionAnchors = remember(isWidePaneContainer) {
+                            if (isWidePaneContainer) {
+                                listOf(
+                                    PaneExpansionAnchor.Proportion(0.50f),
+                                    PaneExpansionAnchor.Offset.fromEnd(360.dp),
+                                    PaneExpansionAnchor.Offset.fromEnd(280.dp),
+                                )
+                            } else {
+                                listOf(
+                                    PaneExpansionAnchor.Proportion(0.50f),
+                                    PaneExpansionAnchor.Offset.fromEnd(280.dp),
+                                )
+                            }
+                        }
+                        val paneExpansionState = rememberPaneExpansionState(
+                            key = PaneExpansionStateKey.Default,
+                            anchors = paneExpansionAnchors,
+                            initialAnchoredIndex = 1,
+                        )
+                        val supportingPaneDirective = remember(showSidePlayer) {
+                            PaneScaffoldDirective(
+                                maxHorizontalPartitions = if (showSidePlayer) 2 else 1,
+                                horizontalPartitionSpacerSize = if (showSidePlayer) 12.dp else 0.dp,
+                                maxVerticalPartitions = 1,
+                                verticalPartitionSpacerSize = 0.dp,
+                                defaultPanePreferredWidth = 360.dp,
+                                defaultPanePreferredHeight = 360.dp,
+                                excludedBounds = emptyList(),
+                                shouldAutoFocusCurrentDestination = false,
+                            )
+                        }
+                        val supportingPaneValue = remember(showSidePlayer) {
+                            ThreePaneScaffoldValue(
+                                primary = PaneAdaptedValue.Expanded,
+                                secondary = if (showSidePlayer) {
+                                    PaneAdaptedValue.Expanded
+                                } else {
+                                    PaneAdaptedValue.Hidden
+                                },
+                                tertiary = PaneAdaptedValue.Hidden,
+                            )
+                        }
 
                         Row(modifier = contentRowModifier) {
                             if (isSideNavigation) {
                                 VerticalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
                             }
 
-                            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                            SupportingPaneScaffold(
+                                directive = supportingPaneDirective,
+                                value = supportingPaneValue,
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                                paneExpansionState = paneExpansionState,
+                                paneExpansionDragHandle = if (showSidePlayer) {
+                                    { state ->
+                                        val dragInteractionSource = remember { MutableInteractionSource() }
+                                        val isDragged by dragInteractionSource.collectIsDraggedAsState()
+                                        val isHovered by dragInteractionSource.collectIsHoveredAsState()
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxHeight()
+                                                .width(12.dp)
+                                                .paneExpansionDraggable(
+                                                    state = state,
+                                                    minTouchTargetSize = 48.dp,
+                                                    interactionSource = dragInteractionSource,
+                                                )
+                                                .pointerHoverIcon(
+                                                    PointerIcon(android.view.PointerIcon.TYPE_HORIZONTAL_DOUBLE_ARROW)
+                                                ),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            VerticalDivider(
+                                                thickness = 1.dp,
+                                                color = if (isDragged || isHovered) {
+                                                    AmaradioAmber
+                                                } else {
+                                                    MaterialTheme.colorScheme.outline
+                                                },
+                                            )
+                                            Box(
+                                                modifier = Modifier
+                                                    .width(4.dp)
+                                                    .height(if (isDragged || isHovered) 52.dp else 36.dp)
+                                                    .background(
+                                                        color = if (isDragged || isHovered) {
+                                                            AmaradioAmber
+                                                        } else {
+                                                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
+                                                        },
+                                                        shape = RoundedCornerShape(2.dp),
+                                                    )
+                                            )
+                                        }
+                                    }
+                                } else {
+                                    null
+                                },
+                                mainPane = {
+                                    Box(modifier = Modifier.fillMaxSize()) {
                     val showRecorder = remember(context) {
                         try {
                             context.resources.getBoolean(R.bool.show_recorder_button)
@@ -929,19 +1039,30 @@ fun MainScreen(
                                 .onSizeChanged { wideRecordingBarHeightPx = it.height }
                         )
                     }
-                            }
+                                    }
+                                },
+                                supportingPane = {
+                                    AnimatedPane(modifier = Modifier.fillMaxSize()) {
+                                        Column(modifier = Modifier.fillMaxSize()) {
+                                            RecordingStatusBar()
+                                            SidePanelPlayer(
+                                                playerViewModel = playerViewModel,
+                                                trackHistoryViewModel = trackHistoryViewModel,
+                                                modifier = Modifier.weight(1f).fillMaxWidth(),
+                                                onCollapse = { isSidePlayerCollapsed = true },
+                                            )
+                                        }
+                                    }
+                                },
+                            )
 
-                            // Wide layout: the player is always visible in its own column on the right
-                            if (showSidePlayer) {
+                            if (showCollapsedSideStrip) {
                                 VerticalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
-                                Column(modifier = Modifier.width(sidePanelWidth).fillMaxHeight()) {
-                                    RecordingStatusBar()
-                                    SidePanelPlayer(
-                                        playerViewModel = playerViewModel,
-                                        trackHistoryViewModel = trackHistoryViewModel,
-                                        modifier = Modifier.weight(1f).fillMaxWidth()
-                                    )
-                                }
+                                CollapsedSidePlayerStrip(
+                                    playerViewModel = playerViewModel,
+                                    onExpand = { isSidePlayerCollapsed = false },
+                                    modifier = Modifier.fillMaxHeight(),
+                                )
                             }
                         }
                     }

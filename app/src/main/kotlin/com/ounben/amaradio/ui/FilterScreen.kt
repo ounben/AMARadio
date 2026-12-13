@@ -148,6 +148,7 @@ fun FilterScreen(
                 skipPartiallyExpanded = true,
                 confirmValueChange = { targetValue -> targetValue != SheetValue.Hidden }
             ),
+            sheetMaxWidth = MAX_BOTTOM_SHEET_WIDTH,
             containerColor = MaterialTheme.colorScheme.surface,
             tonalElevation = 0.dp,
             dragHandle = null
@@ -779,7 +780,9 @@ fun MultiSearchableSelectionDialog(
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 0.dp,
             modifier = Modifier
-                .fillMaxWidth(0.92f)
+                .padding(horizontal = 16.dp)
+                .widthIn(max = MAX_DIALOG_WIDTH)
+                .fillMaxWidth()
                 .fillMaxHeight(0.85f)
                 .imePadding()
         ) {
@@ -947,7 +950,9 @@ fun SearchableSelectionDialog(
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 0.dp,
             modifier = Modifier
-                .fillMaxWidth(0.92f)
+                .padding(horizontal = 16.dp)
+                .widthIn(max = MAX_DIALOG_WIDTH)
+                .fillMaxWidth()
                 .fillMaxHeight(0.85f)
                 .imePadding()
         ) {

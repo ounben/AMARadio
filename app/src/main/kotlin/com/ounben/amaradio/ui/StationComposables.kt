@@ -441,34 +441,36 @@ fun StationList(
             }
         }
     } else {
-        LazyColumn(
-            state = listState,
-            modifier = modifier
-                .fillMaxSize()
-                .clipToBounds()
-                .background(MaterialTheme.colorScheme.background)
-                .verticalScrollbar(listState),
-            contentPadding = PaddingValues(bottom = 16.dp)
-        ) {
-            itemsIndexed(
-                items = stations, 
-                key = { _, station -> station.StationUuid },
-                contentType = { _, _ -> "station" }
-            ) { index, station ->
-                StationListItem(
-                    station = station,
-                    isFavorite = isFavorite(station.StationUuid),
-                    isPlaying = station.StationUuid == playingStationUuid,
-                    onClick = {
-                        station.queue = activeQueue
-                        onStationClick(station)
-                    },
-                    onFavoriteClick = { onFavoriteClick(station) },
-                    onLongClick = { stationWithOptions = station },
-                    focusRequester = if (index == 0) firstItemFocusRequester else null,
-                    itemCollectionInfo = listItemCollectionInfo(index)
-                )
-                HorizontalDivider(modifier = Modifier.padding(horizontal = 12.dp), thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
+        BoxWithConstraints(modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            val horizontalPadding = adaptiveHorizontalContentPadding(availableWidth = maxWidth)
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clipToBounds()
+                    .verticalScrollbar(listState),
+                contentPadding = PaddingValues(start = horizontalPadding, end = horizontalPadding, bottom = 16.dp)
+            ) {
+                itemsIndexed(
+                    items = stations, 
+                    key = { _, station -> station.StationUuid },
+                    contentType = { _, _ -> "station" }
+                ) { index, station ->
+                    StationListItem(
+                        station = station,
+                        isFavorite = isFavorite(station.StationUuid),
+                        isPlaying = station.StationUuid == playingStationUuid,
+                        onClick = {
+                            station.queue = activeQueue
+                            onStationClick(station)
+                        },
+                        onFavoriteClick = { onFavoriteClick(station) },
+                        onLongClick = { stationWithOptions = station },
+                        focusRequester = if (index == 0) firstItemFocusRequester else null,
+                        itemCollectionInfo = listItemCollectionInfo(index)
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 12.dp), thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
+                }
             }
         }
     }
@@ -511,31 +513,34 @@ fun TrackList(
         onRefresh = { tracks.refresh() },
         modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
     ) {
-        LazyColumn(
-            state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .clipToBounds()
-                .verticalScrollbar(listState),
-            contentPadding = PaddingValues(bottom = 16.dp)
-        ) {
-            items(
-                count = tracks.itemCount,
-                key = { index -> 
-                    val track = tracks.peek(index)
-                    if (track != null) "${track.uid}_$index" else "placeholder_$index"
-                },
-                contentType = { "track" }
-            ) { index ->
-                tracks[index]?.let { track ->
-                    TrackListItem(
-                        track = track, 
-                        onClick = { onTrackClick(track) },
-                        onLongClick = { onTrackLongClick(track) },
-                        focusRequester = if (index == 0) firstItemFocusRequester else null,
-                        itemCollectionInfo = listItemCollectionInfo(index)
-                    )
-                    HorizontalDivider(modifier = Modifier.padding(horizontal = 12.dp), thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val horizontalPadding = adaptiveHorizontalContentPadding(availableWidth = maxWidth)
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clipToBounds()
+                    .verticalScrollbar(listState),
+                contentPadding = PaddingValues(start = horizontalPadding, end = horizontalPadding, bottom = 16.dp)
+            ) {
+                items(
+                    count = tracks.itemCount,
+                    key = { index -> 
+                        val track = tracks.peek(index)
+                        if (track != null) "${track.uid}_$index" else "placeholder_$index"
+                    },
+                    contentType = { "track" }
+                ) { index ->
+                    tracks[index]?.let { track ->
+                        TrackListItem(
+                            track = track, 
+                            onClick = { onTrackClick(track) },
+                            onLongClick = { onTrackLongClick(track) },
+                            focusRequester = if (index == 0) firstItemFocusRequester else null,
+                            itemCollectionInfo = listItemCollectionInfo(index)
+                        )
+                        HorizontalDivider(modifier = Modifier.padding(horizontal = 12.dp), thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
+                    }
                 }
             }
         }
@@ -1033,13 +1038,15 @@ fun ReorderableStationList(
             onReorder(stationsLocal.toList())
         }
 
-        LazyColumn(
-            state = listState,
-            modifier = modifier
-                .fillMaxSize()
-                .verticalScrollbar(listState),
-            contentPadding = PaddingValues(bottom = 80.dp)
-        ) {
+        BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+            val horizontalPadding = adaptiveHorizontalContentPadding(availableWidth = maxWidth)
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScrollbar(listState),
+                contentPadding = PaddingValues(start = horizontalPadding, end = horizontalPadding, bottom = 80.dp)
+            ) {
             itemsIndexed(stationsLocal, key = { _, s -> s.StationUuid }) { index, station ->
                 ReorderableItem(reorderableState, key = station.StationUuid) { isDragging ->
                     val itemScope = this
@@ -1128,6 +1135,7 @@ fun ReorderableStationList(
                     }
                 }
             }
+        }
         }
     }
 
@@ -1325,25 +1333,28 @@ fun CategoryList(
             }
         }
     } else {
-        LazyColumn(
-            state = listState,
-            modifier = modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
-                .verticalScrollbar(listState)
-        ) {
-            itemsIndexed(
-                items = categories,
-                key = { index, category -> "${category.Name}_$index" },
-                contentType = { _, _ -> "category" }
-            ) { index, category ->
-                CategoryListItem(
-                    category = category,
-                    onClick = { onCategoryClick(category) },
-                    focusRequester = if (index == 0) firstItemFocusRequester else null,
-                    itemCollectionInfo = listItemCollectionInfo(index)
-                )
-                HorizontalDivider(modifier = Modifier.padding(horizontal = 12.dp), thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
+        BoxWithConstraints(modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            val horizontalPadding = adaptiveHorizontalContentPadding(availableWidth = maxWidth)
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScrollbar(listState),
+                contentPadding = PaddingValues(horizontal = horizontalPadding)
+            ) {
+                itemsIndexed(
+                    items = categories,
+                    key = { index, category -> "${category.Name}_$index" },
+                    contentType = { _, _ -> "category" }
+                ) { index, category ->
+                    CategoryListItem(
+                        category = category,
+                        onClick = { onCategoryClick(category) },
+                        focusRequester = if (index == 0) firstItemFocusRequester else null,
+                        itemCollectionInfo = listItemCollectionInfo(index)
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 12.dp), thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
+                }
             }
         }
     }

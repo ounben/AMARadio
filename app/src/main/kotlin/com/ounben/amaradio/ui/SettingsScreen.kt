@@ -97,14 +97,19 @@ fun SettingsScreen(
     }
 
     SingleTabContainer(titleRes = R.string.nav_item_settings) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScrollbar(scrollState)
-                .verticalScroll(scrollState)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val horizontalPadding = adaptiveHorizontalContentPadding(
+                availableWidth = maxWidth,
+                baseHorizontalPadding = 16.dp,
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScrollbar(scrollState)
+                    .verticalScroll(scrollState)
+                    .padding(horizontal = horizontalPadding, vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
             if (!uiState.isReviewCompleted || !isIgnoringBatteryOpt) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     if (!uiState.isReviewCompleted) {
@@ -541,6 +546,7 @@ fun SettingsScreen(
                 )
             }
         }
+        }
     }
 }
 
@@ -792,10 +798,12 @@ private fun UiScaleBottomSheet(
     }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetScrollState = rememberScrollState()
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        sheetMaxWidth = MAX_BOTTOM_SHEET_WIDTH,
         sheetGesturesEnabled = false,
         dragHandle = null,
         containerColor = MaterialTheme.colorScheme.surface,
@@ -804,6 +812,8 @@ private fun UiScaleBottomSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScrollbar(sheetScrollState)
+                .verticalScroll(sheetScrollState)
                 .padding(horizontal = 20.dp)
                 .padding(top = 20.dp, bottom = 16.dp)
                 .navigationBarsPadding(),

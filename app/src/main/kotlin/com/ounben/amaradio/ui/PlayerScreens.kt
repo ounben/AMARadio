@@ -11,8 +11,10 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.StarOutline
 import com.ounben.amaradio.favorites.AssignFavoriteListsDialog
 import androidx.compose.material3.*
@@ -1010,7 +1012,8 @@ fun FullPlayer(
 fun SidePanelPlayer(
     playerViewModel: PlayerViewModel,
     trackHistoryViewModel: TrackHistoryViewModel,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onCollapse: (() -> Unit)? = null,
 ) {
     val uiState by playerViewModel.uiState.collectAsStateWithLifecycle()
     val historyFlow = remember(trackHistoryViewModel) { trackHistoryViewModel.allHistoryPaged }
@@ -1074,6 +1077,23 @@ fun SidePanelPlayer(
                             stationIconUrl = station?.IconUrl,
                             modifier = Modifier.fillMaxSize()
                         )
+                    }
+
+                    if (onCollapse != null) {
+                        val collapseDesc = stringResource(R.string.accessibility_minimize_player)
+                        IconButton(
+                            onClick = onCollapse,
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .size(48.dp)
+                                .clearAndSetSemantics { contentDescription = collapseDesc }
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
                     }
                 }
 
@@ -1322,6 +1342,85 @@ fun SidePanelPlayer(
             trackInfo = info,
             onDismiss = { trackInfoWithOptions = null }
         )
+    }
+}
+
+/**
+ * Compact docked strip shown on the end edge when the user collapses [SidePanelPlayer] on
+ * wide screens, keeping playback status, play/pause control, and one-click re-expansion accessible.
+ */
+@Composable
+fun CollapsedSidePlayerStrip(
+    playerViewModel: PlayerViewModel,
+    onExpand: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val uiState by playerViewModel.uiState.collectAsStateWithLifecycle()
+    val station = uiState.currentStation
+    val liveInfo = uiState.liveInfo
+    val isPlaying = uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying
+    val activeArtUrl = if (isPlaying) liveInfo.artUrl.ifBlank { null } else null
+
+    val expandDesc = stringResource(R.string.accessibility_maximize_player)
+    val playPauseDesc = stringResource(if (isPlaying) R.string.detail_pause else R.string.detail_play)
+
+    Column(
+        modifier = modifier
+            .width(56.dp)
+            .fillMaxHeight()
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.SpaceBetween,
+    ) {
+        IconButton(
+            onClick = onExpand,
+            modifier = Modifier
+                .size(48.dp)
+                .clearAndSetSemantics { contentDescription = expandDesc },
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurface,
+            )
+        }
+
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(6.dp))
+                    .clickable(role = Role.Button, onClickLabel = expandDesc, onClick = onExpand),
+                contentAlignment = Alignment.Center,
+            ) {
+                TrackOrStationArtwork(
+                    artUrl = activeArtUrl,
+                    stationName = station?.Name ?: "",
+                    stationUuid = station?.StationUuid ?: "",
+                    stationIconUrl = station?.IconUrl,
+                    modifier = Modifier.fillMaxSize(),
+                    cornerRadius = 6.dp,
+                )
+            }
+
+            IconButton(
+                onClick = { playerViewModel.togglePlayPause() },
+                modifier = Modifier
+                    .size(48.dp)
+                    .clearAndSetSemantics { contentDescription = playPauseDesc },
+            ) {
+                Icon(
+                    imageVector = if (isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
+                    contentDescription = null,
+                    modifier = Modifier.size(36.dp),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
     }
 }
 

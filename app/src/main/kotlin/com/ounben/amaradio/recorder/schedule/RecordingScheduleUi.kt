@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -136,7 +137,9 @@ import com.ounben.amaradio.ui.AmaradioAmber
 import com.ounben.amaradio.ui.BindListScrollRangeAccessibility
 import com.ounben.amaradio.ui.BindScrollNavigation
 import com.ounben.amaradio.ui.DialogScrollNavigationRow
+import com.ounben.amaradio.ui.MAX_BOTTOM_SHEET_WIDTH
 import com.ounben.amaradio.ui.StationIcon
+import com.ounben.amaradio.ui.adaptiveHorizontalContentPadding
 import com.ounben.amaradio.ui.listItemSemantics
 import com.ounben.amaradio.ui.showAppToast
 import com.ounben.amaradio.ui.verticalScrollbar
@@ -260,20 +263,28 @@ fun RecordingScheduleScreen(
                 )
             }
 
-            LazyColumn(
-                state = listState,
+            BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .verticalScrollbar(listState),
-                contentPadding = PaddingValues(
-                    start = 16.dp,
-                    end = 16.dp,
-                    top = 4.dp,
-                    bottom = 84.dp
-                ),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                val horizontalPadding = adaptiveHorizontalContentPadding(
+                    availableWidth = maxWidth,
+                    baseHorizontalPadding = 16.dp,
+                )
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScrollbar(listState),
+                    contentPadding = PaddingValues(
+                        start = horizontalPadding,
+                        end = horizontalPadding,
+                        top = 4.dp,
+                        bottom = 84.dp
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
                 if (!canExactAlarms) {
                     item(key = "warn_exact_alarm") {
                         ScheduleWarningCard(
@@ -426,6 +437,7 @@ fun RecordingScheduleScreen(
                         }
                     }
                 }
+            }
             }
         }
 
@@ -941,6 +953,7 @@ fun RecordingScheduleEditorSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        sheetMaxWidth = MAX_BOTTOM_SHEET_WIDTH,
         sheetGesturesEnabled = false,
         dragHandle = null,
         containerColor = MaterialTheme.colorScheme.surface,
