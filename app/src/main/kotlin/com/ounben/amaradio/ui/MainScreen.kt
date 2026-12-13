@@ -378,6 +378,7 @@ fun MainScreen(
 
     var isNavDrawerCollapsed by rememberSaveable { mutableStateOf(false) }
     var isSidePlayerCollapsed by rememberSaveable { mutableStateOf(false) }
+    var isTabletopOverlayDismissed by rememberSaveable { mutableStateOf(false) }
     var isSearchFieldFocused by remember { mutableStateOf(false) }
     var searchFocusTrigger by remember { mutableIntStateOf(0) }
 
@@ -522,10 +523,24 @@ fun MainScreen(
             navigationSuiteType == NavigationSuiteType.WideNavigationRailCollapsed ||
                 navigationSuiteType == NavigationSuiteType.WideNavigationRailExpanded
         val showNavLabels = navigationSuiteType == NavigationSuiteType.WideNavigationRailExpanded
+        val isVerticalHingeSplit = adaptiveInfo.isVerticalHingeSplit
+        val isTabletopModeActive = adaptiveInfo.isTabletopPosture && !isTabletopOverlayDismissed
         val useSidePlayer = adaptiveInfo.useSidePlayerLayout
         val hasSidePlayerStation = useSidePlayer && playerUiState.currentStation != null
-        val showSidePlayer = hasSidePlayerStation && !isSidePlayerCollapsed
-        val showCollapsedSideStrip = hasSidePlayerStation && isSidePlayerCollapsed
+        val showSidePlayer = isVerticalHingeSplit || (hasSidePlayerStation && !isSidePlayerCollapsed)
+        val showCollapsedSideStrip = !isVerticalHingeSplit && hasSidePlayerStation && isSidePlayerCollapsed
+
+        // Automatically re-enable dedicated Tabletop layout the next time the device enters Tabletop posture
+        LaunchedEffect(adaptiveInfo.isTabletopPosture) {
+            if (!adaptiveInfo.isTabletopPosture) {
+                isTabletopOverlayDismissed = false
+            }
+        }
+
+        // Pressing Back inside Tabletop mode switches to the standard browse UI while staying in Tabletop
+        BackHandler(enabled = isTabletopModeActive) {
+            isTabletopOverlayDismissed = true
+        }
 
         // The expandable full-screen player is not used when the permanent side player column is active
         LaunchedEffect(useSidePlayer) {
@@ -579,6 +594,26 @@ fun MainScreen(
                 null
             }
         ) {
+        if (isTabletopModeActive) {
+            TabletopPlayerScreen(
+                foldablePosture = adaptiveInfo.foldablePosture,
+                playerViewModel = playerViewModel,
+                trackHistoryViewModel = trackHistoryViewModel,
+                starredViewModel = starredViewModel,
+                historyViewModel = historyViewModel,
+                onStationClick = { station ->
+                    if (sharedPrefHasExternalPlayer(context)) showPlayerSelectorDialog = station
+                    else playerViewModel.play(station)
+                },
+                onFavoriteClick = { station ->
+                    if (app.favouriteManager.has(station.StationUuid)) app.favouriteManager.remove(station.StationUuid)
+                    else app.favouriteManager.add(station)
+                },
+                isFavorite = { uuid -> mainUiState.favoriteIds.contains(uuid) },
+                onShuffle = { performShufflePlay() },
+                onExitTabletop = { isTabletopOverlayDismissed = true },
+            )
+        } else {
         Scaffold(
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
@@ -758,20 +793,37 @@ fun MainScreen(
                                 )
                             }
                         }
-                        val paneExpansionState = rememberPaneExpansionState(
+                        val userPaneExpansionState = rememberPaneExpansionState(
                             key = PaneExpansionStateKey.Default,
                             anchors = paneExpansionAnchors,
                             initialAnchoredIndex = 1,
                         )
-                        val supportingPaneDirective = remember(showSidePlayer) {
+                        // In Book / vertical-hinge posture, keep expansion unspecified so
+                        // SupportingPaneScaffold aligns left & right panes strictly to excludedBounds.
+                        val hingePaneExpansionState = rememberPaneExpansionState()
+                        val activePaneExpansionState = if (isVerticalHingeSplit) {
+                            hingePaneExpansionState
+                        } else {
+                            userPaneExpansionState
+                        }
+                        val verticalHingeExcludedBounds = if (isVerticalHingeSplit) {
+                            adaptiveInfo.foldablePosture.verticalHingeBounds
+                        } else {
+                            emptyList()
+                        }
+                        val supportingPaneDirective = remember(showSidePlayer, isVerticalHingeSplit, verticalHingeExcludedBounds) {
                             PaneScaffoldDirective(
                                 maxHorizontalPartitions = if (showSidePlayer) 2 else 1,
-                                horizontalPartitionSpacerSize = if (showSidePlayer) 12.dp else 0.dp,
+                                horizontalPartitionSpacerSize = when {
+                                    isVerticalHingeSplit -> 24.dp
+                                    showSidePlayer -> 12.dp
+                                    else -> 0.dp
+                                },
                                 maxVerticalPartitions = 1,
                                 verticalPartitionSpacerSize = 0.dp,
                                 defaultPanePreferredWidth = 360.dp,
                                 defaultPanePreferredHeight = 360.dp,
-                                excludedBounds = emptyList(),
+                                excludedBounds = verticalHingeExcludedBounds,
                                 shouldAutoFocusCurrentDestination = false,
                             )
                         }
@@ -796,8 +848,8 @@ fun MainScreen(
                                 directive = supportingPaneDirective,
                                 value = supportingPaneValue,
                                 modifier = Modifier.weight(1f).fillMaxHeight(),
-                                paneExpansionState = paneExpansionState,
-                                paneExpansionDragHandle = if (showSidePlayer) {
+                                paneExpansionState = activePaneExpansionState,
+                                paneExpansionDragHandle = if (showSidePlayer && !isVerticalHingeSplit) {
                                     { state ->
                                         val dragInteractionSource = remember { MutableInteractionSource() }
                                         val isDragged by dragInteractionSource.collectIsDraggedAsState()
@@ -1188,12 +1240,23 @@ fun MainScreen(
                                     AnimatedPane(modifier = Modifier.fillMaxSize()) {
                                         Column(modifier = Modifier.fillMaxSize()) {
                                             RecordingStatusBar()
-                                            SidePanelPlayer(
-                                                playerViewModel = playerViewModel,
-                                                trackHistoryViewModel = trackHistoryViewModel,
-                                                modifier = Modifier.weight(1f).fillMaxWidth(),
-                                                onCollapse = { isSidePlayerCollapsed = true },
-                                            )
+                                            if (playerUiState.currentStation != null) {
+                                                SidePanelPlayer(
+                                                    playerViewModel = playerViewModel,
+                                                    trackHistoryViewModel = trackHistoryViewModel,
+                                                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                                                    onCollapse = if (isVerticalHingeSplit) {
+                                                        null
+                                                    } else {
+                                                        { isSidePlayerCollapsed = true }
+                                                    },
+                                                )
+                                            } else {
+                                                EmptySidePanelPlayer(
+                                                    onShuffle = { performShufflePlay() },
+                                                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                                                )
+                                            }
                                         }
                                     }
                                 },
@@ -1210,7 +1273,35 @@ fun MainScreen(
                         }
                     }
                 }
+
+                // Quick re-entry chip when user dismissed Tabletop mode while still in Tabletop posture
+                if (adaptiveInfo.isTabletopPosture && isTabletopOverlayDismissed) {
+                    val restoreTabletopDesc = stringResource(R.string.accessibility_maximize_player)
+                    AmaradioTooltip(
+                        text = restoreTabletopDesc,
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(top = 8.dp, end = 12.dp),
+                    ) {
+                        SmallFloatingActionButton(
+                            onClick = { isTabletopOverlayDismissed = false },
+                            containerColor = AmaradioAmber,
+                            contentColor = Color.Black,
+                            modifier = Modifier
+                                .size(48.dp)
+                                .amaradioFocusHover(shape = RoundedCornerShape(12.dp))
+                                .clearAndSetSemantics { contentDescription = restoreTabletopDesc },
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.OpenInFull,
+                                contentDescription = null,
+                                modifier = Modifier.size(22.dp),
+                            )
+                        }
+                    }
+                }
             }
+        }
         }
         PlaybackStatusLiveRegion(uiState = playerUiState)
         ToastAnnouncementLiveRegion()

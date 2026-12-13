@@ -1399,6 +1399,66 @@ fun SidePanelPlayer(
 }
 
 /**
+ * Placeholder shown in the supporting right pane on foldables in Book / vertical-hinge posture
+ * when no station is selected yet, keeping the left pane cleanly aligned to the left of the hinge.
+ */
+@Composable
+fun EmptySidePanelPlayer(
+    onShuffle: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+    ) {
+        Icon(
+            imageVector = Icons.Default.Radio,
+            contentDescription = null,
+            tint = AmaradioAmber,
+            modifier = Modifier.size(64.dp),
+        )
+        Text(
+            text = stringResource(R.string.schedule_recording_no_station_selected),
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            text = stringResource(R.string.schedule_recording_error_no_station),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        val shuffleLabel = stringResource(R.string.action_shuffle_play)
+        OutlinedButton(
+            onClick = onShuffle,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .amaradioFocusHover(shape = CircleShape),
+            border = BorderStroke(1.dp, AmaradioAmber),
+        ) {
+            Icon(
+                imageVector = Icons.Default.Shuffle,
+                contentDescription = null,
+                tint = AmaradioAmber,
+                modifier = Modifier.size(20.dp),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = shuffleLabel,
+                color = MaterialTheme.colorScheme.onSurface,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+    }
+}
+
+/**
  * Compact docked strip shown on the end edge when the user collapses [SidePanelPlayer] on
  * wide screens, keeping playback status, play/pause control, and one-click re-expansion accessible.
  */
