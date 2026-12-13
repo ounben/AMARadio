@@ -7,6 +7,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -21,7 +22,6 @@ import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.InMemoryStationQueue
 import com.ounben.amaradio.service.PlaybackSource
 import com.ounben.amaradio.R
-import com.ounben.amaradio.database.user.FavoriteListEntity
 import com.ounben.amaradio.favorites.CreateEditFavoriteListDialog
 import com.ounben.amaradio.favorites.DeleteFavoriteListConfirmDialog
 import com.ounben.amaradio.favorites.FavoritePlaylistFilterBar
@@ -43,17 +43,26 @@ fun StarredScreen(
     val coroutineScope = rememberCoroutineScope()
     val pagerState = rememberPagerState(pageCount = { 2 })
 
-    var showCreateListDialog by remember { mutableStateOf(false) }
-    var showManageListsDialog by remember { mutableStateOf(false) }
-    var listToRename by remember { mutableStateOf<FavoriteListEntity?>(null) }
-    var listToDelete by remember { mutableStateOf<FavoriteListEntity?>(null) }
-    var listToEditStations by remember { mutableStateOf<FavoriteListEntity?>(null) }
+    var showCreateListDialog by rememberSaveable { mutableStateOf(false) }
+    var showManageListsDialog by rememberSaveable { mutableStateOf(false) }
+    var listToRenameId by rememberSaveable { mutableStateOf<String?>(null) }
+    var listToDeleteId by rememberSaveable { mutableStateOf<String?>(null) }
+    var listToEditStationsId by rememberSaveable { mutableStateOf<String?>(null) }
 
     val playlistM3UActions = rememberPlaylistM3UActions(
         onPlaylistImported = { listId -> viewModel.selectFavoriteList(listId) }
     )
 
     val favUiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val listToRename = remember(favUiState.favoriteLists, listToRenameId) {
+        listToRenameId?.let { id -> favUiState.favoriteLists.find { it.id == id } }
+    }
+    val listToDelete = remember(favUiState.favoriteLists, listToDeleteId) {
+        listToDeleteId?.let { id -> favUiState.favoriteLists.find { it.id == id } }
+    }
+    val listToEditStations = remember(favUiState.favoriteLists, listToEditStationsId) {
+        listToEditStationsId?.let { id -> favUiState.favoriteLists.find { it.id == id } }
+    }
     val activePlaylist = remember(favUiState.favoriteLists, favUiState.selectedListId) {
         favUiState.favoriteLists.find { it.id == favUiState.selectedListId }
     }
@@ -131,7 +140,7 @@ fun StarredScreen(
                                             )
                                             if (favUiState.stations.isNotEmpty()) {
                                                 Button(
-                                                    onClick = { listToEditStations = activePlaylist },
+                                                    onClick = { listToEditStationsId = activePlaylist.id },
                                                     modifier = Modifier.heightIn(min = 48.dp),
                                                     colors = ButtonDefaults.buttonColors(
                                                         containerColor = AmaradioAmber,
@@ -226,10 +235,10 @@ fun StarredScreen(
             lists = favUiState.favoriteLists,
             listItemCounts = favUiState.listItemCounts,
             onReorder = { viewModel.updateFavoriteListsOrder(it) },
-            onRename = { listToRename = it },
-            onEditStations = { listToEditStations = it },
+            onRename = { listToRenameId = it.id },
+            onEditStations = { listToEditStationsId = it.id },
             onExport = { list -> playlistM3UActions.exportPlaylist(list) },
-            onDelete = { listToDelete = it },
+            onDelete = { listToDeleteId = it.id },
             onCreateNew = {
                 showManageListsDialog = false
                 showCreateListDialog = true
@@ -248,9 +257,9 @@ fun StarredScreen(
             isRename = true,
             onConfirm = { newName ->
                 viewModel.renameFavoriteList(list.id, newName)
-                listToRename = null
+                listToRenameId = null
             },
-            onDismiss = { listToRename = null }
+            onDismiss = { listToRenameId = null }
         )
     }
 
@@ -259,9 +268,9 @@ fun StarredScreen(
             list = list,
             onConfirm = {
                 viewModel.deleteFavoriteList(list.id)
-                listToDelete = null
+                listToDeleteId = null
             },
-            onDismiss = { listToDelete = null }
+            onDismiss = { listToDeleteId = null }
         )
     }
 
@@ -274,7 +283,7 @@ fun StarredScreen(
             onSave = { selectedUuids ->
                 viewModel.setStationsForList(list.id, selectedUuids)
             },
-            onDismiss = { listToEditStations = null }
+            onDismiss = { listToEditStationsId = null }
         )
     }
 }

@@ -18,6 +18,7 @@ import com.ounben.amaradio.favorites.AssignFavoriteListsDialog
 import androidx.compose.material3.*
 import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -224,11 +225,11 @@ fun FullPlayer(
     val uiState by playerViewModel.uiState.collectAsStateWithLifecycle()
     val tracks = trackHistoryViewModel.allHistoryPaged.collectAsLazyPagingItems()
     val context = LocalContext.current
-    var trackInfoWithOptions by remember { mutableStateOf<String?>(null) }
+    var trackInfoWithOptions by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedChipFilter by remember { mutableStateOf<QuickStationFilter?>(null) }
-    var showRemoveFavoriteDialog by remember { mutableStateOf(false) }
-    var showCoverArtDialog by remember { mutableStateOf(false) }
-    var showAssignPlaylistsDialog by remember { mutableStateOf(false) }
+    var showRemoveFavoriteDialog by rememberSaveable { mutableStateOf(false) }
+    var showCoverArtDialog by rememberSaveable { mutableStateOf(false) }
+    var showAssignPlaylistsDialog by rememberSaveable { mutableStateOf(false) }
     
     val station = uiState.currentStation
     val liveInfo = uiState.liveInfo
@@ -1014,8 +1015,8 @@ fun SidePanelPlayer(
     val uiState by playerViewModel.uiState.collectAsStateWithLifecycle()
     val historyFlow = remember(trackHistoryViewModel) { trackHistoryViewModel.allHistoryPaged }
     val tracks = historyFlow.collectAsLazyPagingItems()
-    var trackInfoWithOptions by remember { mutableStateOf<String?>(null) }
-    var showRemoveFavoriteDialog by remember { mutableStateOf(false) }
+    var trackInfoWithOptions by rememberSaveable { mutableStateOf<String?>(null) }
+    var showRemoveFavoriteDialog by rememberSaveable { mutableStateOf(false) }
 
     val station = uiState.currentStation
     val liveInfo = uiState.liveInfo

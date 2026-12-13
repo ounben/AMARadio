@@ -44,6 +44,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -81,8 +82,8 @@ fun FCastDeviceDialog(
     val connectedDevice by fcastManager.connectedDevice.collectAsState()
     val remoteVolume by fcastManager.volume.collectAsState()
 
-    var manualInput by remember { mutableStateOf(fcastManager.getLastManualHost()) }
-    var invalidManualAddress by remember { mutableStateOf(false) }
+    var manualInput by rememberSaveable { mutableStateOf(fcastManager.getLastManualHost()) }
+    var invalidManualAddress by rememberSaveable { mutableStateOf(false) }
 
     DisposableEffect(connectedDevice) {
         if (connectedDevice == null) {

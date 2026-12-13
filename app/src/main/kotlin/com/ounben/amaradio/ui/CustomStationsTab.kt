@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,10 +50,10 @@ fun CustomStationsTab(
 ) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    var showAddDialog by remember { mutableStateOf(false) }
-    var stationToEdit by remember { mutableStateOf<DataRadioStation?>(null) }
-    var stationToDelete by remember { mutableStateOf<DataRadioStation?>(null) }
-    var stationWithOptions by remember { mutableStateOf<DataRadioStation?>(null) }
+    var showAddDialog by rememberSaveable { mutableStateOf(false) }
+    var stationToEdit by rememberSaveable { mutableStateOf<DataRadioStation?>(null) }
+    var stationToDelete by rememberSaveable { mutableStateOf<DataRadioStation?>(null) }
+    var stationWithOptions by rememberSaveable { mutableStateOf<DataRadioStation?>(null) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         if (uiState.filteredStations.isEmpty()) {
@@ -312,9 +313,9 @@ fun AddEditCustomStationDialog(
     onDismiss: () -> Unit,
     onConfirm: (String, String, Uri?) -> Unit
 ) {
-    var name by remember { mutableStateOf(station?.Name ?: "") }
-    var url by remember { mutableStateOf(station?.StreamUrl ?: "") }
-    var iconUri by remember { mutableStateOf<Uri?>(null) }
+    var name by rememberSaveable(station?.StationUuid) { mutableStateOf(station?.Name ?: "") }
+    var url by rememberSaveable(station?.StationUuid) { mutableStateOf(station?.StreamUrl ?: "") }
+    var iconUri by rememberSaveable(station?.StationUuid) { mutableStateOf<Uri?>(null) }
     
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()

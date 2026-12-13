@@ -49,6 +49,7 @@ import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.core.graphics.drawable.toBitmap
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -371,7 +372,7 @@ fun StationList(
     val context = LocalContext.current
     val playerUiState by playerViewModel.uiState.collectAsStateWithLifecycle()
     val playingStationUuid = playerUiState.currentStation?.StationUuid
-    var stationWithOptions by remember { mutableStateOf<DataRadioStation?>(null) }
+    var stationWithOptions by rememberSaveable { mutableStateOf<DataRadioStation?>(null) }
 
     val activeQueue = remember(stations, queueSource, queueFilterId) {
         com.ounben.amaradio.InMemoryStationQueue(
@@ -892,7 +893,7 @@ fun ReorderableStationList(
     val playerUiState by playerViewModel.uiState.collectAsStateWithLifecycle()
     val playingStationUuid = playerUiState.currentStation?.StationUuid
     val stationsLocal = remember { mutableStateListOf<DataRadioStation>() }
-    var stationWithOptions by remember { mutableStateOf<DataRadioStation?>(null) }
+    var stationWithOptions by rememberSaveable { mutableStateOf<DataRadioStation?>(null) }
     var stationToMove by remember { mutableStateOf<Pair<Int, DataRadioStation>?>(null) }
     
     val listState = rememberLazyListState()

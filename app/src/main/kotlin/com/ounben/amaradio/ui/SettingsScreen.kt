@@ -26,6 +26,7 @@ import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -235,7 +236,7 @@ fun SettingsScreen(
                     icon = Icons.Default.Monitor,
                     onValueChange = { viewModel.updateString("theme_name", it) }
                 )
-                var showUiScaleSheet by remember { mutableStateOf(false) }
+                var showUiScaleSheet by rememberSaveable { mutableStateOf(false) }
                 val activeUiScale = remember(uiState.uiScaleLevel) {
                     UiScaler.parseScaleFactor(uiState.uiScaleLevel)
                 }
@@ -270,7 +271,7 @@ fun SettingsScreen(
                 )
 
                 // Local Country Preference
-                var showCountryDialog by remember { mutableStateOf(false) }
+                var showCountryDialog by rememberSaveable { mutableStateOf(false) }
                 val currentCountryCode = uiState.localCountry
                 val currentCountryName = if (currentCountryCode == "SYSTEM") {
                     stringResource(R.string.theme_system)
@@ -444,7 +445,7 @@ fun SettingsScreen(
                     onCheckedChange = { viewModel.updateBoolean("settings_volume_normalization", it) }
                 )
                 val currentCoverArtProvider = com.ounben.amaradio.coverart.CoverArtProvider.fromPrefValue(uiState.coverArtProvider)
-                var showCoverArtDialog by remember { mutableStateOf(false) }
+                var showCoverArtDialog by rememberSaveable { mutableStateOf(false) }
                 SettingsClickable(
                     title = stringResource(R.string.settings_cover_art_lookup),
                     summary = coverArtProviderDisplayLabel(currentCoverArtProvider),
@@ -671,7 +672,7 @@ fun SettingsListPreference(
     icon: ImageVector,
     onValueChange: (String) -> Unit
 ) {
-    var showDialog by remember { mutableStateOf(false) }
+    var showDialog by rememberSaveable(title) { mutableStateOf(false) }
     val currentIndex = entryValues.indexOf(currentValue).coerceAtLeast(0)
     val currentLabel = if (entries.isNotEmpty()) entries[currentIndex] else currentValue
 
@@ -776,7 +777,7 @@ private fun UiScaleBottomSheet(
     onApply: (Float) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var draftScale by remember(activeScale) { mutableFloatStateOf(activeScale) }
+    var draftScale by rememberSaveable(activeScale) { mutableFloatStateOf(activeScale) }
     val percentText = remember(draftScale) { UiScaler.formatPercent(draftScale) }
     val isModifiedFromDefault = abs(draftScale - UiScaler.SCALE_STANDARD) >= 0.005f
 

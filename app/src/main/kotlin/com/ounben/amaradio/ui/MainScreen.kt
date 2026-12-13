@@ -29,6 +29,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -107,9 +108,9 @@ fun MainScreen(
         }
     }
 
-    var showSleepTimerDialog by remember { mutableStateOf(false) }
-    var showProxyDialog by remember { mutableStateOf(false) }
-    var showInAppEqualizerDialog by remember { mutableStateOf(false) }
+    var showSleepTimerDialog by rememberSaveable { mutableStateOf(false) }
+    var showProxyDialog by rememberSaveable { mutableStateOf(false) }
+    var showInAppEqualizerDialog by rememberSaveable { mutableStateOf(false) }
     val radioAlarmManager = remember(context) { com.ounben.amaradio.alarm.RadioAlarmManager.getInstance(context) }
     val hasActiveAlarm by remember(radioAlarmManager) {
         radioAlarmManager.alarms
@@ -129,10 +130,10 @@ fun MainScreen(
             flowOf(false)
         }
     }.collectAsStateWithLifecycle(initialValue = false)
-    var showExportPlaylistDialog by remember { mutableStateOf(false) }
-    var showPlayerSelectorDialog by remember { mutableStateOf<DataRadioStation?>(null) }
-    var showDeleteConfirmDialog by remember { mutableStateOf<Int?>(null) }
-    var isPlayerExpanded by remember { mutableStateOf(false) }
+    var showExportPlaylistDialog by rememberSaveable { mutableStateOf(false) }
+    var showPlayerSelectorDialog by rememberSaveable { mutableStateOf<DataRadioStation?>(null) }
+    var showDeleteConfirmDialog by rememberSaveable { mutableStateOf<Int?>(null) }
+    var isPlayerExpanded by rememberSaveable { mutableStateOf(false) }
     val scrollNavigationController = remember { ScrollNavigationController() }
     val coroutineScope = rememberCoroutineScope()
     val playlistM3UActions = com.ounben.amaradio.favorites.rememberPlaylistM3UActions(
@@ -516,18 +517,31 @@ fun MainScreen(
                         }
                     }.collectAsStateWithLifecycle(initialValue = false)
 
-                    // Fixed bottom padding to avoid measurement loops during scrolling.
+                    // Dynamically track the measured MiniPlayer + RecordingStatusBar height so content
+                    // never clips or overlaps at large font/UI scales or in split-screen windows.
                     // In the wide layout the player has its own column, so nothing overlaps the content.
-                    val contentBottomPadding = if (useWideLayout) 0.dp else if (isRecording) 158.dp else 110.dp
-                    val contentTopPadding = if (useWideLayout && !showSidePlayer && isRecording) 48.dp else 0.dp
                     val density = LocalDensity.current
                     var miniPlayerHeightPx by remember { mutableIntStateOf(0) }
                     val miniPlayerHeightDp = with(density) { miniPlayerHeightPx.toDp() }
+                    var wideRecordingBarHeightPx by remember { mutableIntStateOf(0) }
+                    val wideRecordingBarHeightDp = with(density) { wideRecordingBarHeightPx.toDp() }
+                    val fallbackBottomPadding = if (isRecording) 158.dp else 110.dp
+                    val contentBottomPadding = when {
+                        useWideLayout -> 0.dp
+                        miniPlayerHeightDp > 0.dp -> miniPlayerHeightDp
+                        else -> fallbackBottomPadding
+                    }
+                    val contentTopPadding = if (useWideLayout && !showSidePlayer && isRecording) {
+                        if (wideRecordingBarHeightDp > 0.dp) wideRecordingBarHeightDp else 48.dp
+                    } else {
+                        0.dp
+                    }
                 
                     if (mainUiState.isSearching) {
                         Surface(
                             modifier = Modifier
                                 .fillMaxSize()
+                                .imePadding()
                                 .padding(
                                     top = contentTopPadding,
                                     bottom = if (playerUiState.currentStation != null || isRecording) contentBottomPadding else 0.dp
@@ -818,7 +832,9 @@ fun MainScreen(
 
                     if (useWideLayout && !showSidePlayer) {
                         RecordingStatusBar(
-                            modifier = Modifier.align(Alignment.TopCenter)
+                            modifier = Modifier
+                                .align(Alignment.TopCenter)
+                                .onSizeChanged { wideRecordingBarHeightPx = it.height }
                         )
                     }
                 }

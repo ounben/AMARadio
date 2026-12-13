@@ -22,6 +22,7 @@ import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,8 +68,8 @@ fun FilterScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val currentTab = uiState.tabs.getOrNull(tabIndex) ?: return
     
-    var showFilterSheet by remember { mutableStateOf(false) }
-    var showDeleteConfirm by remember { mutableStateOf(false) }
+    var showFilterSheet by rememberSaveable(currentTab.id) { mutableStateOf(false) }
+    var showDeleteConfirm by rememberSaveable(currentTab.id) { mutableStateOf(false) }
 
     Column(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         // 1. STICKY FILTER HEADER
@@ -154,6 +155,7 @@ fun FilterScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .imePadding()
                     .verticalScrollbar(sheetScrollState)
                     .verticalScroll(sheetScrollState)
                     .padding(start = 20.dp, end = 20.dp, bottom = 40.dp),
@@ -617,7 +619,7 @@ fun CustomFilterField(
     onClear: () -> Unit = {},
     dialogContent: @Composable ((onDismiss: () -> Unit) -> Unit)? = null
 ) {
-    var showDialog by remember { mutableStateOf(false) }
+    var showDialog by rememberSaveable(label) { mutableStateOf(false) }
     val clearDescription = stringResource(R.string.accessibility_clear_text) + " " + label
     val isFilled = value.isNotEmpty()
     val textForTalkBack = spokenValue ?: value
@@ -741,10 +743,18 @@ fun MultiSearchableSelectionDialog(
     onConfirm: (List<FilterViewModel.CategoryItem>) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by rememberSaveable(title) { mutableStateOf("") }
     val focusRequester = remember { FocusRequester() }
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
-    val selectedCodes = remember { mutableStateListOf<String>().apply { addAll(initialSelectedCodes) } }
+    val selectedCodes = rememberSaveable(
+        title,
+        saver = listSaver(
+            save = { it.toList() },
+            restore = { mutableStateListOf<String>().apply { addAll(it) } }
+        )
+    ) {
+        mutableStateListOf<String>().apply { addAll(initialSelectedCodes) }
+    }
 
     LaunchedEffect(Unit) {
         focusRequester.requestFocus()
@@ -909,7 +919,7 @@ fun SearchableSelectionDialog(
     onDismiss: () -> Unit,
     showCount: Boolean = true
 ) {
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by rememberSaveable(title) { mutableStateOf("") }
     val focusRequester = remember { FocusRequester() }
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
 

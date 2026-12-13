@@ -28,6 +28,7 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -451,12 +452,12 @@ fun StationOptionsDialog(
             false
         }
     }
-    var showRecordTimerDialog by remember { mutableStateOf(false) }
-    var showScheduleRecordingDialog by remember { mutableStateOf(false) }
-    var showAlarmDialog by remember { mutableStateOf(false) }
-    var showAssignPlaylistsDialog by remember { mutableStateOf(false) }
-    var showStationGainDialog by remember { mutableStateOf(false) }
-    var showStationEqualizerDialog by remember { mutableStateOf(false) }
+    var showRecordTimerDialog by rememberSaveable { mutableStateOf(false) }
+    var showScheduleRecordingDialog by rememberSaveable { mutableStateOf(false) }
+    var showAlarmDialog by rememberSaveable { mutableStateOf(false) }
+    var showAssignPlaylistsDialog by rememberSaveable { mutableStateOf(false) }
+    var showStationGainDialog by rememberSaveable { mutableStateOf(false) }
+    var showStationEqualizerDialog by rememberSaveable { mutableStateOf(false) }
     var pendingReplaceRequest by remember { mutableStateOf<Pair<Long, String>?>(null) }
     val isDark = isSystemInDarkTheme()
     val recordRedColor = if (isDark) SolidRedError else SolidRedErrorLight
@@ -1293,7 +1294,7 @@ fun TagStationsDialog(
 
     var stations by remember(filter) { mutableStateOf<List<DataRadioStation>>(emptyList()) }
     var isLoading by remember(filter) { mutableStateOf(true) }
-    var stationWithOptions by remember { mutableStateOf<DataRadioStation?>(null) }
+    var stationWithOptions by rememberSaveable { mutableStateOf<DataRadioStation?>(null) }
 
     LaunchedEffect(filter) {
         isLoading = true

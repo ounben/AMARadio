@@ -8,6 +8,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.*
 import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -48,7 +49,7 @@ fun HistoryScreen(
     val uiState by localStationsViewModel.uiState.collectAsStateWithLifecycle()
     val tracks = trackHistoryViewModel.allHistoryPaged.collectAsLazyPagingItems()
     var trackWithOptions by remember { mutableStateOf<TrackHistoryEntry?>(null) }
-    var stationToDelete by remember { mutableStateOf<DataRadioStation?>(null) }
+    var stationToDelete by rememberSaveable { mutableStateOf<DataRadioStation?>(null) }
 
     Column(modifier = Modifier.fillMaxSize()) {
         val safeSelectedIndex = remember(pagerState.currentPage, pageCount) {
