@@ -52,8 +52,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -203,7 +203,7 @@ fun FullscreenCoverOverlay(
                         modifier = Modifier
                             .size(48.dp)
                             .amaradioFocusHover(shape = CircleShape)
-                            .clearAndSetSemantics { contentDescription = exitDesc },
+                            .semantics { contentDescription = exitDesc },
                     ) {
                         Icon(
                             imageVector = Icons.Default.FullscreenExit,
@@ -372,7 +372,7 @@ fun FullscreenCoverOverlay(
                         modifier = Modifier
                             .size(56.dp)
                             .amaradioFocusHover(shape = CircleShape)
-                            .clearAndSetSemantics { contentDescription = prevDesc },
+                            .semantics { contentDescription = prevDesc },
                     ) {
                         Icon(
                             imageVector = Icons.Default.SkipPrevious,
@@ -389,7 +389,7 @@ fun FullscreenCoverOverlay(
                         modifier = Modifier
                             .size(72.dp)
                             .amaradioFocusHover(shape = CircleShape)
-                            .clearAndSetSemantics { contentDescription = playPauseDesc },
+                            .semantics { contentDescription = playPauseDesc },
                     ) {
                         Icon(
                             imageVector = if (isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
@@ -406,7 +406,7 @@ fun FullscreenCoverOverlay(
                         modifier = Modifier
                             .size(56.dp)
                             .amaradioFocusHover(shape = CircleShape)
-                            .clearAndSetSemantics { contentDescription = nextDesc },
+                            .semantics { contentDescription = nextDesc },
                     ) {
                         Icon(
                             imageVector = Icons.Default.SkipNext,

@@ -140,6 +140,7 @@ internal fun MiniPlayerContent(
                         .clip(RoundedCornerShape(8.dp))
                         .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
                         .clickable(
+                            role = Role.Button,
                             onClickLabel = maximizeLabel,
                             onClick = { onToggleBottomSheet() }
                         ),
@@ -219,7 +220,7 @@ internal fun MiniPlayerContent(
                         modifier = Modifier
                             .size(64.dp)
                             .amaradioFocusHover(shape = CircleShape)
-                            .clearAndSetSemantics { contentDescription = playPauseDesc }
+                            .semantics { contentDescription = playPauseDesc }
                     ) {
                         Icon(
                             imageVector = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying)
@@ -866,7 +867,7 @@ fun FullPlayer(
                                                 CircleShape,
                                             )
                                             .amaradioFocusHover(shape = CircleShape)
-                                            .clearAndSetSemantics { contentDescription = fullscreenDesc },
+                                            .semantics { contentDescription = fullscreenDesc },
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Fullscreen,
@@ -932,7 +933,7 @@ fun FullPlayer(
                         modifier = Modifier
                             .size(48.dp)
                             .amaradioFocusHover(shape = CircleShape)
-                            .clearAndSetSemantics { contentDescription = prevDesc }
+                            .semantics { contentDescription = prevDesc }
                     ) {
                         Icon(
                             imageVector = Icons.Default.SkipPrevious,
@@ -949,7 +950,7 @@ fun FullPlayer(
                         modifier = Modifier
                             .size(64.dp)
                             .amaradioFocusHover(shape = CircleShape)
-                            .clearAndSetSemantics { contentDescription = playPauseDesc }
+                            .semantics { contentDescription = playPauseDesc }
                     ) {
                         Icon(
                             imageVector = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) 
@@ -968,7 +969,7 @@ fun FullPlayer(
                         modifier = Modifier
                             .size(48.dp)
                             .amaradioFocusHover(shape = CircleShape)
-                            .clearAndSetSemantics { contentDescription = nextDesc }
+                            .semantics { contentDescription = nextDesc }
                     ) {
                         Icon(
                             imageVector = Icons.Default.SkipNext,
@@ -1002,7 +1003,7 @@ fun FullPlayer(
                         modifier = Modifier
                             .size(48.dp)
                             .amaradioFocusHover(shape = CircleShape)
-                            .clearAndSetSemantics { contentDescription = favDesc }
+                            .semantics { contentDescription = favDesc }
                     ) {
                         Icon(
                             imageVector = if (uiState.isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
@@ -1208,7 +1209,7 @@ internal fun SidePanelPlayerContent(
                                     modifier = Modifier
                                         .size(48.dp)
                                         .amaradioFocusHover(shape = CircleShape)
-                                        .clearAndSetSemantics { contentDescription = fullscreenDesc },
+                                        .semantics { contentDescription = fullscreenDesc },
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Fullscreen,
@@ -1227,7 +1228,7 @@ internal fun SidePanelPlayerContent(
                                     modifier = Modifier
                                         .size(48.dp)
                                         .amaradioFocusHover(shape = CircleShape)
-                                        .clearAndSetSemantics { contentDescription = collapseDesc }
+                                        .semantics { contentDescription = collapseDesc }
                                 ) {
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
@@ -1374,7 +1375,7 @@ internal fun SidePanelPlayerContent(
                         modifier = Modifier
                             .size(48.dp)
                             .amaradioFocusHover(shape = CircleShape)
-                            .clearAndSetSemantics { contentDescription = prevDesc }
+                            .semantics { contentDescription = prevDesc }
                     ) {
                         Icon(
                             imageVector = Icons.Default.SkipPrevious,
@@ -1391,7 +1392,7 @@ internal fun SidePanelPlayerContent(
                         modifier = Modifier
                             .size(72.dp)
                             .amaradioFocusHover(shape = CircleShape)
-                            .clearAndSetSemantics { contentDescription = playPauseDesc }
+                            .semantics { contentDescription = playPauseDesc }
                     ) {
                         Icon(
                             imageVector = if (isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
@@ -1408,7 +1409,7 @@ internal fun SidePanelPlayerContent(
                         modifier = Modifier
                             .size(48.dp)
                             .amaradioFocusHover(shape = CircleShape)
-                            .clearAndSetSemantics { contentDescription = nextDesc }
+                            .semantics { contentDescription = nextDesc }
                     ) {
                         Icon(
                             imageVector = Icons.Default.SkipNext,
@@ -1438,7 +1439,7 @@ internal fun SidePanelPlayerContent(
                         modifier = Modifier
                             .size(48.dp)
                             .amaradioFocusHover(shape = CircleShape)
-                            .clearAndSetSemantics { contentDescription = favDesc }
+                            .semantics { contentDescription = favDesc }
                     ) {
                         Icon(
                             imageVector = if (uiState.isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
@@ -1597,7 +1598,7 @@ fun CollapsedSidePlayerStrip(
                 modifier = Modifier
                     .size(48.dp)
                     .amaradioFocusHover(shape = CircleShape)
-                    .clearAndSetSemantics { contentDescription = expandDesc },
+                    .semantics { contentDescription = expandDesc },
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
@@ -1636,7 +1637,7 @@ fun CollapsedSidePlayerStrip(
                     modifier = Modifier
                         .size(48.dp)
                         .amaradioFocusHover(shape = CircleShape)
-                        .clearAndSetSemantics { contentDescription = playPauseDesc },
+                        .semantics { contentDescription = playPauseDesc },
                 ) {
                     Icon(
                         imageVector = if (isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,

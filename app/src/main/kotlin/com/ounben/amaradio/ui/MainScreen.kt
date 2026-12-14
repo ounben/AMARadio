@@ -1227,7 +1227,7 @@ fun MainScreen(
                                         modifier = Modifier
                                             .size(48.dp)
                                             .align(Alignment.CenterStart)
-                                            .clearAndSetSemantics {
+                                            .semantics {
                                                 contentDescription = minimizeDesc
                                             }
                                     ) {
@@ -1357,7 +1357,7 @@ fun MainScreen(
                             modifier = Modifier
                                 .size(48.dp)
                                 .amaradioFocusHover(shape = RoundedCornerShape(12.dp))
-                                .clearAndSetSemantics { contentDescription = restoreTabletopDesc },
+                                .semantics { contentDescription = restoreTabletopDesc },
                         ) {
                             Icon(
                                 imageVector = Icons.Default.OpenInFull,

@@ -47,8 +47,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -236,7 +236,7 @@ fun AudioOutputSwitcherButton(
             modifier = modifier
                 .size(48.dp)
                 .amaradioFocusHover(shape = CircleShape)
-                .clearAndSetSemantics { contentDescription = actionLabel },
+                .semantics { contentDescription = actionLabel },
         ) {
             Icon(
                 imageVector = primaryOutputIcon(outputDevices),

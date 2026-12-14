@@ -653,11 +653,10 @@ fun CustomFilterField(
                     .then(
                         if (isReadOnly) {
                             Modifier
+                                .clickable(role = Role.Button) { showDialog = true }
                                 .clearAndSetSemantics {
-                                    role = Role.Button
                                     contentDescription = semanticsDesc
                                 }
-                                .clickable { showDialog = true }
                         } else Modifier
                     )
             ) {

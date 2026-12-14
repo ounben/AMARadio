@@ -815,7 +815,9 @@ fun StationListItem(
                             .size(48.dp)
                             .clip(CircleShape)
                             .amaradioFocusHover(shape = CircleShape)
+                            .semantics { contentDescription = favTooltip }
                             .combinedClickable(
+                                role = Role.Button,
                                 onClick = { 
                                     if (!isFavorite) onFavoriteClick() 
                                 },
@@ -825,7 +827,7 @@ fun StationListItem(
                     ) {
                         Icon(
                             imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                            contentDescription = favTooltip,
+                            contentDescription = null,
                             tint = if (isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -1037,7 +1039,9 @@ fun StationGridItem(
                             .size(48.dp)
                             .clip(CircleShape)
                             .amaradioFocusHover(shape = CircleShape)
+                            .semantics { contentDescription = favTooltip }
                             .combinedClickable(
+                                role = Role.Button,
                                 onClick = {
                                     if (!isFavorite) onFavoriteClick()
                                 },
@@ -1047,7 +1051,7 @@ fun StationGridItem(
                     ) {
                         Icon(
                             imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                            contentDescription = favTooltip,
+                            contentDescription = null,
                             tint = if (isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                         )
                     }
