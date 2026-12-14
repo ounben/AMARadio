@@ -578,4 +578,15 @@
     <string name="action_fullscreen_cover">Volskerm-omslag</string>
     <string name="action_open_in_new_window">Maak oop in nuwe venster</string>
     <string name="audio_output_open_system_settings">Bluetooth- en oudio-instellings</string>
+    <string name="drc_mode_gentle">Gebalanseerd</string>
+    <string name="drc_mode_gentle_desc">Matige kompressie vir alledaagse luister</string>
+    <string name="drc_mode_night">Nagmodus</string>
+    <string name="drc_mode_night_desc">Sterk kompressie teen skielike harde spronge</string>
+    <string name="drc_mode_off">Af</string>
+    <string name="drc_mode_off_desc">Volle oorspronklike dinamiese omvang</string>
+    <string name="drc_not_supported">Dinamiese omvangkompressie word nie op hierdie toestel ondersteun nie</string>
+    <string name="drc_station_use_global">Gebruik globale instelling</string>
+    <string name="drc_station_use_global_summary">Globaal: %1$s</string>
+    <string name="settings_drc_desc">Maak skielike volumespronge glad (bv. harde advertensies tydens stil programme)</string>
+    <string name="settings_drc_title">Dinamiese omvangkompressie</string>
 </resources>

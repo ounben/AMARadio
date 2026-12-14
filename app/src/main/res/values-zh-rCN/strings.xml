@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">全屏封面</string>
     <string name="action_open_in_new_window">在新窗口中打开</string>
     <string name="audio_output_open_system_settings">蓝牙和音频设置</string>
+    <string name="drc_mode_gentle">均衡</string>
+    <string name="drc_mode_gentle_desc">适度压缩，适合日常收听</string>
+    <string name="drc_mode_night">夜间模式</string>
+    <string name="drc_mode_night_desc">强力压缩，抑制突然的音量暴增</string>
+    <string name="drc_mode_off">关闭</string>
+    <string name="drc_mode_off_desc">完整的原始动态范围</string>
+    <string name="drc_not_supported">此设备不支持动态范围压缩</string>
+    <string name="drc_station_use_global">使用全局设置</string>
+    <string name="drc_station_use_global_summary">全局：%1$s</string>
+    <string name="settings_drc_desc">平滑突然的音量跳变（例如安静节目中响亮的广告）</string>
+    <string name="settings_drc_title">动态范围压缩</string>
 </resources>

@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">Vollbild-Cover</string>
     <string name="action_open_in_new_window">In neuem Fenster öffnen</string>
     <string name="audio_output_open_system_settings">Bluetooth- und Audioeinstellungen</string>
+    <string name="drc_mode_gentle">Ausgewogen</string>
+    <string name="drc_mode_gentle_desc">Moderate Komprimierung für alltägliches Hören</string>
+    <string name="drc_mode_night">Nachtmodus</string>
+    <string name="drc_mode_night_desc">Starke Kompression gegen plötzliche laute Sprünge</string>
+    <string name="drc_mode_off">Aus</string>
+    <string name="drc_mode_off_desc">Vollständiger ursprünglicher Dynamikbereich</string>
+    <string name="drc_not_supported">Die Komprimierung des Dynamikbereichs wird auf diesem Gerät nicht unterstützt</string>
+    <string name="drc_station_use_global">Globale Einstellung verwenden</string>
+    <string name="drc_station_use_global_summary">Global: %1$s</string>
+    <string name="settings_drc_desc">Glättet plötzliche Lautstärkesprünge (z. B. laute Werbung während leiser Sendungen)</string>
+    <string name="settings_drc_title">Komprimierung des Dynamikbereichs</string>
 </resources>

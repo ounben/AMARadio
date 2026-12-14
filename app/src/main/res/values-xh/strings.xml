@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">Isigqubuthelo sescreen esipheleleyo</string>
     <string name="action_open_in_new_window">Vula kwifestile entsha</string>
     <string name="audio_output_open_system_settings">Iisetingi ze-Bluetooth ne-audio</string>
+    <string name="drc_mode_gentle">Ilungeleleneyo</string>
+    <string name="drc_mode_gentle_desc">Uxinzelelo oluphakathi lokumamela imihla ngemihla</string>
+    <string name="drc_mode_night">Imowudi yasebusuku</string>
+    <string name="drc_mode_night_desc">Uxinzelelo olunamandla ngokuchasene nokunyuka kwesandi ngequbuliso</string>
+    <string name="drc_mode_off">Valiwe</string>
+    <string name="drc_mode_off_desc">Uluhlu oluguquguqukayo lwendalo olupheleleyo</string>
+    <string name="drc_not_supported">Uxinzelelo loluhlu oluguquguqukayo aluxhaswa kwesi sixhobo</string>
+    <string name="drc_station_use_global">Sebenzisa useto lwehlabathi</string>
+    <string name="drc_station_use_global_summary">Ihlabathi jikelele: %1$s</string>
+    <string name="settings_drc_desc">Luthambisa ukunyuka kwesandi ngequbuliso (umz. iintengiso ezikhwazayo kwiinkqubo ezizolileyo)</string>
+    <string name="settings_drc_title">Uxinzelelo loluhlu oluguquguqukayo</string>
 </resources>

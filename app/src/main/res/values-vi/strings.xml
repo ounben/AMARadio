@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Bìa toàn màn hình</string>
     <string name="action_open_in_new_window">Mở trong cửa sổ mới</string>
     <string name="audio_output_open_system_settings">Cài đặt Bluetooth và âm thanh</string>
+    <string name="drc_mode_gentle">Cân bằng</string>
+    <string name="drc_mode_gentle_desc">Nén vừa phải để nghe hằng ngày</string>
+    <string name="drc_mode_night">Chế độ ban đêm</string>
+    <string name="drc_mode_night_desc">Nén mạnh khi âm lượng tăng đột ngột</string>
+    <string name="drc_mode_off">Tắt</string>
+    <string name="drc_mode_off_desc">Dải động gốc đầy đủ</string>
+    <string name="drc_not_supported">Thiết bị này không hỗ trợ nén dải động</string>
+    <string name="drc_station_use_global">Dùng cài đặt chung</string>
+    <string name="drc_station_use_global_summary">Chung: %1$s</string>
+    <string name="settings_drc_desc">Làm dịu các mức tăng âm lượng đột ngột (ví dụ: quảng cáo lớn khi chương trình đang yên tĩnh)</string>
+    <string name="settings_drc_title">Nén dải động</string>
 </resources>

@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">Murfin cikakken allo</string>
     <string name="action_open_in_new_window">Buɗe a sabuwar taga</string>
     <string name="audio_output_open_system_settings">Saitunan Bluetooth da sauti</string>
+    <string name="drc_mode_gentle">Daidaitacce</string>
+    <string name="drc_mode_gentle_desc">Matsakaicin matsawa don sauraron yau da kullun</string>
+    <string name="drc_mode_night">Yanayin dare</string>
+    <string name="drc_mode_night_desc">Matsawa mai ƙarfi kan ƙaruwar sauti kwatsam</string>
+    <string name="drc_mode_off">Kashe</string>
+    <string name="drc_mode_off_desc">Cikakken kewayo mai ƙarfi na asali</string>
+    <string name="drc_not_supported">Ba a tallafawa matsa lamba mai ƙarfi a wannan na\'ura ba</string>
+    <string name="drc_station_use_global">Yi amfani da saitin gama-gari</string>
+    <string name="drc_station_use_global_summary">Gama-gari: %1$s</string>
+    <string name="settings_drc_desc">Yana daidaita ƙaruwar ƙarar sauti kwatsam (misali tallace-tallace masu ƙarfi yayin shirye-shiryen shiru)</string>
+    <string name="settings_drc_title">Matsa lamba mai ƙarfi</string>
 </resources>

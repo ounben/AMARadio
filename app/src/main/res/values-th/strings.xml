@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">ปกเต็มหน้าจอ</string>
     <string name="action_open_in_new_window">เปิดในหน้าต่างใหม่</string>
     <string name="audio_output_open_system_settings">การตั้งค่า Bluetooth และเสียง</string>
+    <string name="drc_mode_gentle">สมดุล</string>
+    <string name="drc_mode_gentle_desc">การบีบอัดระดับปานกลางสำหรับการฟังทุกวัน</string>
+    <string name="drc_mode_night">โหมดกลางคืน</string>
+    <string name="drc_mode_night_desc">การบีบอัดระดับสูงสำหรับระดับเสียงที่พุ่งขึ้นกะทันหัน</string>
+    <string name="drc_mode_off">ปิด</string>
+    <string name="drc_mode_off_desc">ช่วงไดนามิกดั้งเดิมแบบเต็ม</string>
+    <string name="drc_not_supported">อุปกรณ์นี้ไม่รองรับการบีบอัดช่วงไดนามิก</string>
+    <string name="drc_station_use_global">ใช้การตั้งค่าส่วนกลาง</string>
+    <string name="drc_station_use_global_summary">ส่วนกลาง: %1$s</string>
+    <string name="settings_drc_desc">ทำให้ระดับเสียงที่พุ่งขึ้นกะทันหันนุ่มนวลขึ้น (เช่น โฆษณาเสียงดังระหว่างรายการที่เงียบ)</string>
+    <string name="settings_drc_title">การบีบอัดช่วงไดนามิก</string>
 </resources>

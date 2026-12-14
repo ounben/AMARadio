@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">फुलस्क्रीन कव्हर</string>
     <string name="action_open_in_new_window">नवीन विंडोमध्ये उघडा</string>
     <string name="audio_output_open_system_settings">Bluetooth आणि ऑडिओ सेटिंग्ज</string>
+    <string name="drc_mode_gentle">संतुलित</string>
+    <string name="drc_mode_gentle_desc">रोजच्या ऐकण्यासाठी मध्यम कॉम्प्रेशन</string>
+    <string name="drc_mode_night">नाईट मोड</string>
+    <string name="drc_mode_night_desc">अचानक मोठ्या आवाजातील वाढीविरुद्ध मजबूत कॉम्प्रेशन</string>
+    <string name="drc_mode_off">बंद</string>
+    <string name="drc_mode_off_desc">पूर्ण मूळ डायनॅमिक रेंज</string>
+    <string name="drc_not_supported">या डिव्हाइसवर डायनॅमिक रेंज कॉम्प्रेशन समर्थित नाही</string>
+    <string name="drc_station_use_global">जागतिक सेटिंग वापरा</string>
+    <string name="drc_station_use_global_summary">जागतिक: %1$s</string>
+    <string name="settings_drc_desc">आवाजातील अचानक होणारे बदल सौम्य करा (उदा. शांत कार्यक्रमांदरम्यान मोठ्या आवाजातील जाहिराती)</string>
+    <string name="settings_drc_title">डायनॅमिक रेंज कॉम्प्रेशन</string>
 </resources>

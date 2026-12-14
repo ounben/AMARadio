@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Омот на цел екран</string>
     <string name="action_open_in_new_window">Отвори во нов прозорец</string>
     <string name="audio_output_open_system_settings">Поставки за Bluetooth и аудио</string>
+    <string name="drc_mode_gentle">Избалансирано</string>
+    <string name="drc_mode_gentle_desc">Умерена компресија за секојдневно слушање</string>
+    <string name="drc_mode_night">Ноќен режим</string>
+    <string name="drc_mode_night_desc">Силна компресија против ненадејни гласни скокови</string>
+    <string name="drc_mode_off">Исклучено</string>
+    <string name="drc_mode_off_desc">Целосен оригинален динамички опсег</string>
+    <string name="drc_not_supported">Компресијата на динамички опсег не е поддржана на овој уред</string>
+    <string name="drc_station_use_global">Користи глобална поставка</string>
+    <string name="drc_station_use_global_summary">Глобално: %1$s</string>
+    <string name="settings_drc_desc">Ги измазнува ненадејните скокови на гласноста (на пр. гласни реклами за време на тивки емисии)</string>
+    <string name="settings_drc_title">Компресија на динамички опсег</string>
 </resources>

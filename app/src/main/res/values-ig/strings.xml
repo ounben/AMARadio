@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">Mkpuchi ihuenyo zuru oke</string>
     <string name="action_open_in_new_window">Mepee na mpio ọhụrụ</string>
     <string name="audio_output_open_system_settings">Ntọala Bluetooth na ọdịyo</string>
+    <string name="drc_mode_gentle">Kwesịrị ekwesị</string>
+    <string name="drc_mode_gentle_desc">Mkpakọ dị n\'etiti maka ige ntị kwa ụbọchị</string>
+    <string name="drc_mode_night">Ụdị abalị</string>
+    <string name="drc_mode_night_desc">Mkpakọ siri ike megide mmụba ụda na mberede</string>
+    <string name="drc_mode_off">Gbanyụrụ</string>
+    <string name="drc_mode_off_desc">Oke ike izizi zuru oke</string>
+    <string name="drc_not_supported">Akwadoghị mkpakọ oke dị ike na ngwaọrụ a</string>
+    <string name="drc_station_use_global">Jiri ntọala zuru ụwa ọnụ</string>
+    <string name="drc_station_use_global_summary">Zuru ụwa ọnụ: %1$s</string>
+    <string name="settings_drc_desc">Na-eme ka mmụba ụda na mberede dị nro (dịka mgbasa ozi na-ada ụda n\'oge mmemme dị jụụ)</string>
+    <string name="settings_drc_title">Mkpakọ oke dị ike</string>
 </resources>

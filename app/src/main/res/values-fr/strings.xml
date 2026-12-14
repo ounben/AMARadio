@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Pochette plein écran</string>
     <string name="action_open_in_new_window">Ouvrir dans une nouvelle fenêtre</string>
     <string name="audio_output_open_system_settings">Paramètres Bluetooth et audio</string>
+    <string name="drc_mode_gentle">Équilibré</string>
+    <string name="drc_mode_gentle_desc">Compression modérée pour une écoute quotidienne</string>
+    <string name="drc_mode_night">Mode nuit</string>
+    <string name="drc_mode_night_desc">Forte compression contre les écarts soudains et forts</string>
+    <string name="drc_mode_off">Désactivé</string>
+    <string name="drc_mode_off_desc">Plage dynamique d\'origine complète</string>
+    <string name="drc_not_supported">La compression de plage dynamique n\'est pas prise en charge sur cet appareil</string>
+    <string name="drc_station_use_global">Utiliser le réglage global</string>
+    <string name="drc_station_use_global_summary">Global : %1$s</string>
+    <string name="settings_drc_desc">Lisse les variations brusques de volume (p. ex. publicités fortes pendant des émissions calmes)</string>
+    <string name="settings_drc_title">Compression de plage dynamique</string>
 </resources>

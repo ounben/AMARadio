@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">Толук экран мукабасы</string>
     <string name="action_open_in_new_window">Жаңы терезеде ачуу</string>
     <string name="audio_output_open_system_settings">Bluetooth жана аудио жөндөөлөрү</string>
+    <string name="drc_mode_gentle">Салмактуу</string>
+    <string name="drc_mode_gentle_desc">Күнүмдүк угуу үчүн орточо кысуу</string>
+    <string name="drc_mode_night">Түнкү режим</string>
+    <string name="drc_mode_night_desc">Капыстан катуу секирүүлөргө каршы күчтүү кысуу</string>
+    <string name="drc_mode_off">Өчүк</string>
+    <string name="drc_mode_off_desc">Толук баштапкы динамикалык диапазон</string>
+    <string name="drc_not_supported">Бул түзмөктө динамикалык диапазонду кысуу колдоого алынбайт</string>
+    <string name="drc_station_use_global">Глобалдык жөндөөнү колдонуу</string>
+    <string name="drc_station_use_global_summary">Глобалдык: %1$s</string>
+    <string name="settings_drc_desc">Үндүн кескин секирүүлөрүн тегиздейт (мис., тынч берүүлөр учурундагы катуу жарнамалар)</string>
+    <string name="settings_drc_title">Динамикалык диапазонду кысуу</string>
 </resources>

@@ -575,4 +575,15 @@
     <string name="action_fullscreen_cover">Ikhava yesikrini esigcwele</string>
     <string name="action_open_in_new_window">Vula efasiteleni elisha</string>
     <string name="audio_output_open_system_settings">Izilungiselelo ze-Bluetooth nomsindo</string>
+    <string name="drc_mode_gentle">Kulinganiselwe</string>
+    <string name="drc_mode_gentle_desc">Ukucindezela okumaphakathi kokulalela kwansuku zonke</string>
+    <string name="drc_mode_night">Imodi yasebusuku</string>
+    <string name="drc_mode_night_desc">Ukucindezela okuqinile ngokumelene nokukhuphuka kwevolumu kungazelelwe</string>
+    <string name="drc_mode_off">Valiwe</string>
+    <string name="drc_mode_off_desc">Ibanga eliphelele langempela eliguquguqukayo</string>
+    <string name="drc_not_supported">Ukucindezelwa kwebanga eliguquguqukayo akusekelwe kule divayisi</string>
+    <string name="drc_station_use_global">Sebenzisa isilungiselelo somhlaba wonke</string>
+    <string name="drc_station_use_global_summary">Umhlaba wonke: %1$s</string>
+    <string name="settings_drc_desc">Kwehlisa ukukhuphuka kwevolumu kungazelelwe (isb. izikhangiso ezizwakala kakhulu ezinhlelweni ezithule)</string>
+    <string name="settings_drc_title">Ukucindezelwa kwebanga eliguquguqukayo</string>
 </resources>

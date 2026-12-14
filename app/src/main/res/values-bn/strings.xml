@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">ফুলস্ক্রিন কভার</string>
     <string name="action_open_in_new_window">নতুন উইন্ডোতে খুলুন</string>
     <string name="audio_output_open_system_settings">ব্লুটুথ এবং অডিও সেটিংস</string>
+    <string name="drc_mode_gentle">সুষম</string>
+    <string name="drc_mode_gentle_desc">প্রতিদিনের শোনার জন্য মাঝারি কম্প্রেশন</string>
+    <string name="drc_mode_night">নাইট মোড</string>
+    <string name="drc_mode_night_desc">হঠাৎ জোরে লাফের বিরুদ্ধে শক্তিশালী কম্প্রেশন</string>
+    <string name="drc_mode_off">বন্ধ</string>
+    <string name="drc_mode_off_desc">সম্পূর্ণ মূল ডায়নামিক রেঞ্জ</string>
+    <string name="drc_not_supported">এই ডিভাইসে ডায়নামিক রেঞ্জ কম্প্রেশন সমর্থিত নয়</string>
+    <string name="drc_station_use_global">গ্লোবাল সেটিং ব্যবহার করুন</string>
+    <string name="drc_station_use_global_summary">গ্লোবাল: %1$s</string>
+    <string name="settings_drc_desc">ভলিউমের হঠাৎ ওঠানামা মসৃণ করুন (যেমন শান্ত অনুষ্ঠানের সময় উচ্চস্বরের বিজ্ঞাপন)</string>
+    <string name="settings_drc_title">ডায়নামিক রেঞ্জ কম্প্রেশন</string>
 </resources>

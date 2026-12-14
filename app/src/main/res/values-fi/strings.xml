@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Koko näytön kansi</string>
     <string name="action_open_in_new_window">Avaa uuteen ikkunaan</string>
     <string name="audio_output_open_system_settings">Bluetooth- ja ääniasetukset</string>
+    <string name="drc_mode_gentle">Tasapainoinen</string>
+    <string name="drc_mode_gentle_desc">Kohtuullinen pakkaus jokapäiväiseen kuunteluun</string>
+    <string name="drc_mode_night">Yötila</string>
+    <string name="drc_mode_night_desc">Vahva pakkaus äkillisiä voimakkaita hyppyjä vastaan</string>
+    <string name="drc_mode_off">Pois</string>
+    <string name="drc_mode_off_desc">Täysi alkuperäinen dynaaminen alue</string>
+    <string name="drc_not_supported">Tämä laite ei tue dynaamisen alueen pakkausta</string>
+    <string name="drc_station_use_global">Käytä yleistä asetusta</string>
+    <string name="drc_station_use_global_summary">Yleinen: %1$s</string>
+    <string name="settings_drc_desc">Tasoittaa äkillisiä äänenvoimakkuuden hyppyjä (esim. kovat mainokset hiljaisten ohjelmien aikana)</string>
+    <string name="settings_drc_title">Dynaamisen alueen pakkaus</string>
 </resources>

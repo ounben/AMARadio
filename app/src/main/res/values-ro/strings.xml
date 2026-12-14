@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Copertă pe ecran complet</string>
     <string name="action_open_in_new_window">Deschide într-o fereastră nouă</string>
     <string name="audio_output_open_system_settings">Setări Bluetooth și audio</string>
+    <string name="drc_mode_gentle">Echilibrat</string>
+    <string name="drc_mode_gentle_desc">Compresie moderată pentru ascultarea zilnică</string>
+    <string name="drc_mode_night">Mod nocturn</string>
+    <string name="drc_mode_night_desc">Compresie puternică împotriva salturilor bruște de volum</string>
+    <string name="drc_mode_off">Oprit</string>
+    <string name="drc_mode_off_desc">Interval dinamic original complet</string>
+    <string name="drc_not_supported">Compresia intervalului dinamic nu este acceptată pe acest dispozitiv</string>
+    <string name="drc_station_use_global">Folosește setarea globală</string>
+    <string name="drc_station_use_global_summary">Global: %1$s</string>
+    <string name="settings_drc_desc">Atenuează salturile bruște de volum (de ex. reclame puternice în timpul emisiunilor liniștite)</string>
+    <string name="settings_drc_title">Compresie interval dinamic</string>
 </resources>

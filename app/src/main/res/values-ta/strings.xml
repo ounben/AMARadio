@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">முழுத்திரை கவர்</string>
     <string name="action_open_in_new_window">புதிய சாளரத்தில் திற</string>
     <string name="audio_output_open_system_settings">Bluetooth &amp; ஆடியோ அமைப்புகள்</string>
+    <string name="drc_mode_gentle">சமநிலையானது</string>
+    <string name="drc_mode_gentle_desc">தினசரி கேட்பதற்கு மிதமான சுருக்கம்</string>
+    <string name="drc_mode_night">இரவுப் பயன்முறை</string>
+    <string name="drc_mode_night_desc">திடீர் உரத்த ஒலி உயர்வுகளுக்கு எதிரான வலுவான சுருக்கம்</string>
+    <string name="drc_mode_off">ஆஃப்</string>
+    <string name="drc_mode_off_desc">முழு அசல் டைனமிக் வரம்பு</string>
+    <string name="drc_not_supported">இந்தச் சாதனத்தில் டைனமிக் ரேஞ்ச் சுருக்கம் ஆதரிக்கப்படவில்லை</string>
+    <string name="drc_station_use_global">உலகளாவிய அமைப்பைப் பயன்படுத்து</string>
+    <string name="drc_station_use_global_summary">உலகளாவிய: %1$s</string>
+    <string name="settings_drc_desc">ஒலியளவில் திடீர் மாற்றங்களைச் சமன் செய்கிறது (எ.கா. அமைதியான நிகழ்ச்சிகளின்போது உரத்த விளம்பரங்கள்)</string>
+    <string name="settings_drc_title">டைனமிக் ரேஞ்ச் சுருக்கம்</string>
 </resources>

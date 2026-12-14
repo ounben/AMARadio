@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Kopertina në ekran të plotë</string>
     <string name="action_open_in_new_window">Hap në dritare të re</string>
     <string name="audio_output_open_system_settings">Cilësimet e Bluetooth-it dhe audios</string>
+    <string name="drc_mode_gentle">I ekuilibruar</string>
+    <string name="drc_mode_gentle_desc">Kompresim i moderuar për dëgjim të përditshëm</string>
+    <string name="drc_mode_night">Modaliteti i natës</string>
+    <string name="drc_mode_night_desc">Kompresim i fortë kundër rritjeve të papritura të zërit</string>
+    <string name="drc_mode_off">Fikur</string>
+    <string name="drc_mode_off_desc">Gama e plotë dinamike origjinale</string>
+    <string name="drc_not_supported">Kompresimi i gamës dinamike nuk mbështetet në këtë pajisje</string>
+    <string name="drc_station_use_global">Përdor cilësimin global</string>
+    <string name="drc_station_use_global_summary">Global: %1$s</string>
+    <string name="settings_drc_desc">Zbut rritjet e papritura të volumit (p.sh. reklama me zë të lartë gjatë emisioneve të qeta)</string>
+    <string name="settings_drc_title">Kompresimi i gamës dinamike</string>
 </resources>

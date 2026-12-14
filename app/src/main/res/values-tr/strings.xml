@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Tam ekran kapak</string>
     <string name="action_open_in_new_window">Yeni pencerede aç</string>
     <string name="audio_output_open_system_settings">Bluetooth ve ses ayarları</string>
+    <string name="drc_mode_gentle">Dengeli</string>
+    <string name="drc_mode_gentle_desc">Günlük dinleme için orta düzey sıkıştırma</string>
+    <string name="drc_mode_night">Gece modu</string>
+    <string name="drc_mode_night_desc">Ani yüksek ses artışlarına karşı güçlü sıkıştırma</string>
+    <string name="drc_mode_off">Kapalı</string>
+    <string name="drc_mode_off_desc">Tam özgün dinamik aralık</string>
+    <string name="drc_not_supported">Dinamik aralık sıkıştırma bu cihazda desteklenmiyor</string>
+    <string name="drc_station_use_global">Genel ayarı kullan</string>
+    <string name="drc_station_use_global_summary">Genel: %1$s</string>
+    <string name="settings_drc_desc">Ani ses seviyesi artışlarını yumuşatır (örn. sessiz yayınlar sırasında yüksek sesli reklamlar)</string>
+    <string name="settings_drc_title">Dinamik aralık sıkıştırma</string>
 </resources>

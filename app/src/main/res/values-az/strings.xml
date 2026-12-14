@@ -575,4 +575,15 @@
     <string name="action_fullscreen_cover">Tam ekran örtüyü</string>
     <string name="action_open_in_new_window">Yeni pəncərədə aç</string>
     <string name="audio_output_open_system_settings">Bluetooth və audio parametrləri</string>
+    <string name="drc_mode_gentle">Balanslı</string>
+    <string name="drc_mode_gentle_desc">Gündəlik dinləmə üçün orta sıxılma</string>
+    <string name="drc_mode_night">Gecə rejimi</string>
+    <string name="drc_mode_night_desc">Ani yüksək sıçrayışlara qarşı güclü sıxılma</string>
+    <string name="drc_mode_off">Söndürülüb</string>
+    <string name="drc_mode_off_desc">Tam orijinal dinamik diapazon</string>
+    <string name="drc_not_supported">Bu cihazda dinamik diapazonun sıxılması dəstəklənmir</string>
+    <string name="drc_station_use_global">Qlobal ayardan istifadə et</string>
+    <string name="drc_station_use_global_summary">Qlobal: %1$s</string>
+    <string name="settings_drc_desc">Ani səs artımlarını hamarlayın (məsələn, sakit proqramlar zamanı yüksək səsli reklamlar)</string>
+    <string name="settings_drc_title">Dinamik diapazonun sıxılması</string>
 </resources>

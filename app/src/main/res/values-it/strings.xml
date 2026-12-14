@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Copertina a schermo intero</string>
     <string name="action_open_in_new_window">Apri in una nuova finestra</string>
     <string name="audio_output_open_system_settings">Impostazioni Bluetooth e audio</string>
+    <string name="drc_mode_gentle">Equilibrato</string>
+    <string name="drc_mode_gentle_desc">Compressione moderata per l\'ascolto quotidiano</string>
+    <string name="drc_mode_night">Modalità notturna</string>
+    <string name="drc_mode_night_desc">Compressione forte contro picchi improvvisi e forti</string>
+    <string name="drc_mode_off">Spento</string>
+    <string name="drc_mode_off_desc">Gamma dinamica originale completa</string>
+    <string name="drc_not_supported">La compressione della gamma dinamica non è supportata su questo dispositivo</string>
+    <string name="drc_station_use_global">Usa impostazione globale</string>
+    <string name="drc_station_use_global_summary">Globale: %1$s</string>
+    <string name="settings_drc_desc">Attenua gli sbalzi improvvisi di volume (es. pubblicità ad alto volume durante programmi tranquilli)</string>
+    <string name="settings_drc_title">Compressione della gamma dinamica</string>
 </resources>

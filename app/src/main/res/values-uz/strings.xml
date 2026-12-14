@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">To‘liq ekran muqovasi</string>
     <string name="action_open_in_new_window">Yangi oynada ochish</string>
     <string name="audio_output_open_system_settings">Bluetooth va audio sozlamalari</string>
+    <string name="drc_mode_gentle">Muvozanatlashgan</string>
+    <string name="drc_mode_gentle_desc">Kundalik tinglash uchun o‘rtacha siqish</string>
+    <string name="drc_mode_night">Tungi rejim</string>
+    <string name="drc_mode_night_desc">Ovozning keskin ko‘tarilishiga qarshi kuchli siqish</string>
+    <string name="drc_mode_off">O‘chiq</string>
+    <string name="drc_mode_off_desc">To‘liq asl dinamik diapazon</string>
+    <string name="drc_not_supported">Bu qurilmada dinamik diapazonni siqish qo‘llab-quvvatlanmaydi</string>
+    <string name="drc_station_use_global">Global sozlamadan foydalanish</string>
+    <string name="drc_station_use_global_summary">Global: %1$s</string>
+    <string name="settings_drc_desc">Ovoz balandligining keskin sakrashlarini tekislaydi (mas. sokin dasturlardagi baland reklamalar)</string>
+    <string name="settings_drc_title">Dinamik diapazonni siqish</string>
 </resources>

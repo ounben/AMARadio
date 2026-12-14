@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">სრული ეკრანის ყდა</string>
     <string name="action_open_in_new_window">გახსნა ახალ ფანჯარაში</string>
     <string name="audio_output_open_system_settings">Bluetooth-ისა და აუდიოს პარამეტრები</string>
+    <string name="drc_mode_gentle">დაბალანსებული</string>
+    <string name="drc_mode_gentle_desc">ზომიერი კომპრესია ყოველდღიური მოსმენისთვის</string>
+    <string name="drc_mode_night">ღამის რეჟიმი</string>
+    <string name="drc_mode_night_desc">ძლიერი კომპრესია უეცარი ხმამაღალი ნახტომების წინააღმდეგ</string>
+    <string name="drc_mode_off">გამორთული</string>
+    <string name="drc_mode_off_desc">სრული ორიგინალური დინამიური დიაპაზონი</string>
+    <string name="drc_not_supported">დინამიური დიაპაზონის კომპრესია არ არის მხარდაჭერილი ამ მოწყობილობაზე</string>
+    <string name="drc_station_use_global">გლობალური პარამეტრის გამოყენება</string>
+    <string name="drc_station_use_global_summary">გლობალური: %1$s</string>
+    <string name="settings_drc_desc">არბილებს ხმის უეცარ ნახტომებს (მაგ. ხმამაღალი რეკლამები წყნარ გადაცემებში)</string>
+    <string name="settings_drc_title">დინამიური დიაპაზონის კომპრესია</string>
 </resources>

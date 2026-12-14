@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Толық экран мұқабасы</string>
     <string name="action_open_in_new_window">Жаңа терезеде ашу</string>
     <string name="audio_output_open_system_settings">Bluetooth және аудио параметрлері</string>
+    <string name="drc_mode_gentle">Теңдестірілген</string>
+    <string name="drc_mode_gentle_desc">Күнделікті тыңдауға арналған қалыпты қысу</string>
+    <string name="drc_mode_night">Түнгі режим</string>
+    <string name="drc_mode_night_desc">Кенеттен қатты секірулерге қарсы күшті қысу</string>
+    <string name="drc_mode_off">Өшірулі</string>
+    <string name="drc_mode_off_desc">Толық бастапқы динамикалық диапазон</string>
+    <string name="drc_not_supported">Бұл құрылғыда динамикалық диапазонды қысуға қолдау көрсетілмейді</string>
+    <string name="drc_station_use_global">Ғаламдық параметрді пайдалану</string>
+    <string name="drc_station_use_global_summary">Ғаламдық: %1$s</string>
+    <string name="settings_drc_desc">Дыбыс деңгейінің кенет секірулерін тегістейді (мыс., тыныш бағдарламалар кезіндегі қатты жарнамалар)</string>
+    <string name="settings_drc_title">Динамикалық диапазонды қысу</string>
 </resources>

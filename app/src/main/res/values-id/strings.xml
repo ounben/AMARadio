@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Sampul layar penuh</string>
     <string name="action_open_in_new_window">Buka di jendela baru</string>
     <string name="audio_output_open_system_settings">Setelan Bluetooth &amp; audio</string>
+    <string name="drc_mode_gentle">Seimbang</string>
+    <string name="drc_mode_gentle_desc">Kompresi sedang untuk mendengarkan sehari-hari</string>
+    <string name="drc_mode_night">Mode malam</string>
+    <string name="drc_mode_night_desc">Kompresi kuat terhadap lonjakan keras yang tiba-tiba</string>
+    <string name="drc_mode_off">Mati</string>
+    <string name="drc_mode_off_desc">Rentang dinamis asli penuh</string>
+    <string name="drc_not_supported">Kompresi rentang dinamis tidak didukung pada perangkat ini</string>
+    <string name="drc_station_use_global">Gunakan setelan global</string>
+    <string name="drc_station_use_global_summary">Global: %1$s</string>
+    <string name="settings_drc_desc">Menghaluskan lonjakan volume mendadak (mis. iklan keras saat siaran pelan)</string>
+    <string name="settings_drc_title">Kompresi rentang dinamis</string>
 </resources>

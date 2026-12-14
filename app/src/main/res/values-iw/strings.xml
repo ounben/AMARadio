@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">עטיפה במסך מלא</string>
     <string name="action_open_in_new_window">פתח בחלון חדש</string>
     <string name="audio_output_open_system_settings">הגדרות Bluetooth ושמע</string>
+    <string name="drc_mode_gentle">מאוזן</string>
+    <string name="drc_mode_gentle_desc">דחיסה מתונה להאזנה יומיומית</string>
+    <string name="drc_mode_night">מצב לילה</string>
+    <string name="drc_mode_night_desc">דחיסה חזקה מפני קפיצות עוצמה פתאומיות</string>
+    <string name="drc_mode_off">כבוי</string>
+    <string name="drc_mode_off_desc">טווח דינמי מקורי מלא</string>
+    <string name="drc_not_supported">דחיסת טווח דינמי אינה נתמכת במכשיר זה</string>
+    <string name="drc_station_use_global">השתמש בהגדרה גלובלית</string>
+    <string name="drc_station_use_global_summary">גלובלי: %1$s</string>
+    <string name="settings_drc_desc">מחליק קפיצות פתאומיות בעוצמת הקול (למשל פרסומות רועשות בתוכניות שקטות)</string>
+    <string name="settings_drc_title">דחיסת טווח דינמי</string>
 </resources>

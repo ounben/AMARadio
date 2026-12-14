@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Ամբողջ էկրանով շապիկ</string>
     <string name="action_open_in_new_window">Բացել նոր պատուհանում</string>
     <string name="audio_output_open_system_settings">Bluetooth և աուդիո կարգավորումներ</string>
+    <string name="drc_mode_gentle">Հավասարակշռված</string>
+    <string name="drc_mode_gentle_desc">Չափավոր սեղմում ամենօրյա լսելու համար</string>
+    <string name="drc_mode_night">Գիշերային ռեժիմ</string>
+    <string name="drc_mode_night_desc">Ուժեղ սեղմում հանկարծակի բարձր թռիչքների դեմ</string>
+    <string name="drc_mode_off">Անջատված</string>
+    <string name="drc_mode_off_desc">Ամբողջական սկզբնական դինամիկ տիրույթ</string>
+    <string name="drc_not_supported">Դինամիկ միջակայքի սեղմումը չի աջակցվում այս սարքում</string>
+    <string name="drc_station_use_global">Օգտագործել ընդհանուր կարգավորումը</string>
+    <string name="drc_station_use_global_summary">Ընդհանուր. %1$s</string>
+    <string name="settings_drc_desc">Հարթեցնում է ձայնի հանկարծակի թռիչքները (օրինակ՝ բարձր գովազդները հանգիստ հաղորդումների ժամանակ)</string>
+    <string name="settings_drc_title">Դինամիկ միջակայքի սեղմում</string>
 </resources>

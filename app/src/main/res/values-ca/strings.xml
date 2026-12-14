@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">Portada a pantalla completa</string>
     <string name="action_open_in_new_window">Obre en una finestra nova</string>
     <string name="audio_output_open_system_settings">Configuració de Bluetooth i àudio</string>
+    <string name="drc_mode_gentle">Equilibrat</string>
+    <string name="drc_mode_gentle_desc">Compressió moderada per a l\'escolta diària</string>
+    <string name="drc_mode_night">Mode nocturn</string>
+    <string name="drc_mode_night_desc">Compressió forta contra salts sobtats i forts</string>
+    <string name="drc_mode_off">Desactivat</string>
+    <string name="drc_mode_off_desc">Gamma dinàmica original completa</string>
+    <string name="drc_not_supported">La compressió de rang dinàmic no és compatible amb aquest dispositiu</string>
+    <string name="drc_station_use_global">Utilitza la configuració global</string>
+    <string name="drc_station_use_global_summary">Global: %1$s</string>
+    <string name="settings_drc_desc">Suavitza els salts de volum sobtats (per exemple, anuncis forts durant programes tranquils)</string>
+    <string name="settings_drc_title">Compressió de rang dinàmic</string>
 </resources>

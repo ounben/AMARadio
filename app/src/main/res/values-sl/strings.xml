@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Celozaslonski ovitek</string>
     <string name="action_open_in_new_window">Odpri v novem oknu</string>
     <string name="audio_output_open_system_settings">Nastavitve Bluetooth in zvoka</string>
+    <string name="drc_mode_gentle">Uravnotežen</string>
+    <string name="drc_mode_gentle_desc">Zmerna kompresija za vsakodnevno poslušanje</string>
+    <string name="drc_mode_night">Nočni način</string>
+    <string name="drc_mode_night_desc">Močna kompresija proti nenadnim glasnim skokom</string>
+    <string name="drc_mode_off">Izklopljeno</string>
+    <string name="drc_mode_off_desc">Polni izvirni dinamični razpon</string>
+    <string name="drc_not_supported">Stiskanje dinamičnega razpona v tej napravi ni podprto</string>
+    <string name="drc_station_use_global">Uporabi globalno nastavitev</string>
+    <string name="drc_station_use_global_summary">Globalno: %1$s</string>
+    <string name="settings_drc_desc">Zgladi nenadne skoke glasnosti (npr. glasne reklame med tihimi oddajami)</string>
+    <string name="settings_drc_title">Stiskanje dinamičnega razpona</string>
 </resources>

@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">د بشپړ سکرین پوښ</string>
     <string name="action_open_in_new_window">په نوې کړکۍ کې پرانیزئ</string>
     <string name="audio_output_open_system_settings">د Bluetooth او آډیو ترتیبات</string>
+    <string name="drc_mode_gentle">انډول شوی</string>
+    <string name="drc_mode_gentle_desc">د ورځني اورېدو لپاره منځنی کمپریشن</string>
+    <string name="drc_mode_night">د شپې حالت</string>
+    <string name="drc_mode_night_desc">د ناڅاپي لوړ غږ زیاتوالي پر وړاندې قوي کمپریشن</string>
+    <string name="drc_mode_off">بند</string>
+    <string name="drc_mode_off_desc">بشپړ اصلي متحرک حد</string>
+    <string name="drc_not_supported">په دې وسیله کې د متحرک حد کمپریشن نه ملاتړ کېږي</string>
+    <string name="drc_station_use_global">نړیوال ترتیب وکاروئ</string>
+    <string name="drc_station_use_global_summary">نړیوال: %1$s</string>
+    <string name="settings_drc_desc">د غږ ناڅاپي زیاتوالی نرم کړئ (د بېلګې په توګه د ارامو خپرونو پر مهال لوړ اعلانونه)</string>
+    <string name="settings_drc_title">د متحرک حد کمپریشن</string>
 </resources>

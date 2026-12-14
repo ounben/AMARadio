@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">غلاف ملء الشاشة</string>
     <string name="action_open_in_new_window">فتح في نافذة جديدة</string>
     <string name="audio_output_open_system_settings">إعدادات Bluetooth والصوت</string>
+    <string name="drc_mode_gentle">متوازن</string>
+    <string name="drc_mode_gentle_desc">ضغط معتدل للاستماع اليومي</string>
+    <string name="drc_mode_night">الوضع الليلي</string>
+    <string name="drc_mode_night_desc">ضغط قوي ضد القفزات العالية المفاجئة</string>
+    <string name="drc_mode_off">إيقاف</string>
+    <string name="drc_mode_off_desc">النطاق الديناميكي الأصلي الكامل</string>
+    <string name="drc_not_supported">ضغط النطاق الديناميكي غير مدعوم على هذا الجهاز</string>
+    <string name="drc_station_use_global">استخدام الإعداد العام</string>
+    <string name="drc_station_use_global_summary">عام: %1$s</string>
+    <string name="settings_drc_desc">تهدئة القفزات المفاجئة في مستوى الصوت (مثل الإعلانات الصاخبة أثناء البرامج الهادئة)</string>
+    <string name="settings_drc_title">ضغط النطاق الديناميكي</string>
 </resources>

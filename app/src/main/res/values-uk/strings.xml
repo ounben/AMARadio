@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Обкладинка на весь екран</string>
     <string name="action_open_in_new_window">Відкрити в новому вікні</string>
     <string name="audio_output_open_system_settings">Налаштування Bluetooth і аудіо</string>
+    <string name="drc_mode_gentle">Збалансований</string>
+    <string name="drc_mode_gentle_desc">Помірне стиснення для щоденного прослуховування</string>
+    <string name="drc_mode_night">Нічний режим</string>
+    <string name="drc_mode_night_desc">Сильне стиснення проти різких стрибків гучності</string>
+    <string name="drc_mode_off">Вимк.</string>
+    <string name="drc_mode_off_desc">Повний вихідний динамічний діапазон</string>
+    <string name="drc_not_supported">Стиснення динамічного діапазону не підтримується на цьому пристрої</string>
+    <string name="drc_station_use_global">Використовувати загальне налаштування</string>
+    <string name="drc_station_use_global_summary">Загальне: %1$s</string>
+    <string name="settings_drc_desc">Згладжує різкі стрибки гучності (напр. гучну рекламу під час тихих програм)</string>
+    <string name="settings_drc_title">Стиснення динамічного діапазону</string>
 </resources>

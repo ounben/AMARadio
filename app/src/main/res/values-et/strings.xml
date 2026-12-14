@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Täisekraani kaanepilt</string>
     <string name="action_open_in_new_window">Ava uues aknas</string>
     <string name="audio_output_open_system_settings">Bluetoothi ja heli seaded</string>
+    <string name="drc_mode_gentle">Tasakaalustatud</string>
+    <string name="drc_mode_gentle_desc">Mõõdukas tihendus igapäevaseks kuulamiseks</string>
+    <string name="drc_mode_night">Öörežiim</string>
+    <string name="drc_mode_night_desc">Tugev tihendus ootamatute valjude hüpete vastu</string>
+    <string name="drc_mode_off">Väljas</string>
+    <string name="drc_mode_off_desc">Täielik originaalne dünaamiline ulatus</string>
+    <string name="drc_not_supported">See seade ei toeta dünaamilise ulatuse tihendamist</string>
+    <string name="drc_station_use_global">Kasuta globaalset seadistust</string>
+    <string name="drc_station_use_global_summary">Globaalne: %1$s</string>
+    <string name="settings_drc_desc">Silub äkilisi helitugevuse hüppeid (nt valjud reklaamid vaiksete saadete ajal)</string>
+    <string name="settings_drc_title">Dünaamilise ulatuse tihendamine</string>
 </resources>

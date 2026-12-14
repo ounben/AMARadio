@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">ಪೂರ್ಣಪರದೆ ಕವರ್</string>
     <string name="action_open_in_new_window">ಹೊಸ ವಿಂಡೋದಲ್ಲಿ ತೆರೆಯಿರಿ</string>
     <string name="audio_output_open_system_settings">Bluetooth ಮತ್ತು ಆಡಿಯೊ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="drc_mode_gentle">ಸಮತೋಲಿತ</string>
+    <string name="drc_mode_gentle_desc">ದೈನಂದಿನ ಆಲಿಸುವಿಕೆಗೆ ಮಧ್ಯಮ ಸಂಕೋಚನ</string>
+    <string name="drc_mode_night">ರಾತ್ರಿ ಮೋಡ್</string>
+    <string name="drc_mode_night_desc">ಹಠಾತ್ ಜೋರಾದ ಏರಿಳಿತಗಳ ವಿರುದ್ಧ ಬಲವಾದ ಸಂಕೋಚನ</string>
+    <string name="drc_mode_off">ಆಫ್</string>
+    <string name="drc_mode_off_desc">ಪೂರ್ಣ ಮೂಲ ಡೈನಾಮಿಕ್ ಶ್ರೇಣಿ</string>
+    <string name="drc_not_supported">ಈ ಸಾಧನದಲ್ಲಿ ಡೈನಾಮಿಕ್ ರೇಂಜ್ ಕಂಪ್ರೆಷನ್ ಬೆಂಬಲಿತವಾಗಿಲ್ಲ</string>
+    <string name="drc_station_use_global">ಜಾಗತಿಕ ಸೆಟ್ಟಿಂಗ್ ಬಳಸಿ</string>
+    <string name="drc_station_use_global_summary">ಜಾಗತಿಕ: %1$s</string>
+    <string name="settings_drc_desc">ಹಠಾತ್ ವಾಲ್ಯೂಮ್ ಏರಿಳಿತಗಳನ್ನು ಮೃದುಗೊಳಿಸಿ (ಉದಾ. ಶಾಂತ ಕಾರ್ಯಕ್ರಮಗಳ ಸಮಯದಲ್ಲಿ ಜೋರಾದ ಜಾಹೀರಾತುಗಳು)</string>
+    <string name="settings_drc_title">ಡೈನಾಮಿಕ್ ರೇಂಜ್ ಕಂಪ್ರೆಷನ್</string>
 </resources>

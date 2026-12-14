@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Clúdach lánscáileáin</string>
     <string name="action_open_in_new_window">Oscail i bhfuinneog nua</string>
     <string name="audio_output_open_system_settings">Socruithe Bluetooth agus fuaime</string>
+    <string name="drc_mode_gentle">Cothrom</string>
+    <string name="drc_mode_gentle_desc">Comhbhrú measartha don éisteacht laethúil</string>
+    <string name="drc_mode_night">Mód oíche</string>
+    <string name="drc_mode_night_desc">Comhbhrú láidir i gcoinne léimeanna tobanna arda</string>
+    <string name="drc_mode_off">As</string>
+    <string name="drc_mode_off_desc">Raon dinimiciúil bunaidh iomlán</string>
+    <string name="drc_not_supported">Ní thacaítear le comhbhrú raon dinimiciúil ar an ngléas seo</string>
+    <string name="drc_station_use_global">Úsáid socrú domhanda</string>
+    <string name="drc_station_use_global_summary">Domhanda: %1$s</string>
+    <string name="settings_drc_desc">Maolaíonn sé léimeanna tobanna toirte (e.g. fógraí glóracha le linn clár ciúin)</string>
+    <string name="settings_drc_title">Comhbhrú raon dinimiciúil</string>
 </resources>

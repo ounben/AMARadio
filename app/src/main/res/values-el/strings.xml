@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">Εξώφυλλο πλήρους οθόνης</string>
     <string name="action_open_in_new_window">Άνοιγμα σε νέο παράθυρο</string>
     <string name="audio_output_open_system_settings">Ρυθμίσεις Bluetooth και ήχου</string>
+    <string name="drc_mode_gentle">Ισορροπημένο</string>
+    <string name="drc_mode_gentle_desc">Μέτρια συμπίεση για καθημερινή ακρόαση</string>
+    <string name="drc_mode_night">Νυχτερινή λειτουργία</string>
+    <string name="drc_mode_night_desc">Ισχυρή συμπίεση απέναντι σε ξαφνικά δυνατά άλματα</string>
+    <string name="drc_mode_off">Απενεργοποιημένο</string>
+    <string name="drc_mode_off_desc">Πλήρες αρχικό δυναμικό εύρος</string>
+    <string name="drc_not_supported">Η συμπίεση δυναμικού εύρους δεν υποστηρίζεται σε αυτήν τη συσκευή</string>
+    <string name="drc_station_use_global">Χρήση καθολικής ρύθμισης</string>
+    <string name="drc_station_use_global_summary">Καθολικά: %1$s</string>
+    <string name="settings_drc_desc">Εξομαλύνει τα ξαφνικά άλματα έντασης (π.χ. δυνατές διαφημίσεις κατά τη διάρκεια ήσυχων εκπομπών)</string>
+    <string name="settings_drc_title">Συμπίεση δυναμικού εύρους</string>
 </resources>

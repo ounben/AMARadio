@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Capa em ecrã completo</string>
     <string name="action_open_in_new_window">Abrir numa nova janela</string>
     <string name="audio_output_open_system_settings">Definições de Bluetooth e áudio</string>
+    <string name="drc_mode_gentle">Equilibrado</string>
+    <string name="drc_mode_gentle_desc">Compressão moderada para audição diária</string>
+    <string name="drc_mode_night">Modo noturno</string>
+    <string name="drc_mode_night_desc">Compressão forte contra picos repentinos e altos</string>
+    <string name="drc_mode_off">Desligado</string>
+    <string name="drc_mode_off_desc">Gama dinâmica original completa</string>
+    <string name="drc_not_supported">A compressão de gama dinâmica não é suportada neste dispositivo</string>
+    <string name="drc_station_use_global">Utilizar definição global</string>
+    <string name="drc_station_use_global_summary">Global: %1$s</string>
+    <string name="settings_drc_desc">Suaviza picos repentinos de volume (p. ex., anúncios altos durante programas calmos)</string>
+    <string name="settings_drc_title">Compressão de gama dinâmica</string>
 </resources>

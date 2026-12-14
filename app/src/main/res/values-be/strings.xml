@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Вокладка на ўвесь экран</string>
     <string name="action_open_in_new_window">Адкрыць у новым акне</string>
     <string name="audio_output_open_system_settings">Налады Bluetooth і аўдыё</string>
+    <string name="drc_mode_gentle">Збалансаваны</string>
+    <string name="drc_mode_gentle_desc">Умераны сціск для штодзённага праслухоўвання</string>
+    <string name="drc_mode_night">Начны рэжым</string>
+    <string name="drc_mode_night_desc">Моцная кампрэсія супраць раптоўных гучных скокаў</string>
+    <string name="drc_mode_off">Выкл.</string>
+    <string name="drc_mode_off_desc">Поўны арыгінальны дынамічны дыяпазон</string>
+    <string name="drc_not_supported">Сціск дынамічнага дыяпазону не падтрымліваецца на гэтай прыладзе</string>
+    <string name="drc_station_use_global">Выкарыстоўваць глабальную наладу</string>
+    <string name="drc_station_use_global_summary">Глабальна: %1$s</string>
+    <string name="settings_drc_desc">Згладжванне раптоўных скокаў гучнасці (напрыклад, гучная рэклама падчас ціхіх праграм)</string>
+    <string name="settings_drc_title">Сціск дынамічнага дыяпазону</string>
 </resources>

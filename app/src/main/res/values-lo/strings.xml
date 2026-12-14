@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">ປົກເຕັມຈໍ</string>
     <string name="action_open_in_new_window">ເປີດໃນໜ້າຕ່າງໃໝ່</string>
     <string name="audio_output_open_system_settings">ການຕັ້ງຄ່າ Bluetooth ແລະ ສຽງ</string>
+    <string name="drc_mode_gentle">ສົມດຸນ</string>
+    <string name="drc_mode_gentle_desc">ການບີບອັດລະດັບປານກາງສຳລັບການຟັງປະຈຳວັນ</string>
+    <string name="drc_mode_night">ໂໝດກາງຄືນ</string>
+    <string name="drc_mode_night_desc">ການບີບອັດແບບແຮງຕໍ່ກັບສຽງດັງຂຶ້ນກະທັນຫັນ</string>
+    <string name="drc_mode_off">ປິດ</string>
+    <string name="drc_mode_off_desc">ລະດັບໄດນາມິກຕົ້ນສະບັບເຕັມ</string>
+    <string name="drc_not_supported">ບໍ່ຮອງຮັບການບີບອັດໄລຍະໄດນາມິກໃນອຸປະກອນນີ້</string>
+    <string name="drc_station_use_global">ໃຊ້ການຕັ້ງຄ່າທົ່ວໄປ</string>
+    <string name="drc_station_use_global_summary">ທົ່ວໄປ: %1$s</string>
+    <string name="settings_drc_desc">ເຮັດໃຫ້ລະດັບສຽງທີ່ປ່ຽນກະທັນຫັນນຸ້ມນວນຂຶ້ນ (ເຊັ່ນ: ໂຄສະນາດັງໃນຊ່ວງລາຍການງຽບ)</string>
+    <string name="settings_drc_title">ການບີບອັດໄລຍະໄດນາມິກ</string>
 </resources>

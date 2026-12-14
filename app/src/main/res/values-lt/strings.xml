@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Viso ekrano viršelis</string>
     <string name="action_open_in_new_window">Atidaryti naujame lange</string>
     <string name="audio_output_open_system_settings">Bluetooth ir garso nustatymai</string>
+    <string name="drc_mode_gentle">Subalansuota</string>
+    <string name="drc_mode_gentle_desc">Vidutinis glaudinimas kasdieniam klausymui</string>
+    <string name="drc_mode_night">Naktinis režimas</string>
+    <string name="drc_mode_night_desc">Stiprus glaudinimas nuo staigių garsių šuolių</string>
+    <string name="drc_mode_off">Išjungta</string>
+    <string name="drc_mode_off_desc">Visas originalus dinaminis diapazonas</string>
+    <string name="drc_not_supported">Šiame įrenginyje dinaminio diapazono glaudinimas nepalaikomas</string>
+    <string name="drc_station_use_global">Naudoti visuotinį nustatymą</string>
+    <string name="drc_station_use_global_summary">Visuotinis: %1$s</string>
+    <string name="settings_drc_desc">Sušvelnina staigius garsumo šuolius (pvz., garsią reklamą tylių laidų metu)</string>
+    <string name="settings_drc_title">Dinaminio diapazono glaudinimas</string>
 </resources>

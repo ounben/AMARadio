@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">Бүтэн дэлгэцийн хавтас</string>
     <string name="action_open_in_new_window">Шинэ цонхонд нээх</string>
     <string name="audio_output_open_system_settings">Bluetooth болон аудио тохиргоо</string>
+    <string name="drc_mode_gentle">Тэнцвэртэй</string>
+    <string name="drc_mode_gentle_desc">Өдөр бүр сонсоход зориулсан дунд зэргийн шахалт</string>
+    <string name="drc_mode_night">Шөнийн горим</string>
+    <string name="drc_mode_night_desc">Гэнэтийн чанга үсрэлтийн эсрэг хүчтэй шахалт</string>
+    <string name="drc_mode_off">Унтраах</string>
+    <string name="drc_mode_off_desc">Бүрэн анхны динамик хүрээ</string>
+    <string name="drc_not_supported">Энэ төхөөрөмж дээр динамик хүрээний шахалтыг дэмжихгүй</string>
+    <string name="drc_station_use_global">Глобал тохиргоог ашиглах</string>
+    <string name="drc_station_use_global_summary">Глобал: %1$s</string>
+    <string name="settings_drc_desc">Дууны огцом өсөлтийг жигд болгоно (жнь: нам гүм нэвтрүүлгийн үеэр чанга зар сурталчилгаа)</string>
+    <string name="settings_drc_title">Динамик хүрээний шахалт</string>
 </resources>

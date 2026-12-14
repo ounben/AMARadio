@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">전체 화면 커버</string>
     <string name="action_open_in_new_window">새 창에서 열기</string>
     <string name="audio_output_open_system_settings">Bluetooth 및 오디오 설정</string>
+    <string name="drc_mode_gentle">균형</string>
+    <string name="drc_mode_gentle_desc">일상 청취를 위한 적당한 압축</string>
+    <string name="drc_mode_night">야간 모드</string>
+    <string name="drc_mode_night_desc">갑작스러운 큰 음량 변화에 대한 강한 압축</string>
+    <string name="drc_mode_off">끄기</string>
+    <string name="drc_mode_off_desc">원래의 전체 다이내믹 레인지</string>
+    <string name="drc_not_supported">이 기기에서는 다이내믹 레인지 압축이 지원되지 않습니다</string>
+    <string name="drc_station_use_global">전역 설정 사용</string>
+    <string name="drc_station_use_global_summary">전역: %1$s</string>
+    <string name="settings_drc_desc">갑작스러운 음량 급증을 부드럽게 줄입니다(예: 조용한 프로그램 중 큰 광고)</string>
+    <string name="settings_drc_title">다이내믹 레인지 압축</string>
 </resources>

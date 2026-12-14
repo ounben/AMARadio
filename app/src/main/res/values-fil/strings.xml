@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Fullscreen cover</string>
     <string name="action_open_in_new_window">Buksan sa bagong window</string>
     <string name="audio_output_open_system_settings">Mga setting ng Bluetooth at audio</string>
+    <string name="drc_mode_gentle">Balansyado</string>
+    <string name="drc_mode_gentle_desc">Katamtamang compression para sa araw-araw na pakikinig</string>
+    <string name="drc_mode_night">Night mode</string>
+    <string name="drc_mode_night_desc">Malakas na compression laban sa biglaang malalakas na pagtalon</string>
+    <string name="drc_mode_off">Naka-off</string>
+    <string name="drc_mode_off_desc">Buong orihinal na dynamic range</string>
+    <string name="drc_not_supported">Hindi sinusuportahan ng device na ito ang dynamic range compression</string>
+    <string name="drc_station_use_global">Gamitin ang pandaigdigang setting</string>
+    <string name="drc_station_use_global_summary">Pandaigdigan: %1$s</string>
+    <string name="settings_drc_desc">Pinapakalma ang biglaang pagtaas ng volume (hal. malalakas na patalastas sa tahimik na programa)</string>
+    <string name="settings_drc_title">Dynamic range compression</string>
 </resources>

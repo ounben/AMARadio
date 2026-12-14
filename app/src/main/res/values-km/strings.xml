@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">គម្របពេញអេក្រង់</string>
     <string name="action_open_in_new_window">បើកក្នុងបង្អួចថ្មី</string>
     <string name="audio_output_open_system_settings">ការកំណត់ Bluetooth និងអូឌីយ៉ូ</string>
+    <string name="drc_mode_gentle">មានតុល្យភាព</string>
+    <string name="drc_mode_gentle_desc">ការបង្ហាប់មធ្យមសម្រាប់ការស្តាប់ប្រចាំថ្ងៃ</string>
+    <string name="drc_mode_night">របៀបពេលយប់</string>
+    <string name="drc_mode_night_desc">ការបង្ហាប់ខ្លាំងប្រឆាំងនឹងការកើនឡើងសំឡេងខ្លាំងភ្លាមៗ</string>
+    <string name="drc_mode_off">បិទ</string>
+    <string name="drc_mode_off_desc">ជួរថាមវន្តដើមពេញលេញ</string>
+    <string name="drc_not_supported">ឧបករណ៍នេះមិនគាំទ្រការបង្ហាប់ជួរថាមវន្តទេ</string>
+    <string name="drc_station_use_global">ប្រើការកំណត់សកល</string>
+    <string name="drc_station_use_global_summary">សកល៖ %1$s</string>
+    <string name="settings_drc_desc">ធ្វើឱ្យកម្រិតសំឡេងលោតភ្លាមៗរលូនជាងមុន (ឧ. ការផ្សាយពាណិជ្ជកម្មខ្លាំងៗពេលកម្មវិធីស្ងាត់)</string>
+    <string name="settings_drc_title">ការបង្ហាប់ជួរថាមវន្ត</string>
 </resources>

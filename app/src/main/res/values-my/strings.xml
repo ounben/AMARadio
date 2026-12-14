@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">မျက်နှာပြင်အပြည့် ကာဗာ</string>
     <string name="action_open_in_new_window">ဝင်းဒိုးအသစ်တွင် ဖွင့်ရန်</string>
     <string name="audio_output_open_system_settings">Bluetooth နှင့် အသံဆက်တင်များ</string>
+    <string name="drc_mode_gentle">မျှတသော</string>
+    <string name="drc_mode_gentle_desc">နေ့စဉ်နားထောင်ရန် အလယ်အလတ် ချုံ့မှု</string>
+    <string name="drc_mode_night">ညမုဒ်</string>
+    <string name="drc_mode_night_desc">ရုတ်တရတ် အသံကျယ်လာမှုများကို ပြင်းထန်စွာ ချုံ့ခြင်း</string>
+    <string name="drc_mode_off">ပိတ်</string>
+    <string name="drc_mode_off_desc">မူရင်း ဒိုင်းနမစ် အပိုင်းအခြား အပြည့်</string>
+    <string name="drc_not_supported">ဤစက်ပစ္စည်းတွင် ဒိုင်းနမစ် အကွာအဝေး ချုံ့မှုကို ပံ့ပိုးမထားပါ</string>
+    <string name="drc_station_use_global">ကမ္ဘာလုံးဆိုင်ရာ ဆက်တင်ကို သုံးရန်</string>
+    <string name="drc_station_use_global_summary">ကမ္ဘာလုံးဆိုင်ရာ: %1$s</string>
+    <string name="settings_drc_desc">ရုတ်တရတ် အသံခုန်တက်မှုများကို ညှိပေးသည် (ဥပမာ တိတ်ဆိတ်သော အစီအစဉ်များအတွင်း ကျယ်လောင်သော ကြော်ငြာများ)</string>
+    <string name="settings_drc_title">ဒိုင်းနမစ် အကွာအဝေး ချုံ့မှု</string>
 </resources>

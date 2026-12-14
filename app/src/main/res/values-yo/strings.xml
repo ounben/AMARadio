@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">Ìbòrí ìbòjú kíkún</string>
     <string name="action_open_in_new_window">Ṣí nínú fèrèsé tuntun</string>
     <string name="audio_output_open_system_settings">Àwọn ètò Bluetooth àti ohùn</string>
+    <string name="drc_mode_gentle">Ìwọ̀ntúnwọ̀nsì</string>
+    <string name="drc_mode_gentle_desc">Ìfúnpọ̀ ìwọ̀ntúnwọ̀nsì fún gbígbọ́ ojoojúmọ́</string>
+    <string name="drc_mode_night">Ìpò òru</string>
+    <string name="drc_mode_night_desc">Ìfúnpọ̀ líle lòdì sí ìgbòkè ariwo lójijì</string>
+    <string name="drc_mode_off">Paa</string>
+    <string name="drc_mode_off_desc">Ìwọ̀n àtìpọ̀ àkọ́bẹ̀rẹ̀ ní kíkún</string>
+    <string name="drc_not_supported">Kò sí àtìlẹ́yìn fún ìfúnpọ̀ ìwọ̀n àtìpọ̀ lórí ẹ̀rọ yìí</string>
+    <string name="drc_station_use_global">Lo ètò àgbáyé</string>
+    <string name="drc_station_use_global_summary">Àgbáyé: %1$s</string>
+    <string name="settings_drc_desc">Mú kí ìgbòkè ìwọ̀n ohùn lójijì rọ̀ (f.a. ìpolówó aláriwo nígbà àwọn ètò dídákẹ́jẹ́ẹ́)</string>
+    <string name="settings_drc_title">Ìfúnpọ̀ ìwọ̀n àtìpọ̀</string>
 </resources>

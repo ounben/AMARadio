@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Jalada la skrini nzima</string>
     <string name="action_open_in_new_window">Fungua katika dirisha jipya</string>
     <string name="audio_output_open_system_settings">Mipangilio ya Bluetooth na sauti</string>
+    <string name="drc_mode_gentle">Imesawazishwa</string>
+    <string name="drc_mode_gentle_desc">Mfinyazo wa wastani kwa usikilizaji wa kila siku</string>
+    <string name="drc_mode_night">Hali ya usiku</string>
+    <string name="drc_mode_night_desc">Mfinyazo mkali dhidi ya ongezeko la ghafla la sauti</string>
+    <string name="drc_mode_off">Zimwa</string>
+    <string name="drc_mode_off_desc">Masafa asilia kamili yanayobadilika</string>
+    <string name="drc_not_supported">Mfinyazo wa masafa yanayobadilika hautumiki kwenye kifaa hiki</string>
+    <string name="drc_station_use_global">Tumia mpangilio wa kimataifa</string>
+    <string name="drc_station_use_global_summary">Kimataifa: %1$s</string>
+    <string name="settings_drc_desc">Hulainisha ongezeko la ghafla la sauti (k.m. matangazo makali wakati wa vipindi tulivu)</string>
+    <string name="settings_drc_title">Mfinyazo wa masafa yanayobadilika</string>
 </resources>

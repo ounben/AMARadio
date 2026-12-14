@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Umslag á fullum skjá</string>
     <string name="action_open_in_new_window">Opna í nýjum glugga</string>
     <string name="audio_output_open_system_settings">Bluetooth- og hljóðstillingar</string>
+    <string name="drc_mode_gentle">Jafnvægi</string>
+    <string name="drc_mode_gentle_desc">Hófleg þjöppun fyrir daglega hlustun</string>
+    <string name="drc_mode_night">Næturstilling</string>
+    <string name="drc_mode_night_desc">Sterk þjöppun gegn skyndilegum háum stökkum</string>
+    <string name="drc_mode_off">Slökkt</string>
+    <string name="drc_mode_off_desc">Fullt upprunalegt kviksvið</string>
+    <string name="drc_not_supported">Kviksviðsþjöppun er ekki studd á þessu tæki</string>
+    <string name="drc_station_use_global">Nota alþjóðlega stillingu</string>
+    <string name="drc_station_use_global_summary">Alþjóðlegt: %1$s</string>
+    <string name="settings_drc_desc">Jafnar út skyndileg hljóðstyrksstökk (t.d. háværar auglýsingar í hljóðlátum þáttum)</string>
+    <string name="settings_drc_title">Kviksviðsþjöppun</string>
 </resources>

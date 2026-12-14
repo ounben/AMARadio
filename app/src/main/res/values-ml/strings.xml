@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">പൂർണ്ണസ്‌ക്രീൻ കവർ</string>
     <string name="action_open_in_new_window">പുതിയ വിൻഡോയിൽ തുറക്കുക</string>
     <string name="audio_output_open_system_settings">Bluetooth, ഓഡിയോ ക്രമീകരണങ്ങൾ</string>
+    <string name="drc_mode_gentle">സന്തുലിതം</string>
+    <string name="drc_mode_gentle_desc">ദൈനംദിന ശ്രവണത്തിന് മിതമായ കംപ്രഷൻ</string>
+    <string name="drc_mode_night">രാത്രി മോഡ്</string>
+    <string name="drc_mode_night_desc">പെട്ടെന്നുള്ള ഉച്ചത്തിലുള്ള ശബ്ദവർദ്ധനവിനെതിരെ ശക്തമായ കംപ്രഷൻ</string>
+    <string name="drc_mode_off">ഓഫ്</string>
+    <string name="drc_mode_off_desc">പൂർണ്ണ യഥാർത്ഥ ഡൈനാമിക് ശ്രേണി</string>
+    <string name="drc_not_supported">ഈ ഉപകരണത്തിൽ ഡൈനാമിക് റേഞ്ച് കംപ്രഷൻ പിന്തുണയ്ക്കുന്നില്ല</string>
+    <string name="drc_station_use_global">ആഗോള ക്രമീകരണം ഉപയോഗിക്കുക</string>
+    <string name="drc_station_use_global_summary">ആഗോളം: %1$s</string>
+    <string name="settings_drc_desc">വോളിയത്തിലെ പെട്ടെന്നുള്ള മാറ്റങ്ങൾ മിനുസപ്പെടുത്തുക (ഉദാ. ശാന്തമായ പരിപാടികൾക്കിടയിലെ ഉച്ചത്തിലുള്ള പരസ്യങ്ങൾ)</string>
+    <string name="settings_drc_title">ഡൈനാമിക് റേഞ്ച് കംപ്രഷൻ</string>
 </resources>

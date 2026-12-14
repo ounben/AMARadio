@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">પૂર્ણસ્ક્રીન કવર</string>
     <string name="action_open_in_new_window">નવી વિન્ડોમાં ખોલો</string>
     <string name="audio_output_open_system_settings">Bluetooth અને ઑડિયો સેટિંગ્સ</string>
+    <string name="drc_mode_gentle">સંતુલિત</string>
+    <string name="drc_mode_gentle_desc">રોજિંદા સાંભળવા માટે મધ્યમ સંકોચન</string>
+    <string name="drc_mode_night">નાઇટ મોડ</string>
+    <string name="drc_mode_night_desc">અચાનક જોરથી થતા વધારા સામે મજબૂત સંકોચન</string>
+    <string name="drc_mode_off">બંધ</string>
+    <string name="drc_mode_off_desc">સંપૂર્ણ મૂળ ડાયનેમિક રેન્જ</string>
+    <string name="drc_not_supported">આ ઉપકરણ પર ડાયનેમિક રેન્જ કમ્પ્રેશન સમર્થિત નથી</string>
+    <string name="drc_station_use_global">વૈશ્વિક સેટિંગનો ઉપયોગ કરો</string>
+    <string name="drc_station_use_global_summary">વૈશ્વિક: %1$s</string>
+    <string name="settings_drc_desc">અચાનક થતા વોલ્યુમ ફેરફારોને સરળ બનાવો (દા.ત. શાંત કાર્યક્રમો દરમિયાન મોટી જાહેરાતો)</string>
+    <string name="settings_drc_title">ડાયનેમિક રેન્જ કમ્પ્રેશન</string>
 </resources>

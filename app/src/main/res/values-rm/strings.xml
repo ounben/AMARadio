@@ -573,4 +573,15 @@
     <string name="action_fullscreen_cover">Cover a maletg plein</string>
     <string name="action_open_in_new_window">Avrir en ina nova fanestra</string>
     <string name="audio_output_open_system_settings">Configuraziuns da Bluetooth e d\'audio</string>
+    <string name="drc_mode_gentle">Equilibrà</string>
+    <string name="drc_mode_gentle_desc">Cumpressiun moderada per tadlar mintga di</string>
+    <string name="drc_mode_night">Modus da notg</string>
+    <string name="drc_mode_night_desc">Cumpressiun ferma cunter augments subits e ferms</string>
+    <string name="drc_mode_off">Deactivà</string>
+    <string name="drc_mode_off_desc">Intir spectrum dinamic original</string>
+    <string name="drc_not_supported">La cumpressiun dal spectrum dinamic na vegn betg sustegnida sin quest apparat</string>
+    <string name="drc_station_use_global">Diever la configuraziun globala</string>
+    <string name="drc_station_use_global_summary">Global: %1$s</string>
+    <string name="settings_drc_desc">Egalisescha augments subits dal volumen (p.ex. reklamas fermas durant emissiuns quietas)</string>
+    <string name="settings_drc_title">Cumpressiun dal spectrum dinamic</string>
 </resources>

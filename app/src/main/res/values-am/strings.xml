@@ -575,4 +575,15 @@
     <string name="action_fullscreen_cover">የሙሉ ማያ ገጽ ሽፋን</string>
     <string name="action_open_in_new_window">በአዲስ መስኮት ክፈት</string>
     <string name="audio_output_open_system_settings">የብሉቱዝ እና የድምጽ ቅንብሮች</string>
+    <string name="drc_mode_gentle">ሚዛናዊ</string>
+    <string name="drc_mode_gentle_desc">ለዕለታዊ ማዳመጥ መጠነኛ መጨናነቅ</string>
+    <string name="drc_mode_night">የምሽት ሁነታ</string>
+    <string name="drc_mode_night_desc">በድንገተኛ ኃይለኛ ዝላይዎች ላይ ጠንካራ መጨናነቅ</string>
+    <string name="drc_mode_off">ጠፍቷል</string>
+    <string name="drc_mode_off_desc">ሙሉ ኦሪጅናል ተለዋዋጭ ክልል</string>
+    <string name="drc_not_supported">ተለዋዋጭ ክልል መጭመቅ በዚህ መሳሪያ ላይ አይደገፍም</string>
+    <string name="drc_station_use_global">ዓለም አቀፍ ቅንብርን ተጠቀም</string>
+    <string name="drc_station_use_global_summary">ዓለም አቀፍ፦ %1$s</string>
+    <string name="settings_drc_desc">ድንገተኛ የድምጽ ዝላይዎችን ያለስላሳ ያድርጉ (ለምሳሌ በጸጥታ ፕሮግራሞች ወቅት ጮክ ያሉ ማስታወቂያዎች)</string>
+    <string name="settings_drc_title">ተለዋዋጭ ክልል መጭመቂያ</string>
 </resources>

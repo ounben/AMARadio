@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">全螢幕封面</string>
     <string name="action_open_in_new_window">在新視窗中開啟</string>
     <string name="audio_output_open_system_settings">藍牙和音訊設定</string>
+    <string name="drc_mode_gentle">均衡</string>
+    <string name="drc_mode_gentle_desc">適度壓縮，適合日常收聽</string>
+    <string name="drc_mode_night">夜間模式</string>
+    <string name="drc_mode_night_desc">強力壓縮，抑制突然的音量暴增</string>
+    <string name="drc_mode_off">關閉</string>
+    <string name="drc_mode_off_desc">完整的原始動態範圍</string>
+    <string name="drc_not_supported">此裝置不支援動態範圍壓縮</string>
+    <string name="drc_station_use_global">使用全域設定</string>
+    <string name="drc_station_use_global_summary">全域：%1$s</string>
+    <string name="settings_drc_desc">平滑突然的音量跳變（例如安靜節目中響亮的廣告）</string>
+    <string name="settings_drc_title">動態範圍壓縮</string>
 </resources>

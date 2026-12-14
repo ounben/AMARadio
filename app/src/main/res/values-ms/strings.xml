@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Kulit skrin penuh</string>
     <string name="action_open_in_new_window">Buka dalam tetingkap baharu</string>
     <string name="audio_output_open_system_settings">Tetapan Bluetooth &amp; audio</string>
+    <string name="drc_mode_gentle">Seimbang</string>
+    <string name="drc_mode_gentle_desc">Pemampatan sederhana untuk mendengar harian</string>
+    <string name="drc_mode_night">Mod malam</string>
+    <string name="drc_mode_night_desc">Pemampatan kuat terhadap lonjakan kuat secara tiba-tiba</string>
+    <string name="drc_mode_off">Mati</string>
+    <string name="drc_mode_off_desc">Julat dinamik asal penuh</string>
+    <string name="drc_not_supported">Pemampatan julat dinamik tidak disokong pada peranti ini</string>
+    <string name="drc_station_use_global">Gunakan tetapan global</string>
+    <string name="drc_station_use_global_summary">Global: %1$s</string>
+    <string name="settings_drc_desc">Lancar lonjakan kelantangan secara tiba-tiba (cth. iklan kuat semasa rancangan tenang)</string>
+    <string name="settings_drc_title">Pemampatan julat dinamik</string>
 </resources>

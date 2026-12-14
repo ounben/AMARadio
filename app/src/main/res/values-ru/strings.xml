@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Полноэкранная обложка</string>
     <string name="action_open_in_new_window">Открыть в новом окне</string>
     <string name="audio_output_open_system_settings">Настройки Bluetooth и звука</string>
+    <string name="drc_mode_gentle">Сбалансированный</string>
+    <string name="drc_mode_gentle_desc">Умеренная компрессия для повседневного прослушивания</string>
+    <string name="drc_mode_night">Ночной режим</string>
+    <string name="drc_mode_night_desc">Сильная компрессия против резких скачков громкости</string>
+    <string name="drc_mode_off">Выкл.</string>
+    <string name="drc_mode_off_desc">Полный исходный динамический диапазон</string>
+    <string name="drc_not_supported">Сжатие динамического диапазона не поддерживается на этом устройстве</string>
+    <string name="drc_station_use_global">Использовать общую настройку</string>
+    <string name="drc_station_use_global_summary">Общая: %1$s</string>
+    <string name="settings_drc_desc">Сглаживает резкие скачки громкости (напр. громкую рекламу во время тихих передач)</string>
+    <string name="settings_drc_title">Компрессия динамического диапазона</string>
 </resources>

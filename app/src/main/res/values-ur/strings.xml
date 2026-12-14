@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">فل اسکرین کور</string>
     <string name="action_open_in_new_window">نئی ونڈو میں کھولیں</string>
     <string name="audio_output_open_system_settings">Bluetooth اور آڈیو کی ترتیبات</string>
+    <string name="drc_mode_gentle">متوازن</string>
+    <string name="drc_mode_gentle_desc">روزمرہ سننے کے لیے درمیانی کمپریشن</string>
+    <string name="drc_mode_night">نائٹ موڈ</string>
+    <string name="drc_mode_night_desc">آواز میں اچانک تیز اضافے کے خلاف مضبوط کمپریشن</string>
+    <string name="drc_mode_off">بند</string>
+    <string name="drc_mode_off_desc">مکمل اصل ڈائنامک رینج</string>
+    <string name="drc_not_supported">اس ڈیوائس پر ڈائنامک رینج کمپریشن تعاون یافتہ نہیں ہے</string>
+    <string name="drc_station_use_global">عالمی ترتیب استعمال کریں</string>
+    <string name="drc_station_use_global_summary">عالمی: %1$s</string>
+    <string name="settings_drc_desc">آواز میں اچانک اضافے کو ہموار کریں (مثلاً خاموش پروگراموں کے دوران تیز اشتہارات)</string>
+    <string name="settings_drc_title">ڈائنامک رینج کمپریشن</string>
 </resources>

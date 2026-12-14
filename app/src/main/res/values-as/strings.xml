@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">পূৰ্ণ পৰ্দাৰ কভাৰ</string>
     <string name="action_open_in_new_window">নতুন উইণ্ড\'ত খোলক</string>
     <string name="audio_output_open_system_settings">ব্লুটুথ আৰু অডিঅ\' ছেটিংছ</string>
+    <string name="drc_mode_gentle">সুষম</string>
+    <string name="drc_mode_gentle_desc">দৈনন্দিন শুনাৰ বাবে মধ্যমীয়া সংকোচন</string>
+    <string name="drc_mode_night">নাইট মোড</string>
+    <string name="drc_mode_night_desc">হঠাতে জোৰেৰে শব্দ বঢ়াৰ বিৰুদ্ধে শক্তিশালী সংকোচন</string>
+    <string name="drc_mode_off">বন্ধ</string>
+    <string name="drc_mode_off_desc">সম্পূৰ্ণ মূল ডাইনামিক ৰেঞ্জ</string>
+    <string name="drc_not_supported">এই ডিভাইচত ডাইনামিক ৰেঞ্জ কম্প্ৰেছন সমৰ্থিত নহয়</string>
+    <string name="drc_station_use_global">গ্লোবেল ছেটিং ব্যৱহাৰ কৰক</string>
+    <string name="drc_station_use_global_summary">গ্লোবেল: %1$s</string>
+    <string name="settings_drc_desc">হঠাতে ভলিউম বাঢ়ি যোৱা মসৃণ কৰক (যেনে শান্ত অনুষ্ঠানৰ সময়ত জোৰেৰে চলা বিজ্ঞাপন)</string>
+    <string name="settings_drc_title">ডাইনামিক ৰেঞ্জ কম্প্ৰেছন</string>
 </resources>

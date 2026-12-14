@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">पूर्ण स्क्रिन कभर</string>
     <string name="action_open_in_new_window">नयाँ विन्डोमा खोल्नुहोस्</string>
     <string name="audio_output_open_system_settings">Bluetooth र अडियो सेटिङहरू</string>
+    <string name="drc_mode_gentle">सन्तुलित</string>
+    <string name="drc_mode_gentle_desc">दैनिक सुन्नका लागि मध्यम कम्प्रेसन</string>
+    <string name="drc_mode_night">रात्रि मोड</string>
+    <string name="drc_mode_night_desc">अचानक चर्को आवाज वृद्धि विरुद्ध बलियो कम्प्रेसन</string>
+    <string name="drc_mode_off">बन्द</string>
+    <string name="drc_mode_off_desc">पूर्ण मौलिक गतिशील दायरा</string>
+    <string name="drc_not_supported">यो यन्त्रमा गतिशील दायरा कम्प्रेसन समर्थित छैन</string>
+    <string name="drc_station_use_global">विश्वव्यापी सेटिङ प्रयोग गर्नुहोस्</string>
+    <string name="drc_station_use_global_summary">विश्वव्यापी: %1$s</string>
+    <string name="settings_drc_desc">आवाजको अचानक वृद्धि सहज बनाउनुहोस् (जस्तै शान्त कार्यक्रमहरूमा चर्को विज्ञापन)</string>
+    <string name="settings_drc_title">गतिशील दायरा कम्प्रेसन</string>
 </resources>

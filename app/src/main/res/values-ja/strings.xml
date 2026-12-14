@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">全画面カバー</string>
     <string name="action_open_in_new_window">新しいウィンドウで開く</string>
     <string name="audio_output_open_system_settings">Bluetooth とオーディオの設定</string>
+    <string name="drc_mode_gentle">バランス</string>
+    <string name="drc_mode_gentle_desc">日常のリスニングに適した控えめなコンプレッション</string>
+    <string name="drc_mode_night">ナイトモード</string>
+    <string name="drc_mode_night_desc">突然の大音量への強いコンプレッション</string>
+    <string name="drc_mode_off">オフ</string>
+    <string name="drc_mode_off_desc">元のダイナミックレンジをそのまま維持</string>
+    <string name="drc_not_supported">この端末はダイナミックレンジ圧縮に対応していません</string>
+    <string name="drc_station_use_global">全体設定を使用</string>
+    <string name="drc_station_use_global_summary">全体: %1$s</string>
+    <string name="settings_drc_desc">突然の音量の急上昇を滑らかにします（静かな番組中の大音量のCMなど）</string>
+    <string name="settings_drc_title">ダイナミックレンジ圧縮</string>
 </resources>

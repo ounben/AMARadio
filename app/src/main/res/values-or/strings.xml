@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">ପୂର୍ଣ୍ଣ ସ୍କ୍ରିନ୍ କଭର୍</string>
     <string name="action_open_in_new_window">ନୂଆ ୱିଣ୍ଡୋରେ ଖୋଲନ୍ତୁ</string>
     <string name="audio_output_open_system_settings">Bluetooth ଏବଂ ଅଡିଓ ସେଟିଙ୍ଗ୍ସ୍</string>
+    <string name="drc_mode_gentle">ସନ୍ତୁଳିତ</string>
+    <string name="drc_mode_gentle_desc">ଦୈନନ୍ଦିନ ଶୁଣିବା ପାଇଁ ମଧ୍ୟମ ସଙ୍କୋଚନ</string>
+    <string name="drc_mode_night">ନାଇଟ୍ ମୋଡ୍</string>
+    <string name="drc_mode_night_desc">ହଠାତ୍ ଉଚ୍ଚ ଶବ୍ଦ ବୃଦ୍ଧି ବିରୁଦ୍ଧରେ ଶକ୍ତ ସଙ୍କୋଚନ</string>
+    <string name="drc_mode_off">ବନ୍ଦ</string>
+    <string name="drc_mode_off_desc">ସମ୍ପୂର୍ଣ୍ଣ ମୂଳ ଗତିଶୀଳ ପରିସର</string>
+    <string name="drc_not_supported">ଏହି ଡିଭାଇସ୍‌ରେ ଗତିଶୀଳ ପରିସର ସଙ୍କୋଚନ ସମର୍ଥିତ ନୁହେଁ</string>
+    <string name="drc_station_use_global">ଗ୍ଲୋବାଲ୍ ସେଟିଂ ବ୍ୟବହାର କରନ୍ତୁ</string>
+    <string name="drc_station_use_global_summary">ଗ୍ଲୋବାଲ୍: %1$s</string>
+    <string name="settings_drc_desc">ହଠାତ୍ ଭଲ୍ୟୁମ୍ ବୃଦ୍ଧିକୁ ମସୃଣ କରନ୍ତୁ (ଯଥା ଶାନ୍ତ କାର୍ଯ୍ୟକ୍ରମ ସମୟରେ ଉଚ୍ଚ ବିଜ୍ଞାପନ)</string>
+    <string name="settings_drc_title">ଗତିଶୀଳ ପରିସର ସଙ୍କୋଚନ</string>
 </resources>

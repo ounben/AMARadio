@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">ਪੂਰੀ ਸਕਰੀਨ ਕਵਰ</string>
     <string name="action_open_in_new_window">ਨਵੀਂ ਵਿੰਡੋ ਵਿੱਚ ਖੋਲ੍ਹੋ</string>
     <string name="audio_output_open_system_settings">Bluetooth ਅਤੇ ਆਡੀਓ ਸੈਟਿੰਗਾਂ</string>
+    <string name="drc_mode_gentle">ਸੰਤੁਲਿਤ</string>
+    <string name="drc_mode_gentle_desc">ਰੋਜ਼ਾਨਾ ਸੁਣਨ ਲਈ ਦਰਮਿਆਨੀ ਕੰਪਰੈਸ਼ਨ</string>
+    <string name="drc_mode_night">ਨਾਈਟ ਮੋਡ</string>
+    <string name="drc_mode_night_desc">ਅਚਾਨਕ ਉੱਚੀ ਆਵਾਜ਼ ਦੇ ਵਾਧੇ ਵਿਰੁੱਧ ਮਜ਼ਬੂਤ ਕੰਪਰੈਸ਼ਨ</string>
+    <string name="drc_mode_off">ਬੰਦ</string>
+    <string name="drc_mode_off_desc">ਪੂਰੀ ਮੂਲ ਡਾਇਨਾਮਿਕ ਰੇਂਜ</string>
+    <string name="drc_not_supported">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਡਾਇਨਾਮਿਕ ਰੇਂਜ ਕੰਪਰੈਸ਼ਨ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ</string>
+    <string name="drc_station_use_global">ਗਲੋਬਲ ਸੈਟਿੰਗ ਵਰਤੋ</string>
+    <string name="drc_station_use_global_summary">ਗਲੋਬਲ: %1$s</string>
+    <string name="settings_drc_desc">ਅਚਾਨਕ ਵਾਲੀਅਮ ਵਾਧੇ ਨੂੰ ਨਰਮ ਕਰੋ (ਜਿਵੇਂ ਸ਼ਾਂਤ ਪ੍ਰੋਗਰਾਮਾਂ ਦੌਰਾਨ ਉੱਚੇ ਇਸ਼ਤਿਹਾਰ)</string>
+    <string name="settings_drc_title">ਡਾਇਨਾਮਿਕ ਰੇਂਜ ਕੰਪਰੈਸ਼ਨ</string>
 </resources>

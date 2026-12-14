@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Volledig schermhoes</string>
     <string name="action_open_in_new_window">Openen in nieuw venster</string>
     <string name="audio_output_open_system_settings">Bluetooth- en audio-instellingen</string>
+    <string name="drc_mode_gentle">Gebalanceerd</string>
+    <string name="drc_mode_gentle_desc">Matige compressie voor dagelijks luisteren</string>
+    <string name="drc_mode_night">Nachtmodus</string>
+    <string name="drc_mode_night_desc">Sterke compressie tegen plotselinge luide sprongen</string>
+    <string name="drc_mode_off">Uit</string>
+    <string name="drc_mode_off_desc">Volledig origineel dynamisch bereik</string>
+    <string name="drc_not_supported">Compressie van dynamisch bereik wordt niet ondersteund op dit apparaat</string>
+    <string name="drc_station_use_global">Globale instelling gebruiken</string>
+    <string name="drc_station_use_global_summary">Globaal: %1$s</string>
+    <string name="settings_drc_desc">Vlakt plotselinge volumesprongen af (bijv. luide reclame tijdens rustige programma\'s)</string>
+    <string name="settings_drc_title">Compressie van dynamisch bereik</string>
 </resources>

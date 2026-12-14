@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">පූර්ණ තිර කවරය</string>
     <string name="action_open_in_new_window">නව කවුළුවක විවෘත කරන්න</string>
     <string name="audio_output_open_system_settings">Bluetooth සහ ශ්‍රව්‍ය සැකසුම්</string>
+    <string name="drc_mode_gentle">සමබර</string>
+    <string name="drc_mode_gentle_desc">දෛනික සවන්දීම සඳහා මධ්‍යස්ථ සම්පීඩනය</string>
+    <string name="drc_mode_night">රාත්‍රී මාදිලිය</string>
+    <string name="drc_mode_night_desc">හදිසි ඝෝෂාකාරී වැඩිවීම්වලට එරෙහිව ශක්තිමත් සම්පීඩනය</string>
+    <string name="drc_mode_off">අක්‍රියයි</string>
+    <string name="drc_mode_off_desc">සම්පූර්ණ මුල් ගතික පරාසය</string>
+    <string name="drc_not_supported">මෙම උපාංගයේ ගතික පරාස සම්පීඩනය සඳහා සහාය නොදක්වයි</string>
+    <string name="drc_station_use_global">ගෝලීය සැකසුම භාවිත කරන්න</string>
+    <string name="drc_station_use_global_summary">ගෝලීය: %1$s</string>
+    <string name="settings_drc_desc">හදිසි ශබ්ද වැඩිවීම් මෘදු කරන්න (උදා. නිහඬ වැඩසටහන් අතරතුර ඝෝෂාකාරී දැන්වීම්)</string>
+    <string name="settings_drc_title">ගතික පරාස සම්පීඩනය</string>
 </resources>

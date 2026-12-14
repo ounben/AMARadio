@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">کاور تمام‌صفحه</string>
     <string name="action_open_in_new_window">باز کردن در پنجره جدید</string>
     <string name="audio_output_open_system_settings">تنظیمات Bluetooth و صدا</string>
+    <string name="drc_mode_gentle">متعادل</string>
+    <string name="drc_mode_gentle_desc">فشرده‌سازی متوسط برای گوش دادن روزمره</string>
+    <string name="drc_mode_night">حالت شب</string>
+    <string name="drc_mode_night_desc">فشرده‌سازی قوی در برابر جهش‌های ناگهانی صدای بلند</string>
+    <string name="drc_mode_off">خاموش</string>
+    <string name="drc_mode_off_desc">محدوده دینامیکی اصلی کامل</string>
+    <string name="drc_not_supported">فشرده‌سازی محدوده دینامیکی در این دستگاه پشتیبانی نمی‌شود</string>
+    <string name="drc_station_use_global">استفاده از تنظیمات عمومی</string>
+    <string name="drc_station_use_global_summary">عمومی: %1$s</string>
+    <string name="settings_drc_desc">یکسان‌سازی جهش‌های ناگهانی صدا (مثلاً تبلیغات بلند هنگام برنامه‌های آرام)</string>
+    <string name="settings_drc_title">فشرده‌سازی محدوده دینامیکی</string>
 </resources>

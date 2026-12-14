@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Obal na celou obrazovku</string>
     <string name="action_open_in_new_window">Otevřít v novém okně</string>
     <string name="audio_output_open_system_settings">Nastavení Bluetooth a zvuku</string>
+    <string name="drc_mode_gentle">Vyvážený</string>
+    <string name="drc_mode_gentle_desc">Střední komprese pro každodenní poslech</string>
+    <string name="drc_mode_night">Noční režim</string>
+    <string name="drc_mode_night_desc">Silná komprese proti náhlým hlasitým skokům</string>
+    <string name="drc_mode_off">Vypnuto</string>
+    <string name="drc_mode_off_desc">Plný původní dynamický rozsah</string>
+    <string name="drc_not_supported">Komprese dynamického rozsahu není na tomto zařízení podporována</string>
+    <string name="drc_station_use_global">Použít globální nastavení</string>
+    <string name="drc_station_use_global_summary">Globální: %1$s</string>
+    <string name="settings_drc_desc">Vyhladí náhlé skoky hlasitosti (např. hlasité reklamy během tichých pořadů)</string>
+    <string name="settings_drc_title">Komprese dynamického rozsahu</string>
 </resources>

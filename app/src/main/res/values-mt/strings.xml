@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Qoxra fuq skrin sħiħ</string>
     <string name="action_open_in_new_window">Iftaħ f\'tieqa ġdida</string>
     <string name="audio_output_open_system_settings">Settings tal-Bluetooth u tal-awdjo</string>
+    <string name="drc_mode_gentle">Ibbilanċjat</string>
+    <string name="drc_mode_gentle_desc">Kompressjoni moderata għas-smigħ ta\' kuljum</string>
+    <string name="drc_mode_night">Modalità bil-lejl</string>
+    <string name="drc_mode_night_desc">Kompressjoni qawwija kontra żidiet f\'daqqa fil-volum</string>
+    <string name="drc_mode_off">Mitfi</string>
+    <string name="drc_mode_off_desc">Firxa dinamika oriġinali sħiħa</string>
+    <string name="drc_not_supported">Il-kompressjoni tal-firxa dinamika mhix appoġġata fuq dan l-apparat</string>
+    <string name="drc_station_use_global">Uża l-issettjar globali</string>
+    <string name="drc_station_use_global_summary">Globali: %1$s</string>
+    <string name="settings_drc_desc">Ittaffi żidiet f\'daqqa fil-volum (eż. reklami qawwija waqt programmi kwieti)</string>
+    <string name="settings_drc_title">Kompressjoni tal-firxa dinamika</string>
 </resources>

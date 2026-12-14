@@ -576,4 +576,15 @@
     <string name="action_fullscreen_cover">פֿולשטענדיקער עקראַן-דעקל</string>
     <string name="action_open_in_new_window">עפֿענען אין אַ נײַעם פֿענצטער</string>
     <string name="audio_output_open_system_settings">Bluetooth- און אַודיאָ-אײַנשטעלונגען</string>
+    <string name="drc_mode_gentle">באַלאַנסט</string>
+    <string name="drc_mode_gentle_desc">מעסיקע קאָמפּרעסיע פֿאַר טעגלעכן הערן</string>
+    <string name="drc_mode_night">נאַכט-מאָדוס</string>
+    <string name="drc_mode_night_desc">שטאַרקע קאָמפּרעסיע קעגן פּלוצעמדיקע הויכע שפּרונגען</string>
+    <string name="drc_mode_off">אויס</string>
+    <string name="drc_mode_off_desc">פֿולער אָריגינעלער דינאַמישער פֿאַרנעם</string>
+    <string name="drc_not_supported">דינאַמישער פֿאַרנעם-קאָמפּרעסיע ווערט נישט געשטיצט אויף דעם מכשיר</string>
+    <string name="drc_station_use_global">ניצן גלאָבאַלע אײַנשטעלונג</string>
+    <string name="drc_station_use_global_summary">גלאָבאַל: %1$s</string>
+    <string name="settings_drc_desc">גלײַכט אויס פּלוצעמדיקע הילכיקייט-שפּרונגען (למשל הויכע רעקלאַמעס בײַ שטילע פּראָגראַמען)</string>
+    <string name="settings_drc_title">דינאַמישער פֿאַרנעם-קאָמפּרעסיע</string>
 </resources>

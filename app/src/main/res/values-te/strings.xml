@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">పూర్తి స్క్రీన్ కవర్</string>
     <string name="action_open_in_new_window">కొత్త విండోలో తెరువు</string>
     <string name="audio_output_open_system_settings">Bluetooth &amp; ఆడియో సెట్టింగ్‌లు</string>
+    <string name="drc_mode_gentle">సమతుల్యం</string>
+    <string name="drc_mode_gentle_desc">రోజువారీ వినడానికి మితమైన కుదింపు</string>
+    <string name="drc_mode_night">రాత్రి మోడ్</string>
+    <string name="drc_mode_night_desc">ఆకస్మిక బిగ్గరగా శబ్ద పెరుగుదలపై బలమైన కుదింపు</string>
+    <string name="drc_mode_off">ఆఫ్</string>
+    <string name="drc_mode_off_desc">పూర్తి అసలైన డైనమిక్ పరిధి</string>
+    <string name="drc_not_supported">ఈ పరికరంలో డైనమిక్ రేంజ్ కంప్రెషన్‌కు మద్దతు లేదు</string>
+    <string name="drc_station_use_global">గ్లోబల్ సెట్టింగ్‌ను ఉపయోగించండి</string>
+    <string name="drc_station_use_global_summary">గ్లోబల్: %1$s</string>
+    <string name="settings_drc_desc">వాల్యూమ్‌లో ఆకస్మిక పెరుగుదలలను సున్నితంగా చేస్తుంది (ఉదా. నిశ్శబ్ద కార్యక్రమాల సమయంలో బిగ్గరగా ప్రకటనలు)</string>
+    <string name="settings_drc_title">డైనమిక్ రేంజ్ కంప్రెషన్</string>
 </resources>

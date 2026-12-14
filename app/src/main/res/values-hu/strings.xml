@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Teljes képernyős borító</string>
     <string name="action_open_in_new_window">Megnyitás új ablakban</string>
     <string name="audio_output_open_system_settings">Bluetooth- és hangbeállítások</string>
+    <string name="drc_mode_gentle">Kiegyensúlyozott</string>
+    <string name="drc_mode_gentle_desc">Mérsékelt tömörítés a mindennapi hallgatáshoz</string>
+    <string name="drc_mode_night">Éjszakai mód</string>
+    <string name="drc_mode_night_desc">Erős tömörítés a hirtelen hangos ugrások ellen</string>
+    <string name="drc_mode_off">Ki</string>
+    <string name="drc_mode_off_desc">Teljes eredeti dinamikatartomány</string>
+    <string name="drc_not_supported">A dinamikatartomány-tömörítés nem támogatott ezen az eszközön</string>
+    <string name="drc_station_use_global">Globális beállítás használata</string>
+    <string name="drc_station_use_global_summary">Globális: %1$s</string>
+    <string name="settings_drc_desc">Kisímítja a hirtelen hangerőugrásokat (pl. hangos reklámok halk műsorok alatt)</string>
+    <string name="settings_drc_title">Dinamikatartomány-tömörítés</string>
 </resources>

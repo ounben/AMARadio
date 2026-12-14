@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Pantaila osoko azala</string>
     <string name="action_open_in_new_window">Ireki leiho berri batean</string>
     <string name="audio_output_open_system_settings">Bluetooth eta audio ezarpenak</string>
+    <string name="drc_mode_gentle">Orekatua</string>
+    <string name="drc_mode_gentle_desc">Konpresio moderatua eguneroko entzuteko</string>
+    <string name="drc_mode_night">Gaueko modua</string>
+    <string name="drc_mode_night_desc">Konpresio indartsua bat-bateko jauzi ozenen aurka</string>
+    <string name="drc_mode_off">Desaktibatuta</string>
+    <string name="drc_mode_off_desc">Jatorrizko barruti dinamiko osoa</string>
+    <string name="drc_not_supported">Barruti dinamikoko konpresioa ez da onartzen gailu honetan</string>
+    <string name="drc_station_use_global">Erabili ezarpen globala</string>
+    <string name="drc_station_use_global_summary">Globala: %1$s</string>
+    <string name="settings_drc_desc">Leundu bat-bateko bolumen-jauziak (adibidez, iragarki ozenak saio lasaietan)</string>
+    <string name="settings_drc_title">Barruti dinamikoko konpresioa</string>
 </resources>

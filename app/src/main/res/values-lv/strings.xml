@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Pilnekrāna vāks</string>
     <string name="action_open_in_new_window">Atvērt jaunā logā</string>
     <string name="audio_output_open_system_settings">Bluetooth un audio iestatījumi</string>
+    <string name="drc_mode_gentle">Līdzsvarots</string>
+    <string name="drc_mode_gentle_desc">Mērena kompresija ikdienas klausīšanai</string>
+    <string name="drc_mode_night">Nakts režīms</string>
+    <string name="drc_mode_night_desc">Spēcīga kompresija pret pēkšņiem skaļiem lēcieniem</string>
+    <string name="drc_mode_off">Izslēgts</string>
+    <string name="drc_mode_off_desc">Pilns sākotnējais dinamiskais diapazons</string>
+    <string name="drc_not_supported">Dinamiskā diapazona kompresija šajā ierīcē netiek atbalstīta</string>
+    <string name="drc_station_use_global">Izmantot globālo iestatījumu</string>
+    <string name="drc_station_use_global_summary">Globālais: %1$s</string>
+    <string name="settings_drc_desc">Izlīdzina pēkšņus skaļuma lēcienus (piem., skaļas reklāmas klusu raidījumu laikā)</string>
+    <string name="settings_drc_title">Dinamiskā diapazona kompresija</string>
 </resources>

@@ -574,4 +574,15 @@
     <string name="action_fullscreen_cover">Fullskjermcover</string>
     <string name="action_open_in_new_window">Åpne i nytt vindu</string>
     <string name="audio_output_open_system_settings">Bluetooth- og lydinnstillinger</string>
+    <string name="drc_mode_gentle">Balansert</string>
+    <string name="drc_mode_gentle_desc">Moderat komprimering for daglig lytting</string>
+    <string name="drc_mode_night">Nattmodus</string>
+    <string name="drc_mode_night_desc">Kraftig kompresjon mot plutselige høye hopp</string>
+    <string name="drc_mode_off">Av</string>
+    <string name="drc_mode_off_desc">Fullt originalt dynamisk område</string>
+    <string name="drc_not_supported">Dynamisk områdekomprimering støttes ikke på denne enheten</string>
+    <string name="drc_station_use_global">Bruk global innstilling</string>
+    <string name="drc_station_use_global_summary">Globalt: %1$s</string>
+    <string name="settings_drc_desc">Jevner ut plutselige volumhopp (f.eks. høye reklamer under rolige programmer)</string>
+    <string name="settings_drc_title">Dynamisk områdekomprimering</string>
 </resources>
