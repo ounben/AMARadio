@@ -28,6 +28,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -39,6 +40,7 @@ import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BatteryAlert
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Event
@@ -97,14 +99,17 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -118,9 +123,11 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -813,8 +820,28 @@ fun RecordingScheduleEditorSheet(
     var startMinute by remember(editingSchedule?.id) {
         mutableIntStateOf(initialSelection.startMinute)
     }
-    var durationMinutesText by remember(editingSchedule?.id) {
-        mutableStateOf(initialDurationMinutes.toString())
+    var durationFieldValue by remember(editingSchedule?.id) {
+        mutableStateOf(selectAllDurationFieldValue(initialDurationMinutes.toString()))
+    }
+    var isDurationFieldFocused by remember(editingSchedule?.id) { mutableStateOf(false) }
+    val durationFocusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
+    val durationMinutesText = durationFieldValue.text
+
+    LaunchedEffect(isDurationFieldFocused) {
+        if (isDurationFieldFocused) {
+            val textAtFocus = durationFieldValue.text
+            if (textAtFocus.isNotEmpty()) {
+                withFrameNanos { }
+                if (
+                    isDurationFieldFocused &&
+                    durationFieldValue.text == textAtFocus &&
+                    durationFieldValue.selection != TextRange(0, textAtFocus.length)
+                ) {
+                    durationFieldValue = selectAllDurationFieldValue(textAtFocus)
+                }
+            }
+        }
     }
     var repeatDays by remember(editingSchedule?.id) {
         mutableStateOf(editingSchedule?.repeatDays ?: emptySet())
@@ -1134,7 +1161,7 @@ fun RecordingScheduleEditorSheet(
                             selected = isSelected,
                             onClick = {
                                 errorMessage = null
-                                durationMinutesText = presetMinutes.toString()
+                                durationFieldValue = selectAllDurationFieldValue(presetMinutes.toString())
                             },
                             label = {
                                 Text(
@@ -1187,23 +1214,58 @@ fun RecordingScheduleEditorSheet(
                     cursorColor = AmaradioAmber
                 )
                 OutlinedTextField(
-                    value = durationMinutesText,
-                    onValueChange = { raw ->
-                        durationMinutesText = raw.filter { it.isDigit() }.take(4)
+                    value = durationFieldValue,
+                    onValueChange = { incoming ->
+                        durationFieldValue = sanitizeDurationFieldValue(incoming)
                         errorMessage = null
                     },
                     label = { Text(text = minutesLabel) },
+                    trailingIcon = if (durationMinutesText.isNotEmpty()) {
+                        {
+                            IconButton(
+                                onClick = {
+                                    durationFieldValue = TextFieldValue(
+                                        text = "",
+                                        selection = TextRange.Zero
+                                    )
+                                    errorMessage = null
+                                    try {
+                                        durationFocusRequester.requestFocus()
+                                    } catch (_: Exception) {
+                                        // Ignore if focus target is not yet attached
+                                    }
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Clear,
+                                    contentDescription = stringResource(R.string.accessibility_clear_text),
+                                    tint = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                    } else null,
                     singleLine = true,
                     isError = durationError != null,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Number,
                         imeAction = ImeAction.Done
                     ),
+                    keyboardActions = KeyboardActions(
+                        onDone = { focusManager.clearFocus() }
+                    ),
                     shape = RoundedCornerShape(8.dp),
                     colors = durationFieldColors,
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 56.dp)
+                        .focusRequester(durationFocusRequester)
+                        .onFocusChanged { focusState ->
+                            val gainedFocus = focusState.isFocused && !isDurationFieldFocused
+                            isDurationFieldFocused = focusState.isFocused
+                            if (gainedFocus && durationFieldValue.text.isNotEmpty()) {
+                                durationFieldValue = selectAllDurationFieldValue(durationFieldValue.text)
+                            }
+                        }
                 )
             }
 
@@ -2576,5 +2638,42 @@ internal fun ScheduleStationPickerDialog(
                 )
             }
         }
+    )
+}
+
+internal fun selectAllDurationFieldValue(text: String): TextFieldValue =
+    TextFieldValue(text = text, selection = TextRange(0, text.length))
+
+internal fun sanitizeDurationFieldValue(
+    incoming: TextFieldValue,
+    maxDigits: Int = 4
+): TextFieldValue {
+    val raw = incoming.text
+    if (raw.length <= maxDigits && raw.all { it.isDigit() }) {
+        return incoming
+    }
+    val filtered = buildString(minOf(raw.length, maxDigits)) {
+        for (ch in raw) {
+            if (ch.isDigit() && length < maxDigits) {
+                append(ch)
+            }
+        }
+    }
+    fun mapOffset(offset: Int): Int {
+        val clamped = offset.coerceIn(0, raw.length)
+        var digitsBefore = 0
+        for (i in 0 until clamped) {
+            if (raw[i].isDigit()) {
+                digitsBefore++
+            }
+        }
+        return digitsBefore.coerceAtMost(filtered.length)
+    }
+    return TextFieldValue(
+        text = filtered,
+        selection = TextRange(
+            start = mapOffset(incoming.selection.start),
+            end = mapOffset(incoming.selection.end)
+        )
     )
 }

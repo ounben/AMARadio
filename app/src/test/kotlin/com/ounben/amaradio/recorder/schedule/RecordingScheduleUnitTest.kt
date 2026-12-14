@@ -724,4 +724,50 @@ class RecordingScheduleUnitTest {
         assertEquals(1, decodedLegacy.size)
         assertFalse(decodedLegacy[0].playAudio)
     }
+
+    @Test
+    fun durationField_selectAllPreparesImmediateReplaceAndDelete() {
+        val initial = selectAllDurationFieldValue("60")
+        assertEquals("60", initial.text)
+        assertEquals(androidx.compose.ui.text.TextRange(0, 2), initial.selection)
+
+        val empty = selectAllDurationFieldValue("")
+        assertEquals("", empty.text)
+        assertEquals(androidx.compose.ui.text.TextRange(0, 0), empty.selection)
+    }
+
+    @Test
+    fun durationField_sanitizePreservesValidTypingAndBackspaceAndClampsInvalidInput() {
+        // Typing "5" over selected "60" produces TextFieldValue("5", TextRange(1))
+        val typed = androidx.compose.ui.text.input.TextFieldValue(
+            text = "5",
+            selection = androidx.compose.ui.text.TextRange(1)
+        )
+        assertEquals(typed, sanitizeDurationFieldValue(typed))
+
+        // Deleting selected "60" produces empty string with cursor at 0
+        val deleted = androidx.compose.ui.text.input.TextFieldValue(
+            text = "",
+            selection = androidx.compose.ui.text.TextRange(0)
+        )
+        assertEquals(deleted, sanitizeDurationFieldValue(deleted))
+
+        // Stripping non-digits keeps cursor aligned to remaining digits
+        val pasted = androidx.compose.ui.text.input.TextFieldValue(
+            text = "45 min",
+            selection = androidx.compose.ui.text.TextRange(6)
+        )
+        val sanitizedPasted = sanitizeDurationFieldValue(pasted)
+        assertEquals("45", sanitizedPasted.text)
+        assertEquals(androidx.compose.ui.text.TextRange(2), sanitizedPasted.selection)
+
+        // Truncating beyond 4 digits clamps cursor safely within bounds
+        val tooLong = androidx.compose.ui.text.input.TextFieldValue(
+            text = "12345",
+            selection = androidx.compose.ui.text.TextRange(5)
+        )
+        val sanitizedLong = sanitizeDurationFieldValue(tooLong)
+        assertEquals("1234", sanitizedLong.text)
+        assertEquals(androidx.compose.ui.text.TextRange(4), sanitizedLong.selection)
+    }
 }
