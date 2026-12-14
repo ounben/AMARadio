@@ -598,7 +598,7 @@ private fun TabletopUpperDisplay(
                         } else {
                             MaterialTheme.typography.titleLarge
                         },
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

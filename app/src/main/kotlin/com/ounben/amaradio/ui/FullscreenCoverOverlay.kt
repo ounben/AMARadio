@@ -270,7 +270,7 @@ fun FullscreenCoverOverlay(
                         Text(
                             text = artistName,
                             style = MaterialTheme.typography.titleLarge,
-                            color = Color.White.copy(alpha = 0.78f),
+                            color = Color.White,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -336,7 +336,7 @@ fun FullscreenCoverOverlay(
                     Text(
                         text = artistName,
                         style = MaterialTheme.typography.titleMedium,
-                        color = Color.White.copy(alpha = 0.78f),
+                        color = Color.White,
                         textAlign = TextAlign.Center,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

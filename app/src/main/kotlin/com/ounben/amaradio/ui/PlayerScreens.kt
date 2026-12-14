@@ -193,7 +193,7 @@ internal fun MiniPlayerContent(
                         Text(
                             text = artistName.ifBlank { " " },
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = if (artistName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier
@@ -418,7 +418,7 @@ fun FullPlayer(
                         Text(
                             text = artistName.ifBlank { " " },
                             style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             textAlign = TextAlign.Start,
@@ -1288,7 +1288,7 @@ internal fun SidePanelPlayerContent(
                     Text(
                         text = artistName.ifBlank { " " },
                         style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Start,
