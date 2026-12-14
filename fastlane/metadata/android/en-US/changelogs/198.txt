@@ -1,0 +1,4 @@
+New in 1.67 (since 1.66):
+- Adaptive UI for Tablets, Foldables & Desktop (#186): Responsive navigation bar/rail/drawer, resizable side player pane, and 2-pane Favorites & Settings.
+- Foldable Postures: Dedicated Tabletop player and Book hinge-aware split layout.
+- Desktop, Input & Multitasking: Keyboard shortcuts, hover/right-click menus, drag & drop (stations, .m3u/.pls & URLs), Multi-Instance, Audio Output Switcher & Fullscreen Cover.

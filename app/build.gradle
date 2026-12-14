@@ -7,7 +7,7 @@ plugins {
 }
 
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-def appVersion = "1.66"
+def appVersion = "1.67"
 
 base {
     archivesName.set("AMARadio_${appVersion}")
@@ -92,7 +92,7 @@ android {
         minSdk 26
         targetSdk 37
 
-        versionCode 197
+        versionCode 198
         versionName appVersion
 
         vectorDrawables.useSupportLibrary = true
