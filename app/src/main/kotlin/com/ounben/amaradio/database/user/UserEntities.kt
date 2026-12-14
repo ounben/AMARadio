@@ -121,5 +121,6 @@ data class StationAudioEntity(
     val eqEnabled: Boolean? = null,
     val eqPresetIndex: Int? = null,
     val eqBands: String? = null,
+    val drcMode: String? = null,
     val updatedAt: Long = System.currentTimeMillis()
 )

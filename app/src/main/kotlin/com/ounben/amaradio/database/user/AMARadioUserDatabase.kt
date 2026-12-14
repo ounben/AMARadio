@@ -27,7 +27,7 @@ import java.util.concurrent.Executors
         FavoriteListItemEntity::class,
         StationAudioEntity::class
     ],
-    version = 11,
+    version = 12,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -356,6 +356,12 @@ abstract class AMARadioUserDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_11_12 = object : Migration(11, 12) {
+            override fun migrate(db: SupportSQLiteDatabase) = runMigration(11, 12) {
+                addColumnIfMissing(db, "station_audio_settings", "drcMode", "TEXT")
+            }
+        }
+
         fun getDatabase(context: Context): AMARadioUserDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: try {
@@ -375,9 +381,10 @@ abstract class AMARadioUserDatabase : RoomDatabase() {
                             MIGRATION_7_8,
                             MIGRATION_8_9,
                             MIGRATION_9_10,
-                            MIGRATION_10_11
+                            MIGRATION_10_11,
+                            MIGRATION_11_12
                         )
-                        .fallbackToDestructiveMigrationFrom(true, 12) // Nur bei künftigen Fehlern ab v12 zerstörerisch
+                        .fallbackToDestructiveMigrationFrom(true, 13) // Nur bei künftigen Fehlern ab v13 zerstörerisch
                         .addCallback(CALLBACK)
                         .build()
                     INSTANCE = instance

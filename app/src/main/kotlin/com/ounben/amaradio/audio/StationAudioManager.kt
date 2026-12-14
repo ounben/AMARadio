@@ -42,12 +42,15 @@ class StationAudioManager(context: Context) {
         fun onAutoNormalizationChanged(enabled: Boolean)
         fun onStationManualGainChanged(stationUuid: String, manualGainDb: Float)
         fun onStationEqChanged(stationUuid: String, profile: StationEqProfile?) {}
+        fun onGlobalDrcModeChanged(mode: DynamicRangeCompressionMode) {}
+        fun onStationDrcChanged(stationUuid: String, mode: DynamicRangeCompressionMode?) {}
         fun onSettingsLoaded() {}
     }
 
     companion object {
         private const val TAG = "StationAudioManager"
         const val PREF_VOLUME_NORMALIZATION = "settings_volume_normalization"
+        const val PREF_DYNAMIC_RANGE_COMPRESSION = "settings_dynamic_range_compression"
 
         fun normalizeGainStep(gainDb: Float): Float {
             if (gainDb.isNaN()) return 0f
@@ -75,6 +78,13 @@ class StationAudioManager(context: Context) {
         }
 
         fun serializeBands(bands: List<Short>): String = bands.joinToString(",")
+
+        internal fun isEntityEmpty(entity: StationAudioEntity): Boolean {
+            return abs(entity.manualGainDb) < 0.01f &&
+                entity.learnedGainDb == null &&
+                entity.eqEnabled != true &&
+                entity.drcMode.isNullOrBlank()
+        }
     }
 
     private val appContext = context.applicationContext ?: context
@@ -115,6 +125,9 @@ class StationAudioManager(context: Context) {
     private val _stationEqProfiles = MutableStateFlow<Map<String, StationEqProfile>>(emptyMap())
     val stationEqProfiles: StateFlow<Map<String, StationEqProfile>> = _stationEqProfiles.asStateFlow()
 
+    private val _stationDrcModes = MutableStateFlow<Map<String, DynamicRangeCompressionMode>>(emptyMap())
+    val stationDrcModes: StateFlow<Map<String, DynamicRangeCompressionMode>> = _stationDrcModes.asStateFlow()
+
     private val _isAutoNormalizationEnabled = MutableStateFlow(
         try {
             sharedPref?.getBoolean(PREF_VOLUME_NORMALIZATION, false) ?: false
@@ -125,18 +138,46 @@ class StationAudioManager(context: Context) {
     )
     val isAutoNormalizationEnabled: StateFlow<Boolean> = _isAutoNormalizationEnabled.asStateFlow()
 
+    private val _globalDrcMode = MutableStateFlow(
+        try {
+            DynamicRangeCompressionMode.fromPrefValue(
+                sharedPref?.getString(PREF_DYNAMIC_RANGE_COMPRESSION, DynamicRangeCompressionMode.OFF.prefValue)
+            )
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read initial DRC preference", t)
+            DynamicRangeCompressionMode.OFF
+        }
+    )
+    val globalDrcMode: StateFlow<DynamicRangeCompressionMode> = _globalDrcMode.asStateFlow()
+
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
         if (key == PREF_VOLUME_NORMALIZATION || key == null) {
             val enabled = try {
                 prefs.getBoolean(PREF_VOLUME_NORMALIZATION, false)
             } catch (t: Throwable) {
                 Log.w(TAG, "Failed to read volume normalization preference", t)
-                return@OnSharedPreferenceChangeListener
+                null
             }
-            if (_isAutoNormalizationEnabled.value != enabled) {
+            if (enabled != null && _isAutoNormalizationEnabled.value != enabled) {
                 _isAutoNormalizationEnabled.value = enabled
                 notifyListeners("onAutoNormalizationChanged") {
                     it.onAutoNormalizationChanged(enabled)
+                }
+            }
+        }
+        if (key == PREF_DYNAMIC_RANGE_COMPRESSION || key == null) {
+            val mode = try {
+                DynamicRangeCompressionMode.fromPrefValue(
+                    prefs.getString(PREF_DYNAMIC_RANGE_COMPRESSION, DynamicRangeCompressionMode.OFF.prefValue)
+                )
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed to read DRC preference", t)
+                null
+            }
+            if (mode != null && _globalDrcMode.value != mode) {
+                _globalDrcMode.value = mode
+                notifyListeners("onGlobalDrcModeChanged") {
+                    it.onGlobalDrcModeChanged(mode)
                 }
             }
         }
@@ -159,6 +200,7 @@ class StationAudioManager(context: Context) {
                 cache.clear()
                 val manualMap = HashMap<String, Float>(all.size)
                 val eqMap = HashMap<String, StationEqProfile>()
+                val drcMap = HashMap<String, DynamicRangeCompressionMode>()
                 all.forEach { entity ->
                     if (entity.stationUuid.isBlank()) return@forEach
                     cache[entity.stationUuid] = entity
@@ -168,9 +210,13 @@ class StationAudioManager(context: Context) {
                     entity.toEqProfileOrNull()?.let { profile ->
                         eqMap[entity.stationUuid] = profile
                     }
+                    entity.toDrcModeOrNull()?.let { mode ->
+                        drcMap[entity.stationUuid] = mode
+                    }
                 }
                 _stationGains.value = manualMap
                 _stationEqProfiles.value = eqMap
+                _stationDrcModes.value = drcMap
                 notifyListeners("onSettingsLoaded") {
                     it.onSettingsLoaded()
                 }
@@ -206,6 +252,15 @@ class StationAudioManager(context: Context) {
         return cache[stationUuid]?.toEqProfileOrNull()
     }
 
+    fun getStationDrcMode(stationUuid: String?): DynamicRangeCompressionMode? {
+        if (stationUuid.isNullOrBlank()) return null
+        return cache[stationUuid]?.toDrcModeOrNull()
+    }
+
+    fun getEffectiveDrcMode(stationUuid: String?): DynamicRangeCompressionMode {
+        return getStationDrcMode(stationUuid) ?: _globalDrcMode.value
+    }
+
     fun setAutoNormalizationEnabled(enabled: Boolean) {
         try {
             sharedPref?.edit { putBoolean(PREF_VOLUME_NORMALIZATION, enabled) }
@@ -216,6 +271,20 @@ class StationAudioManager(context: Context) {
             _isAutoNormalizationEnabled.value = enabled
             notifyListeners("onAutoNormalizationChanged") {
                 it.onAutoNormalizationChanged(enabled)
+            }
+        }
+    }
+
+    fun setGlobalDrcMode(mode: DynamicRangeCompressionMode) {
+        try {
+            sharedPref?.edit { putString(PREF_DYNAMIC_RANGE_COMPRESSION, mode.prefValue) }
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to persist global DRC preference", t)
+        }
+        if (_globalDrcMode.value != mode) {
+            _globalDrcMode.value = mode
+            notifyListeners("onGlobalDrcModeChanged") {
+                it.onGlobalDrcModeChanged(mode)
             }
         }
     }
@@ -231,6 +300,7 @@ class StationAudioManager(context: Context) {
             eqEnabled = existing?.eqEnabled,
             eqPresetIndex = existing?.eqPresetIndex,
             eqBands = existing?.eqBands,
+            drcMode = existing?.drcMode,
             updatedAt = System.currentTimeMillis()
         )
         updateCacheAndPersist(stationUuid, updated)
@@ -260,6 +330,7 @@ class StationAudioManager(context: Context) {
             eqEnabled = if (profile != null) true else null,
             eqPresetIndex = profile?.presetIndex,
             eqBands = profile?.let { serializeBands(it.bands) },
+            drcMode = existing?.drcMode,
             updatedAt = System.currentTimeMillis()
         )
         updateCacheAndPersist(stationUuid, updated)
@@ -274,6 +345,34 @@ class StationAudioManager(context: Context) {
 
         notifyListeners("onStationEqChanged") {
             it.onStationEqChanged(stationUuid, profile)
+        }
+    }
+
+    fun setStationDrcMode(stationUuid: String, mode: DynamicRangeCompressionMode?) {
+        if (stationUuid.isBlank()) return
+        val existing = cache[stationUuid]
+        val updated = StationAudioEntity(
+            stationUuid = stationUuid,
+            manualGainDb = existing?.manualGainDb ?: 0f,
+            learnedGainDb = existing?.learnedGainDb,
+            eqEnabled = existing?.eqEnabled,
+            eqPresetIndex = existing?.eqPresetIndex,
+            eqBands = existing?.eqBands,
+            drcMode = mode?.prefValue,
+            updatedAt = System.currentTimeMillis()
+        )
+        updateCacheAndPersist(stationUuid, updated)
+
+        val updatedMap = HashMap(_stationDrcModes.value)
+        if (mode == null) {
+            updatedMap.remove(stationUuid)
+        } else {
+            updatedMap[stationUuid] = mode
+        }
+        _stationDrcModes.value = updatedMap
+
+        notifyListeners("onStationDrcChanged") {
+            it.onStationDrcChanged(stationUuid, mode)
         }
     }
 
@@ -295,6 +394,7 @@ class StationAudioManager(context: Context) {
             eqEnabled = existing?.eqEnabled,
             eqPresetIndex = existing?.eqPresetIndex,
             eqBands = existing?.eqBands,
+            drcMode = existing?.drcMode,
             updatedAt = System.currentTimeMillis()
         )
         updateCacheAndPersist(stationUuid, updated)
@@ -311,9 +411,7 @@ class StationAudioManager(context: Context) {
     }
 
     private fun updateCacheAndPersist(stationUuid: String, entity: StationAudioEntity) {
-        val isEmpty = abs(entity.manualGainDb) < 0.01f &&
-            entity.learnedGainDb == null &&
-            entity.eqEnabled != true
+        val isEmpty = isEntityEmpty(entity)
 
         if (isEmpty) {
             cache.remove(stationUuid)
@@ -343,5 +441,9 @@ class StationAudioManager(context: Context) {
             presetIndex = eqPresetIndex ?: -1,
             bands = parseBands(eqBands)
         )
+    }
+
+    private fun StationAudioEntity.toDrcModeOrNull(): DynamicRangeCompressionMode? {
+        return DynamicRangeCompressionMode.fromOverrideOrNull(drcMode)
     }
 }

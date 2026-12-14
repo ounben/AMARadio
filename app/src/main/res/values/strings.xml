@@ -623,4 +623,17 @@
     <string name="action_exit_fullscreen">Exit fullscreen</string>
     <string name="audio_output_open_system_settings">Bluetooth &amp; audio settings</string>
 
+    <!-- Dynamic Range Compression / Night Mode -->
+    <string name="settings_drc_title">Dynamic range compression</string>
+    <string name="settings_drc_desc">Smooth out sudden volume jumps (e.g. loud commercials during quiet programs)</string>
+    <string name="drc_mode_off">Off</string>
+    <string name="drc_mode_off_desc">Full original dynamic range</string>
+    <string name="drc_mode_gentle">Balanced</string>
+    <string name="drc_mode_gentle_desc">Moderate compression for everyday listening</string>
+    <string name="drc_mode_night">Night mode</string>
+    <string name="drc_mode_night_desc">Strong compression against sudden loud jumps</string>
+    <string name="drc_station_use_global">Use global setting</string>
+    <string name="drc_station_use_global_summary">Global: %1$s</string>
+    <string name="drc_not_supported">Dynamic range compression is not supported on this device</string>
+
 </resources>

@@ -192,7 +192,10 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
                 Log.w(castTag, "Error stopping current player before switching to remote", e)
             }
             cachedAudioSessionId = 0
-            (mainContext.applicationContext as? AMARadioApp)?.inAppEqualizerManager?.releaseSession()
+            (mainContext.applicationContext as? AMARadioApp)?.let { app ->
+                try { app.inAppEqualizerManager.releaseSession() } catch (_: Throwable) {}
+                try { app.dynamicRangeCompressorManager.releaseSession() } catch (_: Throwable) {}
+            }
             currentPlayer = targetPlayer
 
             // Re-apply state to notify listeners (Service) about the new player instance
@@ -289,7 +292,8 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
         (currentPlayer as? ExoPlayerWrapper)?.setCurrentStationUuid(currentStationUuid)
         val app = mainContext.applicationContext as AMARadioApp
         if (currentPlayer.isLocal) {
-            app.inAppEqualizerManager.onStationChanged(currentStationUuid, audioSessionId)
+            try { app.inAppEqualizerManager.onStationChanged(currentStationUuid, audioSessionId) } catch (_: Throwable) {}
+            try { app.dynamicRangeCompressorManager.onStationChanged(currentStationUuid, audioSessionId) } catch (_: Throwable) {}
         }
         val customizedHttpClient = app.newHttpClient().build()
         currentPlayer.playRemote(customizedHttpClient, stationURL, mainContext, metadata, isHls)

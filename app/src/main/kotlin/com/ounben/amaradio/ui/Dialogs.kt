@@ -458,6 +458,7 @@ fun StationOptionsDialog(
     var showAssignPlaylistsDialog by rememberSaveable { mutableStateOf(false) }
     var showStationGainDialog by rememberSaveable { mutableStateOf(false) }
     var showStationEqualizerDialog by rememberSaveable { mutableStateOf(false) }
+    var showStationDrcDialog by rememberSaveable { mutableStateOf(false) }
     var pendingReplaceRequest by remember { mutableStateOf<Pair<Long, String>?>(null) }
     val isDark = isSystemInDarkTheme()
     val recordRedColor = if (isDark) SolidRedError else SolidRedErrorLight
@@ -467,8 +468,10 @@ fun StationOptionsDialog(
     val app = remember(context) { context.applicationContext as com.ounben.amaradio.AMARadioApp }
     val stationGains by app.stationAudioManager.stationGains.collectAsStateWithLifecycle()
     val stationEqProfiles by app.stationAudioManager.stationEqProfiles.collectAsStateWithLifecycle()
+    val stationDrcModes by app.stationAudioManager.stationDrcModes.collectAsStateWithLifecycle()
     val stationManualGainDb = stationGains[station.StationUuid] ?: 0f
     val stationEqProfile = stationEqProfiles[station.StationUuid]
+    val stationDrcMode = stationDrcModes[station.StationUuid]
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -669,6 +672,36 @@ fun StationOptionsDialog(
                     },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                 )
+                if (com.ounben.amaradio.audio.DynamicRangeCompressorManager.isApiSupported) {
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = stringResource(R.string.settings_drc_title),
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        },
+                        supportingContent = if (stationDrcMode != null) {
+                            {
+                                Text(
+                                    text = drcModeLabel(stationDrcMode),
+                                    color = AmaradioAmber,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        } else null,
+                        leadingContent = {
+                            Icon(
+                                imageVector = Icons.Default.Compress,
+                                contentDescription = null,
+                                tint = if (stationDrcMode != null) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        },
+                        modifier = Modifier.clickable {
+                            showStationDrcDialog = true
+                        },
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
+                    )
+                }
                 ListItem(
                     headlineContent = { 
                         Text(
@@ -857,6 +890,15 @@ fun StationOptionsDialog(
             station = station,
             onDismiss = {
                 showStationEqualizerDialog = false
+            }
+        )
+    }
+
+    if (showStationDrcDialog) {
+        StationDrcDialog(
+            station = station,
+            onDismiss = {
+                showStationDrcDialog = false
             }
         )
     }

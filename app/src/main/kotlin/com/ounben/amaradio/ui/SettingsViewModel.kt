@@ -42,6 +42,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         val removeNotificationOnStop: Boolean = false,
         val autoResumeAudioFocus: Boolean = true,
         val volumeNormalization: Boolean = false,
+        val dynamicRangeCompression: String = com.ounben.amaradio.audio.DynamicRangeCompressionMode.OFF.prefValue,
         val coverArtProvider: String = "off",
         val castBackend: String = com.ounben.amaradio.cast.CastBackend.defaultBackend(
             com.ounben.amaradio.cast.CastManager.isGoogleCastSupported
@@ -118,6 +119,12 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                     removeNotificationOnStop = sharedPref.getBoolean("settings_remove_notification_on_stop", false),
                     autoResumeAudioFocus = sharedPref.getBoolean("settings_auto_resume_audio_focus", true),
                     volumeNormalization = sharedPref.getBoolean("settings_volume_normalization", false),
+                    dynamicRangeCompression = com.ounben.amaradio.audio.DynamicRangeCompressionMode.fromPrefValue(
+                        sharedPref.getString(
+                            com.ounben.amaradio.audio.StationAudioManager.PREF_DYNAMIC_RANGE_COMPRESSION,
+                            com.ounben.amaradio.audio.DynamicRangeCompressionMode.OFF.prefValue
+                        )
+                    ).prefValue,
                     coverArtProvider = sharedPref.getString("settings_cover_art_provider", "off") ?: "off",
                     castBackend = com.ounben.amaradio.cast.CastBackend.resolve(
                         sharedPref.getString(com.ounben.amaradio.cast.CastBackend.PREF_KEY, null),

@@ -449,6 +449,36 @@ fun SettingsScreen(
                     icon = Icons.Default.GraphicEq,
                     onCheckedChange = { viewModel.updateBoolean("settings_volume_normalization", it) }
                 )
+                if (com.ounben.amaradio.audio.DynamicRangeCompressorManager.isApiSupported) {
+                    val currentDrcMode = com.ounben.amaradio.audio.DynamicRangeCompressionMode.fromPrefValue(
+                        uiState.dynamicRangeCompression
+                    )
+                    var showDrcDialog by rememberSaveable { mutableStateOf(false) }
+                    SettingsClickable(
+                        title = stringResource(R.string.settings_drc_title),
+                        summary = drcModeLabel(currentDrcMode),
+                        icon = Icons.Default.Compress,
+                        iconTint = if (currentDrcMode != com.ounben.amaradio.audio.DynamicRangeCompressionMode.OFF) {
+                            AmaradioAmber
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        trailingContent = {
+                            Icon(
+                                imageVector = Icons.Default.ChevronRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        },
+                        onClick = { showDrcDialog = true }
+                    )
+                    if (showDrcDialog) {
+                        DynamicRangeCompressionDialog(
+                            station = null,
+                            onDismiss = { showDrcDialog = false }
+                        )
+                    }
+                }
                 val currentCoverArtProvider = com.ounben.amaradio.coverart.CoverArtProvider.fromPrefValue(uiState.coverArtProvider)
                 var showCoverArtDialog by rememberSaveable { mutableStateOf(false) }
                 SettingsClickable(

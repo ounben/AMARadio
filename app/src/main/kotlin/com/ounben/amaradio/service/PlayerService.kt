@@ -611,6 +611,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             Log.w(tag, "Failed to release mediaSession during onDestroy", t)
         }
         try { (applicationContext as? AMARadioApp)?.inAppEqualizerManager?.releaseSession() } catch (t: Throwable) { Log.w(tag, "Failed to release EQ session during onDestroy", t) }
+        try { (applicationContext as? AMARadioApp)?.dynamicRangeCompressorManager?.releaseSession() } catch (t: Throwable) { Log.w(tag, "Failed to release DRC session during onDestroy", t) }
         closeAudioEffectControlSession()
         try { radioPlayer?.destroy() } catch (t: Throwable) { Log.w(tag, "Failed to destroy radioPlayer during onDestroy", t) }
         if (headsetReceiverRegistered) {
@@ -2455,6 +2456,20 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             (isTransitioning || radioPlayer?.isPlaying() == true)
         ) {
             openAudioEffectControlSessionIfNeeded(audioSessionId)
+            val app = applicationContext as? AMARadioApp
+            try {
+                app?.inAppEqualizerManager?.onPlaybackSessionActive(
+                    audioSessionId,
+                    itsCurrentStation?.StationUuid
+                )
+            } catch (t: Throwable) {
+                Log.w(tag, "Failed to rebind EQ session on audioSessionId change", t)
+            }
+            try {
+                app?.dynamicRangeCompressorManager?.onAudioSessionIdChanged(audioSessionId)
+            } catch (t: Throwable) {
+                Log.w(tag, "Failed to rebind DRC session on audioSessionId change", t)
+            }
         }
     }
 
@@ -2495,23 +2510,54 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 }
                 if (audioSessionId > 0) {
                     openAudioEffectControlSessionIfNeeded(audioSessionId)
-                    (applicationContext as? AMARadioApp)?.inAppEqualizerManager?.onPlaybackSessionActive(
-                        audioSessionId,
-                        itsCurrentStation?.StationUuid
-                    )
+                    val app = applicationContext as? AMARadioApp
+                    try {
+                        app?.inAppEqualizerManager?.onPlaybackSessionActive(
+                            audioSessionId,
+                            itsCurrentStation?.StationUuid
+                        )
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to activate EQ session", t)
+                    }
+                    try {
+                        app?.dynamicRangeCompressorManager?.onPlaybackSessionActive(
+                            audioSessionId,
+                            itsCurrentStation?.StationUuid
+                        )
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to activate DRC session", t)
+                    }
                 }
             } else if (status == PlayState.PrePlaying) {
-                // Open the system AudioEffect session early while buffering so system DSPs/limiters
+                // Open the system AudioEffect session and arm DRC early while buffering so DSPs/limiters
                 // attach BEFORE the first audio frame plays (prevents loud startup pops/bursts).
                 if (audioSessionId > 0) {
                     openAudioEffectControlSessionIfNeeded(audioSessionId)
+                    try {
+                        (applicationContext as? AMARadioApp)?.dynamicRangeCompressorManager?.onPlaybackSessionActive(
+                            audioSessionId,
+                            itsCurrentStation?.StationUuid
+                        )
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to arm DRC session during PrePlaying", t)
+                    }
                 }
             } else if (!isTransitioning) {
-                // Only close AudioEffect / EQ sessions on real pause/stop/error, NOT during
+                // Only close AudioEffect / EQ / DRC sessions on real pause/stop/error, NOT during
                 // station transitions where ExoPlayer briefly enters Idle before the next stream.
                 closeAudioEffectControlSession()
                 if (status == PlayState.Idle || status == PlayState.Error) {
-                    (applicationContext as? AMARadioApp)?.inAppEqualizerManager?.releaseSession()
+                    val app = applicationContext as? AMARadioApp
+                    try {
+                        app?.inAppEqualizerManager?.releaseSession()
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to release EQ session", t)
+                    }
+                    try {
+                        app?.dynamicRangeCompressorManager?.releaseSession()
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to release DRC session", t)
+                    }
                 }
             }
             if (status == PlayState.Error && isAlarmWatchdogArmedForCurrentGeneration()) {

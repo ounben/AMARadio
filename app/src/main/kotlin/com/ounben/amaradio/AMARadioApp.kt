@@ -11,6 +11,7 @@ import androidx.preference.PreferenceManager
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import coil.decode.SvgDecoder
+import com.ounben.amaradio.audio.DynamicRangeCompressorManager
 import com.ounben.amaradio.audio.InAppEqualizerManager
 import com.ounben.amaradio.audio.StationAudioManager
 import com.ounben.amaradio.coverart.CoverArtLookupService
@@ -58,6 +59,9 @@ class AMARadioApp : Application(), ImageLoaderFactory, WorkConfiguration.Provide
         private set
 
     lateinit var inAppEqualizerManager: InAppEqualizerManager
+        private set
+
+    lateinit var dynamicRangeCompressorManager: DynamicRangeCompressorManager
         private set
 
     lateinit var coverArtLookupService: CoverArtLookupService
@@ -196,6 +200,13 @@ class AMARadioApp : Application(), ImageLoaderFactory, WorkConfiguration.Provide
             }
         } catch (t: Throwable) {
             Log.e(TAG, "InAppEqualizerManager init failed", t)
+        }
+        try {
+            if (::stationAudioManager.isInitialized) {
+                dynamicRangeCompressorManager = DynamicRangeCompressorManager(this, stationAudioManager)
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "DynamicRangeCompressorManager init failed", t)
         }
 
         // Build client without UserAgentInterceptor so CoverArtLookupService sends its

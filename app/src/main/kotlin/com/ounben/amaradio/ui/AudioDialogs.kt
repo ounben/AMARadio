@@ -3,14 +3,20 @@ package com.ounben.amaradio.ui
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -19,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.R
+import com.ounben.amaradio.audio.DynamicRangeCompressionMode
 import com.ounben.amaradio.audio.InAppEqualizerManager
 import com.ounben.amaradio.audio.StationAudioManager
 import com.ounben.amaradio.players.exoplayer.VolumeNormalizationAudioProcessor
@@ -446,6 +453,228 @@ fun InAppEqualizerDialog(
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun drcModeLabel(mode: DynamicRangeCompressionMode): String {
+    return when (mode) {
+        DynamicRangeCompressionMode.OFF -> stringResource(R.string.drc_mode_off)
+        DynamicRangeCompressionMode.GENTLE -> stringResource(R.string.drc_mode_gentle)
+        DynamicRangeCompressionMode.NIGHT -> stringResource(R.string.drc_mode_night)
+    }
+}
+
+@Composable
+fun drcModeDescription(mode: DynamicRangeCompressionMode): String {
+    return when (mode) {
+        DynamicRangeCompressionMode.OFF -> stringResource(R.string.drc_mode_off_desc)
+        DynamicRangeCompressionMode.GENTLE -> stringResource(R.string.drc_mode_gentle_desc)
+        DynamicRangeCompressionMode.NIGHT -> stringResource(R.string.drc_mode_night_desc)
+    }
+}
+
+@Composable
+fun StationDrcDialog(
+    station: DataRadioStation,
+    onDismiss: () -> Unit
+) {
+    DynamicRangeCompressionDialog(
+        station = station,
+        onDismiss = onDismiss
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DynamicRangeCompressionDialog(
+    station: DataRadioStation? = null,
+    onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    val app = remember(context) { context.applicationContext as AMARadioApp }
+    val stationAudioManager = app.stationAudioManager
+    val drcManager = app.dynamicRangeCompressorManager
+
+    val globalMode by stationAudioManager.globalDrcMode.collectAsStateWithLifecycle()
+    val stationDrcModes by stationAudioManager.stationDrcModes.collectAsStateWithLifecycle()
+    val drcUiState by drcManager.uiState.collectAsStateWithLifecycle()
+
+    val stationUuid = station?.StationUuid
+    val currentStationOverride = stationUuid?.let { stationDrcModes[it] }
+
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetScrollState = rememberScrollState()
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        sheetMaxWidth = MAX_BOTTOM_SHEET_WIDTH,
+        sheetGesturesEnabled = false,
+        dragHandle = null,
+        containerColor = MaterialTheme.colorScheme.surface,
+        tonalElevation = 0.dp
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScrollbar(sheetScrollState)
+                .verticalScroll(sheetScrollState)
+                .padding(horizontal = 20.dp)
+                .padding(top = 20.dp, bottom = 16.dp)
+                .navigationBarsPadding(),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = stringResource(R.string.settings_drc_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                if (station != null) {
+                    Text(
+                        text = station.Name,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.settings_drc_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+
+            if (!drcUiState.isApiSupported || !drcUiState.isHardwareSupported) {
+                Text(
+                    text = stringResource(R.string.drc_not_supported),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .selectableGroup(),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                if (stationUuid != null) {
+                    val globalLabel = drcModeLabel(globalMode)
+                    DrcRadioOptionRow(
+                        title = stringResource(R.string.drc_station_use_global),
+                        description = stringResource(R.string.drc_station_use_global_summary, globalLabel),
+                        selected = currentStationOverride == null,
+                        onClick = {
+                            drcManager.setStationOverride(
+                                stationUuid = stationUuid,
+                                mode = null,
+                                audioSessionId = PlayerServiceUtil.getAudioSessionId()
+                            )
+                        }
+                    )
+                }
+
+                DynamicRangeCompressionMode.entries.forEach { mode ->
+                    val isSelected = if (stationUuid != null) {
+                        currentStationOverride == mode
+                    } else {
+                        globalMode == mode
+                    }
+                    DrcRadioOptionRow(
+                        title = drcModeLabel(mode),
+                        description = drcModeDescription(mode),
+                        selected = isSelected,
+                        onClick = {
+                            val sessionId = PlayerServiceUtil.getAudioSessionId()
+                            if (stationUuid != null) {
+                                drcManager.setStationOverride(
+                                    stationUuid = stationUuid,
+                                    mode = mode,
+                                    audioSessionId = sessionId
+                                )
+                            } else {
+                                drcManager.setGlobalMode(
+                                    mode = mode,
+                                    audioSessionId = sessionId
+                                )
+                            }
+                        }
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_ok),
+                        fontWeight = FontWeight.Bold,
+                        color = AmaradioAmber
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DrcRadioOptionRow(
+    title: String,
+    description: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .selectable(
+                selected = selected,
+                onClick = onClick,
+                role = Role.RadioButton
+            )
+            .semantics(mergeDescendants = true) {
+                contentDescription = "$title, $description"
+            }
+            .padding(horizontal = 4.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        RadioButton(
+            selected = selected,
+            onClick = null,
+            colors = RadioButtonDefaults.colors(
+                selectedColor = AmaradioAmber,
+                unselectedColor = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        )
+        Spacer(modifier = Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                color = if (selected) AmaradioAmber else MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
