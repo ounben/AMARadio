@@ -479,7 +479,14 @@ fun StationOptionsDialog(
         tonalElevation = 0.dp,
         title = { Text(station.Name, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            val scrollState = rememberScrollState()
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScrollbar(scrollState)
+                    .verticalScroll(scrollState)
+                    .padding(end = 4.dp)
+            ) {
                 ListItem(
                     headlineContent = { 
                         Text(

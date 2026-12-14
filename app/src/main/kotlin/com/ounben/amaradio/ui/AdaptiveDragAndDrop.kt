@@ -11,8 +11,9 @@ import android.util.Log
 import android.view.DragEvent
 import android.view.View
 import androidx.compose.foundation.border
-import androidx.compose.foundation.draganddrop.dragAndDropSource
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,16 +22,31 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draganddrop.DragAndDropEvent
+import androidx.compose.ui.draganddrop.DragAndDropSourceModifierNode
 import androidx.compose.ui.draganddrop.DragAndDropTarget
 import androidx.compose.ui.draganddrop.DragAndDropTransferData
 import androidx.compose.ui.draganddrop.mimeTypes
 import androidx.compose.ui.draganddrop.toAndroidDragEvent
+import androidx.compose.ui.draw.CacheDrawModifierNode
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.PointerType
+import androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNode
 import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.node.DelegatingNode
+import androidx.compose.ui.node.LayoutAwareModifierNode
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.PointerInputModifierNode
+import androidx.compose.ui.platform.InspectorInfo
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.InMemoryStationQueue
 import com.ounben.amaradio.R
@@ -111,15 +127,131 @@ fun buildStationDragTransferData(station: DataRadioStation): DragAndDropTransfer
 
 /**
  * Marks a composable (such as a station icon) as a Drag & Drop source for [station],
- * supporting both touch/stylus long-press drags and mouse drags without conflicting
- * with `combinedClickable` on the parent row.
+ * supporting both touch/stylus long-press drags and mouse drags WITHOUT consuming
+ * regular taps/clicks so the parent row/card `combinedClickable` still starts playback
+ * when tapping directly on the station favicon.
  */
 fun Modifier.stationDragSource(station: DataRadioStation): Modifier =
     this
         .pointerHoverIcon(PointerIcon.Hand)
-        .dragAndDropSource(
-            transferData = { _ -> buildStationDragTransferData(station) },
+        .then(StationDragSourceElement(station))
+
+private data class StationDragSourceElement(
+    val station: DataRadioStation,
+) : ModifierNodeElement<StationDragSourceNode>() {
+    override fun create(): StationDragSourceNode = StationDragSourceNode(station)
+
+    override fun update(node: StationDragSourceNode) {
+        node.station = station
+    }
+
+    override fun InspectorInfo.inspectableProperties() {
+        name = "stationDragSource"
+        properties["stationUuid"] = station.StationUuid
+    }
+}
+
+private class StationDragSourceNode(
+    var station: DataRadioStation,
+) : DelegatingNode(), LayoutAwareModifierNode {
+
+    private var cachedLayer: GraphicsLayer? = null
+    private var size: IntSize = IntSize.Zero
+
+    init {
+        delegate(
+            CacheDrawModifierNode {
+                val layer = obtainGraphicsLayer().apply {
+                    record { drawContent() }
+                }
+                cachedLayer = layer
+                onDrawWithContent { drawLayer(layer) }
+            }
         )
+    }
+
+    private val dragAndDropModifierNode = delegate(
+        DragAndDropSourceModifierNode { _ ->
+            val transferData = buildStationDragTransferData(station)
+            startDragAndDropTransfer(
+                transferData = transferData,
+                decorationSize = size.toSize(),
+                drawDragDecoration = {
+                    cachedLayer?.let { drawLayer(it) }
+                },
+            )
+        }
+    )
+
+    private var inputModifierNode: PointerInputModifierNode? = null
+
+    override fun onAttach() {
+        if (dragAndDropModifierNode.isRequestDragAndDropTransferRequired) {
+            inputModifierNode = delegate(
+                SuspendingPointerInputModifierNode {
+                    awaitEachGesture {
+                        val down = awaitFirstDown(
+                            requireUnconsumed = false,
+                            pass = PointerEventPass.Initial,
+                        )
+                        val touchSlop = viewConfiguration.touchSlop
+                        if (down.type == PointerType.Mouse) {
+                            while (true) {
+                                val event = awaitPointerEvent(pass = PointerEventPass.Initial)
+                                val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                if (!change.pressed) break
+                                if (change.isConsumed) break
+                                if ((change.position - down.position).getDistance() > touchSlop) {
+                                    change.consume()
+                                    dragAndDropModifierNode.requestDragAndDropTransfer(down.position)
+                                    break
+                                }
+                            }
+                        } else {
+                            // Fire slightly before parent combinedClickable's longPressTimeoutMillis
+                            // so favicon long-press starts Drag & Drop cleanly without also opening
+                            // the context menu, while short taps and scrolls pass through untouched.
+                            val dragTimeoutMs = (viewConfiguration.longPressTimeoutMillis - 40L)
+                                .coerceAtLeast(150L)
+                            val cancelledBeforeLongPress = withTimeoutOrNull(dragTimeoutMs) {
+                                while (true) {
+                                    val event = awaitPointerEvent(pass = PointerEventPass.Initial)
+                                    val change = event.changes.firstOrNull { it.id == down.id }
+                                        ?: return@withTimeoutOrNull true
+                                    if (!change.pressed) return@withTimeoutOrNull true
+                                    if (change.isConsumed) return@withTimeoutOrNull true
+                                    if ((change.position - down.position).getDistance() > touchSlop) {
+                                        return@withTimeoutOrNull true
+                                    }
+                                }
+                                @Suppress("UNREACHABLE_CODE")
+                                true
+                            }
+                            if (cancelledBeforeLongPress == null) {
+                                dragAndDropModifierNode.requestDragAndDropTransfer(down.position)
+                            }
+                        }
+                    }
+                }
+            )
+        }
+    }
+
+    override fun onDetach() {
+        inputModifierNode?.let { undelegate(it) }
+        inputModifierNode = null
+        cachedLayer = null
+    }
+
+    override fun onPlaced(coordinates: LayoutCoordinates) {
+        dragAndDropModifierNode.onPlaced(coordinates)
+    }
+
+    override fun onRemeasured(size: IntSize) {
+        this.size = size
+        dragAndDropModifierNode.onRemeasured(size)
+    }
+}
 
 fun isStationDragEvent(event: DragAndDropEvent): Boolean {
     val dragEvent = event.toAndroidDragEvent()
