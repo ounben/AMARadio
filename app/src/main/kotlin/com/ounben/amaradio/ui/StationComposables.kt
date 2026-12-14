@@ -655,7 +655,7 @@ fun TrackListItem(
                 val formatted = remember(track) { formatTrackInfo(track) }
                 DropdownMenuItem(
                     text = { Text(stringResource(android.R.string.copy)) },
-                    leadingIcon = { Icon(Icons.Default.ContentCopy, contentDescription = null) },
+                    leadingIcon = { Icon(Icons.Default.ContentCopy, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
                     onClick = {
                         val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
                         clipboard?.setPrimaryClip(ClipData.newPlainText("Track", formatted))
@@ -665,7 +665,7 @@ fun TrackListItem(
                 )
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.detail_share)) },
-                    leadingIcon = { Icon(Icons.Default.Share, contentDescription = null) },
+                    leadingIcon = { Icon(Icons.Default.Share, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
                     onClick = {
                         contextMenuOffset = null
                         onLongClick()
@@ -884,7 +884,7 @@ private fun StationContextMenuDropdown(
                 Icon(
                     imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
                     contentDescription = null,
-                    tint = if (isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = if (isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
                 )
             },
             onClick = {
@@ -894,7 +894,7 @@ private fun StationContextMenuDropdown(
         )
         DropdownMenuItem(
             text = { Text(stringResource(R.string.action_station_share)) },
-            leadingIcon = { Icon(Icons.Default.Share, contentDescription = null) },
+            leadingIcon = { Icon(Icons.Default.Share, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
             onClick = {
                 onDismiss()
                 com.ounben.amaradio.station.StationActions.share(context, station)
@@ -903,7 +903,7 @@ private fun StationContextMenuDropdown(
         HorizontalDivider(color = MaterialTheme.colorScheme.outline, thickness = 0.5.dp)
         DropdownMenuItem(
             text = { Text(stringResource(R.string.accessibility_menu)) },
-            leadingIcon = { Icon(Icons.Default.MoreVert, contentDescription = null) },
+            leadingIcon = { Icon(Icons.Default.MoreVert, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
             onClick = {
                 onDismiss()
                 onMoreOptions()
@@ -1641,7 +1641,7 @@ fun CategoryIcon(category: DataCategory, modifier: Modifier = Modifier) {
             imageVector = Icons.Default.Folder,
             contentDescription = null,
             modifier = modifier,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
+            tint = MaterialTheme.colorScheme.onSurface
         )
     }
 }

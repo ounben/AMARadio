@@ -12,8 +12,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.Alarm
+import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -278,21 +278,16 @@ fun MainTopBar(
                                         }
                                     }
                             ) {
-                                if (isSleepTimerActive) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.ic_timer_play_24dp),
-                                        contentDescription = sleepTimerDesc,
-                                        tint = AmaradioAmber,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                } else {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Timer,
-                                        contentDescription = sleepTimerDesc,
-                                        tint = MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                }
+                                Icon(
+                                    imageVector = Icons.Outlined.Bedtime,
+                                    contentDescription = sleepTimerDesc,
+                                    tint = if (isSleepTimerActive) {
+                                        MaterialTheme.colorScheme.tertiary
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface
+                                    },
+                                    modifier = Modifier.size(24.dp)
+                                )
                             }
                         }
 
@@ -319,9 +314,14 @@ fun MainTopBar(
                                 onDismissRequest = { showMenu = false },
                                 modifier = Modifier.background(MaterialTheme.colorScheme.surface)
                             ) {
+                        val menuItemColors = MenuDefaults.itemColors(
+                            leadingIconColor = MaterialTheme.colorScheme.onSurface,
+                            trailingIconColor = MaterialTheme.colorScheme.onSurface
+                        )
                         DropdownMenuItem(
                             text = { Text(stringResource(if (isGridView) R.string.action_list_view else R.string.action_grid_view)) },
                             leadingIcon = { Icon(if (isGridView) Icons.AutoMirrored.Filled.List else Icons.Default.GridView, contentDescription = null) },
+                            colors = menuItemColors,
                             onClick = {
                                 onViewToggleClick()
                                 showMenu = false
@@ -330,6 +330,7 @@ fun MainTopBar(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.action_filter)) },
                             leadingIcon = { Icon(Icons.Default.FilterList, contentDescription = null) },
+                            colors = menuItemColors,
                             onClick = {
                                 onFilterClick()
                                 showMenu = false
@@ -341,9 +342,10 @@ fun MainTopBar(
                                 Icon(
                                     imageVector = Icons.Outlined.Alarm,
                                     contentDescription = null,
-                                    tint = if (hasActiveAlarm) AmaradioAmber else LocalContentColor.current
+                                    tint = if (hasActiveAlarm) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                                 )
                             },
+                            colors = menuItemColors,
                             onClick = {
                                 onAlarmClick()
                                 showMenu = false
@@ -356,9 +358,10 @@ fun MainTopBar(
                                     Icon(
                                         imageVector = Icons.Outlined.Schedule,
                                         contentDescription = null,
-                                        tint = if (hasScheduledRecording) AmaradioAmber else LocalContentColor.current
+                                        tint = if (hasScheduledRecording) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                                     )
                                 },
+                                colors = menuItemColors,
                                 onClick = {
                                     onScheduleRecordingClick()
                                     showMenu = false
@@ -368,6 +371,7 @@ fun MainTopBar(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.settings_equalizer)) },
                             leadingIcon = { Icon(Icons.Default.Equalizer, contentDescription = null) },
+                            colors = menuItemColors,
                             onClick = {
                                 onEqualizerClick()
                                 showMenu = false
@@ -377,6 +381,7 @@ fun MainTopBar(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.action_audio_output)) },
                             leadingIcon = { Icon(Icons.Default.SpeakerGroup, contentDescription = null) },
+                            colors = menuItemColors,
                             onClick = {
                                 showMenu = false
                                 if (!launchSystemAudioOutputSwitcher(topBarContext)) {
@@ -392,6 +397,7 @@ fun MainTopBar(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.action_open_in_new_window)) },
                             leadingIcon = { Icon(Icons.Default.OpenInNew, contentDescription = null) },
+                            colors = menuItemColors,
                             onClick = {
                                 showMenu = false
                                 onOpenInNewWindow()
@@ -401,6 +407,7 @@ fun MainTopBar(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.favorite_list_export)) },
                             leadingIcon = { Icon(Icons.Default.FileUpload, contentDescription = null) },
+                            colors = menuItemColors,
                             onClick = {
                                 onExportPlaylist()
                                 showMenu = false
@@ -409,6 +416,7 @@ fun MainTopBar(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.favorite_list_import)) },
                             leadingIcon = { Icon(Icons.Default.FileDownload, contentDescription = null) },
+                            colors = menuItemColors,
                             onClick = {
                                 onImportPlaylist()
                                 showMenu = false
@@ -418,6 +426,7 @@ fun MainTopBar(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.settings_export_backup)) },
                             leadingIcon = { Icon(Icons.Default.CloudUpload, contentDescription = null) },
+                            colors = menuItemColors,
                             onClick = {
                                 onExportBackup()
                                 showMenu = false
@@ -426,6 +435,7 @@ fun MainTopBar(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.settings_import_backup)) },
                             leadingIcon = { Icon(Icons.Default.CloudDownload, contentDescription = null) },
+                            colors = menuItemColors,
                             onClick = {
                                 onImportBackup()
                                 showMenu = false
@@ -436,6 +446,7 @@ fun MainTopBar(
                             DropdownMenuItem(
                                 text = { Text(stringResource(deleteTitleRes)) },
                                 leadingIcon = { Icon(painter = painterResource(R.drawable.delete_24), contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+                                colors = menuItemColors,
                                 onClick = {
                                     onDeleteClick()
                                     showMenu = false

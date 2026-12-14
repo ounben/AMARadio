@@ -194,7 +194,7 @@ fun FavoritePlaylistFilterBar(
                     colors = FilterChipDefaults.filterChipColors(
                         containerColor = MaterialTheme.colorScheme.surface,
                         labelColor = MaterialTheme.colorScheme.onSurface,
-                        iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        iconColor = MaterialTheme.colorScheme.onSurface,
                         selectedContainerColor = MaterialTheme.colorScheme.surface,
                         selectedLabelColor = AmaradioAmber,
                         selectedLeadingIconColor = AmaradioAmber,
@@ -1350,7 +1350,7 @@ fun SelectPlaylistToExportDialog(
                             Icon(
                                 imageVector = Icons.Default.FileUpload,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.width(12.dp))
@@ -1390,7 +1390,7 @@ fun SelectPlaylistToExportDialog(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.PlaylistPlay,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.width(12.dp))

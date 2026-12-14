@@ -1915,7 +1915,7 @@ internal fun ScheduleWarningCard(
     isError: Boolean,
     onButtonClick: () -> Unit
 ) {
-    val iconTint = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+    val iconTint = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
     val borderColor = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.outline
     Card(
         colors = CardDefaults.cardColors(
@@ -2376,7 +2376,7 @@ internal fun ScheduleStationPickerDialog(
                                 Icon(
                                     imageVector = stationSourceIcon(activeSource.type),
                                     contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    tint = MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.size(20.dp)
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
@@ -2432,7 +2432,7 @@ internal fun ScheduleStationPickerDialog(
                                         Icon(
                                             imageVector = stationSourceIcon(source.type),
                                             contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                            tint = MaterialTheme.colorScheme.onSurface
                                         )
                                     },
                                     trailingIcon = if (isCurrentSource) {

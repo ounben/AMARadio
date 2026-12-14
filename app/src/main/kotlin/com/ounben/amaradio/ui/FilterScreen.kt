@@ -669,7 +669,7 @@ fun CustomFilterField(
                         imageVector = icon,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = if (isFilled) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant
+                        tint = if (isFilled) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                     )
                     
                     Box(modifier = Modifier.weight(1f).padding(horizontal = 8.dp).fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
@@ -711,7 +711,7 @@ fun CustomFilterField(
                         Icon(
                             imageVector = Icons.Default.ArrowDropDown,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
@@ -812,7 +812,7 @@ fun MultiSearchableSelectionDialog(
                         Icon(
                             imageVector = Icons.Default.Close, 
                             contentDescription = stringResource(R.string.label_button_cancel),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
@@ -825,7 +825,7 @@ fun MultiSearchableSelectionDialog(
                     trailingIcon = if (searchQuery.isNotEmpty()) {
                         {
                             IconButton(onClick = { searchQuery = "" }) {
-                                Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.accessibility_clear_text), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.accessibility_clear_text), tint = MaterialTheme.colorScheme.onSurface)
                             }
                         }
                     } else null,
@@ -984,7 +984,7 @@ fun SearchableSelectionDialog(
                         Icon(
                             imageVector = Icons.Default.Close, 
                             contentDescription = stringResource(R.string.label_button_cancel),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
@@ -997,7 +997,7 @@ fun SearchableSelectionDialog(
                     trailingIcon = if (searchQuery.isNotEmpty()) {
                         {
                             IconButton(onClick = { searchQuery = "" }) {
-                                Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.accessibility_clear_text), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.accessibility_clear_text), tint = MaterialTheme.colorScheme.onSurface)
                             }
                         }
                     } else null,
@@ -1112,7 +1112,7 @@ fun DropdownFilterField(
                         imageVector = icon,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = if (isFilled) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant
+                        tint = if (isFilled) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                     )
                     Text(
                         text = value.ifEmpty { label },
@@ -1126,7 +1126,7 @@ fun DropdownFilterField(
                     Icon(
                         imageVector = Icons.Default.ArrowDropDown,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        tint = MaterialTheme.colorScheme.onSurface
                     )
                 }
 
@@ -1206,7 +1206,7 @@ fun BitrateOperatorField(
                 modifier = Modifier.padding(start = 4.dp),
                 color = MaterialTheme.colorScheme.onSurface
             )
-            Icon(Icons.Default.ArrowDropDown, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(Icons.Default.ArrowDropDown, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
         }
         
         DropdownMenu(
@@ -1272,7 +1272,7 @@ fun SortField(
             contentAlignment = Alignment.CenterStart
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurface)
                 Text(
                     text = currentLabel,
                     style = MaterialTheme.typography.bodyMedium,

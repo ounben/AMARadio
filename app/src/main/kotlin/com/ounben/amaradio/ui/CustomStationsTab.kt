@@ -441,7 +441,7 @@ fun AddEditCustomStationDialog(
                                 Icons.Default.Image, 
                                 contentDescription = null, 
                                 modifier = Modifier.size(28.dp),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
                     }

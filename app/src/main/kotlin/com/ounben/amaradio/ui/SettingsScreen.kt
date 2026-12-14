@@ -461,13 +461,13 @@ fun SettingsScreen(
                         iconTint = if (currentDrcMode != com.ounben.amaradio.audio.DynamicRangeCompressionMode.OFF) {
                             AmaradioAmber
                         } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
+                            MaterialTheme.colorScheme.onSurface
                         },
                         trailingContent = {
                             Icon(
                                 imageVector = Icons.Default.ChevronRight,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                tint = MaterialTheme.colorScheme.onSurface
                             )
                         },
                         onClick = { showDrcDialog = true }
@@ -488,13 +488,13 @@ fun SettingsScreen(
                     iconTint = if (currentCoverArtProvider != com.ounben.amaradio.coverart.CoverArtProvider.OFF) {
                         AmaradioAmber
                     } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
+                        MaterialTheme.colorScheme.onSurface
                     },
                     trailingContent = {
                         Icon(
                             imageVector = Icons.Default.ChevronRight,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     },
                     onClick = { showCoverArtDialog = true }
@@ -532,7 +532,7 @@ fun SettingsScreen(
                         Icon(
                             imageVector = Icons.Default.ChevronRight,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     },
                     onClick = onOpenEqualizer
@@ -624,7 +624,7 @@ fun SettingsSwitch(
             Icon(
                 icon,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha)
+                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = contentAlpha)
             )
         }
         Spacer(modifier = Modifier.width(16.dp))
@@ -654,7 +654,7 @@ fun SettingsClickable(
     summary: String? = null,
     summaryContentDescription: String? = null,
     icon: ImageVector,
-    iconTint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    iconTint: Color = MaterialTheme.colorScheme.onSurface,
     iconSize: Dp = 24.dp,
     verticalPadding: Dp = 12.dp,
     trailingContent: (@Composable () -> Unit)? = null,
@@ -723,7 +723,7 @@ fun SettingsListPreference(
             modifier = Modifier.size(32.dp),
             contentAlignment = Alignment.Center
         ) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
         }
         Spacer(modifier = Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
@@ -1011,7 +1011,7 @@ private fun UiScalePreviewStationRow(
             Icon(
                 imageVector = Icons.Default.Radio,
                 contentDescription = null,
-                tint = if (isPlaying) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = if (isPlaying) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(26.dp)
             )
         }

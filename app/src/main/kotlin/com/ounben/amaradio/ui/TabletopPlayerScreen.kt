@@ -779,7 +779,7 @@ private fun TabletopControlDeck(
                     imageVector = Icons.Default.CloseFullscreen,
                     contentDescription = null,
                     modifier = Modifier.size(24.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = MaterialTheme.colorScheme.onSurface,
                 )
             }
         }

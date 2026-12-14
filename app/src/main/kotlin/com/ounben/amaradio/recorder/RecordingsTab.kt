@@ -428,7 +428,7 @@ fun RecordingFilterHeader(
                         colors = FilterChipDefaults.filterChipColors(
                             containerColor = MaterialTheme.colorScheme.surface,
                             labelColor = MaterialTheme.colorScheme.onSurface,
-                            iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            iconColor = MaterialTheme.colorScheme.onSurface,
                             selectedContainerColor = MaterialTheme.colorScheme.surface,
                             selectedLabelColor = AmaradioAmber,
                             selectedLeadingIconColor = AmaradioAmber,
@@ -525,7 +525,7 @@ fun RecordingFilterHeader(
                     colors = FilterChipDefaults.filterChipColors(
                         containerColor = MaterialTheme.colorScheme.surface,
                         labelColor = MaterialTheme.colorScheme.onSurface,
-                        iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        iconColor = MaterialTheme.colorScheme.onSurface,
                         selectedContainerColor = MaterialTheme.colorScheme.surface,
                         selectedLabelColor = AmaradioAmber,
                         selectedLeadingIconColor = AmaradioAmber
@@ -561,7 +561,7 @@ fun RecordingFilterHeader(
                     colors = FilterChipDefaults.filterChipColors(
                         containerColor = MaterialTheme.colorScheme.surface,
                         labelColor = MaterialTheme.colorScheme.onSurface,
-                        iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        iconColor = MaterialTheme.colorScheme.onSurface,
                         selectedContainerColor = MaterialTheme.colorScheme.surface,
                         selectedLabelColor = AmaradioAmber,
                         selectedLeadingIconColor = AmaradioAmber
@@ -845,7 +845,7 @@ fun RecordingListItem(
                 if (onPlayExternal != null) {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.action_play_in_external)) },
-                        leadingIcon = { Icon(Icons.AutoMirrored.Filled.Launch, contentDescription = null) },
+                        leadingIcon = { Icon(Icons.AutoMirrored.Filled.Launch, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
                         onClick = {
                             contextMenuOffset = null
                             onPlayExternal()
@@ -855,7 +855,7 @@ fun RecordingListItem(
                 if (onOpenFolder != null) {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.action_open_file_location)) },
-                        leadingIcon = { Icon(Icons.Default.FolderOpen, contentDescription = null) },
+                        leadingIcon = { Icon(Icons.Default.FolderOpen, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
                         onClick = {
                             contextMenuOffset = null
                             onOpenFolder()
@@ -865,7 +865,7 @@ fun RecordingListItem(
                 if (onShare != null) {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.action_station_share)) },
-                        leadingIcon = { Icon(Icons.Default.Share, contentDescription = null) },
+                        leadingIcon = { Icon(Icons.Default.Share, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
                         onClick = {
                             contextMenuOffset = null
                             onShare()
@@ -945,7 +945,7 @@ fun RecordingOptionsDialog(
 
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.action_play_in_external), color = MaterialTheme.colorScheme.onSurface) },
-                    leadingContent = { Icon(Icons.AutoMirrored.Filled.Launch, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                    leadingContent = { Icon(Icons.AutoMirrored.Filled.Launch, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
                     modifier = Modifier.clickable {
                         onPlayExternal()
                         onDismiss()
@@ -955,7 +955,7 @@ fun RecordingOptionsDialog(
 
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.action_open_file_location), color = MaterialTheme.colorScheme.onSurface) },
-                    leadingContent = { Icon(Icons.Default.FolderOpen, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                    leadingContent = { Icon(Icons.Default.FolderOpen, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
                     modifier = Modifier.clickable {
                         onOpenFolder()
                         onDismiss()
@@ -965,7 +965,7 @@ fun RecordingOptionsDialog(
 
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.action_station_share), color = MaterialTheme.colorScheme.onSurface) },
-                    leadingContent = { Icon(Icons.Default.Share, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                    leadingContent = { Icon(Icons.Default.Share, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
                     modifier = Modifier.clickable {
                         onShare()
                         onDismiss()

@@ -252,7 +252,7 @@ fun PlayerSelectorDialogCompose(
                         Icon(
                             Icons.Default.PlayArrow, 
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = MaterialTheme.colorScheme.onSurface
                         ) 
                     },
                     modifier = Modifier.clickable {
@@ -501,7 +501,7 @@ fun StationOptionsDialog(
                             color = MaterialTheme.colorScheme.onSurface
                         ) 
                     },
-                    leadingContent = { Icon(Icons.Default.PlayArrow, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                    leadingContent = { Icon(Icons.Default.PlayArrow, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
                     modifier = Modifier.clickable {
                         Utils.playAndWarnIfMetered(context, station, PlayerType.EXTERNAL) {
                             PlayStationTask.playExternal(station, context).execute()
@@ -547,7 +547,7 @@ fun StationOptionsDialog(
                         Icon(
                             imageVector = Icons.Outlined.Alarm,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     },
                     modifier = Modifier.clickable {
@@ -566,7 +566,7 @@ fun StationOptionsDialog(
                         Icon(
                             imageVector = if (isFavorite) Icons.Default.Star else Icons.Default.StarBorder, 
                             contentDescription = null,
-                            tint = if (isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = if (isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                         ) 
                     },
                     modifier = Modifier.clickable {
@@ -586,7 +586,7 @@ fun StationOptionsDialog(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.PlaylistAdd,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     },
                     modifier = Modifier.clickable {
@@ -606,7 +606,7 @@ fun StationOptionsDialog(
                             Icon(
                                 imageVector = Icons.Default.PlaylistRemove,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                tint = MaterialTheme.colorScheme.onSurface
                             )
                         },
                         modifier = Modifier.clickable {
@@ -636,7 +636,7 @@ fun StationOptionsDialog(
                         Icon(
                             imageVector = Icons.Default.Tune,
                             contentDescription = null,
-                            tint = if (kotlin.math.abs(stationManualGainDb) >= 0.01f) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = if (kotlin.math.abs(stationManualGainDb) >= 0.01f) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                         )
                     },
                     modifier = Modifier.clickable {
@@ -664,7 +664,7 @@ fun StationOptionsDialog(
                         Icon(
                             imageVector = Icons.Default.Equalizer,
                             contentDescription = null,
-                            tint = if (stationEqProfile != null) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = if (stationEqProfile != null) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                         )
                     },
                     modifier = Modifier.clickable {
@@ -693,7 +693,7 @@ fun StationOptionsDialog(
                             Icon(
                                 imageVector = Icons.Default.Compress,
                                 contentDescription = null,
-                                tint = if (stationDrcMode != null) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant
+                                tint = if (stationDrcMode != null) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                             )
                         },
                         modifier = Modifier.clickable {
@@ -709,7 +709,7 @@ fun StationOptionsDialog(
                             color = MaterialTheme.colorScheme.onSurface
                         ) 
                     },
-                    leadingContent = { Icon(Icons.Default.Language, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                    leadingContent = { Icon(Icons.Default.Language, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
                     modifier = Modifier.clickable {
                         StationActions.openStationHomeUrl(context, station)
                         onDismiss()
@@ -723,7 +723,7 @@ fun StationOptionsDialog(
                             color = MaterialTheme.colorScheme.onSurface
                         ) 
                     },
-                    leadingContent = { Icon(Icons.Default.Share, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                    leadingContent = { Icon(Icons.Default.Share, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
                     modifier = Modifier.clickable {
                         StationActions.share(context, station)
                         onDismiss()
@@ -1093,7 +1093,7 @@ fun TrackOptionsDialog(
                                     Icon(
                                         Icons.Default.ContentCopy,
                                         contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                        tint = MaterialTheme.colorScheme.onSurface
                                     )
                                 },
                                 modifier = Modifier
@@ -1127,7 +1127,7 @@ fun TrackOptionsDialog(
                                     Icon(
                                         Icons.Default.Share,
                                         contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                        tint = MaterialTheme.colorScheme.onSurface
                                     )
                                 },
                                 modifier = Modifier.clickable(role = Role.Button) {
@@ -1160,7 +1160,7 @@ fun TrackOptionsDialog(
                                     Icon(
                                         Icons.Default.Search,
                                         contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                        tint = MaterialTheme.colorScheme.onSurface
                                     )
                                 },
                                 modifier = Modifier.clickable(role = Role.Button) {
@@ -1201,7 +1201,7 @@ fun TrackOptionsDialog(
                                             Icon(
                                                 imageVector = icon,
                                                 contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                                tint = MaterialTheme.colorScheme.onSurface
                                             )
                                         },
                                         modifier = Modifier
@@ -1424,7 +1424,7 @@ fun TagStationsDialog(
                         Icon(
                             imageVector = Icons.Default.Close,
                             contentDescription = stringResource(R.string.action_cancel),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
