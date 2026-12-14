@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">மறுதொடக்கத்திற்குப் பிறகு முந்தையது/அடுத்தது</string>
     <string name="settings_skip_queue_history">இயக்க வரலாறு (கிளாசிக்)</string>
     <string name="settings_skip_queue_source">நிலையம் இயக்கப்பட்ட பட்டியல்</string>
+    <string name="action_audio_output">ஆடியோ வெளியீடு</string>
+    <string name="action_exit_fullscreen">முழுத்திரையிலிருந்து வெளியேறு</string>
+    <string name="action_fullscreen_cover">முழுத்திரை கவர்</string>
+    <string name="action_open_in_new_window">புதிய சாளரத்தில் திற</string>
+    <string name="audio_output_open_system_settings">Bluetooth &amp; ஆடியோ அமைப்புகள்</string>
 </resources>

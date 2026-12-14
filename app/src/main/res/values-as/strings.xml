@@ -571,4 +571,9 @@
     <string name="settings_skip_queue_after_restart">পুনৰাৰম্ভ কৰাৰ পিছত পূৰ্বৰ/পৰৱৰ্তী</string>
     <string name="settings_skip_queue_history">প্লেবেক ইতিহাস (ক্লাছিক)</string>
     <string name="settings_skip_queue_source">যি তালিকাৰ পৰা ষ্টেচন চলোৱা হৈছিল</string>
+    <string name="action_audio_output">অডিঅ\' আউটপুট</string>
+    <string name="action_exit_fullscreen">সম্পূৰ্ণ পৰ্দাৰ পৰা ওলাই যাওক</string>
+    <string name="action_fullscreen_cover">পূৰ্ণ পৰ্দাৰ কভাৰ</string>
+    <string name="action_open_in_new_window">নতুন উইণ্ড\'ত খোলক</string>
+    <string name="audio_output_open_system_settings">ব্লুটুথ আৰু অডিঅ\' ছেটিংছ</string>
 </resources>

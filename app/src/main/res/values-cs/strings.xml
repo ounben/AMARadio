@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Předchozí/další po restartu</string>
     <string name="settings_skip_queue_history">Historie přehrávání (klasická)</string>
     <string name="settings_skip_queue_source">Seznam, ze kterého byla stanice přehrána</string>
+    <string name="action_audio_output">Zvukový výstup</string>
+    <string name="action_exit_fullscreen">Ukončit celou obrazovku</string>
+    <string name="action_fullscreen_cover">Obal na celou obrazovku</string>
+    <string name="action_open_in_new_window">Otevřít v novém okně</string>
+    <string name="audio_output_open_system_settings">Nastavení Bluetooth a zvuku</string>
 </resources>

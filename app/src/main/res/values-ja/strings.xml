@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">再起動後の前へ/次へ</string>
     <string name="settings_skip_queue_history">再生履歴（クラシック）</string>
     <string name="settings_skip_queue_source">放送局が再生されたリスト</string>
+    <string name="action_audio_output">音声出力</string>
+    <string name="action_exit_fullscreen">全画面表示を終了</string>
+    <string name="action_fullscreen_cover">全画面カバー</string>
+    <string name="action_open_in_new_window">新しいウィンドウで開く</string>
+    <string name="audio_output_open_system_settings">Bluetooth とオーディオの設定</string>
 </resources>

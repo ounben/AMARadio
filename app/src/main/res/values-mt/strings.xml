@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Preċedenti/li jmiss wara l-bidu mill-ġdid</string>
     <string name="settings_skip_queue_history">Storja tal-daqq (klassika)</string>
     <string name="settings_skip_queue_source">Lista minn fejn indaqq l-istazzjon</string>
+    <string name="action_audio_output">Output tal-awdjo</string>
+    <string name="action_exit_fullscreen">Oħroġ mill-iskrin sħiħ</string>
+    <string name="action_fullscreen_cover">Qoxra fuq skrin sħiħ</string>
+    <string name="action_open_in_new_window">Iftaħ f\'tieqa ġdida</string>
+    <string name="audio_output_open_system_settings">Settings tal-Bluetooth u tal-awdjo</string>
 </resources>

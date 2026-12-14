@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Trước/tiếp theo sau khi khởi động lại</string>
     <string name="settings_skip_queue_history">Lịch sử phát lại (cổ điển)</string>
     <string name="settings_skip_queue_source">Danh sách đài được phát từ đó</string>
+    <string name="action_audio_output">Đầu ra âm thanh</string>
+    <string name="action_exit_fullscreen">Thoát toàn màn hình</string>
+    <string name="action_fullscreen_cover">Bìa toàn màn hình</string>
+    <string name="action_open_in_new_window">Mở trong cửa sổ mới</string>
+    <string name="audio_output_open_system_settings">Cài đặt Bluetooth và âm thanh</string>
 </resources>

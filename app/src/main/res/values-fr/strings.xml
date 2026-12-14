@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Précédent/suivant après redémarrage</string>
     <string name="settings_skip_queue_history">Historique de lecture (classique)</string>
     <string name="settings_skip_queue_source">Liste à partir de laquelle la station a été lue</string>
+    <string name="action_audio_output">Sortie audio</string>
+    <string name="action_exit_fullscreen">Quitter le plein écran</string>
+    <string name="action_fullscreen_cover">Pochette plein écran</string>
+    <string name="action_open_in_new_window">Ouvrir dans une nouvelle fenêtre</string>
+    <string name="audio_output_open_system_settings">Paramètres Bluetooth et audio</string>
 </resources>

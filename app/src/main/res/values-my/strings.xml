@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">ပြန်လည်စတင်ပြီးနောက် ယခင်/နောက်တစ်ခု</string>
     <string name="settings_skip_queue_history">ပြန်ဖွင့်ခြင်း မှတ်တမ်း (ဂန္ထဝင်)</string>
     <string name="settings_skip_queue_source">ဌာနကို ဖွင့်ခဲ့သည့် စာရင်း</string>
+    <string name="action_audio_output">အသံထွက်</string>
+    <string name="action_exit_fullscreen">မျက်နှာပြင်အပြည့်မှ ထွက်ရန်</string>
+    <string name="action_fullscreen_cover">မျက်နှာပြင်အပြည့် ကာဗာ</string>
+    <string name="action_open_in_new_window">ဝင်းဒိုးအသစ်တွင် ဖွင့်ရန်</string>
+    <string name="audio_output_open_system_settings">Bluetooth နှင့် အသံဆက်တင်များ</string>
 </resources>

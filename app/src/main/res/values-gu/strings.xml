@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">પુનઃપ્રારંભ કર્યા પછી પાછલું/આગલું</string>
     <string name="settings_skip_queue_history">પ્લેબેક ઇતિહાસ (ક્લાસિક)</string>
     <string name="settings_skip_queue_source">જે સૂચિમાંથી સ્ટેશન ચલાવવામાં આવ્યું હતું</string>
+    <string name="action_audio_output">ઑડિયો આઉટપુટ</string>
+    <string name="action_exit_fullscreen">પૂર્ણસ્ક્રીનમાંથી બહાર નીકળો</string>
+    <string name="action_fullscreen_cover">પૂર્ણસ્ક્રીન કવર</string>
+    <string name="action_open_in_new_window">નવી વિન્ડોમાં ખોલો</string>
+    <string name="audio_output_open_system_settings">Bluetooth અને ઑડિયો સેટિંગ્સ</string>
 </resources>

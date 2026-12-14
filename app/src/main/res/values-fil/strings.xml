@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Nakaraan/susunod pagkatapos i-restart</string>
     <string name="settings_skip_queue_history">History ng pag-playback (classic)</string>
     <string name="settings_skip_queue_source">Listahan kung saan pinatugtog ang istasyon</string>
+    <string name="action_audio_output">Output ng audio</string>
+    <string name="action_exit_fullscreen">Lumabas sa fullscreen</string>
+    <string name="action_fullscreen_cover">Fullscreen cover</string>
+    <string name="action_open_in_new_window">Buksan sa bagong window</string>
+    <string name="audio_output_open_system_settings">Mga setting ng Bluetooth at audio</string>
 </resources>

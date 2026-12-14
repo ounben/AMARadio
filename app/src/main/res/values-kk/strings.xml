@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Қайта іске қосудан кейінгі алдыңғы/келесі</string>
     <string name="settings_skip_queue_history">Ойнату тарихы (классикалық)</string>
     <string name="settings_skip_queue_source">Станция қосылған тізім</string>
+    <string name="action_audio_output">Аудио шығысы</string>
+    <string name="action_exit_fullscreen">Толық экраннан шығу</string>
+    <string name="action_fullscreen_cover">Толық экран мұқабасы</string>
+    <string name="action_open_in_new_window">Жаңа терезеде ашу</string>
+    <string name="audio_output_open_system_settings">Bluetooth және аудио параметрлері</string>
 </resources>

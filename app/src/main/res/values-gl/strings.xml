@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Anterior/seguinte tras reiniciar</string>
     <string name="settings_skip_queue_history">Historial de reprodución (clásico)</string>
     <string name="settings_skip_queue_source">Lista desde a que se reproduciu a emisora</string>
+    <string name="action_audio_output">Saída de audio</string>
+    <string name="action_exit_fullscreen">Saír da pantalla completa</string>
+    <string name="action_fullscreen_cover">Portada a pantalla completa</string>
+    <string name="action_open_in_new_window">Abrir nunha xanela nova</string>
+    <string name="audio_output_open_system_settings">Axustes de Bluetooth e audio</string>
 </resources>

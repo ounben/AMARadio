@@ -570,4 +570,9 @@
     <string name="settings_skip_queue_after_restart">ቀዳሚ/ቀጣይ እንደገና ከተጀመረ በኋላ</string>
     <string name="settings_skip_queue_history">የመልሶ ማጫወት ታሪክ (ክላሲክ)</string>
     <string name="settings_skip_queue_source">ጣቢያው የተጫወተበት ዝርዝር</string>
+    <string name="action_audio_output">የድምጽ ውፅዓት</string>
+    <string name="action_exit_fullscreen">ከሙሉ ማያ ገጽ ውጣ</string>
+    <string name="action_fullscreen_cover">የሙሉ ማያ ገጽ ሽፋን</string>
+    <string name="action_open_in_new_window">በአዲስ መስኮት ክፈት</string>
+    <string name="audio_output_open_system_settings">የብሉቱዝ እና የድምጽ ቅንብሮች</string>
 </resources>

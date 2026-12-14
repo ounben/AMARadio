@@ -573,4 +573,9 @@
     <string name="settings_skip_queue_after_restart">Vorige/volgende na herbegin</string>
     <string name="settings_skip_queue_history">Terugspeelgeskiedenis (klassiek)</string>
     <string name="settings_skip_queue_source">Lys waaruit die stasie gespeel is</string>
+    <string name="action_audio_output">Oudio-uitvoer</string>
+    <string name="action_exit_fullscreen">Verlaat volskerm</string>
+    <string name="action_fullscreen_cover">Volskerm-omslag</string>
+    <string name="action_open_in_new_window">Maak oop in nuwe venster</string>
+    <string name="audio_output_open_system_settings">Bluetooth- en oudio-instellings</string>
 </resources>

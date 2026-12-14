@@ -571,4 +571,9 @@
     <string name="settings_skip_queue_after_restart">Okwangaphambili/okulandelayo emva kokuqalisa kwakhona</string>
     <string name="settings_skip_queue_history">Imbali yokudlala (yakudala)</string>
     <string name="settings_skip_queue_source">Uluhlu ekwadlalwe kulo isitishi</string>
+    <string name="action_audio_output">Imveliso yomsindo</string>
+    <string name="action_exit_fullscreen">Phuma kwiscreen esipheleleyo</string>
+    <string name="action_fullscreen_cover">Isigqubuthelo sescreen esipheleleyo</string>
+    <string name="action_open_in_new_window">Vula kwifestile entsha</string>
+    <string name="audio_output_open_system_settings">Iisetingi ze-Bluetooth ne-audio</string>
 </resources>

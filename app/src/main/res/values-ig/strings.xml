@@ -571,4 +571,9 @@
     <string name="settings_skip_queue_after_restart">Nke gara aga/na-esote mgbe amalitegharịrị</string>
     <string name="settings_skip_queue_history">Akụkọ ọkpụkpọ (ochie)</string>
     <string name="settings_skip_queue_source">Ndepụta ebe a kpọrọ ọdụ site na ya</string>
+    <string name="action_audio_output">Mmepụta ọdịyo</string>
+    <string name="action_exit_fullscreen">Pụọ na ihuenyo zuru oke</string>
+    <string name="action_fullscreen_cover">Mkpuchi ihuenyo zuru oke</string>
+    <string name="action_open_in_new_window">Mepee na mpio ọhụrụ</string>
+    <string name="audio_output_open_system_settings">Ntọala Bluetooth na ọdịyo</string>
 </resources>

@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Ankstesnis / kitas po paleidimo iš naujo</string>
     <string name="settings_skip_queue_history">Atkūrimo istorija (klasikinė)</string>
     <string name="settings_skip_queue_source">Sąrašas, iš kurio buvo grojama stotis</string>
+    <string name="action_audio_output">Garso išvestis</string>
+    <string name="action_exit_fullscreen">Išeiti iš viso ekrano</string>
+    <string name="action_fullscreen_cover">Viso ekrano viršelis</string>
+    <string name="action_open_in_new_window">Atidaryti naujame lange</string>
+    <string name="audio_output_open_system_settings">Bluetooth ir garso nustatymai</string>
 </resources>

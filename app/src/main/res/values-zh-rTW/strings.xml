@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">重啟後上一首/下一首</string>
     <string name="settings_skip_queue_history">播放紀錄（經典）</string>
     <string name="settings_skip_queue_source">播放該電台所在的清單</string>
+    <string name="action_audio_output">音訊輸出</string>
+    <string name="action_exit_fullscreen">退出全螢幕</string>
+    <string name="action_fullscreen_cover">全螢幕封面</string>
+    <string name="action_open_in_new_window">在新視窗中開啟</string>
+    <string name="audio_output_open_system_settings">藍牙和音訊設定</string>
 </resources>

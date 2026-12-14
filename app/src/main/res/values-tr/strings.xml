@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Yeniden başlatmanın ardından önceki/sonraki</string>
     <string name="settings_skip_queue_history">Oynatma geçmişi (klasik)</string>
     <string name="settings_skip_queue_source">İstasyonun çalındığı liste</string>
+    <string name="action_audio_output">Ses çıkışı</string>
+    <string name="action_exit_fullscreen">Tam ekrandan çık</string>
+    <string name="action_fullscreen_cover">Tam ekran kapak</string>
+    <string name="action_open_in_new_window">Yeni pencerede aç</string>
+    <string name="audio_output_open_system_settings">Bluetooth ve ses ayarları</string>
 </resources>

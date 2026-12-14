@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Előző/következő újraindítás után</string>
     <string name="settings_skip_queue_history">Lejátszási előzmények (klasszikus)</string>
     <string name="settings_skip_queue_source">Lista, amelyből az állomást lejátszották</string>
+    <string name="action_audio_output">Hangkimenet</string>
+    <string name="action_exit_fullscreen">Kilépés a teljes képernyőből</string>
+    <string name="action_fullscreen_cover">Teljes képernyős borító</string>
+    <string name="action_open_in_new_window">Megnyitás új ablakban</string>
+    <string name="audio_output_open_system_settings">Bluetooth- és hangbeállítások</string>
 </resources>

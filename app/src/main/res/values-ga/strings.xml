@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Roimhe/ar aghaidh tar éis atosaithe</string>
     <string name="settings_skip_queue_history">Stair athsheinm (clasaiceach)</string>
     <string name="settings_skip_queue_source">Liosta ar seinneadh an stáisiún as</string>
+    <string name="action_audio_output">Aschur fuaime</string>
+    <string name="action_exit_fullscreen">Scoir ón lánscáileán</string>
+    <string name="action_fullscreen_cover">Clúdach lánscáileáin</string>
+    <string name="action_open_in_new_window">Oscail i bhfuinneog nua</string>
+    <string name="audio_output_open_system_settings">Socruithe Bluetooth agus fuaime</string>
 </resources>

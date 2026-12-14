@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Eelmine/järgmine pärast taaskäivitamist</string>
     <string name="settings_skip_queue_history">Taasesituse ajalugu (klassikaline)</string>
     <string name="settings_skip_queue_source">Loend, kust jaama esitati</string>
+    <string name="action_audio_output">Heliväljund</string>
+    <string name="action_exit_fullscreen">Välju täisekraanilt</string>
+    <string name="action_fullscreen_cover">Täisekraani kaanepilt</string>
+    <string name="action_open_in_new_window">Ava uues aknas</string>
+    <string name="audio_output_open_system_settings">Bluetoothi ja heli seaded</string>
 </resources>

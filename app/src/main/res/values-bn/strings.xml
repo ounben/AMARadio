@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">রিস্টার্টের পরে পূর্ববর্তী/পরবর্তী</string>
     <string name="settings_skip_queue_history">প্লেব্যাক ইতিহাস (ক্লাসিক)</string>
     <string name="settings_skip_queue_source">যে তালিকা থেকে স্টেশন চালানো হয়েছিল</string>
+    <string name="action_audio_output">অডিও আউটপুট</string>
+    <string name="action_exit_fullscreen">ফুলস্ক্রিন থেকে প্রস্থান করুন</string>
+    <string name="action_fullscreen_cover">ফুলস্ক্রিন কভার</string>
+    <string name="action_open_in_new_window">নতুন উইন্ডোতে খুলুন</string>
+    <string name="audio_output_open_system_settings">ব্লুটুথ এবং অডিও সেটিংস</string>
 </resources>

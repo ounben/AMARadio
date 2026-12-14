@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">წინა/შემდეგი გადატვირთვის შემდეგ</string>
     <string name="settings_skip_queue_history">დაკვრის ისტორია (კლასიკური)</string>
     <string name="settings_skip_queue_source">სია, საიდანაც ჩაირთო სადგური</string>
+    <string name="action_audio_output">აუდიო გამომავალი</string>
+    <string name="action_exit_fullscreen">სრული ეკრანიდან გამოსვლა</string>
+    <string name="action_fullscreen_cover">სრული ეკრანის ყდა</string>
+    <string name="action_open_in_new_window">გახსნა ახალ ფანჯარაში</string>
+    <string name="audio_output_open_system_settings">Bluetooth-ისა და აუდიოს პარამეტრები</string>
 </resources>

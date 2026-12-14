@@ -570,4 +570,9 @@
     <string name="settings_skip_queue_after_restart">Okudlule/okulandelayo ngemva kokuqala kabusha</string>
     <string name="settings_skip_queue_history">Umlando wokudlala (okwakudala)</string>
     <string name="settings_skip_queue_source">Uhlu ekwadlalwe kulo isiteshi</string>
+    <string name="action_audio_output">Okukhipha umsindo</string>
+    <string name="action_exit_fullscreen">Phuma esikrinini esigcwele</string>
+    <string name="action_fullscreen_cover">Ikhava yesikrini esigcwele</string>
+    <string name="action_open_in_new_window">Vula efasiteleni elisha</string>
+    <string name="audio_output_open_system_settings">Izilungiselelo ze-Bluetooth nomsindo</string>
 </resources>

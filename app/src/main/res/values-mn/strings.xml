@@ -571,4 +571,9 @@
     <string name="settings_skip_queue_after_restart">Дахин эхлүүлсний дараа өмнөх/дараагийн</string>
     <string name="settings_skip_queue_history">Тоглуулах түүх (сонгодог)</string>
     <string name="settings_skip_queue_source">Станц тоглуулсан жагсаалт</string>
+    <string name="action_audio_output">Аудио гаралт</string>
+    <string name="action_exit_fullscreen">Бүтэн дэлгэцээс гарах</string>
+    <string name="action_fullscreen_cover">Бүтэн дэлгэцийн хавтас</string>
+    <string name="action_open_in_new_window">Шинэ цонхонд нээх</string>
+    <string name="audio_output_open_system_settings">Bluetooth болон аудио тохиргоо</string>
 </resources>

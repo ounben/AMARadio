@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Qayta ishga tushirilgandan keyin oldingi/keyingi</string>
     <string name="settings_skip_queue_history">Ijro tarixi (klassik)</string>
     <string name="settings_skip_queue_source">Stansiya ijro etilgan ro‘yxat</string>
+    <string name="action_audio_output">Ovoz chiqishi</string>
+    <string name="action_exit_fullscreen">To‘liq ekrandan chiqish</string>
+    <string name="action_fullscreen_cover">To‘liq ekran muqovasi</string>
+    <string name="action_open_in_new_window">Yangi oynada ochish</string>
+    <string name="audio_output_open_system_settings">Bluetooth va audio sozlamalari</string>
 </resources>

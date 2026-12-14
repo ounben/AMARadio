@@ -571,4 +571,9 @@
     <string name="settings_skip_queue_after_restart">له بیا پیل وروسته مخکینی/راتلونکی</string>
     <string name="settings_skip_queue_history">د غږولو تاریخچه (کلاسیک)</string>
     <string name="settings_skip_queue_source">هغه لېست چې سټېشن ترې غږول شوی و</string>
+    <string name="action_audio_output">د آډیو وتنه</string>
+    <string name="action_exit_fullscreen">له بشپړ سکرین څخه وتل</string>
+    <string name="action_fullscreen_cover">د بشپړ سکرین پوښ</string>
+    <string name="action_open_in_new_window">په نوې کړکۍ کې پرانیزئ</string>
+    <string name="audio_output_open_system_settings">د Bluetooth او آډیو ترتیبات</string>
 </resources>

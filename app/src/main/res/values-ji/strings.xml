@@ -571,4 +571,9 @@
     <string name="settings_skip_queue_after_restart">פֿריִערדיק/ווײַטער נאָך ריסטאַרט</string>
     <string name="settings_skip_queue_history">שפּיל-היסטאָריע (קלאַסיש)</string>
     <string name="settings_skip_queue_source">ליסטע פֿון וועלכער די סטאַנציע איז געשפּילט געוואָרן</string>
+    <string name="action_audio_output">אַודיאָ-אַרויסגאַנג</string>
+    <string name="action_exit_fullscreen">פֿאַרלאָזן פֿולשטענדיקן עקראַן</string>
+    <string name="action_fullscreen_cover">פֿולשטענדיקער עקראַן-דעקל</string>
+    <string name="action_open_in_new_window">עפֿענען אין אַ נײַעם פֿענצטער</string>
+    <string name="audio_output_open_system_settings">Bluetooth- און אַודיאָ-אײַנשטעלונגען</string>
 </resources>

@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Iepriekšējais/nākamais pēc restartēšanas</string>
     <string name="settings_skip_queue_history">Atskaņošanas vēsture (klasiskā)</string>
     <string name="settings_skip_queue_source">Saraksts, no kura stacija tika atskaņota</string>
+    <string name="action_audio_output">Audio izvade</string>
+    <string name="action_exit_fullscreen">Iziet no pilnekrāna režīma</string>
+    <string name="action_fullscreen_cover">Pilnekrāna vāks</string>
+    <string name="action_open_in_new_window">Atvērt jaunā logā</string>
+    <string name="audio_output_open_system_settings">Bluetooth un audio iestatījumi</string>
 </resources>

@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Aurrekoa/hurrengoa berrabiarazi ondoren</string>
     <string name="settings_skip_queue_history">Erreprodukzio-historia (klasikoa)</string>
     <string name="settings_skip_queue_source">Irratia erreproduzitu zeneko zerrenda</string>
+    <string name="action_audio_output">Audio-irteera</string>
+    <string name="action_exit_fullscreen">Irten pantaila osotik</string>
+    <string name="action_fullscreen_cover">Pantaila osoko azala</string>
+    <string name="action_open_in_new_window">Ireki leiho berri batean</string>
+    <string name="audio_output_open_system_settings">Bluetooth eta audio ezarpenak</string>
 </resources>

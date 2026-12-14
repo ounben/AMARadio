@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">ก่อนหน้า/ถัดไปหลังจากรีสตาร์ท</string>
     <string name="settings_skip_queue_history">ประวัติการเล่น (คลาสสิก)</string>
     <string name="settings_skip_queue_source">รายการที่เล่นสถานีจาก</string>
+    <string name="action_audio_output">เอาต์พุตเสียง</string>
+    <string name="action_exit_fullscreen">ออกจากโหมดเต็มหน้าจอ</string>
+    <string name="action_fullscreen_cover">ปกเต็มหน้าจอ</string>
+    <string name="action_open_in_new_window">เปิดในหน้าต่างใหม่</string>
+    <string name="audio_output_open_system_settings">การตั้งค่า Bluetooth และเสียง</string>
 </resources>

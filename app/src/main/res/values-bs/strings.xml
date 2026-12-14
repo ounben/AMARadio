@@ -570,4 +570,9 @@
     <string name="settings_skip_queue_after_restart">Prethodno/sljedeće nakon ponovnog pokretanja</string>
     <string name="settings_skip_queue_history">Historija reprodukcije (klasična)</string>
     <string name="settings_skip_queue_source">Lista sa koje je stanica puštana</string>
+    <string name="action_audio_output">Audio izlaz</string>
+    <string name="action_exit_fullscreen">Izađi iz cijelog ekrana</string>
+    <string name="action_fullscreen_cover">Omot preko cijelog ekrana</string>
+    <string name="action_open_in_new_window">Otvori u novom prozoru</string>
+    <string name="audio_output_open_system_settings">Bluetooth i audio postavke</string>
 </resources>

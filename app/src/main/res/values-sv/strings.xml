@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Föregående/nästa efter omstart</string>
     <string name="settings_skip_queue_history">Uppspelningshistorik (klassisk)</string>
     <string name="settings_skip_queue_source">Lista som stationen spelades från</string>
+    <string name="action_audio_output">Ljudutgång</string>
+    <string name="action_exit_fullscreen">Avsluta helskärm</string>
+    <string name="action_fullscreen_cover">Helskärmsomslag</string>
+    <string name="action_open_in_new_window">Öppna i nytt fönster</string>
+    <string name="audio_output_open_system_settings">Bluetooth- och ljudinställningar</string>
 </resources>

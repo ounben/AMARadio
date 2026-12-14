@@ -571,4 +571,9 @@
     <string name="settings_skip_queue_after_restart">السابق/التالي بعد إعادة التشغيل</string>
     <string name="settings_skip_queue_history">سجل التشغيل (كلاسيكي)</string>
     <string name="settings_skip_queue_source">القائمة التي تم تشغيل المحطة منها</string>
+    <string name="action_audio_output">إخراج الصوت</string>
+    <string name="action_exit_fullscreen">الخروج من وضع ملء الشاشة</string>
+    <string name="action_fullscreen_cover">غلاف ملء الشاشة</string>
+    <string name="action_open_in_new_window">فتح في نافذة جديدة</string>
+    <string name="audio_output_open_system_settings">إعدادات Bluetooth والصوت</string>
 </resources>

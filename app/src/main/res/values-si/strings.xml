@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">නැවත ආරම්භ කිරීමෙන් පසු පෙර/ඊළඟ</string>
     <string name="settings_skip_queue_history">පසුධාවන ඉතිහාසය (සම්භාව්‍ය)</string>
     <string name="settings_skip_queue_source">නාලිකාව වාදනය කළ ලැයිස්තුව</string>
+    <string name="action_audio_output">ශ්‍රව්‍ය ප්‍රතිදානය</string>
+    <string name="action_exit_fullscreen">පූර්ණ තිරයෙන් පිටවන්න</string>
+    <string name="action_fullscreen_cover">පූර්ණ තිර කවරය</string>
+    <string name="action_open_in_new_window">නව කවුළුවක විවෘත කරන්න</string>
+    <string name="audio_output_open_system_settings">Bluetooth සහ ශ්‍රව්‍ය සැකසුම්</string>
 </resources>

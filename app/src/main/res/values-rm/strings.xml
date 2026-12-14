@@ -568,4 +568,9 @@
     <string name="settings_skip_queue_after_restart">Precedent/proxim suenter reaviar</string>
     <string name="settings_skip_queue_history">Cronologia da reproducziun (classic)</string>
     <string name="settings_skip_queue_source">Glista nua che l\'emettur è vegnì fatg ir</string>
+    <string name="action_audio_output">Sortida d\'audio</string>
+    <string name="action_exit_fullscreen">Bandar il maletg plein</string>
+    <string name="action_fullscreen_cover">Cover a maletg plein</string>
+    <string name="action_open_in_new_window">Avrir en ina nova fanestra</string>
+    <string name="audio_output_open_system_settings">Configuraziuns da Bluetooth e d\'audio</string>
 </resources>

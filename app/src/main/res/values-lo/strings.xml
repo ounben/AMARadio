@@ -571,4 +571,9 @@
     <string name="settings_skip_queue_after_restart">ກ່ອນໜ້າ/ຖັດໄປ ຫຼັງຈາກເລີ່ມໃໝ່</string>
     <string name="settings_skip_queue_history">ປະຫວັດການຫຼິ້ນ (ຄລາສສິກ)</string>
     <string name="settings_skip_queue_source">ລາຍຊື່ທີ່ສະຖານີຖືກຫຼິ້ນຈາກ</string>
+    <string name="action_audio_output">ສຽງອອກ</string>
+    <string name="action_exit_fullscreen">ອອກຈາກເຕັມຈໍ</string>
+    <string name="action_fullscreen_cover">ປົກເຕັມຈໍ</string>
+    <string name="action_open_in_new_window">ເປີດໃນໜ້າຕ່າງໃໝ່</string>
+    <string name="audio_output_open_system_settings">ການຕັ້ງຄ່າ Bluetooth ແລະ ສຽງ</string>
 </resources>

@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Նախորդը/հաջորդը վերագործարկելուց հետո</string>
     <string name="settings_skip_queue_history">Նվագարկման պատմություն (դասական)</string>
     <string name="settings_skip_queue_source">Ցանկ, որից նվագարկվել է կայանը</string>
+    <string name="action_audio_output">Աուդիո ելք</string>
+    <string name="action_exit_fullscreen">Դուրս գալ լիաէկրան ռեժիմից</string>
+    <string name="action_fullscreen_cover">Ամբողջ էկրանով շապիկ</string>
+    <string name="action_open_in_new_window">Բացել նոր պատուհանում</string>
+    <string name="audio_output_open_system_settings">Bluetooth և աուդիո կարգավորումներ</string>
 </resources>

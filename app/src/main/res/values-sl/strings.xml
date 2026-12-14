@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Prejšnji/naslednji po ponovnem zagonu</string>
     <string name="settings_skip_queue_history">Zgodovina predvajanja (klasična)</string>
     <string name="settings_skip_queue_source">Seznam, iz katerega je bila predvajana postaja</string>
+    <string name="action_audio_output">Zvočni izhod</string>
+    <string name="action_exit_fullscreen">Izhod iz celozaslonskega načina</string>
+    <string name="action_fullscreen_cover">Celozaslonski ovitek</string>
+    <string name="action_open_in_new_window">Odpri v novem oknu</string>
+    <string name="audio_output_open_system_settings">Nastavitve Bluetooth in zvoka</string>
 </resources>

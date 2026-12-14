@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">다시 시작한 후 이전/다음</string>
     <string name="settings_skip_queue_history">재생 기록 (클래식)</string>
     <string name="settings_skip_queue_source">방송국이 재생된 목록</string>
+    <string name="action_audio_output">오디오 출력</string>
+    <string name="action_exit_fullscreen">전체 화면 종료</string>
+    <string name="action_fullscreen_cover">전체 화면 커버</string>
+    <string name="action_open_in_new_window">새 창에서 열기</string>
+    <string name="audio_output_open_system_settings">Bluetooth 및 오디오 설정</string>
 </resources>

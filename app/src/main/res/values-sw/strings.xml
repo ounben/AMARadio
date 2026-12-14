@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Iliyotangulia/ijayo baada ya kuanzisha upya</string>
     <string name="settings_skip_queue_history">Historia ya uchezaji (ya kawaida)</string>
     <string name="settings_skip_queue_source">Orodha ambayo kituo kilichezwa kutoka kwake</string>
+    <string name="action_audio_output">Toleo la sauti</string>
+    <string name="action_exit_fullscreen">Ondoka kwenye skrini nzima</string>
+    <string name="action_fullscreen_cover">Jalada la skrini nzima</string>
+    <string name="action_open_in_new_window">Fungua katika dirisha jipya</string>
+    <string name="audio_output_open_system_settings">Mipangilio ya Bluetooth na sauti</string>
 </resources>

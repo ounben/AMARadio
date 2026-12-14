@@ -570,4 +570,9 @@
     <string name="settings_skip_queue_after_restart">Yenidən başladıqdan sonra əvvəlki/sonrakı</string>
     <string name="settings_skip_queue_history">Oxutma tarixçəsi (klassik)</string>
     <string name="settings_skip_queue_source">Stansiyanın oxudulduğu siyahı</string>
+    <string name="action_audio_output">Audio çıxışı</string>
+    <string name="action_exit_fullscreen">Tam ekrandan çıx</string>
+    <string name="action_fullscreen_cover">Tam ekran örtüyü</string>
+    <string name="action_open_in_new_window">Yeni pəncərədə aç</string>
+    <string name="audio_output_open_system_settings">Bluetooth və audio parametrləri</string>
 </resources>

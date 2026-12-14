@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">పునఃప్రారంభించిన తర్వాత మునుపటి/తదుపరి</string>
     <string name="settings_skip_queue_history">ప్లేబ్యాక్ చరిత్ర (క్లాసిక్)</string>
     <string name="settings_skip_queue_source">స్టేషన్ ప్లే చేయబడిన జాబితా</string>
+    <string name="action_audio_output">ఆడియో అవుట్‌పుట్</string>
+    <string name="action_exit_fullscreen">పూర్తి స్క్రీన్ నుండి నిష్క్రమించు</string>
+    <string name="action_fullscreen_cover">పూర్తి స్క్రీన్ కవర్</string>
+    <string name="action_open_in_new_window">కొత్త విండోలో తెరువు</string>
+    <string name="audio_output_open_system_settings">Bluetooth &amp; ఆడియో సెట్టింగ్‌లు</string>
 </resources>

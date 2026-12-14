@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Vorige/volgende na opnieuw opstarten</string>
     <string name="settings_skip_queue_history">Afspeelgeschiedenis (klassiek)</string>
     <string name="settings_skip_queue_source">Lijst van waaruit de zender is afgespeeld</string>
+    <string name="action_audio_output">Audio-uitvoer</string>
+    <string name="action_exit_fullscreen">Volledig scherm afsluiten</string>
+    <string name="action_fullscreen_cover">Volledig schermhoes</string>
+    <string name="action_open_in_new_window">Openen in nieuw venster</string>
+    <string name="audio_output_open_system_settings">Bluetooth- en audio-instellingen</string>
 </resources>

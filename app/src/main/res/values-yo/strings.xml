@@ -571,4 +571,9 @@
     <string name="settings_skip_queue_after_restart">Tẹ́lẹ̀/tẹ̀lé lẹ́yìn àtúnbẹ̀rẹ̀</string>
     <string name="settings_skip_queue_history">Ìtàn ṣíṣiṣẹ́ (àtijọ́)</string>
     <string name="settings_skip_queue_source">Àkójọ ibi tí a ti mu ibùdó ṣiṣẹ́</string>
+    <string name="action_audio_output">Ìjáde ohùn</string>
+    <string name="action_exit_fullscreen">Jáde kúrò ní ìbòjú kíkún</string>
+    <string name="action_fullscreen_cover">Ìbòrí ìbòjú kíkún</string>
+    <string name="action_open_in_new_window">Ṣí nínú fèrèsé tuntun</string>
+    <string name="audio_output_open_system_settings">Àwọn ètò Bluetooth àti ohùn</string>
 </resources>

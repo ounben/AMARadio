@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">ಮರುಪ್ರಾರಂಭಿಸಿದ ನಂತರ ಹಿಂದಿನ/ಮುಂದಿನ</string>
     <string name="settings_skip_queue_history">ಪ್ಲೇಬ್ಯಾಕ್ ಇತಿಹಾಸ (ಕ್ಲಾಸಿಕ್)</string>
     <string name="settings_skip_queue_source">ನಿಲ್ದಾಣವನ್ನು ಪ್ಲೇ ಮಾಡಲಾದ ಪಟ್ಟಿ</string>
+    <string name="action_audio_output">ಆಡಿಯೊ ಔಟ್‌ಪುಟ್</string>
+    <string name="action_exit_fullscreen">ಪೂರ್ಣಪರದೆಯಿಂದ ನಿರ್ಗಮಿಸಿ</string>
+    <string name="action_fullscreen_cover">ಪೂರ್ಣಪರದೆ ಕವರ್</string>
+    <string name="action_open_in_new_window">ಹೊಸ ವಿಂಡೋದಲ್ಲಿ ತೆರೆಯಿರಿ</string>
+    <string name="audio_output_open_system_settings">Bluetooth ಮತ್ತು ಆಡಿಯೊ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
 </resources>

@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">റീസ്റ്റാർട്ടിന് ശേഷം മുമ്പത്തേത്/അടുത്തത്</string>
     <string name="settings_skip_queue_history">പ്ലേബാക്ക് ചരിത്രം (ക്ലാസിക്)</string>
     <string name="settings_skip_queue_source">സ്റ്റേഷൻ പ്ലേ ചെയ്ത പട്ടിക</string>
+    <string name="action_audio_output">ഓഡിയോ ഔട്ട്പുട്ട്</string>
+    <string name="action_exit_fullscreen">പൂർണ്ണസ്‌ക്രീനിൽ നിന്ന് പുറത്തുകടക്കുക</string>
+    <string name="action_fullscreen_cover">പൂർണ്ണസ്‌ക്രീൻ കവർ</string>
+    <string name="action_open_in_new_window">പുതിയ വിൻഡോയിൽ തുറക്കുക</string>
+    <string name="audio_output_open_system_settings">Bluetooth, ഓഡിയോ ക്രമീകരണങ്ങൾ</string>
 </resources>

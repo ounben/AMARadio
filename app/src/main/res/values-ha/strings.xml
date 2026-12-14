@@ -571,4 +571,9 @@
     <string name="settings_skip_queue_after_restart">Na baya/na gaba bayan sake farawa</string>
     <string name="settings_skip_queue_history">Tarihin sake kunnawa (na gargajiya)</string>
     <string name="settings_skip_queue_source">Jerin da aka kunna tashar daga ciki</string>
+    <string name="action_audio_output">Fitowar sauti</string>
+    <string name="action_exit_fullscreen">Fita cikakken allo</string>
+    <string name="action_fullscreen_cover">Murfin cikakken allo</string>
+    <string name="action_open_in_new_window">Buɗe a sabuwar taga</string>
+    <string name="audio_output_open_system_settings">Saitunan Bluetooth da sauti</string>
 </resources>

@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Anterior/următor după repornire</string>
     <string name="settings_skip_queue_history">Istoric redare (clasic)</string>
     <string name="settings_skip_queue_source">Lista din care a fost redat postul</string>
+    <string name="action_audio_output">Ieșire audio</string>
+    <string name="action_exit_fullscreen">Ieșiți din ecranul complet</string>
+    <string name="action_fullscreen_cover">Copertă pe ecran complet</string>
+    <string name="action_open_in_new_window">Deschide într-o fereastră nouă</string>
+    <string name="audio_output_open_system_settings">Setări Bluetooth și audio</string>
 </resources>

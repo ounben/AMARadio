@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Sebelum/seterusnya selepas mula semula</string>
     <string name="settings_skip_queue_history">Sejarah main balik (klasik)</string>
     <string name="settings_skip_queue_source">Senarai tempat stesen dimainkan</string>
+    <string name="action_audio_output">Output audio</string>
+    <string name="action_exit_fullscreen">Keluar dari skrin penuh</string>
+    <string name="action_fullscreen_cover">Kulit skrin penuh</string>
+    <string name="action_open_in_new_window">Buka dalam tetingkap baharu</string>
+    <string name="audio_output_open_system_settings">Tetapan Bluetooth &amp; audio</string>
 </resources>

@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">قبلی/بعدی پس از راه‌اندازی مجدد</string>
     <string name="settings_skip_queue_history">تاریخچه پخش (کلاسیک)</string>
     <string name="settings_skip_queue_source">فهرستی که ایستگاه از آن پخش شده است</string>
+    <string name="action_audio_output">خروجی صدا</string>
+    <string name="action_exit_fullscreen">خروج از تمام‌صفحه</string>
+    <string name="action_fullscreen_cover">کاور تمام‌صفحه</string>
+    <string name="action_open_in_new_window">باز کردن در پنجره جدید</string>
+    <string name="audio_output_open_system_settings">تنظیمات Bluetooth و صدا</string>
 </resources>

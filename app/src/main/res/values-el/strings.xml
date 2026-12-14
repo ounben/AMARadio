@@ -571,4 +571,9 @@
     <string name="settings_skip_queue_after_restart">Προηγούμενο/επόμενο μετά την επανεκκίνηση</string>
     <string name="settings_skip_queue_history">Ιστορικό αναπαραγωγής (κλασικό)</string>
     <string name="settings_skip_queue_source">Λίστα από την οποία αναπαράχθηκε ο σταθμός</string>
+    <string name="action_audio_output">Έξοδος ήχου</string>
+    <string name="action_exit_fullscreen">Έξοδος από πλήρη οθόνη</string>
+    <string name="action_fullscreen_cover">Εξώφυλλο πλήρους οθόνης</string>
+    <string name="action_open_in_new_window">Άνοιγμα σε νέο παράθυρο</string>
+    <string name="audio_output_open_system_settings">Ρυθμίσεις Bluetooth και ήχου</string>
 </resources>

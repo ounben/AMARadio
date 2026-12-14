@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Претходно/следно по рестартирање</string>
     <string name="settings_skip_queue_history">Историја на репродукција (класична)</string>
     <string name="settings_skip_queue_source">Листа од која се репродуцираше станицата</string>
+    <string name="action_audio_output">Аудиоизлез</string>
+    <string name="action_exit_fullscreen">Излези од цел екран</string>
+    <string name="action_fullscreen_cover">Омот на цел екран</string>
+    <string name="action_open_in_new_window">Отвори во нов прозорец</string>
+    <string name="audio_output_open_system_settings">Поставки за Bluetooth и аудио</string>
 </resources>

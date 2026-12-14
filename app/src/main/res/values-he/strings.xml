@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">הקודם/הבא לאחר הפעלה מחדש</string>
     <string name="settings_skip_queue_history">היסטוריית השמעה (קלאסית)</string>
     <string name="settings_skip_queue_source">הרשימה שממנה הושמעה התחנה</string>
+    <string name="action_audio_output">פלט שמע</string>
+    <string name="action_exit_fullscreen">צא ממסך מלא</string>
+    <string name="action_fullscreen_cover">עטיפה במסך מלא</string>
+    <string name="action_open_in_new_window">פתח בחלון חדש</string>
+    <string name="audio_output_open_system_settings">הגדרות Bluetooth ושמע</string>
 </resources>

@@ -571,4 +571,9 @@
     <string name="settings_skip_queue_after_restart">ਰੀਸਟਾਰਟ ਤੋਂ ਬਾਅਦ ਪਿਛਲਾ/ਅਗਲਾ</string>
     <string name="settings_skip_queue_history">ਪਲੇਬੈਕ ਇਤਿਹਾਸ (ਕਲਾਸਿਕ)</string>
     <string name="settings_skip_queue_source">ਉਹ ਸੂਚੀ ਜਿਸ ਤੋਂ ਸਟੇਸ਼ਨ ਚਲਾਇਆ ਗਿਆ ਸੀ</string>
+    <string name="action_audio_output">ਆਡੀਓ ਆਉਟਪੁੱਟ</string>
+    <string name="action_exit_fullscreen">ਪੂਰੀ ਸਕ੍ਰੀਨ ਤੋਂ ਬਾਹਰ ਨਿਕਲੋ</string>
+    <string name="action_fullscreen_cover">ਪੂਰੀ ਸਕਰੀਨ ਕਵਰ</string>
+    <string name="action_open_in_new_window">ਨਵੀਂ ਵਿੰਡੋ ਵਿੱਚ ਖੋਲ੍ਹੋ</string>
+    <string name="audio_output_open_system_settings">Bluetooth ਅਤੇ ਆਡੀਓ ਸੈਟਿੰਗਾਂ</string>
 </resources>

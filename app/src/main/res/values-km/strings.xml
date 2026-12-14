@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">មុន/បន្ទាប់ បន្ទាប់ពីចាប់ផ្តើមឡើងវិញ</string>
     <string name="settings_skip_queue_history">ប្រវត្តិចាក់ (បុរាណ)</string>
     <string name="settings_skip_queue_source">បញ្ជីដែលស្ថានីយត្រូវបានចាក់ពី</string>
+    <string name="action_audio_output">លទ្ធផលអូឌីយ៉ូ</string>
+    <string name="action_exit_fullscreen">ចេញពីពេញអេក្រង់</string>
+    <string name="action_fullscreen_cover">គម្របពេញអេក្រង់</string>
+    <string name="action_open_in_new_window">បើកក្នុងបង្អួចថ្មី</string>
+    <string name="audio_output_open_system_settings">ការកំណត់ Bluetooth និងអូឌីយ៉ូ</string>
 </resources>

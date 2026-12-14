@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">रिस्टार्ट पछि अघिल्लो/अर्को</string>
     <string name="settings_skip_queue_history">प्लेब्याक इतिहास (क्लासिक)</string>
     <string name="settings_skip_queue_source">जुन सूचीबाट स्टेसन बजाइएको थियो</string>
+    <string name="action_audio_output">अडियो आउटपुट</string>
+    <string name="action_exit_fullscreen">फुलस्क्रिनबाट बाहिर निस्कनुहोस्</string>
+    <string name="action_fullscreen_cover">पूर्ण स्क्रिन कभर</string>
+    <string name="action_open_in_new_window">नयाँ विन्डोमा खोल्नुहोस्</string>
+    <string name="audio_output_open_system_settings">Bluetooth र अडियो सेटिङहरू</string>
 </resources>

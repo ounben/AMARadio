@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Fyrri/næsta eftir endurræsingu</string>
     <string name="settings_skip_queue_history">Spilunarsaga (klassísk)</string>
     <string name="settings_skip_queue_source">Listi sem stöðin var spiluð úr</string>
+    <string name="action_audio_output">Hljóðúttak</string>
+    <string name="action_exit_fullscreen">Fara úr fullum skjá</string>
+    <string name="action_fullscreen_cover">Umslag á fullum skjá</string>
+    <string name="action_open_in_new_window">Opna í nýjum glugga</string>
+    <string name="audio_output_open_system_settings">Bluetooth- og hljóðstillingar</string>
 </resources>

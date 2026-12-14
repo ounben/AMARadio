@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">Назад/вперед після перезапуску</string>
     <string name="settings_skip_queue_history">Історія відтворення (класична)</string>
     <string name="settings_skip_queue_source">Список, з якого відтворювалася станція</string>
+    <string name="action_audio_output">Аудіовихід</string>
+    <string name="action_exit_fullscreen">Вийти з повноекранного режиму</string>
+    <string name="action_fullscreen_cover">Обкладинка на весь екран</string>
+    <string name="action_open_in_new_window">Відкрити в новому вікні</string>
+    <string name="audio_output_open_system_settings">Налаштування Bluetooth і аудіо</string>
 </resources>

@@ -569,4 +569,9 @@
     <string name="settings_skip_queue_after_restart">دوبارہ شروع کرنے کے بعد پچھلا/اگلا</string>
     <string name="settings_skip_queue_history">پلے بیک ہسٹری (کلاسک)</string>
     <string name="settings_skip_queue_source">وہ فہرست جس سے اسٹیشن چلایا گیا تھا</string>
+    <string name="action_audio_output">آڈیو آؤٹ پٹ</string>
+    <string name="action_exit_fullscreen">پوری اسکرین سے باہر نکلیں</string>
+    <string name="action_fullscreen_cover">فل اسکرین کور</string>
+    <string name="action_open_in_new_window">نئی ونڈو میں کھولیں</string>
+    <string name="audio_output_open_system_settings">Bluetooth اور آڈیو کی ترتیبات</string>
 </resources>
