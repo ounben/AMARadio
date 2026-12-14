@@ -502,6 +502,33 @@ fun SettingsScreen(
                 if (showCoverArtDialog) {
                     CoverArtSettingsDialog(onDismiss = { showCoverArtDialog = false })
                 }
+                val hasShakeSensor = remember(context) {
+                    com.ounben.amaradio.shake.ShakeDetector.isSupported(context)
+                }
+                if (hasShakeSensor) {
+                    var showShakeDialog by rememberSaveable { mutableStateOf(false) }
+                    SettingsClickable(
+                        title = stringResource(R.string.settings_shake_title),
+                        summary = shakeConfigSummaryLabel(uiState.shakeConfig),
+                        icon = Icons.Default.Vibration,
+                        iconTint = if (uiState.shakeConfig.isEnabled) {
+                            AmaradioAmber
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
+                        trailingContent = {
+                            Icon(
+                                imageVector = Icons.Default.ChevronRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurface
+                            )
+                        },
+                        onClick = { showShakeDialog = true }
+                    )
+                    if (showShakeDialog) {
+                        ShakeSettingsDialog(onDismiss = { showShakeDialog = false })
+                    }
+                }
                 val availableCastBackends = remember {
                     com.ounben.amaradio.cast.CastBackend.availableBackends(
                         com.ounben.amaradio.cast.CastManager.isGoogleCastSupported

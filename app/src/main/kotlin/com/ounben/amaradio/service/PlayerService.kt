@@ -108,6 +108,17 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     private var openedAudioEffectSessionId: Int = 0
     private var coverArtJob: Job? = null
     private val staticStreamArtTracker = com.ounben.amaradio.coverart.StaticStreamArtTracker()
+    private var backgroundShakeDetector: com.ounben.amaradio.shake.ShakeDetector? = null
+    @Volatile
+    private var currentPlayStateForShake: PlayState = PlayState.Idle
+    private val shakeForegroundListener: (Boolean) -> Unit = {
+        handler?.post { updateBackgroundShakeDetector() }
+    }
+    private val shakePrefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key in com.ounben.amaradio.shake.ShakeSettings.ALL_PREF_KEYS) {
+            handler?.post { updateBackgroundShakeDetector() }
+        }
+    }
     private var radioPlayer: RadioPlayer? = null
     private var currentForwardingPlayer: Player? = null
     private var audioManager: AudioManager? = null
@@ -384,10 +395,12 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         try {
             sharedPref = PreferenceManager.getDefaultSharedPreferences(this)
             sharedPref?.registerOnSharedPreferenceChangeListener(coverArtPrefListener)
+            sharedPref?.registerOnSharedPreferenceChangeListener(shakePrefListener)
         } catch (t: Throwable) {
             Log.e(tag, "Failed to initialize SharedPreferences in PlayerService", t)
         }
         handler = Handler(mainLooper)
+        com.ounben.amaradio.shake.ShakeCoordinator.addForegroundListener(shakeForegroundListener)
 
         itsContext = this
 
@@ -598,7 +611,11 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     override fun onDestroy() {
         if (Utils.isDebug) Log.d(tag, "PlayService should be destroyed.")
         PlaybackSource.clearFilterCache()
+        com.ounben.amaradio.shake.ShakeCoordinator.removeForegroundListener(shakeForegroundListener)
+        try { backgroundShakeDetector?.stop() } catch (t: Throwable) { Log.w(tag, "Failed to stop backgroundShakeDetector", t) }
+        backgroundShakeDetector = null
         try { sharedPref?.unregisterOnSharedPreferenceChangeListener(coverArtPrefListener) } catch (t: Throwable) { Log.w(tag, "Failed to unregister pref listener", t) }
+        try { sharedPref?.unregisterOnSharedPreferenceChangeListener(shakePrefListener) } catch (t: Throwable) { Log.w(tag, "Failed to unregister shake pref listener", t) }
         clearTrackCoverArt()
         try { serviceScope.cancel() } catch (t: Throwable) { Log.w(tag, "Failed to cancel serviceScope", t) }
         try { stop() } catch (t: Throwable) { Log.w(tag, "stop() failed during onDestroy", t) }
@@ -1405,6 +1422,106 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         }
 
         if (radioPlayer?.isPlaying() == true) playWithoutWarnings(targetStation) else playAndWarnIfMetered(targetStation)
+    }
+
+    private fun updateBackgroundShakeDetector() {
+        try {
+            val config = com.ounben.amaradio.shake.ShakeSettings.load(sharedPref)
+            val playbackActive = currentPlayStateForShake == PlayState.Playing ||
+                currentPlayStateForShake == PlayState.PrePlaying ||
+                isTransitioning
+            val shouldListen = config.isEnabled &&
+                config.workInBackground &&
+                !com.ounben.amaradio.shake.ShakeCoordinator.isForegroundActive &&
+                playbackActive &&
+                com.ounben.amaradio.shake.ShakeDetector.isSupported(applicationContext)
+
+            if (shouldListen) {
+                val detector = backgroundShakeDetector ?: com.ounben.amaradio.shake.ShakeDetector(
+                    context = applicationContext,
+                    sensitivity = config.sensitivity,
+                    onShake = {
+                        handler?.post { handleBackgroundShake() }
+                    }
+                ).also { backgroundShakeDetector = it }
+                detector.updateSensitivity(config.sensitivity)
+                detector.start()
+            } else {
+                backgroundShakeDetector?.stop()
+            }
+        } catch (t: Throwable) {
+            Log.w(tag, "updateBackgroundShakeDetector failed", t)
+        }
+    }
+
+    private fun handleBackgroundShake() {
+        try {
+            val config = com.ounben.amaradio.shake.ShakeSettings.load(sharedPref)
+            if (!config.isEnabled || !config.workInBackground || com.ounben.amaradio.shake.ShakeCoordinator.isForegroundActive) {
+                return
+            }
+            val recordingActive = com.ounben.amaradio.recorder.schedule.isRecordingFeatureEnabled(applicationContext) &&
+                com.ounben.amaradio.recorder.RecordManager.getInstance(applicationContext).recordingState.value.isRecording
+            if (config.ignoreWhileRecording && recordingActive) {
+                return
+            }
+            if (config.hapticFeedback) {
+                com.ounben.amaradio.shake.ShakeFeedback.performHaptic(applicationContext)
+            }
+            when (config.actionMode) {
+                com.ounben.amaradio.shake.ShakeActionMode.NEXT -> next()
+                com.ounben.amaradio.shake.ShakeActionMode.RANDOM -> {
+                    playRandomStationFromShake(
+                        fromCurrentList = config.randomSource == com.ounben.amaradio.shake.ShakeRandomSource.CURRENT_LIST
+                    )
+                }
+                com.ounben.amaradio.shake.ShakeActionMode.OFF -> Unit
+            }
+        } catch (t: Throwable) {
+            Log.e(tag, "handleBackgroundShake failed", t)
+        }
+    }
+
+    private fun playRandomStationFromShake(fromCurrentList: Boolean) {
+        val app = application as? AMARadioApp ?: return
+        val currentStation = itsCurrentStation
+        val currentUuid = currentStation?.StationUuid
+        serviceScope.launch(Dispatchers.IO) {
+            try {
+                val fromQueue = if (fromCurrentList && currentStation != null) {
+                    val queueList = PlaybackSource.queueForSkip(app, currentStation).getList()
+                    if (queueList.size > 1) {
+                        com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(queueList, currentUuid)
+                    } else {
+                        null
+                    }
+                } else {
+                    null
+                }
+
+                val target = fromQueue ?: run {
+                    val dao = com.ounben.amaradio.database.AMARadioDatabase.getDatabase(applicationContext).stationDao()
+                    val entity = if (!currentUuid.isNullOrBlank()) {
+                        dao.getRandomStationExcluding(currentUuid) ?: dao.getRandomStation()
+                    } else {
+                        dao.getRandomStation()
+                    }
+                    entity?.toDataStation()
+                } ?: return@launch
+
+                withContext(Dispatchers.Main) {
+                    if (radioPlayer?.isPlaying() == true) {
+                        playWithoutWarnings(target)
+                    } else {
+                        playAndWarnIfMetered(target)
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(tag, "playRandomStationFromShake failed", t)
+            }
+        }
     }
 
     fun resume() {
@@ -2485,6 +2602,8 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             updateMetadata(forceArtworkRefresh = (status == PlayState.Playing))
 
             if (status == PlayState.Idle && pauseReason == PauseReason.USER) {
+                currentPlayStateForShake = PlayState.Paused
+                handler?.post { updateBackgroundShakeDetector() }
                 if (!isTransitioning) {
                     closeAudioEffectControlSession()
                 }
@@ -2492,6 +2611,8 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 updateNotification(PlayState.Paused)
                 return
             }
+            currentPlayStateForShake = status
+            handler?.post { updateBackgroundShakeDetector() }
             if (Utils.isDebug) {
                 Log.d(tag, "onStateChanged: state=$status, audioSessionId=$audioSessionId")
             }

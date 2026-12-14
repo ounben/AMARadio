@@ -50,6 +50,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         val androidAutoLayout: String = com.ounben.amaradio.service.AMARadioBrowser.ANDROID_AUTO_LAYOUT_GRID,
         val showShuffleButton: Boolean = true,
         val showScrollButtons: Boolean = true,
+        val shakeConfig: com.ounben.amaradio.shake.ShakeConfig = com.ounben.amaradio.shake.ShakeConfig(),
         val isReviewCompleted: Boolean = false
     )
 
@@ -140,6 +141,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                     ) ?: com.ounben.amaradio.service.PlaybackSource.MODE_HISTORY,
                     showShuffleButton = sharedPref.getBoolean("settings_show_shuffle_button", true),
                     showScrollButtons = sharedPref.getBoolean("settings_show_scroll_buttons", true),
+                    shakeConfig = com.ounben.amaradio.shake.ShakeSettings.load(sharedPref),
                     isReviewCompleted = sharedPref.getBoolean("review_completed", false)
                 )
             }

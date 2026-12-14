@@ -636,4 +636,34 @@
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="drc_not_supported">Dynamic range compression is not supported on this device</string>
 
+    <!-- Shake Gesture -->
+    <string name="settings_shake_title">Shake gesture</string>
+    <string name="shake_section_action">Action</string>
+    <string name="shake_action_off">Off</string>
+    <string name="shake_action_next">Next station</string>
+    <string name="shake_action_next_desc">Skip to the next station in the current list</string>
+    <string name="shake_action_random">Random station</string>
+    <string name="shake_action_random_desc">Play a random station (also helpful for fast browsing with TalkBack)</string>
+    <string name="shake_section_random_source">Random station source</string>
+    <string name="shake_random_source_current_list">Current list</string>
+    <string name="shake_random_source_current_list_desc">Pick from active favorites, playlist, filter, search, or full database</string>
+    <string name="shake_random_source_all_stations">All stations</string>
+    <string name="shake_random_source_all_stations_desc">Always pick randomly from the entire station database</string>
+    <string name="shake_section_sensitivity">Sensitivity</string>
+    <string name="shake_sensitivity_low">Low</string>
+    <string name="shake_sensitivity_low_desc">Requires a firmer shake</string>
+    <string name="shake_sensitivity_medium">Medium</string>
+    <string name="shake_sensitivity_medium_desc">Balanced shake detection</string>
+    <string name="shake_sensitivity_high">High</string>
+    <string name="shake_sensitivity_high_desc">Responds to a gentler shake</string>
+    <string name="shake_section_options">Options</string>
+    <string name="shake_work_in_background">Also in background / screen off</string>
+    <string name="shake_work_in_background_desc">Active in background only while playback is running</string>
+    <string name="shake_scope_background_short">Background</string>
+    <string name="shake_ignore_while_recording">Ignore while recording</string>
+    <string name="shake_ignore_while_recording_desc">Prevent accidental station changes during an active recording</string>
+    <string name="shake_haptic_feedback">Haptic feedback</string>
+    <string name="shake_haptic_feedback_desc">Short vibration when a shake is detected</string>
+    <string name="shake_ignored_recording_active">Shake ignored while recording</string>
+
 </resources>

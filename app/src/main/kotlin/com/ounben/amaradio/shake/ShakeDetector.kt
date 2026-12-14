@@ -1,0 +1,355 @@
+package com.ounben.amaradio.shake
+
+import android.content.Context
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.media.AudioAttributes
+import android.os.Build
+import android.os.SystemClock
+import android.os.VibrationAttributes
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
+import android.util.Log
+import java.util.concurrent.CopyOnWriteArraySet
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
+import kotlin.math.sqrt
+
+/**
+ * Pure-Kotlin shake detection state machine.
+ *
+ * Uses two distinct acceleration peaks within [shakeWindowMs] (separated by at least
+ * [minPeakGapMs]) to confirm a deliberate back-and-forth shake while filtering out
+ * single bumps or placing the device down. When fed raw accelerometer data
+ * (`isLinearAcceleration = false`), a low-pass gravity estimate removes 1g reliably
+ * without triggering on the very first sample.
+ */
+internal class ShakeDetectionAlgorithm(
+    @Volatile
+    var thresholdMetersPerSecSq: Float = ShakeSensitivity.MEDIUM.thresholdMetersPerSecSq,
+    private val shakeWindowMs: Long = DEFAULT_SHAKE_WINDOW_MS,
+    private val minPeakGapMs: Long = DEFAULT_MIN_PEAK_GAP_MS,
+    private val cooldownMs: Long = DEFAULT_COOLDOWN_MS,
+    private val requiredPeaks: Int = DEFAULT_REQUIRED_PEAKS
+) {
+
+    private var gravityInitialized = false
+    private var gravityX = 0f
+    private var gravityY = 0f
+    private var gravityZ = 0f
+
+    private var peakCount = 0
+    private var firstPeakMs = Long.MIN_VALUE
+    private var lastPeakMs = Long.MIN_VALUE
+    private var lastTriggerMs = Long.MIN_VALUE
+
+    fun reset() {
+        gravityInitialized = false
+        gravityX = 0f
+        gravityY = 0f
+        gravityZ = 0f
+        peakCount = 0
+        firstPeakMs = Long.MIN_VALUE
+        lastPeakMs = Long.MIN_VALUE
+    }
+
+    /**
+     * Processes one sensor reading and returns `true` if a shake gesture was confirmed.
+     */
+    fun onSample(
+        x: Float,
+        y: Float,
+        z: Float,
+        isLinearAcceleration: Boolean,
+        timestampMs: Long
+    ): Boolean {
+        val lx: Float
+        val ly: Float
+        val lz: Float
+        if (isLinearAcceleration) {
+            lx = x
+            ly = y
+            lz = z
+        } else {
+            if (!gravityInitialized) {
+                gravityX = x
+                gravityY = y
+                gravityZ = z
+                gravityInitialized = true
+                return false
+            }
+            gravityX = GRAVITY_ALPHA * gravityX + (1f - GRAVITY_ALPHA) * x
+            gravityY = GRAVITY_ALPHA * gravityY + (1f - GRAVITY_ALPHA) * y
+            gravityZ = GRAVITY_ALPHA * gravityZ + (1f - GRAVITY_ALPHA) * z
+            lx = x - gravityX
+            ly = y - gravityY
+            lz = z - gravityZ
+        }
+
+        val magnitude = sqrt(lx * lx + ly * ly + lz * lz)
+        if (magnitude < thresholdMetersPerSecSq) {
+            return false
+        }
+
+        if (lastTriggerMs != Long.MIN_VALUE && (timestampMs - lastTriggerMs) < cooldownMs) {
+            return false
+        }
+
+        if (firstPeakMs == Long.MIN_VALUE || (timestampMs - firstPeakMs) > shakeWindowMs) {
+            firstPeakMs = timestampMs
+            lastPeakMs = timestampMs
+            peakCount = 1
+            return if (peakCount >= requiredPeaks) {
+                completeTrigger(timestampMs)
+                true
+            } else {
+                false
+            }
+        }
+
+        if ((timestampMs - lastPeakMs) < minPeakGapMs) {
+            return false
+        }
+
+        lastPeakMs = timestampMs
+        peakCount++
+        if (peakCount >= requiredPeaks) {
+            completeTrigger(timestampMs)
+            return true
+        }
+        return false
+    }
+
+    private fun completeTrigger(timestampMs: Long) {
+        lastTriggerMs = timestampMs
+        peakCount = 0
+        firstPeakMs = Long.MIN_VALUE
+        lastPeakMs = Long.MIN_VALUE
+    }
+
+    companion object {
+        private const val GRAVITY_ALPHA = 0.8f
+        const val DEFAULT_SHAKE_WINDOW_MS = 600L
+        const val DEFAULT_MIN_PEAK_GAP_MS = 90L
+        const val DEFAULT_COOLDOWN_MS = 1_500L
+        const val DEFAULT_REQUIRED_PEAKS = 2
+    }
+}
+
+/**
+ * Coordinates foreground ([com.ounben.amaradio.ui.MainScreen]) and background
+ * ([com.ounben.amaradio.service.PlayerService]) shake listeners so only one listener
+ * is active at a time and rapid handoffs can never fire duplicate shake actions.
+ */
+object ShakeCoordinator {
+    private val foregroundActive = AtomicBoolean(false)
+    private val lastConsumedTriggerMs = AtomicLong(Long.MIN_VALUE)
+    private val listeners = CopyOnWriteArraySet<(Boolean) -> Unit>()
+
+    val isForegroundActive: Boolean
+        get() = foregroundActive.get()
+
+    fun setForegroundActive(active: Boolean) {
+        val previous = foregroundActive.getAndSet(active)
+        if (previous != active) {
+            listeners.forEach { listener ->
+                try {
+                    listener(active)
+                } catch (_: Throwable) {
+                }
+            }
+        }
+    }
+
+    fun addForegroundListener(listener: (Boolean) -> Unit) {
+        listeners.add(listener)
+    }
+
+    fun removeForegroundListener(listener: (Boolean) -> Unit) {
+        listeners.remove(listener)
+    }
+
+    /**
+     * Atomic cross-layer cooldown gate so a shake cannot be handled twice across
+     * foreground/background transitions.
+     */
+    fun tryConsumeTrigger(
+        nowMs: Long = SystemClock.elapsedRealtime(),
+        cooldownMs: Long = ShakeDetectionAlgorithm.DEFAULT_COOLDOWN_MS
+    ): Boolean {
+        while (true) {
+            val prev = lastConsumedTriggerMs.get()
+            if (prev != Long.MIN_VALUE && (nowMs - prev) < cooldownMs) {
+                return false
+            }
+            if (lastConsumedTriggerMs.compareAndSet(prev, nowMs)) {
+                return true
+            }
+        }
+    }
+
+    internal fun resetForTest() {
+        foregroundActive.set(false)
+        lastConsumedTriggerMs.set(Long.MIN_VALUE)
+        listeners.clear()
+    }
+}
+
+/**
+ * Provides clear tactile confirmation when a shake gesture triggers, working in both
+ * foreground and background via the system [Vibrator] with media usage attributes so it
+ * remains perceptible mid-shake and isn't silently swallowed by disabled touch haptics.
+ */
+object ShakeFeedback {
+    private const val TAG = "ShakeFeedback"
+    private const val VIBRATION_DURATION_MS = 85L
+    private const val VIBRATION_AMPLITUDE = 220
+
+    private fun resolveVibrator(context: Context): Vibrator? {
+        return try {
+            val appCtx = context.applicationContext
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val manager = appCtx.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+                manager?.defaultVibrator
+            } else {
+                @Suppress("DEPRECATION")
+                appCtx.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to resolve Vibrator", t)
+            null
+        }
+    }
+
+    fun isSupported(context: Context): Boolean {
+        return try {
+            resolveVibrator(context)?.hasVibrator() == true
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed checking vibrator availability", t)
+            false
+        }
+    }
+
+    fun performHaptic(context: Context) {
+        try {
+            val vibrator = resolveVibrator(context) ?: return
+            if (!vibrator.hasVibrator()) return
+
+            val amplitude = if (vibrator.hasAmplitudeControl()) {
+                VIBRATION_AMPLITUDE
+            } else {
+                VibrationEffect.DEFAULT_AMPLITUDE
+            }
+            val effect = VibrationEffect.createOneShot(VIBRATION_DURATION_MS, amplitude)
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                val attrs = VibrationAttributes.Builder()
+                    .setUsage(VibrationAttributes.USAGE_MEDIA)
+                    .build()
+                vibrator.vibrate(effect, attrs)
+            } else {
+                @Suppress("DEPRECATION")
+                val attrs = AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+                @Suppress("DEPRECATION")
+                vibrator.vibrate(effect, attrs)
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "Vibrator haptic feedback failed", t)
+        }
+    }
+}
+
+/**
+ * Lifecycle-managed accelerometer / linear-acceleration shake listener.
+ * Always call [stop] when the owning UI or service is paused/stopped to avoid battery drain.
+ */
+class ShakeDetector(
+    context: Context,
+    sensitivity: ShakeSensitivity = ShakeSensitivity.MEDIUM,
+    private val onShake: () -> Unit
+) : SensorEventListener {
+
+    private val sensorManager = context.applicationContext
+        .getSystemService(Context.SENSOR_SERVICE) as? SensorManager
+    private val linearAccelSensor = sensorManager?.getDefaultSensor(Sensor.TYPE_LINEAR_ACCELERATION)
+    private val accelerometerSensor = sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+    private val activeSensor: Sensor? = linearAccelSensor ?: accelerometerSensor
+    private val usesLinearAcceleration: Boolean = linearAccelSensor != null
+
+    private val algorithm = ShakeDetectionAlgorithm(
+        thresholdMetersPerSecSq = sensitivity.thresholdMetersPerSecSq
+    )
+    private var isRegistered = false
+
+    fun updateSensitivity(sensitivity: ShakeSensitivity) {
+        algorithm.thresholdMetersPerSecSq = sensitivity.thresholdMetersPerSecSq
+    }
+
+    fun start(): Boolean {
+        if (isRegistered) return true
+        val manager = sensorManager ?: return false
+        val sensor = activeSensor ?: return false
+        algorithm.reset()
+        return try {
+            val registered = manager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_UI)
+            isRegistered = registered
+            registered
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to register shake sensor listener", t)
+            false
+        }
+    }
+
+    fun stop() {
+        if (!isRegistered) return
+        isRegistered = false
+        try {
+            sensorManager?.unregisterListener(this)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to unregister shake sensor listener", t)
+        }
+        algorithm.reset()
+    }
+
+    override fun onSensorChanged(event: SensorEvent?) {
+        val values = event?.values ?: return
+        if (values.size < 3) return
+        val nowMs = SystemClock.elapsedRealtime()
+        if (algorithm.onSample(values[0], values[1], values[2], usesLinearAcceleration, nowMs)) {
+            if (ShakeCoordinator.tryConsumeTrigger(nowMs)) {
+                try {
+                    onShake()
+                } catch (t: Throwable) {
+                    Log.e(TAG, "onShake callback failed", t)
+                }
+            }
+        }
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
+        // No-op
+    }
+
+    companion object {
+        private const val TAG = "ShakeDetector"
+
+        fun isSupported(context: Context): Boolean {
+            return try {
+                val manager = context.applicationContext
+                    .getSystemService(Context.SENSOR_SERVICE) as? SensorManager
+                    ?: return false
+                manager.getDefaultSensor(Sensor.TYPE_LINEAR_ACCELERATION) != null ||
+                    manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) != null
+            } catch (t: Throwable) {
+                Log.w(TAG, "Failed checking accelerometer availability", t)
+                false
+            }
+        }
+    }
+}
