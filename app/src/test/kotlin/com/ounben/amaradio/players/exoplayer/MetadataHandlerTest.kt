@@ -160,4 +160,24 @@ internal class MetadataHandlerTest {
         assertEquals("Nirvana", emittedWriter[0].artist)
         assertEquals("Come As You Are", emittedWriter[0].track)
     }
+
+    @Test
+    fun handleMetadata_isolatesPerEntryErrorsAndStillExtractsSiblingFrames() {
+        val metadata = Metadata(
+            IcyHeaders(128000, "Rock", "Station Name", null, true, 16000),
+            TextInformationFrame("TIT1", null, listOf("PEARL JAM - ALIVE"))
+        )
+        val emittedLive = mutableListOf<StreamLiveInfo>()
+
+        MetadataHandler.handleMetadata(
+            metadata = metadata,
+            stationName = "Rock FM",
+            onStreamLiveInfo = { emittedLive.add(it) },
+            onShoutcastInfo = { throw RuntimeException("Simulated shoutcast failure") }
+        )
+
+        assertEquals(1, emittedLive.size)
+        assertEquals("PEARL JAM", emittedLive[0].artist)
+        assertEquals("ALIVE", emittedLive[0].track)
+    }
 }

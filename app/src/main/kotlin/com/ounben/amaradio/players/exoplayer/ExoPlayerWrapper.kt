@@ -513,31 +513,41 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
         override fun onMetadata(metadata: Metadata) {
             // Process Ogg/Vorbis, Icecast headers, and ID3 frames (including HLS TIT1/TIT2/TPE1/TEXT/TXXX).
             // For progressive ICY (MP3/AAC), IcyInfo is ignored in MetadataHandler so IcyDataSource stays authoritative.
-            MetadataHandler.handleMetadata(
-                metadata = metadata,
-                stationName = stationName,
-                onStreamLiveInfo = { liveInfo ->
-                    lastMetadataTrackKey = liveInfo.title.trim().lowercase(Locale.ROOT)
-                    onDataSourceStreamLiveInfo(liveInfo)
-                },
-                onShoutcastInfo = { onDataSourceShoutcastInfo(it) }
-            )
+            try {
+                MetadataHandler.handleMetadata(
+                    metadata = metadata,
+                    stationName = stationName,
+                    onStreamLiveInfo = { liveInfo ->
+                        lastMetadataTrackKey = liveInfo.title.trim().lowercase(Locale.ROOT)
+                        onDataSourceStreamLiveInfo(liveInfo)
+                    },
+                    onShoutcastInfo = { onDataSourceShoutcastInfo(it) }
+                )
+            } catch (t: Throwable) {
+                Log.w("ExoPlayerWrapper", "onMetadata dispatch failed", t)
+            }
         }
 
         override fun onMediaMetadataChanged(mediaMetadata: MediaMetadata) {
             // Fallback for HLS or streams that surface metadata only via MediaMetadata.
             // Skip duplicate emission if onMetadata already emitted the same track (preserves richer ID3/JSON fields).
-            MetadataHandler.handleMediaMetadata(
-                mediaMetadata = mediaMetadata,
-                stationName = stationName,
-                onStreamLiveInfo = { liveInfo ->
-                    val key = liveInfo.title.trim().lowercase(Locale.ROOT)
-                    if (key != lastMetadataTrackKey) {
-                        lastMetadataTrackKey = key
-                        onDataSourceStreamLiveInfo(liveInfo)
+            try {
+                MetadataHandler.handleMediaMetadata(
+                    mediaMetadata = mediaMetadata,
+                    stationName = stationName,
+                    onStreamLiveInfo = { liveInfo ->
+                        val key = liveInfo.title.trim().lowercase(Locale.ROOT)
+                        if (key != lastMetadataTrackKey) {
+                            lastMetadataTrackKey = key
+                            onDataSourceStreamLiveInfo(liveInfo)
+                        } else if (Utils.isDebug) {
+                            Log.d("ExoPlayerWrapper", "Skipped duplicate MediaMetadata update for '${liveInfo.title}'")
+                        }
                     }
-                }
-            )
+                )
+            } catch (t: Throwable) {
+                Log.w("ExoPlayerWrapper", "onMediaMetadataChanged dispatch failed", t)
+            }
         }
     }
 }

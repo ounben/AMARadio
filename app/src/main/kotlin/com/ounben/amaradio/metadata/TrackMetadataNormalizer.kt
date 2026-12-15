@@ -125,116 +125,123 @@ object TrackMetadataNormalizer {
 
     fun normalize(
         bundle: RawMetadataBundle,
-        stationName: String? = null
+        stationName: String? = null,
+        onDiagnostic: ((String) -> Unit)? = null
     ): NormalizedTrackMetadata? {
-        val artworkCandidates = ArrayList<String>(bundle.artworkUrlCandidates.size + 4)
-        artworkCandidates.addAll(bundle.artworkUrlCandidates)
+        return try {
+            val artworkCandidates = ArrayList<String>(bundle.artworkUrlCandidates.size + 4)
+            artworkCandidates.addAll(bundle.artworkUrlCandidates)
 
-        val jsonCandidates = ArrayList<NormalizedTrackMetadata>()
-        for (payload in bundle.id3TextPayloads) {
-            parseJsonTrack(payload, stationName)?.let { jsonCandidates.add(it) }
-        }
-
-        var txxxArtist: String? = null
-        var txxxTitle: String? = null
-        var txxxAlbum: String? = null
-        var txxxCombined: String? = null
-
-        for ((rawDesc, rawValue) in bundle.id3CustomFields) {
-            val cleanedValue = cleanString(rawValue)
-            if (cleanedValue.isEmpty()) continue
-
-            if (looksLikeJsonObject(cleanedValue)) {
-                parseJsonTrack(cleanedValue, stationName)?.let { jsonCandidates.add(it) }
-                continue
+            val jsonCandidates = ArrayList<NormalizedTrackMetadata>()
+            for (payload in bundle.id3TextPayloads) {
+                parseJsonTrack(payload, stationName, onDiagnostic)?.let { jsonCandidates.add(it) }
             }
 
-            val normalizedDesc = normalizeKey(rawDesc.orEmpty())
-            when {
-                normalizedDesc in TXXX_ARTIST_KEYS -> {
-                    if (txxxArtist == null) txxxArtist = cleanedValue
+            var txxxArtist: String? = null
+            var txxxTitle: String? = null
+            var txxxAlbum: String? = null
+            var txxxCombined: String? = null
+
+            for ((rawDesc, rawValue) in bundle.id3CustomFields) {
+                val cleanedValue = cleanString(rawValue)
+                if (cleanedValue.isEmpty()) continue
+
+                if (looksLikeJsonObject(cleanedValue)) {
+                    parseJsonTrack(cleanedValue, stationName, onDiagnostic)?.let { jsonCandidates.add(it) }
+                    continue
                 }
-                normalizedDesc in TXXX_TITLE_KEYS -> {
-                    if (txxxTitle == null) txxxTitle = cleanedValue
-                }
-                normalizedDesc in TXXX_ALBUM_KEYS -> {
-                    if (txxxAlbum == null) txxxAlbum = cleanedValue
-                }
-                normalizedDesc in TXXX_ARTWORK_KEYS -> {
-                    artworkCandidates.add(cleanedValue)
-                }
-                normalizedDesc.isEmpty() || normalizedDesc == "text" || normalizedDesc == "info" || normalizedDesc == "metadata" -> {
-                    if (txxxCombined == null) txxxCombined = cleanedValue
+
+                val normalizedDesc = normalizeKey(rawDesc.orEmpty())
+                when {
+                    normalizedDesc in TXXX_ARTIST_KEYS -> {
+                        if (txxxArtist == null) txxxArtist = cleanedValue
+                    }
+                    normalizedDesc in TXXX_TITLE_KEYS -> {
+                        if (txxxTitle == null) txxxTitle = cleanedValue
+                    }
+                    normalizedDesc in TXXX_ALBUM_KEYS -> {
+                        if (txxxAlbum == null) txxxAlbum = cleanedValue
+                    }
+                    normalizedDesc in TXXX_ARTWORK_KEYS -> {
+                        artworkCandidates.add(cleanedValue)
+                    }
+                    (normalizedDesc.isEmpty() || normalizedDesc == "text" || normalizedDesc == "info" || normalizedDesc == "metadata") -> {
+                        if (txxxCombined == null) txxxCombined = cleanedValue
+                    }
                 }
             }
+
+            val bestJson = jsonCandidates
+                .asSequence()
+                .filter { it.isMeaningful(stationName) }
+                .maxByOrNull { scoreCandidate(it) }
+
+            val standardId3 = buildFromParts(
+                rawArtist = bundle.id3Artist,
+                rawTitle = bundle.id3Title,
+                rawAlbum = bundle.id3Album,
+                rawArtworkUrl = firstValidImageUrl(artworkCandidates),
+                stationName = stationName,
+                source = MetadataSource.ID3_STANDARD
+            )
+
+            val vorbis = buildFromParts(
+                rawArtist = bundle.vorbisArtist,
+                rawTitle = bundle.vorbisTitle,
+                rawAlbum = bundle.vorbisAlbum,
+                rawArtworkUrl = firstValidImageUrl(artworkCandidates),
+                stationName = stationName,
+                source = MetadataSource.VORBIS
+            )
+
+            val customTxxx = buildFromParts(
+                rawArtist = txxxArtist,
+                rawTitle = txxxTitle ?: txxxCombined,
+                rawAlbum = txxxAlbum,
+                rawArtworkUrl = firstValidImageUrl(artworkCandidates),
+                stationName = stationName,
+                source = MetadataSource.ID3_CUSTOM
+            )
+
+            val groupingId3 = buildFromCombinedText(
+                rawText = bundle.id3Grouping,
+                rawAlbum = bundle.id3Album,
+                rawArtworkUrl = firstValidImageUrl(artworkCandidates),
+                stationName = stationName,
+                source = MetadataSource.ID3_GROUPING
+            )
+
+            // Priority:
+            // 1. Structured artist+track candidates (JSON > Standard ID3 > Vorbis > TXXX)
+            // 2. Remaining meaningful candidates (JSON > Standard ID3 > Vorbis > TIT1 Grouping > TXXX)
+            val orderedCandidates = listOfNotNull(bestJson, standardId3, vorbis, customTxxx, groupingId3)
+            val winner = orderedCandidates.firstOrNull { it.hasArtistAndTrack() }
+                ?: listOfNotNull(bestJson, standardId3, vorbis, groupingId3, customTxxx).firstOrNull()
+                ?: return null
+
+            // Enrich winner with complementary album/artwork from other frames in the same batch
+            val fallbackAlbum = listOfNotNull(
+                winner.album.takeIf { it.isNotBlank() },
+                bestJson?.album?.takeIf { it.isNotBlank() },
+                cleanAlbum(bundle.id3Album, stationName).takeIf { it.isNotBlank() },
+                cleanAlbum(bundle.vorbisAlbum, stationName).takeIf { it.isNotBlank() },
+                cleanAlbum(txxxAlbum, stationName).takeIf { it.isNotBlank() }
+            ).firstOrNull().orEmpty()
+
+            val fallbackArt = listOfNotNull(
+                winner.artworkUrl.takeIf { it.isNotBlank() },
+                bestJson?.artworkUrl?.takeIf { it.isNotBlank() },
+                firstValidImageUrl(artworkCandidates)
+            ).firstOrNull().orEmpty()
+
+            winner.copy(
+                album = fallbackAlbum,
+                artworkUrl = fallbackArt
+            ).takeIf { it.isMeaningful(stationName) }
+        } catch (t: Throwable) {
+            onDiagnostic?.invoke("normalize failed: ${t.javaClass.simpleName}: ${t.message}")
+            null
         }
-
-        val bestJson = jsonCandidates
-            .filter { it.isMeaningful(stationName) }
-            .maxByOrNull { scoreCandidate(it) }
-
-        val standardId3 = buildFromParts(
-            rawArtist = bundle.id3Artist,
-            rawTitle = bundle.id3Title,
-            rawAlbum = bundle.id3Album,
-            rawArtworkUrl = firstValidImageUrl(artworkCandidates),
-            stationName = stationName,
-            source = MetadataSource.ID3_STANDARD
-        )
-
-        val vorbis = buildFromParts(
-            rawArtist = bundle.vorbisArtist,
-            rawTitle = bundle.vorbisTitle,
-            rawAlbum = bundle.vorbisAlbum,
-            rawArtworkUrl = firstValidImageUrl(artworkCandidates),
-            stationName = stationName,
-            source = MetadataSource.VORBIS
-        )
-
-        val customTxxx = buildFromParts(
-            rawArtist = txxxArtist,
-            rawTitle = txxxTitle ?: txxxCombined,
-            rawAlbum = txxxAlbum,
-            rawArtworkUrl = firstValidImageUrl(artworkCandidates),
-            stationName = stationName,
-            source = MetadataSource.ID3_CUSTOM
-        )
-
-        val groupingId3 = buildFromCombinedText(
-            rawText = bundle.id3Grouping,
-            rawAlbum = bundle.id3Album,
-            rawArtworkUrl = firstValidImageUrl(artworkCandidates),
-            stationName = stationName,
-            source = MetadataSource.ID3_GROUPING
-        )
-
-        // Priority:
-        // 1. Structured artist+track candidates (JSON > Standard ID3 > Vorbis > TXXX)
-        // 2. Remaining meaningful candidates (JSON > Standard ID3 > Vorbis > TIT1 Grouping > TXXX)
-        val orderedCandidates = listOfNotNull(bestJson, standardId3, vorbis, customTxxx, groupingId3)
-        val winner = orderedCandidates.firstOrNull { it.hasArtistAndTrack() }
-            ?: listOfNotNull(bestJson, standardId3, vorbis, groupingId3, customTxxx).firstOrNull()
-            ?: return null
-
-        // Enrich winner with complementary album/artwork from other frames in the same batch
-        val fallbackAlbum = listOfNotNull(
-            winner.album.takeIf { it.isNotBlank() },
-            bestJson?.album?.takeIf { it.isNotBlank() },
-            cleanAlbum(bundle.id3Album, stationName).takeIf { it.isNotBlank() },
-            cleanAlbum(bundle.vorbisAlbum, stationName).takeIf { it.isNotBlank() },
-            cleanAlbum(txxxAlbum, stationName).takeIf { it.isNotBlank() }
-        ).firstOrNull().orEmpty()
-
-        val fallbackArt = listOfNotNull(
-            winner.artworkUrl.takeIf { it.isNotBlank() },
-            bestJson?.artworkUrl?.takeIf { it.isNotBlank() },
-            firstValidImageUrl(artworkCandidates)
-        ).firstOrNull().orEmpty()
-
-        return winner.copy(
-            album = fallbackAlbum,
-            artworkUrl = fallbackArt
-        ).takeIf { it.isMeaningful(stationName) }
     }
 
     fun normalizeMediaMetadata(
@@ -243,43 +250,52 @@ object TrackMetadataNormalizer {
         album: String?,
         artworkUri: String?,
         writer: String?,
-        stationName: String? = null
+        stationName: String? = null,
+        onDiagnostic: ((String) -> Unit)? = null
     ): NormalizedTrackMetadata? {
-        val fromStandard = buildFromParts(
-            rawArtist = artist,
-            rawTitle = title,
-            rawAlbum = album,
-            rawArtworkUrl = artworkUri,
-            stationName = stationName,
-            source = MetadataSource.MEDIA_METADATA
-        )
-        if (fromStandard != null) {
-            return fromStandard
-        }
-
-        // Fallback: Media3 maps ID3 TEXT frames into MediaMetadata.writer
-        if (!writer.isNullOrBlank()) {
-            val fromWriterJson = parseJsonTrack(writer, stationName)
-            if (fromWriterJson != null) {
-                val enrichedArt = fromWriterJson.artworkUrl.ifBlank {
-                    cleanImageUrl(artworkUri)
-                }
-                val enrichedAlbum = fromWriterJson.album.ifBlank {
-                    cleanAlbum(album, stationName)
-                }
-                return fromWriterJson.copy(album = enrichedAlbum, artworkUrl = enrichedArt)
-                    .takeIf { it.isMeaningful(stationName) }
+        return try {
+            val fromStandard = buildFromParts(
+                rawArtist = artist,
+                rawTitle = title,
+                rawAlbum = album,
+                rawArtworkUrl = artworkUri,
+                stationName = stationName,
+                source = MetadataSource.MEDIA_METADATA
+            )
+            if (fromStandard != null) {
+                return fromStandard
             }
-        }
 
-        return null
+            // Fallback: Media3 maps ID3 TEXT frames into MediaMetadata.writer
+            if (!writer.isNullOrBlank()) {
+                val fromWriterJson = parseJsonTrack(writer, stationName, onDiagnostic)
+                if (fromWriterJson != null) {
+                    val enrichedArt = fromWriterJson.artworkUrl.ifBlank {
+                        cleanImageUrl(artworkUri)
+                    }
+                    val enrichedAlbum = fromWriterJson.album.ifBlank {
+                        cleanAlbum(album, stationName)
+                    }
+                    return fromWriterJson.copy(album = enrichedAlbum, artworkUrl = enrichedArt)
+                        .takeIf { it.isMeaningful(stationName) }
+                }
+            }
+
+            null
+        } catch (t: Throwable) {
+            onDiagnostic?.invoke("normalizeMediaMetadata failed: ${t.javaClass.simpleName}: ${t.message}")
+            null
+        }
     }
 
     internal fun parseJsonTrack(
         rawPayload: String?,
-        stationName: String? = null
+        stationName: String? = null,
+        onDiagnostic: ((String) -> Unit)? = null
     ): NormalizedTrackMetadata? {
-        if (rawPayload.isNullOrBlank() || rawPayload.length > MAX_JSON_PAYLOAD_CHARS) {
+        if (rawPayload.isNullOrBlank()) return null
+        if (rawPayload.length > MAX_JSON_PAYLOAD_CHARS) {
+            onDiagnostic?.invoke("Skipped oversized JSON metadata payload (${rawPayload.length} chars > $MAX_JSON_PAYLOAD_CHARS)")
             return null
         }
         val trimmed = rawPayload.trim()
@@ -287,27 +303,41 @@ object TrackMetadataNormalizer {
 
         val root = try {
             lenientJson.parseToJsonElement(trimmed)
-        } catch (_: Throwable) {
+        } catch (t: Throwable) {
+            onDiagnostic?.invoke("Malformed JSON metadata payload ignored (${t.javaClass.simpleName}: ${t.message?.take(120)})")
             return null
         }
 
-        if (root !is JsonObject) return null
-        return extractFromJsonObject(root, stationName = stationName, insideTrackScope = false, depth = 0)
+        if (root !is JsonObject) {
+            onDiagnostic?.invoke("JSON metadata root is not an object (${root.javaClass.simpleName})")
+            return null
+        }
+        return extractFromJsonObject(
+            obj = root,
+            stationName = stationName,
+            insideTrackScope = false,
+            depth = 0,
+            onDiagnostic = onDiagnostic
+        )
     }
 
     private fun extractFromJsonObject(
         obj: JsonObject,
         stationName: String?,
         insideTrackScope: Boolean,
-        depth: Int
+        depth: Int,
+        onDiagnostic: ((String) -> Unit)?
     ): NormalizedTrackMetadata? {
-        if (depth > MAX_JSON_DEPTH) return null
+        if (depth > MAX_JSON_DEPTH) {
+            onDiagnostic?.invoke("JSON metadata exceeded max nesting depth ($MAX_JSON_DEPTH)")
+            return null
+        }
 
         val normalizedEntries = LinkedHashMap<String, JsonElement>(obj.size)
-        for ((k, v) in obj) {
-            val normalizedKey = normalizeKey(k)
+        for (entry in obj.entries) {
+            val normalizedKey = normalizeKey(entry.key)
             if (normalizedKey.isNotEmpty() && !normalizedEntries.containsKey(normalizedKey)) {
-                normalizedEntries[normalizedKey] = v
+                normalizedEntries[normalizedKey] = entry.value
             }
         }
 
@@ -315,14 +345,29 @@ object TrackMetadataNormalizer {
         // treat that scope as authoritative and do NOT fall back to siblings such as "future" or "show".
         for (currentKey in CURRENT_TRACK_CONTAINERS) {
             if (normalizedEntries.containsKey(currentKey)) {
-                val child = normalizedEntries[currentKey] as? JsonObject ?: return null
-                return extractFromJsonObject(child, stationName, insideTrackScope = true, depth = depth + 1)
+                val child = normalizedEntries[currentKey] as? JsonObject
+                if (child == null) {
+                    onDiagnostic?.invoke("JSON scope '$currentKey' is null/non-object; skipping siblings")
+                    return null
+                }
+                val resolved = extractFromJsonObject(
+                    obj = child,
+                    stationName = stationName,
+                    insideTrackScope = true,
+                    depth = depth + 1,
+                    onDiagnostic = onDiagnostic
+                )
+                if (resolved == null) {
+                    onDiagnostic?.invoke("JSON scope '$currentKey' contained no playable track; skipping siblings")
+                }
+                return resolved
             }
         }
 
         // 2. Check if this object itself declares a non-track class (commercial/jingle/promo).
         val itemClass = firstStringByKeys(normalizedEntries, CLASS_JSON_KEYS)
         if (itemClass != null && normalizeKey(itemClass) in NON_TRACK_CLASS_VALUES) {
+            onDiagnostic?.invoke("Skipped non-track JSON metadata item (class='$itemClass')")
             return null
         }
 
@@ -363,16 +408,27 @@ object TrackMetadataNormalizer {
         // 4. Recurse into known wrapper containers (e.g. songInfo, track, data), never into excluded containers.
         for (wrapperKey in WRAPPER_JSON_CONTAINERS) {
             if (wrapperKey in EXCLUDED_JSON_CONTAINERS) continue
-            val child = normalizedEntries[wrapperKey]
-            when (child) {
+            when (val child = normalizedEntries[wrapperKey]) {
                 is JsonObject -> {
-                    val nested = extractFromJsonObject(child, stationName, insideTrackScope = true, depth = depth + 1)
+                    val nested = extractFromJsonObject(
+                        obj = child,
+                        stationName = stationName,
+                        insideTrackScope = true,
+                        depth = depth + 1,
+                        onDiagnostic = onDiagnostic
+                    )
                     if (nested != null) return nested
                 }
                 is JsonArray -> {
                     val firstObj = child.firstOrNull() as? JsonObject
                     if (firstObj != null) {
-                        val nested = extractFromJsonObject(firstObj, stationName, insideTrackScope = true, depth = depth + 1)
+                        val nested = extractFromJsonObject(
+                            obj = firstObj,
+                            stationName = stationName,
+                            insideTrackScope = true,
+                            depth = depth + 1,
+                            onDiagnostic = onDiagnostic
+                        )
                         if (nested != null) return nested
                     }
                 }
@@ -586,7 +642,7 @@ object TrackMetadataNormalizer {
     }
 
     private fun looksLikeJsonObject(text: String): Boolean {
-        return text.length >= 2 && text.first() == '{' && text.last() == '}'
+        return text.length >= 2 && text.first() == '{'
     }
 
     private fun normalizeKey(key: String): String {

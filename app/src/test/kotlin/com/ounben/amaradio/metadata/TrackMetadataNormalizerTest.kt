@@ -240,4 +240,39 @@ internal class TrackMetadataNormalizerTest {
             Locale.setDefault(originalLocale)
         }
     }
+
+    @Test
+    fun normalize_reportsDiagnosticsForMalformedOversizedAndNonTrackPayloads() {
+        val diagnostics = mutableListOf<String>()
+
+        assertNull(
+            TrackMetadataNormalizer.normalize(
+                RawMetadataBundle(id3TextPayloads = listOf("""{"songInfo":{"present":{"mus_art_name":"Broken""")),
+                stationName = "Test FM",
+                onDiagnostic = { diagnostics.add(it) }
+            )
+        )
+        assertNull(
+            TrackMetadataNormalizer.normalize(
+                RawMetadataBundle(id3TextPayloads = listOf("""{"title":"${"x".repeat(70_000)}"}""")),
+                stationName = "Test FM",
+                onDiagnostic = { diagnostics.add(it) }
+            )
+        )
+        assertNull(
+            TrackMetadataNormalizer.normalize(
+                RawMetadataBundle(
+                    id3TextPayloads = listOf(
+                        """{"songInfo":{"present":{"class":"Commercial","mus_sng_title":"Spot"}}}"""
+                    )
+                ),
+                stationName = "Test FM",
+                onDiagnostic = { diagnostics.add(it) }
+            )
+        )
+
+        assertEquals(true, diagnostics.any { it.contains("Malformed JSON", ignoreCase = true) })
+        assertEquals(true, diagnostics.any { it.contains("oversized JSON", ignoreCase = true) })
+        assertEquals(true, diagnostics.any { it.contains("non-track", ignoreCase = true) })
+    }
 }
