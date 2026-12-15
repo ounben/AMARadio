@@ -649,12 +649,12 @@
     <string name="shake_random_source_current_list_desc">Pick from active favorites, playlist, filter, search, or full database</string>
     <string name="shake_random_source_all_stations">All stations</string>
     <string name="shake_random_source_all_stations_desc">Always pick randomly from the entire station database</string>
-    <string name="shake_section_sensitivity">Sensitivity</string>
-    <string name="shake_sensitivity_low">Low</string>
+    <string name="label_sensitivity">Sensitivity</string>
+    <string name="label_low">Low</string>
     <string name="shake_sensitivity_low_desc">Requires a firmer shake</string>
-    <string name="shake_sensitivity_medium">Medium</string>
+    <string name="label_medium">Medium</string>
     <string name="shake_sensitivity_medium_desc">Balanced shake detection</string>
-    <string name="shake_sensitivity_high">High</string>
+    <string name="label_high">High</string>
     <string name="shake_sensitivity_high_desc">Responds to a gentler shake</string>
     <string name="shake_section_options">Options</string>
     <string name="shake_work_in_background">Also in background / screen off</string>

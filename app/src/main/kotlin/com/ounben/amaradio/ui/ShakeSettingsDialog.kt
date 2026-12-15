@@ -65,9 +65,9 @@ fun shakeConfigSummaryLabel(config: ShakeConfig): String {
         }
     }
     parts += when (config.sensitivity) {
-        ShakeSensitivity.LOW -> stringResource(R.string.shake_sensitivity_low)
-        ShakeSensitivity.MEDIUM -> stringResource(R.string.shake_sensitivity_medium)
-        ShakeSensitivity.HIGH -> stringResource(R.string.shake_sensitivity_high)
+        ShakeSensitivity.LOW -> stringResource(R.string.label_low)
+        ShakeSensitivity.MEDIUM -> stringResource(R.string.label_medium)
+        ShakeSensitivity.HIGH -> stringResource(R.string.label_high)
     }
     if (config.workInBackground) {
         parts += stringResource(R.string.shake_scope_background_short)
@@ -150,17 +150,17 @@ fun ShakeSettingsDialog(
     val sensitivityOptions = listOf(
         Triple(
             ShakeSensitivity.LOW,
-            stringResource(R.string.shake_sensitivity_low),
+            stringResource(R.string.label_low),
             stringResource(R.string.shake_sensitivity_low_desc)
         ),
         Triple(
             ShakeSensitivity.MEDIUM,
-            stringResource(R.string.shake_sensitivity_medium),
+            stringResource(R.string.label_medium),
             stringResource(R.string.shake_sensitivity_medium_desc)
         ),
         Triple(
             ShakeSensitivity.HIGH,
-            stringResource(R.string.shake_sensitivity_high),
+            stringResource(R.string.label_high),
             stringResource(R.string.shake_sensitivity_high_desc)
         )
     )
@@ -232,7 +232,7 @@ fun ShakeSettingsDialog(
                         .alpha(if (isEnabled) 1f else 0.45f),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    ShakeSectionHeader(title = stringResource(R.string.shake_section_sensitivity))
+                    ShakeSectionHeader(title = stringResource(R.string.label_sensitivity))
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         sensitivityOptions.forEach { (sensitivity, label, desc) ->
                             ShakeRadioOptionRow(
