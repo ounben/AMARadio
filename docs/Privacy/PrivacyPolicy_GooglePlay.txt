@@ -1,0 +1,67 @@
+Privacy Policy for AMARadio
+
+Last updated: December 15, 2026
+
+We take the protection of your personal data very seriously. This Privacy Policy explains what data the "AMARadio" app (Google Play edition) processes, what permissions it uses, and which third-party services it connects to.
+
+1. Summary & Data We Do Not Collect
+AMARadio is an open-source, ad-free internet radio player. We do not collect, sell, or share personal data from users:
+- No user accounts or registration
+- No advertising SDKs or advertising IDs
+- No analytics, behavioral tracking, or crash-reporting telemetry
+- No location access (ACCESS_FINE_LOCATION and ACCESS_COARSE_LOCATION are explicitly removed from the app)
+
+2. Data Stored Locally on Your Device
+All user settings and app data remain locally on your device and are never uploaded to developer-controlled servers:
+- Favorite stations, custom playlists, custom stations, and custom filters
+- Station playback history and track history (including cached cover images in app-private storage)
+- Per-station audio settings (loudness normalization gains, equalizer profiles, and Dynamic Range Compression / Night Mode presets)
+- Radio alarms, shake gesture preferences, and general app settings
+
+You can optionally export or import local backup files (JSON/M3U) at your own discretion. Standard Android Auto Backup may back up app preferences and databases according to your device's Android system settings. You can delete all locally stored data at any time by clearing the app's storage or uninstalling the app.
+
+3. Permissions & Device Sensors
+AMARadio requests only the permissions required for playback and audio features:
+- Internet & Network State (INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE): Required to stream live radio, synchronize the station directory, and ensure stable playback.
+- Local Network & Nearby Wi-Fi Devices (ACCESS_LOCAL_NETWORK, NEARBY_WIFI_DEVICES with neverForLocation, CHANGE_WIFI_MULTICAST_STATE): Used solely to discover Google Cast and FCast speakers/TVs on your local Wi-Fi network without accessing your physical location.
+- Foreground Service, Wake Lock & Notifications (FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK, WAKE_LOCK, POST_NOTIFICATIONS): Required to keep radio playback and radio alarms running reliably in the background and when the screen is off, with media controls in notifications.
+- Boot Completed (RECEIVE_BOOT_COMPLETED): Required to restore user-configured radio alarms after a device restart.
+- Bluetooth & Vibration (BLUETOOTH, VIBRATE): Used to handle Bluetooth audio device events and optional haptic feedback for the Shake Gesture.
+- Accelerometer (Shake Gesture): When enabled by the user, motion sensor readings are processed strictly in memory on your device and are never stored or transmitted.
+- Android TV Channel Integration (WRITE_EPG_DATA): Used only on Android TV devices to publish favorite stations to the Android TV home screen channel.
+
+4. Network Requests & Third-Party Services
+As with any internet connection, servers contacted by the app automatically receive your IP address and standard HTTP headers (such as the app User-Agent).
+
+a) Radio-Browser Station Directory & Static CDN Snapshots
+AMARadio retrieves public radio station lists from the Radio-Browser directory. For fast initial loading, the app downloads pre-built public directory snapshots from developer-operated static CDN mirrors (radiobrowser-cdn.ounben.com, radiobrowser-fallback.ounben.com, radiobrowser.ounben.com) and connects directly to official community-run Radio-Browser API servers (de1.api.radio-browser.info, de2.api.radio-browser.info) for updates and fallback queries. No personal identifiers or tracking profiles are transmitted.
+
+b) Radio-Browser Station Click Counter (Optional)
+When enabled in Settings (Settings -> Other -> Radio station click counter), starting playback of a Radio-Browser station sends a throttled, anonymous click count request (station UUID only) to Radio-Browser to support public station popularity rankings. You can disable this setting at any time.
+
+c) Third-Party Radio Streams & Station Logos
+Streaming audio and loading station logos connect directly to the respective third-party radio broadcasters or hosting servers. The developer has no control over the content broadcasted by these stations and is not responsible for their audio content or privacy practices.
+
+d) Online Album Cover Art Lookup (Optional, Off by Default)
+Online album cover lookup is disabled by default. Only if you explicitly enable it in Settings does AMARadio query the selected metadata provider (MusicBrainz / Cover Art Archive and/or Apple iTunes Search API) using only the currently playing track's public metadata (artist, title, album). If a stream embeds an artwork URL in its live metadata, AMARadio may load that image directly. No personal or device identifiers are attached.
+
+e) Local Network Casting (Google Cast & FCast)
+Casting discovers receivers strictly on your local Wi-Fi network and may run a temporary, local-network-only HTTP server on your device to deliver station or track artwork to the receiving device.
+
+f) External Links & Track Search
+Opening a station website or using track search/share actions occurs only when you explicitly tap them and leaves AMARadio for your browser or chosen third-party app.
+
+5. Google Play Services
+The Google Play edition of AMARadio includes the following official Google Play libraries, which are governed by Google's Privacy Policy (https://policies.google.com/privacy):
+- Google Cast: Enables casting radio streams to Chromecast-compatible devices on your local network.
+- Google Play In-App Review API: Displays Google Play's native rating dialog when requested from Settings or after local usage milestones counted solely on your device.
+- Google Play Integrity API: Included for app/device integrity verification via Google Play Services when invoked. AMARadio does not collect, store, or link integrity tokens to user identities.
+
+6. Open Source Transparency
+AMARadio's source code is publicly available at https://github.com/ounben/AMARadio.
+
+7. Changes to This Privacy Policy
+We reserve the right to update this Privacy Policy as AMARadio evolves. Any updates will be published on this page with an updated "Last updated" date.
+
+8. Contact
+For questions regarding data protection, please contact us at ben@ounben.com.
