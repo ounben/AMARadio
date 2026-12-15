@@ -2652,6 +2652,11 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 handler?.post { updateBackgroundShakeDetector() }
                 if (!isTransitioning) {
                     closeAudioEffectControlSession()
+                    try {
+                        (applicationContext as? AMARadioApp)?.dynamicRangeCompressorManager?.releaseSession()
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to release DRC session on user pause", t)
+                    }
                 }
                 // Keep the notification in Paused state even if engine stops
                 updateNotification(PlayState.Paused)

@@ -194,7 +194,11 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
             cachedAudioSessionId = 0
             (mainContext.applicationContext as? AMARadioApp)?.let { app ->
                 try { app.inAppEqualizerManager.releaseSession() } catch (_: Throwable) {}
-                try { app.dynamicRangeCompressorManager.releaseSession() } catch (_: Throwable) {}
+                try {
+                    app.dynamicRangeCompressorManager.releaseSession()
+                } catch (t: Throwable) {
+                    Log.w(tag, "Failed to release DRC session when switching to remote player", t)
+                }
             }
             currentPlayer = targetPlayer
 
@@ -293,7 +297,11 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
         val app = mainContext.applicationContext as AMARadioApp
         if (currentPlayer.isLocal) {
             try { app.inAppEqualizerManager.onStationChanged(currentStationUuid, audioSessionId) } catch (_: Throwable) {}
-            try { app.dynamicRangeCompressorManager.onStationChanged(currentStationUuid, audioSessionId) } catch (_: Throwable) {}
+            try {
+                app.dynamicRangeCompressorManager.onStationChanged(currentStationUuid, audioSessionId)
+            } catch (t: Throwable) {
+                Log.w(tag, "Failed to update DRC on station change (stationUuid=$currentStationUuid, sessionId=$audioSessionId)", t)
+            }
         }
         val customizedHttpClient = app.newHttpClient().build()
         currentPlayer.playRemote(customizedHttpClient, stationURL, mainContext, metadata, isHls)

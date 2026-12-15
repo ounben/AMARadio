@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.util.Log
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
+import com.ounben.amaradio.Utils
 import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import com.ounben.amaradio.database.user.StationAudioDao
 import com.ounben.amaradio.database.user.StationAudioEntity
@@ -175,6 +176,7 @@ class StationAudioManager(context: Context) {
                 null
             }
             if (mode != null && _globalDrcMode.value != mode) {
+                if (Utils.isDebug) Log.d(TAG, "Preference changed global DRC mode: ${_globalDrcMode.value} -> $mode")
                 _globalDrcMode.value = mode
                 notifyListeners("onGlobalDrcModeChanged") {
                     it.onGlobalDrcModeChanged(mode)
@@ -217,6 +219,13 @@ class StationAudioManager(context: Context) {
                 _stationGains.value = manualMap
                 _stationEqProfiles.value = eqMap
                 _stationDrcModes.value = drcMap
+                if (Utils.isDebug) {
+                    Log.d(
+                        TAG,
+                        "Loaded station audio settings from DB: total=${all.size}, " +
+                            "gains=${manualMap.size}, eq=${eqMap.size}, drc=${drcMap.size}"
+                    )
+                }
                 notifyListeners("onSettingsLoaded") {
                     it.onSettingsLoaded()
                 }
@@ -276,10 +285,11 @@ class StationAudioManager(context: Context) {
     }
 
     fun setGlobalDrcMode(mode: DynamicRangeCompressionMode) {
+        if (Utils.isDebug) Log.d(TAG, "setGlobalDrcMode: ${_globalDrcMode.value} -> $mode")
         try {
             sharedPref?.edit { putString(PREF_DYNAMIC_RANGE_COMPRESSION, mode.prefValue) }
         } catch (t: Throwable) {
-            Log.e(TAG, "Failed to persist global DRC preference", t)
+            Log.e(TAG, "Failed to persist global DRC preference (mode=$mode)", t)
         }
         if (_globalDrcMode.value != mode) {
             _globalDrcMode.value = mode
@@ -349,30 +359,38 @@ class StationAudioManager(context: Context) {
     }
 
     fun setStationDrcMode(stationUuid: String, mode: DynamicRangeCompressionMode?) {
-        if (stationUuid.isBlank()) return
-        val existing = cache[stationUuid]
-        val updated = StationAudioEntity(
-            stationUuid = stationUuid,
-            manualGainDb = existing?.manualGainDb ?: 0f,
-            learnedGainDb = existing?.learnedGainDb,
-            eqEnabled = existing?.eqEnabled,
-            eqPresetIndex = existing?.eqPresetIndex,
-            eqBands = existing?.eqBands,
-            drcMode = mode?.prefValue,
-            updatedAt = System.currentTimeMillis()
-        )
-        updateCacheAndPersist(stationUuid, updated)
-
-        val updatedMap = HashMap(_stationDrcModes.value)
-        if (mode == null) {
-            updatedMap.remove(stationUuid)
-        } else {
-            updatedMap[stationUuid] = mode
+        if (stationUuid.isBlank()) {
+            Log.w(TAG, "Ignoring setStationDrcMode with blank stationUuid (mode=$mode)")
+            return
         }
-        _stationDrcModes.value = updatedMap
+        if (Utils.isDebug) Log.d(TAG, "setStationDrcMode: stationUuid=$stationUuid, mode=$mode")
+        try {
+            val existing = cache[stationUuid]
+            val updated = StationAudioEntity(
+                stationUuid = stationUuid,
+                manualGainDb = existing?.manualGainDb ?: 0f,
+                learnedGainDb = existing?.learnedGainDb,
+                eqEnabled = existing?.eqEnabled,
+                eqPresetIndex = existing?.eqPresetIndex,
+                eqBands = existing?.eqBands,
+                drcMode = mode?.prefValue,
+                updatedAt = System.currentTimeMillis()
+            )
+            updateCacheAndPersist(stationUuid, updated)
 
-        notifyListeners("onStationDrcChanged") {
-            it.onStationDrcChanged(stationUuid, mode)
+            val updatedMap = HashMap(_stationDrcModes.value)
+            if (mode == null) {
+                updatedMap.remove(stationUuid)
+            } else {
+                updatedMap[stationUuid] = mode
+            }
+            _stationDrcModes.value = updatedMap
+
+            notifyListeners("onStationDrcChanged") {
+                it.onStationDrcChanged(stationUuid, mode)
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to update station DRC mode for $stationUuid (mode=$mode)", t)
         }
     }
 

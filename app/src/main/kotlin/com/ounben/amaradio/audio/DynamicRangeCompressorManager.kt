@@ -1,10 +1,12 @@
 package com.ounben.amaradio.audio
 
 import android.content.Context
+import android.media.audiofx.AudioEffect
 import android.media.audiofx.DynamicsProcessing
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
+import com.ounben.amaradio.Utils
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -124,6 +126,26 @@ class DynamicRangeCompressorManager(
 
         val isApiSupported: Boolean
             get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+
+        internal fun audioEffectStatusName(status: Int): String = when (status) {
+            AudioEffect.SUCCESS -> "SUCCESS"
+            AudioEffect.ERROR -> "ERROR"
+            AudioEffect.ALREADY_EXISTS -> "ALREADY_EXISTS"
+            AudioEffect.ERROR_NO_INIT -> "ERROR_NO_INIT"
+            AudioEffect.ERROR_BAD_VALUE -> "ERROR_BAD_VALUE"
+            AudioEffect.ERROR_INVALID_OPERATION -> "ERROR_INVALID_OPERATION"
+            AudioEffect.ERROR_NO_MEMORY -> "ERROR_NO_MEMORY"
+            AudioEffect.ERROR_DEAD_OBJECT -> "ERROR_DEAD_OBJECT"
+            else -> "UNKNOWN($status)"
+        }
+
+        internal fun isFatalAudioEffectStatus(status: Int): Boolean = when (status) {
+            AudioEffect.ERROR_NO_INIT,
+            AudioEffect.ERROR_BAD_VALUE,
+            AudioEffect.ERROR_INVALID_OPERATION,
+            AudioEffect.ERROR_NO_MEMORY -> true
+            else -> false
+        }
     }
 
     private val lock = Any()
@@ -141,25 +163,47 @@ class DynamicRangeCompressorManager(
         override fun onStationManualGainChanged(stationUuid: String, manualGainDb: Float) = Unit
 
         override fun onGlobalDrcModeChanged(mode: DynamicRangeCompressionMode) {
+            if (Utils.isDebug) Log.d(TAG, "onGlobalDrcModeChanged: mode=$mode")
             syncForCurrentSession()
         }
 
         override fun onStationDrcChanged(stationUuid: String, mode: DynamicRangeCompressionMode?) {
             synchronized(lock) {
-                if (stationUuid == activeStationUuid) {
-                    applyForSessionLocked(lastActiveSessionId)
+                try {
+                    if (Utils.isDebug) {
+                        Log.d(
+                            TAG,
+                            "onStationDrcChanged: stationUuid=$stationUuid, mode=$mode, activeStationUuid=$activeStationUuid"
+                        )
+                    }
+                    if (stationUuid == activeStationUuid) {
+                        applyForSessionLocked(lastActiveSessionId)
+                    }
+                    refreshUiStateLocked()
+                } catch (t: Throwable) {
+                    Log.e(TAG, "Failed to handle station DRC change for $stationUuid (mode=$mode)", t)
                 }
-                refreshUiStateLocked()
             }
         }
 
         override fun onSettingsLoaded() {
+            if (Utils.isDebug) Log.d(TAG, "onSettingsLoaded: syncing DRC state")
             syncForCurrentSession()
         }
     }
 
     init {
-        stationAudioManager.addListener(stationAudioListener)
+        try {
+            stationAudioManager.addListener(stationAudioListener)
+            if (Utils.isDebug) {
+                Log.d(
+                    TAG,
+                    "Initialized (apiSupported=$isApiSupported, globalMode=${stationAudioManager.globalDrcMode.value})"
+                )
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to register StationAudioManager listener", t)
+        }
     }
 
     /**
@@ -168,12 +212,20 @@ class DynamicRangeCompressorManager(
     fun onPlaybackSessionActive(audioSessionId: Int, stationUuid: String?) {
         synchronized(lock) {
             try {
+                if (Utils.isDebug) {
+                    Log.d(
+                        TAG,
+                        "onPlaybackSessionActive: audioSessionId=$audioSessionId, stationUuid=$stationUuid"
+                    )
+                }
                 if (!stationUuid.isNullOrBlank()) {
                     activeStationUuid = stationUuid
                 }
                 if (audioSessionId > 0) {
                     lastActiveSessionId = audioSessionId
                     applyForSessionLocked(audioSessionId)
+                } else if (Utils.isDebug) {
+                    Log.d(TAG, "onPlaybackSessionActive: ignoring non-positive audioSessionId=$audioSessionId")
                 }
                 refreshUiStateLocked()
             } catch (t: Throwable) {
@@ -188,7 +240,15 @@ class DynamicRangeCompressorManager(
     fun onAudioSessionIdChanged(audioSessionId: Int) {
         synchronized(lock) {
             try {
-                if (audioSessionId <= 0) return
+                if (audioSessionId <= 0) {
+                    if (Utils.isDebug) {
+                        Log.d(TAG, "onAudioSessionIdChanged: ignoring non-positive audioSessionId=$audioSessionId")
+                    }
+                    return
+                }
+                if (Utils.isDebug) {
+                    Log.d(TAG, "onAudioSessionIdChanged: $lastActiveSessionId -> $audioSessionId")
+                }
                 lastActiveSessionId = audioSessionId
                 applyForSessionLocked(audioSessionId)
                 refreshUiStateLocked()
@@ -204,6 +264,12 @@ class DynamicRangeCompressorManager(
     fun onStationChanged(stationUuid: String?, audioSessionId: Int) {
         synchronized(lock) {
             try {
+                if (Utils.isDebug) {
+                    Log.d(
+                        TAG,
+                        "onStationChanged: stationUuid=$stationUuid, audioSessionId=$audioSessionId, lastActiveSessionId=$lastActiveSessionId"
+                    )
+                }
                 activeStationUuid = stationUuid
                 val sessionId = if (audioSessionId > 0) audioSessionId else lastActiveSessionId
                 if (sessionId > 0) {
@@ -212,7 +278,7 @@ class DynamicRangeCompressorManager(
                 }
                 refreshUiStateLocked()
             } catch (t: Throwable) {
-                Log.e(TAG, "Failed to update DynamicsProcessing on station change", t)
+                Log.e(TAG, "Failed to update DynamicsProcessing on station change (stationUuid=$stationUuid)", t)
             }
         }
     }
@@ -223,6 +289,12 @@ class DynamicRangeCompressorManager(
     fun releaseSession() {
         synchronized(lock) {
             try {
+                if (Utils.isDebug) {
+                    Log.d(
+                        TAG,
+                        "releaseSession: lastActiveSessionId=$lastActiveSessionId, attachedSessionId=$attachedSessionId"
+                    )
+                }
                 lastActiveSessionId = 0
                 releaseHardwareLocked()
                 refreshUiStateLocked()
@@ -233,22 +305,41 @@ class DynamicRangeCompressorManager(
     }
 
     fun setGlobalMode(mode: DynamicRangeCompressionMode, audioSessionId: Int = 0) {
+        if (Utils.isDebug) Log.d(TAG, "setGlobalMode: mode=$mode, audioSessionId=$audioSessionId")
         synchronized(lock) {
             if (audioSessionId > 0) {
                 lastActiveSessionId = audioSessionId
             }
         }
-        stationAudioManager.setGlobalDrcMode(mode)
+        try {
+            stationAudioManager.setGlobalDrcMode(mode)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to persist global DRC mode $mode", t)
+        }
         syncForCurrentSession(audioSessionId)
     }
 
     fun setStationOverride(stationUuid: String, mode: DynamicRangeCompressionMode?, audioSessionId: Int = 0) {
+        if (stationUuid.isBlank()) {
+            Log.w(TAG, "Ignoring setStationOverride with blank stationUuid (mode=$mode)")
+            return
+        }
+        if (Utils.isDebug) {
+            Log.d(
+                TAG,
+                "setStationOverride: stationUuid=$stationUuid, mode=$mode, audioSessionId=$audioSessionId"
+            )
+        }
         synchronized(lock) {
             if (audioSessionId > 0) {
                 lastActiveSessionId = audioSessionId
             }
         }
-        stationAudioManager.setStationDrcMode(stationUuid, mode)
+        try {
+            stationAudioManager.setStationDrcMode(stationUuid, mode)
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to persist station DRC override for $stationUuid (mode=$mode)", t)
+        }
         syncForCurrentSession(audioSessionId)
     }
 
@@ -264,18 +355,28 @@ class DynamicRangeCompressorManager(
                 }
                 refreshUiStateLocked()
             } catch (t: Throwable) {
-                Log.e(TAG, "Failed to synchronize DynamicsProcessing state", t)
+                Log.e(TAG, "Failed to synchronize DynamicsProcessing state (explicitSessionId=$explicitSessionId)", t)
             }
         }
     }
 
     private fun resolveEffectiveModeLocked(): DynamicRangeCompressionMode {
         if (!isApiSupported) return DynamicRangeCompressionMode.OFF
-        return stationAudioManager.getEffectiveDrcMode(activeStationUuid)
+        return try {
+            stationAudioManager.getEffectiveDrcMode(activeStationUuid)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to resolve effective DRC mode for station=$activeStationUuid; defaulting to OFF", t)
+            DynamicRangeCompressionMode.OFF
+        }
     }
 
     private fun applyForSessionLocked(audioSessionId: Int) {
-        if (!isApiSupported || audioSessionId <= 0) {
+        if (!isApiSupported) {
+            if (Utils.isDebug) Log.d(TAG, "Skipping DRC apply: API < 28 is not supported")
+            releaseHardwareLocked()
+            return
+        }
+        if (audioSessionId <= 0) {
             releaseHardwareLocked()
             return
         }
@@ -283,13 +384,19 @@ class DynamicRangeCompressorManager(
         val effectiveMode = resolveEffectiveModeLocked()
         val preset = effectiveMode.preset
         if (preset == null) {
+            if (Utils.isDebug) {
+                Log.d(
+                    TAG,
+                    "Effective DRC mode is OFF (station=$activeStationUuid, session=$audioSessionId); releasing hardware"
+                )
+            }
             releaseHardwareLocked()
             return
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             val dp = ensureHardwareAttachedLocked(audioSessionId) ?: return
-            applyPresetLocked(dp, preset)
+            applyPresetLocked(dp, effectiveMode, preset)
         }
     }
 
@@ -319,6 +426,7 @@ class DynamicRangeCompressorManager(
             dynamicsProcessing = dp
             attachedSessionId = audioSessionId
             hardwareSupported = true
+            if (Utils.isDebug) Log.d(TAG, "Attached DynamicsProcessing to audioSessionId=$audioSessionId")
             dp
         } catch (t: Throwable) {
             Log.e(TAG, "Failed to initialize DynamicsProcessing for session $audioSessionId", t)
@@ -330,7 +438,11 @@ class DynamicRangeCompressorManager(
     }
 
     @RequiresApi(Build.VERSION_CODES.P)
-    private fun applyPresetLocked(dp: DynamicsProcessing, preset: DrcPreset) {
+    private fun applyPresetLocked(
+        dp: DynamicsProcessing,
+        mode: DynamicRangeCompressionMode,
+        preset: DrcPreset
+    ) {
         try {
             dp.setInputGainAllChannelsTo(0.0f)
 
@@ -368,29 +480,59 @@ class DynamicRangeCompressorManager(
             )
             dp.setLimiterAllChannelsTo(limiter)
 
-            dp.enabled = true
+            val enableStatus = dp.setEnabled(true)
+            if (enableStatus != AudioEffect.SUCCESS) {
+                Log.w(
+                    TAG,
+                    "DynamicsProcessing.setEnabled(true) failed with status=$enableStatus " +
+                        "(${audioEffectStatusName(enableStatus)}) for mode=$mode, session=$attachedSessionId; releasing effect"
+                )
+                if (isFatalAudioEffectStatus(enableStatus)) {
+                    hardwareSupported = false
+                }
+                releaseHardwareLocked()
+                return
+            }
+
+            if (Utils.isDebug) {
+                Log.d(
+                    TAG,
+                    "Applied DRC preset mode=$mode to session=$attachedSessionId " +
+                        "(mbcThreshold=${preset.mbcThresholdDb}dB, mbcRatio=${preset.mbcRatio}:1, " +
+                        "mbcPostGain=${preset.mbcPostGainDb}dB, limiterThreshold=${preset.limiterThresholdDb}dB)"
+                )
+            }
         } catch (t: Throwable) {
-            Log.w(TAG, "Failed to apply DynamicsProcessing preset; releasing effect", t)
+            Log.e(TAG, "Failed to apply DynamicsProcessing preset mode=$mode for session=$attachedSessionId; releasing effect", t)
             releaseHardwareLocked()
         }
     }
 
     private fun releaseHardwareLocked() {
         val dp = dynamicsProcessing
+        val prevSessionId = attachedSessionId
         dynamicsProcessing = null
         attachedSessionId = 0
         if (dp == null) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             val effect = dp as? DynamicsProcessing ?: return
             try {
-                effect.enabled = false
+                val disableStatus = effect.setEnabled(false)
+                if (disableStatus != AudioEffect.SUCCESS) {
+                    Log.w(
+                        TAG,
+                        "DynamicsProcessing.setEnabled(false) returned status=$disableStatus " +
+                            "(${audioEffectStatusName(disableStatus)}) during release of session=$prevSessionId"
+                    )
+                }
             } catch (t: Throwable) {
-                Log.w(TAG, "Failed to disable DynamicsProcessing during release", t)
+                Log.w(TAG, "Failed to disable DynamicsProcessing during release of session=$prevSessionId", t)
             }
             try {
                 effect.release()
+                if (Utils.isDebug) Log.d(TAG, "Released DynamicsProcessing for session=$prevSessionId")
             } catch (t: Throwable) {
-                Log.w(TAG, "Failed to release DynamicsProcessing native resources", t)
+                Log.w(TAG, "Failed to release DynamicsProcessing native resources for session=$prevSessionId", t)
             }
         }
     }
@@ -400,8 +542,14 @@ class DynamicRangeCompressorManager(
     }
 
     private fun buildUiStateLocked(): DynamicRangeCompressorUiState {
+        val globalMode = try {
+            stationAudioManager.globalDrcMode.value
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read global DRC mode for UI state; defaulting to OFF", t)
+            DynamicRangeCompressionMode.OFF
+        }
         return DynamicRangeCompressorUiState(
-            globalMode = stationAudioManager.globalDrcMode.value,
+            globalMode = globalMode,
             effectiveMode = resolveEffectiveModeLocked(),
             isApiSupported = isApiSupported,
             isHardwareSupported = hardwareSupported,

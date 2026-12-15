@@ -1,5 +1,6 @@
 package com.ounben.amaradio.audio
 
+import android.media.audiofx.AudioEffect
 import com.ounben.amaradio.database.user.StationAudioEntity
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -121,5 +122,24 @@ class DynamicRangeCompressorTest {
         val decoded = json.decodeFromString<StationAudioEntity>(encoded)
         assertEquals(entity, decoded)
         assertEquals(DynamicRangeCompressionMode.NIGHT, DynamicRangeCompressionMode.fromOverrideOrNull(decoded.drcMode))
+    }
+
+    @Test
+    fun audioEffectStatusHelpersClassifyFatalAndTransientStatuses() {
+        assertEquals("SUCCESS", DynamicRangeCompressorManager.audioEffectStatusName(AudioEffect.SUCCESS))
+        assertEquals("ERROR_NO_INIT", DynamicRangeCompressorManager.audioEffectStatusName(AudioEffect.ERROR_NO_INIT))
+        assertEquals("ERROR_BAD_VALUE", DynamicRangeCompressorManager.audioEffectStatusName(AudioEffect.ERROR_BAD_VALUE))
+        assertEquals("ERROR_INVALID_OPERATION", DynamicRangeCompressorManager.audioEffectStatusName(AudioEffect.ERROR_INVALID_OPERATION))
+        assertEquals("ERROR_NO_MEMORY", DynamicRangeCompressorManager.audioEffectStatusName(AudioEffect.ERROR_NO_MEMORY))
+        assertEquals("ERROR_DEAD_OBJECT", DynamicRangeCompressorManager.audioEffectStatusName(AudioEffect.ERROR_DEAD_OBJECT))
+        assertEquals("UNKNOWN(-999)", DynamicRangeCompressorManager.audioEffectStatusName(-999))
+
+        assertTrue(DynamicRangeCompressorManager.isFatalAudioEffectStatus(AudioEffect.ERROR_NO_INIT))
+        assertTrue(DynamicRangeCompressorManager.isFatalAudioEffectStatus(AudioEffect.ERROR_BAD_VALUE))
+        assertTrue(DynamicRangeCompressorManager.isFatalAudioEffectStatus(AudioEffect.ERROR_INVALID_OPERATION))
+        assertTrue(DynamicRangeCompressorManager.isFatalAudioEffectStatus(AudioEffect.ERROR_NO_MEMORY))
+        assertFalse(DynamicRangeCompressorManager.isFatalAudioEffectStatus(AudioEffect.SUCCESS))
+        assertFalse(DynamicRangeCompressorManager.isFatalAudioEffectStatus(AudioEffect.ERROR_DEAD_OBJECT))
+        assertFalse(DynamicRangeCompressorManager.isFatalAudioEffectStatus(AudioEffect.ALREADY_EXISTS))
     }
 }

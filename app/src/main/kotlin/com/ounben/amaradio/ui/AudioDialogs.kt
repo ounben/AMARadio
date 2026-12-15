@@ -1,5 +1,6 @@
 package com.ounben.amaradio.ui
 
+import android.util.Log
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -25,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.R
+import com.ounben.amaradio.Utils
 import com.ounben.amaradio.audio.DynamicRangeCompressionMode
 import com.ounben.amaradio.audio.InAppEqualizerManager
 import com.ounben.amaradio.audio.StationAudioManager
@@ -33,6 +35,8 @@ import com.ounben.amaradio.service.PlayerServiceUtil
 import com.ounben.amaradio.station.DataRadioStation
 import kotlin.math.abs
 import kotlin.math.roundToInt
+
+private const val AUDIO_DIALOGS_TAG = "AudioDialogs"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -493,9 +497,28 @@ fun DynamicRangeCompressionDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-    val app = remember(context) { context.applicationContext as AMARadioApp }
-    val stationAudioManager = app.stationAudioManager
-    val drcManager = app.dynamicRangeCompressorManager
+    val app = remember(context) { context.applicationContext as? AMARadioApp }
+    val stationAudioManager = remember(app) {
+        try {
+            app?.stationAudioManager
+        } catch (t: Throwable) {
+            Log.e(AUDIO_DIALOGS_TAG, "StationAudioManager unavailable in DynamicRangeCompressionDialog", t)
+            null
+        }
+    }
+    val drcManager = remember(app) {
+        try {
+            app?.dynamicRangeCompressorManager
+        } catch (t: Throwable) {
+            Log.e(AUDIO_DIALOGS_TAG, "DynamicRangeCompressorManager unavailable in DynamicRangeCompressionDialog", t)
+            null
+        }
+    }
+    if (stationAudioManager == null || drcManager == null) {
+        Log.w(AUDIO_DIALOGS_TAG, "Cannot display DynamicRangeCompressionDialog: audio managers unavailable")
+        LaunchedEffect(Unit) { onDismiss() }
+        return
+    }
 
     val globalMode by stationAudioManager.globalDrcMode.collectAsStateWithLifecycle()
     val stationDrcModes by stationAudioManager.stationDrcModes.collectAsStateWithLifecycle()
@@ -572,11 +595,22 @@ fun DynamicRangeCompressionDialog(
                         description = stringResource(R.string.drc_station_use_global_summary, globalLabel),
                         selected = currentStationOverride == null,
                         onClick = {
-                            drcManager.setStationOverride(
-                                stationUuid = stationUuid,
-                                mode = null,
-                                audioSessionId = PlayerServiceUtil.getAudioSessionId()
-                            )
+                            try {
+                                val sessionId = PlayerServiceUtil.getAudioSessionId()
+                                if (Utils.isDebug) {
+                                    Log.d(
+                                        AUDIO_DIALOGS_TAG,
+                                        "DRC dialog: clearing station override for stationUuid=$stationUuid (sessionId=$sessionId)"
+                                    )
+                                }
+                                drcManager.setStationOverride(
+                                    stationUuid = stationUuid,
+                                    mode = null,
+                                    audioSessionId = sessionId
+                                )
+                            } catch (t: Throwable) {
+                                Log.e(AUDIO_DIALOGS_TAG, "Failed to clear station DRC override for $stationUuid", t)
+                            }
                         }
                     )
                 }
@@ -592,17 +626,37 @@ fun DynamicRangeCompressionDialog(
                         description = drcModeDescription(mode),
                         selected = isSelected,
                         onClick = {
-                            val sessionId = PlayerServiceUtil.getAudioSessionId()
-                            if (stationUuid != null) {
-                                drcManager.setStationOverride(
-                                    stationUuid = stationUuid,
-                                    mode = mode,
-                                    audioSessionId = sessionId
-                                )
-                            } else {
-                                drcManager.setGlobalMode(
-                                    mode = mode,
-                                    audioSessionId = sessionId
+                            try {
+                                val sessionId = PlayerServiceUtil.getAudioSessionId()
+                                if (stationUuid != null) {
+                                    if (Utils.isDebug) {
+                                        Log.d(
+                                            AUDIO_DIALOGS_TAG,
+                                            "DRC dialog: setting station override stationUuid=$stationUuid, mode=$mode (sessionId=$sessionId)"
+                                        )
+                                    }
+                                    drcManager.setStationOverride(
+                                        stationUuid = stationUuid,
+                                        mode = mode,
+                                        audioSessionId = sessionId
+                                    )
+                                } else {
+                                    if (Utils.isDebug) {
+                                        Log.d(
+                                            AUDIO_DIALOGS_TAG,
+                                            "DRC dialog: setting global mode=$mode (sessionId=$sessionId)"
+                                        )
+                                    }
+                                    drcManager.setGlobalMode(
+                                        mode = mode,
+                                        audioSessionId = sessionId
+                                    )
+                                }
+                            } catch (t: Throwable) {
+                                Log.e(
+                                    AUDIO_DIALOGS_TAG,
+                                    "Failed to apply DRC mode=$mode (stationUuid=$stationUuid)",
+                                    t
                                 )
                             }
                         }
