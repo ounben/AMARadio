@@ -140,4 +140,22 @@ class ShakeDetectorUnitTest {
         assertFalse(ShakeCoordinator.tryConsumeTrigger(nowMs = 2_000L, cooldownMs = 1_500L))
         assertTrue(ShakeCoordinator.tryConsumeTrigger(nowMs = 2_500L, cooldownMs = 1_500L))
     }
+
+    @Test
+    fun algorithm_ignoresNonFiniteSamplesWithoutPoisoningGravityFilter() {
+        val algo = ShakeDetectionAlgorithm(
+            thresholdMetersPerSecSq = ShakeSensitivity.MEDIUM.thresholdMetersPerSecSq
+        )
+
+        // Seed gravity filter normally
+        assertFalse(algo.onSample(0f, 0f, 9.81f, isLinearAcceleration = false, timestampMs = 100L))
+        // Feed NaN and Infinity — must be ignored cleanly
+        assertFalse(algo.onSample(Float.NaN, 0f, 9.81f, isLinearAcceleration = false, timestampMs = 200L))
+        assertFalse(algo.onSample(Float.POSITIVE_INFINITY, 0f, 9.81f, isLinearAcceleration = false, timestampMs = 300L))
+        assertFalse(algo.onSample(Float.NEGATIVE_INFINITY, Float.NaN, 0f, isLinearAcceleration = true, timestampMs = 400L))
+
+        // Subsequent valid shake must still detect normally
+        assertFalse(algo.onSample(20f, 0f, 9.81f, isLinearAcceleration = false, timestampMs = 1_000L))
+        assertTrue(algo.onSample(-20f, 0f, 9.81f, isLinearAcceleration = false, timestampMs = 1_180L))
+    }
 }

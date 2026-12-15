@@ -112,11 +112,19 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     @Volatile
     private var currentPlayStateForShake: PlayState = PlayState.Idle
     private val shakeForegroundListener: (Boolean) -> Unit = {
-        handler?.post { updateBackgroundShakeDetector() }
+        try {
+            handler?.post { updateBackgroundShakeDetector() }
+        } catch (t: Throwable) {
+            Log.w(tag, "shakeForegroundListener failed", t)
+        }
     }
     private val shakePrefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key in com.ounben.amaradio.shake.ShakeSettings.ALL_PREF_KEYS) {
-            handler?.post { updateBackgroundShakeDetector() }
+        try {
+            if (key in com.ounben.amaradio.shake.ShakeSettings.ALL_PREF_KEYS) {
+                handler?.post { updateBackgroundShakeDetector() }
+            }
+        } catch (t: Throwable) {
+            Log.w(tag, "shakePrefListener failed for key=$key", t)
         }
     }
     private var radioPlayer: RadioPlayer? = null
@@ -1458,12 +1466,32 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         try {
             val config = com.ounben.amaradio.shake.ShakeSettings.load(sharedPref)
             if (!config.isEnabled || !config.workInBackground || com.ounben.amaradio.shake.ShakeCoordinator.isForegroundActive) {
+                if (Utils.isDebug) {
+                    Log.d(
+                        tag,
+                        "Background shake skipped (enabled=${config.isEnabled}, bg=${config.workInBackground}, fg=${com.ounben.amaradio.shake.ShakeCoordinator.isForegroundActive})"
+                    )
+                }
                 return
             }
-            val recordingActive = com.ounben.amaradio.recorder.schedule.isRecordingFeatureEnabled(applicationContext) &&
-                com.ounben.amaradio.recorder.RecordManager.getInstance(applicationContext).recordingState.value.isRecording
+            val recordingActive = try {
+                com.ounben.amaradio.recorder.schedule.isRecordingFeatureEnabled(applicationContext) &&
+                    com.ounben.amaradio.recorder.RecordManager.getInstance(applicationContext).recordingState.value.isRecording
+            } catch (t: Throwable) {
+                Log.w(tag, "Failed to check recording state on background shake", t)
+                false
+            }
             if (config.ignoreWhileRecording && recordingActive) {
+                if (Utils.isDebug) {
+                    Log.d(tag, "Background shake ignored: recording active")
+                }
                 return
+            }
+            if (Utils.isDebug) {
+                Log.d(
+                    tag,
+                    "Background shake triggered (action=${config.actionMode}, source=${config.randomSource}, sensitivity=${config.sensitivity})"
+                )
             }
             if (config.hapticFeedback) {
                 com.ounben.amaradio.shake.ShakeFeedback.performHaptic(applicationContext)
@@ -1483,16 +1511,24 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     }
 
     private fun playRandomStationFromShake(fromCurrentList: Boolean) {
-        val app = application as? AMARadioApp ?: return
+        val app = application as? AMARadioApp ?: run {
+            Log.w(tag, "playRandomStationFromShake aborted: application is not AMARadioApp")
+            return
+        }
         val currentStation = itsCurrentStation
         val currentUuid = currentStation?.StationUuid
         serviceScope.launch(Dispatchers.IO) {
             try {
                 val fromQueue = if (fromCurrentList && currentStation != null) {
-                    val queueList = PlaybackSource.queueForSkip(app, currentStation).getList()
-                    if (queueList.size > 1) {
-                        com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(queueList, currentUuid)
-                    } else {
+                    try {
+                        val queueList = PlaybackSource.queueForSkip(app, currentStation).getList()
+                        if (queueList.size > 1) {
+                            com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(queueList, currentUuid)
+                        } else {
+                            null
+                        }
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to pick random station from current queue, falling back to database", t)
                         null
                     }
                 } else {
@@ -1507,8 +1543,18 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                         dao.getRandomStation()
                     }
                     entity?.toDataStation()
-                } ?: return@launch
+                }
+                if (target == null) {
+                    Log.w(tag, "playRandomStationFromShake: no random station available")
+                    return@launch
+                }
 
+                if (Utils.isDebug) {
+                    Log.d(
+                        tag,
+                        "playRandomStationFromShake: playing '${target.Name}' (fromQueue=${fromQueue != null})"
+                    )
+                }
                 withContext(Dispatchers.Main) {
                     if (radioPlayer?.isPlaying() == true) {
                         playWithoutWarnings(target)

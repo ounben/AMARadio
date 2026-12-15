@@ -13,6 +13,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import android.util.Log
+import com.ounben.amaradio.Utils
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
@@ -66,6 +67,11 @@ internal class ShakeDetectionAlgorithm(
         isLinearAcceleration: Boolean,
         timestampMs: Long
     ): Boolean {
+        // Ignore corrupt/non-finite readings so a buggy sensor HAL can never poison the gravity filter
+        if (!x.isFinite() || !y.isFinite() || !z.isFinite()) {
+            return false
+        }
+
         val lx: Float
         val ly: Float
         val lz: Float
@@ -90,15 +96,21 @@ internal class ShakeDetectionAlgorithm(
         }
 
         val magnitude = sqrt(lx * lx + ly * ly + lz * lz)
-        if (magnitude < thresholdMetersPerSecSq) {
+        if (!magnitude.isFinite() || magnitude < thresholdMetersPerSecSq) {
             return false
         }
 
-        if (lastTriggerMs != Long.MIN_VALUE && (timestampMs - lastTriggerMs) < cooldownMs) {
-            return false
+        if (lastTriggerMs != Long.MIN_VALUE) {
+            val sinceTrigger = timestampMs - lastTriggerMs
+            if (sinceTrigger in 0 until cooldownMs) {
+                return false
+            }
         }
 
-        if (firstPeakMs == Long.MIN_VALUE || (timestampMs - firstPeakMs) > shakeWindowMs) {
+        if (firstPeakMs == Long.MIN_VALUE ||
+            timestampMs < firstPeakMs ||
+            (timestampMs - firstPeakMs) > shakeWindowMs
+        ) {
             firstPeakMs = timestampMs
             lastPeakMs = timestampMs
             peakCount = 1
@@ -110,7 +122,7 @@ internal class ShakeDetectionAlgorithm(
             }
         }
 
-        if ((timestampMs - lastPeakMs) < minPeakGapMs) {
+        if (timestampMs < lastPeakMs || (timestampMs - lastPeakMs) < minPeakGapMs) {
             return false
         }
 
@@ -145,6 +157,7 @@ internal class ShakeDetectionAlgorithm(
  * is active at a time and rapid handoffs can never fire duplicate shake actions.
  */
 object ShakeCoordinator {
+    private const val TAG = "ShakeCoordinator"
     private val foregroundActive = AtomicBoolean(false)
     private val lastConsumedTriggerMs = AtomicLong(Long.MIN_VALUE)
     private val listeners = CopyOnWriteArraySet<(Boolean) -> Unit>()
@@ -155,10 +168,14 @@ object ShakeCoordinator {
     fun setForegroundActive(active: Boolean) {
         val previous = foregroundActive.getAndSet(active)
         if (previous != active) {
+            if (Utils.isDebug) {
+                Log.d(TAG, "Foreground active changed: $previous -> $active (listeners=${listeners.size})")
+            }
             listeners.forEach { listener ->
                 try {
                     listener(active)
-                } catch (_: Throwable) {
+                } catch (t: Throwable) {
+                    Log.w(TAG, "Foreground listener failed for active=$active", t)
                 }
             }
         }
@@ -182,7 +199,10 @@ object ShakeCoordinator {
     ): Boolean {
         while (true) {
             val prev = lastConsumedTriggerMs.get()
-            if (prev != Long.MIN_VALUE && (nowMs - prev) < cooldownMs) {
+            if (prev != Long.MIN_VALUE && nowMs >= prev && (nowMs - prev) < cooldownMs) {
+                if (Utils.isDebug) {
+                    Log.d(TAG, "Suppressed duplicate shake trigger (${nowMs - prev}ms < ${cooldownMs}ms)")
+                }
                 return false
             }
             if (lastConsumedTriggerMs.compareAndSet(prev, nowMs)) {
@@ -235,8 +255,13 @@ object ShakeFeedback {
 
     fun performHaptic(context: Context) {
         try {
-            val vibrator = resolveVibrator(context) ?: return
-            if (!vibrator.hasVibrator()) return
+            val vibrator = resolveVibrator(context)
+            if (vibrator == null || !vibrator.hasVibrator()) {
+                if (Utils.isDebug) {
+                    Log.d(TAG, "Skipping haptic feedback: no vibrator available")
+                }
+                return
+            }
 
             val amplitude = if (vibrator.hasAmplitudeControl()) {
                 VIBRATION_AMPLITUDE
@@ -259,6 +284,11 @@ object ShakeFeedback {
                 @Suppress("DEPRECATION")
                 vibrator.vibrate(effect, attrs)
             }
+            if (Utils.isDebug) {
+                Log.d(TAG, "Triggered haptic feedback (${VIBRATION_DURATION_MS}ms, amplitude=$amplitude)")
+            }
+        } catch (se: SecurityException) {
+            Log.w(TAG, "Vibrator permission denied for haptic feedback", se)
         } catch (t: Throwable) {
             Log.w(TAG, "Vibrator haptic feedback failed", t)
         }
@@ -275,10 +305,24 @@ class ShakeDetector(
     private val onShake: () -> Unit
 ) : SensorEventListener {
 
-    private val sensorManager = context.applicationContext
-        .getSystemService(Context.SENSOR_SERVICE) as? SensorManager
-    private val linearAccelSensor = sensorManager?.getDefaultSensor(Sensor.TYPE_LINEAR_ACCELERATION)
-    private val accelerometerSensor = sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+    private val sensorManager: SensorManager? = try {
+        context.applicationContext.getSystemService(Context.SENSOR_SERVICE) as? SensorManager
+    } catch (t: Throwable) {
+        Log.w(TAG, "Failed to obtain SensorManager", t)
+        null
+    }
+    private val linearAccelSensor: Sensor? = try {
+        sensorManager?.getDefaultSensor(Sensor.TYPE_LINEAR_ACCELERATION)
+    } catch (t: Throwable) {
+        Log.w(TAG, "Failed to query TYPE_LINEAR_ACCELERATION sensor", t)
+        null
+    }
+    private val accelerometerSensor: Sensor? = try {
+        sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+    } catch (t: Throwable) {
+        Log.w(TAG, "Failed to query TYPE_ACCELEROMETER sensor", t)
+        null
+    }
     private val activeSensor: Sensor? = linearAccelSensor ?: accelerometerSensor
     private val usesLinearAcceleration: Boolean = linearAccelSensor != null
 
@@ -288,18 +332,41 @@ class ShakeDetector(
     private var isRegistered = false
 
     fun updateSensitivity(sensitivity: ShakeSensitivity) {
+        val prev = algorithm.thresholdMetersPerSecSq
         algorithm.thresholdMetersPerSecSq = sensitivity.thresholdMetersPerSecSq
+        if (Utils.isDebug && prev != sensitivity.thresholdMetersPerSecSq) {
+            Log.d(TAG, "Updated shake sensitivity to ${sensitivity.prefValue} (threshold=${sensitivity.thresholdMetersPerSecSq})")
+        }
     }
 
     fun start(): Boolean {
         if (isRegistered) return true
-        val manager = sensorManager ?: return false
-        val sensor = activeSensor ?: return false
+        val manager = sensorManager ?: run {
+            Log.w(TAG, "Cannot start shake detector: SensorManager is unavailable")
+            return false
+        }
+        val sensor = activeSensor ?: run {
+            Log.w(TAG, "Cannot start shake detector: no accelerometer sensor available")
+            return false
+        }
         algorithm.reset()
         return try {
             val registered = manager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_UI)
             isRegistered = registered
+            if (registered) {
+                if (Utils.isDebug) {
+                    Log.d(
+                        TAG,
+                        "Started shake detector (sensor=${sensor.name}, linear=$usesLinearAcceleration, threshold=${algorithm.thresholdMetersPerSecSq})"
+                    )
+                }
+            } else {
+                Log.w(TAG, "SensorManager.registerListener returned false for sensor=${sensor.name}")
+            }
             registered
+        } catch (se: SecurityException) {
+            Log.w(TAG, "Permission denied while registering shake sensor listener", se)
+            false
         } catch (t: Throwable) {
             Log.w(TAG, "Failed to register shake sensor listener", t)
             false
@@ -311,6 +378,9 @@ class ShakeDetector(
         isRegistered = false
         try {
             sensorManager?.unregisterListener(this)
+            if (Utils.isDebug) {
+                Log.d(TAG, "Stopped shake detector")
+            }
         } catch (t: Throwable) {
             Log.w(TAG, "Failed to unregister shake sensor listener", t)
         }
@@ -318,22 +388,34 @@ class ShakeDetector(
     }
 
     override fun onSensorChanged(event: SensorEvent?) {
-        val values = event?.values ?: return
-        if (values.size < 3) return
-        val nowMs = SystemClock.elapsedRealtime()
-        if (algorithm.onSample(values[0], values[1], values[2], usesLinearAcceleration, nowMs)) {
-            if (ShakeCoordinator.tryConsumeTrigger(nowMs)) {
-                try {
-                    onShake()
-                } catch (t: Throwable) {
-                    Log.e(TAG, "onShake callback failed", t)
+        try {
+            val values = event?.values ?: return
+            if (values.size < 3) return
+            val nowMs = SystemClock.elapsedRealtime()
+            if (algorithm.onSample(values[0], values[1], values[2], usesLinearAcceleration, nowMs)) {
+                if (ShakeCoordinator.tryConsumeTrigger(nowMs)) {
+                    if (Utils.isDebug) {
+                        Log.d(
+                            TAG,
+                            "Shake detected (linear=$usesLinearAcceleration, threshold=${algorithm.thresholdMetersPerSecSq})"
+                        )
+                    }
+                    try {
+                        onShake()
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "onShake callback failed", t)
+                    }
                 }
             }
+        } catch (t: Throwable) {
+            Log.e(TAG, "onSensorChanged failed", t)
         }
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
-        // No-op
+        if (Utils.isDebug && accuracy == SensorManager.SENSOR_STATUS_UNRELIABLE) {
+            Log.d(TAG, "Shake sensor reported unreliable accuracy (sensor=${sensor?.name})")
+        }
     }
 
     companion object {

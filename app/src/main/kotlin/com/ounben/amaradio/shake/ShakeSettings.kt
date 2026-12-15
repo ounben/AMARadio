@@ -1,7 +1,9 @@
 package com.ounben.amaradio.shake
 
 import android.content.SharedPreferences
+import android.util.Log
 import androidx.core.content.edit
+import com.ounben.amaradio.Utils
 import com.ounben.amaradio.station.DataRadioStation
 
 enum class ShakeActionMode(val prefValue: String) {
@@ -53,6 +55,8 @@ data class ShakeConfig(
 }
 
 object ShakeSettings {
+    private const val TAG = "ShakeSettings"
+
     const val PREF_ACTION = "settings_shake_action"
     const val PREF_RANDOM_SOURCE = "settings_shake_random_source"
     const val PREF_SENSITIVITY = "settings_shake_sensitivity"
@@ -73,42 +77,90 @@ object ShakeSettings {
         if (prefs == null) return ShakeConfig()
         return ShakeConfig(
             actionMode = ShakeActionMode.fromPrefValue(
-                prefs.getString(PREF_ACTION, ShakeActionMode.OFF.prefValue)
+                safeGetString(prefs, PREF_ACTION, ShakeActionMode.OFF.prefValue)
             ),
             randomSource = ShakeRandomSource.fromPrefValue(
-                prefs.getString(PREF_RANDOM_SOURCE, ShakeRandomSource.CURRENT_LIST.prefValue)
+                safeGetString(prefs, PREF_RANDOM_SOURCE, ShakeRandomSource.CURRENT_LIST.prefValue)
             ),
             sensitivity = ShakeSensitivity.fromPrefValue(
-                prefs.getString(PREF_SENSITIVITY, ShakeSensitivity.MEDIUM.prefValue)
+                safeGetString(prefs, PREF_SENSITIVITY, ShakeSensitivity.MEDIUM.prefValue)
             ),
-            workInBackground = prefs.getBoolean(PREF_WORK_IN_BACKGROUND, false),
-            ignoreWhileRecording = prefs.getBoolean(PREF_IGNORE_WHILE_RECORDING, true),
-            hapticFeedback = prefs.getBoolean(PREF_HAPTIC_FEEDBACK, true)
+            workInBackground = safeGetBoolean(prefs, PREF_WORK_IN_BACKGROUND, false),
+            ignoreWhileRecording = safeGetBoolean(prefs, PREF_IGNORE_WHILE_RECORDING, true),
+            hapticFeedback = safeGetBoolean(prefs, PREF_HAPTIC_FEEDBACK, true)
         )
     }
 
     fun saveActionMode(prefs: SharedPreferences?, mode: ShakeActionMode) {
-        prefs?.edit { putString(PREF_ACTION, mode.prefValue) }
+        safePutString(prefs, PREF_ACTION, mode.prefValue)
     }
 
     fun saveRandomSource(prefs: SharedPreferences?, source: ShakeRandomSource) {
-        prefs?.edit { putString(PREF_RANDOM_SOURCE, source.prefValue) }
+        safePutString(prefs, PREF_RANDOM_SOURCE, source.prefValue)
     }
 
     fun saveSensitivity(prefs: SharedPreferences?, sensitivity: ShakeSensitivity) {
-        prefs?.edit { putString(PREF_SENSITIVITY, sensitivity.prefValue) }
+        safePutString(prefs, PREF_SENSITIVITY, sensitivity.prefValue)
     }
 
     fun saveWorkInBackground(prefs: SharedPreferences?, enabled: Boolean) {
-        prefs?.edit { putBoolean(PREF_WORK_IN_BACKGROUND, enabled) }
+        safePutBoolean(prefs, PREF_WORK_IN_BACKGROUND, enabled)
     }
 
     fun saveIgnoreWhileRecording(prefs: SharedPreferences?, enabled: Boolean) {
-        prefs?.edit { putBoolean(PREF_IGNORE_WHILE_RECORDING, enabled) }
+        safePutBoolean(prefs, PREF_IGNORE_WHILE_RECORDING, enabled)
     }
 
     fun saveHapticFeedback(prefs: SharedPreferences?, enabled: Boolean) {
-        prefs?.edit { putBoolean(PREF_HAPTIC_FEEDBACK, enabled) }
+        safePutBoolean(prefs, PREF_HAPTIC_FEEDBACK, enabled)
+    }
+
+    private fun safeGetString(prefs: SharedPreferences, key: String, default: String): String {
+        return try {
+            prefs.getString(key, default) ?: default
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read string preference '$key', falling back to '$default'", t)
+            default
+        }
+    }
+
+    private fun safeGetBoolean(prefs: SharedPreferences, key: String, default: Boolean): Boolean {
+        return try {
+            prefs.getBoolean(key, default)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read boolean preference '$key', falling back to $default", t)
+            default
+        }
+    }
+
+    private fun safePutString(prefs: SharedPreferences?, key: String, value: String) {
+        if (prefs == null) {
+            Log.w(TAG, "Cannot save '$key=$value': SharedPreferences is null")
+            return
+        }
+        try {
+            prefs.edit { putString(key, value) }
+            if (Utils.isDebug) {
+                Log.d(TAG, "Saved $key=$value")
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to save string preference '$key=$value'", t)
+        }
+    }
+
+    private fun safePutBoolean(prefs: SharedPreferences?, key: String, value: Boolean) {
+        if (prefs == null) {
+            Log.w(TAG, "Cannot save '$key=$value': SharedPreferences is null")
+            return
+        }
+        try {
+            prefs.edit { putBoolean(key, value) }
+            if (Utils.isDebug) {
+                Log.d(TAG, "Saved $key=$value")
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to save boolean preference '$key=$value'", t)
+        }
     }
 
     /**

@@ -1,6 +1,7 @@
 package com.ounben.amaradio.ui
 
 import android.content.SharedPreferences
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -75,6 +76,8 @@ fun shakeConfigSummaryLabel(config: ShakeConfig): String {
     return parts.joinToString(" · ")
 }
 
+private const val SHAKE_DIALOG_TAG = "ShakeSettingsDialog"
+
 @Composable
 fun ShakeSettingsDialog(
     onDismiss: () -> Unit
@@ -83,12 +86,22 @@ fun ShakeSettingsDialog(
     val sharedPrefs = remember(context) {
         try {
             PreferenceManager.getDefaultSharedPreferences(context)
-        } catch (_: Exception) {
+        } catch (t: Throwable) {
+            Log.w(SHAKE_DIALOG_TAG, "Failed to obtain default SharedPreferences", t)
             null
         }
     }
-    val showRecorderOption = remember(context) { isRecordingFeatureEnabled(context) }
-    val hasVibrator = remember(context) { com.ounben.amaradio.shake.ShakeFeedback.isSupported(context) }
+    val showRecorderOption = remember(context) {
+        try {
+            isRecordingFeatureEnabled(context)
+        } catch (t: Throwable) {
+            Log.w(SHAKE_DIALOG_TAG, "Failed to check recording feature availability", t)
+            false
+        }
+    }
+    val hasVibrator = remember(context) {
+        com.ounben.amaradio.shake.ShakeFeedback.isSupported(context)
+    }
 
     var config by remember(sharedPrefs) { mutableStateOf(ShakeSettings.load(sharedPrefs)) }
 
@@ -97,18 +110,21 @@ fun ShakeSettingsDialog(
             if (key in ShakeSettings.ALL_PREF_KEYS) {
                 try {
                     config = ShakeSettings.load(prefs)
-                } catch (_: Exception) {
+                } catch (t: Throwable) {
+                    Log.w(SHAKE_DIALOG_TAG, "Failed to reload shake settings on pref change ($key)", t)
                 }
             }
         }
         try {
             sharedPrefs?.registerOnSharedPreferenceChangeListener(listener)
-        } catch (_: Exception) {
+        } catch (t: Throwable) {
+            Log.w(SHAKE_DIALOG_TAG, "Failed to register SharedPreferences listener", t)
         }
         onDispose {
             try {
                 sharedPrefs?.unregisterOnSharedPreferenceChangeListener(listener)
-            } catch (_: Exception) {
+            } catch (t: Throwable) {
+                Log.w(SHAKE_DIALOG_TAG, "Failed to unregister SharedPreferences listener", t)
             }
         }
     }

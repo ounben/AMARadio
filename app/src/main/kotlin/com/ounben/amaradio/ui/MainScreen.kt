@@ -362,36 +362,62 @@ fun MainScreen(
                 context = context,
                 sensitivity = shakeConfig.sensitivity,
                 onShake = {
-                    val cfg = latestShakeConfig
-                    if (!cfg.isEnabled) return@ShakeDetector
-                    val recordingActive = showRecorderFeature &&
-                        RecordManager.getInstance(context).recordingState.value.isRecording
-                    if (cfg.ignoreWhileRecording && recordingActive) {
-                        showAppToast(context, R.string.shake_ignored_recording_active)
-                        return@ShakeDetector
-                    }
-                    if (cfg.hapticFeedback) {
-                        com.ounben.amaradio.shake.ShakeFeedback.performHaptic(context)
-                    }
-                    when (cfg.actionMode) {
-                        com.ounben.amaradio.shake.ShakeActionMode.NEXT -> {
-                            shakeNextOriginStationUuid = latestCurrentStationUuid
-                            pendingShakeNextAnnouncementUntilMs = android.os.SystemClock.elapsedRealtime() + 4_000L
-                            playerViewModel.skipToNext()
+                    try {
+                        val cfg = latestShakeConfig
+                        if (!cfg.isEnabled) return@ShakeDetector
+                        val recordingActive = try {
+                            showRecorderFeature &&
+                                RecordManager.getInstance(context).recordingState.value.isRecording
+                        } catch (t: Throwable) {
+                            android.util.Log.w("MainScreen", "Failed to check recording state on shake", t)
+                            false
                         }
-                        com.ounben.amaradio.shake.ShakeActionMode.RANDOM -> {
-                            performShufflePlay(
-                                forceAllDatabase = cfg.randomSource == com.ounben.amaradio.shake.ShakeRandomSource.ALL_STATIONS,
-                                announceStation = true
+                        if (cfg.ignoreWhileRecording && recordingActive) {
+                            if (Utils.isDebug) {
+                                android.util.Log.d("MainScreen", "Foreground shake ignored: recording active")
+                            }
+                            showAppToast(context, R.string.shake_ignored_recording_active)
+                            return@ShakeDetector
+                        }
+                        if (Utils.isDebug) {
+                            android.util.Log.d(
+                                "MainScreen",
+                                "Foreground shake triggered (action=${cfg.actionMode}, source=${cfg.randomSource}, sensitivity=${cfg.sensitivity})"
                             )
                         }
-                        com.ounben.amaradio.shake.ShakeActionMode.OFF -> Unit
+                        if (cfg.hapticFeedback) {
+                            com.ounben.amaradio.shake.ShakeFeedback.performHaptic(context)
+                        }
+                        when (cfg.actionMode) {
+                            com.ounben.amaradio.shake.ShakeActionMode.NEXT -> {
+                                shakeNextOriginStationUuid = latestCurrentStationUuid
+                                pendingShakeNextAnnouncementUntilMs = android.os.SystemClock.elapsedRealtime() + 4_000L
+                                playerViewModel.skipToNext()
+                            }
+                            com.ounben.amaradio.shake.ShakeActionMode.RANDOM -> {
+                                performShufflePlay(
+                                    forceAllDatabase = cfg.randomSource == com.ounben.amaradio.shake.ShakeRandomSource.ALL_STATIONS,
+                                    announceStation = true
+                                )
+                            }
+                            com.ounben.amaradio.shake.ShakeActionMode.OFF -> Unit
+                        }
+                    } catch (t: Throwable) {
+                        android.util.Log.e("MainScreen", "Foreground shake handler failed", t)
                     }
                 }
             )
-            detector.start()
+            try {
+                detector.start()
+            } catch (t: Throwable) {
+                android.util.Log.w("MainScreen", "Failed to start foreground shake detector", t)
+            }
             onDispose {
-                detector.stop()
+                try {
+                    detector.stop()
+                } catch (t: Throwable) {
+                    android.util.Log.w("MainScreen", "Failed to stop foreground shake detector", t)
+                }
             }
         }
     }
