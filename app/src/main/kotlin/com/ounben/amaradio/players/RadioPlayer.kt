@@ -80,6 +80,7 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
 
     private fun prepareNewStream() {
         if (Utils.isDebug) Log.d(tag, "Preparing fresh stream state (instance remains)")
+        lastLiveInfo = null
         if (currentPlayer.isLocal) {
             currentPlayer.stop()
         }
@@ -400,6 +401,7 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
             cancelStationLinkRetrieval()
             currentStation = null
             currentTargetMediaItem = null
+            lastLiveInfo = null
 
             val audioSessionId = audioSessionId
             setState(PlayState.Idle, audioSessionId)
@@ -419,6 +421,7 @@ class RadioPlayer(private val mainContext: Context) : PlayerWrapper.PlayListener
             cancelStationLinkRetrieval()
             currentStation = null
             currentTargetMediaItem = null
+            lastLiveInfo = null
             setState(PlayState.Idle, audioSessionId)
             val allWrappers = listOfNotNull(localPlayer, castPlayer, fcastPlayer).distinct()
             allWrappers.forEach { wrapper ->

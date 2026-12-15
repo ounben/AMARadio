@@ -46,6 +46,7 @@ import com.ounben.amaradio.players.PlayerWrapper
 import com.ounben.amaradio.station.live.ShoutcastInfo
 import com.ounben.amaradio.station.live.StreamLiveInfo
 import okhttp3.OkHttpClient
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 @UnstableApi
@@ -68,6 +69,7 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
     
     private var playbackStartTime: Long = 0
     private var stationName: String? = null
+    private var lastMetadataTrackKey: String? = null
     @Volatile
     private var currentStationUuid: String? = null
 
@@ -222,6 +224,7 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
         val attributedContext = Utils.getAttributedContext(context)
         this.streamUrl = streamUrl
         this.stationName = metadata?.station?.toString() ?: metadata?.title?.toString()
+        this.lastMetadataTrackKey = null
         isHls = forceHls || Utils.urlIndicatesHlsStream(streamUrl)
         bytesTransferred = 0
         cancelStopTask()
@@ -295,6 +298,7 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
 
     override fun pause() {
         cancelStopTask()
+        lastMetadataTrackKey = null
         playerThreadHandler.post {
             val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
             try { cm?.unregisterNetworkCallback(networkCallback) } catch (_: Exception) {}
@@ -307,6 +311,8 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
     override fun stop() {
         cancelStopTask()
         isPlayingFlag = false
+        stationName = null
+        lastMetadataTrackKey = null
         if (playerThreadHandler.looper.thread.isAlive) {
             playerThreadHandler.post {
                 val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
@@ -325,6 +331,8 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
     override fun release() {
         cancelStopTask()
         isPlayingFlag = false
+        stationName = null
+        lastMetadataTrackKey = null
         stationAudioManager.removeListener(stationAudioListener)
         val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
         try { cm?.unregisterNetworkCallback(networkCallback) } catch (_: Exception) {}
@@ -503,23 +511,32 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
         }
 
         override fun onMetadata(metadata: Metadata) {
-            // Only process player metadata for Ogg (Vorbis) or HLS.
-            // For ICY (MP3/AAC), we strictly rely on IcyDataSource to prevent flickering.
+            // Process Ogg/Vorbis, Icecast headers, and ID3 frames (including HLS TIT1/TIT2/TPE1/TEXT/TXXX).
+            // For progressive ICY (MP3/AAC), IcyInfo is ignored in MetadataHandler so IcyDataSource stays authoritative.
             MetadataHandler.handleMetadata(
-                metadata,
-                onStreamLiveInfo = { onDataSourceStreamLiveInfo(it) },
+                metadata = metadata,
+                stationName = stationName,
+                onStreamLiveInfo = { liveInfo ->
+                    lastMetadataTrackKey = liveInfo.title.trim().lowercase(Locale.ROOT)
+                    onDataSourceStreamLiveInfo(liveInfo)
+                },
                 onShoutcastInfo = { onDataSourceShoutcastInfo(it) }
             )
         }
 
         override fun onMediaMetadataChanged(mediaMetadata: MediaMetadata) {
-            // For HLS streams, this is the primary way to get metadata updates.
-            // For ICY, MetadataHandler.handleMediaMetadata will filter out the 
-            // static station info to prevent the "disappearing metadata" issue.
+            // Fallback for HLS or streams that surface metadata only via MediaMetadata.
+            // Skip duplicate emission if onMetadata already emitted the same track (preserves richer ID3/JSON fields).
             MetadataHandler.handleMediaMetadata(
-                mediaMetadata,
-                stationName,
-                onStreamLiveInfo = { onDataSourceStreamLiveInfo(it) }
+                mediaMetadata = mediaMetadata,
+                stationName = stationName,
+                onStreamLiveInfo = { liveInfo ->
+                    val key = liveInfo.title.trim().lowercase(Locale.ROOT)
+                    if (key != lastMetadataTrackKey) {
+                        lastMetadataTrackKey = key
+                        onDataSourceStreamLiveInfo(liveInfo)
+                    }
+                }
             )
         }
     }

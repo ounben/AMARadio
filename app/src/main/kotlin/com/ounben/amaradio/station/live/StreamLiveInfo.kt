@@ -126,10 +126,39 @@ data class StreamLiveInfo(
             return null
         }
 
+        fun fromStructured(
+            artist: String = "",
+            track: String = "",
+            title: String = "",
+            album: String = "",
+            streamArtUrl: String = ""
+        ): StreamLiveInfo {
+            val cleanArtist = artist.trim()
+            val cleanTrack = track.trim()
+            val resolvedTitle = title.trim().ifEmpty {
+                when {
+                    cleanArtist.isNotEmpty() && cleanTrack.isNotEmpty() -> "$cleanArtist - $cleanTrack"
+                    cleanTrack.isNotEmpty() -> cleanTrack
+                    else -> cleanArtist
+                }
+            }
+            val cleanAlbum = album.trim()
+            val cleanArtUrl = streamArtUrl.trim().takeIf { isLikelyImageUrl(it) }.orEmpty()
+            return StreamLiveInfo(
+                rawMetadata = null,
+                title = resolvedTitle,
+                artist = cleanArtist,
+                track = cleanTrack,
+                album = cleanAlbum,
+                streamArtUrl = cleanArtUrl
+            )
+        }
+
         fun isLikelyImageUrl(raw: String): Boolean {
             return try {
                 val url = raw.trim()
-                if (!url.startsWith("http://", ignoreCase = true) && !url.startsWith("https://", ignoreCase = true)) {
+                val lower = url.lowercase(java.util.Locale.ROOT)
+                if (!lower.startsWith("http://") && !lower.startsWith("https://")) {
                     return false
                 }
                 IMAGE_EXT_REGEX.containsMatchIn(url) || IMAGE_PATH_HINT_REGEX.containsMatchIn(url)
