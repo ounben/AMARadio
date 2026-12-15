@@ -37,6 +37,9 @@ gradle/
 
 # Signing files
 .signing/
+keystore.properties
+*.jks
+*.keystore
 
 build/*
 .DS_Store

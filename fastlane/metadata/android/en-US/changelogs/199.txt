@@ -1,0 +1,5 @@
+New in 1.68 (since 1.67):
+- Dynamic Range Compression / Night Mode (#188, #191): Global or per-station compressor/limiter on Android 9+.
+- Shake Gesture (#195): Next or random station with sensitivity, background, recording & haptic options.
+- Accessibility & UI (#168, #194): Improved TalkBack semantics, unified contrast, Bedtime icon, and favicon tap fix.
+- Playback & Metadata (#198): Added HLS/ID3 (TIT1/TIT2/TPE1/TEXT/TXXX JSON) track metadata support and Android 15+ codec release fix.

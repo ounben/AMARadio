@@ -7,7 +7,7 @@ plugins {
 }
 
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-def appVersion = "1.67"
+def appVersion = "1.68"
 
 base {
     archivesName.set("AMARadio_${appVersion}")
@@ -92,7 +92,7 @@ android {
         minSdk 26
         targetSdk 37
 
-        versionCode 198
+        versionCode 199
         versionName appVersion
 
         vectorDrawables.useSupportLibrary = true
@@ -131,12 +131,50 @@ android {
     }
 
 
+    def keystorePropertiesFile = rootProject.file("keystore.properties")
+    def keystoreProperties = new Properties()
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+    }
+
+    def releaseStoreFilePath = (
+        providers.environmentVariable("AMARADIO_KEYSTORE_FILE").orNull
+            ?: keystoreProperties.getProperty("storeFile")
+    )?.trim()
+    def releaseStorePassword = providers.environmentVariable("AMARADIO_KEYSTORE_PASSWORD").orNull
+        ?: keystoreProperties.getProperty("storePassword")
+    def releaseKeyAlias = (
+        providers.environmentVariable("AMARADIO_KEY_ALIAS").orNull
+            ?: keystoreProperties.getProperty("keyAlias")
+    )?.trim()
+    def releaseKeyPassword = providers.environmentVariable("AMARADIO_KEY_PASSWORD").orNull
+        ?: keystoreProperties.getProperty("keyPassword")
+    def releaseKeystoreFile = releaseStoreFilePath ? rootProject.file(releaseStoreFilePath) : null
+    def hasReleaseSigning = releaseKeystoreFile != null &&
+        releaseKeystoreFile.exists() &&
+        releaseStorePassword &&
+        releaseKeyAlias &&
+        releaseKeyPassword
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile releaseKeystoreFile
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled = true
             shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig = signingConfigs.debug
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.release
+            }
             vcsInfo.include = false
             dependenciesInfo {
                 includeInApk = false
