@@ -20,6 +20,7 @@ data class EqualizerBandInfo(
 
 data class EqualizerUiState(
     val enabled: Boolean = false,
+    val activePreset: EqualizerPreset? = null,
     val presetIndex: Int = -1, // -1 = Custom
     val presetNames: List<String> = emptyList(),
     val bands: List<EqualizerBandInfo> = emptyList(),
@@ -46,23 +47,13 @@ class InAppEqualizerManager(
         private const val TAG = "InAppEqualizerManager"
         const val PREF_EQ_ENABLED = "in_app_eq_enabled"
         const val PREF_EQ_PRESET = "in_app_eq_preset"
+        const val PREF_EQ_PRESET_KEY = "in_app_eq_preset_key"
         const val PREF_EQ_BANDS = "in_app_eq_bands"
 
-        private val DEFAULT_CENTER_FREQS_HZ = listOf(60, 230, 910, 3600, 14000)
+        private val DEFAULT_CENTER_FREQS_HZ = EqualizerPreset.REFERENCE_CENTER_FREQS_HZ
         private const val DEFAULT_MIN_MB: Short = -1500
         private const val DEFAULT_MAX_MB: Short = 1500
         private const val MAX_SUPPORTED_BANDS = 64
-        private const val MAX_SUPPORTED_PRESETS = 128
-
-        private val FALLBACK_PRESETS: List<Pair<String, List<Short>>> = listOf(
-            "Flat" to listOf(0, 0, 0, 0, 0),
-            "Bass Boost" to listOf(500, 300, 0, 0, 100),
-            "Vocal" to listOf(-200, 100, 400, 300, -100),
-            "Pop" to listOf(-100, 200, 400, 200, -100),
-            "Rock" to listOf(400, 200, -100, 300, 400),
-            "Jazz" to listOf(300, 100, -100, 200, 300),
-            "Classical" to listOf(400, 200, -100, 200, 300)
-        )
 
         fun formatFrequency(freqHz: Int): String {
             return if (freqHz >= 1000) {
@@ -95,8 +86,6 @@ class InAppEqualizerManager(
     private var cachedCenterFreqsHz: List<Int> = DEFAULT_CENTER_FREQS_HZ
     private var cachedMinMb: Short = DEFAULT_MIN_MB
     private var cachedMaxMb: Short = DEFAULT_MAX_MB
-    private var cachedPresetNames: List<String> = FALLBACK_PRESETS.map { it.first }
-    private var hasRealHardwareMetadata: Boolean = false
 
     private val _uiState = MutableStateFlow(buildUiStateLocked(null))
     val uiState: StateFlow<EqualizerUiState> = _uiState.asStateFlow()
@@ -110,9 +99,7 @@ class InAppEqualizerManager(
         }
 
     fun getPresetDisplayName(presetIndex: Int): String? {
-        synchronized(lock) {
-            return cachedPresetNames.getOrNull(presetIndex)
-        }
+        return EqualizerPreset.fromIndex(presetIndex)?.key
     }
 
     /**
@@ -227,10 +214,15 @@ class InAppEqualizerManager(
                 } else {
                     if (enabled) {
                         val existing = stationAudioManager.getStationEqProfile(stationUuid)
-                        val initialProfile = existing ?: StationEqProfile(
-                            presetIndex = readGlobalPresetSafe(),
-                            bands = loadGlobalBandLevelsLocked().ifEmpty { List(cachedCenterFreqsHz.size) { 0.toShort() } }
-                        )
+                        val initialProfile = existing ?: run {
+                            val globalBands = loadGlobalBandLevelsLocked()
+                            val globalPreset = resolveGlobalPresetLocked(globalBands)
+                            val resolvedBands = resolveBandsForCurrentLayoutLocked(globalPreset, globalBands)
+                            StationEqProfile(
+                                presetIndex = globalPreset?.ordinal ?: -1,
+                                bands = resolvedBands
+                            )
+                        }
                         stationAudioManager.setStationEqProfile(stationUuid, initialProfile)
                     } else {
                         stationAudioManager.setStationEqProfile(stationUuid, null)
@@ -252,11 +244,12 @@ class InAppEqualizerManager(
                 if (bandIndex !in 0 until bandCount) return
                 val clamped = coerceBandLevelLocked(levelMb)
 
-                val currentLevels = loadTargetBandLevelsLocked(stationUuid).toMutableList()
+                val currentLevels = loadResolvedTargetBandLevelsLocked(stationUuid).toMutableList()
                 while (currentLevels.size < bandCount) currentLevels.add(0)
                 currentLevels[bandIndex] = clamped
 
-                saveTargetProfileLocked(stationUuid, presetIndex = -1, bands = currentLevels)
+                // Manual slider adjustment deselects any active preset without resetting the sliders
+                saveTargetProfileLocked(stationUuid, preset = null, bands = currentLevels)
                 syncHardwareAfterEditLocked(audioSessionId)
                 refreshUiStateLocked()
             } catch (t: Throwable) {
@@ -265,34 +258,37 @@ class InAppEqualizerManager(
         }
     }
 
-    fun selectPreset(presetIndex: Int, audioSessionId: Int, stationUuid: String? = null) {
+    fun selectPreset(preset: EqualizerPreset, audioSessionId: Int, stationUuid: String? = null) {
         synchronized(lock) {
             try {
-                if (presetIndex !in cachedPresetNames.indices) return
-
-                val eq = if (audioSessionId > 0) ensureHardwareAttachedLocked(audioSessionId) else equalizer
-                val resolvedLevels: List<Short> = if (eq != null && hasRealHardwareMetadata) {
-                    resolveHardwarePresetLevelsLocked(eq, presetIndex)
-                } else {
-                    FALLBACK_PRESETS.getOrNull(presetIndex)?.second?.map {
-                        coerceBandLevelLocked(it)
-                    } ?: List(cachedCenterFreqsHz.size) { 0.toShort() }
+                if (audioSessionId > 0) {
+                    ensureHardwareAttachedLocked(audioSessionId)
                 }
+                val minMb = currentMinMbLocked()
+                val maxMb = currentMaxMbLocked()
+                val mappedLevels = preset.toBandLevelsMb(cachedCenterFreqsHz, minMb, maxMb)
 
-                saveTargetProfileLocked(stationUuid, presetIndex = presetIndex, bands = resolvedLevels)
+                saveTargetProfileLocked(stationUuid, preset = preset, bands = mappedLevels)
                 syncHardwareAfterEditLocked(audioSessionId)
                 refreshUiStateLocked()
             } catch (t: Throwable) {
-                Log.e(TAG, "Failed to select equalizer preset $presetIndex", t)
+                Log.e(TAG, "Failed to select equalizer preset ${preset.key}", t)
             }
         }
+    }
+
+    fun selectPreset(presetIndex: Int, audioSessionId: Int, stationUuid: String? = null) {
+        val preset = EqualizerPreset.fromIndex(presetIndex) ?: return
+        selectPreset(preset, audioSessionId, stationUuid)
     }
 
     fun reset(audioSessionId: Int, stationUuid: String? = null) {
         synchronized(lock) {
             try {
-                val zeroBands = List(cachedCenterFreqsHz.size) { 0.toShort() }
-                saveTargetProfileLocked(stationUuid, presetIndex = -1, bands = zeroBands)
+                val minMb = currentMinMbLocked()
+                val maxMb = currentMaxMbLocked()
+                val flatBands = EqualizerPreset.FLAT.toBandLevelsMb(cachedCenterFreqsHz, minMb, maxMb)
+                saveTargetProfileLocked(stationUuid, preset = EqualizerPreset.FLAT, bands = flatBands)
                 syncHardwareAfterEditLocked(audioSessionId)
                 refreshUiStateLocked()
             } catch (t: Throwable) {
@@ -309,6 +305,21 @@ class InAppEqualizerManager(
             -1
         }
     }
+
+    private fun readGlobalPresetKeySafe(): String? {
+        return try {
+            sharedPref?.getString(PREF_EQ_PRESET_KEY, null)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read global EQ preset key preference", t)
+            null
+        }
+    }
+
+    private fun currentMinMbLocked(): Short =
+        if (cachedMinMb < cachedMaxMb) cachedMinMb else DEFAULT_MIN_MB
+
+    private fun currentMaxMbLocked(): Short =
+        if (cachedMinMb < cachedMaxMb) cachedMaxMb else DEFAULT_MAX_MB
 
     private fun coerceBandLevelLocked(levelMb: Short): Short {
         val min = if (cachedMinMb < cachedMaxMb) cachedMinMb else DEFAULT_MIN_MB
@@ -382,84 +393,12 @@ class InAppEqualizerManager(
             val freqs = (0 until bandCount).map { idx ->
                 (eq.getCenterFreq(idx.toShort()) / 1000).coerceAtLeast(1)
             }
-            val presetCount = eq.numberOfPresets.toInt()
-            val presets = if (presetCount in 1..MAX_SUPPORTED_PRESETS) {
-                (0 until presetCount).map { idx ->
-                    sanitizePresetName(eq.getPresetName(idx.toShort()), idx)
-                }
-            } else {
-                null
-            }
 
             cachedMinMb = validMin
             cachedMaxMb = validMax
             cachedCenterFreqsHz = freqs
-            if (presets != null) {
-                cachedPresetNames = presets
-            }
-            hasRealHardwareMetadata = true
         } catch (t: Throwable) {
             Log.w(TAG, "Failed to read hardware EQ metadata", t)
-        }
-    }
-
-    private fun sanitizePresetName(rawName: String?, index: Int): String {
-        val trimmed = rawName?.trim().orEmpty()
-        if (trimmed.isBlank()) return "Preset ${index + 1}"
-
-        val lower = trimmed.lowercase(java.util.Locale.US)
-
-        return when {
-            lower.startsWith("flat") -> "Flat"
-            lower.startsWith("hip hop") || lower.startsWith("hiphop") || lower.startsWith("hip-hop") -> "Hip Hop"
-            lower.startsWith("danc") -> "Dance"
-            lower.contains("metal") -> "Metal"
-            lower.startsWith("pop") -> "Pop"
-            lower.startsWith("rock") -> "Rock"
-            lower.startsWith("jazz") -> "Jazz"
-            lower.startsWith("folk") -> "Folk"
-            lower.startsWith("classic") -> "Classical"
-            lower.startsWith("vocal") || lower.startsWith("voice") -> "Vocal"
-            lower.startsWith("bass") -> if (lower.contains("boost")) "Bass Boost" else "Bass"
-            lower.startsWith("treble") -> if (lower.contains("boost")) "Treble Boost" else "Treble"
-            lower.startsWith("acoust") -> "Acoustic"
-            lower.startsWith("electr") -> "Electronic"
-            lower.startsWith("latin") -> "Latin"
-            lower.startsWith("loung") -> "Lounge"
-            lower.startsWith("piano") -> "Piano"
-            lower.startsWith("r&b") || lower.startsWith("rnb") -> "R&B"
-            lower.startsWith("speech") || lower.startsWith("spoken") -> "Speech"
-            lower.startsWith("small") -> "Small Speakers"
-            else -> {
-                var clean = trimmed
-                val suffixes = listOf("eical", "etal", "ical")
-                for (s in suffixes) {
-                    if (clean.lowercase(java.util.Locale.US).endsWith(s) && !clean.equals("Classical", ignoreCase = true)) {
-                        clean = clean.dropLast(s.length).trim()
-                    }
-                }
-                clean.ifBlank { "Preset ${index + 1}" }
-            }
-        }
-    }
-
-    /**
-     * Reads band levels for [presetIndex] from hardware without leaving the wrong preset active
-     * (caller immediately calls [applyEffectiveProfileLocked] right afterward).
-     */
-    private fun resolveHardwarePresetLevelsLocked(eq: Equalizer, presetIndex: Int): List<Short> {
-        return try {
-            val presetCount = eq.numberOfPresets.toInt()
-            val bandCount = eq.numberOfBands.toInt()
-            if (presetIndex in 0 until presetCount && bandCount in 1..MAX_SUPPORTED_BANDS) {
-                eq.usePreset(presetIndex.toShort())
-                (0 until bandCount).map { idx -> coerceBandLevelLocked(eq.getBandLevel(idx.toShort())) }
-            } else {
-                List(cachedCenterFreqsHz.size) { 0.toShort() }
-            }
-        } catch (t: Throwable) {
-            Log.w(TAG, "Failed to resolve hardware preset $presetIndex", t)
-            List(cachedCenterFreqsHz.size) { 0.toShort() }
         }
     }
 
@@ -468,27 +407,96 @@ class InAppEqualizerManager(
         try {
             val stationOverride = stationAudioManager.getStationEqProfile(activeStationUuid)
             val effectiveEnabled = stationOverride != null || isGlobalEnabled
-            val effectivePreset = stationOverride?.presetIndex ?: readGlobalPresetSafe()
-            val effectiveBands = stationOverride?.bands ?: loadGlobalBandLevelsLocked()
-
             if (!effectiveEnabled) {
                 eq.enabled = false
                 return
             }
 
-            val bandCount = eq.numberOfBands.toInt().coerceAtLeast(0)
-            val presetCount = eq.numberOfPresets.toInt().coerceAtLeast(0)
-            if (effectivePreset in 0 until presetCount) {
-                eq.usePreset(effectivePreset.toShort())
+            val savedBands = stationOverride?.bands ?: loadGlobalBandLevelsLocked()
+            val activePreset = if (stationOverride != null) {
+                resolveStationPresetLocked(stationOverride)
             } else {
-                for (i in 0 until bandCount) {
-                    val lvl = coerceBandLevelLocked(effectiveBands.getOrElse(i) { 0.toShort() })
-                    eq.setBandLevel(i.toShort(), lvl)
-                }
+                resolveGlobalPresetLocked(savedBands)
+            }
+            val effectiveBands = resolveBandsForCurrentLayoutLocked(activePreset, savedBands)
+
+            val bandCount = eq.numberOfBands.toInt().coerceAtLeast(0)
+            for (i in 0 until bandCount) {
+                val lvl = coerceBandLevelLocked(effectiveBands.getOrElse(i) { 0.toShort() })
+                eq.setBandLevel(i.toShort(), lvl)
             }
             eq.enabled = true
         } catch (t: Throwable) {
             Log.w(TAG, "Failed to apply effective EQ profile", t)
+        }
+    }
+
+    private fun resolveGlobalPresetLocked(savedBands: List<Short>): EqualizerPreset? {
+        val rawKey = readGlobalPresetKeySafe()
+        if (rawKey != null) {
+            val keyedPreset = EqualizerPreset.fromKey(rawKey) ?: return null
+            return validatePresetAgainstBandsLocked(keyedPreset, savedBands)
+        }
+
+        val legacyIndex = readGlobalPresetSafe()
+        if (legacyIndex >= 0) {
+            val indexedPreset = EqualizerPreset.fromIndex(legacyIndex)
+            return if (indexedPreset != null) {
+                validatePresetAgainstBandsLocked(indexedPreset, savedBands)
+            } else {
+                null
+            }
+        }
+
+        // Untouched initial global state (no saved bands and no explicit custom key) starts Flat
+        return if (savedBands.isEmpty()) EqualizerPreset.FLAT else null
+    }
+
+    private fun resolveStationPresetLocked(profile: StationEqProfile): EqualizerPreset? {
+        val indexedPreset = EqualizerPreset.fromIndex(profile.presetIndex)
+        if (indexedPreset != null) {
+            return validatePresetAgainstBandsLocked(indexedPreset, profile.bands)
+        }
+        return if (profile.bands.isEmpty()) EqualizerPreset.FLAT else null
+    }
+
+    private fun validatePresetAgainstBandsLocked(
+        candidate: EqualizerPreset,
+        savedBands: List<Short>
+    ): EqualizerPreset? {
+        if (savedBands.isEmpty()) return candidate
+        val minMb = currentMinMbLocked()
+        val maxMb = currentMaxMbLocked()
+        if (savedBands.size == cachedCenterFreqsHz.size) {
+            return if (candidate.matchesBands(savedBands, cachedCenterFreqsHz, minMb, maxMb)) {
+                candidate
+            } else {
+                null
+            }
+        }
+        // If band layout changed (e.g. before hardware attached vs 7/10-band device), verify
+        // against the default 5-band reference curve before re-projecting the preset.
+        return if (
+            savedBands.size == DEFAULT_CENTER_FREQS_HZ.size &&
+            candidate.matchesBands(savedBands, DEFAULT_CENTER_FREQS_HZ, DEFAULT_MIN_MB, DEFAULT_MAX_MB)
+        ) {
+            candidate
+        } else {
+            null
+        }
+    }
+
+    private fun resolveBandsForCurrentLayoutLocked(
+        activePreset: EqualizerPreset?,
+        savedBands: List<Short>
+    ): List<Short> {
+        val minMb = currentMinMbLocked()
+        val maxMb = currentMaxMbLocked()
+        if (activePreset != null) {
+            return activePreset.toBandLevelsMb(cachedCenterFreqsHz, minMb, maxMb)
+        }
+        return List(cachedCenterFreqsHz.size) { idx ->
+            savedBands.getOrElse(idx) { 0.toShort() }.coerceIn(minMb, maxMb)
         }
     }
 
@@ -502,19 +510,30 @@ class InAppEqualizerManager(
         return StationAudioManager.parseBands(raw)
     }
 
-    private fun loadTargetBandLevelsLocked(stationUuid: String?): List<Short> {
+    private fun loadResolvedTargetBandLevelsLocked(stationUuid: String?): List<Short> {
         return if (stationUuid == null) {
-            loadGlobalBandLevelsLocked()
+            val savedBands = loadGlobalBandLevelsLocked()
+            val activePreset = resolveGlobalPresetLocked(savedBands)
+            resolveBandsForCurrentLayoutLocked(activePreset, savedBands)
         } else {
-            stationAudioManager.getStationEqProfile(stationUuid)?.bands ?: emptyList()
+            val profile = stationAudioManager.getStationEqProfile(stationUuid)
+            val savedBands = profile?.bands ?: emptyList()
+            val activePreset = profile?.let { resolveStationPresetLocked(it) }
+            resolveBandsForCurrentLayoutLocked(activePreset, savedBands)
         }
     }
 
-    private fun saveTargetProfileLocked(stationUuid: String?, presetIndex: Int, bands: List<Short>) {
+    private fun saveTargetProfileLocked(
+        stationUuid: String?,
+        preset: EqualizerPreset?,
+        bands: List<Short>
+    ) {
+        val presetIndex = preset?.ordinal ?: -1
         if (stationUuid == null) {
             try {
                 sharedPref?.edit {
                     putInt(PREF_EQ_PRESET, presetIndex)
+                    putString(PREF_EQ_PRESET_KEY, preset?.key ?: "")
                     putString(PREF_EQ_BANDS, StationAudioManager.serializeBands(bands))
                 }
             } catch (t: Throwable) {
@@ -535,38 +554,38 @@ class InAppEqualizerManager(
     private fun buildUiStateLocked(targetStationUuid: String?): EqualizerUiState {
         return try {
             val isEnabled: Boolean
-            val presetIndex: Int
+            val activePreset: EqualizerPreset?
             val savedBands: List<Short>
 
             if (targetStationUuid == null) {
                 isEnabled = isGlobalEnabled
-                presetIndex = readGlobalPresetSafe()
                 savedBands = loadGlobalBandLevelsLocked()
+                activePreset = resolveGlobalPresetLocked(savedBands)
             } else {
                 val override = stationAudioManager.getStationEqProfile(targetStationUuid)
                 isEnabled = override != null
-                presetIndex = override?.presetIndex ?: -1
                 savedBands = override?.bands ?: emptyList()
+                activePreset = if (override != null) resolveStationPresetLocked(override) else null
             }
 
-            val minMb = if (cachedMinMb < cachedMaxMb) cachedMinMb else DEFAULT_MIN_MB
-            val maxMb = if (cachedMinMb < cachedMaxMb) cachedMaxMb else DEFAULT_MAX_MB
+            val minMb = currentMinMbLocked()
+            val maxMb = currentMaxMbLocked()
+            val resolvedLevels = resolveBandsForCurrentLayoutLocked(activePreset, savedBands)
             val bands = cachedCenterFreqsHz.mapIndexed { idx, freq ->
-                val lvl = savedBands.getOrElse(idx) { 0.toShort() }.coerceIn(minMb, maxMb)
                 EqualizerBandInfo(
                     index = idx,
                     centerFreqHz = freq,
-                    levelMb = lvl,
+                    levelMb = resolvedLevels.getOrElse(idx) { 0.toShort() }.coerceIn(minMb, maxMb),
                     minMb = minMb,
                     maxMb = maxMb
                 )
             }
-            val validPreset = if (presetIndex in cachedPresetNames.indices) presetIndex else -1
 
             EqualizerUiState(
                 enabled = isEnabled,
-                presetIndex = validPreset,
-                presetNames = cachedPresetNames,
+                activePreset = activePreset,
+                presetIndex = activePreset?.ordinal ?: -1,
+                presetNames = EqualizerPreset.entries.map { it.key },
                 bands = bands,
                 isAttachedToSession = equalizer != null && attachedSessionId > 0,
                 isSupported = hardwareSupported,

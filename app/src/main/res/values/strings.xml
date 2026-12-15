@@ -206,6 +206,15 @@
     <string name="eq_using_global">Using global equalizer</string>
     <string name="eq_active_on_playback">Settings will apply when playback starts</string>
     <string name="eq_not_supported">Equalizer is not supported on this device</string>
+    <string name="eq_presets_label">Presets</string>
+    <string name="eq_preset_flat">Flat</string>
+    <string name="eq_preset_voice">Voice</string>
+    <string name="eq_preset_bass_boost">Bass Boost</string>
+    <string name="eq_preset_clarity">Clarity</string>
+    <string name="eq_preset_music">Music</string>
+    <string name="eq_preset_night">Night</string>
+    <string name="eq_preset_custom">Custom</string>
+    <string name="eq_preset_content_desc">%1$s equalizer preset</string>
     <string name="settings_cover_art_lookup">Online album art lookup</string>
     <string name="cover_art_provider_off">Off (station logo only)</string>
     <string name="cover_art_provider_musicbrainz" translatable="false">MusicBrainz</string>

@@ -28,6 +28,7 @@ import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.R
 import com.ounben.amaradio.Utils
 import com.ounben.amaradio.audio.DynamicRangeCompressionMode
+import com.ounben.amaradio.audio.EqualizerPreset
 import com.ounben.amaradio.audio.InAppEqualizerManager
 import com.ounben.amaradio.audio.StationAudioManager
 import com.ounben.amaradio.players.exoplayer.VolumeNormalizationAudioProcessor
@@ -327,6 +328,99 @@ fun InAppEqualizerDialog(
                         color = MaterialTheme.colorScheme.error
                     )
                 } else {
+                    // 2x3 International Equalizer Presets Grid
+                    val presetRows = remember { EqualizerPreset.entries.chunked(3) }
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(R.string.eq_presets_label),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1
+                            )
+                            if (uiState.enabled && uiState.activePreset == null) {
+                                Text(
+                                    text = stringResource(R.string.eq_preset_custom),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AmaradioAmber,
+                                    maxLines = 1
+                                )
+                            }
+                        }
+
+                        presetRows.forEach { rowPresets ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                rowPresets.forEach { preset ->
+                                    val isSelected = uiState.activePreset == preset
+                                    val presetLabel = equalizerPresetLabel(preset)
+                                    val presetContentDesc = stringResource(
+                                        R.string.eq_preset_content_desc,
+                                        presetLabel
+                                    )
+                                    FilterChip(
+                                        selected = isSelected,
+                                        onClick = {
+                                            eqManager.selectPreset(
+                                                preset = preset,
+                                                audioSessionId = PlayerServiceUtil.getAudioSessionId(),
+                                                stationUuid = stationUuid
+                                            )
+                                        },
+                                        enabled = uiState.enabled,
+                                        label = {
+                                            Box(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Text(
+                                                    text = presetLabel,
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                            }
+                                        },
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .heightIn(min = 40.dp)
+                                            .semantics {
+                                                contentDescription = presetContentDesc
+                                            },
+                                        border = BorderStroke(
+                                            width = if (isSelected && uiState.enabled) 1.5.dp else 1.dp,
+                                            color = when {
+                                                !uiState.enabled -> MaterialTheme.colorScheme.outline.copy(alpha = 0.38f)
+                                                isSelected -> AmaradioAmber
+                                                else -> MaterialTheme.colorScheme.outline
+                                            }
+                                        ),
+                                        colors = FilterChipDefaults.filterChipColors(
+                                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                            labelColor = MaterialTheme.colorScheme.onSurface,
+                                            selectedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                            selectedLabelColor = AmaradioAmber,
+                                            disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                                            disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                                            disabledSelectedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                                        )
+                                    )
+                                }
+                            }
+                        }
+                    }
+
                     // Band Sliders (5 bands typically: 60Hz, 230Hz, 910Hz, 3.6kHz, 14kHz)
                     uiState.bands.forEach { band ->
                         val freqLabel = remember(band.centerFreqHz) {
@@ -432,17 +526,25 @@ fun InAppEqualizerDialog(
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                val canReset = uiState.enabled && (
+                    uiState.bands.any { it.levelMb != 0.toShort() } ||
+                        uiState.activePreset != EqualizerPreset.FLAT
+                    )
                 TextButton(
                     onClick = {
                         eqManager.reset(PlayerServiceUtil.getAudioSessionId(), stationUuid)
                     },
-                    enabled = uiState.enabled && uiState.bands.any { it.levelMb != 0.toShort() },
+                    enabled = canReset,
                     modifier = Modifier.heightIn(min = 48.dp),
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
                 ) {
                     Text(
                         text = stringResource(R.string.action_reset),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = if (canReset) {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        } else {
+                            MaterialTheme.colorScheme.outline
+                        }
                     )
                 }
                 TextButton(
@@ -458,6 +560,18 @@ fun InAppEqualizerDialog(
                 }
             }
         }
+    }
+}
+
+@Composable
+fun equalizerPresetLabel(preset: EqualizerPreset): String {
+    return when (preset) {
+        EqualizerPreset.FLAT -> stringResource(R.string.eq_preset_flat)
+        EqualizerPreset.VOICE -> stringResource(R.string.eq_preset_voice)
+        EqualizerPreset.BASS_BOOST -> stringResource(R.string.eq_preset_bass_boost)
+        EqualizerPreset.CLARITY -> stringResource(R.string.eq_preset_clarity)
+        EqualizerPreset.MUSIC -> stringResource(R.string.eq_preset_music)
+        EqualizerPreset.NIGHT -> stringResource(R.string.eq_preset_night)
     }
 }
 
