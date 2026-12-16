@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">Detecció de sacsejades equilibrada</string>
     <string name="shake_work_in_background">També en segon pla / pantalla apagada</string>
     <string name="shake_work_in_background_desc">Actiu en segon pla només mentre s\'està reproduint</string>
+    <string name="eq_preset_bass_boost">Reforç de greus</string>
+    <string name="eq_preset_clarity">Claredat</string>
+    <string name="eq_preset_content_desc">Preajust de l\'equalitzador %1$s</string>
+    <string name="eq_preset_custom">Personalitzat</string>
+    <string name="eq_preset_flat">Pla</string>
+    <string name="eq_preset_music">Música</string>
+    <string name="eq_preset_night">Nit</string>
+    <string name="eq_preset_voice">Veu</string>
+    <string name="eq_presets_label">Preajustos</string>
 </resources>

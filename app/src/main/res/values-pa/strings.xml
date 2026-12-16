@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">ਸੰਤੁਲਿਤ ਹਿਲਾਉਣ ਦੀ ਪਛਾਣ</string>
     <string name="shake_work_in_background">ਪਿਛੋਕੜ / ਸਕ੍ਰੀਨ ਬੰਦ ਹੋਣ \'ਤੇ ਵੀ</string>
     <string name="shake_work_in_background_desc">ਸਿਰਫ਼ ਪਲੇਬੈਕ ਚੱਲਣ ਵੇਲੇ ਹੀ ਪਿਛੋਕੜ ਵਿੱਚ ਸਰਗਰਮ</string>
+    <string name="eq_preset_bass_boost">ਬਾਸ ਬੂਸਟ</string>
+    <string name="eq_preset_clarity">ਸਪਸ਼ਟਤਾ</string>
+    <string name="eq_preset_content_desc">%1$s ਇਕੁਅਲਾਈਜ਼ਰ ਪ੍ਰੀਸੈਟ</string>
+    <string name="eq_preset_custom">ਕਸਟਮ</string>
+    <string name="eq_preset_flat">ਸਮਤਲ</string>
+    <string name="eq_preset_music">ਸੰਗੀਤ</string>
+    <string name="eq_preset_night">ਰਾਤ</string>
+    <string name="eq_preset_voice">ਆਵਾਜ਼</string>
+    <string name="eq_presets_label">ਪ੍ਰੀਸੈਟਸ</string>
 </resources>

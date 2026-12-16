@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Uravnoteženo zaznavanje stresanja</string>
     <string name="shake_work_in_background">Tudi v ozadju / ob izklopljenem zaslonu</string>
     <string name="shake_work_in_background_desc">Aktivno v ozadju le med predvajanjem</string>
+    <string name="eq_preset_bass_boost">Ojačitev nizkih tonov</string>
+    <string name="eq_preset_clarity">Jasnost</string>
+    <string name="eq_preset_content_desc">Prednastavitev izenačevalnika %1$s</string>
+    <string name="eq_preset_custom">Po meri</string>
+    <string name="eq_preset_flat">Raven</string>
+    <string name="eq_preset_music">Glasba</string>
+    <string name="eq_preset_night">Noč</string>
+    <string name="eq_preset_voice">Glas</string>
+    <string name="eq_presets_label">Prednastavitve</string>
 </resources>

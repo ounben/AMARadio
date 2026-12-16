@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Deteção de agitação equilibrada</string>
     <string name="shake_work_in_background">Também em segundo plano / ecrã desligado</string>
     <string name="shake_work_in_background_desc">Ativo em segundo plano apenas enquanto a reprodução está em curso</string>
+    <string name="eq_preset_bass_boost">Reforço de graves</string>
+    <string name="eq_preset_clarity">Clareza</string>
+    <string name="eq_preset_content_desc">Predefinição do equalizador %1$s</string>
+    <string name="eq_preset_custom">Personalizado</string>
+    <string name="eq_preset_flat">Plano</string>
+    <string name="eq_preset_music">Música</string>
+    <string name="eq_preset_night">Noite</string>
+    <string name="eq_preset_voice">Voz</string>
+    <string name="eq_presets_label">Predefinições</string>
 </resources>

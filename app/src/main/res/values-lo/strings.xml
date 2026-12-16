@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">ການກວດຈັບການສັ່ນແບບສົມດຸນ</string>
     <string name="shake_work_in_background">ໃນພື້ນຫຼັງ / ປິດໜ້າຈໍນຳ</string>
     <string name="shake_work_in_background_desc">ເຮັດວຽກໃນພື້ນຫຼັງສະເພາະຕອນທີ່ກຳລັງຫຼິ້ນຢູ່</string>
+    <string name="eq_preset_bass_boost">ເພີ່ມສຽງເບສ</string>
+    <string name="eq_preset_clarity">ຄວາມຊັດເຈນ</string>
+    <string name="eq_preset_content_desc">ຄ່າຕັ້ງໄວ້ລ່ວງໜ້າອີຄວໍໄລເຊີ %1$s</string>
+    <string name="eq_preset_custom">ກຳນົດເອງ</string>
+    <string name="eq_preset_flat">ຮາບພຽງ</string>
+    <string name="eq_preset_music">ດົນຕີ</string>
+    <string name="eq_preset_night">ກາງຄືນ</string>
+    <string name="eq_preset_voice">ສຽງ</string>
+    <string name="eq_presets_label">ຄ່າຕັ້ງໄວ້ລ່ວງໜ້າ</string>
 </resources>

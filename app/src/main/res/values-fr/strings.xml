@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Détection de secousse équilibrée</string>
     <string name="shake_work_in_background">Aussi en arrière-plan / écran éteint</string>
     <string name="shake_work_in_background_desc">Actif en arrière-plan uniquement pendant la lecture</string>
+    <string name="eq_preset_bass_boost">Amplification des basses</string>
+    <string name="eq_preset_clarity">Clarté</string>
+    <string name="eq_preset_content_desc">Préréglage d\'égaliseur %1$s</string>
+    <string name="eq_preset_custom">Personnalisé</string>
+    <string name="eq_preset_flat">Plat</string>
+    <string name="eq_preset_music">Musique</string>
+    <string name="eq_preset_night">Nuit</string>
+    <string name="eq_preset_voice">Voix</string>
+    <string name="eq_presets_label">Préréglages</string>
 </resources>

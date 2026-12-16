@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">დაბალანსებული შენჯღრევის ამოცნობა</string>
     <string name="shake_work_in_background">ასევე ფონზე / გამორთულ ეკრანზე</string>
     <string name="shake_work_in_background_desc">ფონზე აქტიურია მხოლოდ დაკვრის მიმდინარეობისას</string>
+    <string name="eq_preset_bass_boost">ბასის გაძლიერება</string>
+    <string name="eq_preset_clarity">სიცხადე</string>
+    <string name="eq_preset_content_desc">%1$s ექვალაიზერის წინასწარ პარამეტრი</string>
+    <string name="eq_preset_custom">მორგებული</string>
+    <string name="eq_preset_flat">სწორი</string>
+    <string name="eq_preset_music">მუსიკა</string>
+    <string name="eq_preset_night">ღამე</string>
+    <string name="eq_preset_voice">ხმა</string>
+    <string name="eq_presets_label">წინასწარ პარამეტრები</string>
 </resources>

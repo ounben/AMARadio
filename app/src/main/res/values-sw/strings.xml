@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Utambuzi wa mtikiso uliosawazishwa</string>
     <string name="shake_work_in_background">Pia chinichini / skrini ikiwa imezimwa</string>
     <string name="shake_work_in_background_desc">Inatumika chinichini tu wakati uchezaji unaendelea</string>
+    <string name="eq_preset_bass_boost">Kuongeza besi</string>
+    <string name="eq_preset_clarity">Uwazi</string>
+    <string name="eq_preset_content_desc">Mipangilio ya awali ya kusawazisha %1$s</string>
+    <string name="eq_preset_custom">Maalum</string>
+    <string name="eq_preset_flat">Bapa</string>
+    <string name="eq_preset_music">Muziki</string>
+    <string name="eq_preset_night">Usiku</string>
+    <string name="eq_preset_voice">Sauti</string>
+    <string name="eq_presets_label">Mipangilio ya awali</string>
 </resources>

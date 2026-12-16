@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">Ισορροπημένος εντοπισμός ανακίνησης</string>
     <string name="shake_work_in_background">Επίσης στο φόντο / με σβηστή οθόνη</string>
     <string name="shake_work_in_background_desc">Ενεργό στο φόντο μόνο όσο εκτελείται αναπαραγωγή</string>
+    <string name="eq_preset_bass_boost">Ενίσχυση μπάσων</string>
+    <string name="eq_preset_clarity">Σαφήνεια</string>
+    <string name="eq_preset_content_desc">Προεπιλογή ισοσταθμιστή %1$s</string>
+    <string name="eq_preset_custom">Προσαρμοσμένο</string>
+    <string name="eq_preset_flat">Επίπεδο</string>
+    <string name="eq_preset_music">Μουσική</string>
+    <string name="eq_preset_night">Νύχτα</string>
+    <string name="eq_preset_voice">Φωνή</string>
+    <string name="eq_presets_label">Προεπιλογές</string>
 </resources>

@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Balansert ristedeteksjon</string>
     <string name="shake_work_in_background">Også i bakgrunnen / med skjermen av</string>
     <string name="shake_work_in_background_desc">Kun aktiv i bakgrunnen mens avspilling pågår</string>
+    <string name="eq_preset_bass_boost">Bassforsterkning</string>
+    <string name="eq_preset_clarity">Klarhet</string>
+    <string name="eq_preset_content_desc">%1$s equalizer-forhåndsinnstilling</string>
+    <string name="eq_preset_custom">Egendefinert</string>
+    <string name="eq_preset_flat">Flat</string>
+    <string name="eq_preset_music">Musikk</string>
+    <string name="eq_preset_night">Natt</string>
+    <string name="eq_preset_voice">Stemme</string>
+    <string name="eq_presets_label">Forhåndsinnstillinger</string>
 </resources>

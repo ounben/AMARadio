@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Gebalanceerde schuddetectie</string>
     <string name="shake_work_in_background">Ook op de achtergrond / scherm uit</string>
     <string name="shake_work_in_background_desc">Alleen actief op de achtergrond terwijl het afspelen loopt</string>
+    <string name="eq_preset_bass_boost">Basversterking</string>
+    <string name="eq_preset_clarity">Helderheid</string>
+    <string name="eq_preset_content_desc">%1$s equalizer-voorinstelling</string>
+    <string name="eq_preset_custom">Aangepast</string>
+    <string name="eq_preset_flat">Vlak</string>
+    <string name="eq_preset_music">Muziek</string>
+    <string name="eq_preset_night">Nacht</string>
+    <string name="eq_preset_voice">Stem</string>
+    <string name="eq_presets_label">Voorinstellingen</string>
 </resources>

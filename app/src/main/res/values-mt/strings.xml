@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Sejbien ibbilanċjat ta\' ħawwad</string>
     <string name="shake_work_in_background">Ukoll fl-isfond / bl-iskrin mitfi</string>
     <string name="shake_work_in_background_desc">Attiv fl-isfond biss waqt li tkun qed issir ir-riproduzzjoni</string>
+    <string name="eq_preset_bass_boost">Qawwa tal-bass</string>
+    <string name="eq_preset_clarity">Ċarezza</string>
+    <string name="eq_preset_content_desc">Preset tal-equalizer %1$s</string>
+    <string name="eq_preset_custom">Personalizzat</string>
+    <string name="eq_preset_flat">Ċatt</string>
+    <string name="eq_preset_music">Mużika</string>
+    <string name="eq_preset_night">Lejl</string>
+    <string name="eq_preset_voice">Leħen</string>
+    <string name="eq_presets_label">Presets</string>
 </resources>

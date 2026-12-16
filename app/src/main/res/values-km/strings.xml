@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">ការរកឃើញការក្រឡុកមានតុល្យភាព</string>
     <string name="shake_work_in_background">នៅផ្ទៃខាងក្រោយ / បិទអេក្រង់ផងដែរ</string>
     <string name="shake_work_in_background_desc">សកម្មនៅផ្ទៃខាងក្រោយតែពេលកំពុងចាក់ប៉ុណ្ណោះ</string>
+    <string name="eq_preset_bass_boost">ជំរុញបាស</string>
+    <string name="eq_preset_clarity">ភាពច្បាស់</string>
+    <string name="eq_preset_content_desc">ការកំណត់ជាមុនអេក្វាឡាយហ្ស័រ %1$s</string>
+    <string name="eq_preset_custom">ផ្ទាល់ខ្លួន</string>
+    <string name="eq_preset_flat">រាបស្មើ</string>
+    <string name="eq_preset_music">តន្ត្រី</string>
+    <string name="eq_preset_night">យប់</string>
+    <string name="eq_preset_voice">សំឡេង</string>
+    <string name="eq_presets_label">ការកំណត់ជាមុន</string>
 </resources>

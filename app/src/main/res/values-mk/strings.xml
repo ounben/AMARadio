@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Избалансирано откривање тресење</string>
     <string name="shake_work_in_background">Исто така во позадина / при исклучен екран</string>
     <string name="shake_work_in_background_desc">Активно во позадина само додека трае репродукцијата</string>
+    <string name="eq_preset_bass_boost">Засилување на бас</string>
+    <string name="eq_preset_clarity">Јасност</string>
+    <string name="eq_preset_content_desc">Претходна поставка за еквилајзер %1$s</string>
+    <string name="eq_preset_custom">Прилагодено</string>
+    <string name="eq_preset_flat">Рамно</string>
+    <string name="eq_preset_music">Музика</string>
+    <string name="eq_preset_night">Ноќ</string>
+    <string name="eq_preset_voice">Глас</string>
+    <string name="eq_presets_label">Претходни поставки</string>
 </resources>

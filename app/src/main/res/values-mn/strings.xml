@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">Тэнцвэртэй сэгсрэлт илрүүлэлт</string>
     <string name="shake_work_in_background">Дэвсгэр дээр / дэлгэц унтарсан үед ч</string>
     <string name="shake_work_in_background_desc">Зөвхөн тоглуулж байх үед дэвсгэр дээр идэвхтэй</string>
+    <string name="eq_preset_bass_boost">Басс өсгөлт</string>
+    <string name="eq_preset_clarity">Тодорхой байдал</string>
+    <string name="eq_preset_content_desc">%1$s эквалайзерын урьдчилсан тохируулга</string>
+    <string name="eq_preset_custom">Захиалгат</string>
+    <string name="eq_preset_flat">Тэгш</string>
+    <string name="eq_preset_music">Хөгжим</string>
+    <string name="eq_preset_night">Шөнө</string>
+    <string name="eq_preset_voice">Дуу хоолой</string>
+    <string name="eq_presets_label">Урьдчилсан тохируулга</string>
 </resources>

@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">การตรวจจับการเขย่าที่สมดุล</string>
     <string name="shake_work_in_background">ในพื้นหลัง / ปิดหน้าจอด้วย</string>
     <string name="shake_work_in_background_desc">ทำงานในพื้นหลังเฉพาะตอนที่กำลังเล่นอยู่เท่านั้น</string>
+    <string name="eq_preset_bass_boost">เพิ่มเสียงเบส</string>
+    <string name="eq_preset_clarity">ความชัดเจน</string>
+    <string name="eq_preset_content_desc">ค่าที่ตั้งไว้ล่วงหน้าของอีควอไลเซอร์ %1$s</string>
+    <string name="eq_preset_custom">กำหนดเอง</string>
+    <string name="eq_preset_flat">ราบ</string>
+    <string name="eq_preset_music">เพลง</string>
+    <string name="eq_preset_night">กลางคืน</string>
+    <string name="eq_preset_voice">เสียงพูด</string>
+    <string name="eq_presets_label">ค่าที่ตั้งไว้ล่วงหน้า</string>
 </resources>

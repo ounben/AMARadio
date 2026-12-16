@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Kiegyensúlyozott rázásérzékelés</string>
     <string name="shake_work_in_background">A háttérben / kikapcsolt képernyőnél is</string>
     <string name="shake_work_in_background_desc">Csak lejátszás közben aktív a háttérben</string>
+    <string name="eq_preset_bass_boost">Basszuskiemelés</string>
+    <string name="eq_preset_clarity">Tisztaság</string>
+    <string name="eq_preset_content_desc">%1$s hangszínszabályzó-előbeállítás</string>
+    <string name="eq_preset_custom">Egyéni</string>
+    <string name="eq_preset_flat">Lapos</string>
+    <string name="eq_preset_music">Zene</string>
+    <string name="eq_preset_night">Éjszaka</string>
+    <string name="eq_preset_voice">Hang</string>
+    <string name="eq_presets_label">Előbeállítások</string>
 </resources>

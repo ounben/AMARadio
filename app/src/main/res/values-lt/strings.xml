@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Subalansuotas purtymo aptikimas</string>
     <string name="shake_work_in_background">Taip pat fone / išjungus ekraną</string>
     <string name="shake_work_in_background_desc">Aktyvu fone tik vykstant atkūrimui</string>
+    <string name="eq_preset_bass_boost">Žemųjų dažnių stiprinimas</string>
+    <string name="eq_preset_clarity">Aiškumas</string>
+    <string name="eq_preset_content_desc">%1$s ekvalaizerio išankstinis nustatymas</string>
+    <string name="eq_preset_custom">Pasirinktinis</string>
+    <string name="eq_preset_flat">Plokščias</string>
+    <string name="eq_preset_music">Muzika</string>
+    <string name="eq_preset_night">Naktis</string>
+    <string name="eq_preset_voice">Balsas</string>
+    <string name="eq_presets_label">Išankstiniai nustatymai</string>
 </resources>

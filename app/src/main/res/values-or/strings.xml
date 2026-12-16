@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">ସନ୍ତୁଳିତ ହଲଚଲ୍ ଚିହ୍ନଟ</string>
     <string name="shake_work_in_background">ପୃଷ୍ଠଭୂମି / ସ୍କ୍ରିନ୍ ବନ୍ଦ ଥିଲେ ମଧ୍ୟ</string>
     <string name="shake_work_in_background_desc">କେବଳ ପ୍ଲେବ୍ୟାକ୍ ଚାଲିଥିବା ସମୟରେ ପୃଷ୍ଠଭୂମିରେ ସକ୍ରିୟ</string>
+    <string name="eq_preset_bass_boost">ବାସ୍ ବୁଷ୍ଟ୍</string>
+    <string name="eq_preset_clarity">ସ୍ୱଚ୍ଛତା</string>
+    <string name="eq_preset_content_desc">%1$s ଇକ୍ୱାଲାଇଜର୍ ପ୍ରିସେଟ୍</string>
+    <string name="eq_preset_custom">କଷ୍ଟମ୍</string>
+    <string name="eq_preset_flat">ସମତଳ</string>
+    <string name="eq_preset_music">ସଙ୍ଗୀତ</string>
+    <string name="eq_preset_night">ରାତି</string>
+    <string name="eq_preset_voice">ସ୍ୱର</string>
+    <string name="eq_presets_label">ପ୍ରିସେଟ୍</string>
 </resources>

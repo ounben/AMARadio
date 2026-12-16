@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">సమతుల్య కదలిక గుర్తింపు</string>
     <string name="shake_work_in_background">నేపథ్యంలో / స్క్రీన్ ఆఫ్‌లోనూ</string>
     <string name="shake_work_in_background_desc">ప్లేబ్యాక్ నడుస్తున్నప్పుడు మాత్రమే నేపథ్యంలో యాక్టివ్‌గా ఉంటుంది</string>
+    <string name="eq_preset_bass_boost">బాస్ బూస్ట్</string>
+    <string name="eq_preset_clarity">స్పష్టత</string>
+    <string name="eq_preset_content_desc">%1$s ఈక్వలైజర్ ప్రీసెట్</string>
+    <string name="eq_preset_custom">కస్టమ్</string>
+    <string name="eq_preset_flat">ఫ్లాట్</string>
+    <string name="eq_preset_music">సంగీతం</string>
+    <string name="eq_preset_night">రాత్రి</string>
+    <string name="eq_preset_voice">వాయిస్</string>
+    <string name="eq_presets_label">ప్రీసెట్లు</string>
 </resources>

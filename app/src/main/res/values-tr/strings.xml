@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Dengeli sarsıntı algılama</string>
     <string name="shake_work_in_background">Arka planda / ekran kapalıyken de</string>
     <string name="shake_work_in_background_desc">Yalnızca oynatma sürerken arka planda etkin</string>
+    <string name="eq_preset_bass_boost">Bas Güçlendirme</string>
+    <string name="eq_preset_clarity">Netlik</string>
+    <string name="eq_preset_content_desc">%1$s ekolayzer ön ayarı</string>
+    <string name="eq_preset_custom">Özel</string>
+    <string name="eq_preset_flat">Düz</string>
+    <string name="eq_preset_music">Müzik</string>
+    <string name="eq_preset_night">Gece</string>
+    <string name="eq_preset_voice">Ses</string>
+    <string name="eq_presets_label">Ön ayarlar</string>
 </resources>

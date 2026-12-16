@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Balanserad skakidentifiering</string>
     <string name="shake_work_in_background">Även i bakgrunden / med skärmen av</string>
     <string name="shake_work_in_background_desc">Endast aktiv i bakgrunden medan uppspelning pågår</string>
+    <string name="eq_preset_bass_boost">Basförstärkning</string>
+    <string name="eq_preset_clarity">Klarhet</string>
+    <string name="eq_preset_content_desc">%1$s equalizer-förinställning</string>
+    <string name="eq_preset_custom">Anpassad</string>
+    <string name="eq_preset_flat">Plan</string>
+    <string name="eq_preset_music">Musik</string>
+    <string name="eq_preset_night">Natt</string>
+    <string name="eq_preset_voice">Röst</string>
+    <string name="eq_presets_label">Förinställningar</string>
 </resources>

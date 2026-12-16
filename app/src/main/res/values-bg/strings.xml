@@ -614,4 +614,13 @@
     <string name="shake_sensitivity_medium_desc">Балансирано засичане на разклащане</string>
     <string name="shake_work_in_background">Също във фона / при изключен екран</string>
     <string name="shake_work_in_background_desc">Активно във фона само докато тече възпроизвеждане</string>
+    <string name="eq_preset_bass_boost">Усилване на басите</string>
+    <string name="eq_preset_clarity">Яснота</string>
+    <string name="eq_preset_content_desc">Предварителна настройка на еквалайзера %1$s</string>
+    <string name="eq_preset_custom">Потребителска</string>
+    <string name="eq_preset_flat">Равен</string>
+    <string name="eq_preset_music">Музика</string>
+    <string name="eq_preset_night">Нощ</string>
+    <string name="eq_preset_voice">Глас</string>
+    <string name="eq_presets_label">Предварителни настройки</string>
 </resources>

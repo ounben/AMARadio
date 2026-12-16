@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Թափահարման հավասարակշռված հայտնաբերում</string>
     <string name="shake_work_in_background">Նաև ֆոնում / անջատված էկրանով</string>
     <string name="shake_work_in_background_desc">Ֆոնում ակտիվ է միայն նվագարկման ընթացքում</string>
+    <string name="eq_preset_bass_boost">Բասի ուժեղացում</string>
+    <string name="eq_preset_clarity">Հստակություն</string>
+    <string name="eq_preset_content_desc">%1$s հավասարակշռիչի նախադրված կարգավորում</string>
+    <string name="eq_preset_custom">Հատուկ</string>
+    <string name="eq_preset_flat">Հարթ</string>
+    <string name="eq_preset_music">Երաժշտություն</string>
+    <string name="eq_preset_night">Գիշեր</string>
+    <string name="eq_preset_voice">Ձայն</string>
+    <string name="eq_presets_label">Նախադրված կարգավորումներ</string>
 </resources>

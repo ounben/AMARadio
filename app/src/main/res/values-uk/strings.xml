@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Збалансоване виявлення струшувань</string>
     <string name="shake_work_in_background">Також у фоні / за вимкненого екрана</string>
     <string name="shake_work_in_background_desc">Активний у фоні лише під час відтворення</string>
+    <string name="eq_preset_bass_boost">Підсилення басів</string>
+    <string name="eq_preset_clarity">Чіткість</string>
+    <string name="eq_preset_content_desc">Пресет еквалайзера %1$s</string>
+    <string name="eq_preset_custom">Користувацький</string>
+    <string name="eq_preset_flat">Рівний</string>
+    <string name="eq_preset_music">Музика</string>
+    <string name="eq_preset_night">Ніч</string>
+    <string name="eq_preset_voice">Голос</string>
+    <string name="eq_presets_label">Пресети</string>
 </resources>

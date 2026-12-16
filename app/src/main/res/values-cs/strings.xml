@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Vyvážená detekce zatřesení</string>
     <string name="shake_work_in_background">Také na pozadí / při vypnutém displeji</string>
     <string name="shake_work_in_background_desc">Aktivní na pozadí pouze během přehrávání</string>
+    <string name="eq_preset_bass_boost">Zvýraznění basů</string>
+    <string name="eq_preset_clarity">Čistota</string>
+    <string name="eq_preset_content_desc">Předvolba ekvalizéru %1$s</string>
+    <string name="eq_preset_custom">Vlastní</string>
+    <string name="eq_preset_flat">Plochý</string>
+    <string name="eq_preset_music">Hudba</string>
+    <string name="eq_preset_night">Noc</string>
+    <string name="eq_preset_voice">Hlas</string>
+    <string name="eq_presets_label">Předvolby</string>
 </resources>

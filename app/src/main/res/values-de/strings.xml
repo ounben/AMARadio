@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">Ausgewogene Schüttelerkennung</string>
     <string name="shake_work_in_background">Auch im Hintergrund / bei ausgeschaltetem Bildschirm</string>
     <string name="shake_work_in_background_desc">Im Hintergrund nur aktiv, während die Wiedergabe läuft</string>
+    <string name="eq_preset_bass_boost">Bass-Boost</string>
+    <string name="eq_preset_clarity">Klarheit</string>
+    <string name="eq_preset_content_desc">%1$s Equalizer-Voreinstellung</string>
+    <string name="eq_preset_custom">Benutzerdefiniert</string>
+    <string name="eq_preset_flat">Flach</string>
+    <string name="eq_preset_music">Musik</string>
+    <string name="eq_preset_night">Nacht</string>
+    <string name="eq_preset_voice">Stimme</string>
+    <string name="eq_presets_label">Voreinstellungen</string>
 </resources>

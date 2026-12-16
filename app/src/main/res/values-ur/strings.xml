@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">متوازن ہلنے کی شناخت</string>
     <string name="shake_work_in_background">پس منظر / اسکرین بند ہونے پر بھی</string>
     <string name="shake_work_in_background_desc">صرف پلے بیک چلنے کے دوران پس منظر میں فعال</string>
+    <string name="eq_preset_bass_boost">باس بوسٹ</string>
+    <string name="eq_preset_clarity">وضاحت</string>
+    <string name="eq_preset_content_desc">%1$s ایکویلائزر پری سیٹ</string>
+    <string name="eq_preset_custom">حسب ضرورت</string>
+    <string name="eq_preset_flat">ہموار</string>
+    <string name="eq_preset_music">موسیقی</string>
+    <string name="eq_preset_night">رات</string>
+    <string name="eq_preset_voice">آواز</string>
+    <string name="eq_presets_label">پری سیٹس</string>
 </resources>

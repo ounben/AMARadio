@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Jafnvægisstillt hristigreining</string>
     <string name="shake_work_in_background">Einnig í bakgrunni / á slökktum skjá</string>
     <string name="shake_work_in_background_desc">Aðeins virkt í bakgrunni á meðan spilun er í gangi</string>
+    <string name="eq_preset_bass_boost">Bassaaukning</string>
+    <string name="eq_preset_clarity">Skýrleiki</string>
+    <string name="eq_preset_content_desc">%1$s forstilling tónjafnara</string>
+    <string name="eq_preset_custom">Sérsniðin</string>
+    <string name="eq_preset_flat">Flatur</string>
+    <string name="eq_preset_music">Tónlist</string>
+    <string name="eq_preset_night">Nótt</string>
+    <string name="eq_preset_voice">Rödd</string>
+    <string name="eq_presets_label">Forstillingar</string>
 </resources>

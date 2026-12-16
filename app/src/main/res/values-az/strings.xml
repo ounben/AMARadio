@@ -614,4 +614,13 @@
     <string name="shake_sensitivity_medium_desc">Balanslaşdırılmış silkələmə aşkarlanması</string>
     <string name="shake_work_in_background">Fonda / ekran söndürüldükdə də</string>
     <string name="shake_work_in_background_desc">Yalnız oxutma davam edərkən fonda aktivdir</string>
+    <string name="eq_preset_bass_boost">Bəs gücləndirmə</string>
+    <string name="eq_preset_clarity">Aydınlıq</string>
+    <string name="eq_preset_content_desc">%1$s ekvalayzer önqurğusu</string>
+    <string name="eq_preset_custom">Xüsusi</string>
+    <string name="eq_preset_flat">Düz</string>
+    <string name="eq_preset_music">Musiqi</string>
+    <string name="eq_preset_night">Gecə</string>
+    <string name="eq_preset_voice">Səs</string>
+    <string name="eq_presets_label">Önqurğular</string>
 </resources>

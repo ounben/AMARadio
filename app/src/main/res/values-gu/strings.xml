@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">સંતુલિત શેક શોધ</string>
     <string name="shake_work_in_background">પૃષ્ઠભૂમિમાં / સ્ક્રીન બંધ હોય ત્યારે પણ</string>
     <string name="shake_work_in_background_desc">પ્લેબેક ચાલુ હોય ત્યારે જ પૃષ્ઠભૂમિમાં સક્રિય</string>
+    <string name="eq_preset_bass_boost">બાસ બૂસ્ટ</string>
+    <string name="eq_preset_clarity">સ્પષ્ટતા</string>
+    <string name="eq_preset_content_desc">%1$s ઇક્વલાઇઝર પ્રીસેટ</string>
+    <string name="eq_preset_custom">કસ્ટમ</string>
+    <string name="eq_preset_flat">સમતલ</string>
+    <string name="eq_preset_music">સંગીત</string>
+    <string name="eq_preset_night">રાત્રિ</string>
+    <string name="eq_preset_voice">અવાજ</string>
+    <string name="eq_presets_label">પ્રીસેટ્સ</string>
 </resources>

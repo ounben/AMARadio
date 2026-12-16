@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Balanseng pagtukoy ng pag-alog</string>
     <string name="shake_work_in_background">Gayundin sa background / naka-off ang screen</string>
     <string name="shake_work_in_background_desc">Aktibo sa background lamang habang tumatakbo ang playback</string>
+    <string name="eq_preset_bass_boost">Bass boost</string>
+    <string name="eq_preset_clarity">Kalinawan</string>
+    <string name="eq_preset_content_desc">%1$s equalizer preset</string>
+    <string name="eq_preset_custom">Custom</string>
+    <string name="eq_preset_flat">Patag</string>
+    <string name="eq_preset_music">Musika</string>
+    <string name="eq_preset_night">Gabi</string>
+    <string name="eq_preset_voice">Boses</string>
+    <string name="eq_presets_label">Mga preset</string>
 </resources>

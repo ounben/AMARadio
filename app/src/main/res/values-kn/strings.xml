@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">ಸಮತೋಲಿತ ಅಲುಗಾಟ ಪತ್ತೆ</string>
     <string name="shake_work_in_background">ಹಿನ್ನೆಲೆಯಲ್ಲಿ / ಸ್ಕ್ರೀನ್ ಆಫ್ ಇದ್ದಾಗಲೂ</string>
     <string name="shake_work_in_background_desc">ಪ್ಲೇಬ್ಯಾಕ್ ಚಾಲನೆಯಲ್ಲಿರುವಾಗ ಮಾತ್ರ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಸಕ್ರಿಯ</string>
+    <string name="eq_preset_bass_boost">ಬಾಸ್ ಬೂಸ್ಟ್</string>
+    <string name="eq_preset_clarity">ಸ್ಪಷ್ಟತೆ</string>
+    <string name="eq_preset_content_desc">%1$s ಈಕ್ವಲೈಜರ್ ಪ್ರೀಸೆಟ್</string>
+    <string name="eq_preset_custom">ಕಸ್ಟಮ್</string>
+    <string name="eq_preset_flat">ಸಮತಟ್ಟಾದ</string>
+    <string name="eq_preset_music">ಸಂಗೀತ</string>
+    <string name="eq_preset_night">ರಾತ್ರಿ</string>
+    <string name="eq_preset_voice">ಧ್ವನಿ</string>
+    <string name="eq_presets_label">ಪ್ರೀಸೆಟ್‌ಗಳು</string>
 </resources>

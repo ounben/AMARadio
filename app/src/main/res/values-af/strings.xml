@@ -617,4 +617,13 @@
     <string name="shake_sensitivity_medium_desc">Gebalanseerde skudbespeuring</string>
     <string name="shake_work_in_background">Ook in agtergrond / skerm af</string>
     <string name="shake_work_in_background_desc">Slegs aktief in die agtergrond terwyl terugspeel loop</string>
+    <string name="eq_preset_bass_boost">Basversterking</string>
+    <string name="eq_preset_clarity">Duidelikheid</string>
+    <string name="eq_preset_content_desc">%1$s-gelykmakervoorinstelling</string>
+    <string name="eq_preset_custom">Pasgemaak</string>
+    <string name="eq_preset_flat">Plat</string>
+    <string name="eq_preset_music">Musiek</string>
+    <string name="eq_preset_night">Nag</string>
+    <string name="eq_preset_voice">Stem</string>
+    <string name="eq_presets_label">Voorinstellings</string>
 </resources>

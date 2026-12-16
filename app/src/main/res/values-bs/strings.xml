@@ -614,4 +614,13 @@
     <string name="shake_sensitivity_medium_desc">Uravnoteženo otkrivanje protresanja</string>
     <string name="shake_work_in_background">Također u pozadini / pri isključenom ekranu</string>
     <string name="shake_work_in_background_desc">Aktivno u pozadini samo dok traje reprodukcija</string>
+    <string name="eq_preset_bass_boost">Pojačanje basa</string>
+    <string name="eq_preset_clarity">Jasnoća</string>
+    <string name="eq_preset_content_desc">%1$s unaprijed postavljeni ekvilajzer</string>
+    <string name="eq_preset_custom">Prilagođeno</string>
+    <string name="eq_preset_flat">Ravno</string>
+    <string name="eq_preset_music">Muzika</string>
+    <string name="eq_preset_night">Noć</string>
+    <string name="eq_preset_voice">Glas</string>
+    <string name="eq_presets_label">Unaprijed postavljene postavke</string>
 </resources>

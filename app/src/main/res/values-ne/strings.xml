@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">सन्तुलित हल्लाउने पहिचान</string>
     <string name="shake_work_in_background">पृष्ठभूमि / स्क्रिन बन्द हुँदा पनि</string>
     <string name="shake_work_in_background_desc">प्लेब्याक चलिरहेको बेला मात्र पृष्ठभूमिमा सक्रिय</string>
+    <string name="eq_preset_bass_boost">बास बुस्ट</string>
+    <string name="eq_preset_clarity">स्पष्टता</string>
+    <string name="eq_preset_content_desc">%1$s इक्वेलाइजर प्रिसेट</string>
+    <string name="eq_preset_custom">अनुकूलित</string>
+    <string name="eq_preset_flat">समतल</string>
+    <string name="eq_preset_music">सङ्गीत</string>
+    <string name="eq_preset_night">रात</string>
+    <string name="eq_preset_voice">आवाज</string>
+    <string name="eq_presets_label">प्रिसेटहरू</string>
 </resources>

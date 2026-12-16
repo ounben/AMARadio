@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">সুষম ঝাঁকুনি শনাক্তকরণ</string>
     <string name="shake_work_in_background">ব্যাকগ্রাউন্ডে / স্ক্রিন বন্ধ থাকলেও</string>
     <string name="shake_work_in_background_desc">প্লেব্যাক চলাকালীনই কেবল ব্যাকগ্রাউন্ডে সক্রিয়</string>
+    <string name="eq_preset_bass_boost">বাস বুস্ট</string>
+    <string name="eq_preset_clarity">স্বচ্ছতা</string>
+    <string name="eq_preset_content_desc">%1$s ইকুয়ালাইজার প্রিসেট</string>
+    <string name="eq_preset_custom">কাস্টম</string>
+    <string name="eq_preset_flat">সমতল</string>
+    <string name="eq_preset_music">সঙ্গীত</string>
+    <string name="eq_preset_night">রাত</string>
+    <string name="eq_preset_voice">কণ্ঠ</string>
+    <string name="eq_presets_label">প্রিসেট</string>
 </resources>

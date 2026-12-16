@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">Ìwárìí mímì tí ó wà ní ìwọ̀ntúnwọ̀nsì</string>
     <string name="shake_work_in_background">Ní ìpìlẹ̀ / nígbà tí ìbòjú bá wà ní pípàá pẹ̀lú</string>
     <string name="shake_work_in_background_desc">Ó ń ṣiṣẹ́ ní ìpìlẹ̀ nìkan nígbà tí ṣíṣiṣẹ́ bá ń lọ lọ́wọ́</string>
+    <string name="eq_preset_bass_boost">Ìgbéga báàsì</string>
+    <string name="eq_preset_clarity">Ìmọ́lẹ̀</string>
+    <string name="eq_preset_content_desc">%1$s ìtò olùṣàtúnṣe</string>
+    <string name="eq_preset_custom">Àṣà</string>
+    <string name="eq_preset_flat">Pẹ̀lẹ́pẹ̀lẹ́</string>
+    <string name="eq_preset_music">Orin</string>
+    <string name="eq_preset_night">Òru</string>
+    <string name="eq_preset_voice">Ohùn</string>
+    <string name="eq_presets_label">Àwọn ìtò tẹ́lẹ̀</string>
 </resources>

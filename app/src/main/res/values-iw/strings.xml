@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">זיהוי ניעור מאוזן</string>
     <string name="shake_work_in_background">גם ברקע / כשהמסך כבוי</string>
     <string name="shake_work_in_background_desc">פעיל ברקע רק בזמן שההשמעה פועלת</string>
+    <string name="eq_preset_bass_boost">הגברת בס</string>
+    <string name="eq_preset_clarity">בהירות</string>
+    <string name="eq_preset_content_desc">קביעה מוקדמת של אקולייזר %1$s</string>
+    <string name="eq_preset_custom">מותאם אישית</string>
+    <string name="eq_preset_flat">שטוח</string>
+    <string name="eq_preset_music">מוזיקה</string>
+    <string name="eq_preset_night">לילה</string>
+    <string name="eq_preset_voice">קול</string>
+    <string name="eq_presets_label">קביעות מוקדמות</string>
 </resources>

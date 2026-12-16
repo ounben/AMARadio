@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Tasapainoinen ravistuksen tunnistus</string>
     <string name="shake_work_in_background">Myös taustalla / näyttö sammutettuna</string>
     <string name="shake_work_in_background_desc">Taustalla aktiivinen vain toiston ollessa käynnissä</string>
+    <string name="eq_preset_bass_boost">Bassokorostus</string>
+    <string name="eq_preset_clarity">Selkeys</string>
+    <string name="eq_preset_content_desc">%1$s taajuuskorjaimen esiasetus</string>
+    <string name="eq_preset_custom">Mukautettu</string>
+    <string name="eq_preset_flat">Tasainen</string>
+    <string name="eq_preset_music">Musiikki</string>
+    <string name="eq_preset_night">Yö</string>
+    <string name="eq_preset_voice">Ääni</string>
+    <string name="eq_presets_label">Esiasetukset</string>
 </resources>

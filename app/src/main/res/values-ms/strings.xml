@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Pengesanan goncangan seimbang</string>
     <string name="shake_work_in_background">Juga di latar belakang / skrin dimatikan</string>
     <string name="shake_work_in_background_desc">Aktif di latar belakang hanya semasa main balik berjalan</string>
+    <string name="eq_preset_bass_boost">Peningkatan bes</string>
+    <string name="eq_preset_clarity">Kejelasan</string>
+    <string name="eq_preset_content_desc">Pratetap penyamaan %1$s</string>
+    <string name="eq_preset_custom">Tersuai</string>
+    <string name="eq_preset_flat">Rata</string>
+    <string name="eq_preset_music">Muzik</string>
+    <string name="eq_preset_night">Malam</string>
+    <string name="eq_preset_voice">Suara</string>
+    <string name="eq_presets_label">Pratetap</string>
 </resources>

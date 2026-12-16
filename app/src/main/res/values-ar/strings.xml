@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">اكتشاف متوازن للهز</string>
     <string name="shake_work_in_background">أيضًا في الخلفية / عند إيقاف الشاشة</string>
     <string name="shake_work_in_background_desc">نشط في الخلفية فقط أثناء التشغيل</string>
+    <string name="eq_preset_bass_boost">تعزيز الجهير</string>
+    <string name="eq_preset_clarity">الوضوح</string>
+    <string name="eq_preset_content_desc">إعداد مسبق لمعادل الصوت %1$s</string>
+    <string name="eq_preset_custom">مخصص</string>
+    <string name="eq_preset_flat">مسطح</string>
+    <string name="eq_preset_music">موسيقى</string>
+    <string name="eq_preset_night">ليل</string>
+    <string name="eq_preset_voice">صوت</string>
+    <string name="eq_presets_label">الإعدادات المسبقة</string>
 </resources>

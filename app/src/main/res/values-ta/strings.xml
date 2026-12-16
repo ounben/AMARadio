@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">சமநிலையான குலுக்குதல் கண்டறிதல்</string>
     <string name="shake_work_in_background">பின்னணியிலும் / திரை முடக்கத்திலும்</string>
     <string name="shake_work_in_background_desc">பிளேபேக் இயங்கும்போது மட்டுமே பின்னணியில் செயலில் இருக்கும்</string>
+    <string name="eq_preset_bass_boost">பாஸ் பூஸ்ட்</string>
+    <string name="eq_preset_clarity">தெளிவு</string>
+    <string name="eq_preset_content_desc">%1$s சமநிலைப்படுத்தி முன்னமைவு</string>
+    <string name="eq_preset_custom">தனிப்பயன்</string>
+    <string name="eq_preset_flat">சமதளம்</string>
+    <string name="eq_preset_music">இசை</string>
+    <string name="eq_preset_night">இரவு</string>
+    <string name="eq_preset_voice">குரல்</string>
+    <string name="eq_presets_label">முன்னமைவுகள்</string>
 </resources>

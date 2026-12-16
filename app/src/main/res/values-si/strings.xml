@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">සමතුලිත සෙලවීම් හඳුනාගැනීම</string>
     <string name="shake_work_in_background">පසුබිමේ / තිරය අක්‍රියව තිබියදීත්</string>
     <string name="shake_work_in_background_desc">වාදනය වන විට පමණක් පසුබිමේ සක්‍රියයි</string>
+    <string name="eq_preset_bass_boost">බාස් වැඩි කිරීම</string>
+    <string name="eq_preset_clarity">පැහැදිලිකම</string>
+    <string name="eq_preset_content_desc">%1$s සමකරන පෙරසිටුව</string>
+    <string name="eq_preset_custom">අභිරුචි</string>
+    <string name="eq_preset_flat">සමතල</string>
+    <string name="eq_preset_music">සංගීතය</string>
+    <string name="eq_preset_night">රාත්‍රිය</string>
+    <string name="eq_preset_voice">හඬ</string>
+    <string name="eq_presets_label">පෙරසිටුවීම්</string>
 </resources>

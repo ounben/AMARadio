@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">균형 잡힌 흔들림 감지</string>
     <string name="shake_work_in_background">백그라운드 / 화면 꺼짐에서도 사용</string>
     <string name="shake_work_in_background_desc">재생 중일 때만 백그라운드에서 활성화됩니다</string>
+    <string name="eq_preset_bass_boost">베이스 부스트</string>
+    <string name="eq_preset_clarity">선명도</string>
+    <string name="eq_preset_content_desc">%1$s 이퀄라이저 프리셋</string>
+    <string name="eq_preset_custom">사용자 지정</string>
+    <string name="eq_preset_flat">플랫</string>
+    <string name="eq_preset_music">음악</string>
+    <string name="eq_preset_night">야간</string>
+    <string name="eq_preset_voice">음성</string>
+    <string name="eq_presets_label">프리셋</string>
 </resources>

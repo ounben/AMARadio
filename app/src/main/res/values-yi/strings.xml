@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">באַלאַנסירטע שאָקל-דעטעקציע</string>
     <string name="shake_work_in_background">אויך אין הינטערגרונט / עקראַן אויס</string>
     <string name="shake_work_in_background_desc">אַקטיוו אין הינטערגרונט בלויז ווען עס שפּילט</string>
+    <string name="eq_preset_bass_boost">באַס-בוסט</string>
+    <string name="eq_preset_clarity">קלאָרקייט</string>
+    <string name="eq_preset_content_desc">%1$s יקוואַלײַזער-פּריסעט</string>
+    <string name="eq_preset_custom">פּערזענלעך</string>
+    <string name="eq_preset_flat">פֿלאַך</string>
+    <string name="eq_preset_music">מוזיק</string>
+    <string name="eq_preset_night">נאַכט</string>
+    <string name="eq_preset_voice">קול</string>
+    <string name="eq_presets_label">פּריסעטס</string>
 </resources>

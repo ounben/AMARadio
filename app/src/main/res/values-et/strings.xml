@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Tasakaalustatud raputuse tuvastamine</string>
     <string name="shake_work_in_background">Ka taustal / väljalülitatud ekraaniga</string>
     <string name="shake_work_in_background_desc">Aktiivne taustal ainult taasesituse ajal</string>
+    <string name="eq_preset_bass_boost">Bassivõimendus</string>
+    <string name="eq_preset_clarity">Selgus</string>
+    <string name="eq_preset_content_desc">%1$s ekvalaiseri eelseadistus</string>
+    <string name="eq_preset_custom">Kohandatud</string>
+    <string name="eq_preset_flat">Tasane</string>
+    <string name="eq_preset_music">Muusika</string>
+    <string name="eq_preset_night">Öö</string>
+    <string name="eq_preset_voice">Hääl</string>
+    <string name="eq_presets_label">Eelseaded</string>
 </resources>

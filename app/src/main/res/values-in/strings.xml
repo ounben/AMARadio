@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Deteksi goyangan seimbang</string>
     <string name="shake_work_in_background">Juga di latar belakang / layar mati</string>
     <string name="shake_work_in_background_desc">Aktif di latar belakang hanya saat pemutaran berjalan</string>
+    <string name="eq_preset_bass_boost">Peningkatan bass</string>
+    <string name="eq_preset_clarity">Kejelasan</string>
+    <string name="eq_preset_content_desc">Prasetel equalizer %1$s</string>
+    <string name="eq_preset_custom">Kustom</string>
+    <string name="eq_preset_flat">Datar</string>
+    <string name="eq_preset_music">Musik</string>
+    <string name="eq_preset_night">Malam</string>
+    <string name="eq_preset_voice">Suara</string>
+    <string name="eq_presets_label">Prasetel</string>
 </resources>

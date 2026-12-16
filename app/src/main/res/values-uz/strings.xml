@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Muvozanatli silkinishni aniqlash</string>
     <string name="shake_work_in_background">Fonda / ekran o‘chirilganda ham</string>
     <string name="shake_work_in_background_desc">Faqat ijro davom etayotganda fonda faol</string>
+    <string name="eq_preset_bass_boost">Bassni kuchaytirish</string>
+    <string name="eq_preset_clarity">Aniqlik</string>
+    <string name="eq_preset_content_desc">%1$s ekvalayzer oldindan o\'rnatmasi</string>
+    <string name="eq_preset_custom">Maxsus</string>
+    <string name="eq_preset_flat">Tekis</string>
+    <string name="eq_preset_music">Musiqa</string>
+    <string name="eq_preset_night">Kecha</string>
+    <string name="eq_preset_voice">Ovoz</string>
+    <string name="eq_presets_label">Oldindan o\'rnatmalar</string>
 </resources>

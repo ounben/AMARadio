@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Zrównoważone wykrywanie potrząśnięć</string>
     <string name="shake_work_in_background">Również w tle / przy wyłączonym ekranie</string>
     <string name="shake_work_in_background_desc">Aktywne w tle tylko podczas odtwarzania</string>
+    <string name="eq_preset_bass_boost">Podbicie basów</string>
+    <string name="eq_preset_clarity">Przejrzystość</string>
+    <string name="eq_preset_content_desc">Preset korektora %1$s</string>
+    <string name="eq_preset_custom">Niestandardowy</string>
+    <string name="eq_preset_flat">Płaski</string>
+    <string name="eq_preset_music">Muzyka</string>
+    <string name="eq_preset_night">Noc</string>
+    <string name="eq_preset_voice">Głos</string>
+    <string name="eq_presets_label">Presety</string>
 </resources>

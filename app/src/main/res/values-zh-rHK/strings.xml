@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">均衡的搖晃偵測</string>
     <string name="shake_work_in_background">也在背景 / 螢幕關閉時生效</string>
     <string name="shake_work_in_background_desc">僅在正在播放時於背景生效</string>
+    <string name="eq_preset_bass_boost">低音增強</string>
+    <string name="eq_preset_clarity">清晰度</string>
+    <string name="eq_preset_content_desc">%1$s 均衡器預設</string>
+    <string name="eq_preset_custom">自訂</string>
+    <string name="eq_preset_flat">平坦</string>
+    <string name="eq_preset_music">音樂</string>
+    <string name="eq_preset_night">夜間</string>
+    <string name="eq_preset_voice">人聲</string>
+    <string name="eq_presets_label">預設</string>
 </resources>

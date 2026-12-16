@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Astinduen detekzio orekatua</string>
     <string name="shake_work_in_background">Atzeko planoan / pantaila itzalita ere</string>
     <string name="shake_work_in_background_desc">Atzeko planoan soilik aktibo erreprodukzioa martxan dagoenean</string>
+    <string name="eq_preset_bass_boost">Baxu-indartzea</string>
+    <string name="eq_preset_clarity">Argitasuna</string>
+    <string name="eq_preset_content_desc">%1$s berdinketa-aurrezarpena</string>
+    <string name="eq_preset_custom">Pertsonalizatua</string>
+    <string name="eq_preset_flat">Laua</string>
+    <string name="eq_preset_music">Musika</string>
+    <string name="eq_preset_night">Gaua</string>
+    <string name="eq_preset_voice">Ahotsa</string>
+    <string name="eq_presets_label">Aurrezarpenak</string>
 </resources>

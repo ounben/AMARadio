@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Збалансаванае выяўленне патрэсванняў</string>
     <string name="shake_work_in_background">Таксама ў фоне / пры выключаным экране</string>
     <string name="shake_work_in_background_desc">Актыўны ў фоне толькі падчас прайгравання</string>
+    <string name="eq_preset_bass_boost">Узмацненне басоў</string>
+    <string name="eq_preset_clarity">Выразнасць</string>
+    <string name="eq_preset_content_desc">Прадустаноўка эквалайзера %1$s</string>
+    <string name="eq_preset_custom">Карыстальніцкі</string>
+    <string name="eq_preset_flat">Роўны</string>
+    <string name="eq_preset_music">Музыка</string>
+    <string name="eq_preset_night">Ноч</string>
+    <string name="eq_preset_voice">Голас</string>
+    <string name="eq_presets_label">Прадустаноўкі</string>
 </resources>

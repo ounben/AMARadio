@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">Салмактуу силкинүүнү аныктоо</string>
     <string name="shake_work_in_background">Фондо / экран өчүк болгондо да</string>
     <string name="shake_work_in_background_desc">Ойнотуу жүрүп жатканда гана фондо активдүү</string>
+    <string name="eq_preset_bass_boost">Басты күчөтүү</string>
+    <string name="eq_preset_clarity">Ачыктык</string>
+    <string name="eq_preset_content_desc">%1$s эквалайзер алдын ала орнотуусу</string>
+    <string name="eq_preset_custom">Ыңгайлаштырылган</string>
+    <string name="eq_preset_flat">Түз</string>
+    <string name="eq_preset_music">Музыка</string>
+    <string name="eq_preset_night">Түн</string>
+    <string name="eq_preset_voice">Үн</string>
+    <string name="eq_presets_label">Алдын ала орнотуулар</string>
 </resources>

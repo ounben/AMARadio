@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">সুষম জোকাৰণি চিনাক্তকৰণ</string>
     <string name="shake_work_in_background">পটভূমি / স্ক্ৰীণ অফতো</string>
     <string name="shake_work_in_background_desc">প্লেবেক চলি থকাৰ সময়তহে পটভূমিত সক্ৰিয়</string>
+    <string name="eq_preset_bass_boost">বেছ বুষ্ট</string>
+    <string name="eq_preset_clarity">স্পষ্টতা</string>
+    <string name="eq_preset_content_desc">%1$s ইকুৱেলাইজাৰ প্ৰিছেট</string>
+    <string name="eq_preset_custom">স্বনিৰ্বাচিত</string>
+    <string name="eq_preset_flat">সমতল</string>
+    <string name="eq_preset_music">সংগীত</string>
+    <string name="eq_preset_night">নিশা</string>
+    <string name="eq_preset_voice">কণ্ঠ</string>
+    <string name="eq_presets_label">প্ৰিছেটসমূহ</string>
 </resources>

@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Zbulim i balancuar i tundjes</string>
     <string name="shake_work_in_background">Edhe në sfond / me ekran të fikur</string>
     <string name="shake_work_in_background_desc">Aktiv në sfond vetëm kur riprodhimi është në punë</string>
+    <string name="eq_preset_bass_boost">Përforcim i basit</string>
+    <string name="eq_preset_clarity">Qartësi</string>
+    <string name="eq_preset_content_desc">Paracaktim i barazuesit %1$s</string>
+    <string name="eq_preset_custom">I personalizuar</string>
+    <string name="eq_preset_flat">I sheshtë</string>
+    <string name="eq_preset_music">Muzikë</string>
+    <string name="eq_preset_night">Natë</string>
+    <string name="eq_preset_voice">Zë</string>
+    <string name="eq_presets_label">Paracaktimet</string>
 </resources>

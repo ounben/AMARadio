@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">ဟန်ချက်ညီသော လှုပ်ခါမှု သိရှိခြင်း</string>
     <string name="shake_work_in_background">နောက်ခံ / စခရင်ပိတ်ထားချိန်တွင်လည်း</string>
     <string name="shake_work_in_background_desc">ဖွင့်နေချိန်တွင်သာ နောက်ခံ၌ အသက်ဝင်သည်</string>
+    <string name="eq_preset_bass_boost">Bass boost</string>
+    <string name="eq_preset_clarity">ကြည်လင်ပြတ်သားမှု</string>
+    <string name="eq_preset_content_desc">%1$s အီကွယ်လိုက်ဇာ ကြိုတင်သတ်မှတ်ချက်</string>
+    <string name="eq_preset_custom">စိတ်ကြိုက်</string>
+    <string name="eq_preset_flat">ညီညာသော</string>
+    <string name="eq_preset_music">ဂီတ</string>
+    <string name="eq_preset_night">ည</string>
+    <string name="eq_preset_voice">အသံ</string>
+    <string name="eq_presets_label">ကြိုတင်သတ်မှတ်ချက်များ</string>
 </resources>

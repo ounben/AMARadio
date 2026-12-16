@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">バランスの取れたシェイク検知</string>
     <string name="shake_work_in_background">バックグラウンド / 画面オフ時も有効</string>
     <string name="shake_work_in_background_desc">再生中の場合のみバックグラウンドで有効になります</string>
+    <string name="eq_preset_bass_boost">低音ブースト</string>
+    <string name="eq_preset_clarity">明瞭さ</string>
+    <string name="eq_preset_content_desc">%1$s イコライザープリセット</string>
+    <string name="eq_preset_custom">カスタム</string>
+    <string name="eq_preset_flat">フラット</string>
+    <string name="eq_preset_music">音楽</string>
+    <string name="eq_preset_night">夜</string>
+    <string name="eq_preset_voice">音声</string>
+    <string name="eq_presets_label">プリセット</string>
 </resources>

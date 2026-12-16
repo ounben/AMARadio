@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">സമതുലിതമായ കുലുക്കം കണ്ടെത്തൽ</string>
     <string name="shake_work_in_background">പശ്ചാത്തലത്തിലും / സ്‌ക്രീൻ ഓഫിലും</string>
     <string name="shake_work_in_background_desc">പ്ലേബാക്ക് പ്രവർത്തിക്കുമ്പോൾ മാത്രം പശ്ചാത്തലത്തിൽ സജീവം</string>
+    <string name="eq_preset_bass_boost">ബാസ് ബൂസ്റ്റ്</string>
+    <string name="eq_preset_clarity">വ്യക്തത</string>
+    <string name="eq_preset_content_desc">%1$s ഇക്വലൈസർ പ്രീസെറ്റ്</string>
+    <string name="eq_preset_custom">ഇഷ്ടാനുസൃതം</string>
+    <string name="eq_preset_flat">നിരപ്പ്</string>
+    <string name="eq_preset_music">സംഗീതം</string>
+    <string name="eq_preset_night">രാത്രി</string>
+    <string name="eq_preset_voice">ശബ്ദം</string>
+    <string name="eq_presets_label">പ്രീസെറ്റുകൾ</string>
 </resources>

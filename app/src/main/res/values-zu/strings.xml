@@ -614,4 +614,13 @@
     <string name="shake_sensitivity_medium_desc">Ukutholwa kokuzamazamisa okulinganiselayo</string>
     <string name="shake_work_in_background">Futhi ngemuva / uma isikrini sicishiwe</string>
     <string name="shake_work_in_background_desc">Kusebenza ngemuva kuphela ngenkathi ukudlala kusaqhubeka</string>
+    <string name="eq_preset_bass_boost">Ukuthuthukiswa kwebhesi</string>
+    <string name="eq_preset_clarity">Ukucaca</string>
+    <string name="eq_preset_content_desc">%1$s ukusetha kusengaphambili kwesilinganisi</string>
+    <string name="eq_preset_custom">Ngokwezifiso</string>
+    <string name="eq_preset_flat">Isicaba</string>
+    <string name="eq_preset_music">Umculo</string>
+    <string name="eq_preset_night">Ubusuku</string>
+    <string name="eq_preset_voice">Izwi</string>
+    <string name="eq_presets_label">Ukusetha okusengaphambili</string>
 </resources>

@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Сбалансированное обнаружение встряхиваний</string>
     <string name="shake_work_in_background">Также в фоне / при выключенном экране</string>
     <string name="shake_work_in_background_desc">Активен в фоне только во время воспроизведения</string>
+    <string name="eq_preset_bass_boost">Усиление басов</string>
+    <string name="eq_preset_clarity">Чёткость</string>
+    <string name="eq_preset_content_desc">Пресет эквалайзера %1$s</string>
+    <string name="eq_preset_custom">Пользовательский</string>
+    <string name="eq_preset_flat">Ровный</string>
+    <string name="eq_preset_music">Музыка</string>
+    <string name="eq_preset_night">Ночь</string>
+    <string name="eq_preset_voice">Голос</string>
+    <string name="eq_presets_label">Пресеты</string>
 </resources>

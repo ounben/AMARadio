@@ -612,4 +612,13 @@
     <string name="shake_sensitivity_medium_desc">Renconuschida equilibrada dal squassar</string>
     <string name="shake_work_in_background">Era en il fund / cun visur stut</string>
     <string name="shake_work_in_background_desc">Activ en il fund mo durant che la reproducziun curra</string>
+    <string name="eq_preset_bass_boost">Amplificaziun dals bass</string>
+    <string name="eq_preset_clarity">Claridade</string>
+    <string name="eq_preset_content_desc">Preset da l\'equaliser %1$s</string>
+    <string name="eq_preset_custom">Individual</string>
+    <string name="eq_preset_flat">Plan</string>
+    <string name="eq_preset_music">Musica</string>
+    <string name="eq_preset_night">Notg</string>
+    <string name="eq_preset_voice">Vusch</string>
+    <string name="eq_presets_label">Presets</string>
 </resources>

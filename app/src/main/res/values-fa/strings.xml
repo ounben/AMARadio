@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">تشخیص متعادل تکان خوردن</string>
     <string name="shake_work_in_background">در پس‌زمینه / خاموش بودن صفحه نیز</string>
     <string name="shake_work_in_background_desc">در پس‌زمینه فقط زمانی فعال است که پخش در حال اجرا باشد</string>
+    <string name="eq_preset_bass_boost">تقویت بیس</string>
+    <string name="eq_preset_clarity">وضوح</string>
+    <string name="eq_preset_content_desc">پیش‌تنظیم اکولایزر %1$s</string>
+    <string name="eq_preset_custom">سفارشی</string>
+    <string name="eq_preset_flat">تخت</string>
+    <string name="eq_preset_music">موسیقی</string>
+    <string name="eq_preset_night">شب</string>
+    <string name="eq_preset_voice">صدا</string>
+    <string name="eq_presets_label">پیش‌تنظیم‌ها</string>
 </resources>

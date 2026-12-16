@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Detectare echilibrată a scuturării</string>
     <string name="shake_work_in_background">Și în fundal / cu ecranul oprit</string>
     <string name="shake_work_in_background_desc">Activ în fundal doar cât timp rulează redarea</string>
+    <string name="eq_preset_bass_boost">Amplificare bas</string>
+    <string name="eq_preset_clarity">Claritate</string>
+    <string name="eq_preset_content_desc">Preset egalizator %1$s</string>
+    <string name="eq_preset_custom">Personalizat</string>
+    <string name="eq_preset_flat">Plat</string>
+    <string name="eq_preset_music">Muzică</string>
+    <string name="eq_preset_night">Noapte</string>
+    <string name="eq_preset_voice">Voce</string>
+    <string name="eq_presets_label">Presetări</string>
 </resources>

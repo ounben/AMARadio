@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">Ukufunyaniswa kokunyikiza okulinganayo</string>
     <string name="shake_work_in_background">Kwangasemva / xa isikrini sicinyiwe</string>
     <string name="shake_work_in_background_desc">Kusebenza ngasemva kuphela xa kudlalwa</string>
+    <string name="eq_preset_bass_boost">Ukukhulisa i-bass</string>
+    <string name="eq_preset_clarity">Ukucaca</string>
+    <string name="eq_preset_content_desc">%1$s useto lwangaphambili lwe-equalizer</string>
+    <string name="eq_preset_custom">Ngokwezifiso</string>
+    <string name="eq_preset_flat">Isicaba</string>
+    <string name="eq_preset_music">Umculo</string>
+    <string name="eq_preset_night">Ubusuku</string>
+    <string name="eq_preset_voice">Ilizwi</string>
+    <string name="eq_presets_label">Ukusetha kwangaphambili</string>
 </resources>

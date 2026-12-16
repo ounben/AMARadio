@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">متوازن ښورول موندل</string>
     <string name="shake_work_in_background">په شالید / بند سکرین کې هم</string>
     <string name="shake_work_in_background_desc">یوازې هغه وخت په شالید کې فعال دی کله چې غږول روان وي</string>
+    <string name="eq_preset_bass_boost">د باس زیاتوالی</string>
+    <string name="eq_preset_clarity">روښانتیا</string>
+    <string name="eq_preset_content_desc">%1$s برابرونکی پریزیټ</string>
+    <string name="eq_preset_custom">دودیز</string>
+    <string name="eq_preset_flat">هوار</string>
+    <string name="eq_preset_music">موسیقي</string>
+    <string name="eq_preset_night">شپه</string>
+    <string name="eq_preset_voice">غږ</string>
+    <string name="eq_presets_label">مخکینۍ تنظیمات</string>
 </resources>

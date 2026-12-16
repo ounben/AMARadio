@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Rilevamento scuotimento bilanciato</string>
     <string name="shake_work_in_background">Anche in background / a schermo spento</string>
     <string name="shake_work_in_background_desc">Attivo in background solo mentre la riproduzione è in corso</string>
+    <string name="eq_preset_bass_boost">Potenziamento bassi</string>
+    <string name="eq_preset_clarity">Chiarezza</string>
+    <string name="eq_preset_content_desc">Preimpostazione equalizzatore %1$s</string>
+    <string name="eq_preset_custom">Personalizzato</string>
+    <string name="eq_preset_flat">Piatto</string>
+    <string name="eq_preset_music">Musica</string>
+    <string name="eq_preset_night">Notte</string>
+    <string name="eq_preset_voice">Voce</string>
+    <string name="eq_presets_label">Preimpostazioni</string>
 </resources>

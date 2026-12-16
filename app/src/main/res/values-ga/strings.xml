@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Braiteadh croite cothrom</string>
     <string name="shake_work_in_background">Sa chúlra / scáileán múchta freisin</string>
     <string name="shake_work_in_background_desc">Gníomhach sa chúlra amháin agus athsheinm ar siúl</string>
+    <string name="eq_preset_bass_boost">Treisiú dord</string>
+    <string name="eq_preset_clarity">Soiléire</string>
+    <string name="eq_preset_content_desc">Réamhshocrú cothromóra %1$s</string>
+    <string name="eq_preset_custom">Saincheaptha</string>
+    <string name="eq_preset_flat">Cothrom</string>
+    <string name="eq_preset_music">Ceol</string>
+    <string name="eq_preset_night">Oíche</string>
+    <string name="eq_preset_voice">Guth</string>
+    <string name="eq_presets_label">Réamhshocruithe</string>
 </resources>

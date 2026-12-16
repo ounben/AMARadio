@@ -614,4 +614,13 @@
     <string name="shake_sensitivity_medium_desc">ሚዛኑን የጠበቀ መንቀጥቀጥ መለየት</string>
     <string name="shake_work_in_background">እንዲሁም ከበስተጀርባ / ማያ ገጽ ጠፍቷል</string>
     <string name="shake_work_in_background_desc">መልሶ ማጫወት በሚሰራበት ጊዜ ብቻ ከበስተጀርባ ንቁ ነው</string>
+    <string name="eq_preset_bass_boost">ባስ ማበልጸጊያ</string>
+    <string name="eq_preset_clarity">ግልጽነት</string>
+    <string name="eq_preset_content_desc">%1$s አመጣጣኝ ቅድመ ዝግጅት</string>
+    <string name="eq_preset_custom">ብጁ</string>
+    <string name="eq_preset_flat">ጠፍጣፋ</string>
+    <string name="eq_preset_music">ሙዚቃ</string>
+    <string name="eq_preset_night">ሌሊት</string>
+    <string name="eq_preset_voice">ድምፅ</string>
+    <string name="eq_presets_label">ቅድመ-ቅምጦች</string>
 </resources>

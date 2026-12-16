@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Теңгерімді шайқауды анықтау</string>
     <string name="shake_work_in_background">Фондық режимде / экран өшірулі кезде де</string>
     <string name="shake_work_in_background_desc">Ойнату жүріп жатқанда ғана фондық режимде белсенді</string>
+    <string name="eq_preset_bass_boost">Басты күшейту</string>
+    <string name="eq_preset_clarity">Айқындық</string>
+    <string name="eq_preset_content_desc">%1$s эквалайзер алдын ала орнатылымы</string>
+    <string name="eq_preset_custom">Арнайы</string>
+    <string name="eq_preset_flat">Тегіс</string>
+    <string name="eq_preset_music">Музыка</string>
+    <string name="eq_preset_night">Түн</string>
+    <string name="eq_preset_voice">Дауыс</string>
+    <string name="eq_presets_label">Алдын ала орнатулар</string>
 </resources>

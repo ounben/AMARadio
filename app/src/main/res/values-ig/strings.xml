@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">Nchọpụta ịma jijiji kwesịrị ekwesị</string>
     <string name="shake_work_in_background">Nakwa n\'azụ / ihuenyo gbanyụrụ</string>
     <string name="shake_work_in_background_desc">Na-arụ ọrụ n\'azụ naanị mgbe ọkpụkpọ na-aga n\'ihu</string>
+    <string name="eq_preset_bass_boost">Nkwalite bass</string>
+    <string name="eq_preset_clarity">Ido anya</string>
+    <string name="eq_preset_content_desc">%1$s nhazi nhazi nhata</string>
+    <string name="eq_preset_custom">Nhazi nke onwe</string>
+    <string name="eq_preset_flat">Dị larịị</string>
+    <string name="eq_preset_music">Egwu</string>
+    <string name="eq_preset_night">Abalị</string>
+    <string name="eq_preset_voice">Olu</string>
+    <string name="eq_presets_label">Ntọala ndị e debere</string>
 </resources>

@@ -615,4 +615,13 @@
     <string name="shake_sensitivity_medium_desc">Daidaitaccen gano girgizawa</string>
     <string name="shake_work_in_background">Har ila yau a bango / idan allo ya mutu</string>
     <string name="shake_work_in_background_desc">Yana aiki a bango kawai yayin da sake kunnawa ke gudana</string>
+    <string name="eq_preset_bass_boost">Ƙara bass</string>
+    <string name="eq_preset_clarity">Tsabta</string>
+    <string name="eq_preset_content_desc">%1$s saitin daidaitawa</string>
+    <string name="eq_preset_custom">Na musamman</string>
+    <string name="eq_preset_flat">Daidai</string>
+    <string name="eq_preset_music">Kiɗa</string>
+    <string name="eq_preset_night">Dare</string>
+    <string name="eq_preset_voice">Murya</string>
+    <string name="eq_presets_label">Saitunan da aka riga aka tsara</string>
 </resources>

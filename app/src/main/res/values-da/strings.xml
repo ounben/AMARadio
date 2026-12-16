@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Afbalanceret rysteregistrering</string>
     <string name="shake_work_in_background">Også i baggrunden / ved slukket skærm</string>
     <string name="shake_work_in_background_desc">Kun aktiv i baggrunden, mens afspilning kører</string>
+    <string name="eq_preset_bass_boost">Basforstærkning</string>
+    <string name="eq_preset_clarity">Klarhed</string>
+    <string name="eq_preset_content_desc">%1$s equalizer-forudindstilling</string>
+    <string name="eq_preset_custom">Brugerdefineret</string>
+    <string name="eq_preset_flat">Flad</string>
+    <string name="eq_preset_music">Musik</string>
+    <string name="eq_preset_night">Nat</string>
+    <string name="eq_preset_voice">Stemme</string>
+    <string name="eq_presets_label">Forudindstillinger</string>
 </resources>

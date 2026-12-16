@@ -613,4 +613,13 @@
     <string name="shake_sensitivity_medium_desc">Phát hiện lắc cân bằng</string>
     <string name="shake_work_in_background">Cả khi chạy nền / tắt màn hình</string>
     <string name="shake_work_in_background_desc">Chỉ hoạt động ở chế độ nền khi đang phát</string>
+    <string name="eq_preset_bass_boost">Tăng âm trầm</string>
+    <string name="eq_preset_clarity">Độ rõ nét</string>
+    <string name="eq_preset_content_desc">Cài sẵn bộ chỉnh âm %1$s</string>
+    <string name="eq_preset_custom">Tùy chỉnh</string>
+    <string name="eq_preset_flat">Phẳng</string>
+    <string name="eq_preset_music">Âm nhạc</string>
+    <string name="eq_preset_night">Ban đêm</string>
+    <string name="eq_preset_voice">Giọng nói</string>
+    <string name="eq_presets_label">Cài đặt sẵn</string>
 </resources>
