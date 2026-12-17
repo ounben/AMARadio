@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -246,6 +247,7 @@ fun FullscreenCoverOverlay(
 
                 Column(
                     modifier = Modifier.weight(1f),
+                    horizontalAlignment = Alignment.Start,
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Text(
@@ -253,6 +255,7 @@ fun FullscreenCoverOverlay(
                         style = MaterialTheme.typography.headlineLarge,
                         fontWeight = FontWeight.Bold,
                         color = AmaradioAmber,
+                        textAlign = TextAlign.Start,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -262,6 +265,7 @@ fun FullscreenCoverOverlay(
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = Color.White,
+                            textAlign = TextAlign.Start,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -271,6 +275,7 @@ fun FullscreenCoverOverlay(
                             text = artistName,
                             style = MaterialTheme.typography.titleLarge,
                             color = Color.White,
+                            textAlign = TextAlign.Start,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -289,9 +294,9 @@ fun FullscreenCoverOverlay(
             Column(
                 modifier = Modifier
                     .align(Alignment.Center)
-                    .fillMaxWidth()
+                    .width(artSize)
                     .padding(top = 36.dp, bottom = 72.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
+                horizontalAlignment = Alignment.Start,
                 verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
             ) {
                 Surface(
@@ -317,9 +322,10 @@ fun FullscreenCoverOverlay(
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold,
                     color = AmaradioAmber,
-                    textAlign = TextAlign.Center,
+                    textAlign = TextAlign.Start,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 if (songTitle.isNotBlank()) {
                     Text(
@@ -327,9 +333,10 @@ fun FullscreenCoverOverlay(
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.SemiBold,
                         color = Color.White,
-                        textAlign = TextAlign.Center,
+                        textAlign = TextAlign.Start,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
                 if (artistName.isNotBlank()) {
@@ -337,9 +344,10 @@ fun FullscreenCoverOverlay(
                         text = artistName,
                         style = MaterialTheme.typography.titleMedium,
                         color = Color.White,
-                        textAlign = TextAlign.Center,
+                        textAlign = TextAlign.Start,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
                 PlayerStatusRow(
