@@ -179,4 +179,19 @@ object ShakeSettings {
         val candidates = stations.filter { it.StationUuid != excludeUuid }
         return if (candidates.isNotEmpty()) candidates.random() else stations.random()
     }
+
+    /**
+     * Resolves which list route should supply stations for "Current list" shuffle / shake.
+     * When the user is viewing a non-list screen (e.g. Settings, About, Statistics, Alarm)
+     * or before navigation settles (`currentRoute == null`), falls back to [lastListRoute].
+     */
+    fun resolveEffectiveListRoute(
+        currentRoute: String?,
+        lastListRoute: String,
+        listRoutes: Set<String>
+    ): String = if (currentRoute != null && currentRoute in listRoutes) {
+        currentRoute
+    } else {
+        lastListRoute
+    }
 }

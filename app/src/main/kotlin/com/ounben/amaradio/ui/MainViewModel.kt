@@ -27,6 +27,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val isLoading: Boolean = false,
         val isGridView: Boolean = false,
         val stationsInitialTab: Int = 0,
+        val activeStationsSubTab: Int = 0,
         val favoriteIds: Set<String> = emptySet()
     )
 
@@ -90,5 +91,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setStationsInitialTab(tabIndex: Int) {
         _uiState.update { it.copy(stationsInitialTab = tabIndex) }
+    }
+
+    fun setActiveStationsSubTab(tabIndex: Int) {
+        _uiState.update { it.copy(activeStationsSubTab = tabIndex) }
     }
 }

@@ -169,6 +169,28 @@ class ShakeDetectorUnitTest {
     }
 
     @Test
+    fun resolveEffectiveListRoute_keepsLastListOnSettingsAndNullRoute() {
+        val listRoutes = setOf("stations", "favourites", "history")
+
+        assertEquals(
+            "favourites",
+            ShakeSettings.resolveEffectiveListRoute("favourites", "stations", listRoutes)
+        )
+        assertEquals(
+            "favourites",
+            ShakeSettings.resolveEffectiveListRoute("settings", "favourites", listRoutes)
+        )
+        assertEquals(
+            "history",
+            ShakeSettings.resolveEffectiveListRoute("about", "history", listRoutes)
+        )
+        assertEquals(
+            "favourites",
+            ShakeSettings.resolveEffectiveListRoute(null, "favourites", listRoutes)
+        )
+    }
+
+    @Test
     fun coordinator_deduplicatesTriggersAndNotifiesForegroundListeners() {
         val observed = mutableListOf<Boolean>()
         val listener: (Boolean) -> Unit = { observed += it }

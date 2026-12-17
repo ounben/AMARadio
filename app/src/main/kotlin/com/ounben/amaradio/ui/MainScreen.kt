@@ -184,14 +184,65 @@ fun MainScreen(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
     val currentRoute = currentDestination?.route
+    val listRoutes = remember {
+        setOf(Screen.Stations.route, Screen.Favourites.route, Screen.History.route)
+    }
+
+    // 1. Determine Initial Route (Startup Action)
+    val startRoute = remember(settingsUiState.startupAction) {
+        val action = settingsUiState.startupAction
+        val lastRoute = try {
+            val sharedPref = PreferenceManager.getDefaultSharedPreferences(context)
+            val saved = sharedPref.getString("last_view_route", Screen.Stations.route) ?: Screen.Stations.route
+            if (saved in listRoutes) saved else Screen.Stations.route
+        } catch (t: Throwable) {
+            android.util.Log.w("MainScreen", "Failed to read last_view_route", t)
+            Screen.Stations.route
+        }
+
+        when (action) {
+            "history" -> Screen.History.route
+            "favorites" -> Screen.Favourites.route
+            "stations" -> Screen.Stations.route
+            "last" -> lastRoute
+            else -> Screen.Stations.route
+        }
+    }
+
+    // 2. Track & persist the last visited station-list route so Shuffle and Shake ("Current list")
+    // continue using that list while the user is on Settings or overlay screens.
+    var lastListRoute by rememberSaveable { mutableStateOf(startRoute) }
+    LaunchedEffect(currentRoute) {
+        if (currentRoute != null && currentRoute in listRoutes) {
+            lastListRoute = currentRoute
+            try {
+                val sharedPref = PreferenceManager.getDefaultSharedPreferences(context)
+                sharedPref.edit {
+                    putString("last_view_route", currentRoute)
+                }
+            } catch (t: Throwable) {
+                android.util.Log.w("MainScreen", "Failed to persist last_view_route", t)
+            }
+        }
+    }
 
     fun performShufflePlay(
         forceAllDatabase: Boolean = false,
         announceStation: Boolean = false
     ) {
+        // Read live state at invocation time so callbacks (e.g. ShakeDetector) never observe stale closures
+        val activeRoute = navController.currentDestination?.route
+        val effectiveRoute = com.ounben.amaradio.shake.ShakeSettings.resolveEffectiveListRoute(
+            currentRoute = activeRoute,
+            lastListRoute = lastListRoute,
+            listRoutes = listRoutes
+        )
+        val liveMainState = mainViewModel.uiState.value
+        val liveSearchResults = searchViewModel.uiState.value.results
+        val currentUuid = playerViewModel.uiState.value.currentStation?.StationUuid
+
         coroutineScope.launch(kotlinx.coroutines.Dispatchers.IO) {
             try {
-                val currentUuid = playerUiState.currentStation?.StationUuid
                 suspend fun randomFromDatabase(): DataRadioStation? {
                     val dao = AMARadioDatabase.getDatabase(context).stationDao()
                     val picked = if (!currentUuid.isNullOrBlank()) {
@@ -206,13 +257,13 @@ fun MainScreen(
                     randomFromDatabase()
                 } else {
                     when {
-                        mainUiState.isSearching -> {
+                        liveMainState.isSearching -> {
                             com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(
-                                searchUiState.results,
+                                liveSearchResults,
                                 currentUuid
                             )
                         }
-                        currentRoute == Screen.Favourites.route -> {
+                        effectiveRoute == Screen.Favourites.route -> {
                             val favState = starredViewModel.uiState.value
                             val favStations = favState.filteredStations
                             val picked = com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(
@@ -244,17 +295,22 @@ fun MainScreen(
                                 null
                             }
                         }
-                        currentRoute == Screen.History.route -> {
-                            com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(
+                        effectiveRoute == Screen.History.route -> {
+                            val picked = com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(
                                 historyViewModel.uiState.value.filteredStations,
                                 currentUuid
                             )
+                            picked?.copy()?.apply {
+                                playableUrl = picked.playableUrl
+                                this.queue = app.historyManager
+                            }
                         }
                         else -> {
-                            val activeSubTab = mainUiState.stationsInitialTab
-                            if (activeSubTab == 2) {
+                            val activeSubTab = liveMainState.activeStationsSubTab
+                            if (activeSubTab >= 1) {
                                 val filterState = filterViewModel.uiState.value
-                                val currentFilterTab = filterState.tabs.getOrNull(filterState.selectedTabIndex)
+                                val currentFilterTab = filterState.tabs.getOrNull(activeSubTab - 1)
+                                    ?: filterState.tabs.getOrNull(filterState.selectedTabIndex)
                                 val filterStations = currentFilterTab?.stations
                                 if (!filterStations.isNullOrEmpty()) {
                                     val picked = com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(
@@ -285,6 +341,13 @@ fun MainScreen(
                             }
                         }
                     }
+                }
+
+                if (Utils.isDebug) {
+                    android.util.Log.d(
+                        "MainScreen",
+                        "performShufflePlay(forceAll=$forceAllDatabase, activeRoute=$activeRoute, effectiveRoute=$effectiveRoute, subTab=${liveMainState.activeStationsSubTab}) -> '${stationToPlay?.Name}'"
+                    )
                 }
 
                 if (stationToPlay != null) {
@@ -318,6 +381,10 @@ fun MainScreen(
     val latestResources by rememberUpdatedState(androidx.compose.ui.platform.LocalResources.current)
     val latestCurrentStation by rememberUpdatedState(playerUiState.currentStation)
     val latestCurrentStationUuid by rememberUpdatedState(playerUiState.currentStation?.StationUuid)
+    val latestRecordingStorageGate by rememberUpdatedState(recordingStorageGate)
+    val latestPerformShufflePlay by rememberUpdatedState { forceAllDatabase: Boolean, announceStation: Boolean ->
+        performShufflePlay(forceAllDatabase, announceStation)
+    }
     var isAppResumed by remember {
         mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
     }
@@ -407,9 +474,9 @@ fun MainScreen(
                                 if (cfg.hapticFeedback) {
                                     com.ounben.amaradio.shake.ShakeFeedback.performHaptic(context)
                                 }
-                                performShufflePlay(
-                                    forceAllDatabase = cfg.randomSource == com.ounben.amaradio.shake.ShakeRandomSource.ALL_STATIONS,
-                                    announceStation = true
+                                latestPerformShufflePlay(
+                                    cfg.randomSource == com.ounben.amaradio.shake.ShakeRandomSource.ALL_STATIONS,
+                                    true
                                 )
                             }
                             com.ounben.amaradio.shake.ShakeActionMode.RECORD -> {
@@ -425,7 +492,7 @@ fun MainScreen(
                                     recordManager.stopRecording()
                                 } else {
                                     val station = latestCurrentStation ?: return@ShakeDetector
-                                    recordingStorageGate.runWithStorage {
+                                    latestRecordingStorageGate.runWithStorage {
                                         if (recordManager.recordingState.value.isRecording) return@runWithStorage
                                         com.ounben.amaradio.recorder.requestRecordingNotificationPermissionIfNeeded(context)
                                         recordManager.startRecording(station, 0L)
@@ -460,47 +527,6 @@ fun MainScreen(
                 } catch (t: Throwable) {
                     android.util.Log.w("MainScreen", "Failed to stop foreground shake detector", t)
                 }
-            }
-        }
-    }
-
-    // 1. Determine Initial Route (Startup Action)
-    val startRoute = remember(settingsUiState.startupAction) {
-        val action = settingsUiState.startupAction
-        val validStartRoutes = setOf(Screen.Stations.route, Screen.Favourites.route, Screen.History.route)
-        val lastRoute = try {
-            val sharedPref = PreferenceManager.getDefaultSharedPreferences(context)
-            val saved = sharedPref.getString("last_view_route", Screen.Stations.route) ?: Screen.Stations.route
-            if (saved in validStartRoutes) saved else Screen.Stations.route
-        } catch (t: Throwable) {
-            android.util.Log.w("MainScreen", "Failed to read last_view_route", t)
-            Screen.Stations.route
-        }
-
-        when (action) {
-            "history" -> Screen.History.route
-            "favorites" -> Screen.Favourites.route
-            "stations" -> Screen.Stations.route
-            "last" -> lastRoute
-            else -> Screen.Stations.route
-        }
-    }
-
-    // 2. Save Last View Route
-    LaunchedEffect(currentRoute) {
-        if (currentRoute != null &&
-            currentRoute != Screen.About.route &&
-            currentRoute != Screen.Statistics.route &&
-            currentRoute != Screen.Alarm.route &&
-            currentRoute != Screen.ScheduledRecordings.route &&
-            currentRoute != Screen.Settings.route) {
-            try {
-                val sharedPref = PreferenceManager.getDefaultSharedPreferences(context)
-                sharedPref.edit {
-                    putString("last_view_route", currentRoute)
-                }
-            } catch (t: Throwable) {
-                android.util.Log.w("MainScreen", "Failed to persist last_view_route", t)
             }
         }
     }
@@ -1225,6 +1251,7 @@ fun MainScreen(
                             composable(Screen.Stations.route) {
                                 TabsScreen(
                                     initialTab = mainUiState.stationsInitialTab,
+                                    onTabChanged = { tabIndex -> mainViewModel.setActiveStationsSubTab(tabIndex) },
                                     onStationClick = { station -> 
                                         if (sharedPrefHasExternalPlayer(context)) showPlayerSelectorDialog = station
                                         else playerViewModel.play(station)

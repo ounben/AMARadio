@@ -1590,9 +1590,17 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             try {
                 val fromQueue = if (fromCurrentList && currentStation != null) {
                     try {
-                        val queueList = PlaybackSource.queueForSkip(app, currentStation).getList()
+                        val activeQueue = PlaybackSource.queueForSkip(app, currentStation)
+                        val queueList = activeQueue.getList()
                         if (queueList.size > 1) {
-                            com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(queueList, currentUuid)
+                            val picked = com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(
+                                queueList,
+                                currentUuid
+                            )
+                            picked?.copy()?.apply {
+                                playableUrl = picked.playableUrl
+                                this.queue = activeQueue
+                            }
                         } else {
                             null
                         }

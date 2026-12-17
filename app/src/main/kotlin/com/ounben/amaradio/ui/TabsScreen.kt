@@ -37,6 +37,7 @@ private sealed class MainTab {
 @Composable
 fun TabsScreen(
     initialTab: Int = 0,
+    onTabChanged: (Int) -> Unit = {},
     onStationClick: (DataRadioStation) -> Unit,
     onCategoryClick: (String) -> Unit
 ) {
@@ -64,6 +65,7 @@ fun TabsScreen(
 
     // Sync Pager -> ViewModel
     LaunchedEffect(pagerState.currentPage, tabs) {
+        onTabChanged(pagerState.currentPage)
         val currentTab = tabs.getOrNull(pagerState.currentPage)
         if (currentTab is MainTab.Filter) {
             filterViewModel.selectTab(currentTab.index)
