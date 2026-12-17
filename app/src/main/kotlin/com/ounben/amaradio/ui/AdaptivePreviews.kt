@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -193,12 +192,11 @@ private fun MainScreenAdaptivePreviewHarness(
 
             val navigationSuiteType = adaptiveInfo.resolveNavigationSuiteType(
                 isSearching = false,
-                isExpandedDrawerCollapsed = false,
             )
             val isSideNavigation =
                 navigationSuiteType == NavigationSuiteType.WideNavigationRailCollapsed ||
                     navigationSuiteType == NavigationSuiteType.WideNavigationRailExpanded
-            val showNavLabels = navigationSuiteType == NavigationSuiteType.WideNavigationRailExpanded
+            val showNavLabels = false
             val isVerticalHingeSplit = adaptiveInfo.isVerticalHingeSplit
             val showSidePlayer = isVerticalHingeSplit || adaptiveInfo.useSidePlayerLayout
 
@@ -267,80 +265,83 @@ private fun MainScreenAdaptivePreviewHarness(
                             .padding(innerPadding)
                     ) {
                         NavigationSuiteScaffold(
-                            navigationSuiteType = navigationSuiteType,
+                            navigationSuiteType = if (isSideNavigation) {
+                                NavigationSuiteType.None
+                            } else {
+                                navigationSuiteType
+                            },
                             navigationSuiteColors = navigationSuiteColors,
                             containerColor = MaterialTheme.colorScheme.background,
                             contentColor = MaterialTheme.colorScheme.onBackground,
-                            navigationItemVerticalArrangement = if (adaptiveInfo.supportsExpandedNavDrawer) {
-                                Arrangement.Top
-                            } else {
-                                Arrangement.Center
-                            },
-                            primaryActionContent = {
-                                if (adaptiveInfo.supportsExpandedNavDrawer) {
-                                    IconButton(
-                                        onClick = {},
-                                        modifier = Modifier
-                                            .padding(start = 12.dp, top = 4.dp, bottom = 4.dp)
-                                            .size(48.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.AutoMirrored.Filled.MenuOpen,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.onSurface,
+                            navigationItemVerticalArrangement = Arrangement.Top,
+                            navigationItems = {
+                                if (!isSideNavigation) {
+                                    navItems.forEachIndexed { idx, screen ->
+                                        val titleText = stringResource(screen.titleRes)
+                                        NavigationSuiteItem(
+                                            navigationSuiteType = navigationSuiteType,
+                                            selected = idx == 0,
+                                            onClick = {},
+                                            icon = {
+                                                Icon(
+                                                    imageVector = screen.icon,
+                                                    contentDescription = titleText,
+                                                )
+                                            },
+                                            label = null,
+                                            colors = navItemColors,
                                         )
                                     }
-                                }
-                            },
-                            navigationItems = {
-                                navItems.forEachIndexed { idx, screen ->
-                                    val titleText = stringResource(screen.titleRes)
-                                    NavigationSuiteItem(
-                                        navigationSuiteType = navigationSuiteType,
-                                        selected = idx == 0,
-                                        onClick = {},
-                                        icon = {
-                                            Icon(
-                                                imageVector = screen.icon,
-                                                contentDescription = if (showNavLabels) null else titleText,
-                                            )
-                                        },
-                                        label = if (showNavLabels) {
-                                            {
-                                                Text(
-                                                    text = titleText,
-                                                    maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis,
-                                                )
-                                            }
-                                        } else {
-                                            null
-                                        },
-                                        colors = navItemColors,
-                                    )
                                 }
                             },
                         ) {
-                            BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                                val isWidePane = maxWidth >= 760.dp
-                                val anchors = remember(isWidePane) {
-                                    if (isWidePane) {
-                                        listOf(
+                            Row(modifier = Modifier.fillMaxSize()) {
+                                if (isSideNavigation) {
+                                    CompactSideNavigationRail(
+                                        navItems = navItems,
+                                        isSelected = { it == navItems.first() },
+                                        onItemClick = {},
+                                    )
+                                    VerticalDivider(
+                                        thickness = 1.dp,
+                                        color = MaterialTheme.colorScheme.outline,
+                                    )
+                                }
+                                BoxWithConstraints(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxHeight()
+                                ) {
+                                val preferredSidePlayerWidth = when {
+                                    maxWidth >= 740.dp -> 360.dp
+                                    maxWidth >= 660.dp -> 340.dp
+                                    maxWidth >= 560.dp -> 320.dp
+                                    else -> (maxWidth * 0.50f).coerceAtLeast(280.dp)
+                                }
+                                val anchors = remember(maxWidth >= 740.dp, maxWidth >= 660.dp, maxWidth >= 560.dp) {
+                                    when {
+                                        maxWidth >= 740.dp -> listOf(
                                             PaneExpansionAnchor.Proportion(0.50f),
                                             PaneExpansionAnchor.Offset.fromEnd(360.dp),
-                                            PaneExpansionAnchor.Offset.fromEnd(280.dp),
                                         )
-                                    } else {
-                                        listOf(
+                                        maxWidth >= 660.dp -> listOf(
                                             PaneExpansionAnchor.Proportion(0.50f),
-                                            PaneExpansionAnchor.Offset.fromEnd(280.dp),
+                                            PaneExpansionAnchor.Offset.fromEnd(340.dp),
+                                        )
+                                        maxWidth >= 560.dp -> listOf(
+                                            PaneExpansionAnchor.Offset.fromEnd(320.dp),
+                                            PaneExpansionAnchor.Proportion(0.50f),
+                                        )
+                                        else -> listOf(
+                                            PaneExpansionAnchor.Proportion(0.50f),
                                         )
                                     }
                                 }
+                                val initialAnchorIndex = if (maxWidth >= 660.dp) 1 else 0
                                 val userExpansionState = rememberPaneExpansionState(
                                     key = PaneExpansionStateKey.Default,
                                     anchors = anchors,
-                                    initialAnchoredIndex = 1,
+                                    initialAnchoredIndex = initialAnchorIndex,
                                 )
                                 val hingeExpansionState = rememberPaneExpansionState()
                                 val directive = PaneScaffoldDirective(
@@ -352,7 +353,7 @@ private fun MainScreenAdaptivePreviewHarness(
                                     },
                                     maxVerticalPartitions = 1,
                                     verticalPartitionSpacerSize = 0.dp,
-                                    defaultPanePreferredWidth = 360.dp,
+                                    defaultPanePreferredWidth = preferredSidePlayerWidth,
                                     defaultPanePreferredHeight = 360.dp,
                                     excludedBounds = if (isVerticalHingeSplit) {
                                         adaptiveInfo.foldablePosture.verticalHingeBounds
@@ -368,9 +369,6 @@ private fun MainScreenAdaptivePreviewHarness(
                                 )
 
                                 Row(modifier = Modifier.fillMaxSize()) {
-                                    if (isSideNavigation) {
-                                        VerticalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
-                                    }
                                     SupportingPaneScaffold(
                                         directive = directive,
                                         value = scaffoldValue,
@@ -447,13 +445,14 @@ private fun MainScreenAdaptivePreviewHarness(
                                                     onPlayPause = {},
                                                     onNext = {},
                                                     onToggleFavorite = {},
-                                                    onCollapse = if (isVerticalHingeSplit) null else ({}),
+                                                    onCollapse = null,
                                                     onOpenFullscreenCover = {},
                                                     modifier = Modifier.fillMaxSize(),
                                                 )
                                             }
                                         },
                                     )
+                                }
                                 }
                             }
                         }
@@ -531,7 +530,7 @@ fun SidePanelPlayerPreview() {
             onPlayPause = {},
             onNext = {},
             onToggleFavorite = {},
-            onCollapse = {},
+            onCollapse = null,
             onOpenFullscreenCover = {},
             modifier = Modifier.fillMaxSize(),
         )

@@ -17,11 +17,14 @@ import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isTraversalGroup
@@ -32,7 +35,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.MenuOpen
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.ui.input.key.Key
@@ -527,8 +529,6 @@ fun MainScreen(
         searchViewModel.clearResults()
     }
 
-    var isNavDrawerCollapsed by rememberSaveable { mutableStateOf(false) }
-    var isSidePlayerCollapsed by rememberSaveable { mutableStateOf(false) }
     var isTabletopOverlayDismissed by rememberSaveable { mutableStateOf(false) }
     var isFullscreenCoverActive by rememberSaveable { mutableStateOf(false) }
     var droppedStreamNameForDialog by rememberSaveable { mutableStateOf<String?>(null) }
@@ -697,18 +697,15 @@ fun MainScreen(
         )
         val navigationSuiteType = adaptiveInfo.resolveNavigationSuiteType(
             isSearching = mainUiState.isSearching,
-            isExpandedDrawerCollapsed = isNavDrawerCollapsed,
         )
         val isSideNavigation =
             navigationSuiteType == NavigationSuiteType.WideNavigationRailCollapsed ||
                 navigationSuiteType == NavigationSuiteType.WideNavigationRailExpanded
-        val showNavLabels = navigationSuiteType == NavigationSuiteType.WideNavigationRailExpanded
+        val showNavLabels = false
         val isVerticalHingeSplit = adaptiveInfo.isVerticalHingeSplit
         val isTabletopModeActive = adaptiveInfo.isTabletopPosture && !isTabletopOverlayDismissed
         val useSidePlayer = adaptiveInfo.useSidePlayerLayout
-        val hasSidePlayerStation = useSidePlayer && playerUiState.currentStation != null
-        val showSidePlayer = isVerticalHingeSplit || (hasSidePlayerStation && !isSidePlayerCollapsed)
-        val showCollapsedSideStrip = !isVerticalHingeSplit && hasSidePlayerStation && isSidePlayerCollapsed
+        val showSidePlayer = useSidePlayer
 
         // Automatically re-enable dedicated Tabletop layout the next time the device enters Tabletop posture
         LaunchedEffect(adaptiveInfo.isTabletopPosture) {
@@ -879,90 +876,86 @@ fun MainScreen(
                     .consumeWindowInsets(WindowInsets.statusBars)
             ) {
                 NavigationSuiteScaffold(
-                    navigationSuiteType = navigationSuiteType,
+                    navigationSuiteType = if (isSideNavigation) {
+                        NavigationSuiteType.None
+                    } else {
+                        navigationSuiteType
+                    },
                     navigationSuiteColors = navigationSuiteColors,
                     containerColor = MaterialTheme.colorScheme.background,
                     contentColor = MaterialTheme.colorScheme.onBackground,
-                    navigationItemVerticalArrangement = if (adaptiveInfo.supportsExpandedNavDrawer) {
-                        Arrangement.Top
-                    } else {
-                        Arrangement.Center
-                    },
-                    primaryActionContent = {
-                        if (adaptiveInfo.supportsExpandedNavDrawer) {
-                            val toggleDesc = stringResource(
-                                if (isNavDrawerCollapsed) R.string.accessibility_menu else R.string.accessibility_close
-                            )
-                            AmaradioTooltip(text = toggleDesc) {
-                                IconButton(
-                                    onClick = { isNavDrawerCollapsed = !isNavDrawerCollapsed },
-                                    modifier = Modifier
-                                        .padding(
-                                            start = if (showNavLabels) 12.dp else 0.dp,
-                                            top = 4.dp,
-                                            bottom = 4.dp,
-                                        )
-                                        .size(48.dp)
-                                        .amaradioFocusHover(shape = CircleShape)
-                                ) {
-                                    Icon(
-                                        imageVector = if (isNavDrawerCollapsed) {
-                                            Icons.Default.Menu
-                                        } else {
-                                            Icons.AutoMirrored.Filled.MenuOpen
+                    navigationItemVerticalArrangement = Arrangement.Top,
+                    navigationItems = {
+                        if (!isSideNavigation) {
+                            navItems.forEach { screen ->
+                                val titleText = stringResource(screen.titleRes)
+                                NavigationSuiteItem(
+                                    navigationSuiteType = navigationSuiteType,
+                                    selected = isNavItemSelected(screen),
+                                    modifier = Modifier.stationDropTarget(
+                                        enabled = screen == Screen.Favourites,
+                                        highlightShape = RoundedCornerShape(12.dp),
+                                        onStationDropped = { station ->
+                                            app.favouriteManager.add(station)
+                                            showAppToast(context, "${station.Name} ★")
                                         },
-                                        contentDescription = toggleDesc,
-                                        tint = MaterialTheme.colorScheme.onSurface,
-                                    )
-                                }
+                                    ),
+                                    onClick = { onNavItemClick(screen) },
+                                    icon = {
+                                        Icon(
+                                            imageVector = screen.icon,
+                                            contentDescription = if (showNavLabels) null else titleText,
+                                        )
+                                    },
+                                    label = if (showNavLabels) {
+                                        {
+                                            Text(
+                                                text = titleText,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                    colors = navItemColors,
+                                )
                             }
                         }
                     },
-                    navigationItems = {
-                        navItems.forEach { screen ->
-                            val titleText = stringResource(screen.titleRes)
-                            NavigationSuiteItem(
-                                navigationSuiteType = navigationSuiteType,
-                                selected = isNavItemSelected(screen),
-                                modifier = Modifier.stationDropTarget(
-                                    enabled = screen == Screen.Favourites,
-                                    highlightShape = RoundedCornerShape(12.dp),
-                                    onStationDropped = { station ->
-                                        app.favouriteManager.add(station)
-                                        showAppToast(context, "${station.Name} ★")
-                                    },
-                                ),
-                                onClick = {
-                                    // Side navigation stays visible while searching: leave search before navigating
-                                    if (isSideNavigation && mainUiState.isSearching) {
+                ) {
+                    Row(modifier = Modifier.fillMaxSize()) {
+                        if (isSideNavigation) {
+                            CompactSideNavigationRail(
+                                navItems = navItems,
+                                isSelected = { isNavItemSelected(it) },
+                                onItemClick = { screen ->
+                                    if (mainUiState.isSearching) {
                                         mainViewModel.setSearchActive(false)
                                         searchViewModel.clearResults()
                                     }
                                     onNavItemClick(screen)
                                 },
-                                icon = {
-                                    Icon(
-                                        imageVector = screen.icon,
-                                        contentDescription = if (showNavLabels) null else titleText,
-                                    )
+                                onStationDroppedOnFavorites = { station ->
+                                    app.favouriteManager.add(station)
+                                    showAppToast(context, "${station.Name} ★")
                                 },
-                                label = if (showNavLabels) {
-                                    {
-                                        Text(
-                                            text = titleText,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                    }
-                                } else {
-                                    null
-                                },
-                                colors = navItemColors,
+                                modifier = Modifier
+                                    .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Start))
+                                    .navigationBarsPadding(),
+                            )
+                            VerticalDivider(
+                                thickness = 1.dp,
+                                color = MaterialTheme.colorScheme.outline,
+                                modifier = Modifier.navigationBarsPadding(),
                             )
                         }
-                    },
-                ) {
-                    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+
+                        BoxWithConstraints(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                        ) {
                         val contentRowModifier = Modifier
                             .fillMaxSize()
                             .then(
@@ -972,25 +965,36 @@ fun MainScreen(
                                     Modifier
                                 }
                             )
-                        val isWidePaneContainer = maxWidth >= 760.dp
-                        val paneExpansionAnchors = remember(isWidePaneContainer) {
-                            if (isWidePaneContainer) {
-                                listOf(
+                        val preferredSidePlayerWidth = when {
+                            maxWidth >= 740.dp -> 360.dp
+                            maxWidth >= 660.dp -> 340.dp
+                            maxWidth >= 560.dp -> 320.dp
+                            else -> (maxWidth * 0.50f).coerceAtLeast(280.dp)
+                        }
+                        val paneExpansionAnchors = remember(maxWidth >= 740.dp, maxWidth >= 660.dp, maxWidth >= 560.dp) {
+                            when {
+                                maxWidth >= 740.dp -> listOf(
                                     PaneExpansionAnchor.Proportion(0.50f),
                                     PaneExpansionAnchor.Offset.fromEnd(360.dp),
-                                    PaneExpansionAnchor.Offset.fromEnd(280.dp),
                                 )
-                            } else {
-                                listOf(
+                                maxWidth >= 660.dp -> listOf(
                                     PaneExpansionAnchor.Proportion(0.50f),
-                                    PaneExpansionAnchor.Offset.fromEnd(280.dp),
+                                    PaneExpansionAnchor.Offset.fromEnd(340.dp),
+                                )
+                                maxWidth >= 560.dp -> listOf(
+                                    PaneExpansionAnchor.Offset.fromEnd(320.dp),
+                                    PaneExpansionAnchor.Proportion(0.50f),
+                                )
+                                else -> listOf(
+                                    PaneExpansionAnchor.Proportion(0.50f),
                                 )
                             }
                         }
+                        val initialAnchorIndex = if (maxWidth >= 660.dp) 1 else 0
                         val userPaneExpansionState = rememberPaneExpansionState(
                             key = PaneExpansionStateKey.Default,
                             anchors = paneExpansionAnchors,
-                            initialAnchoredIndex = 1,
+                            initialAnchoredIndex = initialAnchorIndex,
                         )
                         // In Book / vertical-hinge posture, keep expansion unspecified so
                         // SupportingPaneScaffold aligns left & right panes strictly to excludedBounds.
@@ -1005,7 +1009,7 @@ fun MainScreen(
                         } else {
                             emptyList()
                         }
-                        val supportingPaneDirective = remember(showSidePlayer, isVerticalHingeSplit, verticalHingeExcludedBounds) {
+                        val supportingPaneDirective = remember(showSidePlayer, isVerticalHingeSplit, verticalHingeExcludedBounds, preferredSidePlayerWidth) {
                             PaneScaffoldDirective(
                                 maxHorizontalPartitions = if (showSidePlayer) 2 else 1,
                                 horizontalPartitionSpacerSize = when {
@@ -1015,7 +1019,7 @@ fun MainScreen(
                                 },
                                 maxVerticalPartitions = 1,
                                 verticalPartitionSpacerSize = 0.dp,
-                                defaultPanePreferredWidth = 360.dp,
+                                defaultPanePreferredWidth = preferredSidePlayerWidth,
                                 defaultPanePreferredHeight = 360.dp,
                                 excludedBounds = verticalHingeExcludedBounds,
                                 shouldAutoFocusCurrentDestination = false,
@@ -1034,10 +1038,6 @@ fun MainScreen(
                         }
 
                         Row(modifier = contentRowModifier) {
-                            if (isSideNavigation) {
-                                VerticalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
-                            }
-
                             SupportingPaneScaffold(
                                 directive = supportingPaneDirective,
                                 value = supportingPaneValue,
@@ -1455,11 +1455,12 @@ fun MainScreen(
                                                     playerViewModel = playerViewModel,
                                                     trackHistoryViewModel = trackHistoryViewModel,
                                                     modifier = Modifier.weight(1f).fillMaxWidth(),
-                                                    onCollapse = if (isVerticalHingeSplit) {
-                                                        null
-                                                    } else {
-                                                        { isSidePlayerCollapsed = true }
+                                                    onStationClick = { station ->
+                                                        if (sharedPrefHasExternalPlayer(context)) showPlayerSelectorDialog = station
+                                                        else playerViewModel.play(station)
                                                     },
+                                                    showScrollButtons = settingsUiState.showScrollButtons,
+                                                    onCollapse = null,
                                                     onOpenFullscreenCover = { isFullscreenCoverActive = true },
                                                 )
                                             } else {
@@ -1472,22 +1473,7 @@ fun MainScreen(
                                     }
                                 },
                             )
-
-                            if (showCollapsedSideStrip) {
-                                VerticalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
-                                CollapsedSidePlayerStrip(
-                                    playerViewModel = playerViewModel,
-                                    onExpand = { isSidePlayerCollapsed = false },
-                                    modifier = Modifier
-                                        .fillMaxHeight()
-                                        .stationDropTarget(
-                                            highlightShape = RoundedCornerShape(4.dp),
-                                            onStationDropped = { station ->
-                                                playStationRespectingExternal(station)
-                                            },
-                                        ),
-                                )
-                            }
+                        }
                         }
                     }
                 }
@@ -1716,6 +1702,59 @@ private fun ToastAnnouncementLiveRegion() {
                 contentDescription = currentMessage
             }
     )
+}
+
+@Composable
+internal fun CompactSideNavigationRail(
+    navItems: List<Screen>,
+    isSelected: (Screen) -> Boolean,
+    onItemClick: (Screen) -> Unit,
+    modifier: Modifier = Modifier,
+    onStationDroppedOnFavorites: ((DataRadioStation) -> Unit)? = null,
+) {
+    Column(
+        modifier = modifier
+            .width(56.dp)
+            .fillMaxHeight()
+            .background(MaterialTheme.colorScheme.surface)
+            .padding(top = 8.dp, bottom = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.Top),
+    ) {
+        navItems.forEach { screen ->
+            val selected = isSelected(screen)
+            val titleText = stringResource(screen.titleRes)
+            AmaradioTooltip(text = titleText) {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .stationDropTarget(
+                            enabled = screen == Screen.Favourites && onStationDroppedOnFavorites != null,
+                            highlightShape = RoundedCornerShape(12.dp),
+                            onStationDropped = { station ->
+                                onStationDroppedOnFavorites?.invoke(station)
+                            },
+                        )
+                        .clip(RoundedCornerShape(12.dp))
+                        .amaradioFocusHover(shape = RoundedCornerShape(12.dp))
+                        .selectable(
+                            selected = selected,
+                            role = Role.Tab,
+                            onClick = { onItemClick(screen) },
+                        )
+                        .semantics { contentDescription = titleText },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = screen.icon,
+                        contentDescription = null,
+                        tint = if (selected) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.size(24.dp),
+                    )
+                }
+            }
+        }
+    }
 }
 
 private fun sharedPrefHasExternalPlayer(context: Context): Boolean {

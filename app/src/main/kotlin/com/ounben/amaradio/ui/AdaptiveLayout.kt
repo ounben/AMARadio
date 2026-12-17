@@ -210,12 +210,10 @@ data class AmaradioAdaptiveInfo(
     val isExpandedWidth: Boolean get() = widthClass == AdaptiveWidthClass.Expanded
 
     /**
-     * Expanded permanent navigation rail/drawer (with text labels) is used on Expanded widths
-     * with sufficient height (tablets in landscape, Chromebooks, desktop windows), except in
-     * Book/vertical-hinge posture where a compact rail preserves room for the left pane.
+     * Left side navigation stays a compact icon-only rail without an expandable text drawer.
      */
     val supportsExpandedNavDrawer: Boolean
-        get() = isExpandedWidth && !isHeightCompact && !isVerticalHingeSplit
+        get() = false
 
     /**
      * Compact phones / small car head units in landscape (including high UI scale >= 560dp)
@@ -225,28 +223,20 @@ data class AmaradioAdaptiveInfo(
         get() = isCompactWidth && isHeightCompact && isLandscape && availableWidth >= 560.dp
 
     /**
-     * Permanent side-by-side player column on Expanded windows, landscape Medium/Compact-Landscape
-     * windows, and vertical-hinge foldables (Book posture / dual-screen).
-     * Flat portrait Medium windows keep full width for station lists and use the expandable bottom player.
+     * Permanent side-by-side player column on all Medium/Expanded windows (unfolded foldables
+     * in portrait or landscape, tablets, desktop windows), compact landscape head-units,
+     * and vertical-hinge foldables (Book posture / dual-screen).
      */
     val useSidePlayerLayout: Boolean
         get() = isExpandedWidth ||
-            (isMediumWidth && isLandscape) ||
+            isMediumWidth ||
             isCompactLandscape ||
             isVerticalHingeSplit
 
     fun resolveNavigationSuiteType(
         isSearching: Boolean,
-        isExpandedDrawerCollapsed: Boolean,
     ): NavigationSuiteType {
         return when {
-            supportsExpandedNavDrawer -> {
-                if (isExpandedDrawerCollapsed) {
-                    NavigationSuiteType.WideNavigationRailCollapsed
-                } else {
-                    NavigationSuiteType.WideNavigationRailExpanded
-                }
-            }
             isExpandedWidth || isMediumWidth || isCompactLandscape || isVerticalHingeSplit -> {
                 NavigationSuiteType.WideNavigationRailCollapsed
             }

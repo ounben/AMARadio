@@ -48,11 +48,11 @@ class AdaptiveLayoutTest {
         assertFalse(info.supportsExpandedNavDrawer)
         assertEquals(
             NavigationSuiteType.ShortNavigationBarCompact,
-            info.resolveNavigationSuiteType(isSearching = false, isExpandedDrawerCollapsed = false),
+            info.resolveNavigationSuiteType(isSearching = false),
         )
         assertEquals(
             NavigationSuiteType.None,
-            info.resolveNavigationSuiteType(isSearching = true, isExpandedDrawerCollapsed = false),
+            info.resolveNavigationSuiteType(isSearching = true),
         )
     }
 
@@ -66,7 +66,7 @@ class AdaptiveLayoutTest {
         assertFalse(info.supportsExpandedNavDrawer)
         assertEquals(
             NavigationSuiteType.WideNavigationRailCollapsed,
-            info.resolveNavigationSuiteType(isSearching = false, isExpandedDrawerCollapsed = false),
+            info.resolveNavigationSuiteType(isSearching = false),
         )
     }
 
@@ -79,37 +79,33 @@ class AdaptiveLayoutTest {
         assertTrue(info.useSidePlayerLayout)
         assertEquals(
             NavigationSuiteType.WideNavigationRailCollapsed,
-            info.resolveNavigationSuiteType(isSearching = false, isExpandedDrawerCollapsed = false),
+            info.resolveNavigationSuiteType(isSearching = false),
         )
     }
 
     @Test
-    fun `medium portrait tablet uses navigation rail and bottom mini player`() {
+    fun `medium portrait foldable or tablet uses icon-only rail and side player`() {
         val info = buildAdaptiveInfo(widthDp = 673, heightDp = 841)
 
         assertTrue(info.isMediumWidth)
-        assertFalse(info.useSidePlayerLayout)
+        assertTrue(info.useSidePlayerLayout)
         assertFalse(info.supportsExpandedNavDrawer)
         assertEquals(
             NavigationSuiteType.WideNavigationRailCollapsed,
-            info.resolveNavigationSuiteType(isSearching = false, isExpandedDrawerCollapsed = false),
+            info.resolveNavigationSuiteType(isSearching = false),
         )
     }
 
     @Test
-    fun `expanded tablet or desktop supports collapsible permanent drawer and side player`() {
+    fun `expanded tablet or desktop keeps icon-only rail without drawer and permanent side player`() {
         val info = buildAdaptiveInfo(widthDp = 1280, heightDp = 800)
 
         assertTrue(info.isExpandedWidth)
         assertTrue(info.useSidePlayerLayout)
-        assertTrue(info.supportsExpandedNavDrawer)
-        assertEquals(
-            NavigationSuiteType.WideNavigationRailExpanded,
-            info.resolveNavigationSuiteType(isSearching = false, isExpandedDrawerCollapsed = false),
-        )
+        assertFalse(info.supportsExpandedNavDrawer)
         assertEquals(
             NavigationSuiteType.WideNavigationRailCollapsed,
-            info.resolveNavigationSuiteType(isSearching = false, isExpandedDrawerCollapsed = true),
+            info.resolveNavigationSuiteType(isSearching = false),
         )
     }
 
@@ -127,7 +123,7 @@ class AdaptiveLayoutTest {
         assertFalse(info.supportsExpandedNavDrawer)
         assertEquals(
             NavigationSuiteType.WideNavigationRailCollapsed,
-            info.resolveNavigationSuiteType(isSearching = false, isExpandedDrawerCollapsed = false),
+            info.resolveNavigationSuiteType(isSearching = false),
         )
     }
 

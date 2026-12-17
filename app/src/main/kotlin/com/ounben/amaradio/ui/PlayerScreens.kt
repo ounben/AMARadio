@@ -237,7 +237,6 @@ internal fun MiniPlayerContent(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FullPlayer(
     playerViewModel: PlayerViewModel,
@@ -250,17 +249,54 @@ fun FullPlayer(
     onOpenFullscreenCover: (() -> Unit)? = null,
 ) {
     val uiState by playerViewModel.uiState.collectAsStateWithLifecycle()
-    val tracks = trackHistoryViewModel.allHistoryPaged.collectAsLazyPagingItems()
+    val historyFlow = remember(trackHistoryViewModel) { trackHistoryViewModel.allHistoryPaged }
+    val tracks = historyFlow.collectAsLazyPagingItems()
+    FullPlayerContent(
+        uiState = uiState,
+        bandwidthFlow = playerViewModel.bandwidth,
+        tracks = tracks,
+        onPrevious = { playerViewModel.skipToPrevious() },
+        onPlayPause = { playerViewModel.togglePlayPause() },
+        onNext = { playerViewModel.skipToNext() },
+        onToggleFavorite = { playerViewModel.toggleFavorite() },
+        onTrackClick = onTrackClick,
+        onStationClick = onStationClick,
+        showScrollButtons = showScrollButtons,
+        showShuffleButton = showShuffleButton,
+        onShuffle = onShuffle,
+        onOpenFullscreenCover = onOpenFullscreenCover,
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun FullPlayerContent(
+    uiState: PlayerViewModel.PlayerUiState,
+    bandwidthFlow: StateFlow<String>,
+    tracks: LazyPagingItems<TrackHistoryEntry>,
+    onPrevious: () -> Unit,
+    onPlayPause: () -> Unit,
+    onNext: () -> Unit,
+    onToggleFavorite: () -> Unit,
+    modifier: Modifier = Modifier,
+    onTrackClick: (TrackHistoryEntry) -> Unit = {},
+    onStationClick: (com.ounben.amaradio.station.DataRadioStation) -> Unit = {},
+    showScrollButtons: Boolean = true,
+    showShuffleButton: Boolean = false,
+    onShuffle: (() -> Unit)? = null,
+    onOpenFullscreenCover: (() -> Unit)? = null,
+    onCollapse: (() -> Unit)? = null,
+) {
     val context = LocalContext.current
     var trackInfoWithOptions by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedChipFilter by remember { mutableStateOf<QuickStationFilter?>(null) }
     var showRemoveFavoriteDialog by rememberSaveable { mutableStateOf(false) }
     var showCoverArtDialog by rememberSaveable { mutableStateOf(false) }
     var showAssignPlaylistsDialog by rememberSaveable { mutableStateOf(false) }
-    
+
     val station = uiState.currentStation
     val liveInfo = uiState.liveInfo
-    
+
     val songTitle = if (liveInfo.track.isNotEmpty()) liveInfo.track else if (liveInfo.title.isNotEmpty()) liveInfo.title else ""
     val artistName = if (liveInfo.track.isNotEmpty()) liveInfo.artist else ""
     val currentTrackInfo = remember(liveInfo.artist, liveInfo.track, liveInfo.title) {
@@ -324,865 +360,175 @@ fun FullPlayer(
         }
     }
 
-    Column(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceVariant)) {
-        HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
-        
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 12.dp),
-            horizontalAlignment = Alignment.Start
-        ) {
-            // Header Layout: Row with Icon Left (Top Aligned) and Text Right
-            val trackShareLabel = stringResource(R.string.detail_share)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.Top
-            ) {
-                // Track Album Art or Station Icon (top-aligned, same size as in station list: 52.dp)
-                Box(
-                    modifier = Modifier
-                        .size(52.dp)
-                        .padding(top = 2.dp)
-                        .then(
-                            if (currentTrackInfo.isNotEmpty()) {
-                                Modifier
-                                    .clip(RoundedCornerShape(6.dp))
-                                    .clickable(role = Role.Button) { trackInfoWithOptions = currentTrackInfo }
-                                    .clearAndSetSemantics { contentDescription = trackShareLabel }
-                            } else {
-                                Modifier
-                            }
-                        ),
-                    contentAlignment = Alignment.TopCenter
-                ) {
-                    TrackOrStationArtwork(
-                        artUrl = activeArtUrl,
-                        stationName = station?.Name ?: "",
-                        stationUuid = station?.StationUuid ?: "",
-                        stationIconUrl = station?.IconUrl,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                }
-
-                Spacer(modifier = Modifier.width(16.dp))
-
-                // Left-aligned Text Info with identical titleLarge typography across all lines
-                Column(modifier = Modifier.weight(1f)) {
-                    // Row 1: Station Name
-                    val fullStationName = station?.Name ?: ""
-                    Text(
-                        text = fullStationName.ifBlank { " " },
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = AmaradioAmber,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Start,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .then(if (fullStationName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
-                    )
-
-                    // Row 2 & 3: Song Title + Artist (also tappable to open track share dialog)
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .then(
-                                if (currentTrackInfo.isNotEmpty()) {
-                                    Modifier
-                                        .clip(RoundedCornerShape(6.dp))
-                                        .clickable(
-                                            role = Role.Button,
-                                            onClickLabel = trackShareLabel
-                                        ) { trackInfoWithOptions = currentTrackInfo }
-                                } else {
-                                    Modifier
-                                }
-                            )
-                    ) {
-                        // Row 2: Song Title
-                        Text(
-                            text = songTitle.ifBlank { " " },
-                            style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            textAlign = TextAlign.Start,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .then(if (songTitle.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
-                        )
-
-                        // Row 3: Artist
-                        Text(
-                            text = artistName.ifBlank { " " },
-                            style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            textAlign = TextAlign.Start,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .then(if (artistName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
-                        )
-                    }
-
-                    // Row 4: Status / Metadata
-                    Box(modifier = Modifier.wrapContentHeight().padding(top = 2.dp), contentAlignment = Alignment.CenterStart) {
-                        if (uiState.playState == PlayState.Playing ||
-                            uiState.playState == PlayState.PrePlaying ||
-                            uiState.playState == PlayState.Error
-                        ) {
-                            PlayerStatusRow(
-                                playState = uiState.playState,
-                                bandwidthFlow = playerViewModel.bandwidth,
-                                errorMessageResId = uiState.errorMessageResId,
-                                warningMessageResId = uiState.warningMessageResId,
-                                maxLines = 2
-                            )
-                        } else if (station != null) {
-                            val flagEmoji = remember(station.CountryCode) { EmojiUtils.getFlagEmoji(station.CountryCode) ?: "" }
-                            val details = remember(station) { station.getShortDetails(context) }
-                            val countryName = remember(station.CountryCode, station.Country) {
-                                val code = station.CountryCode.trim().uppercase(java.util.Locale.ROOT)
-                                val normalizedCode = if (code == "UK") "GB" else code
-                                if (normalizedCode.length == 2 && normalizedCode[0] in 'A'..'Z' && normalizedCode[1] in 'A'..'Z') {
-                                    val loc = try { java.util.Locale.Builder().setRegion(normalizedCode).build() } catch (_: Exception) { null }
-                                    val displayCountry = loc?.getDisplayCountry(java.util.Locale.getDefault()) ?: ""
-                                    if (displayCountry.isNotEmpty() && !displayCountry.equals(normalizedCode, ignoreCase = true)) {
-                                        return@remember displayCountry
-                                    }
-                                }
-                                station.Country
-                            }
-                            val pausedPrefix = if (uiState.playState == PlayState.Paused) {
-                                "${stringResource(R.string.notify_paused)} · "
-                            } else ""
-                            val spokenStatusPrefix = if (uiState.playState == PlayState.Paused) {
-                                "${stringResource(R.string.player_info_status)}${stringResource(R.string.notify_paused)}, "
-                            } else ""
-                            val spokenText = remember(spokenStatusPrefix, countryName, details) {
-                                val base = if (countryName.isNotEmpty()) "$countryName, $details" else details
-                                "$spokenStatusPrefix$base"
-                            }
-                            Text(
-                                text = "$pausedPrefix${if (flagEmoji.isNotEmpty()) "$flagEmoji $details" else details}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.clearAndSetSemantics {
-                                    contentDescription = spokenText
-                                }
-                            )
-                        }
-                    }
-                }
-            }
-
-            val stationFlagEmoji = remember(station?.CountryCode) {
-                station?.CountryCode?.let { EmojiUtils.getFlagEmoji(it) } ?: ""
-            }
-            val stationCountryName = remember(station?.CountryCode, station?.Country) {
-                val rawCode = station?.CountryCode?.trim()?.uppercase(java.util.Locale.ROOT).orEmpty()
-                val normalizedCode = if (rawCode == "UK") "GB" else rawCode
-                if (normalizedCode.length == 2 && normalizedCode[0] in 'A'..'Z' && normalizedCode[1] in 'A'..'Z') {
-                    val loc = try { java.util.Locale.Builder().setRegion(normalizedCode).build() } catch (_: Exception) { null }
-                    val displayCountry = loc?.getDisplayCountry(java.util.Locale.getDefault()) ?: ""
-                    if (displayCountry.isNotEmpty() && !displayCountry.equals(normalizedCode, ignoreCase = true)) {
-                        return@remember displayCountry
-                    }
-                }
-                station?.Country.orEmpty()
-            }
-
-            // Country + Tags (fixed 2-row area, max 2 lines) + static bottom-right Track Share button above the tab bar
-            val hasCountryChip = station != null && stationFlagEmoji.isNotEmpty() && station.CountryCode.isNotBlank()
-            val hasTags = station != null && station.TagsAll.isNotEmpty()
-            val hasTrackInfo = currentTrackInfo.isNotEmpty()
-            val density = LocalDensity.current
-            val chipTextStyle = MaterialTheme.typography.labelSmall
-            val chipLineHeight = if (chipTextStyle.lineHeight.isSp) chipTextStyle.lineHeight else 16.sp
-            val chipVerticalPadding = 4.dp
-            val chipSpacing = 6.dp
-            val chipRowHeight = with(density) { chipLineHeight.toDp() } + (chipVerticalPadding * 2) + 2.dp
-            val twoChipRowsHeight = ((chipRowHeight * 2) + chipSpacing).coerceAtLeast(48.dp)
-
-            Spacer(modifier = Modifier.height(8.dp))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = twoChipRowsHeight),
-                verticalAlignment = Alignment.Bottom
-            ) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .wrapContentHeight(),
-                    contentAlignment = Alignment.TopStart
-                ) {
-                    if (hasCountryChip || hasTags) {
-                        val tags = remember(station.TagsAll) {
-                            station.TagsAll.split(",").map { it.trim() }.filter { it.isNotEmpty() }
-                        }
-
-                        val tagSearchLabel = stringResource(R.string.action_search)
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(chipSpacing, Alignment.Start),
-                            verticalArrangement = Arrangement.spacedBy(chipSpacing, Alignment.Top),
-                            maxLines = 2
-                        ) {
-                            if (hasCountryChip) {
-                                val countryCode = station.CountryCode.trim()
-                                val countryLabel = stationCountryName.ifBlank { countryCode }
-                                Surface(
-                                    modifier = Modifier
-                                        .minimumInteractiveComponentSize()
-                                        .clip(MaterialTheme.shapes.small)
-                                        .amaradioFocusHover(shape = MaterialTheme.shapes.small)
-                                        .clickable(
-                                            role = Role.Button,
-                                            onClickLabel = tagSearchLabel
-                                        ) {
-                                            selectedChipFilter = QuickStationFilter.Country(
-                                                countryCode = countryCode,
-                                                displayName = countryLabel,
-                                                flagEmoji = stationFlagEmoji
-                                            )
-                                        }
-                                        .semantics {
-                                            contentDescription = countryLabel
-                                        },
-                                    shape = MaterialTheme.shapes.small,
-                                    color = MaterialTheme.colorScheme.surface,
-                                    contentColor = MaterialTheme.colorScheme.onSurface,
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                                ) {
-                                    Text(
-                                        text = stationFlagEmoji,
-                                        modifier = Modifier
-                                            .padding(horizontal = 8.dp, vertical = chipVerticalPadding)
-                                            .clearAndSetSemantics {},
-                                        style = chipTextStyle,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        maxLines = 1
-                                    )
-                                }
-                            }
-                            tags.forEach { tag ->
-                                Surface(
-                                    modifier = Modifier
-                                        .minimumInteractiveComponentSize()
-                                        .clip(MaterialTheme.shapes.small)
-                                        .amaradioFocusHover(shape = MaterialTheme.shapes.small)
-                                        .clickable(
-                                            role = Role.Button,
-                                            onClickLabel = tagSearchLabel
-                                        ) { selectedChipFilter = QuickStationFilter.Tag(tag) },
-                                    shape = MaterialTheme.shapes.small,
-                                    color = MaterialTheme.colorScheme.surface,
-                                    contentColor = MaterialTheme.colorScheme.onSurface,
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                                ) {
-                                    Text(
-                                        text = tag,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = chipVerticalPadding),
-                                        style = chipTextStyle,
-                                        fontWeight = FontWeight.Medium,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-                Spacer(modifier = Modifier.width(6.dp))
-                val playlistAddLabel = stringResource(R.string.favorite_list_assign_title)
-                AmaradioTooltip(text = playlistAddLabel, above = true) {
-                    IconButton(
-                        onClick = { if (station != null) showAssignPlaylistsDialog = true },
-                        enabled = station != null,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .amaradioFocusHover(shape = CircleShape)
-                            .semantics { contentDescription = playlistAddLabel }
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.PlaylistAdd,
-                            contentDescription = null,
-                            tint = if (station != null) {
-                                MaterialTheme.colorScheme.onSurface
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-                            },
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.width(2.dp))
-                AmaradioTooltip(text = trackShareLabel, above = true) {
-                    IconButton(
-                        onClick = { if (hasTrackInfo) trackInfoWithOptions = currentTrackInfo },
-                        enabled = hasTrackInfo,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .amaradioFocusHover(shape = CircleShape)
-                            .semantics { contentDescription = trackShareLabel }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Share,
-                            contentDescription = null,
-                            tint = if (hasTrackInfo) {
-                                MaterialTheme.colorScheme.onSurface
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-                            },
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                }
-            }
-        }
-
-        // AMARadio Tabs: Track History -> Album Cover
-        HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-                .background(MaterialTheme.colorScheme.secondary),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            SecondaryTabRow(
-                selectedTabIndex = safeSelectedIndex,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp),
-                containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onSecondary,
-                indicator = {
-                    if (safeSelectedIndex in 0..1) {
-                        TabRowDefaults.SecondaryIndicator(
-                            Modifier.tabIndicatorOffset(safeSelectedIndex),
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                },
-                divider = {
-                    HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
-                }
-            ) {
-                Tab(
-                    selected = safeSelectedIndex == 0,
-                    onClick = { coroutineScope.launch { pagerState.animateScrollToPage(0) } },
-                    text = {
-                        Text(
-                            text = stringResource(R.string.tab_player_history),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.labelLarge
-                        )
-                    }
-                )
-                Tab(
-                    selected = safeSelectedIndex == 1,
-                    onClick = { coroutineScope.launch { pagerState.animateScrollToPage(1) } },
-                    text = {
-                        Text(
-                            text = stringResource(R.string.tab_player_cover),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.labelLarge
-                        )
-                    }
-                )
-            }
-        }
-
-        val scrollNavigationController = LocalScrollNavigationController.current
-        val showTrackScrollButtons = showScrollButtons &&
-            safeSelectedIndex == 0 &&
-            tracks.itemCount > 1 &&
-            scrollNavigationController != null
-        val activeShuffleAction = if (showShuffleButton) onShuffle else null
-
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-        ) {
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.fillMaxSize(),
-                beyondViewportPageCount = 1,
-                verticalAlignment = Alignment.Top
-            ) { page ->
-                when (page) {
-                    0 -> {
-                        TrackList(
-                            tracks = tracks,
-                            onTrackClick = {
-                                onTrackClick(it)
-                                trackInfoWithOptions = formatTrackInfo(it)
-                            },
-                            onTrackLongClick = { trackInfoWithOptions = formatTrackInfo(it) },
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    }
-                    else -> {
-                        BoxWithConstraints(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(MaterialTheme.colorScheme.background)
-                                .padding(8.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            val isCoverArtOff = coverArtProvider == CoverArtProvider.OFF
-                            val trackShareLabel = stringResource(R.string.detail_share)
-                            if (isCoverArtOff) {
-                                val availableArtHeight = (maxHeight - 84.dp).coerceAtLeast(100.dp)
-                                val artSize = minOf(maxWidth, availableArtHeight).coerceAtLeast(100.dp)
-                                Column(
-                                    modifier = Modifier.fillMaxSize(),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
-                                ) {
-                                    Surface(
-                                        modifier = Modifier
-                                            .size(artSize)
-                                            .then(
-                                                if (currentTrackInfo.isNotEmpty()) {
-                                                    Modifier
-                                                        .clip(RoundedCornerShape(12.dp))
-                                                        .clickable(role = Role.Button) { trackInfoWithOptions = currentTrackInfo }
-                                                        .clearAndSetSemantics {
-                                                            contentDescription = trackShareLabel
-                                                        }
-                                                } else {
-                                                    Modifier
-                                                }
-                                            ),
-                                        shape = RoundedCornerShape(12.dp),
-                                        color = MaterialTheme.colorScheme.surface,
-                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                                        tonalElevation = 0.dp
-                                    ) {
-                                        TrackOrStationArtwork(
-                                            artUrl = activeArtUrl,
-                                            stationName = station?.Name ?: "",
-                                            stationUuid = station?.StationUuid ?: "",
-                                            stationIconUrl = station?.IconUrl,
-                                            cornerRadius = 12.dp,
-                                            modifier = Modifier.fillMaxSize()
-                                        )
-                                    }
-                                    Surface(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(horizontal = 8.dp)
-                                            .clip(RoundedCornerShape(8.dp))
-                                            .clickable(role = Role.Button) { showCoverArtDialog = true },
-                                        shape = RoundedCornerShape(8.dp),
-                                        color = MaterialTheme.colorScheme.surface,
-                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                                        tonalElevation = 0.dp
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Default.Info,
-                                                contentDescription = null,
-                                                tint = AmaradioAmber,
-                                                modifier = Modifier.size(20.dp)
-                                            )
-                                            Text(
-                                                text = stringResource(R.string.cover_art_disabled_hint),
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.weight(1f)
-                                            )
-                                            Icon(
-                                                imageVector = Icons.Default.ChevronRight,
-                                                contentDescription = null,
-                                                tint = AmaradioAmber,
-                                                modifier = Modifier.size(20.dp)
-                                            )
-                                        }
-                                    }
-                                }
-                            } else {
-                                val artSize = minOf(maxWidth, maxHeight).coerceAtLeast(100.dp)
-                                Surface(
-                                    modifier = Modifier
-                                        .size(artSize)
-                                        .then(
-                                            if (currentTrackInfo.isNotEmpty()) {
-                                                Modifier
-                                                    .clip(RoundedCornerShape(12.dp))
-                                                    .clickable(role = Role.Button) { trackInfoWithOptions = currentTrackInfo }
-                                                    .clearAndSetSemantics {
-                                                        contentDescription = trackShareLabel
-                                                    }
-                                            } else {
-                                                Modifier
-                                            }
-                                        ),
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = MaterialTheme.colorScheme.surface,
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                                    tonalElevation = 0.dp
-                                ) {
-                                    TrackOrStationArtwork(
-                                        artUrl = activeArtUrl,
-                                        stationName = station?.Name ?: "",
-                                        stationUuid = station?.StationUuid ?: "",
-                                        stationIconUrl = station?.IconUrl,
-                                        cornerRadius = 12.dp,
-                                        modifier = Modifier.fillMaxSize()
-                                    )
-                                }
-                            }
-                            if (onOpenFullscreenCover != null && station != null) {
-                                val fullscreenDesc = stringResource(R.string.action_fullscreen_cover)
-                                AmaradioTooltip(
-                                    text = "$fullscreenDesc (F11)",
-                                    above = false,
-                                    modifier = Modifier
-                                        .align(Alignment.TopEnd)
-                                        .padding(4.dp),
-                                ) {
-                                    IconButton(
-                                        onClick = onOpenFullscreenCover,
-                                        modifier = Modifier
-                                            .size(48.dp)
-                                            .background(
-                                                MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
-                                                CircleShape,
-                                            )
-                                            .amaradioFocusHover(shape = CircleShape)
-                                            .semantics { contentDescription = fullscreenDesc },
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Fullscreen,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.onSurface,
-                                            modifier = Modifier.size(24.dp),
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            if (showTrackScrollButtons || activeShuffleAction != null) {
-                ScrollNavigationButtons(
-                    onScrollToTop = {
-                        coroutineScope.launch {
-                            scrollNavigationController?.scrollToTop()
-                        }
-                    },
-                    onScrollToBottom = {
-                        coroutineScope.launch {
-                            scrollNavigationController?.scrollToBottom()
-                        }
-                    },
-                    showScrollButtons = showTrackScrollButtons,
-                    onShuffle = activeShuffleAction,
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(end = 16.dp, bottom = 12.dp)
-                )
-            }
-        }
-
-        HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
-
-        // Control Bar
-        Surface(
-            tonalElevation = 0.dp,
-            modifier = Modifier.fillMaxWidth(),
-            color = MaterialTheme.colorScheme.surfaceVariant
-        ) {
-            val recordManager = remember { com.ounben.amaradio.recorder.RecordManager.getInstance(context) }
-            val recordState by recordManager.recordingState.collectAsStateWithLifecycle()
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 12.dp, horizontal = 8.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                val prevDesc = stringResource(R.string.description_btn_skip_to_previous)
-                val playPauseDesc = stringResource(if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) R.string.detail_pause else R.string.detail_play)
-                val nextDesc = stringResource(R.string.description_btn_skip_to_next)
-                val favDesc = stringResource(if (uiState.isFavorite) R.string.accessibility_favorite_selected else R.string.accessibility_favorite_not_selected)
-
-                AmaradioTooltip(text = "$prevDesc (Ctrl+←)", above = true) {
-                    IconButton(
-                        onClick = { playerViewModel.skipToPrevious() },
-                        modifier = Modifier
-                            .size(48.dp)
-                            .amaradioFocusHover(shape = CircleShape)
-                            .semantics { contentDescription = prevDesc }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.SkipPrevious,
-                            contentDescription = null,
-                            modifier = Modifier.size(32.dp),
-                            tint = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                }
-
-                AmaradioTooltip(text = "$playPauseDesc (Space)", above = true) {
-                    IconButton(
-                        onClick = { playerViewModel.togglePlayPause() },
-                        modifier = Modifier
-                            .size(64.dp)
-                            .amaradioFocusHover(shape = CircleShape)
-                            .semantics { contentDescription = playPauseDesc }
-                    ) {
-                        Icon(
-                            imageVector = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) 
-                                Icons.Default.PauseCircle 
-                            else Icons.Default.PlayCircle,
-                            contentDescription = null,
-                            modifier = Modifier.size(56.dp),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                }
-
-                AmaradioTooltip(text = "$nextDesc (Ctrl+→)", above = true) {
-                    IconButton(
-                        onClick = { playerViewModel.skipToNext() },
-                        modifier = Modifier
-                            .size(48.dp)
-                            .amaradioFocusHover(shape = CircleShape)
-                            .semantics { contentDescription = nextDesc }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.SkipNext,
-                            contentDescription = null,
-                            modifier = Modifier.size(32.dp),
-                            tint = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                }
-
-                // Record Button (🔴 / 🛑) with Timer Selection
-                com.ounben.amaradio.recorder.RecordButtonWithTimer(
-                    currentStation = station,
-                    iconSize = 28.dp
-                )
-
-                AudioOutputSwitcherButton(
-                    iconSize = 26.dp,
-                    tooltipAbove = true,
-                )
-
-                AmaradioTooltip(text = favDesc, above = true) {
-                    IconButton(
-                        onClick = {
-                            if (uiState.isFavorite) {
-                                showRemoveFavoriteDialog = true
-                            } else {
-                                playerViewModel.toggleFavorite()
-                            }
-                        },
-                        modifier = Modifier
-                            .size(48.dp)
-                            .amaradioFocusHover(shape = CircleShape)
-                            .semantics { contentDescription = favDesc }
-                    ) {
-                        Icon(
-                            imageVector = if (uiState.isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                            contentDescription = null,
-                            modifier = Modifier.size(28.dp),
-                            tint = if (uiState.isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                }
-            }
-        }
-    }
-
-    if (showRemoveFavoriteDialog) {
-        AlertDialog(
-            onDismissRequest = { showRemoveFavoriteDialog = false },
-            containerColor = MaterialTheme.colorScheme.surface,
-            tonalElevation = 0.dp,
-            title = {
-                Text(
-                    text = stringResource(R.string.detail_unstar),
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-            },
-            text = {
-                Text(
-                    text = "${stringResource(R.string.detail_unstar)}: ${station?.Name ?: ""}?",
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        playerViewModel.toggleFavorite()
-                        showRemoveFavoriteDialog = false
-                    }
-                ) {
-                    Text(
-                        text = stringResource(R.string.action_ok),
-                        fontWeight = FontWeight.Bold,
-                        color = AmaradioAmber
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showRemoveFavoriteDialog = false }) {
-                    Text(
-                        text = stringResource(R.string.action_cancel),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-        )
-    }
-
-    trackInfoWithOptions?.let { info ->
-        TrackOptionsDialog(
-            trackInfo = info,
-            onDismiss = { trackInfoWithOptions = null }
-        )
-    }
-
-    selectedChipFilter?.let { filter ->
-        TagStationsDialog(
-            filter = filter,
-            currentStationUuid = station?.StationUuid,
-            onStationClick = onStationClick,
-            onDismiss = { selectedChipFilter = null }
-        )
-    }
-
-    if (showCoverArtDialog) {
-        CoverArtSettingsDialog(onDismiss = { showCoverArtDialog = false })
-    }
-
-    if (showAssignPlaylistsDialog && station != null) {
-        AssignFavoriteListsDialog(
-            station = station,
-            onDismiss = { showAssignPlaylistsDialog = false }
-        )
-    }
-}
-
-/**
- * Permanent player column for the wide (landscape) layout, e.g. car tablets.
- * Large centred artwork and text that can be read at a glance, and comfortable touch targets.
- * On short screens (small head units) the recent-tracks list is dropped so the
- * controls always stay fully visible.
- */
-@Composable
-fun SidePanelPlayer(
-    playerViewModel: PlayerViewModel,
-    trackHistoryViewModel: TrackHistoryViewModel,
-    modifier: Modifier = Modifier,
-    onCollapse: (() -> Unit)? = null,
-    onOpenFullscreenCover: (() -> Unit)? = null,
-) {
-    val uiState by playerViewModel.uiState.collectAsStateWithLifecycle()
-    val historyFlow = remember(trackHistoryViewModel) { trackHistoryViewModel.allHistoryPaged }
-    val tracks = historyFlow.collectAsLazyPagingItems()
-    SidePanelPlayerContent(
-        uiState = uiState,
-        bandwidthFlow = playerViewModel.bandwidth,
-        tracks = tracks,
-        onPrevious = { playerViewModel.skipToPrevious() },
-        onPlayPause = { playerViewModel.togglePlayPause() },
-        onNext = { playerViewModel.skipToNext() },
-        onToggleFavorite = { playerViewModel.toggleFavorite() },
-        modifier = modifier,
-        onCollapse = onCollapse,
-        onOpenFullscreenCover = onOpenFullscreenCover,
-    )
-}
-
-@Composable
-internal fun SidePanelPlayerContent(
-    uiState: PlayerViewModel.PlayerUiState,
-    bandwidthFlow: StateFlow<String>,
-    tracks: LazyPagingItems<TrackHistoryEntry>,
-    onPrevious: () -> Unit,
-    onPlayPause: () -> Unit,
-    onNext: () -> Unit,
-    onToggleFavorite: () -> Unit,
-    modifier: Modifier = Modifier,
-    onCollapse: (() -> Unit)? = null,
-    onOpenFullscreenCover: (() -> Unit)? = null,
-) {
-    var trackInfoWithOptions by rememberSaveable { mutableStateOf<String?>(null) }
-    var showRemoveFavoriteDialog by rememberSaveable { mutableStateOf(false) }
-
-    val station = uiState.currentStation
-    val liveInfo = uiState.liveInfo
-    val songTitle = if (liveInfo.track.isNotEmpty()) liveInfo.track else if (liveInfo.title.isNotEmpty()) liveInfo.title else ""
-    val artistName = if (liveInfo.track.isNotEmpty()) liveInfo.artist else ""
-    val currentTrackInfo = remember(liveInfo.artist, liveInfo.track, liveInfo.title) {
-        when {
-            liveInfo.artist.isNotBlank() && liveInfo.track.isNotBlank() ->
-                "${liveInfo.artist.trim()} - ${liveInfo.track.trim()}"
-            liveInfo.title.isNotBlank() -> liveInfo.title.trim()
-            liveInfo.track.isNotBlank() -> liveInfo.track.trim()
-            else -> ""
-        }
-    }
-    val isPlaying = uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying
-
-    BoxWithConstraints(modifier = modifier.background(MaterialTheme.colorScheme.surfaceVariant)) {
-        val showTrackList = maxHeight >= 480.dp
-        val iconSize = 52.dp
+    BoxWithConstraints(
+        modifier = modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+    ) {
+        // Keep the full Track History / Album Cover tabs on smartphones, foldables, tablets, and desktop.
+        // Only drop the tab pager on ultra-short windows (< 460dp, e.g., car head-units / short splits)
+        // so playback controls always remain fully visible.
+        val showTabsAndPager = maxHeight >= 460.dp
+        val playerWidth = maxWidth
 
         Column(modifier = Modifier.fillMaxSize()) {
+            HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
+
             Column(
                 modifier = Modifier
-                    .weight(1f)
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                    .then(if (showTabsAndPager) Modifier else Modifier.weight(1f))
+                    .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 12.dp),
                 horizontalAlignment = Alignment.Start,
-                verticalArrangement = if (showTrackList) Arrangement.Top else Arrangement.Center
+                verticalArrangement = if (showTabsAndPager) Arrangement.Top else Arrangement.Center
             ) {
-                val sideTrackShareLabel = stringResource(R.string.detail_share)
-                Box(
+                // Header Layout: Row with Text Left (Start-Aligned) and Station Icon Right (Top Aligned)
+                val trackShareLabel = stringResource(R.string.detail_share)
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    contentAlignment = Alignment.CenterStart
+                    verticalAlignment = Alignment.Top
                 ) {
-                    val activeArtUrl = if (isPlaying) liveInfo.artUrl.ifBlank { null } else null
+                    // Left-aligned Text Info with identical titleLarge typography across all lines
+                    Column(modifier = Modifier.weight(1f)) {
+                        // Row 1: Station Name
+                        val fullStationName = station?.Name ?: ""
+                        Text(
+                            text = fullStationName.ifBlank { " " },
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = AmaradioAmber,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Start,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .then(if (fullStationName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
+                        )
+
+                        // Row 2 & 3: Song Title + Artist (also tappable to open track share dialog)
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .then(
+                                    if (currentTrackInfo.isNotEmpty()) {
+                                        Modifier
+                                            .clip(RoundedCornerShape(6.dp))
+                                            .clickable(
+                                                role = Role.Button,
+                                                onClickLabel = trackShareLabel
+                                            ) { trackInfoWithOptions = currentTrackInfo }
+                                    } else {
+                                        Modifier
+                                    }
+                                )
+                        ) {
+                            // Row 2: Song Title
+                            Text(
+                                text = songTitle.ifBlank { " " },
+                                style = MaterialTheme.typography.titleLarge,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                textAlign = TextAlign.Start,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .then(if (songTitle.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
+                            )
+
+                            // Row 3: Artist
+                            Text(
+                                text = artistName.ifBlank { " " },
+                                style = MaterialTheme.typography.titleLarge,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                textAlign = TextAlign.Start,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .then(if (artistName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
+                            )
+                        }
+
+                        // Row 4: Status / Metadata (fixed 1-line height so layout never shifts across states)
+                        val density = LocalDensity.current
+                        val metaTextStyle = MaterialTheme.typography.labelSmall
+                        val metaLineHeight = if (metaTextStyle.lineHeight.isSp) metaTextStyle.lineHeight else 16.sp
+                        val statusRowHeight = with(density) { metaLineHeight.toDp() }.coerceAtLeast(18.dp)
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 2.dp)
+                                .height(statusRowHeight),
+                            contentAlignment = Alignment.CenterStart
+                        ) {
+                            if (uiState.playState == PlayState.Playing ||
+                                uiState.playState == PlayState.PrePlaying ||
+                                uiState.playState == PlayState.Error
+                            ) {
+                                PlayerStatusRow(
+                                    playState = uiState.playState,
+                                    bandwidthFlow = bandwidthFlow,
+                                    errorMessageResId = uiState.errorMessageResId,
+                                    warningMessageResId = uiState.warningMessageResId,
+                                    maxLines = 1
+                                )
+                            } else if (station != null) {
+                                val flagEmoji = remember(station.CountryCode) { EmojiUtils.getFlagEmoji(station.CountryCode) ?: "" }
+                                val details = remember(station) { station.getShortDetails(context) }
+                                val countryName = remember(station.CountryCode, station.Country) {
+                                    val code = station.CountryCode.trim().uppercase(java.util.Locale.ROOT)
+                                    val normalizedCode = if (code == "UK") "GB" else code
+                                    if (normalizedCode.length == 2 && normalizedCode[0] in 'A'..'Z' && normalizedCode[1] in 'A'..'Z') {
+                                        val loc = try { java.util.Locale.Builder().setRegion(normalizedCode).build() } catch (_: Exception) { null }
+                                        val displayCountry = loc?.getDisplayCountry(java.util.Locale.getDefault()) ?: ""
+                                        if (displayCountry.isNotEmpty() && !displayCountry.equals(normalizedCode, ignoreCase = true)) {
+                                            return@remember displayCountry
+                                        }
+                                    }
+                                    station.Country
+                                }
+                                val pausedPrefix = if (uiState.playState == PlayState.Paused) {
+                                    "${stringResource(R.string.notify_paused)} · "
+                                } else ""
+                                val spokenStatusPrefix = if (uiState.playState == PlayState.Paused) {
+                                    "${stringResource(R.string.player_info_status)}${stringResource(R.string.notify_paused)}, "
+                                } else ""
+                                val spokenText = remember(spokenStatusPrefix, countryName, details) {
+                                    val base = if (countryName.isNotEmpty()) "$countryName, $details" else details
+                                    "$spokenStatusPrefix$base"
+                                }
+                                Text(
+                                    text = "$pausedPrefix${if (flagEmoji.isNotEmpty()) "$flagEmoji $details" else details}",
+                                    style = metaTextStyle,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.clearAndSetSemantics {
+                                        contentDescription = spokenText
+                                    }
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.width(16.dp))
+
+                    // Track Album Art or Station Icon (right-aligned, top-aligned, same size as in station list: 52.dp)
                     Box(
                         modifier = Modifier
-                            .size(iconSize)
+                            .size(52.dp)
+                            .padding(top = 2.dp)
                             .then(
                                 if (currentTrackInfo.isNotEmpty()) {
                                     Modifier
                                         .clip(RoundedCornerShape(6.dp))
                                         .clickable(role = Role.Button) { trackInfoWithOptions = currentTrackInfo }
-                                        .clearAndSetSemantics { contentDescription = sideTrackShareLabel }
+                                        .clearAndSetSemantics { contentDescription = trackShareLabel }
                                 } else {
                                     Modifier
                                 }
                             ),
-                        contentAlignment = Alignment.Center
+                        contentAlignment = Alignment.TopCenter
                     ) {
                         TrackOrStationArtwork(
                             artUrl = activeArtUrl,
@@ -1193,140 +539,217 @@ internal fun SidePanelPlayerContent(
                         )
                     }
 
-                    Row(
-                        modifier = Modifier.align(Alignment.TopEnd),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        AudioOutputSwitcherButton(
-                            iconSize = 22.dp,
-                            tooltipAbove = false,
-                        )
-                        if (onOpenFullscreenCover != null && station != null) {
-                            val fullscreenDesc = stringResource(R.string.action_fullscreen_cover)
-                            AmaradioTooltip(text = "$fullscreenDesc (F11)", above = false) {
-                                IconButton(
-                                    onClick = onOpenFullscreenCover,
-                                    modifier = Modifier
-                                        .size(48.dp)
-                                        .amaradioFocusHover(shape = CircleShape)
-                                        .semantics { contentDescription = fullscreenDesc },
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Fullscreen,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.size(22.dp),
-                                    )
-                                }
-                            }
-                        }
-                        if (onCollapse != null) {
-                            val collapseDesc = stringResource(R.string.accessibility_minimize_player)
-                            AmaradioTooltip(text = collapseDesc, above = false) {
-                                IconButton(
-                                    onClick = onCollapse,
-                                    modifier = Modifier
-                                        .size(48.dp)
-                                        .amaradioFocusHover(shape = CircleShape)
-                                        .semantics { contentDescription = collapseDesc }
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurface
-                                    )
-                                }
+                    if (onCollapse != null) {
+                        val collapseDesc = stringResource(R.string.accessibility_minimize_player)
+                        AmaradioTooltip(text = collapseDesc, above = false) {
+                            IconButton(
+                                onClick = onCollapse,
+                                modifier = Modifier
+                                    .size(48.dp)
+                                    .amaradioFocusHover(shape = CircleShape)
+                                    .semantics { contentDescription = collapseDesc }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurface
+                                )
                             }
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
-
-                // Left-aligned text with titleLarge typography across all lines in landscape side player
-                val sideStationName = station?.Name ?: ""
-                Text(
-                    text = sideStationName.ifBlank { " " },
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = AmaradioAmber,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Start,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .then(if (sideStationName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
-                )
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .then(
-                            if (currentTrackInfo.isNotEmpty()) {
-                                Modifier
-                                    .clip(RoundedCornerShape(6.dp))
-                                    .clickable(
-                                        role = Role.Button,
-                                        onClickLabel = sideTrackShareLabel
-                                    ) { trackInfoWithOptions = currentTrackInfo }
-                            } else {
-                                Modifier
-                            }
-                        )
-                ) {
-                    Text(
-                        text = songTitle.ifBlank { " " },
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        minLines = if (showTrackList) 2 else 1,
-                        maxLines = if (showTrackList) 2 else 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Start,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .then(if (songTitle.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
-                    )
-                    Text(
-                        text = artistName.ifBlank { " " },
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Start,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .then(if (artistName.isBlank()) Modifier.clearAndSetSemantics {} else Modifier)
-                    )
+                val stationFlagEmoji = remember(station?.CountryCode) {
+                    station?.CountryCode?.let { EmojiUtils.getFlagEmoji(it) } ?: ""
                 }
-                val sideHasTrackInfo = currentTrackInfo.isNotEmpty()
+                val stationCountryName = remember(station?.CountryCode, station?.Country) {
+                    val rawCode = station?.CountryCode?.trim()?.uppercase(java.util.Locale.ROOT).orEmpty()
+                    val normalizedCode = if (rawCode == "UK") "GB" else rawCode
+                    if (normalizedCode.length == 2 && normalizedCode[0] in 'A'..'Z' && normalizedCode[1] in 'A'..'Z') {
+                        val loc = try { java.util.Locale.Builder().setRegion(normalizedCode).build() } catch (_: Exception) { null }
+                        val displayCountry = loc?.getDisplayCountry(java.util.Locale.getDefault()) ?: ""
+                        if (displayCountry.isNotEmpty() && !displayCountry.equals(normalizedCode, ignoreCase = true)) {
+                            return@remember displayCountry
+                        }
+                    }
+                    station?.Country.orEmpty()
+                }
+
+                // Country + Tags (strictly fixed 2-row height on normal height, 1-row on short split)
+                // + Playlist Add & Track Share buttons so tabs and cover art never shift or resize.
+                val hasCountryChip = station != null && stationFlagEmoji.isNotEmpty() && station.CountryCode.isNotBlank()
+                val hasTags = station != null && station.TagsAll.isNotEmpty()
+                val hasTrackInfo = currentTrackInfo.isNotEmpty()
+                val density = LocalDensity.current
+                val chipTextStyle = MaterialTheme.typography.labelSmall
+                val chipLineHeight = if (chipTextStyle.lineHeight.isSp) chipTextStyle.lineHeight else 16.sp
+                val chipVerticalPadding = 3.dp
+                val chipHorizontalPadding = 7.dp
+                val chipSpacing = 4.dp
+                val chipRowHeight = (with(density) { chipLineHeight.toDp() } + (chipVerticalPadding * 2) + 2.dp)
+                    .coerceAtLeast(26.dp)
+                val chipAreaHeight = if (showTabsAndPager) {
+                    ((chipRowHeight * 2) + chipSpacing).coerceAtLeast(56.dp)
+                } else {
+                    48.dp
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .padding(top = 4.dp),
+                        .height(chipAreaHeight),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                        PlayerStatusRow(
-                            playState = uiState.playState,
-                            bandwidthFlow = bandwidthFlow,
-                            errorMessageResId = uiState.errorMessageResId,
-                            warningMessageResId = uiState.warningMessageResId,
-                            maxLines = 2
-                        )
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .clipToBounds(),
+                        contentAlignment = Alignment.TopStart
+                    ) {
+                        if (hasCountryChip || hasTags) {
+                            val tags = remember(station.TagsAll) {
+                                station.TagsAll.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+                            }
+
+                            val tagSearchLabel = stringResource(R.string.action_search)
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(chipSpacing, Alignment.Start),
+                                verticalArrangement = Arrangement.spacedBy(chipSpacing, Alignment.Top),
+                                maxLines = if (showTabsAndPager) 2 else 1
+                            ) {
+                                if (hasCountryChip) {
+                                    val countryCode = station.CountryCode.trim()
+                                    val countryLabel = stationCountryName.ifBlank { countryCode }
+                                    Surface(
+                                        modifier = Modifier
+                                            .height(chipRowHeight)
+                                            .clip(MaterialTheme.shapes.small)
+                                            .amaradioFocusHover(shape = MaterialTheme.shapes.small)
+                                            .clickable(
+                                                role = Role.Button,
+                                                onClickLabel = tagSearchLabel
+                                            ) {
+                                                selectedChipFilter = QuickStationFilter.Country(
+                                                    countryCode = countryCode,
+                                                    displayName = countryLabel,
+                                                    flagEmoji = stationFlagEmoji
+                                                )
+                                            }
+                                            .semantics {
+                                                contentDescription = countryLabel
+                                            },
+                                        shape = MaterialTheme.shapes.small,
+                                        color = MaterialTheme.colorScheme.surface,
+                                        contentColor = MaterialTheme.colorScheme.onSurface,
+                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                                    ) {
+                                        Box(
+                                            modifier = Modifier.padding(horizontal = chipHorizontalPadding),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text(
+                                                text = stationFlagEmoji,
+                                                modifier = Modifier.clearAndSetSemantics {},
+                                                style = chipTextStyle,
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                                maxLines = 1
+                                            )
+                                        }
+                                    }
+                                }
+                                tags.forEach { tag ->
+                                    Surface(
+                                        modifier = Modifier
+                                            .height(chipRowHeight)
+                                            .clip(MaterialTheme.shapes.small)
+                                            .amaradioFocusHover(shape = MaterialTheme.shapes.small)
+                                            .clickable(
+                                                role = Role.Button,
+                                                onClickLabel = tagSearchLabel
+                                            ) { selectedChipFilter = QuickStationFilter.Tag(tag) },
+                                        shape = MaterialTheme.shapes.small,
+                                        color = MaterialTheme.colorScheme.surface,
+                                        contentColor = MaterialTheme.colorScheme.onSurface,
+                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                                    ) {
+                                        Box(
+                                            modifier = Modifier.padding(horizontal = chipHorizontalPadding),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text(
+                                                text = tag,
+                                                style = chipTextStyle,
+                                                fontWeight = FontWeight.Medium,
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
-                    AmaradioTooltip(text = sideTrackShareLabel, above = true) {
+                    Spacer(modifier = Modifier.width(6.dp))
+                    if (!showTabsAndPager && onOpenFullscreenCover != null && station != null) {
+                        val fullscreenDesc = stringResource(R.string.action_fullscreen_cover)
+                        AmaradioTooltip(text = "$fullscreenDesc (F11)", above = true) {
+                            IconButton(
+                                onClick = onOpenFullscreenCover,
+                                modifier = Modifier
+                                    .size(48.dp)
+                                    .amaradioFocusHover(shape = CircleShape)
+                                    .semantics { contentDescription = fullscreenDesc }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Fullscreen,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.width(2.dp))
+                    }
+                    val playlistAddLabel = stringResource(R.string.favorite_list_assign_title)
+                    AmaradioTooltip(text = playlistAddLabel, above = true) {
                         IconButton(
-                            onClick = { if (sideHasTrackInfo) trackInfoWithOptions = currentTrackInfo },
-                            enabled = sideHasTrackInfo,
+                            onClick = { if (station != null) showAssignPlaylistsDialog = true },
+                            enabled = station != null,
                             modifier = Modifier
                                 .size(48.dp)
                                 .amaradioFocusHover(shape = CircleShape)
-                                .semantics { contentDescription = sideTrackShareLabel }
+                                .semantics { contentDescription = playlistAddLabel }
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.PlaylistAdd,
+                                contentDescription = null,
+                                tint = if (station != null) {
+                                    MaterialTheme.colorScheme.onSurface
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                                },
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.width(2.dp))
+                    AmaradioTooltip(text = trackShareLabel, above = true) {
+                        IconButton(
+                            onClick = { if (hasTrackInfo) trackInfoWithOptions = currentTrackInfo },
+                            enabled = hasTrackInfo,
+                            modifier = Modifier
+                                .size(48.dp)
+                                .amaradioFocusHover(shape = CircleShape)
+                                .semantics { contentDescription = trackShareLabel }
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Share,
                                 contentDescription = null,
-                                tint = if (sideHasTrackInfo) {
+                                tint = if (hasTrackInfo) {
                                     MaterialTheme.colorScheme.onSurface
                                 } else {
                                     MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
@@ -1336,117 +759,370 @@ internal fun SidePanelPlayerContent(
                         }
                     }
                 }
+            }
 
-                if (showTrackList) {
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text(
-                        text = stringResource(R.string.tab_player_history),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-                    )
-                    TrackList(
-                        tracks = tracks,
-                        onTrackClick = { trackInfoWithOptions = formatTrackInfo(it) },
-                        onTrackLongClick = { trackInfoWithOptions = formatTrackInfo(it) },
-                        modifier = Modifier.fillMaxWidth()
-                    )
+            if (showTabsAndPager) {
+                // AMARadio Tabs: Track History -> Album Cover
+                HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .background(MaterialTheme.colorScheme.secondary),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    SecondaryTabRow(
+                        selectedTabIndex = safeSelectedIndex,
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp),
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onSecondary,
+                        indicator = {
+                            if (safeSelectedIndex in 0..1) {
+                                TabRowDefaults.SecondaryIndicator(
+                                    Modifier.tabIndicatorOffset(safeSelectedIndex),
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        },
+                        divider = {}
+                    ) {
+                        Tab(
+                            selected = safeSelectedIndex == 0,
+                            onClick = { coroutineScope.launch { pagerState.animateScrollToPage(0) } },
+                            text = {
+                                Text(
+                                    text = stringResource(R.string.tab_player_history),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    style = MaterialTheme.typography.labelLarge
+                                )
+                            }
+                        )
+                        Tab(
+                            selected = safeSelectedIndex == 1,
+                            onClick = { coroutineScope.launch { pagerState.animateScrollToPage(1) } },
+                            text = {
+                                Text(
+                                    text = stringResource(R.string.tab_player_cover),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    style = MaterialTheme.typography.labelLarge
+                                )
+                            }
+                        )
+                    }
+                    if (onOpenFullscreenCover != null) {
+                        val fullscreenDesc = stringResource(R.string.action_fullscreen_cover)
+                        AmaradioTooltip(
+                            text = "$fullscreenDesc (F11)",
+                            above = false,
+                        ) {
+                            IconButton(
+                                onClick = { if (station != null) onOpenFullscreenCover() },
+                                enabled = station != null,
+                                modifier = Modifier
+                                    .size(48.dp)
+                                    .amaradioFocusHover(shape = CircleShape)
+                                    .semantics { contentDescription = fullscreenDesc },
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Fullscreen,
+                                    contentDescription = null,
+                                    tint = if (station != null) {
+                                        MaterialTheme.colorScheme.onSecondary
+                                    } else {
+                                        MaterialTheme.colorScheme.onSecondary.copy(alpha = 0.38f)
+                                    },
+                                    modifier = Modifier.size(24.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+                HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
+
+                val scrollNavigationController = LocalScrollNavigationController.current
+                val showTrackScrollButtons = showScrollButtons &&
+                    safeSelectedIndex == 0 &&
+                    tracks.itemCount > 1 &&
+                    scrollNavigationController != null
+                val activeShuffleAction = if (showShuffleButton) onShuffle else null
+
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                ) {
+                    HorizontalPager(
+                        state = pagerState,
+                        modifier = Modifier.fillMaxSize(),
+                        beyondViewportPageCount = 1,
+                        verticalAlignment = Alignment.Top
+                    ) { page ->
+                        when (page) {
+                            0 -> {
+                                TrackList(
+                                    tracks = tracks,
+                                    onTrackClick = {
+                                        onTrackClick(it)
+                                        trackInfoWithOptions = formatTrackInfo(it)
+                                    },
+                                    onTrackLongClick = { trackInfoWithOptions = formatTrackInfo(it) },
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            }
+                            else -> {
+                                BoxWithConstraints(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .background(MaterialTheme.colorScheme.background)
+                                        .padding(8.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    val isCoverArtOff = coverArtProvider == CoverArtProvider.OFF
+                                    val trackShareLabel = stringResource(R.string.detail_share)
+                                    if (isCoverArtOff) {
+                                        val availableArtHeight = (maxHeight - 84.dp).coerceAtLeast(100.dp)
+                                        val artSize = minOf(maxWidth, availableArtHeight).coerceAtLeast(100.dp)
+                                        Column(
+                                            modifier = Modifier.fillMaxSize(),
+                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                            verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
+                                        ) {
+                                            Surface(
+                                                modifier = Modifier
+                                                    .size(artSize)
+                                                    .then(
+                                                        if (currentTrackInfo.isNotEmpty()) {
+                                                            Modifier
+                                                                .clip(RoundedCornerShape(12.dp))
+                                                                .clickable(role = Role.Button) { trackInfoWithOptions = currentTrackInfo }
+                                                                .clearAndSetSemantics {
+                                                                    contentDescription = trackShareLabel
+                                                                }
+                                                        } else {
+                                                            Modifier
+                                                        }
+                                                    ),
+                                                shape = RoundedCornerShape(12.dp),
+                                                color = MaterialTheme.colorScheme.surface,
+                                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                                tonalElevation = 0.dp
+                                            ) {
+                                                TrackOrStationArtwork(
+                                                    artUrl = activeArtUrl,
+                                                    stationName = station?.Name ?: "",
+                                                    stationUuid = station?.StationUuid ?: "",
+                                                    stationIconUrl = station?.IconUrl,
+                                                    cornerRadius = 12.dp,
+                                                    modifier = Modifier.fillMaxSize()
+                                                )
+                                            }
+                                            Surface(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .padding(horizontal = 8.dp)
+                                                    .clip(RoundedCornerShape(8.dp))
+                                                    .clickable(role = Role.Button) { showCoverArtDialog = true },
+                                                shape = RoundedCornerShape(8.dp),
+                                                color = MaterialTheme.colorScheme.surface,
+                                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                                tonalElevation = 0.dp
+                                            ) {
+                                                Row(
+                                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                                    verticalAlignment = Alignment.CenterVertically,
+                                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                                ) {
+                                                    Icon(
+                                                        imageVector = Icons.Default.Info,
+                                                        contentDescription = null,
+                                                        tint = AmaradioAmber,
+                                                        modifier = Modifier.size(20.dp)
+                                                    )
+                                                    Text(
+                                                        text = stringResource(R.string.cover_art_disabled_hint),
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                        modifier = Modifier.weight(1f)
+                                                    )
+                                                    Icon(
+                                                        imageVector = Icons.Default.ChevronRight,
+                                                        contentDescription = null,
+                                                        tint = AmaradioAmber,
+                                                        modifier = Modifier.size(20.dp)
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        val artSize = minOf(maxWidth, maxHeight).coerceAtLeast(100.dp)
+                                        Surface(
+                                            modifier = Modifier
+                                                .size(artSize)
+                                                .then(
+                                                    if (currentTrackInfo.isNotEmpty()) {
+                                                        Modifier
+                                                            .clip(RoundedCornerShape(12.dp))
+                                                            .clickable(role = Role.Button) { trackInfoWithOptions = currentTrackInfo }
+                                                            .clearAndSetSemantics {
+                                                                contentDescription = trackShareLabel
+                                                            }
+                                                    } else {
+                                                        Modifier
+                                                    }
+                                                ),
+                                            shape = RoundedCornerShape(12.dp),
+                                            color = MaterialTheme.colorScheme.surface,
+                                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                            tonalElevation = 0.dp
+                                        ) {
+                                            TrackOrStationArtwork(
+                                                artUrl = activeArtUrl,
+                                                stationName = station?.Name ?: "",
+                                                stationUuid = station?.StationUuid ?: "",
+                                                stationIconUrl = station?.IconUrl,
+                                                cornerRadius = 12.dp,
+                                                modifier = Modifier.fillMaxSize()
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if (showTrackScrollButtons || activeShuffleAction != null) {
+                        ScrollNavigationButtons(
+                            onScrollToTop = {
+                                coroutineScope.launch {
+                                    scrollNavigationController?.scrollToTop()
+                                }
+                            },
+                            onScrollToBottom = {
+                                coroutineScope.launch {
+                                    scrollNavigationController?.scrollToBottom()
+                                }
+                            },
+                            showScrollButtons = showTrackScrollButtons,
+                            onShuffle = activeShuffleAction,
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .padding(end = 16.dp, bottom = 12.dp)
+                        )
+                    }
                 }
             }
 
             HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
 
-            // Controls: still comfortable touch targets (>= 48dp), compact enough for small panels
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically
+            // Control Bar
+            Surface(
+                tonalElevation = 0.dp,
+                modifier = Modifier.fillMaxWidth(),
+                color = MaterialTheme.colorScheme.surfaceVariant
             ) {
-                val prevDesc = stringResource(R.string.description_btn_skip_to_previous)
-                val playPauseDesc = stringResource(if (isPlaying) R.string.detail_pause else R.string.detail_play)
-                val nextDesc = stringResource(R.string.description_btn_skip_to_next)
-                val favDesc = stringResource(if (uiState.isFavorite) R.string.accessibility_favorite_selected else R.string.accessibility_favorite_not_selected)
+                val isVeryNarrow = playerWidth < 280.dp
+                val controlButtonSize = if (isVeryNarrow) 44.dp else 48.dp
+                val playButtonSize = if (isVeryNarrow) 56.dp else 64.dp
+                val playIconSize = if (isVeryNarrow) 48.dp else 56.dp
+                val skipIconSize = if (isVeryNarrow) 28.dp else 32.dp
+                val controlHorizontalPadding = if (isVeryNarrow) 4.dp else 8.dp
 
-                AmaradioTooltip(text = "$prevDesc (Ctrl+←)", above = true) {
-                    IconButton(
-                        onClick = onPrevious,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .amaradioFocusHover(shape = CircleShape)
-                            .semantics { contentDescription = prevDesc }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.SkipPrevious,
-                            contentDescription = null,
-                            modifier = Modifier.size(36.dp),
-                            tint = MaterialTheme.colorScheme.onSurface
-                        )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 12.dp, horizontal = controlHorizontalPadding),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    val prevDesc = stringResource(R.string.description_btn_skip_to_previous)
+                    val playPauseDesc = stringResource(if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying) R.string.detail_pause else R.string.detail_play)
+                    val nextDesc = stringResource(R.string.description_btn_skip_to_next)
+                    val favDesc = stringResource(if (uiState.isFavorite) R.string.accessibility_favorite_selected else R.string.accessibility_favorite_not_selected)
+
+                    AmaradioTooltip(text = "$prevDesc (Ctrl+←)", above = true) {
+                        IconButton(
+                            onClick = onPrevious,
+                            modifier = Modifier
+                                .size(controlButtonSize)
+                                .amaradioFocusHover(shape = CircleShape)
+                                .semantics { contentDescription = prevDesc }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.SkipPrevious,
+                                contentDescription = null,
+                                modifier = Modifier.size(skipIconSize),
+                                tint = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
                     }
-                }
 
-                AmaradioTooltip(text = "$playPauseDesc (Space)", above = true) {
-                    IconButton(
-                        onClick = onPlayPause,
-                        modifier = Modifier
-                            .size(72.dp)
-                            .amaradioFocusHover(shape = CircleShape)
-                            .semantics { contentDescription = playPauseDesc }
-                    ) {
-                        Icon(
-                            imageVector = if (isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
-                            contentDescription = null,
-                            modifier = Modifier.size(60.dp),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
+                    AmaradioTooltip(text = "$playPauseDesc (Space)", above = true) {
+                        IconButton(
+                            onClick = onPlayPause,
+                            modifier = Modifier
+                                .size(playButtonSize)
+                                .amaradioFocusHover(shape = CircleShape)
+                                .semantics { contentDescription = playPauseDesc }
+                        ) {
+                            Icon(
+                                imageVector = if (uiState.playState == PlayState.Playing || uiState.playState == PlayState.PrePlaying)
+                                    Icons.Default.PauseCircle
+                                else Icons.Default.PlayCircle,
+                                contentDescription = null,
+                                modifier = Modifier.size(playIconSize),
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
-                }
 
-                AmaradioTooltip(text = "$nextDesc (Ctrl+→)", above = true) {
-                    IconButton(
-                        onClick = onNext,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .amaradioFocusHover(shape = CircleShape)
-                            .semantics { contentDescription = nextDesc }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.SkipNext,
-                            contentDescription = null,
-                            modifier = Modifier.size(36.dp),
-                            tint = MaterialTheme.colorScheme.onSurface
-                        )
+                    AmaradioTooltip(text = "$nextDesc (Ctrl+→)", above = true) {
+                        IconButton(
+                            onClick = onNext,
+                            modifier = Modifier
+                                .size(controlButtonSize)
+                                .amaradioFocusHover(shape = CircleShape)
+                                .semantics { contentDescription = nextDesc }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.SkipNext,
+                                contentDescription = null,
+                                modifier = Modifier.size(skipIconSize),
+                                tint = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
                     }
-                }
 
-                // Record Button (🔴 / 🛑) with Timer Selection
-                com.ounben.amaradio.recorder.RecordButtonWithTimer(
-                    currentStation = station,
-                    iconSize = 26.dp
-                )
+                    // Record Button (🔴 / 🛑) with Timer Selection
+                    com.ounben.amaradio.recorder.RecordButtonWithTimer(
+                        currentStation = station,
+                        iconSize = 28.dp
+                    )
 
-                AmaradioTooltip(text = favDesc, above = true) {
-                    IconButton(
-                        onClick = {
-                            // Same as FullPlayer: removing a favourite asks for confirmation
-                            if (uiState.isFavorite) {
-                                showRemoveFavoriteDialog = true
-                            } else {
-                                onToggleFavorite()
-                            }
-                        },
-                        modifier = Modifier
-                            .size(48.dp)
-                            .amaradioFocusHover(shape = CircleShape)
-                            .semantics { contentDescription = favDesc }
-                    ) {
-                        Icon(
-                            imageVector = if (uiState.isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                            contentDescription = null,
-                            modifier = Modifier.size(26.dp),
-                            tint = if (uiState.isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
-                        )
+                    AmaradioTooltip(text = favDesc, above = true) {
+                        IconButton(
+                            onClick = {
+                                if (uiState.isFavorite) {
+                                    showRemoveFavoriteDialog = true
+                                } else {
+                                    onToggleFavorite()
+                                }
+                            },
+                            modifier = Modifier
+                                .size(controlButtonSize)
+                                .amaradioFocusHover(shape = CircleShape)
+                                .semantics { contentDescription = favDesc }
+                        ) {
+                            Icon(
+                                imageVector = if (uiState.isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                                contentDescription = null,
+                                modifier = Modifier.size(28.dp),
+                                tint = if (uiState.isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
+                            )
+                        }
                     }
                 }
             }
@@ -1500,6 +1176,99 @@ internal fun SidePanelPlayerContent(
         TrackOptionsDialog(
             trackInfo = info,
             onDismiss = { trackInfoWithOptions = null }
+        )
+    }
+
+    selectedChipFilter?.let { filter ->
+        TagStationsDialog(
+            filter = filter,
+            currentStationUuid = station?.StationUuid,
+            onStationClick = onStationClick,
+            onDismiss = { selectedChipFilter = null }
+        )
+    }
+
+    if (showCoverArtDialog) {
+        CoverArtSettingsDialog(onDismiss = { showCoverArtDialog = false })
+    }
+
+    if (showAssignPlaylistsDialog && station != null) {
+        AssignFavoriteListsDialog(
+            station = station,
+            onDismiss = { showAssignPlaylistsDialog = false }
+        )
+    }
+}
+
+/**
+ * Permanent side player column for foldables, tablets, desktop windows, and landscape layouts.
+ * Shares [FullPlayerContent] so it matches the smartphone full-screen player identically
+ * (country flag & tag chips, add-to-playlist button, Track History / Album Cover tabs, and controls),
+ * while isolating its scroll navigation controller from the main station list pane.
+ */
+@Composable
+fun SidePanelPlayer(
+    playerViewModel: PlayerViewModel,
+    trackHistoryViewModel: TrackHistoryViewModel,
+    modifier: Modifier = Modifier,
+    onStationClick: (com.ounben.amaradio.station.DataRadioStation) -> Unit = { playerViewModel.play(it) },
+    showScrollButtons: Boolean = true,
+    onCollapse: (() -> Unit)? = null,
+    onOpenFullscreenCover: (() -> Unit)? = null,
+) {
+    val uiState by playerViewModel.uiState.collectAsStateWithLifecycle()
+    val historyFlow = remember(trackHistoryViewModel) { trackHistoryViewModel.allHistoryPaged }
+    val tracks = historyFlow.collectAsLazyPagingItems()
+    SidePanelPlayerContent(
+        uiState = uiState,
+        bandwidthFlow = playerViewModel.bandwidth,
+        tracks = tracks,
+        onPrevious = { playerViewModel.skipToPrevious() },
+        onPlayPause = { playerViewModel.togglePlayPause() },
+        onNext = { playerViewModel.skipToNext() },
+        onToggleFavorite = { playerViewModel.toggleFavorite() },
+        onStationClick = onStationClick,
+        showScrollButtons = showScrollButtons,
+        modifier = modifier,
+        onCollapse = onCollapse,
+        onOpenFullscreenCover = onOpenFullscreenCover,
+    )
+}
+
+@Composable
+internal fun SidePanelPlayerContent(
+    uiState: PlayerViewModel.PlayerUiState,
+    bandwidthFlow: StateFlow<String>,
+    tracks: LazyPagingItems<TrackHistoryEntry>,
+    onPrevious: () -> Unit,
+    onPlayPause: () -> Unit,
+    onNext: () -> Unit,
+    onToggleFavorite: () -> Unit,
+    modifier: Modifier = Modifier,
+    onStationClick: (com.ounben.amaradio.station.DataRadioStation) -> Unit = {},
+    showScrollButtons: Boolean = true,
+    onCollapse: (() -> Unit)? = null,
+    onOpenFullscreenCover: (() -> Unit)? = null,
+) {
+    val sideScrollController = remember { ScrollNavigationController() }
+    CompositionLocalProvider(
+        LocalScrollNavigationController provides sideScrollController,
+        LocalScrollNavigationActive provides true,
+    ) {
+        FullPlayerContent(
+            uiState = uiState,
+            bandwidthFlow = bandwidthFlow,
+            tracks = tracks,
+            onPrevious = onPrevious,
+            onPlayPause = onPlayPause,
+            onNext = onNext,
+            onToggleFavorite = onToggleFavorite,
+            onStationClick = onStationClick,
+            showScrollButtons = showScrollButtons,
+            showShuffleButton = false,
+            onOpenFullscreenCover = onOpenFullscreenCover,
+            onCollapse = onCollapse,
+            modifier = modifier,
         )
     }
 }
