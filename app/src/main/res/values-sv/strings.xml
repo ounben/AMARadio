@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Natt</string>
     <string name="eq_preset_voice">Röst</string>
     <string name="eq_presets_label">Förinställningar</string>
+    <string name="action_export_to_folder">Exportera till mapp</string>
+    <string name="recording_export_cancelled">Export avbröts</string>
+    <string name="recording_export_failed">Det gick inte att exportera inspelningen</string>
+    <string name="recording_export_picker_unavailable">Mappväljaren är inte tillgänglig på den här enheten</string>
+    <string name="recording_exported_to_folder">Inspelning exporterad till mapp</string>
+    <string name="recording_saf_cancelled_fallback">Ingen mapp vald. Inspelningen sparas i applagringen.</string>
+    <string name="recording_saf_picker_unavailable">Mappväljaren är inte tillgänglig på den här enheten. Inspelningen sparas i applagringen.</string>
+    <string name="recording_saved_app_storage">Inspelning sparad i applagringen. Använd "Exportera till mapp" i Inspelningar för att kopiera den till delad lagring.</string>
 </resources>

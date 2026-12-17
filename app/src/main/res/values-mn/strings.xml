@@ -624,4 +624,12 @@
     <string name="eq_preset_night">Шөнө</string>
     <string name="eq_preset_voice">Дуу хоолой</string>
     <string name="eq_presets_label">Урьдчилсан тохируулга</string>
+    <string name="action_export_to_folder">Хавтас руу экспортлох</string>
+    <string name="recording_export_cancelled">Экспортыг цуцалсан</string>
+    <string name="recording_export_failed">Бичлэгийг экспортлож чадсангүй</string>
+    <string name="recording_export_picker_unavailable">Энэ төхөөрөмж дээр хавтас сонгогч боломжгүй</string>
+    <string name="recording_exported_to_folder">Бичлэгийг хавтас руу экспортлов</string>
+    <string name="recording_saf_cancelled_fallback">Хавтас сонгоогүй байна. Бичлэгийг аппын санд хадгална.</string>
+    <string name="recording_saf_picker_unavailable">Энэ төхөөрөмж дээр хавтас сонгогч боломжгүй. Бичлэгийг аппын санд хадгална.</string>
+    <string name="recording_saved_app_storage">Бичлэгийг аппын санд хадгаллаа. Нийтийн санд хуулахын тулд Бичлэг дотроос «Хавтас руу экспортлох» гэснийг ашиглана уу.</string>
 </resources>

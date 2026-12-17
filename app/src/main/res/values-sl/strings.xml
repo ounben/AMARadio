@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Noč</string>
     <string name="eq_preset_voice">Glas</string>
     <string name="eq_presets_label">Prednastavitve</string>
+    <string name="action_export_to_folder">Izvozi v mapo</string>
+    <string name="recording_export_cancelled">Izvoz preklican</string>
+    <string name="recording_export_failed">Izvoz posnetka ni uspel</string>
+    <string name="recording_export_picker_unavailable">Izbirnik map v tej napravi ni na voljo</string>
+    <string name="recording_exported_to_folder">Posnetek izvožen v mapo</string>
+    <string name="recording_saf_cancelled_fallback">Nobena mapa ni izbrana. Posnetek bo shranjen v shrambo aplikacije.</string>
+    <string name="recording_saf_picker_unavailable">Izbirnik map v tej napravi ni na voljo. Posnetek bo shranjen v shrambo aplikacije.</string>
+    <string name="recording_saved_app_storage">Posnetek je shranjen v shrambi aplikacije. Če ga želite kopirati v skupno shrambo, v Posnetkih uporabite "Izvozi v mapo".</string>
 </resources>

@@ -624,4 +624,12 @@
     <string name="eq_preset_night">Νύχτα</string>
     <string name="eq_preset_voice">Φωνή</string>
     <string name="eq_presets_label">Προεπιλογές</string>
+    <string name="action_export_to_folder">Εξαγωγή σε φάκελο</string>
+    <string name="recording_export_cancelled">Η εξαγωγή ακυρώθηκε</string>
+    <string name="recording_export_failed">Αποτυχία εξαγωγής εγγραφής</string>
+    <string name="recording_export_picker_unavailable">Ο επιλογέας φακέλων δεν είναι διαθέσιμος σε αυτήν τη συσκευή</string>
+    <string name="recording_exported_to_folder">Η εγγραφή εξήχθη σε φάκελο</string>
+    <string name="recording_saf_cancelled_fallback">Δεν επιλέχθηκε φάκελος. Η εγγραφή θα αποθηκευτεί στον χώρο αποθήκευσης της εφαρμογής.</string>
+    <string name="recording_saf_picker_unavailable">Ο επιλογέας φακέλων δεν είναι διαθέσιμος σε αυτήν τη συσκευή. Η εγγραφή θα αποθηκευτεί στον χώρο αποθήκευσης της εφαρμογής.</string>
+    <string name="recording_saved_app_storage">Η εγγραφή αποθηκεύτηκε στον χώρο αποθήκευσης της εφαρμογής. Χρησιμοποιήστε την επιλογή «Εξαγωγή σε φάκελο» στις Εγγραφές για να την αντιγράψετε στον κοινόχρηστο χώρο αποθήκευσης.</string>
 </resources>

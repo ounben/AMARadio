@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Gabi</string>
     <string name="eq_preset_voice">Boses</string>
     <string name="eq_presets_label">Mga preset</string>
+    <string name="action_export_to_folder">I-export sa folder</string>
+    <string name="recording_export_cancelled">Kinansela ang pag-export</string>
+    <string name="recording_export_failed">Hindi na-export ang recording</string>
+    <string name="recording_export_picker_unavailable">Hindi available ang folder picker sa device na ito</string>
+    <string name="recording_exported_to_folder">Na-export ang recording sa folder</string>
+    <string name="recording_saf_cancelled_fallback">Walang napiling folder. Ise-save ang recording sa storage ng app.</string>
+    <string name="recording_saf_picker_unavailable">Hindi available ang folder picker sa device na ito. Ise-save ang recording sa storage ng app.</string>
+    <string name="recording_saved_app_storage">Na-save ang recording sa storage ng app. Gamitin ang "I-export sa folder" sa Recordings para kopyahin ito sa nakabahaging storage.</string>
 </resources>

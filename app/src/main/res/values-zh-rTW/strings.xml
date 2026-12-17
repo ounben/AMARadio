@@ -622,4 +622,12 @@
     <string name="eq_preset_night">夜間</string>
     <string name="eq_preset_voice">人聲</string>
     <string name="eq_presets_label">預設</string>
+    <string name="action_export_to_folder">匯出到資料夾</string>
+    <string name="recording_export_cancelled">已取消匯出</string>
+    <string name="recording_export_failed">無法匯出錄音</string>
+    <string name="recording_export_picker_unavailable">此裝置上沒有可用的資料夾選擇器</string>
+    <string name="recording_exported_to_folder">已將錄音匯出到資料夾</string>
+    <string name="recording_saf_cancelled_fallback">未選擇資料夾。錄音將保存在應用程式儲存空間中。</string>
+    <string name="recording_saf_picker_unavailable">此裝置上沒有可用的資料夾選擇器。錄音將保存在應用程式儲存空間中。</string>
+    <string name="recording_saved_app_storage">錄音已保存在應用程式儲存空間中。請在「錄音」中使用「匯出到資料夾」將其複製到共用儲存空間。</string>
 </resources>

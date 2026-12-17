@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Ніч</string>
     <string name="eq_preset_voice">Голос</string>
     <string name="eq_presets_label">Пресети</string>
+    <string name="action_export_to_folder">Експортувати в папку</string>
+    <string name="recording_export_cancelled">Експорт скасовано</string>
+    <string name="recording_export_failed">Не вдалося експортувати запис</string>
+    <string name="recording_export_picker_unavailable">Засіб вибору папок недоступний на цьому пристрої</string>
+    <string name="recording_exported_to_folder">Запис експортовано в папку</string>
+    <string name="recording_saf_cancelled_fallback">Папку не вибрано. Запис буде збережено в сховищі програми.</string>
+    <string name="recording_saf_picker_unavailable">Засіб вибору папок недоступний на цьому пристрої. Запис буде збережено в сховищі програми.</string>
+    <string name="recording_saved_app_storage">Запис збережено в сховищі програми. Щоб скопіювати його у спільне сховище, скористайтеся пунктом «Експортувати в папку» в Записах.</string>
 </resources>

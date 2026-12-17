@@ -622,4 +622,12 @@
     <string name="eq_preset_night">กลางคืน</string>
     <string name="eq_preset_voice">เสียงพูด</string>
     <string name="eq_presets_label">ค่าที่ตั้งไว้ล่วงหน้า</string>
+    <string name="action_export_to_folder">ส่งออกไปยังโฟลเดอร์</string>
+    <string name="recording_export_cancelled">ยกเลิกการส่งออกแล้ว</string>
+    <string name="recording_export_failed">ส่งออกการบันทึกไม่สำเร็จ</string>
+    <string name="recording_export_picker_unavailable">ไม่รองรับตัวเลือกโฟลเดอร์บนอุปกรณ์นี้</string>
+    <string name="recording_exported_to_folder">ส่งออกการบันทึกไปยังโฟลเดอร์แล้ว</string>
+    <string name="recording_saf_cancelled_fallback">ไม่ได้เลือกโฟลเดอร์ การบันทึกจะถูกบันทึกไว้ในที่เก็บข้อมูลของแอป</string>
+    <string name="recording_saf_picker_unavailable">ไม่รองรับตัวเลือกโฟลเดอร์บนอุปกรณ์นี้ การบันทึกจะถูกบันทึกไว้ในที่เก็บข้อมูลของแอป</string>
+    <string name="recording_saved_app_storage">บันทึกการอัดไว้ในที่เก็บข้อมูลของแอปแล้ว ใช้ "ส่งออกไปยังโฟลเดอร์" ในรายการบันทึกเพื่อคัดลอกไปยังที่เก็บข้อมูลที่ใช้ร่วมกัน</string>
 </resources>

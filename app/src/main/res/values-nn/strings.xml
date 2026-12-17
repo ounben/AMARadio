@@ -621,4 +621,12 @@
     <string name="eq_preset_night">Natt</string>
     <string name="eq_preset_voice">Stemme</string>
     <string name="eq_presets_label">Føhandinnstillingar</string>
+    <string name="action_export_to_folder">Eksporter til mappe</string>
+    <string name="recording_export_cancelled">Eksport avbroten</string>
+    <string name="recording_export_failed">Kunne ikkje eksportera opptaket</string>
+    <string name="recording_export_picker_unavailable">Mappeveljar er ikkje tilgjengeleg på denne eininga</string>
+    <string name="recording_exported_to_folder">Opptak eksportert til mappe</string>
+    <string name="recording_saf_cancelled_fallback">Inga mappe vald. Opptaket vert lagra i applagring.</string>
+    <string name="recording_saf_picker_unavailable">Mappeveljar er ikkje tilgjengeleg på denne eininga. Opptaket vert lagra i applagring.</string>
+    <string name="recording_saved_app_storage">Opptak lagra i applagring. Bruk "Eksporter til mappe" i Opptak for å kopiera det til delt lagring.</string>
 </resources>

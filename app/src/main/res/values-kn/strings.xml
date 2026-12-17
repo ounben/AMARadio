@@ -622,4 +622,12 @@
     <string name="eq_preset_night">ರಾತ್ರಿ</string>
     <string name="eq_preset_voice">ಧ್ವನಿ</string>
     <string name="eq_presets_label">ಪ್ರೀಸೆಟ್‌ಗಳು</string>
+    <string name="action_export_to_folder">ಫೋಲ್ಡರ್‌ಗೆ ರಫ್ತು ಮಾಡಿ</string>
+    <string name="recording_export_cancelled">ರಫ್ತು ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ</string>
+    <string name="recording_export_failed">ರೆಕಾರ್ಡಿಂಗ್ ರಫ್ತು ಮಾಡಲು ವಿಫಲವಾಗಿದೆ</string>
+    <string name="recording_export_picker_unavailable">ಈ ಸಾಧನದಲ್ಲಿ ಫೋಲ್ಡರ್ ಪಿಕರ್ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="recording_exported_to_folder">ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಫೋಲ್ಡರ್‌ಗೆ ರಫ್ತು ಮಾಡಲಾಗಿದೆ</string>
+    <string name="recording_saf_cancelled_fallback">ಯಾವುದೇ ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಿಲ್ಲ. ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಆ್ಯಪ್ ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="recording_saf_picker_unavailable">ಈ ಸಾಧನದಲ್ಲಿ ಫೋಲ್ಡರ್ ಪಿಕರ್ ಲಭ್ಯವಿಲ್ಲ. ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಆ್ಯಪ್ ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="recording_saved_app_storage">ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಆ್ಯಪ್ ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ. ಹಂಚಿದ ಸಂಗ್ರಹಣೆಗೆ ನಕಲಿಸಲು ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಲ್ಲಿ "ಫೋಲ್ಡರ್‌ಗೆ ರಫ್ತು ಮಾಡಿ" ಬಳಸಿ.</string>
 </resources>

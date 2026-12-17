@@ -622,4 +622,12 @@
     <string name="eq_preset_night">夜</string>
     <string name="eq_preset_voice">音声</string>
     <string name="eq_presets_label">プリセット</string>
+    <string name="action_export_to_folder">フォルダにエクスポート</string>
+    <string name="recording_export_cancelled">エクスポートをキャンセルしました</string>
+    <string name="recording_export_failed">録音をエクスポートできませんでした</string>
+    <string name="recording_export_picker_unavailable">この端末ではフォルダピッカーを利用できません</string>
+    <string name="recording_exported_to_folder">録音をフォルダにエクスポートしました</string>
+    <string name="recording_saf_cancelled_fallback">フォルダが選択されていません。録音はアプリストレージに保存されます。</string>
+    <string name="recording_saf_picker_unavailable">この端末ではフォルダピッカーを利用できません。録音はアプリストレージに保存されます。</string>
+    <string name="recording_saved_app_storage">録音はアプリストレージに保存されました。共有ストレージにコピーするには、録音の「フォルダにエクスポート」を使用してください。</string>
 </resources>

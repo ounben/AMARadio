@@ -623,4 +623,12 @@
     <string name="eq_preset_night">Noć</string>
     <string name="eq_preset_voice">Glas</string>
     <string name="eq_presets_label">Unaprijed postavljene postavke</string>
+    <string name="action_export_to_folder">Izvezi u folder</string>
+    <string name="recording_export_cancelled">Izvoz je otkazan</string>
+    <string name="recording_export_failed">Izvoz snimka nije uspio</string>
+    <string name="recording_export_picker_unavailable">Birač foldera nije dostupan na ovom uređaju</string>
+    <string name="recording_exported_to_folder">Snimak je izvezen u folder</string>
+    <string name="recording_saf_cancelled_fallback">Nije odabran nijedan folder. Snimak će biti sačuvan u pohrani aplikacije.</string>
+    <string name="recording_saf_picker_unavailable">Birač foldera nije dostupan na ovom uređaju. Snimak će biti sačuvan u pohrani aplikacije.</string>
+    <string name="recording_saved_app_storage">Snimak je sačuvan u pohrani aplikacije. Koristite "Izvezi u folder" u Snimcima da ga kopirate u dijeljenu pohranu.</string>
 </resources>

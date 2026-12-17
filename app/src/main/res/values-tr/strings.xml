@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Gece</string>
     <string name="eq_preset_voice">Ses</string>
     <string name="eq_presets_label">Ön ayarlar</string>
+    <string name="action_export_to_folder">Klasöre aktar</string>
+    <string name="recording_export_cancelled">Dışa aktarma iptal edildi</string>
+    <string name="recording_export_failed">Kayıt dışa aktarılamadı</string>
+    <string name="recording_export_picker_unavailable">Klasör seçici bu cihazda kullanılamıyor</string>
+    <string name="recording_exported_to_folder">Kayıt klasöre aktarıldı</string>
+    <string name="recording_saf_cancelled_fallback">Klasör seçilmedi. Kayıt, uygulama depolama alanına kaydedilecek.</string>
+    <string name="recording_saf_picker_unavailable">Klasör seçici bu cihazda kullanılamıyor. Kayıt, uygulama depolama alanına kaydedilecek.</string>
+    <string name="recording_saved_app_storage">Kayıt, uygulama depolama alanına kaydedildi. Paylaşılan depolama alanına kopyalamak için Kayıtlar bölümünde "Klasöre aktar" seçeneğini kullanın.</string>
 </resources>

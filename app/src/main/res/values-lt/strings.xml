@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Naktis</string>
     <string name="eq_preset_voice">Balsas</string>
     <string name="eq_presets_label">Išankstiniai nustatymai</string>
+    <string name="action_export_to_folder">Eksportuoti į aplanką</string>
+    <string name="recording_export_cancelled">Eksportavimas atšauktas</string>
+    <string name="recording_export_failed">Nepavyko eksportuoti įrašo</string>
+    <string name="recording_export_picker_unavailable">Aplanko parinkiklis šiame įrenginyje negalimas</string>
+    <string name="recording_exported_to_folder">Įrašas eksportuotas į aplanką</string>
+    <string name="recording_saf_cancelled_fallback">Aplankas nepasirinktas. Įrašas bus išsaugotas programos saugykloje.</string>
+    <string name="recording_saf_picker_unavailable">Aplanko parinkiklis šiame įrenginyje negalimas. Įrašas bus išsaugotas programos saugykloje.</string>
+    <string name="recording_saved_app_storage">Įrašas išsaugotas programos saugykloje. Norėdami nukopijuoti jį į bendrinamą saugyklą, Įrašuose naudokite „Eksportuoti į aplanką“.</string>
 </resources>

@@ -622,4 +622,12 @@
     <string name="eq_preset_night">رات</string>
     <string name="eq_preset_voice">آواز</string>
     <string name="eq_presets_label">پری سیٹس</string>
+    <string name="action_export_to_folder">فولڈر میں برآمد کریں</string>
+    <string name="recording_export_cancelled">برآمد منسوخ کر دی گئی</string>
+    <string name="recording_export_failed">ریکارڈنگ برآمد کرنے میں ناکامی</string>
+    <string name="recording_export_picker_unavailable">اس ڈیوائس پر فولڈر چننے والا دستیاب نہیں ہے</string>
+    <string name="recording_exported_to_folder">ریکارڈنگ فولڈر میں برآمد ہو گئی</string>
+    <string name="recording_saf_cancelled_fallback">کوئی فولڈر منتخب نہیں کیا گیا۔ ریکارڈنگ ایپ اسٹوریج میں محفوظ کی جائے گی۔</string>
+    <string name="recording_saf_picker_unavailable">اس ڈیوائس پر فولڈر چننے والا دستیاب نہیں ہے</string>
+    <string name="recording_saved_app_storage">ریکارڈنگ ایپ اسٹوریج میں محفوظ ہو گئی۔ مشترکہ اسٹوریج میں کاپی کرنے کے لیے ریکارڈنگز میں "فولڈر میں برآمد کریں" استعمال کریں۔</string>
 </resources>

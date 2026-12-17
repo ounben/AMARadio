@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Түн</string>
     <string name="eq_preset_voice">Дауыс</string>
     <string name="eq_presets_label">Алдын ала орнатулар</string>
+    <string name="action_export_to_folder">Қалтаға экспорттау</string>
+    <string name="recording_export_cancelled">Экспорттан бас тартылды</string>
+    <string name="recording_export_failed">Жазбаны экспорттау сәтсіз аяқталды</string>
+    <string name="recording_export_picker_unavailable">Қалта таңдауыш бұл құрылғыда қолжетімсіз</string>
+    <string name="recording_exported_to_folder">Жазба қалтаға экспортталды</string>
+    <string name="recording_saf_cancelled_fallback">Қалта таңдалмаған. Жазба қолданба жадында сақталады.</string>
+    <string name="recording_saf_picker_unavailable">Қалта таңдауыш бұл құрылғыда қолжетімсіз. Жазба қолданба жадында сақталады.</string>
+    <string name="recording_saved_app_storage">Жазба қолданба жадында сақталды. Ортақ жадқа көшіру үшін Жазбалар ішіндегі «Қалтаға экспорттау» пәрменін пайдаланыңыз.</string>
 </resources>

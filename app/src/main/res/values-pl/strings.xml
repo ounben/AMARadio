@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Noc</string>
     <string name="eq_preset_voice">Głos</string>
     <string name="eq_presets_label">Presety</string>
+    <string name="action_export_to_folder">Eksportuj do folderu</string>
+    <string name="recording_export_cancelled">Eksport anulowany</string>
+    <string name="recording_export_failed">Nie udało się wyeksportować nagrania</string>
+    <string name="recording_export_picker_unavailable">Selektor folderów nie jest dostępny na tym urządzeniu</string>
+    <string name="recording_exported_to_folder">Nagranie wyeksportowane do folderu</string>
+    <string name="recording_saf_cancelled_fallback">Nie wybrano folderu. Nagranie zostanie zapisane w pamięci aplikacji.</string>
+    <string name="recording_saf_picker_unavailable">Selektor folderów nie jest dostępny na tym urządzeniu. Nagranie zostanie zapisane w pamięci aplikacji.</string>
+    <string name="recording_saved_app_storage">Nagranie zapisano w pamięci aplikacji. Aby skopiować je do pamięci współdzielonej, użyj opcji „Eksportuj do folderu” w Nagraniach.</string>
 </resources>

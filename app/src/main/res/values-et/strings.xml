@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Öö</string>
     <string name="eq_preset_voice">Hääl</string>
     <string name="eq_presets_label">Eelseaded</string>
+    <string name="action_export_to_folder">Ekspordi kausta</string>
+    <string name="recording_export_cancelled">Eksport tühistati</string>
+    <string name="recording_export_failed">Salvestise eksportimine ebaõnnestus</string>
+    <string name="recording_export_picker_unavailable">Kaustavalija pole selles seadmes saadaval</string>
+    <string name="recording_exported_to_folder">Salvestis eksporditi kausta</string>
+    <string name="recording_saf_cancelled_fallback">Kausta pole valitud. Salvestis salvestatakse rakenduse salvestusruumi.</string>
+    <string name="recording_saf_picker_unavailable">Kaustavalija pole selles seadmes saadaval. Salvestis salvestatakse rakenduse salvestusruumi.</string>
+    <string name="recording_saved_app_storage">Salvestis on salvestatud rakenduse salvestusruumi. Selle kopeerimiseks jagatud salvestusruumi kasuta jaotises Salvestised valikut "Ekspordi kausta".</string>
 </resources>

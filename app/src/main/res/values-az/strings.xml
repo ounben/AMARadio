@@ -623,4 +623,12 @@
     <string name="eq_preset_night">Gecə</string>
     <string name="eq_preset_voice">Səs</string>
     <string name="eq_presets_label">Önqurğular</string>
+    <string name="action_export_to_folder">Qovluğa ixrac et</string>
+    <string name="recording_export_cancelled">İxrac ləğv edildi</string>
+    <string name="recording_export_failed">Yazını ixrac etmək alınmadı</string>
+    <string name="recording_export_picker_unavailable">Qovluq seçici bu cihazda əlçatan deyil</string>
+    <string name="recording_exported_to_folder">Yazı qovluğa ixrac edildi</string>
+    <string name="recording_saf_cancelled_fallback">Heç bir qovluq seçilməyib. Yazı tətbiq yaddaşında saxlanılacaq.</string>
+    <string name="recording_saf_picker_unavailable">Qovluq seçici bu cihazda əlçatan deyil. Yazı tətbiq yaddaşında saxlanılacaq.</string>
+    <string name="recording_saved_app_storage">Yazı tətbiq yaddaşında saxlanıldı. Paylaşılan yaddaşa kopyalamaq üçün Yazılar bölməsində "Qovluğa ixrac et" seçimindən istifadə edin.</string>
 </resources>

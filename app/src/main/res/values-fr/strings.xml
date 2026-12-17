@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Nuit</string>
     <string name="eq_preset_voice">Voix</string>
     <string name="eq_presets_label">Préréglages</string>
+    <string name="action_export_to_folder">Exporter vers un dossier</string>
+    <string name="recording_export_cancelled">Exportation annulée</string>
+    <string name="recording_export_failed">Échec de l\'exportation de l\'enregistrement</string>
+    <string name="recording_export_picker_unavailable">Le sélecteur de dossiers n\'est pas disponible sur cet appareil</string>
+    <string name="recording_exported_to_folder">Enregistrement exporté vers le dossier</string>
+    <string name="recording_saf_cancelled_fallback">Aucun dossier sélectionné. L\'enregistrement sera enregistré dans le stockage de l\'application.</string>
+    <string name="recording_saf_picker_unavailable">Le sélecteur de dossiers n\'est pas disponible sur cet appareil. L\'enregistrement sera enregistré dans le stockage de l\'application.</string>
+    <string name="recording_saved_app_storage">Enregistrement enregistré dans le stockage de l\'application. Utilisez « Exporter vers un dossier » dans Enregistrements pour le copier vers le stockage partagé.</string>
 </resources>

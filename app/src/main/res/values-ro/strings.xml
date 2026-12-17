@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Noapte</string>
     <string name="eq_preset_voice">Voce</string>
     <string name="eq_presets_label">Presetări</string>
+    <string name="action_export_to_folder">Exportă în folder</string>
+    <string name="recording_export_cancelled">Export anulat</string>
+    <string name="recording_export_failed">Exportarea înregistrării a eșuat</string>
+    <string name="recording_export_picker_unavailable">Selectorul de foldere nu este disponibil pe acest dispozitiv</string>
+    <string name="recording_exported_to_folder">Înregistrare exportată în folder</string>
+    <string name="recording_saf_cancelled_fallback">Niciun folder selectat. Înregistrarea va fi salvată în spațiul de stocare al aplicației.</string>
+    <string name="recording_saf_picker_unavailable">Selectorul de foldere nu este disponibil pe acest dispozitiv. Înregistrarea va fi salvată în spațiul de stocare al aplicației.</string>
+    <string name="recording_saved_app_storage">Înregistrare salvată în spațiul de stocare al aplicației. Folosește „Exportă în folder” în Înregistrări pentru a o copia în spațiul partajat.</string>
 </resources>

@@ -622,4 +622,12 @@
     <string name="eq_preset_night">ည</string>
     <string name="eq_preset_voice">အသံ</string>
     <string name="eq_presets_label">ကြိုတင်သတ်မှတ်ချက်များ</string>
+    <string name="action_export_to_folder">ဖိုင်တွဲသို့ တင်ပို့ရန်</string>
+    <string name="recording_export_cancelled">တင်ပို့မှုကို ပယ်ဖျက်လိုက်သည်</string>
+    <string name="recording_export_failed">အသံသွင်းမှုကို ထုတ်ယူ၍ မရပါ</string>
+    <string name="recording_export_picker_unavailable">ဤစက်ပစ္စည်းတွင် ဖိုင်တွဲရွေးချယ်စရာ မရရှိနိုင်ပါ</string>
+    <string name="recording_exported_to_folder">အသံသွင်းမှုကို ဖိုင်တွဲသို့ တင်ပို့ပြီးပါပြီ</string>
+    <string name="recording_saf_cancelled_fallback">ဖိုင်တွဲ ရွေးချယ်ထားခြင်း မရှိပါ။ အသံသွင်းမှုကို အက်ပ်သိုလှောင်မှုတွင် သိမ်းဆည်းပါမည်။</string>
+    <string name="recording_saf_picker_unavailable">ဤစက်ပစ္စည်းတွင် ဖိုင်တွဲရွေးချယ်စရာ မရရှိနိုင်ပါ။ အသံသွင်းမှုကို အက်ပ်သိုလှောင်မှုတွင် သိမ်းဆည်းပါမည်။</string>
+    <string name="recording_saved_app_storage">အသံသွင်းမှုကို အက်ပ်သိုလှောင်မှုတွင် သိမ်းဆည်းထားသည်။ မျှဝေထားသော သိုလှောင်မှုသို့ ကူးယူရန် အသံသွင်းမှုများရှိ "ဖိုင်တွဲသို့ တင်ပို့ရန်" ကို အသုံးပြုပါ။</string>
 </resources>

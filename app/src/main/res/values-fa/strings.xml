@@ -622,4 +622,12 @@
     <string name="eq_preset_night">شب</string>
     <string name="eq_preset_voice">صدا</string>
     <string name="eq_presets_label">پیش‌تنظیم‌ها</string>
+    <string name="action_export_to_folder">خروجی به پوشه</string>
+    <string name="recording_export_cancelled">خروجی لغو شد</string>
+    <string name="recording_export_failed">خروجی گرفتن از ضبط ناموفق بود</string>
+    <string name="recording_export_picker_unavailable">انتخابگر پوشه در این دستگاه در دسترس نیست</string>
+    <string name="recording_exported_to_folder">ضبط به پوشه صادر شد</string>
+    <string name="recording_saf_cancelled_fallback">پوشه‌ای انتخاب نشد. ضبط در حافظه برنامه ذخیره خواهد شد.</string>
+    <string name="recording_saf_picker_unavailable">انتخابگر پوشه در این دستگاه در دسترس نیست. ضبط در حافظه برنامه ذخیره خواهد شد.</string>
+    <string name="recording_saved_app_storage">ضبط در حافظه برنامه ذخیره شد. برای کپی در حافظه مشترک، در بخش ضبط‌ها از «خروجی به پوشه» استفاده کنید.</string>
 </resources>

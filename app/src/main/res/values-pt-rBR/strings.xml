@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Noite</string>
     <string name="eq_preset_voice">Voz</string>
     <string name="eq_presets_label">Predefinições</string>
+    <string name="action_export_to_folder">Exportar para pasta</string>
+    <string name="recording_export_cancelled">Exportação cancelada</string>
+    <string name="recording_export_failed">Falha ao exportar a gravação</string>
+    <string name="recording_export_picker_unavailable">O seletor de pastas não está disponível neste dispositivo</string>
+    <string name="recording_exported_to_folder">Gravação exportada para a pasta</string>
+    <string name="recording_saf_cancelled_fallback">Nenhuma pasta selecionada. A gravação será salva no armazenamento do app.</string>
+    <string name="recording_saf_picker_unavailable">O seletor de pastas não está disponível neste dispositivo. A gravação será salva no armazenamento do app.</string>
+    <string name="recording_saved_app_storage">Gravação salva no armazenamento do app. Use "Exportar para pasta" em Gravações para copiá-la para o armazenamento compartilhado.</string>
 </resources>

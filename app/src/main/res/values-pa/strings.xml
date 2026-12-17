@@ -624,4 +624,12 @@
     <string name="eq_preset_night">ਰਾਤ</string>
     <string name="eq_preset_voice">ਆਵਾਜ਼</string>
     <string name="eq_presets_label">ਪ੍ਰੀਸੈਟਸ</string>
+    <string name="action_export_to_folder">ਫੋਲਡਰ ਵਿੱਚ ਨਿਰਯਾਤ ਕਰੋ</string>
+    <string name="recording_export_cancelled">ਨਿਰਯਾਤ ਰੱਦ ਕੀਤਾ ਗਿਆ</string>
+    <string name="recording_export_failed">ਰਿਕਾਰਡਿੰਗ ਨਿਰਯਾਤ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</string>
+    <string name="recording_export_picker_unavailable">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਫੋਲਡਰ ਚੋਣਕਾਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ</string>
+    <string name="recording_exported_to_folder">ਰਿਕਾਰਡਿੰਗ ਫੋਲਡਰ ਵਿੱਚ ਨਿਰਯਾਤ ਕੀਤੀ ਗਈ</string>
+    <string name="recording_saf_cancelled_fallback">ਕੋਈ ਫੋਲਡਰ ਨਹੀਂ ਚੁਣਿਆ ਗਿਆ। ਰਿਕਾਰਡਿੰਗ ਐਪ ਸਟੋਰੇਜ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਜਾਵੇਗੀ।</string>
+    <string name="recording_saf_picker_unavailable">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਫੋਲਡਰ ਚੋਣਕਾਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਰਿਕਾਰਡਿੰਗ ਐਪ ਸਟੋਰੇਜ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਜਾਵੇਗੀ।</string>
+    <string name="recording_saved_app_storage">ਰਿਕਾਰਡਿੰਗ ਐਪ ਸਟੋਰੇਜ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ ਹੈ। ਸਾਂਝੀ ਸਟੋਰੇਜ ਵਿੱਚ ਕਾਪੀ ਕਰਨ ਲਈ ਰਿਕਾਰਡਿੰਗਜ਼ ਵਿੱਚ "ਫੋਲਡਰ ਵਿੱਚ ਨਿਰਯਾਤ ਕਰੋ" ਵਰਤੋ।</string>
 </resources>

@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Notte</string>
     <string name="eq_preset_voice">Voce</string>
     <string name="eq_presets_label">Preimpostazioni</string>
+    <string name="action_export_to_folder">Esporta nella cartella</string>
+    <string name="recording_export_cancelled">Esportazione annullata</string>
+    <string name="recording_export_failed">Impossibile esportare la registrazione</string>
+    <string name="recording_export_picker_unavailable">Il selettore cartelle non è disponibile su questo dispositivo</string>
+    <string name="recording_exported_to_folder">Registrazione esportata nella cartella</string>
+    <string name="recording_saf_cancelled_fallback">Nessuna cartella selezionata. La registrazione verrà salvata nella memoria dell\'app.</string>
+    <string name="recording_saf_picker_unavailable">Il selettore cartelle non è disponibile su questo dispositivo. La registrazione verrà salvata nella memoria dell\'app.</string>
+    <string name="recording_saved_app_storage">Registrazione salvata nella memoria dell\'app. Usa "Esporta nella cartella" in Registrazioni per copiarla nella memoria condivisa.</string>
 </resources>

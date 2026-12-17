@@ -622,4 +622,12 @@
     <string name="eq_preset_night">രാത്രി</string>
     <string name="eq_preset_voice">ശബ്ദം</string>
     <string name="eq_presets_label">പ്രീസെറ്റുകൾ</string>
+    <string name="action_export_to_folder">ഫോൾഡറിലേക്ക് കയറ്റുമതി ചെയ്യുക</string>
+    <string name="recording_export_cancelled">കയറ്റുമതി റദ്ദാക്കി</string>
+    <string name="recording_export_failed">റെക്കോർഡിംഗ് കയറ്റുമതി ചെയ്യാനായില്ല</string>
+    <string name="recording_export_picker_unavailable">ഈ ഉപകരണത്തിൽ ഫോൾഡർ പിക്കർ ലഭ്യമല്ല</string>
+    <string name="recording_exported_to_folder">റെക്കോർഡിംഗ് ഫോൾഡറിലേക്ക് കയറ്റുമതി ചെയ്തു</string>
+    <string name="recording_saf_cancelled_fallback">ഫോൾഡറൊന്നും തിരഞ്ഞെടുത്തിട്ടില്ല. റെക്കോർഡിംഗ് ആപ്പ് സ്റ്റോറേജിൽ സേവ് ചെയ്യും.</string>
+    <string name="recording_saf_picker_unavailable">ഈ ഉപകരണത്തിൽ ഫോൾഡർ പിക്കർ ലഭ്യമല്ല. റെക്കോർഡിംഗ് ആപ്പ് സ്റ്റോറേജിൽ സേവ് ചെയ്യും.</string>
+    <string name="recording_saved_app_storage">റെക്കോർഡിംഗ് ആപ്പ് സ്റ്റോറേജിൽ സേവ് ചെയ്തു. പങ്കിട്ട സ്റ്റോറേജിലേക്ക് പകർത്താൻ റെക്കോർഡിംഗുകളിൽ "ഫോൾഡറിലേക്ക് കയറ്റുമതി ചെയ്യുക" ഉപയോഗിക്കുക.</string>
 </resources>

@@ -622,4 +622,12 @@
     <string name="eq_preset_night">રાત્રિ</string>
     <string name="eq_preset_voice">અવાજ</string>
     <string name="eq_presets_label">પ્રીસેટ્સ</string>
+    <string name="action_export_to_folder">ફોલ્ડરમાં નિકાસ કરો</string>
+    <string name="recording_export_cancelled">નિકાસ રદ કરી</string>
+    <string name="recording_export_failed">રેકોર્ડિંગ નિકાસ કરવામાં નિષ્ફળ</string>
+    <string name="recording_export_picker_unavailable">આ ઉપકરણ પર ફોલ્ડર પીકર ઉપલબ્ધ નથી</string>
+    <string name="recording_exported_to_folder">રેકોર્ડિંગ ફોલ્ડરમાં નિકાસ થયું</string>
+    <string name="recording_saf_cancelled_fallback">કોઈ ફોલ્ડર પસંદ કર્યું નથી. રેકોર્ડિંગ એપ સ્ટોરેજમાં સાચવવામાં આવશે.</string>
+    <string name="recording_saf_picker_unavailable">આ ઉપકરણ પર ફોલ્ડર પીકર ઉપલબ્ધ નથી. રેકોર્ડિંગ એપ સ્ટોરેજમાં સાચવવામાં આવશે.</string>
+    <string name="recording_saved_app_storage">રેકોર્ડિંગ એપ સ્ટોરેજમાં સાચવ્યું. શેર કરેલ સ્ટોરેજમાં કૉપિ કરવા માટે રેકોર્ડિંગ્સમાં "ફોલ્ડરમાં નિકાસ કરો" નો ઉપયોગ કરો.</string>
 </resources>

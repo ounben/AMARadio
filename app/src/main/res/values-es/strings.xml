@@ -621,4 +621,12 @@
     <string name="eq_preset_night">Noche</string>
     <string name="eq_preset_voice">Voz</string>
     <string name="eq_presets_label">Preajustes</string>
+    <string name="action_export_to_folder">Exportar a carpeta</string>
+    <string name="recording_export_cancelled">Exportación cancelada</string>
+    <string name="recording_export_failed">No se pudo exportar la grabación</string>
+    <string name="recording_export_picker_unavailable">El selector de carpetas no está disponible en este dispositivo</string>
+    <string name="recording_exported_to_folder">Grabación exportada a la carpeta</string>
+    <string name="recording_saf_cancelled_fallback">No se seleccionó ninguna carpeta. La grabación se guardará en el almacenamiento de la app.</string>
+    <string name="recording_saf_picker_unavailable">El selector de carpetas no está disponible en este dispositivo. La grabación se guardará en el almacenamiento de la app.</string>
+    <string name="recording_saved_app_storage">Grabación guardada en el almacenamiento de la app. Usa "Exportar a carpeta" en Grabaciones para copiarla al almacenamiento compartido.</string>
 </resources>

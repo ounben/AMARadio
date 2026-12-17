@@ -621,4 +621,12 @@
     <string name="eq_preset_night">Notg</string>
     <string name="eq_preset_voice">Vusch</string>
     <string name="eq_presets_label">Presets</string>
+    <string name="action_export_to_folder">Exportar en in ordinatur</string>
+    <string name="recording_export_cancelled">Export interrut</string>
+    <string name="recording_export_failed">Impussibel da exportar la registraziun</string>
+    <string name="recording_export_picker_unavailable">La tscherna d\'ordinaturs n\'è betg disponibla sin quest apparat</string>
+    <string name="recording_exported_to_folder">Registraziun exportada en l\'ordinatur</string>
+    <string name="recording_saf_cancelled_fallback">Nagin ordinatur tschernì. La registraziun vegn memorisada en ilAG/memorisaziun da l\'app.</string>
+    <string name="recording_saf_picker_unavailable">La tscherna d\'ordinaturs n\'è betg disponibla sin quest apparat. La registraziun vegn memorisada en ilAG/memorisaziun da l\'app.</string>
+    <string name="recording_saved_app_storage">Registraziun memorisada en la memoria da l\'app. Douvra «Exportar en in ordinatur» en Registraziuns per la copiar sin la memoria communabla.</string>
 </resources>

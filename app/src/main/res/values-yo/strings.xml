@@ -624,4 +624,12 @@
     <string name="eq_preset_night">Òru</string>
     <string name="eq_preset_voice">Ohùn</string>
     <string name="eq_presets_label">Àwọn ìtò tẹ́lẹ̀</string>
+    <string name="action_export_to_folder">Sọ si folda</string>
+    <string name="recording_export_cancelled">A ti fagilee gbigbejade</string>
+    <string name="recording_export_failed">Ko le gbe gbigbasilẹ jade</string>
+    <string name="recording_export_picker_unavailable">Oluyan folda ko si lori ẹrọ yii</string>
+    <string name="recording_exported_to_folder">A ti gbe gbigbasilẹ si folda</string>
+    <string name="recording_saf_cancelled_fallback">Ko si folda ti a yan. A o fi gbigbasilẹ pamọ sori ibi ipamọ app.</string>
+    <string name="recording_saf_picker_unavailable">Oluyan folda ko si lori ẹrọ yii. A o fi gbigbasilẹ pamọ sori ibi ipamọ app.</string>
+    <string name="recording_saved_app_storage">A ti fi gbigbasilẹ pamọ sori ibi ipamọ app. Lo "Sọ si folda" ninu Awọn gbigbasilẹ lati daakọ rẹ si ibi ipamọ pinpin.</string>
 </resources>

@@ -622,4 +622,12 @@
     <string name="eq_preset_night">රාත්‍රිය</string>
     <string name="eq_preset_voice">හඬ</string>
     <string name="eq_presets_label">පෙරසිටුවීම්</string>
+    <string name="action_export_to_folder">ෆෝල්ඩරයට අපනයනය කරන්න</string>
+    <string name="recording_export_cancelled">අපනයනය අවලංගු කරන ලදී</string>
+    <string name="recording_export_failed">පටිගත කිරීම අපනයනය කිරීමට අසමත් විය</string>
+    <string name="recording_export_picker_unavailable">මෙම උපාංගයේ ෆෝල්ඩර තේරීම ලබා ගත නොහැක</string>
+    <string name="recording_exported_to_folder">පටිගත කිරීම ෆෝල්ඩරයට අපනයනය කරන ලදී</string>
+    <string name="recording_saf_cancelled_fallback">ෆෝල්ඩරයක් තෝරා නැත. පටිගත කිරීම ඇප් ආචයනයේ සුරැකෙනු ඇත.</string>
+    <string name="recording_saf_picker_unavailable">මෙම උපාංගයේ ෆෝල්ඩර තේරීම ලබා ගත නොහැක. පටිගත කිරීම ඇප් ආචයනයේ සුරැකෙනු ඇත.</string>
+    <string name="recording_saved_app_storage">පටිගත කිරීම ඇප් ආචයනයේ සුරකින ලදී. හවුල් ආචයනයට පිටපත් කිරීමට පටිගත කිරීම් තුළ "ෆෝල්ඩරයට අපනයනය කරන්න" භාවිත කරන්න.</string>
 </resources>

@@ -624,4 +624,12 @@
     <string name="eq_preset_night">Dare</string>
     <string name="eq_preset_voice">Murya</string>
     <string name="eq_presets_label">Saitunan da aka riga aka tsara</string>
+    <string name="action_export_to_folder">Fitarwa zuwa babban fayil</string>
+    <string name="recording_export_cancelled">An soke fitarwa</string>
+    <string name="recording_export_failed">An kasa fitar da rikodin</string>
+    <string name="recording_export_picker_unavailable">Babu mai zaɓen babban fayil a wannan na\'urar</string>
+    <string name="recording_exported_to_folder">An fitar da rikodin zuwa babban fayil</string>
+    <string name="recording_saf_cancelled_fallback">Ba a zaɓi babban fayil ba. Za a adana rikodin a ma\'ajiyar manhaja.</string>
+    <string name="recording_saf_picker_unavailable">Babu mai zaɓen babban fayil a wannan na\'urar. Za a adana rikodin a ma\'ajiyar manhaja.</string>
+    <string name="recording_saved_app_storage">An adana rikodin a ma\'ajiyar manhaja. Yi amfani da "Fitarwa zuwa babban fayil" a cikin Rikodi don kwafa shi zuwa ma\'ajiyar da aka raba.</string>
 </resources>

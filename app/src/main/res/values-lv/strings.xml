@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Nakts</string>
     <string name="eq_preset_voice">Balss</string>
     <string name="eq_presets_label">Priekšiestatījumi</string>
+    <string name="action_export_to_folder">Eksportēt uz mapi</string>
+    <string name="recording_export_cancelled">Eksportēšana atcelta</string>
+    <string name="recording_export_failed">Neizdevās eksportēt ierakstu</string>
+    <string name="recording_export_picker_unavailable">Mapju atlasītājs šajā ierīcē nav pieejams</string>
+    <string name="recording_exported_to_folder">Ieraksts eksportēts uz mapi</string>
+    <string name="recording_saf_cancelled_fallback">Nav atlasīta neviena mape. Ieraksts tiks saglabāts lietotnes krātuvē.</string>
+    <string name="recording_saf_picker_unavailable">Mapju atlasītājs šajā ierīcē nav pieejams. Ieraksts tiks saglabāts lietotnes krātuvē.</string>
+    <string name="recording_saved_app_storage">Ieraksts saglabāts lietotnes krātuvē. Lai kopētu to koplietotā krātuvē, Ierakstos izmantojiet "Eksportēt uz mapi".</string>
 </resources>

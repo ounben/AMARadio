@@ -622,4 +622,12 @@
     <string name="eq_preset_night">இரவு</string>
     <string name="eq_preset_voice">குரல்</string>
     <string name="eq_presets_label">முன்னமைவுகள்</string>
+    <string name="action_export_to_folder">கோப்புறைக்கு ஏற்றுமதி செய்</string>
+    <string name="recording_export_cancelled">ஏற்றுமதி ரத்து செய்யப்பட்டது</string>
+    <string name="recording_export_failed">பதிவை ஏற்றுமதி செய்ய முடியவில்லை</string>
+    <string name="recording_export_picker_unavailable">இந்தச் சாதனத்தில் கோப்புறைத் தேர்வி இல்லை</string>
+    <string name="recording_exported_to_folder">பதிவு கோப்புறைக்கு ஏற்றுமதி செய்யப்பட்டது</string>
+    <string name="recording_saf_cancelled_fallback">கோப்புறை எதுவும் தேர்ந்தெடுக்கப்படவில்லை. பதிவு ஆப்ஸ் சேமிப்பகத்தில் சேமிக்கப்படும்.</string>
+    <string name="recording_saf_picker_unavailable">இந்தச் சாதனத்தில் கோப்புறைத் தேர்வி இல்லை. பதிவு ஆப்ஸ் சேமிப்பகத்தில் சேமிக்கப்படும்.</string>
+    <string name="recording_saved_app_storage">பதிவு ஆப்ஸ் சேமிப்பகத்தில் சேமிக்கப்பட்டது. பகிரப்பட்ட சேமிப்பகத்திற்கு நகலெடுக்க, பதிவுகளில் "கோப்புறைக்கு ஏற்றுமதி செய்" என்பதைப் பயன்படுத்தவும்.</string>
 </resources>

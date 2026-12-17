@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Ban đêm</string>
     <string name="eq_preset_voice">Giọng nói</string>
     <string name="eq_presets_label">Cài đặt sẵn</string>
+    <string name="action_export_to_folder">Xuất ra thư mục</string>
+    <string name="recording_export_cancelled">Đã hủy xuất</string>
+    <string name="recording_export_failed">Không thể xuất bản ghi</string>
+    <string name="recording_export_picker_unavailable">Trình chọn thư mục không khả dụng trên thiết bị này</string>
+    <string name="recording_exported_to_folder">Đã xuất bản ghi ra thư mục</string>
+    <string name="recording_saf_cancelled_fallback">Chưa chọn thư mục nào. Bản ghi sẽ được lưu trong bộ nhớ ứng dụng.</string>
+    <string name="recording_saf_picker_unavailable">Trình chọn thư mục không khả dụng trên thiết bị này. Bản ghi sẽ được lưu trong bộ nhớ ứng dụng.</string>
+    <string name="recording_saved_app_storage">Đã lưu bản ghi trong bộ nhớ ứng dụng. Dùng "Xuất ra thư mục" trong Bản ghi để sao chép sang bộ nhớ dùng chung.</string>
 </resources>

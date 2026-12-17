@@ -623,4 +623,12 @@
     <string name="eq_preset_night">ሌሊት</string>
     <string name="eq_preset_voice">ድምፅ</string>
     <string name="eq_presets_label">ቅድመ-ቅምጦች</string>
+    <string name="action_export_to_folder">ወደ አቃፊ ላክ</string>
+    <string name="recording_export_cancelled">መላክ ተሰርዟል</string>
+    <string name="recording_export_failed">ቀረጻን መላክ አልተሳካም</string>
+    <string name="recording_export_picker_unavailable">አቃፊ መራጭ በዚህ መሳሪያ ላይ አይገኝም</string>
+    <string name="recording_exported_to_folder">ቀረጻ ወደ አቃፊ ተልኳል</string>
+    <string name="recording_saf_cancelled_fallback">ምንም አቃፊ አልተመረጠም። ቀረጻ በመተግበሪያ ማከማቻ ውስጥ ይቀመጣል።</string>
+    <string name="recording_saf_picker_unavailable">አቃፊ መራጭ በዚህ መሳሪያ ላይ አይገኝም። ቀረጻ በመተግበሪያ ማከማቻ ውስጥ ይቀመጣል።</string>
+    <string name="recording_saved_app_storage">ቀረጻ በመተግበሪያ ማከማቻ ውስጥ ተቀምጧል። ወደ የተጋራ ማከማቻ ለመቅዳት በቀረጻዎች ውስጥ "ወደ አቃፊ ላክ" የሚለውን ይጠቀሙ።</string>
 </resources>

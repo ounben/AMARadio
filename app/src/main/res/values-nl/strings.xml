@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Nacht</string>
     <string name="eq_preset_voice">Stem</string>
     <string name="eq_presets_label">Voorinstellingen</string>
+    <string name="action_export_to_folder">Exporteren naar map</string>
+    <string name="recording_export_cancelled">Exporteren geannuleerd</string>
+    <string name="recording_export_failed">Kan opname niet exporteren</string>
+    <string name="recording_export_picker_unavailable">Mapkiezer is niet beschikbaar op dit apparaat</string>
+    <string name="recording_exported_to_folder">Opname geëxporteerd naar map</string>
+    <string name="recording_saf_cancelled_fallback">Geen map geselecteerd. De opname wordt opgeslagen in de app-opslag.</string>
+    <string name="recording_saf_picker_unavailable">Mapkiezer is niet beschikbaar op dit apparaat. De opname wordt opgeslagen in de app-opslag.</string>
+    <string name="recording_saved_app_storage">Opname opgeslagen in app-opslag. Gebruik "Exporteren naar map" in Opnamen om deze naar gedeelde opslag te kopiëren.</string>
 </resources>

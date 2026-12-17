@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Nat</string>
     <string name="eq_preset_voice">Stemme</string>
     <string name="eq_presets_label">Forudindstillinger</string>
+    <string name="action_export_to_folder">Eksporter til mappe</string>
+    <string name="recording_export_cancelled">Eksport annulleret</string>
+    <string name="recording_export_failed">Kunne ikke eksportere optagelsen</string>
+    <string name="recording_export_picker_unavailable">Mappevælger er ikke tilgængelig på denne enhed</string>
+    <string name="recording_exported_to_folder">Optagelse eksporteret til mappe</string>
+    <string name="recording_saf_cancelled_fallback">Ingen mappe valgt. Optagelsen gemmes i applageret.</string>
+    <string name="recording_saf_picker_unavailable">Mappevælger er ikke tilgængelig på denne enhed. Optagelsen gemmes i applageret.</string>
+    <string name="recording_saved_app_storage">Optagelse gemt i applageret. Brug "Eksporter til mappe" i Optagelser for at kopiere den til delt lager.</string>
 </resources>

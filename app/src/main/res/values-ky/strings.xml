@@ -624,4 +624,12 @@
     <string name="eq_preset_night">Түн</string>
     <string name="eq_preset_voice">Үн</string>
     <string name="eq_presets_label">Алдын ала орнотуулар</string>
+    <string name="action_export_to_folder">Папкага экспорттоо</string>
+    <string name="recording_export_cancelled">Экспорт жокко чыгарылды</string>
+    <string name="recording_export_failed">Жазууну экспорттоо ишке ашкан жок</string>
+    <string name="recording_export_picker_unavailable">Папка тандагыч бул түзмөктө жеткиликсиз</string>
+    <string name="recording_exported_to_folder">Жазуу папкага экспорттолду</string>
+    <string name="recording_saf_cancelled_fallback">Папка тандалган жок. Жазуу колдонмо сактагычында сакталат.</string>
+    <string name="recording_saf_picker_unavailable">Папка тандагыч бул түзмөктө жеткиликсиз. Жазуу колдонмо сактагычында сакталат.</string>
+    <string name="recording_saved_app_storage">Жазуу колдонмо сактагычында сакталды. Жалпы сактагычка көчүрүү үчүн Жазуулардан «Папкага экспорттоо» опциясын колдонуңуз.</string>
 </resources>

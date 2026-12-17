@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Noć</string>
     <string name="eq_preset_voice">Glas</string>
     <string name="eq_presets_label">Unaprijed postavljene postavke</string>
+    <string name="action_export_to_folder">Izvezi u mapu</string>
+    <string name="recording_export_cancelled">Izvoz je otkazan</string>
+    <string name="recording_export_failed">Izvoz snimke nije uspio</string>
+    <string name="recording_export_picker_unavailable">Birač mapa nije dostupan na ovom uređaju</string>
+    <string name="recording_exported_to_folder">Snimka je izvezena u mapu</string>
+    <string name="recording_saf_cancelled_fallback">Nije odabrana nijedna mapa. Snimka će biti spremljena u pohranu aplikacije.</string>
+    <string name="recording_saf_picker_unavailable">Birač mapa nije dostupan na ovom uređaju. Snimka će biti spremljena u pohranu aplikacije.</string>
+    <string name="recording_saved_app_storage">Snimka je spremljena u pohranu aplikacije. Koristite "Izvezi u mapu" u Snimkama da biste je kopirali u zajedničku pohranu.</string>
 </resources>

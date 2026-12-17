@@ -624,4 +624,12 @@
     <string name="eq_preset_night">ກາງຄືນ</string>
     <string name="eq_preset_voice">ສຽງ</string>
     <string name="eq_presets_label">ຄ່າຕັ້ງໄວ້ລ່ວງໜ້າ</string>
+    <string name="action_export_to_folder">ສົ່ງອອກໄປຍັງໂຟນເດີ</string>
+    <string name="recording_export_cancelled">ຍົກເລີກການສົ່ງອອກແລ້ວ</string>
+    <string name="recording_export_failed">ສົ່ງອອກການບັນທຶກບໍ່ສຳເລັດ</string>
+    <string name="recording_export_picker_unavailable">ຕົວເລືອກໂຟນເດີບໍ່ສາມາດໃຊ້ໄດ້ໃນອຸປະກອນນີ້</string>
+    <string name="recording_exported_to_folder">ສົ່ງອອກການບັນທຶກໄປຍັງໂຟນເດີແລ້ວ</string>
+    <string name="recording_saf_cancelled_fallback">ບໍ່ໄດ້ເລືອກໂຟນເດີ. ການບັນທຶກຈະຖືກບັນທຶກໄວ້ໃນບ່ອນເກັບຂໍ້ມູນແອັບ.</string>
+    <string name="recording_saf_picker_unavailable">ຕົວເລືອກໂຟນເດີບໍ່ສາມາດໃຊ້ໄດ້ໃນອຸປະກອນນີ້. ການບັນທຶກຈະຖືກບັນທຶກໄວ້ໃນບ່ອນເກັບຂໍ້ມູນແອັບ.</string>
+    <string name="recording_saved_app_storage">ບັນທຶກການອັດໄວ້ໃນບ່ອນເກັບຂໍ້ມູນແອັບແລ້ວ. ໃຊ້ "ສົ່ງອອກໄປຍັງໂຟນເດີ" ໃນການບັນທຶກເພື່ອສຳເນົາໄປໃສ່ບ່ອນເກັບຂໍ້ມູນທີ່ແບ່ງປັນ.</string>
 </resources>

@@ -622,4 +622,12 @@
     <string name="eq_preset_night">夜间</string>
     <string name="eq_preset_voice">人声</string>
     <string name="eq_presets_label">预设</string>
+    <string name="action_export_to_folder">导出到文件夹</string>
+    <string name="recording_export_cancelled">已取消导出</string>
+    <string name="recording_export_failed">无法导出录音</string>
+    <string name="recording_export_picker_unavailable">此设备上没有可用的文件夹选择器</string>
+    <string name="recording_exported_to_folder">已将录音导出到文件夹</string>
+    <string name="recording_saf_cancelled_fallback">未选择文件夹。录音将保存在应用存储中。</string>
+    <string name="recording_saf_picker_unavailable">此设备上没有可用的文件夹选择器。录音将保存在应用存储中。</string>
+    <string name="recording_saved_app_storage">录音已保存在应用存储中。请在“录音”中使用“导出到文件夹”将其复制到共享存储。</string>
 </resources>

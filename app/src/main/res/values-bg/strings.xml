@@ -623,4 +623,12 @@
     <string name="eq_preset_night">Нощ</string>
     <string name="eq_preset_voice">Глас</string>
     <string name="eq_presets_label">Предварителни настройки</string>
+    <string name="action_export_to_folder">Експортиране в папка</string>
+    <string name="recording_export_cancelled">Експортирането е отказано</string>
+    <string name="recording_export_failed">Неуспешно експортиране на записа</string>
+    <string name="recording_export_picker_unavailable">Инструментът за избор на папки не е наличен на това устройство</string>
+    <string name="recording_exported_to_folder">Записът е експортиран в папка</string>
+    <string name="recording_saf_cancelled_fallback">Няма избрана папка. Записът ще бъде запазен в хранилището на приложението.</string>
+    <string name="recording_saf_picker_unavailable">Инструментът за избор на папки не е наличен на това устройство. Записът ще бъде запазен в хранилището на приложението.</string>
+    <string name="recording_saved_app_storage">Записът е запазен в хранилището на приложението. Използвайте "Експортиране в папка" в Записи, за да го копирате в споделеното хранилище.</string>
 </resources>

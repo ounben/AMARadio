@@ -624,4 +624,12 @@
     <string name="eq_preset_night">Abalị</string>
     <string name="eq_preset_voice">Olu</string>
     <string name="eq_presets_label">Ntọala ndị e debere</string>
+    <string name="action_export_to_folder">Bupụ na folda</string>
+    <string name="recording_export_cancelled">Akagbuola mbupụ</string>
+    <string name="recording_export_failed">Mbupu ndekọ adaghị</string>
+    <string name="recording_export_picker_unavailable">Nhọrọ folda adịghị na ngwaọrụ a</string>
+    <string name="recording_exported_to_folder">Ebupụrụ ndekọ na folda</string>
+    <string name="recording_saf_cancelled_fallback">Ahọpụtaghị folda ọ bụla. A ga-echekwa ndekọ na nchekwa ngwa.</string>
+    <string name="recording_saf_picker_unavailable">Nhọrọ folda adịghị na ngwaọrụ a. A ga-echekwa ndekọ na nchekwa ngwa.</string>
+    <string name="recording_saved_app_storage">Echekwara ndekọ na nchekwa ngwa. Jiri "Bupụ na folda" na Ndekọ iji detuo ya na nchekwa ekekọrịtara.</string>
 </resources>

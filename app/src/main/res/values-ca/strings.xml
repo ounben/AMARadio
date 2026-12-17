@@ -624,4 +624,12 @@
     <string name="eq_preset_night">Nit</string>
     <string name="eq_preset_voice">Veu</string>
     <string name="eq_presets_label">Preajustos</string>
+    <string name="action_export_to_folder">Exporta a la carpeta</string>
+    <string name="recording_export_cancelled">Exportació cancel·lada</string>
+    <string name="recording_export_failed">No s\'ha pogut exportar la gravació</string>
+    <string name="recording_export_picker_unavailable">El selector de carpetes no està disponible en aquest dispositiu</string>
+    <string name="recording_exported_to_folder">Gravació exportada a la carpeta</string>
+    <string name="recording_saf_cancelled_fallback">No s\'ha seleccionat cap carpeta. La gravació es desarà a l\'emmagatzematge de l\'aplicació.</string>
+    <string name="recording_saf_picker_unavailable">El selector de carpetes no està disponible en aquest dispositiu. La gravació es desarà a l\'emmagatzematge de l\'aplicació.</string>
+    <string name="recording_saved_app_storage">Gravació desada a l\'emmagatzematge de l\'aplicació. Utilitza "Exporta a la carpeta" a Enregistraments per copiar-la a l\'emmagatzematge compartit.</string>
 </resources>

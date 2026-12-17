@@ -622,4 +622,12 @@
     <string name="eq_preset_night">রাত</string>
     <string name="eq_preset_voice">কণ্ঠ</string>
     <string name="eq_presets_label">প্রিসেট</string>
+    <string name="action_export_to_folder">ফোল্ডারে রপ্তানি করুন</string>
+    <string name="recording_export_cancelled">রপ্তানি বাতিল করা হয়েছে</string>
+    <string name="recording_export_failed">রেকর্ডিং রপ্তানি করা যায়নি</string>
+    <string name="recording_export_picker_unavailable">এই ডিভাইসে ফোল্ডার পিকার উপলব্ধ নয়</string>
+    <string name="recording_exported_to_folder">রেকর্ডিং ফোল্ডারে রপ্তানি করা হয়েছে</string>
+    <string name="recording_saf_cancelled_fallback">কোনো ফোল্ডার নির্বাচন করা হয়নি। রেকর্ডিং অ্যাপ স্টোরেজে সংরক্ষিত হবে।</string>
+    <string name="recording_saf_picker_unavailable">এই ডিভাইসে ফোল্ডার পিকার উপলব্ধ নয়। রেকর্ডিং অ্যাপ স্টোরেজে সংরক্ষিত হবে।</string>
+    <string name="recording_saved_app_storage">রেকর্ডিং অ্যাপ স্টোরেজে সংরক্ষিত হয়েছে। শেয়ার্ড স্টোরেজে কপি করতে রেকর্ডিংসে "ফোল্ডারে রপ্তানি করুন" ব্যবহার করুন।</string>
 </resources>

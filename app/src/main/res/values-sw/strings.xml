@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Usiku</string>
     <string name="eq_preset_voice">Sauti</string>
     <string name="eq_presets_label">Mipangilio ya awali</string>
+    <string name="action_export_to_folder">Hamisha kwenye folda</string>
+    <string name="recording_export_cancelled">Uhamishaji umeghairiwa</string>
+    <string name="recording_export_failed">Imeshindwa kuhamisha rekodi</string>
+    <string name="recording_export_picker_unavailable">Kiteua folda hakipatikani kwenye kifaa hiki</string>
+    <string name="recording_exported_to_folder">Rekodi imehamishwa kwenye folda</string>
+    <string name="recording_saf_cancelled_fallback">Hakuna folda iliyochaguliwa. Rekodi itahifadhiwa kwenye hifadhi ya programu.</string>
+    <string name="recording_saf_picker_unavailable">Kiteua folda hakipatikani kwenye kifaa hiki. Rekodi itahifadhiwa kwenye hifadhi ya programu.</string>
+    <string name="recording_saved_app_storage">Rekodi imehifadhiwa kwenye hifadhi ya programu. Tumia "Hamisha kwenye folda" katika Rekodi ili kuinakili kwenye hifadhi iliyoshirikiwa.</string>
 </resources>

@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Nótt</string>
     <string name="eq_preset_voice">Rödd</string>
     <string name="eq_presets_label">Forstillingar</string>
+    <string name="action_export_to_folder">Flytja út í möppu</string>
+    <string name="recording_export_cancelled">Útflutningi hætt</string>
+    <string name="recording_export_failed">Mistókst að flytja út upptöku</string>
+    <string name="recording_export_picker_unavailable">Möppuval er ekki tiltækt á þessu tæki</string>
+    <string name="recording_exported_to_folder">Upptaka flutt út í möppu</string>
+    <string name="recording_saf_cancelled_fallback">Engin mappa valin. Upptaka verður vistuð í appgeymslu.</string>
+    <string name="recording_saf_picker_unavailable">Möppuval er ekki tiltækt á þessu tæki. Upptaka verður vistuð í appgeymslu.</string>
+    <string name="recording_saved_app_storage">Upptaka vistuð í appgeymslu. Notaðu "Flytja út í möppu" í Upptökum til að afrita hana á sameiginlega geymslu.</string>
 </resources>

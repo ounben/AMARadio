@@ -624,4 +624,12 @@
     <string name="eq_preset_night">নিশা</string>
     <string name="eq_preset_voice">কণ্ঠ</string>
     <string name="eq_presets_label">প্ৰিছেটসমূহ</string>
+    <string name="action_export_to_folder">ফোল্ডাৰলৈ ৰপ্তানি কৰক</string>
+    <string name="recording_export_cancelled">ৰপ্তানি বাতিল কৰা হ\'ল</string>
+    <string name="recording_export_failed">ৰেকৰ্ডিং ৰপ্তানি কৰাত বিফল</string>
+    <string name="recording_export_picker_unavailable">এই ডিভাইচত ফোল্ডাৰ পিকাৰ উপলব্ধ নহয়</string>
+    <string name="recording_exported_to_folder">ৰেকৰ্ডিং ফোল্ডাৰলৈ ৰপ্তানি কৰা হ\'ল</string>
+    <string name="recording_saf_cancelled_fallback">কোনো ফোল্ডাৰ নিৰ্বাচিত কৰা হোৱা নাই। ৰেকৰ্ডিং এপ ষ্ট\'ৰেজত সংৰক্ষণ কৰা হ\'ব।</string>
+    <string name="recording_saf_picker_unavailable">এই ডিভাইচত ফোল্ডাৰ পিকাৰ উপলব্ধ নহয়। ৰেকৰ্ডিং এপ ষ্ট\'ৰেজত সংৰক্ষণ কৰা হ\'ব।</string>
+    <string name="recording_saved_app_storage">ৰেকৰ্ডিং এপ ষ্ট\'ৰেজত সংৰক্ষণ কৰা হ\'ল। ইয়াক শ্বেয়াৰ্ড ষ্ট\'ৰেজলৈ কপি কৰিবলৈ ৰেকৰ্ডিংসমূহত "ফোল্ডাৰলৈ ৰপ্তানি কৰক" ব্যৱহাৰ কৰক।</string>
 </resources>

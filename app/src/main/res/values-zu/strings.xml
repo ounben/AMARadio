@@ -623,4 +623,12 @@
     <string name="eq_preset_night">Ubusuku</string>
     <string name="eq_preset_voice">Izwi</string>
     <string name="eq_presets_label">Ukusetha okusengaphambili</string>
+    <string name="action_export_to_folder">Thumela kufolda</string>
+    <string name="recording_export_cancelled">Ukuthumela kukhanseliwe</string>
+    <string name="recording_export_failed">Yehlulekile ukuthumela okurekhodiwe</string>
+    <string name="recording_export_picker_unavailable">Isikhethi sefolda asitholakali kule divayisi</string>
+    <string name="recording_exported_to_folder">Okurekhodiwe kuthunyelwe kufolda</string>
+    <string name="recording_saf_cancelled_fallback">Ayikho ifolda ekhethiwe. Okurekhodiwe kuzolondolozwa kusitoreji sohlelo lokusebenza.</string>
+    <string name="recording_saf_picker_unavailable">Isikhethi sefolda asitholakali kule divayisi. Okurekhodiwe kuzolondolozwa kusitoreji sohlelo lokusebenza.</string>
+    <string name="recording_saved_app_storage">Okurekhodiwe kulondolozwe kusitoreji sohlelo lokusebenza. Sebenzisa okuthi "Thumela kufolda" kokuthi Okurekhodiwe ukuze ukukopishele kusitoreji okwabelwanayo.</string>
 </resources>

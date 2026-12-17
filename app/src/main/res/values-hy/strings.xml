@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Գիշեր</string>
     <string name="eq_preset_voice">Ձայն</string>
     <string name="eq_presets_label">Նախադրված կարգավորումներ</string>
+    <string name="action_export_to_folder">Արտահանել թղթապանակ</string>
+    <string name="recording_export_cancelled">Արտահանումը չեղարկվեց</string>
+    <string name="recording_export_failed">Չհաջողվեց արտահանել ձայնագրությունը</string>
+    <string name="recording_export_picker_unavailable">Թղթապանակի ընտրիչը հասանելի չէ այս սարքում</string>
+    <string name="recording_exported_to_folder">Ձայնագրությունն արտահանվեց թղթապանակ</string>
+    <string name="recording_saf_cancelled_fallback">Թղթապանակ ընտրված չէ։ Ձայնագրությունը կպահվի հավելվածի պահեստում։</string>
+    <string name="recording_saf_picker_unavailable">Թղթապանակի ընտրիչը հասանելի չէ այս սարքում։ Ձայնագրությունը կպահվի հավելվածի պահեստում։</string>
+    <string name="recording_saved_app_storage">Ձայնագրությունը պահված է հավելվածի պահեստում։ Ընդհանուր պահեստ պատճենելու համար Ձայնագրություններում օգտագործեք «Արտահանել թղթապանակ»։</string>
 </resources>

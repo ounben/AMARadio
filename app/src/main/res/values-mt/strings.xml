@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Lejl</string>
     <string name="eq_preset_voice">Leħen</string>
     <string name="eq_presets_label">Presets</string>
+    <string name="action_export_to_folder">Esporta lejn folder</string>
+    <string name="recording_export_cancelled">Esportazzjoni kkanċellata</string>
+    <string name="recording_export_failed">Ma rnexxiex jesporta r-reġistrazzjoni</string>
+    <string name="recording_export_picker_unavailable">Folder picker mhux disponibbli fuq dan l-apparat</string>
+    <string name="recording_exported_to_folder">Reġistrazzjoni esportata lejn folder</string>
+    <string name="recording_saf_cancelled_fallback">L-ebda folder magħżul. Ir-reġistrazzjoni se tiġi salvata fil-ħażna tal-app.</string>
+    <string name="recording_saf_picker_unavailable">Folder picker mhux disponibbli fuq dan l-apparat. Ir-reġistrazzjoni se tiġi salvata fil-ħażna tal-app.</string>
+    <string name="recording_saved_app_storage">Reġistrazzjoni salvata fil-ħażna tal-app. Uża "Esporta lejn folder" fir-Reġistrazzjonijiet biex tikkopjaha fil-ħażna kondiviża.</string>
 </resources>

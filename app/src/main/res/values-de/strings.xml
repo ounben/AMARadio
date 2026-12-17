@@ -624,4 +624,12 @@
     <string name="eq_preset_night">Nacht</string>
     <string name="eq_preset_voice">Stimme</string>
     <string name="eq_presets_label">Voreinstellungen</string>
+    <string name="action_export_to_folder">In Ordner exportieren</string>
+    <string name="recording_export_cancelled">Export abgebrochen</string>
+    <string name="recording_export_failed">Aufnahme konnte nicht exportiert werden</string>
+    <string name="recording_export_picker_unavailable">Die Ordnerauswahl ist auf diesem Gerät nicht verfügbar</string>
+    <string name="recording_exported_to_folder">Aufnahme in Ordner exportiert</string>
+    <string name="recording_saf_cancelled_fallback">Kein Ordner ausgewählt. Die Aufnahme wird im App-Speicher gespeichert.</string>
+    <string name="recording_saf_picker_unavailable">Die Ordnerauswahl ist auf diesem Gerät nicht verfügbar. Die Aufnahme wird im App-Speicher gespeichert.</string>
+    <string name="recording_saved_app_storage">Aufnahme im App-Speicher gespeichert. Nutze „In Ordner exportieren“ unter „Aufnahmen“, um sie in den geteilten Speicher zu kopieren.</string>
 </resources>

@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Noc</string>
     <string name="eq_preset_voice">Hlas</string>
     <string name="eq_presets_label">Předvolby</string>
+    <string name="action_export_to_folder">Exportovat do složky</string>
+    <string name="recording_export_cancelled">Export zrušen</string>
+    <string name="recording_export_failed">Export záznamu se nezdařil</string>
+    <string name="recording_export_picker_unavailable">Výběr složky není na tomto zařízení k dispozici</string>
+    <string name="recording_exported_to_folder">Záznam exportován do složky</string>
+    <string name="recording_saf_cancelled_fallback">Není vybrána žádná složka. Záznam se uloží do úložiště aplikace.</string>
+    <string name="recording_saf_picker_unavailable">Výběr složky není na tomto zařízení k dispozici. Záznam se uloží do úložiště aplikace.</string>
+    <string name="recording_saved_app_storage">Záznam uložen v úložišti aplikace. Ke zkopírování do sdíleného úložiště použijte v Nahrávkách volbu "Exportovat do složky".</string>
 </resources>

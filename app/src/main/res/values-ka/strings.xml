@@ -622,4 +622,12 @@
     <string name="eq_preset_night">ღამე</string>
     <string name="eq_preset_voice">ხმა</string>
     <string name="eq_presets_label">წინასწარ პარამეტრები</string>
+    <string name="action_export_to_folder">საქაღალდეში ექსპორტი</string>
+    <string name="recording_export_cancelled">ექსპორტი გაუქმდა</string>
+    <string name="recording_export_failed">ჩანაწერის ექსპორტი ვერ მოხერხდა</string>
+    <string name="recording_export_picker_unavailable">საქაღალდის ამომრჩევი მიუწვდომელია ამ მოწყობილობაზე</string>
+    <string name="recording_exported_to_folder">ჩანაწერი ექსპორტირდა საქაღალდეში</string>
+    <string name="recording_saf_cancelled_fallback">საქაღალდე არჩეული არ არის. ჩანაწერი შეინახება აპის მეხსიერებაში.</string>
+    <string name="recording_saf_picker_unavailable">საქაღალდის ამომრჩევი მიუწვდომელია ამ მოწყობილობაზე. ჩანაწერი შეინახება აპის მეხსიერებაში.</string>
+    <string name="recording_saved_app_storage">ჩანაწერი შენახულია აპის მეხსიერებაში. საზიარო მეხსიერებაში დასაკოპირებლად ჩანაწერებში გამოიყენეთ „საქაღალდეში ექსპორტი“.</string>
 </resources>

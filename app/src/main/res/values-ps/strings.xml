@@ -624,4 +624,12 @@
     <string name="eq_preset_night">شپه</string>
     <string name="eq_preset_voice">غږ</string>
     <string name="eq_presets_label">مخکینۍ تنظیمات</string>
+    <string name="action_export_to_folder">فولډر ته صادر کړئ</string>
+    <string name="recording_export_cancelled">صادرات لغوه شول</string>
+    <string name="recording_export_failed">د ثبتولو صادرول ناکام شول</string>
+    <string name="recording_export_picker_unavailable">د فولډر غوره کوونکی په دې وسیله کې شتون نلري</string>
+    <string name="recording_exported_to_folder">ثبتول فولډر ته صادر شول</string>
+    <string name="recording_saf_cancelled_fallback">هیڅ فولډر ونه ټاکل شو. ثبتول به د اپلیکیشن په زېرمه کې خوندي شي.</string>
+    <string name="recording_saf_picker_unavailable">د فولډر غوره کوونکی په دې وسیله کې شتون نلري. ثبتول به د اپلیکیشن په زېرمه کې خوندي شي.</string>
+    <string name="recording_saved_app_storage">ثبتول د اپلیکیشن په زېرمه کې خوندي شول. شریکې زېرمې ته د کاپي کولو لپاره په ریکارډونو کې له «فولډر ته صادر کړئ» څخه کار واخلئ.</string>
 </resources>

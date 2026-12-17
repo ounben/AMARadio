@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Malam</string>
     <string name="eq_preset_voice">Suara</string>
     <string name="eq_presets_label">Prasetel</string>
+    <string name="action_export_to_folder">Ekspor ke folder</string>
+    <string name="recording_export_cancelled">Ekspor dibatalkan</string>
+    <string name="recording_export_failed">Gagal mengekspor rekaman</string>
+    <string name="recording_export_picker_unavailable">Pemilih folder tidak tersedia di perangkat ini</string>
+    <string name="recording_exported_to_folder">Rekaman diekspor ke folder</string>
+    <string name="recording_saf_cancelled_fallback">Tidak ada folder yang dipilih. Rekaman akan disimpan di penyimpanan aplikasi.</string>
+    <string name="recording_saf_picker_unavailable">Pemilih folder tidak tersedia di perangkat ini. Rekaman akan disimpan di penyimpanan aplikasi.</string>
+    <string name="recording_saved_app_storage">Rekaman disimpan di penyimpanan aplikasi. Gunakan "Ekspor ke folder" di Rekaman untuk menyalinnya ke penyimpanan bersama.</string>
 </resources>

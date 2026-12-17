@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Gaua</string>
     <string name="eq_preset_voice">Ahotsa</string>
     <string name="eq_presets_label">Aurrezarpenak</string>
+    <string name="action_export_to_folder">Esportatu karpetara</string>
+    <string name="recording_export_cancelled">Esportazioa bertan behera utzi da</string>
+    <string name="recording_export_failed">Ezin izan da esportatu grabazioa</string>
+    <string name="recording_export_picker_unavailable">Karpeta-hautatzailea ez dago erabilgarri gailu honetan</string>
+    <string name="recording_exported_to_folder">Grabazioa karpetara esportatu da</string>
+    <string name="recording_saf_cancelled_fallback">Ez da karpetarik hautatu. Grabazioa aplikazioaren biltegian gordeko da.</string>
+    <string name="recording_saf_picker_unavailable">Karpeta-hautatzailea ez dago erabilgarri gailu honetan. Grabazioa aplikazioaren biltegian gordeko da.</string>
+    <string name="recording_saved_app_storage">Grabazioa aplikazioaren biltegian gorde da. Erabili "Esportatu karpetara" Grabazioak atalean biltegiratze partekatuan kopiatzeko.</string>
 </resources>

@@ -624,4 +624,12 @@
     <string name="eq_preset_night">נאַכט</string>
     <string name="eq_preset_voice">קול</string>
     <string name="eq_presets_label">פּריסעטס</string>
+    <string name="action_export_to_folder">אַרויספֿירן אין אַ טעקע</string>
+    <string name="recording_export_cancelled">עקספּאָרט אָפּגערופֿן</string>
+    <string name="recording_export_failed">נישט געקענט אַרויספֿירן רעקאָרדינג</string>
+    <string name="recording_export_picker_unavailable">טעקע-אויסוואַל איז נישט פֿאַראַן אויף דעם מכשיר</string>
+    <string name="recording_exported_to_folder">רעקאָרדינג אַרויסגעפֿירט אין טעקע</string>
+    <string name="recording_saf_cancelled_fallback">קיין טעקע נישט אויסגעקליבן. רעקאָרדינג וועט געהיט ווערן אין אַפּ-סטאָרידזש.</string>
+    <string name="recording_saf_picker_unavailable">טעקע-אויסוואַל איז נישט פֿאַראַן אויף דעם מכשיר. רעקאָרדינג וועט געהיט ווערן אין אַפּ-סטאָרידזש.</string>
+    <string name="recording_saved_app_storage">רעקאָרדינג געהיט אין אַפּ-סטאָרידזש. ניצט „אַרויספֿירן אין אַ טעקע“ אין רעקאָרדינגס כּדי עס צו קאָפּירן אין געטיילטן סטאָרידזש.</string>
 </resources>

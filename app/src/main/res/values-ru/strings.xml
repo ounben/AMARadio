@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Ночь</string>
     <string name="eq_preset_voice">Голос</string>
     <string name="eq_presets_label">Пресеты</string>
+    <string name="action_export_to_folder">Экспортировать в папку</string>
+    <string name="recording_export_cancelled">Экспорт отменён</string>
+    <string name="recording_export_failed">Не удалось экспортировать запись</string>
+    <string name="recording_export_picker_unavailable">Выбор папки недоступен на этом устройстве</string>
+    <string name="recording_exported_to_folder">Запись экспортирована в папку</string>
+    <string name="recording_saf_cancelled_fallback">Папка не выбрана. Запись будет сохранена в хранилище приложения.</string>
+    <string name="recording_saf_picker_unavailable">Выбор папки недоступен на этом устройстве. Запись будет сохранена в хранилище приложения.</string>
+    <string name="recording_saved_app_storage">Запись сохранена в хранилище приложения. Чтобы скопировать её в общее хранилище, используйте «Экспортировать в папку» в разделе «Записи».</string>
 </resources>

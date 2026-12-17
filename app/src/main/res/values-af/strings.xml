@@ -626,4 +626,12 @@
     <string name="eq_preset_night">Nag</string>
     <string name="eq_preset_voice">Stem</string>
     <string name="eq_presets_label">Voorinstellings</string>
+    <string name="action_export_to_folder">Voer uit na vouer</string>
+    <string name="recording_export_cancelled">Uitvoer gekanselleer</string>
+    <string name="recording_export_failed">Kon nie opname uitvoer nie</string>
+    <string name="recording_export_picker_unavailable">Vouerkieser is nie op hierdie toestel beskikbaar nie</string>
+    <string name="recording_exported_to_folder">Opname na vouer uitgevoer</string>
+    <string name="recording_saf_cancelled_fallback">Geen vouer gekies nie. Opname sal in appberging gestoor word.</string>
+    <string name="recording_saf_picker_unavailable">Vouerkieser is nie op hierdie toestel beskikbaar nie. Opname sal in appberging gestoor word.</string>
+    <string name="recording_saved_app_storage">Opname gestoor in appberging. Gebruik "Voer uit na vouer" in Opnames om dit na gedeelde berging te kopieer.</string>
 </resources>

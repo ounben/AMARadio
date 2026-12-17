@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Noc</string>
     <string name="eq_preset_voice">Hlas</string>
     <string name="eq_presets_label">Predvoľby</string>
+    <string name="action_export_to_folder">Exportovať do priečinka</string>
+    <string name="recording_export_cancelled">Export zrušený</string>
+    <string name="recording_export_failed">Export záznamu zlyhal</string>
+    <string name="recording_export_picker_unavailable">Výber priečinka nie je na tomto zariadení k dispozícii</string>
+    <string name="recording_exported_to_folder">Záznam exportovaný do priečinka</string>
+    <string name="recording_saf_cancelled_fallback">Nie je vybratý žiadny priečinok. Záznam sa uloží do úložiska aplikácie.</string>
+    <string name="recording_saf_picker_unavailable">Výber priečinka nie je na tomto zariadení k dispozícii. Záznam sa uloží do úložiska aplikácie.</string>
+    <string name="recording_saved_app_storage">Záznam uložený v úložisku aplikácie. Ak ho chcete skopírovať do zdieľaného úložiska, použite v Nahrávkach možnosť "Exportovať do priečinka".</string>
 </resources>

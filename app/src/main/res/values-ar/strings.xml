@@ -624,4 +624,12 @@
     <string name="eq_preset_night">ليل</string>
     <string name="eq_preset_voice">صوت</string>
     <string name="eq_presets_label">الإعدادات المسبقة</string>
+    <string name="action_export_to_folder">تصدير إلى مجلد</string>
+    <string name="recording_export_cancelled">تم إلغاء التصدير</string>
+    <string name="recording_export_failed">تعذر تصدير التسجيل</string>
+    <string name="recording_export_picker_unavailable">منتقي المجلدات غير متوفر على هذا الجهاز</string>
+    <string name="recording_exported_to_folder">تم تصدير التسجيل إلى المجلد</string>
+    <string name="recording_saf_cancelled_fallback">لم يتم اختيار أي مجلد. سيتم حفظ التسجيل في مساحة تخزين التطبيق.</string>
+    <string name="recording_saf_picker_unavailable">منتقي المجلدات غير متوفر على هذا الجهاز. سيتم حفظ التسجيل في مساحة تخزين التطبيق.</string>
+    <string name="recording_saved_app_storage">تم حفظ التسجيل في مساحة تخزين التطبيق. استخدم "تصدير إلى مجلد" في التسجيلات لنسخه إلى مساحة التخزين المشتركة.</string>
 </resources>

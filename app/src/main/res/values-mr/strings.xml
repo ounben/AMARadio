@@ -622,4 +622,12 @@
     <string name="eq_preset_night">रात्र</string>
     <string name="eq_preset_voice">आवाज</string>
     <string name="eq_presets_label">प्रीसेट्स</string>
+    <string name="action_export_to_folder">फोल्डरमध्ये निर्यात करा</string>
+    <string name="recording_export_cancelled">निर्यात रद्द केले</string>
+    <string name="recording_export_failed">रेकॉर्डिंग निर्यात करण्यात अयशस्वी</string>
+    <string name="recording_export_picker_unavailable">या डिव्हाइसवर फोल्डर पिकर उपलब्ध नाही</string>
+    <string name="recording_exported_to_folder">रेकॉर्डिंग फोल्डरमध्ये निर्यात केले</string>
+    <string name="recording_saf_cancelled_fallback">कोणतेही फोल्डर निवडलेले नाही. रेकॉर्डिंग ॲप स्टोरेजमध्ये सेव्ह केले जाईल.</string>
+    <string name="recording_saf_picker_unavailable">या डिव्हाइसवर फोल्डर पिकर उपलब्ध नाही. रेकॉर्डिंग ॲप स्टोरेजमध्ये सेव्ह केले जाईल.</string>
+    <string name="recording_saved_app_storage">रेकॉर्डिंग ॲप स्टोरेजमध्ये सेव्ह केले आहे. शेअर केलेल्या स्टोरेजमध्ये कॉपी करण्यासाठी रेकॉर्डिंग्जमध्ये "फोल्डरमध्ये निर्यात करा" वापरा.</string>
 </resources>

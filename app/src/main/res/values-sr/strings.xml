@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Ноћ</string>
     <string name="eq_preset_voice">Глас</string>
     <string name="eq_presets_label">Унапред подешена подешавања</string>
+    <string name="action_export_to_folder">Извези у фасциклу</string>
+    <string name="recording_export_cancelled">Извоз је отказан</string>
+    <string name="recording_export_failed">Извоз снимка није успео</string>
+    <string name="recording_export_picker_unavailable">Бирач фасцикли није доступан на овом уређају</string>
+    <string name="recording_exported_to_folder">Снимак је извезен у фасциклу</string>
+    <string name="recording_saf_cancelled_fallback">Није изабрана ниједна фасцикла. Снимак ће бити сачуван у складишту апликације.</string>
+    <string name="recording_saf_picker_unavailable">Бирач фасцикли није доступан на овом уређају. Снимак ће бити сачуван у складишту апликације.</string>
+    <string name="recording_saved_app_storage">Снимак је сачуван у складишту апликације. Користите „Извези у фасциклу“ у Снимцима да бисте га копирали у дељено складиште.</string>
 </resources>

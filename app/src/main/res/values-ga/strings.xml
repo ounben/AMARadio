@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Oíche</string>
     <string name="eq_preset_voice">Guth</string>
     <string name="eq_presets_label">Réamhshocruithe</string>
+    <string name="action_export_to_folder">Easpórtáil chuig fillteán</string>
+    <string name="recording_export_cancelled">Cealaíodh an t-easpórtáil</string>
+    <string name="recording_export_failed">Theip ar easpórtáil an taifeadta</string>
+    <string name="recording_export_picker_unavailable">Níl roghnóir fillteán ar fáil ar an ngléas seo</string>
+    <string name="recording_exported_to_folder">Taifeadadh easpórtáilte chuig an bhfillteán</string>
+    <string name="recording_saf_cancelled_fallback">Níor roghnaíodh aon fhillteán. Sábhálfar an taifeadadh i stóras na haipe.</string>
+    <string name="recording_saf_picker_unavailable">Níl roghnóir fillteán ar fáil ar an ngléas seo. Sábhálfar an taifeadadh i stóras na haipe.</string>
+    <string name="recording_saved_app_storage">Taifeadadh sábháilte i stóras na haipe. Bain úsáid as "Easpórtáil chuig fillteán" i dTaifeadtaí chun é a chóipeáil chuig stóras comhroinnte.</string>
 </resources>

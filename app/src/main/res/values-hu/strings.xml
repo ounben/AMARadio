@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Éjszaka</string>
     <string name="eq_preset_voice">Hang</string>
     <string name="eq_presets_label">Előbeállítások</string>
+    <string name="action_export_to_folder">Exportálás mappába</string>
+    <string name="recording_export_cancelled">Exportálás megszakítva</string>
+    <string name="recording_export_failed">A felvétel exportálása sikertelen</string>
+    <string name="recording_export_picker_unavailable">A mappaválasztó nem érhető el ezen az eszközön</string>
+    <string name="recording_exported_to_folder">Felvétel exportálva a mappába</string>
+    <string name="recording_saf_cancelled_fallback">Nincs kiválasztva mappa. A felvétel az alkalmazás tárhelyére lesz mentve.</string>
+    <string name="recording_saf_picker_unavailable">A mappaválasztó nem érhető el ezen az eszközön. A felvétel az alkalmazás tárhelyére lesz mentve.</string>
+    <string name="recording_saved_app_storage">A felvétel az alkalmazás tárhelyére lett mentve. Használja a Felvételek között az "Exportálás mappába" lehetőséget a megosztott tárhelyre másolásához.</string>
 </resources>

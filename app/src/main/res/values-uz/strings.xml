@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Kecha</string>
     <string name="eq_preset_voice">Ovoz</string>
     <string name="eq_presets_label">Oldindan o\'rnatmalar</string>
+    <string name="action_export_to_folder">Jildga eksport qilish</string>
+    <string name="recording_export_cancelled">Eksport bekor qilindi</string>
+    <string name="recording_export_failed">Yozuvni eksport qilib bo‘lmadi</string>
+    <string name="recording_export_picker_unavailable">Bu qurilmada jild tanlagich mavjud emas</string>
+    <string name="recording_exported_to_folder">Yozuv jildga eksport qilindi</string>
+    <string name="recording_saf_cancelled_fallback">Hech qanday jild tanlanmadi. Yozuv ilova xotirasiga saqlanadi.</string>
+    <string name="recording_saf_picker_unavailable">Bu qurilmada jild tanlagich mavjud emas. Yozuv ilova xotirasiga saqlanadi.</string>
+    <string name="recording_saved_app_storage">Yozuv ilova xotirasiga saqlandi. Umumiy xotiraga nusxalash uchun Yozuvlar bo‘limida «Jildga eksport qilish» bandidan foydalaning.</string>
 </resources>

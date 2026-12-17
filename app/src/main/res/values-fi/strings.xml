@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Yö</string>
     <string name="eq_preset_voice">Ääni</string>
     <string name="eq_presets_label">Esiasetukset</string>
+    <string name="action_export_to_folder">Vie kansioon</string>
+    <string name="recording_export_cancelled">Vienti peruutettu</string>
+    <string name="recording_export_failed">Tallenteen vienti epäonnistui</string>
+    <string name="recording_export_picker_unavailable">Kansionvalitsin ei ole käytettävissä tällä laitteella</string>
+    <string name="recording_exported_to_folder">Tallenne vietiin kansioon</string>
+    <string name="recording_saf_cancelled_fallback">Kansiota ei valittu. Tallenne tallennetaan sovelluksen tallennustilaan.</string>
+    <string name="recording_saf_picker_unavailable">Kansionvalitsin ei ole käytettävissä tällä laitteella. Tallenne tallennetaan sovelluksen tallennustilaan.</string>
+    <string name="recording_saved_app_storage">Tallenne on tallennettu sovelluksen tallennustilaan. Kopioi se jaettuun tallennustilaan valitsemalla Tallenteet-kohdassa "Vie kansioon".</string>
 </resources>

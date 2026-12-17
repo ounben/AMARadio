@@ -622,4 +622,12 @@
     <string name="eq_preset_night">យប់</string>
     <string name="eq_preset_voice">សំឡេង</string>
     <string name="eq_presets_label">ការកំណត់ជាមុន</string>
+    <string name="action_export_to_folder">នាំចេញទៅថតឯកសារ</string>
+    <string name="recording_export_cancelled">បានបោះបង់ការនាំចេញ</string>
+    <string name="recording_export_failed">បរាជ័យក្នុងការនាំចេញការថត</string>
+    <string name="recording_export_picker_unavailable">ឧបករណ៍ជ្រើសរើសថតឯកសារមិនមាននៅលើឧបករណ៍នេះទេ</string>
+    <string name="recording_exported_to_folder">បាននាំចេញការថតទៅថតឯកសារ</string>
+    <string name="recording_saf_cancelled_fallback">មិនបានជ្រើសរើសថតឯកសារទេ។ ការថតនឹងត្រូវបានរក្សាទុកក្នុងទំហំផ្ទុកកម្មវិធី។</string>
+    <string name="recording_saf_picker_unavailable">ឧបករណ៍ជ្រើសរើសថតឯកសារមិនមាននៅលើឧបករណ៍នេះទេ។ ការថតនឹងត្រូវបានរក្សាទុកក្នុងទំហំផ្ទុកកម្មវិធី។</string>
+    <string name="recording_saved_app_storage">ការថតត្រូវបានរក្សាទុកក្នុងទំហំផ្ទុកកម្មវិធី។ ប្រើ «នាំចេញទៅថតឯកសារ» ក្នុង Recordings ដើម្បីចម្លងវាទៅទំហំផ្ទុកដែលបានចែករំលែក។</string>
 </resources>

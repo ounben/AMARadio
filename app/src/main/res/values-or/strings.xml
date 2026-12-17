@@ -624,4 +624,12 @@
     <string name="eq_preset_night">ରାତି</string>
     <string name="eq_preset_voice">ସ୍ୱର</string>
     <string name="eq_presets_label">ପ୍ରିସେଟ୍</string>
+    <string name="action_export_to_folder">ଫୋଲ୍ଡରକୁ ରପ୍ତାନି କରନ୍ତୁ</string>
+    <string name="recording_export_cancelled">ରପ୍ତାନି ବାତିଲ ହୋଇଛି</string>
+    <string name="recording_export_failed">ରେକର୍ଡିଂ ରପ୍ତାନି କରିବାରେ ବିଫଳ</string>
+    <string name="recording_export_picker_unavailable">ଏହି ଡିଭାଇସ୍‌ରେ ଫୋଲ୍ଡର ପିକର୍ ଉପଲବ୍ଧ ନାହିଁ</string>
+    <string name="recording_exported_to_folder">ରେକର୍ଡିଂ ଫୋଲ୍ଡରକୁ ରପ୍ତାନି ହେଲା</string>
+    <string name="recording_saf_cancelled_fallback">କୌଣସି ଫୋଲ୍ଡର ଚୟନ ହୋଇନାହିଁ। ରେକର୍ଡିଂ ଆପ୍ ଷ୍ଟୋରେଜ୍‌ରେ ସେଭ୍ ହେବ।</string>
+    <string name="recording_saf_picker_unavailable">ଏହି ଡିଭାଇସ୍‌ରେ ଫୋଲ୍ଡର ପିକର୍ ଉପଲବ୍ଧ ନାହିଁ। ରେକର୍ଡିଂ ଆପ୍ ଷ୍ଟୋରେଜ୍‌ରେ ସେଭ୍ ହେବ।</string>
+    <string name="recording_saved_app_storage">ରେକର୍ଡିଂ ଆପ୍ ଷ୍ଟୋରେଜ୍‌ରେ ସେଭ୍ ହୋଇଛି। ଶେୟାର୍ଡ ଷ୍ଟୋରେଜ୍‌ରେ କପି କରିବାକୁ ରେକର୍ଡିଂସ୍‌ରେ "ଫୋଲ୍ଡରକୁ ରପ୍ତାନି କରନ୍ତୁ" ବ୍ୟବହାର କରନ୍ତୁ।</string>
 </resources>

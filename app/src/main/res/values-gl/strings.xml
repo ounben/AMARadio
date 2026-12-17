@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Noite</string>
     <string name="eq_preset_voice">Voz</string>
     <string name="eq_presets_label">Preaxustes</string>
+    <string name="action_export_to_folder">Exportar ao cartafol</string>
+    <string name="recording_export_cancelled">Exportación cancelada</string>
+    <string name="recording_export_failed">Produciuse un erro ao exportar a gravación</string>
+    <string name="recording_export_picker_unavailable">O selector de cartafoles non está dispoñible neste dispositivo</string>
+    <string name="recording_exported_to_folder">Gravación exportada ao cartafol</string>
+    <string name="recording_saf_cancelled_fallback">Non se seleccionou ningún cartafol. A gravación gardarase no almacenamento da aplicación.</string>
+    <string name="recording_saf_picker_unavailable">O selector de cartafoles non está dispoñible neste dispositivo. A gravación gardarase no almacenamento da aplicación.</string>
+    <string name="recording_saved_app_storage">Gravación gardada no almacenamento da aplicación. Usa "Exportar ao cartafol" en Gravacións para copiala no almacenamento compartido.</string>
 </resources>

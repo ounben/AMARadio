@@ -622,4 +622,12 @@
     <string name="eq_preset_night">Natë</string>
     <string name="eq_preset_voice">Zë</string>
     <string name="eq_presets_label">Paracaktimet</string>
+    <string name="action_export_to_folder">Eksporto në dosje</string>
+    <string name="recording_export_cancelled">Eksporti u anulua</string>
+    <string name="recording_export_failed">Eksportimi i regjistrimit dështoi</string>
+    <string name="recording_export_picker_unavailable">Zgjedhësi i dosjeve nuk është i disponueshëm në këtë pajisje</string>
+    <string name="recording_exported_to_folder">Regjistrimi u eksportua në dosje</string>
+    <string name="recording_saf_cancelled_fallback">Nuk u zgjodh asnjë dosje. Regjistrimi do të ruhet në hapësirën e aplikacionit.</string>
+    <string name="recording_saf_picker_unavailable">Zgjedhësi i dosjeve nuk është i disponueshëm në këtë pajisje. Regjistrimi do të ruhet në hapësirën e aplikacionit.</string>
+    <string name="recording_saved_app_storage">Regjistrimi u ruajt në hapësirën e aplikacionit. Përdor "Eksporto në dosje" te Regjistrimet për ta kopjuar në hapësirën e përbashkët.</string>
 </resources>

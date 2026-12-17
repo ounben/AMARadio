@@ -622,4 +622,12 @@
     <string name="eq_preset_night">రాత్రి</string>
     <string name="eq_preset_voice">వాయిస్</string>
     <string name="eq_presets_label">ప్రీసెట్లు</string>
+    <string name="action_export_to_folder">ఫోల్డర్‌కు ఎగుమతి చేయి</string>
+    <string name="recording_export_cancelled">ఎగుమతి రద్దు చేయబడింది</string>
+    <string name="recording_export_failed">రికార్డింగ్‌ను ఎగుమతి చేయడం విఫలమైంది</string>
+    <string name="recording_export_picker_unavailable">ఈ పరికరంలో ఫోల్డర్ పికర్ అందుబాటులో లేదు</string>
+    <string name="recording_exported_to_folder">రికార్డింగ్ ఫోల్డర్‌కు ఎగుమతి చేయబడింది</string>
+    <string name="recording_saf_cancelled_fallback">ఫోల్డర్ ఏదీ ఎంచుకోబడలేదు. రికార్డింగ్ యాప్ నిల్వలో సేవ్ చేయబడుతుంది.</string>
+    <string name="recording_saf_picker_unavailable">ఈ పరికరంలో ఫోల్డర్ పికర్ అందుబాటులో లేదు. రికార్డింగ్ యాప్ నిల్వలో సేవ్ చేయబడుతుంది.</string>
+    <string name="recording_saved_app_storage">రికార్డింగ్ యాప్ నిల్వలో సేవ్ చేయబడింది. భాగస్వామ్య నిల్వకు కాపీ చేయడానికి రికార్డింగ్‌లలో "ఫోల్డర్‌కు ఎగుమతి చేయి" ఉపయోగించండి.</string>
 </resources>
