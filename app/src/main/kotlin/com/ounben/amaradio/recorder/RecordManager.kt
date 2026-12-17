@@ -730,6 +730,7 @@ class RecordManager private constructor(private val context: Context) {
             val chapters = synchronized(session.trackChapters) { session.trackChapters.toList() }
             session.mediaWriter = null
             if (writer != null) {
+                val hadRecordedAudio = writer.hasRecordedAudio()
                 val result = writer.finalizeFile(session.station.StationUuid)
                 if (result != null) {
                     savedSuccessfully = saveRecordingToDatabaseBlocking(session.station, session.startTimeMs, result, chapters)
@@ -737,8 +738,14 @@ class RecordManager private constructor(private val context: Context) {
                         session.markFailure(RecordingScheduleFailureReason.STORAGE_WRITE_ERROR, "Database save failed")
                     }
                 } else {
-                    Log.w(TAG, "Finalizing recording produced no output for ${session.station.Name}")
-                    session.markFailure(RecordingScheduleFailureReason.EMPTY_RECORDING)
+                    Log.w(TAG, "Finalizing recording produced no output for ${session.station.Name} (hadRecordedAudio=$hadRecordedAudio)")
+                    session.markFailure(
+                        if (hadRecordedAudio) {
+                            RecordingScheduleFailureReason.STORAGE_WRITE_ERROR
+                        } else {
+                            RecordingScheduleFailureReason.EMPTY_RECORDING
+                        }
+                    )
                 }
             } else {
                 Log.w(TAG, "Recording session [session=${session.id}] '${session.station.Name}' ended without writing any audio")
@@ -753,7 +760,8 @@ class RecordManager private constructor(private val context: Context) {
                 t.message ?: t.javaClass.simpleName
             )
         } finally {
-            if (!savedSuccessfully && !session.stoppedByUser) {
+            val isStorageError = session.failureReason == RecordingScheduleFailureReason.STORAGE_WRITE_ERROR
+            if (!savedSuccessfully && (!session.stoppedByUser || isStorageError)) {
                 val reason = session.failureReason ?: RecordingScheduleFailureReason.EMPTY_RECORDING
                 val detail = session.failureDetail
                 if (session.isScheduled) {
@@ -858,7 +866,12 @@ class RecordManager private constructor(private val context: Context) {
                 }
                 withContext(Dispatchers.Main) {
                     try {
-                        Utils.showToast(context, R.string.notify_recording_saved)
+                        val toastRes = if (result.savedToFallback) {
+                            R.string.recording_saved_app_storage
+                        } else {
+                            R.string.notify_recording_saved
+                        }
+                        Utils.showToast(context, toastRes)
                     } catch (t: Throwable) {
                         Log.w(TAG, "Failed to show recording saved toast", t)
                     }

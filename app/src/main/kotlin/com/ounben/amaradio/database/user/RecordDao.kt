@@ -39,6 +39,9 @@ interface RecordDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertTracks(tracks: List<RecordTrackEntity>)
 
+    @Query("UPDATE recordings SET fileUri = :fileUri WHERE id = :id")
+    suspend fun updateFileUri(id: Long, fileUri: String)
+
     @Query("DELETE FROM recordings WHERE id = :id")
     suspend fun deleteRecord(id: Long)
 

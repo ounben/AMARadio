@@ -1,5 +1,7 @@
 package com.ounben.amaradio.recorder
 
+import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -7,6 +9,8 @@ import android.os.Environment
 import android.provider.DocumentsContract
 import android.text.format.Formatter
 import android.util.Log
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -20,6 +24,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.DriveFileMove
 import androidx.compose.material.icons.automirrored.filled.Launch
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -109,6 +114,78 @@ fun RecordingsTab() {
     var recordingToPlay by remember { mutableStateOf<RecordEntity?>(null) }
     var recordingWithOptions by remember { mutableStateOf<RecordEntity?>(null) }
     var recordingToDelete by remember { mutableStateOf<RecordEntity?>(null) }
+    var pendingExportRecord by remember { mutableStateOf<RecordEntity?>(null) }
+
+    fun performExportToSaf(record: RecordEntity, treeUri: Uri) {
+        coroutineScope.launch(Dispatchers.IO) {
+            val exportedUri = RecordingStorageHelper.exportRecordingToSafTree(
+                context = context,
+                sourceUriStr = record.fileUri,
+                stationName = record.Name,
+                timestampMs = record.timestamp,
+                formatExtension = record.format,
+                treeUri = treeUri
+            )
+            if (exportedUri != null) {
+                val localSource = RecordingStorageHelper.resolveLocalFile(record.fileUri)
+                if (localSource != null) {
+                    try {
+                        db.recordDao().updateFileUri(record.id, exportedUri.toString())
+                        try {
+                            localSource.delete()
+                        } catch (t: Throwable) {
+                            Log.w(TAG, "Failed removing internal fallback copy after export", t)
+                        }
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "Failed updating recording URI after export for id=${record.id}", t)
+                    }
+                }
+                withContext(Dispatchers.Main) {
+                    showAppToast(context, R.string.recording_exported_to_folder)
+                }
+            } else {
+                withContext(Dispatchers.Main) {
+                    showAppToast(context, R.string.recording_export_failed)
+                }
+            }
+        }
+    }
+
+    val exportFolderLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val recordToExport = pendingExportRecord
+        pendingExportRecord = null
+        if (recordToExport == null) return@rememberLauncherForActivityResult
+        val treeUri = if (result.resultCode == Activity.RESULT_OK) result.data?.data else null
+        if (treeUri != null && RecordingStorageHelper.persistTreeUriPermission(context, treeUri)) {
+            performExportToSaf(recordToExport, treeUri)
+        } else {
+            showAppToast(context, R.string.recording_export_cancelled)
+        }
+    }
+
+    fun triggerExportToFolder(record: RecordEntity) {
+        if (RecordingStorageHelper.hasValidSafTreePermission(context)) {
+            val persistedTree = RecordingStorageHelper.getPersistedTreeUri(context)
+            if (persistedTree != null) {
+                performExportToSaf(record, persistedTree)
+                return
+            }
+        }
+        pendingExportRecord = record
+        try {
+            exportFolderLauncher.launch(RecordingStorageHelper.buildOpenDocumentTreeIntent())
+        } catch (e: ActivityNotFoundException) {
+            Log.w(TAG, "ACTION_OPEN_DOCUMENT_TREE not available for export", e)
+            pendingExportRecord = null
+            showAppToast(context, R.string.recording_export_picker_unavailable)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed launching SAF export picker", t)
+            pendingExportRecord = null
+            showAppToast(context, R.string.recording_export_picker_unavailable)
+        }
+    }
 
     // Auto-reconcile database with physical storage (cleans up externally deleted files)
     LaunchedEffect(allRecordings) {
@@ -234,6 +311,7 @@ fun RecordingsTab() {
                                     onLongClick = { recordingWithOptions = record },
                                     onPlayExternal = { openRecordingFile(context, record.fileUri) },
                                     onOpenFolder = { openRecordingFolder(context, record) },
+                                    onExportToFolder = { triggerExportToFolder(record) },
                                     onShare = { shareRecordingFile(context, record) },
                                     onDeleteClick = { recordingToDelete = record },
                                     focusRequester = if ((index == 0) && failedSchedules.isEmpty()) firstItemFocusRequester else null,
@@ -266,6 +344,7 @@ fun RecordingsTab() {
             onPlay = { recordingToPlay = record },
             onPlayExternal = { openRecordingFile(context, record.fileUri) },
             onOpenFolder = { openRecordingFolder(context, record) },
+            onExportToFolder = { triggerExportToFolder(record) },
             onShare = { shareRecordingFile(context, record) },
             onDeleteClick = { recordingToDelete = record },
             onDismiss = { recordingWithOptions = null }
@@ -295,11 +374,7 @@ fun RecordingsTab() {
                     onClick = {
                         coroutineScope.launch(Dispatchers.IO) {
                             try {
-                                try {
-                                    context.contentResolver.delete(Uri.parse(record.fileUri), null, null)
-                                } catch (t: Throwable) {
-                                    Log.w(TAG, "Failed to delete recording file ${record.fileUri}", t)
-                                }
+                                RecordingStorageHelper.deleteRecordingFile(context, record.fileUri)
                                 db.recordDao().deleteRecord(record.id)
                             } catch (t: Throwable) {
                                 Log.e(TAG, "Failed to delete recording DB entry id=${record.id}", t)
@@ -701,6 +776,7 @@ fun RecordingListItem(
     onLongClick: () -> Unit,
     onPlayExternal: (() -> Unit)? = null,
     onOpenFolder: (() -> Unit)? = null,
+    onExportToFolder: (() -> Unit)? = null,
     onShare: (() -> Unit)? = null,
     onDeleteClick: (() -> Unit)? = null,
     focusRequester: FocusRequester? = null,
@@ -862,6 +938,16 @@ fun RecordingListItem(
                         }
                     )
                 }
+                if (onExportToFolder != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.action_export_to_folder)) },
+                        leadingIcon = { Icon(Icons.AutoMirrored.Filled.DriveFileMove, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
+                        onClick = {
+                            contextMenuOffset = null
+                            onExportToFolder()
+                        }
+                    )
+                }
                 if (onShare != null) {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.action_station_share)) },
@@ -900,6 +986,7 @@ fun RecordingOptionsDialog(
     onPlay: () -> Unit,
     onPlayExternal: () -> Unit,
     onOpenFolder: () -> Unit,
+    onExportToFolder: () -> Unit,
     onShare: () -> Unit,
     onDeleteClick: () -> Unit,
     onDismiss: () -> Unit
@@ -964,6 +1051,16 @@ fun RecordingOptionsDialog(
                 )
 
                 ListItem(
+                    headlineContent = { Text(stringResource(R.string.action_export_to_folder), color = MaterialTheme.colorScheme.onSurface) },
+                    leadingContent = { Icon(Icons.AutoMirrored.Filled.DriveFileMove, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
+                    modifier = Modifier.clickable {
+                        onExportToFolder()
+                        onDismiss()
+                    },
+                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
+                )
+
+                ListItem(
                     headlineContent = { Text(stringResource(R.string.action_station_share), color = MaterialTheme.colorScheme.onSurface) },
                     leadingContent = { Icon(Icons.Default.Share, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
                     modifier = Modifier.clickable {
@@ -995,6 +1092,10 @@ fun RecordingOptionsDialog(
 }
 
 private fun openRecordingFile(context: Context, fileUriStr: String) {
+    if (RecordingStorageHelper.isLocalFileUri(fileUriStr)) {
+        showAppToast(context, R.string.recording_saved_app_storage)
+        return
+    }
     try {
         val intent = Intent(Intent.ACTION_VIEW).apply {
             setDataAndType(Uri.parse(fileUriStr), "audio/*")
@@ -1008,7 +1109,29 @@ private fun openRecordingFile(context: Context, fileUriStr: String) {
 }
 
 private fun openRecordingFolder(context: Context, record: RecordEntity) {
-    val sanitizedStation = record.Name.replace(Regex("""[\\/:*?"<>|.]"""), "_").trim().ifEmpty { "Radio_Station" }
+    if (RecordingStorageHelper.isLocalFileUri(record.fileUri)) {
+        showAppToast(context, R.string.recording_saved_app_storage)
+        return
+    }
+
+    // 0. Persisted SAF tree URI when recorded via SAF on API 26-28
+    if (RecordingStorageHelper.requiresSafFolder()) {
+        val safTreeUri = RecordingStorageHelper.getPersistedTreeUri(context)
+        if (safTreeUri != null) {
+            try {
+                val intent = Intent(Intent.ACTION_VIEW).apply {
+                    setDataAndType(safTreeUri, DocumentsContract.Document.MIME_TYPE_DIR)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                context.startActivity(intent)
+                return
+            } catch (e: Exception) {
+                Log.d(TAG, "SAF tree folder intent failed: ${e.message}")
+            }
+        }
+    }
+
+    val sanitizedStation = RecordingStorageHelper.sanitizeFolderName(record.Name)
     val folderPath = "${Environment.DIRECTORY_MUSIC}/AMARadio/$sanitizedStation"
 
     // 1. Primary Method: Standard System File Explorer (com.android.externalstorage.documents)
@@ -1055,6 +1178,10 @@ private fun openRecordingFolder(context: Context, record: RecordEntity) {
 }
 
 private fun shareRecordingFile(context: Context, record: RecordEntity) {
+    if (RecordingStorageHelper.isLocalFileUri(record.fileUri)) {
+        showAppToast(context, R.string.recording_saved_app_storage)
+        return
+    }
     try {
         val uri = Uri.parse(record.fileUri)
         val shareIntent = Intent(Intent.ACTION_SEND).apply {
@@ -1080,12 +1207,5 @@ private fun formatDuration(ms: Long): String {
     else String.format(Locale.US, "%02d:%02d", minutes, seconds)
 }
 
-private fun isRecordingFileExists(context: Context, fileUriStr: String): Boolean {
-    return try {
-        val uri = Uri.parse(fileUriStr)
-        context.contentResolver.openFileDescriptor(uri, "r")?.use { true } ?: false
-    } catch (e: Exception) {
-        Log.d(TAG, "Recording file check returned false for $fileUriStr: ${e.message}")
-        false
-    }
-}
+private fun isRecordingFileExists(context: Context, fileUriStr: String): Boolean =
+    RecordingStorageHelper.isRecordingAccessible(context, fileUriStr)

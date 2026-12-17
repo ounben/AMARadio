@@ -47,6 +47,8 @@ class MediaWriter(
     private var firstAudioWriteTimeMs: Long = 0L
     private var totalAudioBytesWritten: Long = 0L
 
+    fun hasRecordedAudio(): Boolean = totalAudioBytesWritten > 0L
+
     private val oggStreamHandler = OggStreamHandler()
     private var mp3Synced = false
     private var tsSynced = false
@@ -334,17 +336,6 @@ class MediaWriter(
         val sanitizedStation = sanitizeFileName(stationName)
         val relativePath = "${Environment.DIRECTORY_MUSIC}/AMARadio/$sanitizedStation"
 
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            try {
-                @Suppress("DEPRECATION")
-                val musicDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC)
-                val targetDir = File(musicDir, "AMARadio/$sanitizedStation")
-                if (!targetDir.exists()) targetDir.mkdirs()
-            } catch (t: Throwable) {
-                Log.e(TAG, "Error creating target directory for $sanitizedStation", t)
-            }
-        }
-
         val contentValues = ContentValues().apply {
             put(MediaStore.Audio.Media.DISPLAY_NAME, finalFileName)
             put(MediaStore.Audio.Media.MIME_TYPE, finalFormat.mimeType)
@@ -407,6 +398,17 @@ class MediaWriter(
     ): RecordingResult? {
         val finalFormat = FormatParser.AudioFormat.MP3
         val finalFileName = "$baseFileName.${finalFormat.extension}"
+
+        if (RecordingStorageHelper.requiresSafFolder()) {
+            return publishViaSafOrFallback(
+                finalFileName = finalFileName,
+                finalFormat = finalFormat,
+                durationMs = durationMs
+            ) { os ->
+                Mp3FrameHelper.writeFinalizedMp3(rawPartFile, analysis, id3Tag, os)
+            }
+        }
+
         val uri = createMediaStoreEntry(finalFileName, finalFormat) ?: return null
 
         val bytesWritten = try {
@@ -440,23 +442,23 @@ class MediaWriter(
         durationMs: Long
     ): RecordingResult? {
         val finalFileName = "$baseFileName.${finalFormat.extension}"
+
+        if (RecordingStorageHelper.requiresSafFolder()) {
+            return publishViaSafOrFallback(
+                finalFileName = finalFileName,
+                finalFormat = finalFormat,
+                durationMs = durationMs
+            ) { os ->
+                copyFileToOutputStream(sourceFile, os)
+            }
+        }
+
         val uri = createMediaStoreEntry(finalFileName, finalFormat) ?: return null
 
         var bytesWritten = 0L
         try {
             val opened = context.contentResolver.openOutputStream(uri)?.use { rawOs ->
-                BufferedOutputStream(rawOs, 64 * 1024).use { bos ->
-                    BufferedInputStream(FileInputStream(sourceFile), 64 * 1024).use { bis ->
-                        val buf = ByteArray(64 * 1024)
-                        while (true) {
-                            val r = bis.read(buf)
-                            if (r <= 0) break
-                            bos.write(buf, 0, r)
-                            bytesWritten += r
-                        }
-                        bos.flush()
-                    }
-                }
+                bytesWritten = copyFileToOutputStream(sourceFile, rawOs)
                 true
             } ?: false
             if (!opened) {
@@ -481,6 +483,91 @@ class MediaWriter(
         )
     }
 
+    private fun publishViaSafOrFallback(
+        finalFileName: String,
+        finalFormat: FormatParser.AudioFormat,
+        durationMs: Long,
+        writer: (OutputStream) -> Long
+    ): RecordingResult? {
+        // 1. Primary path on API 26-28: persisted SAF tree folder
+        val safUri = RecordingStorageHelper.createSafRecordingFile(
+            context = context,
+            stationName = stationName,
+            finalFileName = finalFileName,
+            mimeType = finalFormat.mimeType
+        )
+        if (safUri != null) {
+            try {
+                val bytesWritten = context.contentResolver.openOutputStream(safUri)?.use { rawOs ->
+                    writer(rawOs)
+                }
+                if (bytesWritten != null && bytesWritten > 0L) {
+                    Log.i(TAG, "Saved recording via SAF: $safUri ($bytesWritten bytes)")
+                    return RecordingResult(
+                        uri = safUri,
+                        fileName = finalFileName,
+                        durationMs = durationMs,
+                        fileSizeBytes = bytesWritten,
+                        format = finalFormat,
+                        savedToFallback = false
+                    )
+                }
+                Log.w(TAG, "SAF output stream returned null or 0 bytes for $finalFileName; cleaning up")
+                RecordingStorageHelper.deleteSafDocumentQuietly(context, safUri)
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed writing recording via SAF ($finalFileName); falling back to app storage", t)
+                RecordingStorageHelper.deleteSafDocumentQuietly(context, safUri)
+            }
+        }
+
+        // 2. Non-loss fallback: app-private external Music dir (no manifest permission required)
+        val fallbackFile = RecordingStorageHelper.createAppFallbackRecordingFile(
+            context = context,
+            stationName = stationName,
+            finalFileName = finalFileName
+        ) ?: return null
+
+        return try {
+            val bytesWritten = FileOutputStream(fallbackFile).use { fos ->
+                writer(fos)
+            }
+            if (bytesWritten <= 0L || !fallbackFile.exists()) {
+                try { fallbackFile.delete() } catch (_: Exception) {}
+                return null
+            }
+            Log.i(TAG, "Saved recording to app-private fallback storage: ${fallbackFile.absolutePath} ($bytesWritten bytes)")
+            RecordingResult(
+                uri = Uri.fromFile(fallbackFile),
+                fileName = fallbackFile.name,
+                durationMs = durationMs,
+                fileSizeBytes = bytesWritten,
+                format = finalFormat,
+                savedToFallback = true
+            )
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed writing recording to app-private fallback storage ($finalFileName)", t)
+            try { fallbackFile.delete() } catch (_: Exception) {}
+            null
+        }
+    }
+
+    private fun copyFileToOutputStream(sourceFile: File, rawOs: OutputStream): Long {
+        var bytesWritten = 0L
+        BufferedOutputStream(rawOs, 64 * 1024).use { bos ->
+            BufferedInputStream(FileInputStream(sourceFile), 64 * 1024).use { bis ->
+                val buf = ByteArray(64 * 1024)
+                while (true) {
+                    val r = bis.read(buf)
+                    if (r <= 0) break
+                    bos.write(buf, 0, r)
+                    bytesWritten += r
+                }
+                bos.flush()
+            }
+        }
+        return bytesWritten
+    }
+
     private fun getFileDurationMs(file: File): Long {
         var retriever: MediaMetadataRetriever? = null
         return try {
@@ -496,22 +583,15 @@ class MediaWriter(
         }
     }
 
-    private fun sanitizeFileName(name: String): String {
-        var sanitized = name.replace(Regex("""[\\/:*?"<>|!#$%&'()+,;=@\[\]^`{}~.]"""), "_").trim()
-        while (sanitized.startsWith("_")) {
-            sanitized = sanitized.substring(1).trim()
-        }
-        while (sanitized.endsWith("_")) {
-            sanitized = sanitized.substring(0, sanitized.length - 1).trim()
-        }
-        return sanitized.ifEmpty { "Radio_Station" }
-    }
+    private fun sanitizeFileName(name: String): String =
+        RecordingStorageHelper.sanitizeFolderName(name)
 
     data class RecordingResult(
         val uri: Uri,
         val fileName: String,
         val durationMs: Long,
         val fileSizeBytes: Long,
-        val format: FormatParser.AudioFormat
+        val format: FormatParser.AudioFormat,
+        val savedToFallback: Boolean = false
     )
 }

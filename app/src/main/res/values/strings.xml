@@ -622,6 +622,14 @@
     <string name="dialog_replace_recording_remaining_info">Current recording: %1$s</string>
     <string name="recording_failed">Recording failed</string>
     <string name="recording_failed_missed">Scheduled time was missed</string>
+    <string name="recording_saved_app_storage">Recording saved in app storage. Use Export to folder in Recordings to copy it to shared storage.</string>
+    <string name="recording_saf_picker_unavailable">Folder picker is not available on this device. Recording will be saved in app storage.</string>
+    <string name="recording_saf_cancelled_fallback">No folder selected. Recording will be saved in app storage.</string>
+    <string name="action_export_to_folder">Export to folder</string>
+    <string name="recording_exported_to_folder">Recording exported to folder</string>
+    <string name="recording_export_failed">Failed to export recording</string>
+    <string name="recording_export_cancelled">Export cancelled</string>
+    <string name="recording_export_picker_unavailable">Folder picker is not available on this device</string>
     <string name="action_alarm">Alarm</string>
     <string name="action_add_alarm">Add alarm</string>
     <string name="alarm_fallback_tone_message">Could not play station. Alarm tone is playing.</string>

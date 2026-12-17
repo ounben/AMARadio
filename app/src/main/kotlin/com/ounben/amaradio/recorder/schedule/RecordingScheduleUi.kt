@@ -756,6 +756,7 @@ fun RecordingScheduleEditorSheet(
     }
 
     val scheduleManager = remember(context) { RecordingScheduleManager.getInstance(context) }
+    val recordingStorageGate = com.ounben.amaradio.recorder.rememberRecordingStorageGate()
 
     var canExactAlarms by remember { mutableStateOf(scheduleManager.canScheduleExactAlarms()) }
     var isIgnoringBatteryOpt by remember { mutableStateOf(scheduleManager.isIgnoringBatteryOptimizations()) }
@@ -1521,56 +1522,58 @@ fun RecordingScheduleEditorSheet(
                                 errorMessage = errPermission
                                 return@Button
                             }
-                            requestRecordingNotificationPermissionIfNeeded(context)
-                            when (
-                                val result = scheduleManager.scheduleRecording(
-                                    station = station,
-                                    selectedDateUtcMillis = selectedDateUtcMillis,
-                                    startHour = startHour,
-                                    startMinute = startMinute,
-                                    endHour = endHour,
-                                    endMinute = endMinute,
-                                    repeatDays = repeatDays,
-                                    playAudio = playAudio,
-                                    existingScheduleId = editingSchedule?.id
-                                )
-                            ) {
-                                is RecordingScheduleManager.ScheduleResult.Success -> {
-                                    errorMessage = null
-                                    val summary = RecordingScheduleTimeCalculator.formatScheduleSummary(
-                                        context = context,
-                                        schedule = result.schedule,
-                                        weekdayLabels = weekdayShortLabels,
-                                        locale = locale
+                            recordingStorageGate.runWithStorage {
+                                requestRecordingNotificationPermissionIfNeeded(context)
+                                when (
+                                    val result = scheduleManager.scheduleRecording(
+                                        station = station,
+                                        selectedDateUtcMillis = selectedDateUtcMillis,
+                                        startHour = startHour,
+                                        startMinute = startMinute,
+                                        endHour = endHour,
+                                        endMinute = endMinute,
+                                        repeatDays = repeatDays,
+                                        playAudio = playAudio,
+                                        existingScheduleId = editingSchedule?.id
                                     )
-                                    val msg = try {
-                                        String.format(locale, savedTemplate, station.Name, summary)
-                                    } catch (_: Throwable) {
-                                        "${station.Name} ($summary)"
+                                ) {
+                                    is RecordingScheduleManager.ScheduleResult.Success -> {
+                                        errorMessage = null
+                                        val summary = RecordingScheduleTimeCalculator.formatScheduleSummary(
+                                            context = context,
+                                            schedule = result.schedule,
+                                            weekdayLabels = weekdayShortLabels,
+                                            locale = locale
+                                        )
+                                        val msg = try {
+                                            String.format(locale, savedTemplate, station.Name, summary)
+                                        } catch (_: Throwable) {
+                                            "${station.Name} ($summary)"
+                                        }
+                                        showAppToast(context, msg)
+                                        onDismiss()
                                     }
-                                    showAppToast(context, msg)
-                                    onDismiss()
-                                }
 
-                                is RecordingScheduleManager.ScheduleResult.ValidationFailed -> {
-                                    errorMessage = when (result.error) {
-                                        ScheduleValidationError.PAST_START_TIME -> errPastTime
-                                        ScheduleValidationError.DURATION_TOO_SHORT -> errDurationShort
-                                        ScheduleValidationError.DURATION_TOO_LONG -> errDurationLong
+                                    is RecordingScheduleManager.ScheduleResult.ValidationFailed -> {
+                                        errorMessage = when (result.error) {
+                                            ScheduleValidationError.PAST_START_TIME -> errPastTime
+                                            ScheduleValidationError.DURATION_TOO_SHORT -> errDurationShort
+                                            ScheduleValidationError.DURATION_TOO_LONG -> errDurationLong
+                                        }
                                     }
-                                }
 
-                                RecordingScheduleManager.ScheduleResult.MissingExactAlarmPermission -> {
-                                    canExactAlarms = false
-                                    errorMessage = errPermission
-                                }
+                                    RecordingScheduleManager.ScheduleResult.MissingExactAlarmPermission -> {
+                                        canExactAlarms = false
+                                        errorMessage = errPermission
+                                    }
 
-                                RecordingScheduleManager.ScheduleResult.InvalidStation -> {
-                                    errorMessage = errInvalidStation
-                                }
+                                    RecordingScheduleManager.ScheduleResult.InvalidStation -> {
+                                        errorMessage = errInvalidStation
+                                    }
 
-                                is RecordingScheduleManager.ScheduleResult.Failure -> {
-                                    errorMessage = errGeneric
+                                    is RecordingScheduleManager.ScheduleResult.Failure -> {
+                                        errorMessage = errGeneric
+                                    }
                                 }
                             }
                         } catch (t: Throwable) {

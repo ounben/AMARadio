@@ -542,6 +542,8 @@ fun MainScreen(
         else playerViewModel.play(station)
     }
 
+    val recordingStorageGate = com.ounben.amaradio.recorder.rememberRecordingStorageGate()
+
     fun toggleRecordingShortcut() {
         if (!showRecorderFeature) return
         val recordManager = RecordManager.getInstance(context)
@@ -550,8 +552,10 @@ fun MainScreen(
             recordManager.stopRecording()
         } else {
             val station = playerUiState.currentStation ?: return
-            com.ounben.amaradio.recorder.requestRecordingNotificationPermissionIfNeeded(context)
-            recordManager.startRecording(station, 0L)
+            recordingStorageGate.runWithStorage {
+                com.ounben.amaradio.recorder.requestRecordingNotificationPermissionIfNeeded(context)
+                recordManager.startRecording(station, 0L)
+            }
         }
     }
 

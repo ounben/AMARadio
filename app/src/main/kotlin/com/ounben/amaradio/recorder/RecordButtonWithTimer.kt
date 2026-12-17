@@ -78,6 +78,7 @@ fun RecordButtonWithTimer(
 
     val recordManager = remember { RecordManager.getInstance(context) }
     val recordState by recordManager.recordingState.collectAsStateWithLifecycle()
+    val recordingStorageGate = rememberRecordingStorageGate()
     val openScheduledRecordings = LocalOpenScheduledRecordings.current
     var showTimerMenu by remember { mutableStateOf(false) }
     var showScheduleDialog by remember { mutableStateOf(false) }
@@ -160,8 +161,10 @@ fun RecordButtonWithTimer(
                                     if (liveState.isRecording && liveState.stationUuid != currentStation.StationUuid) {
                                         pendingReplaceRequest = Pair(0L, liveState.stationName)
                                     } else if (!liveState.isRecording) {
-                                        requestRecordingNotificationPermissionIfNeeded(context)
-                                        recordManager.startRecording(currentStation, 0L)
+                                        recordingStorageGate.runWithStorage {
+                                            requestRecordingNotificationPermissionIfNeeded(context)
+                                            recordManager.startRecording(currentStation, 0L)
+                                        }
                                     }
                                 } catch (t: Throwable) {
                                     Log.e("RecordButtonWithTimer", "Quick unlimited recording long-click failed", t)
@@ -274,8 +277,10 @@ fun RecordButtonWithTimer(
                                 if (liveState.isRecording && liveState.stationUuid != currentStation.StationUuid) {
                                     pendingReplaceRequest = Pair(durationMs, liveState.stationName)
                                 } else if (!liveState.isRecording) {
-                                    requestRecordingNotificationPermissionIfNeeded(context)
-                                    recordManager.startRecording(currentStation, durationMs)
+                                    recordingStorageGate.runWithStorage {
+                                        requestRecordingNotificationPermissionIfNeeded(context)
+                                        recordManager.startRecording(currentStation, durationMs)
+                                    }
                                 }
                             } catch (t: Throwable) {
                                 Log.e("RecordButtonWithTimer", "Starting recording failed", t)
@@ -331,11 +336,13 @@ fun RecordButtonWithTimer(
                 currentRemainingInfo = activeRemainingBadge,
                 onConfirm = {
                     pendingReplaceRequest = null
-                    try {
-                        requestRecordingNotificationPermissionIfNeeded(context)
-                        recordManager.replaceRecording(targetStation, durationMs)
-                    } catch (t: Throwable) {
-                        Log.e("RecordButtonWithTimer", "Replacing recording failed", t)
+                    recordingStorageGate.runWithStorage {
+                        try {
+                            requestRecordingNotificationPermissionIfNeeded(context)
+                            recordManager.replaceRecording(targetStation, durationMs)
+                        } catch (t: Throwable) {
+                            Log.e("RecordButtonWithTimer", "Replacing recording failed", t)
+                        }
                     }
                 },
                 onDismiss = {

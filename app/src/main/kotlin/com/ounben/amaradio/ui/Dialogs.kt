@@ -464,6 +464,7 @@ fun StationOptionsDialog(
     val recordRedColor = if (isDark) SolidRedError else SolidRedErrorLight
     val recordManager = remember { com.ounben.amaradio.recorder.RecordManager.getInstance(context) }
     val recordState by recordManager.recordingState.collectAsStateWithLifecycle()
+    val recordingStorageGate = com.ounben.amaradio.recorder.rememberRecordingStorageGate()
     val isThisStationRecording = recordState.isRecording && recordState.stationUuid == station.StationUuid
     val app = remember(context) { context.applicationContext as com.ounben.amaradio.AMARadioApp }
     val stationGains by app.stationAudioManager.stationGains.collectAsStateWithLifecycle()
@@ -809,9 +810,11 @@ fun StationOptionsDialog(
                                 if (liveState.isRecording && liveState.stationUuid != station.StationUuid) {
                                     pendingReplaceRequest = Pair(durationMs, liveState.stationName)
                                 } else if (!liveState.isRecording) {
-                                    com.ounben.amaradio.recorder.requestRecordingNotificationPermissionIfNeeded(context)
-                                    recordManager.startRecording(station, durationMs)
-                                    onDismiss()
+                                    recordingStorageGate.runWithStorage {
+                                        com.ounben.amaradio.recorder.requestRecordingNotificationPermissionIfNeeded(context)
+                                        recordManager.startRecording(station, durationMs)
+                                        onDismiss()
+                                    }
                                 } else {
                                     onDismiss()
                                 }
@@ -939,9 +942,11 @@ fun StationOptionsDialog(
             currentRemainingInfo = replaceRemainingInfo,
             onConfirm = {
                 pendingReplaceRequest = null
-                com.ounben.amaradio.recorder.requestRecordingNotificationPermissionIfNeeded(context)
-                recordManager.replaceRecording(station, durationMs)
-                onDismiss()
+                recordingStorageGate.runWithStorage {
+                    com.ounben.amaradio.recorder.requestRecordingNotificationPermissionIfNeeded(context)
+                    recordManager.replaceRecording(station, durationMs)
+                    onDismiss()
+                }
             },
             onDismiss = {
                 pendingReplaceRequest = null
