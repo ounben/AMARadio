@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Utiliser le réglage global</string>
     <string name="drc_station_use_global_summary">Global : %1$s</string>
     <string name="settings_drc_desc">Lisse les variations brusques de volume (p. ex. publicités fortes pendant des émissions calmes)</string>
-    <string name="settings_drc_title">Compression de plage dynamique</string>
-    <string name="label_high">Élevée</string>
+<string name="label_high">Élevée</string>
     <string name="label_low">Faible</string>
     <string name="label_medium">Moyenne</string>
     <string name="label_sensitivity">Sensibilité</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Aucun dossier sélectionné. L\'enregistrement sera enregistré dans le stockage de l\'application.</string>
     <string name="recording_saf_picker_unavailable">Le sélecteur de dossiers n\'est pas disponible sur cet appareil. L\'enregistrement sera enregistré dans le stockage de l\'application.</string>
     <string name="recording_saved_app_storage">Enregistrement enregistré dans le stockage de l\'application. Utilisez « Exporter vers un dossier » dans Enregistrements pour le copier vers le stockage partagé.</string>
+    <string name="settings_drc_title">Compresseur</string>
 </resources>

@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Користи глобално подешавање</string>
     <string name="drc_station_use_global_summary">Глобално: %1$s</string>
     <string name="settings_drc_desc">Ублажава изненадне скокове јачине звука (нпр. гласне рекламе током тихих емисија)</string>
-    <string name="settings_drc_title">Компресија динамичког опсега</string>
-    <string name="label_high">Високо</string>
+<string name="label_high">Високо</string>
     <string name="label_low">Ниско</string>
     <string name="label_medium">Средње</string>
     <string name="label_sensitivity">Осетљивост</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Није изабрана ниједна фасцикла. Снимак ће бити сачуван у складишту апликације.</string>
     <string name="recording_saf_picker_unavailable">Бирач фасцикли није доступан на овом уређају. Снимак ће бити сачуван у складишту апликације.</string>
     <string name="recording_saved_app_storage">Снимак је сачуван у складишту апликације. Користите „Извези у фасциклу“ у Снимцима да бисте га копирали у дељено складиште.</string>
+    <string name="settings_drc_title">Компресор</string>
 </resources>

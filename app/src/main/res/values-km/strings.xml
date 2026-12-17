@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">ប្រើការកំណត់សកល</string>
     <string name="drc_station_use_global_summary">សកល៖ %1$s</string>
     <string name="settings_drc_desc">ធ្វើឱ្យកម្រិតសំឡេងលោតភ្លាមៗរលូនជាងមុន (ឧ. ការផ្សាយពាណិជ្ជកម្មខ្លាំងៗពេលកម្មវិធីស្ងាត់)</string>
-    <string name="settings_drc_title">ការបង្ហាប់ជួរថាមវន្ត</string>
-    <string name="label_high">ខ្ពស់</string>
+<string name="label_high">ខ្ពស់</string>
     <string name="label_low">ទាប</string>
     <string name="label_medium">មធ្យម</string>
     <string name="label_sensitivity">ភាពរសើប</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">មិនបានជ្រើសរើសថតឯកសារទេ។ ការថតនឹងត្រូវបានរក្សាទុកក្នុងទំហំផ្ទុកកម្មវិធី។</string>
     <string name="recording_saf_picker_unavailable">ឧបករណ៍ជ្រើសរើសថតឯកសារមិនមាននៅលើឧបករណ៍នេះទេ។ ការថតនឹងត្រូវបានរក្សាទុកក្នុងទំហំផ្ទុកកម្មវិធី។</string>
     <string name="recording_saved_app_storage">ការថតត្រូវបានរក្សាទុកក្នុងទំហំផ្ទុកកម្មវិធី។ ប្រើ «នាំចេញទៅថតឯកសារ» ក្នុង Recordings ដើម្បីចម្លងវាទៅទំហំផ្ទុកដែលបានចែករំលែក។</string>
+    <string name="settings_drc_title">ម៉ាស៊ីនបង្ហាប់</string>
 </resources>

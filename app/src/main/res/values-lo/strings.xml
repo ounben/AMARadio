@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">ໃຊ້ການຕັ້ງຄ່າທົ່ວໄປ</string>
     <string name="drc_station_use_global_summary">ທົ່ວໄປ: %1$s</string>
     <string name="settings_drc_desc">ເຮັດໃຫ້ລະດັບສຽງທີ່ປ່ຽນກະທັນຫັນນຸ້ມນວນຂຶ້ນ (ເຊັ່ນ: ໂຄສະນາດັງໃນຊ່ວງລາຍການງຽບ)</string>
-    <string name="settings_drc_title">ການບີບອັດໄລຍະໄດນາມິກ</string>
-    <string name="label_high">ສູງ</string>
+<string name="label_high">ສູງ</string>
     <string name="label_low">ຕ່ຳ</string>
     <string name="label_medium">ປານກາງ</string>
     <string name="label_sensitivity">ຄວາມອ່ອນໄຫວ</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">ບໍ່ໄດ້ເລືອກໂຟນເດີ. ການບັນທຶກຈະຖືກບັນທຶກໄວ້ໃນບ່ອນເກັບຂໍ້ມູນແອັບ.</string>
     <string name="recording_saf_picker_unavailable">ຕົວເລືອກໂຟນເດີບໍ່ສາມາດໃຊ້ໄດ້ໃນອຸປະກອນນີ້. ການບັນທຶກຈະຖືກບັນທຶກໄວ້ໃນບ່ອນເກັບຂໍ້ມູນແອັບ.</string>
     <string name="recording_saved_app_storage">ບັນທຶກການອັດໄວ້ໃນບ່ອນເກັບຂໍ້ມູນແອັບແລ້ວ. ໃຊ້ "ສົ່ງອອກໄປຍັງໂຟນເດີ" ໃນການບັນທຶກເພື່ອສຳເນົາໄປໃສ່ບ່ອນເກັບຂໍ້ມູນທີ່ແບ່ງປັນ.</string>
+    <string name="settings_drc_title">ຄອມເພรสເຊີ</string>
 </resources>

@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Brug global indstilling</string>
     <string name="drc_station_use_global_summary">Globalt: %1$s</string>
     <string name="settings_drc_desc">Udjævn pludselige lydstyrkespring (f.eks. høje reklamer under stille programmer)</string>
-    <string name="settings_drc_title">Dynamisk områdekompression</string>
-    <string name="label_high">Høj</string>
+<string name="label_high">Høj</string>
     <string name="label_low">Lav</string>
     <string name="label_medium">Mellem</string>
     <string name="label_sensitivity">Følsomhed</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Ingen mappe valgt. Optagelsen gemmes i applageret.</string>
     <string name="recording_saf_picker_unavailable">Mappevælger er ikke tilgængelig på denne enhed. Optagelsen gemmes i applageret.</string>
     <string name="recording_saved_app_storage">Optagelse gemt i applageret. Brug "Eksporter til mappe" i Optagelser for at kopiere den til delt lager.</string>
+    <string name="settings_drc_title">Kompressor</string>
 </resources>

@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">वैश्विक सेटिंग का उपयोग करें</string>
     <string name="drc_station_use_global_summary">वैश्विक: %1$s</string>
     <string name="settings_drc_desc">आवाज़ के अचानक उछाल को कम करें (जैसे शांत कार्यक्रमों के दौरान तेज़ विज्ञापन)</string>
-    <string name="settings_drc_title">डायनामिक रेंज कम्प्रेशन</string>
-    <string name="label_high">उच्च</string>
+<string name="label_high">उच्च</string>
     <string name="label_low">निम्न</string>
     <string name="label_medium">मध्यम</string>
     <string name="label_sensitivity">संवेदनशीलता</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">कोई फ़ोल्डर नहीं चुना गया। रिकॉर्डिंग ऐप स्टोरेज में सहेजी जाएगी।</string>
     <string name="recording_saf_picker_unavailable">इस डिवाइस पर फ़ोल्डर पिकर उपलब्ध नहीं है। रिकॉर्डिंग ऐप स्टोरेज में सहेजी जाएगी।</string>
     <string name="recording_saved_app_storage">रिकॉर्डिंग ऐप स्टोरेज में सहेजी गई है। इसे साझा स्टोरेज में कॉपी करने के लिए रिकॉर्डिंग में "फ़ोल्डर में निर्यात करें" का उपयोग करें।</string>
+    <string name="settings_drc_title">कंप्रेसर</string>
 </resources>

@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Usar configuração global</string>
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="settings_drc_desc">Suaviza picos repentinos de volume (ex.: comerciais altos durante programas tranquilos)</string>
-    <string name="settings_drc_title">Compressão de faixa dinâmica</string>
-    <string name="label_high">Alta</string>
+<string name="label_high">Alta</string>
     <string name="label_low">Baixa</string>
     <string name="label_medium">Média</string>
     <string name="label_sensitivity">Sensibilidade</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Nenhuma pasta selecionada. A gravação será salva no armazenamento do app.</string>
     <string name="recording_saf_picker_unavailable">O seletor de pastas não está disponível neste dispositivo. A gravação será salva no armazenamento do app.</string>
     <string name="recording_saved_app_storage">Gravação salva no armazenamento do app. Use "Exportar para pasta" em Gravações para copiá-la para o armazenamento compartilhado.</string>
+    <string name="settings_drc_title">Compressor</string>
 </resources>

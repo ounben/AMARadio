@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">Χρήση καθολικής ρύθμισης</string>
     <string name="drc_station_use_global_summary">Καθολικά: %1$s</string>
     <string name="settings_drc_desc">Εξομαλύνει τα ξαφνικά άλματα έντασης (π.χ. δυνατές διαφημίσεις κατά τη διάρκεια ήσυχων εκπομπών)</string>
-    <string name="settings_drc_title">Συμπίεση δυναμικού εύρους</string>
-    <string name="label_high">Υψηλή</string>
+<string name="label_high">Υψηλή</string>
     <string name="label_low">Χαμηλή</string>
     <string name="label_medium">Μεσαία</string>
     <string name="label_sensitivity">Ευαισθησία</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">Δεν επιλέχθηκε φάκελος. Η εγγραφή θα αποθηκευτεί στον χώρο αποθήκευσης της εφαρμογής.</string>
     <string name="recording_saf_picker_unavailable">Ο επιλογέας φακέλων δεν είναι διαθέσιμος σε αυτήν τη συσκευή. Η εγγραφή θα αποθηκευτεί στον χώρο αποθήκευσης της εφαρμογής.</string>
     <string name="recording_saved_app_storage">Η εγγραφή αποθηκεύτηκε στον χώρο αποθήκευσης της εφαρμογής. Χρησιμοποιήστε την επιλογή «Εξαγωγή σε φάκελο» στις Εγγραφές για να την αντιγράψετε στον κοινόχρηστο χώρο αποθήκευσης.</string>
+    <string name="settings_drc_title">Συμπιεστής</string>
 </resources>

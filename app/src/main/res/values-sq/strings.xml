@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Përdor cilësimin global</string>
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="settings_drc_desc">Zbut rritjet e papritura të volumit (p.sh. reklama me zë të lartë gjatë emisioneve të qeta)</string>
-    <string name="settings_drc_title">Kompresimi i gamës dinamike</string>
-    <string name="label_high">E lartë</string>
+<string name="label_high">E lartë</string>
     <string name="label_low">E ulët</string>
     <string name="label_medium">E mesme</string>
     <string name="label_sensitivity">Ndjeshmëria</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Nuk u zgjodh asnjë dosje. Regjistrimi do të ruhet në hapësirën e aplikacionit.</string>
     <string name="recording_saf_picker_unavailable">Zgjedhësi i dosjeve nuk është i disponueshëm në këtë pajisje. Regjistrimi do të ruhet në hapësirën e aplikacionit.</string>
     <string name="recording_saved_app_storage">Regjistrimi u ruajt në hapësirën e aplikacionit. Përdor "Eksporto në dosje" te Regjistrimet për ta kopjuar në hapësirën e përbashkët.</string>
+    <string name="settings_drc_title">Kompresor</string>
 </resources>

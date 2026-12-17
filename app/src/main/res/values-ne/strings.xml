@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">विश्वव्यापी सेटिङ प्रयोग गर्नुहोस्</string>
     <string name="drc_station_use_global_summary">विश्वव्यापी: %1$s</string>
     <string name="settings_drc_desc">आवाजको अचानक वृद्धि सहज बनाउनुहोस् (जस्तै शान्त कार्यक्रमहरूमा चर्को विज्ञापन)</string>
-    <string name="settings_drc_title">गतिशील दायरा कम्प्रेसन</string>
-    <string name="label_high">उच्च</string>
+<string name="label_high">उच्च</string>
     <string name="label_low">न्यून</string>
     <string name="label_medium">मध्यम</string>
     <string name="label_sensitivity">संवेदनशीलता</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">कुनै फोल्डर चयन गरिएको छैन। रेकर्डिङ एप भण्डारणमा सुरक्षित गरिनेछ।</string>
     <string name="recording_saf_picker_unavailable">यो यन्त्रमा फोल्डर पिकर उपलब्ध छैन। रेकर्डिङ एप भण्डारणमा सुरक्षित गरिनेछ।</string>
     <string name="recording_saved_app_storage">रेकर्डिङ एप भण्डारणमा सुरक्षित गरियो। साझा भण्डारणमा प्रतिलिपि गर्न रेकर्डिङहरूमा "फोल्डरमा निर्यात गर्नुहोस्" प्रयोग गर्नुहोस्।</string>
+    <string name="settings_drc_title">कम्प्रेसर</string>
 </resources>

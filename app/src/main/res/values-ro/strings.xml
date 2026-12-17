@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Folosește setarea globală</string>
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="settings_drc_desc">Atenuează salturile bruște de volum (de ex. reclame puternice în timpul emisiunilor liniștite)</string>
-    <string name="settings_drc_title">Compresie interval dinamic</string>
-    <string name="label_high">Ridicată</string>
+<string name="label_high">Ridicată</string>
     <string name="label_low">Scăzută</string>
     <string name="label_medium">Medie</string>
     <string name="label_sensitivity">Sensibilitate</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Niciun folder selectat. Înregistrarea va fi salvată în spațiul de stocare al aplicației.</string>
     <string name="recording_saf_picker_unavailable">Selectorul de foldere nu este disponibil pe acest dispozitiv. Înregistrarea va fi salvată în spațiul de stocare al aplicației.</string>
     <string name="recording_saved_app_storage">Înregistrare salvată în spațiul de stocare al aplicației. Folosește „Exportă în folder” în Înregistrări pentru a o copia în spațiul partajat.</string>
+    <string name="settings_drc_title">Compresor</string>
 </resources>

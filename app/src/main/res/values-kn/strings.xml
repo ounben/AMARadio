@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">ಜಾಗತಿಕ ಸೆಟ್ಟಿಂಗ್ ಬಳಸಿ</string>
     <string name="drc_station_use_global_summary">ಜಾಗತಿಕ: %1$s</string>
     <string name="settings_drc_desc">ಹಠಾತ್ ವಾಲ್ಯೂಮ್ ಏರಿಳಿತಗಳನ್ನು ಮೃದುಗೊಳಿಸಿ (ಉದಾ. ಶಾಂತ ಕಾರ್ಯಕ್ರಮಗಳ ಸಮಯದಲ್ಲಿ ಜೋರಾದ ಜಾಹೀರಾತುಗಳು)</string>
-    <string name="settings_drc_title">ಡೈನಾಮಿಕ್ ರೇಂಜ್ ಕಂಪ್ರೆಷನ್</string>
-    <string name="label_high">ಹೆಚ್ಚು</string>
+<string name="label_high">ಹೆಚ್ಚು</string>
     <string name="label_low">ಕಡಿಮೆ</string>
     <string name="label_medium">ಮಧ್ಯಮ</string>
     <string name="label_sensitivity">ಸೂಕ್ಷ್ಮತೆ</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">ಯಾವುದೇ ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಿಲ್ಲ. ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಆ್ಯಪ್ ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ.</string>
     <string name="recording_saf_picker_unavailable">ಈ ಸಾಧನದಲ್ಲಿ ಫೋಲ್ಡರ್ ಪಿಕರ್ ಲಭ್ಯವಿಲ್ಲ. ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಆ್ಯಪ್ ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ.</string>
     <string name="recording_saved_app_storage">ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಆ್ಯಪ್ ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ. ಹಂಚಿದ ಸಂಗ್ರಹಣೆಗೆ ನಕಲಿಸಲು ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಲ್ಲಿ "ಫೋಲ್ಡರ್‌ಗೆ ರಫ್ತು ಮಾಡಿ" ಬಳಸಿ.</string>
+    <string name="settings_drc_title">ಕಂಪ್ರೆಸರ್</string>
 </resources>

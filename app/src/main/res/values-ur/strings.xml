@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">عالمی ترتیب استعمال کریں</string>
     <string name="drc_station_use_global_summary">عالمی: %1$s</string>
     <string name="settings_drc_desc">آواز میں اچانک اضافے کو ہموار کریں (مثلاً خاموش پروگراموں کے دوران تیز اشتہارات)</string>
-    <string name="settings_drc_title">ڈائنامک رینج کمپریشن</string>
-    <string name="label_high">زیادہ</string>
+<string name="label_high">زیادہ</string>
     <string name="label_low">کم</string>
     <string name="label_medium">درمیانی</string>
     <string name="label_sensitivity">حساسیت</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">کوئی فولڈر منتخب نہیں کیا گیا۔ ریکارڈنگ ایپ اسٹوریج میں محفوظ کی جائے گی۔</string>
     <string name="recording_saf_picker_unavailable">اس ڈیوائس پر فولڈر چننے والا دستیاب نہیں ہے</string>
     <string name="recording_saved_app_storage">ریکارڈنگ ایپ اسٹوریج میں محفوظ ہو گئی۔ مشترکہ اسٹوریج میں کاپی کرنے کے لیے ریکارڈنگز میں "فولڈر میں برآمد کریں" استعمال کریں۔</string>
+    <string name="settings_drc_title">کمپریسر</string>
 </resources>

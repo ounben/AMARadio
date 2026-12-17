@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Usar axuste global</string>
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="settings_drc_desc">Suaviza os saltos de volume repentinos (p. ex., anuncios altos durante programas tranquilos)</string>
-    <string name="settings_drc_title">Compresión de rango dinámico</string>
-    <string name="label_high">Alta</string>
+<string name="label_high">Alta</string>
     <string name="label_low">Baixa</string>
     <string name="label_medium">Media</string>
     <string name="label_sensitivity">Sensibilidade</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Non se seleccionou ningún cartafol. A gravación gardarase no almacenamento da aplicación.</string>
     <string name="recording_saf_picker_unavailable">O selector de cartafoles non está dispoñible neste dispositivo. A gravación gardarase no almacenamento da aplicación.</string>
     <string name="recording_saved_app_storage">Gravación gardada no almacenamento da aplicación. Usa "Exportar ao cartafol" en Gravacións para copiala no almacenamento compartido.</string>
+    <string name="settings_drc_title">Compresor</string>
 </resources>

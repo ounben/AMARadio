@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Úsáid socrú domhanda</string>
     <string name="drc_station_use_global_summary">Domhanda: %1$s</string>
     <string name="settings_drc_desc">Maolaíonn sé léimeanna tobanna toirte (e.g. fógraí glóracha le linn clár ciúin)</string>
-    <string name="settings_drc_title">Comhbhrú raon dinimiciúil</string>
-    <string name="label_high">Ard</string>
+<string name="label_high">Ard</string>
     <string name="label_low">Íseal</string>
     <string name="label_medium">Meánach</string>
     <string name="label_sensitivity">Íogaireacht</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Níor roghnaíodh aon fhillteán. Sábhálfar an taifeadadh i stóras na haipe.</string>
     <string name="recording_saf_picker_unavailable">Níl roghnóir fillteán ar fáil ar an ngléas seo. Sábhálfar an taifeadadh i stóras na haipe.</string>
     <string name="recording_saved_app_storage">Taifeadadh sábháilte i stóras na haipe. Bain úsáid as "Easpórtáil chuig fillteán" i dTaifeadtaí chun é a chóipeáil chuig stóras comhroinnte.</string>
+    <string name="settings_drc_title">Comhbhrúiteoir</string>
 </resources>

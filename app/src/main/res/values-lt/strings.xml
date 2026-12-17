@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Naudoti visuotinį nustatymą</string>
     <string name="drc_station_use_global_summary">Visuotinis: %1$s</string>
     <string name="settings_drc_desc">Sušvelnina staigius garsumo šuolius (pvz., garsią reklamą tylių laidų metu)</string>
-    <string name="settings_drc_title">Dinaminio diapazono glaudinimas</string>
-    <string name="label_high">Aukšta</string>
+<string name="label_high">Aukšta</string>
     <string name="label_low">Žema</string>
     <string name="label_medium">Vidutinė</string>
     <string name="label_sensitivity">Jautrumas</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Aplankas nepasirinktas. Įrašas bus išsaugotas programos saugykloje.</string>
     <string name="recording_saf_picker_unavailable">Aplanko parinkiklis šiame įrenginyje negalimas. Įrašas bus išsaugotas programos saugykloje.</string>
     <string name="recording_saved_app_storage">Įrašas išsaugotas programos saugykloje. Norėdami nukopijuoti jį į bendrinamą saugyklą, Įrašuose naudokite „Eksportuoti į aplanką“.</string>
+    <string name="settings_drc_title">Kompresorius</string>
 </resources>

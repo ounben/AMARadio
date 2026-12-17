@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Nota alþjóðlega stillingu</string>
     <string name="drc_station_use_global_summary">Alþjóðlegt: %1$s</string>
     <string name="settings_drc_desc">Jafnar út skyndileg hljóðstyrksstökk (t.d. háværar auglýsingar í hljóðlátum þáttum)</string>
-    <string name="settings_drc_title">Kviksviðsþjöppun</string>
-    <string name="label_high">Há</string>
+<string name="label_high">Há</string>
     <string name="label_low">Lág</string>
     <string name="label_medium">Miðlungs</string>
     <string name="label_sensitivity">Næmni</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Engin mappa valin. Upptaka verður vistuð í appgeymslu.</string>
     <string name="recording_saf_picker_unavailable">Möppuval er ekki tiltækt á þessu tæki. Upptaka verður vistuð í appgeymslu.</string>
     <string name="recording_saved_app_storage">Upptaka vistuð í appgeymslu. Notaðu "Flytja út í möppu" í Upptökum til að afrita hana á sameiginlega geymslu.</string>
+    <string name="settings_drc_title">Þjappa</string>
 </resources>

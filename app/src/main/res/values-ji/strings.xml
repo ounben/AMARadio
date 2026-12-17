@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">ניצן גלאָבאַלע אײַנשטעלונג</string>
     <string name="drc_station_use_global_summary">גלאָבאַל: %1$s</string>
     <string name="settings_drc_desc">גלײַכט אויס פּלוצעמדיקע הילכיקייט-שפּרונגען (למשל הויכע רעקלאַמעס בײַ שטילע פּראָגראַמען)</string>
-    <string name="settings_drc_title">דינאַמישער פֿאַרנעם-קאָמפּרעסיע</string>
-    <string name="label_high">הויך</string>
+<string name="label_high">הויך</string>
     <string name="label_low">נידעריק</string>
     <string name="label_medium">מיטל</string>
     <string name="label_sensitivity">סענסיטיוויטי</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">קיין טעקע נישט אויסגעקליבן. רעקאָרדינג וועט געהיט ווערן אין אַפּ-סטאָרידזש.</string>
     <string name="recording_saf_picker_unavailable">טעקע-אויסוואַל איז נישט פֿאַראַן אויף דעם מכשיר. רעקאָרדינג וועט געהיט ווערן אין אַפּ-סטאָרידזש.</string>
     <string name="recording_saved_app_storage">רעקאָרדינג געהיט אין אַפּ-סטאָרידזש. ניצט „אַרויספֿירן אין אַ טעקע“ אין רעקאָרדינגס כּדי עס צו קאָפּירן אין געטיילטן סטאָרידזש.</string>
+    <string name="settings_drc_title">קאָמפּרעסאָר</string>
 </resources>

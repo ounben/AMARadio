@@ -583,8 +583,7 @@
     <string name="drc_station_use_global">Usar ajuste global</string>
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="settings_drc_desc">Suaviza los saltos repentinos de volumen (p. ej., anuncios altos durante programas tranquilos)</string>
-    <string name="settings_drc_title">Compresión de rango dinámico</string>
-    <string name="label_high">Alta</string>
+<string name="label_high">Alta</string>
     <string name="label_low">Baja</string>
     <string name="label_medium">Media</string>
     <string name="label_sensitivity">Sensibilidad</string>
@@ -629,4 +628,5 @@
     <string name="recording_saf_cancelled_fallback">No se seleccionó ninguna carpeta. La grabación se guardará en el almacenamiento de la app.</string>
     <string name="recording_saf_picker_unavailable">El selector de carpetas no está disponible en este dispositivo. La grabación se guardará en el almacenamiento de la app.</string>
     <string name="recording_saved_app_storage">Grabación guardada en el almacenamiento de la app. Usa "Exportar a carpeta" en Grabaciones para copiarla al almacenamiento compartido.</string>
+    <string name="settings_drc_title">Compresor</string>
 </resources>

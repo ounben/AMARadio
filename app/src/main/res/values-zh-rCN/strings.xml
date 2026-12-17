@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">使用全局设置</string>
     <string name="drc_station_use_global_summary">全局：%1$s</string>
     <string name="settings_drc_desc">平滑突然的音量跳变（例如安静节目中响亮的广告）</string>
-    <string name="settings_drc_title">动态范围压缩</string>
-    <string name="label_high">高</string>
+<string name="label_high">高</string>
     <string name="label_low">低</string>
     <string name="label_medium">中</string>
     <string name="label_sensitivity">灵敏度</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">未选择文件夹。录音将保存在应用存储中。</string>
     <string name="recording_saf_picker_unavailable">此设备上没有可用的文件夹选择器。录音将保存在应用存储中。</string>
     <string name="recording_saved_app_storage">录音已保存在应用存储中。请在“录音”中使用“导出到文件夹”将其复制到共享存储。</string>
+    <string name="settings_drc_title">压缩器</string>
 </resources>

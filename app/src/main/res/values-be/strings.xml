@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Выкарыстоўваць глабальную наладу</string>
     <string name="drc_station_use_global_summary">Глабальна: %1$s</string>
     <string name="settings_drc_desc">Згладжванне раптоўных скокаў гучнасці (напрыклад, гучная рэклама падчас ціхіх праграм)</string>
-    <string name="settings_drc_title">Сціск дынамічнага дыяпазону</string>
-    <string name="label_high">Высокі</string>
+<string name="label_high">Высокі</string>
     <string name="label_low">Нізкі</string>
     <string name="label_medium">Сярэдні</string>
     <string name="label_sensitivity">Адчувальнасць</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Папка не выбрана. Запіс будзе захаваны ў сховішчы праграмы.</string>
     <string name="recording_saf_picker_unavailable">Сродак выбару папак недаступны на гэтай прыладзе. Запіс будзе захаваны ў сховішчы праграмы.</string>
     <string name="recording_saved_app_storage">Запіс захаваны ў сховішчы праграмы. Каб скапіяваць яго ў агульнае сховішча, выкарыстоўвайце "Экспартаваць у папку" ў Запісах.</string>
+    <string name="settings_drc_title">Кампрэсар</string>
 </resources>

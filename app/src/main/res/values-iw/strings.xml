@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">השתמש בהגדרה גלובלית</string>
     <string name="drc_station_use_global_summary">גלובלי: %1$s</string>
     <string name="settings_drc_desc">מחליק קפיצות פתאומיות בעוצמת הקול (למשל פרסומות רועשות בתוכניות שקטות)</string>
-    <string name="settings_drc_title">דחיסת טווח דינמי</string>
-    <string name="label_high">גבוהה</string>
+<string name="label_high">גבוהה</string>
     <string name="label_low">נמוכה</string>
     <string name="label_medium">בינונית</string>
     <string name="label_sensitivity">רגישות</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">לא נבחרה תיקייה. ההקלטה תישמר באחסון האפליקציה.</string>
     <string name="recording_saf_picker_unavailable">בוחר התיקיות אינו זמין במכשיר זה. ההקלטה תישמר באחסון האפליקציה.</string>
     <string name="recording_saved_app_storage">ההקלטה נשמרה באחסון האפליקציה. השתמש ב-„ייצוא לתיקייה” בהקלטות כדי להעתיק אותה לאחסון משותף.</string>
+    <string name="settings_drc_title">מדחס</string>
 </resources>

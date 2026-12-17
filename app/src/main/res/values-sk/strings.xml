@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Použiť globálne nastavenie</string>
     <string name="drc_station_use_global_summary">Globálne: %1$s</string>
     <string name="settings_drc_desc">Vyhladzuje náhle skoky hlasitosti (napr. hlasné reklamy počas tichých relácií)</string>
-    <string name="settings_drc_title">Kompresia dynamického rozsahu</string>
-    <string name="label_high">Vysoká</string>
+<string name="label_high">Vysoká</string>
     <string name="label_low">Nízka</string>
     <string name="label_medium">Stredná</string>
     <string name="label_sensitivity">Citlivosť</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Nie je vybratý žiadny priečinok. Záznam sa uloží do úložiska aplikácie.</string>
     <string name="recording_saf_picker_unavailable">Výber priečinka nie je na tomto zariadení k dispozícii. Záznam sa uloží do úložiska aplikácie.</string>
     <string name="recording_saved_app_storage">Záznam uložený v úložisku aplikácie. Ak ho chcete skopírovať do zdieľaného úložiska, použite v Nahrávkach možnosť "Exportovať do priečinka".</string>
+    <string name="settings_drc_title">Kompresor</string>
 </resources>

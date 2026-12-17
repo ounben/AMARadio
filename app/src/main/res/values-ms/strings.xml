@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Gunakan tetapan global</string>
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="settings_drc_desc">Lancar lonjakan kelantangan secara tiba-tiba (cth. iklan kuat semasa rancangan tenang)</string>
-    <string name="settings_drc_title">Pemampatan julat dinamik</string>
-    <string name="label_high">Tinggi</string>
+<string name="label_high">Tinggi</string>
     <string name="label_low">Rendah</string>
     <string name="label_medium">Sederhana</string>
     <string name="label_sensitivity">Kepekaan</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Tiada folder dipilih. Rakaman akan disimpan dalam storan apl.</string>
     <string name="recording_saf_picker_unavailable">Pemilih folder tidak tersedia pada peranti ini. Rakaman akan disimpan dalam storan apl.</string>
     <string name="recording_saved_app_storage">Rakaman disimpan dalam storan apl. Gunakan "Eksport ke folder" dalam Rakaman untuk menyalinnya ke storan kongsi.</string>
+    <string name="settings_drc_title">Pemampat</string>
 </resources>

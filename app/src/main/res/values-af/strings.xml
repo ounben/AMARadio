@@ -588,8 +588,7 @@
     <string name="drc_station_use_global">Gebruik globale instelling</string>
     <string name="drc_station_use_global_summary">Globaal: %1$s</string>
     <string name="settings_drc_desc">Maak skielike volumespronge glad (bv. harde advertensies tydens stil programme)</string>
-    <string name="settings_drc_title">Dinamiese omvangkompressie</string>
-    <string name="label_high">Hoog</string>
+<string name="label_high">Hoog</string>
     <string name="label_low">Laag</string>
     <string name="label_medium">Medium</string>
     <string name="label_sensitivity">Sensitiwiteit</string>
@@ -634,4 +633,5 @@
     <string name="recording_saf_cancelled_fallback">Geen vouer gekies nie. Opname sal in appberging gestoor word.</string>
     <string name="recording_saf_picker_unavailable">Vouerkieser is nie op hierdie toestel beskikbaar nie. Opname sal in appberging gestoor word.</string>
     <string name="recording_saved_app_storage">Opname gestoor in appberging. Gebruik "Voer uit na vouer" in Opnames om dit na gedeelde berging te kopieer.</string>
+    <string name="settings_drc_title">Kompressor</string>
 </resources>

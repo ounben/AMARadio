@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Izmantot globālo iestatījumu</string>
     <string name="drc_station_use_global_summary">Globālais: %1$s</string>
     <string name="settings_drc_desc">Izlīdzina pēkšņus skaļuma lēcienus (piem., skaļas reklāmas klusu raidījumu laikā)</string>
-    <string name="settings_drc_title">Dinamiskā diapazona kompresija</string>
-    <string name="label_high">Augsta</string>
+<string name="label_high">Augsta</string>
     <string name="label_low">Zema</string>
     <string name="label_medium">Vidēja</string>
     <string name="label_sensitivity">Jutīgums</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Nav atlasīta neviena mape. Ieraksts tiks saglabāts lietotnes krātuvē.</string>
     <string name="recording_saf_picker_unavailable">Mapju atlasītājs šajā ierīcē nav pieejams. Ieraksts tiks saglabāts lietotnes krātuvē.</string>
     <string name="recording_saved_app_storage">Ieraksts saglabāts lietotnes krātuvē. Lai kopētu to koplietotā krātuvē, Ierakstos izmantojiet "Eksportēt uz mapi".</string>
+    <string name="settings_drc_title">Kompresors</string>
 </resources>

@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">ගෝලීය සැකසුම භාවිත කරන්න</string>
     <string name="drc_station_use_global_summary">ගෝලීය: %1$s</string>
     <string name="settings_drc_desc">හදිසි ශබ්ද වැඩිවීම් මෘදු කරන්න (උදා. නිහඬ වැඩසටහන් අතරතුර ඝෝෂාකාරී දැන්වීම්)</string>
-    <string name="settings_drc_title">ගතික පරාස සම්පීඩනය</string>
-    <string name="label_high">ඉහළ</string>
+<string name="label_high">ඉහළ</string>
     <string name="label_low">පහළ</string>
     <string name="label_medium">මධ්‍යම</string>
     <string name="label_sensitivity">සංවේදීතාව</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">ෆෝල්ඩරයක් තෝරා නැත. පටිගත කිරීම ඇප් ආචයනයේ සුරැකෙනු ඇත.</string>
     <string name="recording_saf_picker_unavailable">මෙම උපාංගයේ ෆෝල්ඩර තේරීම ලබා ගත නොහැක. පටිගත කිරීම ඇප් ආචයනයේ සුරැකෙනු ඇත.</string>
     <string name="recording_saved_app_storage">පටිගත කිරීම ඇප් ආචයනයේ සුරකින ලදී. හවුල් ආචයනයට පිටපත් කිරීමට පටිගත කිරීම් තුළ "ෆෝල්ඩරයට අපනයනය කරන්න" භාවිත කරන්න.</string>
+    <string name="settings_drc_title">කම්ප්‍රෙසරය</string>
 </resources>

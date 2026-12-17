@@ -585,8 +585,7 @@
     <string name="drc_station_use_global">Използване на глобална настройка</string>
     <string name="drc_station_use_global_summary">Глобално: %1$s</string>
     <string name="settings_drc_desc">Изглаждане на внезапни скокове на звука (напр. силни реклами по време на тихи предавания)</string>
-    <string name="settings_drc_title">Компресия на динамичния диапазон</string>
-    <string name="label_high">Висока</string>
+<string name="label_high">Висока</string>
     <string name="label_low">Ниска</string>
     <string name="label_medium">Средна</string>
     <string name="label_sensitivity">Чувствителност</string>
@@ -631,4 +630,5 @@
     <string name="recording_saf_cancelled_fallback">Няма избрана папка. Записът ще бъде запазен в хранилището на приложението.</string>
     <string name="recording_saf_picker_unavailable">Инструментът за избор на папки не е наличен на това устройство. Записът ще бъде запазен в хранилището на приложението.</string>
     <string name="recording_saved_app_storage">Записът е запазен в хранилището на приложението. Използвайте "Експортиране в папка" в Записи, за да го копирате в споделеното хранилище.</string>
+    <string name="settings_drc_title">Компресор</string>
 </resources>

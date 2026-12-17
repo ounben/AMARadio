@@ -585,8 +585,7 @@
     <string name="drc_station_use_global">Sebenzisa isilungiselelo somhlaba wonke</string>
     <string name="drc_station_use_global_summary">Umhlaba wonke: %1$s</string>
     <string name="settings_drc_desc">Kwehlisa ukukhuphuka kwevolumu kungazelelwe (isb. izikhangiso ezizwakala kakhulu ezinhlelweni ezithule)</string>
-    <string name="settings_drc_title">Ukucindezelwa kwebanga eliguquguqukayo</string>
-    <string name="label_high">Phezulu</string>
+<string name="label_high">Phezulu</string>
     <string name="label_low">Phansi</string>
     <string name="label_medium">Maphakathi</string>
     <string name="label_sensitivity">Ukuzwela</string>
@@ -631,4 +630,5 @@
     <string name="recording_saf_cancelled_fallback">Ayikho ifolda ekhethiwe. Okurekhodiwe kuzolondolozwa kusitoreji sohlelo lokusebenza.</string>
     <string name="recording_saf_picker_unavailable">Isikhethi sefolda asitholakali kule divayisi. Okurekhodiwe kuzolondolozwa kusitoreji sohlelo lokusebenza.</string>
     <string name="recording_saved_app_storage">Okurekhodiwe kulondolozwe kusitoreji sohlelo lokusebenza. Sebenzisa okuthi "Thumela kufolda" kokuthi Okurekhodiwe ukuze ukukopishele kusitoreji okwabelwanayo.</string>
+    <string name="settings_drc_title">I-compressor</string>
 </resources>

@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">जागतिक सेटिंग वापरा</string>
     <string name="drc_station_use_global_summary">जागतिक: %1$s</string>
     <string name="settings_drc_desc">आवाजातील अचानक होणारे बदल सौम्य करा (उदा. शांत कार्यक्रमांदरम्यान मोठ्या आवाजातील जाहिराती)</string>
-    <string name="settings_drc_title">डायनॅमिक रेंज कॉम्प्रेशन</string>
-    <string name="label_high">उच्च</string>
+<string name="label_high">उच्च</string>
     <string name="label_low">कमी</string>
     <string name="label_medium">मध्यम</string>
     <string name="label_sensitivity">संवेदनशीलता</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">कोणतेही फोल्डर निवडलेले नाही. रेकॉर्डिंग ॲप स्टोरेजमध्ये सेव्ह केले जाईल.</string>
     <string name="recording_saf_picker_unavailable">या डिव्हाइसवर फोल्डर पिकर उपलब्ध नाही. रेकॉर्डिंग ॲप स्टोरेजमध्ये सेव्ह केले जाईल.</string>
     <string name="recording_saved_app_storage">रेकॉर्डिंग ॲप स्टोरेजमध्ये सेव्ह केले आहे. शेअर केलेल्या स्टोरेजमध्ये कॉपी करण्यासाठी रेकॉर्डिंग्जमध्ये "फोल्डरमध्ये निर्यात करा" वापरा.</string>
+    <string name="settings_drc_title">कंप्रेसर</string>
 </resources>

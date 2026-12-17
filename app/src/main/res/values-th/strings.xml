@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">ใช้การตั้งค่าส่วนกลาง</string>
     <string name="drc_station_use_global_summary">ส่วนกลาง: %1$s</string>
     <string name="settings_drc_desc">ทำให้ระดับเสียงที่พุ่งขึ้นกะทันหันนุ่มนวลขึ้น (เช่น โฆษณาเสียงดังระหว่างรายการที่เงียบ)</string>
-    <string name="settings_drc_title">การบีบอัดช่วงไดนามิก</string>
-    <string name="label_high">สูง</string>
+<string name="label_high">สูง</string>
     <string name="label_low">ต่ำ</string>
     <string name="label_medium">ปานกลาง</string>
     <string name="label_sensitivity">ความไว</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">ไม่ได้เลือกโฟลเดอร์ การบันทึกจะถูกบันทึกไว้ในที่เก็บข้อมูลของแอป</string>
     <string name="recording_saf_picker_unavailable">ไม่รองรับตัวเลือกโฟลเดอร์บนอุปกรณ์นี้ การบันทึกจะถูกบันทึกไว้ในที่เก็บข้อมูลของแอป</string>
     <string name="recording_saved_app_storage">บันทึกการอัดไว้ในที่เก็บข้อมูลของแอปแล้ว ใช้ "ส่งออกไปยังโฟลเดอร์" ในรายการบันทึกเพื่อคัดลอกไปยังที่เก็บข้อมูลที่ใช้ร่วมกัน</string>
+    <string name="settings_drc_title">คอมเพรสเซอร์</string>
 </resources>

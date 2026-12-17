@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">Yi amfani da saitin gama-gari</string>
     <string name="drc_station_use_global_summary">Gama-gari: %1$s</string>
     <string name="settings_drc_desc">Yana daidaita ƙaruwar ƙarar sauti kwatsam (misali tallace-tallace masu ƙarfi yayin shirye-shiryen shiru)</string>
-    <string name="settings_drc_title">Matsa lamba mai ƙarfi</string>
-    <string name="label_high">Babba</string>
+<string name="label_high">Babba</string>
     <string name="label_low">Ƙarami</string>
     <string name="label_medium">Matsakaici</string>
     <string name="label_sensitivity">Hankali</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">Ba a zaɓi babban fayil ba. Za a adana rikodin a ma\'ajiyar manhaja.</string>
     <string name="recording_saf_picker_unavailable">Babu mai zaɓen babban fayil a wannan na\'urar. Za a adana rikodin a ma\'ajiyar manhaja.</string>
     <string name="recording_saved_app_storage">An adana rikodin a ma\'ajiyar manhaja. Yi amfani da "Fitarwa zuwa babban fayil" a cikin Rikodi don kwafa shi zuwa ma\'ajiyar da aka raba.</string>
+    <string name="settings_drc_title">Compressor</string>
 </resources>

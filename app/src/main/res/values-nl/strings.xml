@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Globale instelling gebruiken</string>
     <string name="drc_station_use_global_summary">Globaal: %1$s</string>
     <string name="settings_drc_desc">Vlakt plotselinge volumesprongen af (bijv. luide reclame tijdens rustige programma\'s)</string>
-    <string name="settings_drc_title">Compressie van dynamisch bereik</string>
-    <string name="label_high">Hoog</string>
+<string name="label_high">Hoog</string>
     <string name="label_low">Laag</string>
     <string name="label_medium">Gemiddeld</string>
     <string name="label_sensitivity">Gevoeligheid</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Geen map geselecteerd. De opname wordt opgeslagen in de app-opslag.</string>
     <string name="recording_saf_picker_unavailable">Mapkiezer is niet beschikbaar op dit apparaat. De opname wordt opgeslagen in de app-opslag.</string>
     <string name="recording_saved_app_storage">Opname opgeslagen in app-opslag. Gebruik "Exporteren naar map" in Opnamen om deze naar gedeelde opslag te kopiëren.</string>
+    <string name="settings_drc_title">Compressor</string>
 </resources>

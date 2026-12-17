@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">Sebenzisa useto lwehlabathi</string>
     <string name="drc_station_use_global_summary">Ihlabathi jikelele: %1$s</string>
     <string name="settings_drc_desc">Luthambisa ukunyuka kwesandi ngequbuliso (umz. iintengiso ezikhwazayo kwiinkqubo ezizolileyo)</string>
-    <string name="settings_drc_title">Uxinzelelo loluhlu oluguquguqukayo</string>
-    <string name="label_high">Phezulu</string>
+<string name="label_high">Phezulu</string>
     <string name="label_low">Phantsi</string>
     <string name="label_medium">Phakathi</string>
     <string name="label_sensitivity">Uvakalelo</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">Akukho folda ikhethiweyo. Ushicilelo luya kugcinwa kwisitoreji se-app.</string>
     <string name="recording_saf_picker_unavailable">Isikhethi sefolda asifumaneki kwesi sixhobo. Ushicilelo luya kugcinwa kwisitoreji se-app.</string>
     <string name="recording_saved_app_storage">Ushicilelo lugcinwe kwisitoreji se-app. Sebenzisa "Thumela kwifolda" kwiiRekhodi ukuze ulukopele kwisitoreji ekwabelwana ngaso.</string>
+    <string name="settings_drc_title">I-compressor</string>
 </resources>

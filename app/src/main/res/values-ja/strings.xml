@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">全体設定を使用</string>
     <string name="drc_station_use_global_summary">全体: %1$s</string>
     <string name="settings_drc_desc">突然の音量の急上昇を滑らかにします（静かな番組中の大音量のCMなど）</string>
-    <string name="settings_drc_title">ダイナミックレンジ圧縮</string>
-    <string name="label_high">高</string>
+<string name="label_high">高</string>
     <string name="label_low">低</string>
     <string name="label_medium">中</string>
     <string name="label_sensitivity">感度</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">フォルダが選択されていません。録音はアプリストレージに保存されます。</string>
     <string name="recording_saf_picker_unavailable">この端末ではフォルダピッカーを利用できません。録音はアプリストレージに保存されます。</string>
     <string name="recording_saved_app_storage">録音はアプリストレージに保存されました。共有ストレージにコピーするには、録音の「フォルダにエクスポート」を使用してください。</string>
+    <string name="settings_drc_title">コンプレッサー</string>
 </resources>

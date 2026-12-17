@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Koristi globalnu postavku</string>
     <string name="drc_station_use_global_summary">Globalno: %1$s</string>
     <string name="settings_drc_desc">Ublažava nagle skokove glasnoće (npr. glasne reklame tijekom tihih emisija)</string>
-    <string name="settings_drc_title">Kompresija dinamičkog raspona</string>
-    <string name="label_high">Visoko</string>
+<string name="label_high">Visoko</string>
     <string name="label_low">Nisko</string>
     <string name="label_medium">Srednje</string>
     <string name="label_sensitivity">Osjetljivost</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Nije odabrana nijedna mapa. Snimka će biti spremljena u pohranu aplikacije.</string>
     <string name="recording_saf_picker_unavailable">Birač mapa nije dostupan na ovom uređaju. Snimka će biti spremljena u pohranu aplikacije.</string>
     <string name="recording_saved_app_storage">Snimka je spremljena u pohranu aplikacije. Koristite "Izvezi u mapu" u Snimkama da biste je kopirali u zajedničku pohranu.</string>
+    <string name="settings_drc_title">Kompresor</string>
 </resources>

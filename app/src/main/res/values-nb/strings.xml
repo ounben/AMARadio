@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Bruk global innstilling</string>
     <string name="drc_station_use_global_summary">Globalt: %1$s</string>
     <string name="settings_drc_desc">Jevner ut plutselige volumhopp (f.eks. høye reklamer under rolige programmer)</string>
-    <string name="settings_drc_title">Dynamisk områdekomprimering</string>
-    <string name="label_high">Høy</string>
+<string name="label_high">Høy</string>
     <string name="label_low">Lav</string>
     <string name="label_medium">Middels</string>
     <string name="label_sensitivity">Følsomhet</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Ingen mappe valgt. Opptaket lagres i applagring.</string>
     <string name="recording_saf_picker_unavailable">Mappevelger er ikke tilgjengelig på denne enheten. Opptaket lagres i applagring.</string>
     <string name="recording_saved_app_storage">Opptak lagret i applagring. Bruk "Eksporter til mappe" i Opptak for å kopiere det til delt lagring.</string>
+    <string name="settings_drc_title">Kompressor</string>
 </resources>

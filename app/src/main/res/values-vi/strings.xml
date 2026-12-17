@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Dùng cài đặt chung</string>
     <string name="drc_station_use_global_summary">Chung: %1$s</string>
     <string name="settings_drc_desc">Làm dịu các mức tăng âm lượng đột ngột (ví dụ: quảng cáo lớn khi chương trình đang yên tĩnh)</string>
-    <string name="settings_drc_title">Nén dải động</string>
-    <string name="label_high">Cao</string>
+<string name="label_high">Cao</string>
     <string name="label_low">Thấp</string>
     <string name="label_medium">Trung bình</string>
     <string name="label_sensitivity">Độ nhạy</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Chưa chọn thư mục nào. Bản ghi sẽ được lưu trong bộ nhớ ứng dụng.</string>
     <string name="recording_saf_picker_unavailable">Trình chọn thư mục không khả dụng trên thiết bị này. Bản ghi sẽ được lưu trong bộ nhớ ứng dụng.</string>
     <string name="recording_saved_app_storage">Đã lưu bản ghi trong bộ nhớ ứng dụng. Dùng "Xuất ra thư mục" trong Bản ghi để sao chép sang bộ nhớ dùng chung.</string>
+    <string name="settings_drc_title">Bộ nén</string>
 </resources>

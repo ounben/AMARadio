@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">Jiri ntọala zuru ụwa ọnụ</string>
     <string name="drc_station_use_global_summary">Zuru ụwa ọnụ: %1$s</string>
     <string name="settings_drc_desc">Na-eme ka mmụba ụda na mberede dị nro (dịka mgbasa ozi na-ada ụda n\'oge mmemme dị jụụ)</string>
-    <string name="settings_drc_title">Mkpakọ oke dị ike</string>
-    <string name="label_high">Elu</string>
+<string name="label_high">Elu</string>
     <string name="label_low">Dị ala</string>
     <string name="label_medium">Ọkara</string>
     <string name="label_sensitivity">Mmetụta</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">Ahọpụtaghị folda ọ bụla. A ga-echekwa ndekọ na nchekwa ngwa.</string>
     <string name="recording_saf_picker_unavailable">Nhọrọ folda adịghị na ngwaọrụ a. A ga-echekwa ndekọ na nchekwa ngwa.</string>
     <string name="recording_saved_app_storage">Echekwara ndekọ na nchekwa ngwa. Jiri "Bupụ na folda" na Ndekọ iji detuo ya na nchekwa ekekọrịtara.</string>
+    <string name="settings_drc_title">Compressor</string>
 </resources>

@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Użyj ustawienia globalnego</string>
     <string name="drc_station_use_global_summary">Globalnie: %1$s</string>
     <string name="settings_drc_desc">Wygładza nagłe skoki głośności (np. głośne reklamy podczas cichych audycji)</string>
-    <string name="settings_drc_title">Kompresja zakresu dynamiki</string>
-    <string name="label_high">Wysoka</string>
+<string name="label_high">Wysoka</string>
     <string name="label_low">Niska</string>
     <string name="label_medium">Średnia</string>
     <string name="label_sensitivity">Czułość</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Nie wybrano folderu. Nagranie zostanie zapisane w pamięci aplikacji.</string>
     <string name="recording_saf_picker_unavailable">Selektor folderów nie jest dostępny na tym urządzeniu. Nagranie zostanie zapisane w pamięci aplikacji.</string>
     <string name="recording_saved_app_storage">Nagranie zapisano w pamięci aplikacji. Aby skopiować je do pamięci współdzielonej, użyj opcji „Eksportuj do folderu” w Nagraniach.</string>
+    <string name="settings_drc_title">Kompresor</string>
 </resources>

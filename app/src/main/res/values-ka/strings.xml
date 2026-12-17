@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">გლობალური პარამეტრის გამოყენება</string>
     <string name="drc_station_use_global_summary">გლობალური: %1$s</string>
     <string name="settings_drc_desc">არბილებს ხმის უეცარ ნახტომებს (მაგ. ხმამაღალი რეკლამები წყნარ გადაცემებში)</string>
-    <string name="settings_drc_title">დინამიური დიაპაზონის კომპრესია</string>
-    <string name="label_high">მაღალი</string>
+<string name="label_high">მაღალი</string>
     <string name="label_low">დაბალი</string>
     <string name="label_medium">საშუალო</string>
     <string name="label_sensitivity">მგრძნობელობა</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">საქაღალდე არჩეული არ არის. ჩანაწერი შეინახება აპის მეხსიერებაში.</string>
     <string name="recording_saf_picker_unavailable">საქაღალდის ამომრჩევი მიუწვდომელია ამ მოწყობილობაზე. ჩანაწერი შეინახება აპის მეხსიერებაში.</string>
     <string name="recording_saved_app_storage">ჩანაწერი შენახულია აპის მეხსიერებაში. საზიარო მეხსიერებაში დასაკოპირებლად ჩანაწერებში გამოიყენეთ „საქაღალდეში ექსპორტი“.</string>
+    <string name="settings_drc_title">კომპრესორი</string>
 </resources>

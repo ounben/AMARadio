@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">ကမ္ဘာလုံးဆိုင်ရာ ဆက်တင်ကို သုံးရန်</string>
     <string name="drc_station_use_global_summary">ကမ္ဘာလုံးဆိုင်ရာ: %1$s</string>
     <string name="settings_drc_desc">ရုတ်တရတ် အသံခုန်တက်မှုများကို ညှိပေးသည် (ဥပမာ တိတ်ဆိတ်သော အစီအစဉ်များအတွင်း ကျယ်လောင်သော ကြော်ငြာများ)</string>
-    <string name="settings_drc_title">ဒိုင်းနမစ် အကွာအဝေး ချုံ့မှု</string>
-    <string name="label_high">မြင့်</string>
+<string name="label_high">မြင့်</string>
     <string name="label_low">နိမ့်</string>
     <string name="label_medium">အလယ်အလတ်</string>
     <string name="label_sensitivity">ထိလွယ်ရှလွယ်မှု</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">ဖိုင်တွဲ ရွေးချယ်ထားခြင်း မရှိပါ။ အသံသွင်းမှုကို အက်ပ်သိုလှောင်မှုတွင် သိမ်းဆည်းပါမည်။</string>
     <string name="recording_saf_picker_unavailable">ဤစက်ပစ္စည်းတွင် ဖိုင်တွဲရွေးချယ်စရာ မရရှိနိုင်ပါ။ အသံသွင်းမှုကို အက်ပ်သိုလှောင်မှုတွင် သိမ်းဆည်းပါမည်။</string>
     <string name="recording_saved_app_storage">အသံသွင်းမှုကို အက်ပ်သိုလှောင်မှုတွင် သိမ်းဆည်းထားသည်။ မျှဝေထားသော သိုလှောင်မှုသို့ ကူးယူရန် အသံသွင်းမှုများရှိ "ဖိုင်တွဲသို့ တင်ပို့ရန်" ကို အသုံးပြုပါ။</string>
+    <string name="settings_drc_title">Compressor</string>
 </resources>

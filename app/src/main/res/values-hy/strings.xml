@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Օգտագործել ընդհանուր կարգավորումը</string>
     <string name="drc_station_use_global_summary">Ընդհանուր. %1$s</string>
     <string name="settings_drc_desc">Հարթեցնում է ձայնի հանկարծակի թռիչքները (օրինակ՝ բարձր գովազդները հանգիստ հաղորդումների ժամանակ)</string>
-    <string name="settings_drc_title">Դինամիկ միջակայքի սեղմում</string>
-    <string name="label_high">Բարձր</string>
+<string name="label_high">Բարձր</string>
     <string name="label_low">Ցածր</string>
     <string name="label_medium">Միջին</string>
     <string name="label_sensitivity">Զգայունություն</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Թղթապանակ ընտրված չէ։ Ձայնագրությունը կպահվի հավելվածի պահեստում։</string>
     <string name="recording_saf_picker_unavailable">Թղթապանակի ընտրիչը հասանելի չէ այս սարքում։ Ձայնագրությունը կպահվի հավելվածի պահեստում։</string>
     <string name="recording_saved_app_storage">Ձայնագրությունը պահված է հավելվածի պահեստում։ Ընդհանուր պահեստ պատճենելու համար Ձայնագրություններում օգտագործեք «Արտահանել թղթապանակ»։</string>
+    <string name="settings_drc_title">Կոմպրեսոր</string>
 </resources>

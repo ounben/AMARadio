@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Kasuta globaalset seadistust</string>
     <string name="drc_station_use_global_summary">Globaalne: %1$s</string>
     <string name="settings_drc_desc">Silub äkilisi helitugevuse hüppeid (nt valjud reklaamid vaiksete saadete ajal)</string>
-    <string name="settings_drc_title">Dünaamilise ulatuse tihendamine</string>
-    <string name="label_high">Kõrge</string>
+<string name="label_high">Kõrge</string>
     <string name="label_low">Madal</string>
     <string name="label_medium">Keskmine</string>
     <string name="label_sensitivity">Tundlikkus</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Kausta pole valitud. Salvestis salvestatakse rakenduse salvestusruumi.</string>
     <string name="recording_saf_picker_unavailable">Kaustavalija pole selles seadmes saadaval. Salvestis salvestatakse rakenduse salvestusruumi.</string>
     <string name="recording_saved_app_storage">Salvestis on salvestatud rakenduse salvestusruumi. Selle kopeerimiseks jagatud salvestusruumi kasuta jaotises Salvestised valikut "Ekspordi kausta".</string>
+    <string name="settings_drc_title">Kompressor</string>
 </resources>

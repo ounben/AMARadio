@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Erabili ezarpen globala</string>
     <string name="drc_station_use_global_summary">Globala: %1$s</string>
     <string name="settings_drc_desc">Leundu bat-bateko bolumen-jauziak (adibidez, iragarki ozenak saio lasaietan)</string>
-    <string name="settings_drc_title">Barruti dinamikoko konpresioa</string>
-    <string name="label_high">Altua</string>
+<string name="label_high">Altua</string>
     <string name="label_low">Baxua</string>
     <string name="label_medium">Ertaina</string>
     <string name="label_sensitivity">Sentikortasuna</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Ez da karpetarik hautatu. Grabazioa aplikazioaren biltegian gordeko da.</string>
     <string name="recording_saf_picker_unavailable">Karpeta-hautatzailea ez dago erabilgarri gailu honetan. Grabazioa aplikazioaren biltegian gordeko da.</string>
     <string name="recording_saved_app_storage">Grabazioa aplikazioaren biltegian gorde da. Erabili "Esportatu karpetara" Grabazioak atalean biltegiratze partekatuan kopiatzeko.</string>
+    <string name="settings_drc_title">Konpresorea</string>
 </resources>

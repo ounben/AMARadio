@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">গ্লোবেল ছেটিং ব্যৱহাৰ কৰক</string>
     <string name="drc_station_use_global_summary">গ্লোবেল: %1$s</string>
     <string name="settings_drc_desc">হঠাতে ভলিউম বাঢ়ি যোৱা মসৃণ কৰক (যেনে শান্ত অনুষ্ঠানৰ সময়ত জোৰেৰে চলা বিজ্ঞাপন)</string>
-    <string name="settings_drc_title">ডাইনামিক ৰেঞ্জ কম্প্ৰেছন</string>
-    <string name="label_high">উচ্চ</string>
+<string name="label_high">উচ্চ</string>
     <string name="label_low">নিম্ন</string>
     <string name="label_medium">মধ্যম</string>
     <string name="label_sensitivity">সংবেদনশীলতা</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">কোনো ফোল্ডাৰ নিৰ্বাচিত কৰা হোৱা নাই। ৰেকৰ্ডিং এপ ষ্ট\'ৰেজত সংৰক্ষণ কৰা হ\'ব।</string>
     <string name="recording_saf_picker_unavailable">এই ডিভাইচত ফোল্ডাৰ পিকাৰ উপলব্ধ নহয়। ৰেকৰ্ডিং এপ ষ্ট\'ৰেজত সংৰক্ষণ কৰা হ\'ব।</string>
     <string name="recording_saved_app_storage">ৰেকৰ্ডিং এপ ষ্ট\'ৰেজত সংৰক্ষণ কৰা হ\'ল। ইয়াক শ্বেয়াৰ্ড ষ্ট\'ৰেজলৈ কপি কৰিবলৈ ৰেকৰ্ডিংসমূহত "ফোল্ডাৰলৈ ৰপ্তানি কৰক" ব্যৱহাৰ কৰক।</string>
+    <string name="settings_drc_title">কম্প্ৰেছৰ</string>
 </resources>

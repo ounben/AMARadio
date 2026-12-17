@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Global sozlamadan foydalanish</string>
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="settings_drc_desc">Ovoz balandligining keskin sakrashlarini tekislaydi (mas. sokin dasturlardagi baland reklamalar)</string>
-    <string name="settings_drc_title">Dinamik diapazonni siqish</string>
-    <string name="label_high">Yuqori</string>
+<string name="label_high">Yuqori</string>
     <string name="label_low">Past</string>
     <string name="label_medium">O‘rta</string>
     <string name="label_sensitivity">Sezuvchanlik</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Hech qanday jild tanlanmadi. Yozuv ilova xotirasiga saqlanadi.</string>
     <string name="recording_saf_picker_unavailable">Bu qurilmada jild tanlagich mavjud emas. Yozuv ilova xotirasiga saqlanadi.</string>
     <string name="recording_saved_app_storage">Yozuv ilova xotirasiga saqlandi. Umumiy xotiraga nusxalash uchun Yozuvlar bo‘limida «Jildga eksport qilish» bandidan foydalaning.</string>
+    <string name="settings_drc_title">Kompressor</string>
 </resources>

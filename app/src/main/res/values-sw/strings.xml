@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Tumia mpangilio wa kimataifa</string>
     <string name="drc_station_use_global_summary">Kimataifa: %1$s</string>
     <string name="settings_drc_desc">Hulainisha ongezeko la ghafla la sauti (k.m. matangazo makali wakati wa vipindi tulivu)</string>
-    <string name="settings_drc_title">Mfinyazo wa masafa yanayobadilika</string>
-    <string name="label_high">Juu</string>
+<string name="label_high">Juu</string>
     <string name="label_low">Chini</string>
     <string name="label_medium">Wastani</string>
     <string name="label_sensitivity">Unyeti</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Hakuna folda iliyochaguliwa. Rekodi itahifadhiwa kwenye hifadhi ya programu.</string>
     <string name="recording_saf_picker_unavailable">Kiteua folda hakipatikani kwenye kifaa hiki. Rekodi itahifadhiwa kwenye hifadhi ya programu.</string>
     <string name="recording_saved_app_storage">Rekodi imehifadhiwa kwenye hifadhi ya programu. Tumia "Hamisha kwenye folda" katika Rekodi ili kuinakili kwenye hifadhi iliyoshirikiwa.</string>
+    <string name="settings_drc_title">Kifinyizi</string>
 </resources>

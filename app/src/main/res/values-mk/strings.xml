@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Користи глобална поставка</string>
     <string name="drc_station_use_global_summary">Глобално: %1$s</string>
     <string name="settings_drc_desc">Ги измазнува ненадејните скокови на гласноста (на пр. гласни реклами за време на тивки емисии)</string>
-    <string name="settings_drc_title">Компресија на динамички опсег</string>
-    <string name="label_high">Високо</string>
+<string name="label_high">Високо</string>
     <string name="label_low">Ниско</string>
     <string name="label_medium">Средно</string>
     <string name="label_sensitivity">Чувствителност</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Не е избрана папка. Снимката ќе се зачува во складиштето на апликацијата.</string>
     <string name="recording_saf_picker_unavailable">Избирачот на папки не е достапен на овој уред. Снимката ќе се зачува во складиштето на апликацијата.</string>
     <string name="recording_saved_app_storage">Снимката е зачувана во складиштето на апликацијата. Користете „Извези во папка“ во Снимки за да ја копирате во споделено складиште.</string>
+    <string name="settings_drc_title">Компресор</string>
 </resources>

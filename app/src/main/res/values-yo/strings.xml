@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">Lo ètò àgbáyé</string>
     <string name="drc_station_use_global_summary">Àgbáyé: %1$s</string>
     <string name="settings_drc_desc">Mú kí ìgbòkè ìwọ̀n ohùn lójijì rọ̀ (f.a. ìpolówó aláriwo nígbà àwọn ètò dídákẹ́jẹ́ẹ́)</string>
-    <string name="settings_drc_title">Ìfúnpọ̀ ìwọ̀n àtìpọ̀</string>
-    <string name="label_high">Gíga</string>
+<string name="label_high">Gíga</string>
     <string name="label_low">Kékéré</string>
     <string name="label_medium">Àárín</string>
     <string name="label_sensitivity">Ìfàmọ́ra</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">Ko si folda ti a yan. A o fi gbigbasilẹ pamọ sori ibi ipamọ app.</string>
     <string name="recording_saf_picker_unavailable">Oluyan folda ko si lori ẹrọ yii. A o fi gbigbasilẹ pamọ sori ibi ipamọ app.</string>
     <string name="recording_saved_app_storage">A ti fi gbigbasilẹ pamọ sori ibi ipamọ app. Lo "Sọ si folda" ninu Awọn gbigbasilẹ lati daakọ rẹ si ibi ipamọ pinpin.</string>
+    <string name="settings_drc_title">Compressor</string>
 </resources>

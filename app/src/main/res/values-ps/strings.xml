@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">نړیوال ترتیب وکاروئ</string>
     <string name="drc_station_use_global_summary">نړیوال: %1$s</string>
     <string name="settings_drc_desc">د غږ ناڅاپي زیاتوالی نرم کړئ (د بېلګې په توګه د ارامو خپرونو پر مهال لوړ اعلانونه)</string>
-    <string name="settings_drc_title">د متحرک حد کمپریشن</string>
-    <string name="label_high">لوړ</string>
+<string name="label_high">لوړ</string>
     <string name="label_low">ټیټ</string>
     <string name="label_medium">منځنی</string>
     <string name="label_sensitivity">حساسیت</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">هیڅ فولډر ونه ټاکل شو. ثبتول به د اپلیکیشن په زېرمه کې خوندي شي.</string>
     <string name="recording_saf_picker_unavailable">د فولډر غوره کوونکی په دې وسیله کې شتون نلري. ثبتول به د اپلیکیشن په زېرمه کې خوندي شي.</string>
     <string name="recording_saved_app_storage">ثبتول د اپلیکیشن په زېرمه کې خوندي شول. شریکې زېرمې ته د کاپي کولو لپاره په ریکارډونو کې له «فولډر ته صادر کړئ» څخه کار واخلئ.</string>
+    <string name="settings_drc_title">کمپرسور</string>
 </resources>

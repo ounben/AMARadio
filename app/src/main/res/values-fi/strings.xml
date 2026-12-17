@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Käytä yleistä asetusta</string>
     <string name="drc_station_use_global_summary">Yleinen: %1$s</string>
     <string name="settings_drc_desc">Tasoittaa äkillisiä äänenvoimakkuuden hyppyjä (esim. kovat mainokset hiljaisten ohjelmien aikana)</string>
-    <string name="settings_drc_title">Dynaamisen alueen pakkaus</string>
-    <string name="label_high">Korkea</string>
+<string name="label_high">Korkea</string>
     <string name="label_low">Matala</string>
     <string name="label_medium">Keskitaso</string>
     <string name="label_sensitivity">Herkkyys</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Kansiota ei valittu. Tallenne tallennetaan sovelluksen tallennustilaan.</string>
     <string name="recording_saf_picker_unavailable">Kansionvalitsin ei ole käytettävissä tällä laitteella. Tallenne tallennetaan sovelluksen tallennustilaan.</string>
     <string name="recording_saved_app_storage">Tallenne on tallennettu sovelluksen tallennustilaan. Kopioi se jaettuun tallennustilaan valitsemalla Tallenteet-kohdassa "Vie kansioon".</string>
+    <string name="settings_drc_title">Kompressori</string>
 </resources>

@@ -585,8 +585,7 @@
     <string name="drc_station_use_global">Koristi globalnu postavku</string>
     <string name="drc_station_use_global_summary">Globalno: %1$s</string>
     <string name="settings_drc_desc">Izgladite nagle skokove jačine zvuka (npr. glasne reklame tokom tihih programa)</string>
-    <string name="settings_drc_title">Kompresija dinamičkog raspona</string>
-    <string name="label_high">Visoko</string>
+<string name="label_high">Visoko</string>
     <string name="label_low">Nisko</string>
     <string name="label_medium">Srednje</string>
     <string name="label_sensitivity">Osjetljivost</string>
@@ -631,4 +630,5 @@
     <string name="recording_saf_cancelled_fallback">Nije odabran nijedan folder. Snimak će biti sačuvan u pohrani aplikacije.</string>
     <string name="recording_saf_picker_unavailable">Birač foldera nije dostupan na ovom uređaju. Snimak će biti sačuvan u pohrani aplikacije.</string>
     <string name="recording_saved_app_storage">Snimak je sačuvan u pohrani aplikacije. Koristite "Izvezi u folder" u Snimcima da ga kopirate u dijeljenu pohranu.</string>
+    <string name="settings_drc_title">Kompresor</string>
 </resources>

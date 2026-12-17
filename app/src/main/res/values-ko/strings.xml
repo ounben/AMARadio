@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">전역 설정 사용</string>
     <string name="drc_station_use_global_summary">전역: %1$s</string>
     <string name="settings_drc_desc">갑작스러운 음량 급증을 부드럽게 줄입니다(예: 조용한 프로그램 중 큰 광고)</string>
-    <string name="settings_drc_title">다이내믹 레인지 압축</string>
-    <string name="label_high">높음</string>
+<string name="label_high">높음</string>
     <string name="label_low">낮음</string>
     <string name="label_medium">중간</string>
     <string name="label_sensitivity">민감도</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">선택한 폴더가 없습니다. 녹음이 앱 저장소에 저장됩니다.</string>
     <string name="recording_saf_picker_unavailable">이 기기에서 폴더 선택기를 사용할 수 없습니다. 녹음이 앱 저장소에 저장됩니다.</string>
     <string name="recording_saved_app_storage">녹음이 앱 저장소에 저장되었습니다. 공유 저장소에 복사하려면 녹음에서 "폴더로 내보내기"를 사용하세요.</string>
+    <string name="settings_drc_title">컴프레서</string>
 </resources>

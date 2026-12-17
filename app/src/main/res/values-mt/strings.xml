@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Uża l-issettjar globali</string>
     <string name="drc_station_use_global_summary">Globali: %1$s</string>
     <string name="settings_drc_desc">Ittaffi żidiet f\'daqqa fil-volum (eż. reklami qawwija waqt programmi kwieti)</string>
-    <string name="settings_drc_title">Kompressjoni tal-firxa dinamika</string>
-    <string name="label_high">Għoli</string>
+<string name="label_high">Għoli</string>
     <string name="label_low">Baxx</string>
     <string name="label_medium">Medju</string>
     <string name="label_sensitivity">Sensittività</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">L-ebda folder magħżul. Ir-reġistrazzjoni se tiġi salvata fil-ħażna tal-app.</string>
     <string name="recording_saf_picker_unavailable">Folder picker mhux disponibbli fuq dan l-apparat. Ir-reġistrazzjoni se tiġi salvata fil-ħażna tal-app.</string>
     <string name="recording_saved_app_storage">Reġistrazzjoni salvata fil-ħażna tal-app. Uża "Esporta lejn folder" fir-Reġistrazzjonijiet biex tikkopjaha fil-ħażna kondiviża.</string>
+    <string name="settings_drc_title">Kompressur</string>
 </resources>

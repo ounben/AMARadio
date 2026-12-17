@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Gamitin ang pandaigdigang setting</string>
     <string name="drc_station_use_global_summary">Pandaigdigan: %1$s</string>
     <string name="settings_drc_desc">Pinapakalma ang biglaang pagtaas ng volume (hal. malalakas na patalastas sa tahimik na programa)</string>
-    <string name="settings_drc_title">Dynamic range compression</string>
-    <string name="label_high">Mataas</string>
+<string name="label_high">Mataas</string>
     <string name="label_low">Mababa</string>
     <string name="label_medium">Katamtaman</string>
     <string name="label_sensitivity">Sensitivity</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Walang napiling folder. Ise-save ang recording sa storage ng app.</string>
     <string name="recording_saf_picker_unavailable">Hindi available ang folder picker sa device na ito. Ise-save ang recording sa storage ng app.</string>
     <string name="recording_saved_app_storage">Na-save ang recording sa storage ng app. Gamitin ang "I-export sa folder" sa Recordings para kopyahin ito sa nakabahaging storage.</string>
+    <string name="settings_drc_title">Compressor</string>
 </resources>

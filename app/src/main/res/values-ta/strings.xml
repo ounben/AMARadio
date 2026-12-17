@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">உலகளாவிய அமைப்பைப் பயன்படுத்து</string>
     <string name="drc_station_use_global_summary">உலகளாவிய: %1$s</string>
     <string name="settings_drc_desc">ஒலியளவில் திடீர் மாற்றங்களைச் சமன் செய்கிறது (எ.கா. அமைதியான நிகழ்ச்சிகளின்போது உரத்த விளம்பரங்கள்)</string>
-    <string name="settings_drc_title">டைனமிக் ரேஞ்ச் சுருக்கம்</string>
-    <string name="label_high">அதிகம்</string>
+<string name="label_high">அதிகம்</string>
     <string name="label_low">குறைவு</string>
     <string name="label_medium">நடுத்தரம்</string>
     <string name="label_sensitivity">உணர்திறன்</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">கோப்புறை எதுவும் தேர்ந்தெடுக்கப்படவில்லை. பதிவு ஆப்ஸ் சேமிப்பகத்தில் சேமிக்கப்படும்.</string>
     <string name="recording_saf_picker_unavailable">இந்தச் சாதனத்தில் கோப்புறைத் தேர்வி இல்லை. பதிவு ஆப்ஸ் சேமிப்பகத்தில் சேமிக்கப்படும்.</string>
     <string name="recording_saved_app_storage">பதிவு ஆப்ஸ் சேமிப்பகத்தில் சேமிக்கப்பட்டது. பகிரப்பட்ட சேமிப்பகத்திற்கு நகலெடுக்க, பதிவுகளில் "கோப்புறைக்கு ஏற்றுமதி செய்" என்பதைப் பயன்படுத்தவும்.</string>
+    <string name="settings_drc_title">கம்ப்ரசர்</string>
 </resources>

@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">Глобал тохиргоог ашиглах</string>
     <string name="drc_station_use_global_summary">Глобал: %1$s</string>
     <string name="settings_drc_desc">Дууны огцом өсөлтийг жигд болгоно (жнь: нам гүм нэвтрүүлгийн үеэр чанга зар сурталчилгаа)</string>
-    <string name="settings_drc_title">Динамик хүрээний шахалт</string>
-    <string name="label_high">Өндөр</string>
+<string name="label_high">Өндөр</string>
     <string name="label_low">Бага</string>
     <string name="label_medium">Дунд</string>
     <string name="label_sensitivity">Мэдрэмж</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">Хавтас сонгоогүй байна. Бичлэгийг аппын санд хадгална.</string>
     <string name="recording_saf_picker_unavailable">Энэ төхөөрөмж дээр хавтас сонгогч боломжгүй. Бичлэгийг аппын санд хадгална.</string>
     <string name="recording_saved_app_storage">Бичлэгийг аппын санд хадгаллаа. Нийтийн санд хуулахын тулд Бичлэг дотроос «Хавтас руу экспортлох» гэснийг ашиглана уу.</string>
+    <string name="settings_drc_title">Компрессор</string>
 </resources>

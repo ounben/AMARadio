@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">Globale Einstellung verwenden</string>
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="settings_drc_desc">Glättet plötzliche Lautstärkesprünge (z. B. laute Werbung während leiser Sendungen)</string>
-    <string name="settings_drc_title">Komprimierung des Dynamikbereichs</string>
-    <string name="label_high">Hoch</string>
+<string name="label_high">Hoch</string>
     <string name="label_low">Niedrig</string>
     <string name="label_medium">Mittel</string>
     <string name="label_sensitivity">Empfindlichkeit</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">Kein Ordner ausgewählt. Die Aufnahme wird im App-Speicher gespeichert.</string>
     <string name="recording_saf_picker_unavailable">Die Ordnerauswahl ist auf diesem Gerät nicht verfügbar. Die Aufnahme wird im App-Speicher gespeichert.</string>
     <string name="recording_saved_app_storage">Aufnahme im App-Speicher gespeichert. Nutze „In Ordner exportieren“ unter „Aufnahmen“, um sie in den geteilten Speicher zu kopieren.</string>
+    <string name="settings_drc_title">Kompressor</string>
 </resources>

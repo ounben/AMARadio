@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Genel ayarı kullan</string>
     <string name="drc_station_use_global_summary">Genel: %1$s</string>
     <string name="settings_drc_desc">Ani ses seviyesi artışlarını yumuşatır (örn. sessiz yayınlar sırasında yüksek sesli reklamlar)</string>
-    <string name="settings_drc_title">Dinamik aralık sıkıştırma</string>
-    <string name="label_high">Yüksek</string>
+<string name="label_high">Yüksek</string>
     <string name="label_low">Düşük</string>
     <string name="label_medium">Orta</string>
     <string name="label_sensitivity">Hassasiyet</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Klasör seçilmedi. Kayıt, uygulama depolama alanına kaydedilecek.</string>
     <string name="recording_saf_picker_unavailable">Klasör seçici bu cihazda kullanılamıyor. Kayıt, uygulama depolama alanına kaydedilecek.</string>
     <string name="recording_saved_app_storage">Kayıt, uygulama depolama alanına kaydedildi. Paylaşılan depolama alanına kopyalamak için Kayıtlar bölümünde "Klasöre aktar" seçeneğini kullanın.</string>
+    <string name="settings_drc_title">Kompresör</string>
 </resources>

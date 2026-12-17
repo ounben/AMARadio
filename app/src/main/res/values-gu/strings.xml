@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">વૈશ્વિક સેટિંગનો ઉપયોગ કરો</string>
     <string name="drc_station_use_global_summary">વૈશ્વિક: %1$s</string>
     <string name="settings_drc_desc">અચાનક થતા વોલ્યુમ ફેરફારોને સરળ બનાવો (દા.ત. શાંત કાર્યક્રમો દરમિયાન મોટી જાહેરાતો)</string>
-    <string name="settings_drc_title">ડાયનેમિક રેન્જ કમ્પ્રેશન</string>
-    <string name="label_high">ઉચ્ચ</string>
+<string name="label_high">ઉચ્ચ</string>
     <string name="label_low">નીચું</string>
     <string name="label_medium">મધ્યમ</string>
     <string name="label_sensitivity">સંવેદનશીલતા</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">કોઈ ફોલ્ડર પસંદ કર્યું નથી. રેકોર્ડિંગ એપ સ્ટોરેજમાં સાચવવામાં આવશે.</string>
     <string name="recording_saf_picker_unavailable">આ ઉપકરણ પર ફોલ્ડર પીકર ઉપલબ્ધ નથી. રેકોર્ડિંગ એપ સ્ટોરેજમાં સાચવવામાં આવશે.</string>
     <string name="recording_saved_app_storage">રેકોર્ડિંગ એપ સ્ટોરેજમાં સાચવ્યું. શેર કરેલ સ્ટોરેજમાં કૉપિ કરવા માટે રેકોર્ડિંગ્સમાં "ફોલ્ડરમાં નિકાસ કરો" નો ઉપયોગ કરો.</string>
+    <string name="settings_drc_title">કમ્પ્રેસર</string>
 </resources>

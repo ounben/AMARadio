@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">Utilitza la configuració global</string>
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="settings_drc_desc">Suavitza els salts de volum sobtats (per exemple, anuncis forts durant programes tranquils)</string>
-    <string name="settings_drc_title">Compressió de rang dinàmic</string>
-    <string name="label_high">Alta</string>
+<string name="label_high">Alta</string>
     <string name="label_low">Baixa</string>
     <string name="label_medium">Mitjana</string>
     <string name="label_sensitivity">Sensibilitat</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">No s\'ha seleccionat cap carpeta. La gravació es desarà a l\'emmagatzematge de l\'aplicació.</string>
     <string name="recording_saf_picker_unavailable">El selector de carpetes no està disponible en aquest dispositiu. La gravació es desarà a l\'emmagatzematge de l\'aplicació.</string>
     <string name="recording_saved_app_storage">Gravació desada a l\'emmagatzematge de l\'aplicació. Utilitza "Exporta a la carpeta" a Enregistraments per copiar-la a l\'emmagatzematge compartit.</string>
+    <string name="settings_drc_title">Compressor</string>
 </resources>

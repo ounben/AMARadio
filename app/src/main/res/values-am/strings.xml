@@ -585,8 +585,7 @@
     <string name="drc_station_use_global">ዓለም አቀፍ ቅንብርን ተጠቀም</string>
     <string name="drc_station_use_global_summary">ዓለም አቀፍ፦ %1$s</string>
     <string name="settings_drc_desc">ድንገተኛ የድምጽ ዝላይዎችን ያለስላሳ ያድርጉ (ለምሳሌ በጸጥታ ፕሮግራሞች ወቅት ጮክ ያሉ ማስታወቂያዎች)</string>
-    <string name="settings_drc_title">ተለዋዋጭ ክልል መጭመቂያ</string>
-    <string name="label_high">ከፍተኛ</string>
+<string name="label_high">ከፍተኛ</string>
     <string name="label_low">ዝቅተኛ</string>
     <string name="label_medium">መካከለኛ</string>
     <string name="label_sensitivity">ስሜታዊነት</string>
@@ -631,4 +630,5 @@
     <string name="recording_saf_cancelled_fallback">ምንም አቃፊ አልተመረጠም። ቀረጻ በመተግበሪያ ማከማቻ ውስጥ ይቀመጣል።</string>
     <string name="recording_saf_picker_unavailable">አቃፊ መራጭ በዚህ መሳሪያ ላይ አይገኝም። ቀረጻ በመተግበሪያ ማከማቻ ውስጥ ይቀመጣል።</string>
     <string name="recording_saved_app_storage">ቀረጻ በመተግበሪያ ማከማቻ ውስጥ ተቀምጧል። ወደ የተጋራ ማከማቻ ለመቅዳት በቀረጻዎች ውስጥ "ወደ አቃፊ ላክ" የሚለውን ይጠቀሙ።</string>
+    <string name="settings_drc_title">ኮምፕረሰር</string>
 </resources>

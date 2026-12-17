@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">ଗ୍ଲୋବାଲ୍ ସେଟିଂ ବ୍ୟବହାର କରନ୍ତୁ</string>
     <string name="drc_station_use_global_summary">ଗ୍ଲୋବାଲ୍: %1$s</string>
     <string name="settings_drc_desc">ହଠାତ୍ ଭଲ୍ୟୁମ୍ ବୃଦ୍ଧିକୁ ମସୃଣ କରନ୍ତୁ (ଯଥା ଶାନ୍ତ କାର୍ଯ୍ୟକ୍ରମ ସମୟରେ ଉଚ୍ଚ ବିଜ୍ଞାପନ)</string>
-    <string name="settings_drc_title">ଗତିଶୀଳ ପରିସର ସଙ୍କୋଚନ</string>
-    <string name="label_high">ଉଚ୍ଚ</string>
+<string name="label_high">ଉଚ୍ଚ</string>
     <string name="label_low">ନିମ୍ନ</string>
     <string name="label_medium">ମଧ୍ୟମ</string>
     <string name="label_sensitivity">ସମ୍ବେଦନଶୀଳତା</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">କୌଣସି ଫୋଲ୍ଡର ଚୟନ ହୋଇନାହିଁ। ରେକର୍ଡିଂ ଆପ୍ ଷ୍ଟୋରେଜ୍‌ରେ ସେଭ୍ ହେବ।</string>
     <string name="recording_saf_picker_unavailable">ଏହି ଡିଭାଇସ୍‌ରେ ଫୋଲ୍ଡର ପିକର୍ ଉପଲବ୍ଧ ନାହିଁ। ରେକର୍ଡିଂ ଆପ୍ ଷ୍ଟୋରେଜ୍‌ରେ ସେଭ୍ ହେବ।</string>
     <string name="recording_saved_app_storage">ରେକର୍ଡିଂ ଆପ୍ ଷ୍ଟୋରେଜ୍‌ରେ ସେଭ୍ ହୋଇଛି। ଶେୟାର୍ଡ ଷ୍ଟୋରେଜ୍‌ରେ କପି କରିବାକୁ ରେକର୍ଡିଂସ୍‌ରେ "ଫୋଲ୍ଡରକୁ ରପ୍ତାନି କରନ୍ତୁ" ବ୍ୟବହାର କରନ୍ତୁ।</string>
+    <string name="settings_drc_title">କମ୍ପ୍ରେସର୍</string>
 </resources>

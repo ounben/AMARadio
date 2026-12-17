@@ -585,8 +585,7 @@
     <string name="drc_station_use_global">Qlobal ayardan istifadə et</string>
     <string name="drc_station_use_global_summary">Qlobal: %1$s</string>
     <string name="settings_drc_desc">Ani səs artımlarını hamarlayın (məsələn, sakit proqramlar zamanı yüksək səsli reklamlar)</string>
-    <string name="settings_drc_title">Dinamik diapazonun sıxılması</string>
-    <string name="label_high">Yüksək</string>
+<string name="label_high">Yüksək</string>
     <string name="label_low">Aşağı</string>
     <string name="label_medium">Orta</string>
     <string name="label_sensitivity">Həssaslıq</string>
@@ -631,4 +630,5 @@
     <string name="recording_saf_cancelled_fallback">Heç bir qovluq seçilməyib. Yazı tətbiq yaddaşında saxlanılacaq.</string>
     <string name="recording_saf_picker_unavailable">Qovluq seçici bu cihazda əlçatan deyil. Yazı tətbiq yaddaşında saxlanılacaq.</string>
     <string name="recording_saved_app_storage">Yazı tətbiq yaddaşında saxlanıldı. Paylaşılan yaddaşa kopyalamaq üçün Yazılar bölməsində "Qovluğa ixrac et" seçimindən istifadə edin.</string>
+    <string name="settings_drc_title">Kompressor</string>
 </resources>

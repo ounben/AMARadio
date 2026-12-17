@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">استخدام الإعداد العام</string>
     <string name="drc_station_use_global_summary">عام: %1$s</string>
     <string name="settings_drc_desc">تهدئة القفزات المفاجئة في مستوى الصوت (مثل الإعلانات الصاخبة أثناء البرامج الهادئة)</string>
-    <string name="settings_drc_title">ضغط النطاق الديناميكي</string>
-    <string name="label_high">مرتفع</string>
+<string name="label_high">مرتفع</string>
     <string name="label_low">منخفض</string>
     <string name="label_medium">متوسط</string>
     <string name="label_sensitivity">الحساسية</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">لم يتم اختيار أي مجلد. سيتم حفظ التسجيل في مساحة تخزين التطبيق.</string>
     <string name="recording_saf_picker_unavailable">منتقي المجلدات غير متوفر على هذا الجهاز. سيتم حفظ التسجيل في مساحة تخزين التطبيق.</string>
     <string name="recording_saved_app_storage">تم حفظ التسجيل في مساحة تخزين التطبيق. استخدم "تصدير إلى مجلد" في التسجيلات لنسخه إلى مساحة التخزين المشتركة.</string>
+    <string name="settings_drc_title">ضاغط</string>
 </resources>

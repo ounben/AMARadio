@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Gunakan setelan global</string>
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="settings_drc_desc">Menghaluskan lonjakan volume mendadak (mis. iklan keras saat siaran pelan)</string>
-    <string name="settings_drc_title">Kompresi rentang dinamis</string>
-    <string name="label_high">Tinggi</string>
+<string name="label_high">Tinggi</string>
     <string name="label_low">Rendah</string>
     <string name="label_medium">Sedang</string>
     <string name="label_sensitivity">Kepekaan</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Tidak ada folder yang dipilih. Rekaman akan disimpan di penyimpanan aplikasi.</string>
     <string name="recording_saf_picker_unavailable">Pemilih folder tidak tersedia di perangkat ini. Rekaman akan disimpan di penyimpanan aplikasi.</string>
     <string name="recording_saved_app_storage">Rekaman disimpan di penyimpanan aplikasi. Gunakan "Ekspor ke folder" di Rekaman untuk menyalinnya ke penyimpanan bersama.</string>
+    <string name="settings_drc_title">Kompresor</string>
 </resources>

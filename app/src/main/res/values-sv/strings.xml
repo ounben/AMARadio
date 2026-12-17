@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Använd global inställning</string>
     <string name="drc_station_use_global_summary">Globalt: %1$s</string>
     <string name="settings_drc_desc">Jämnar ut plötsliga volymhopp (t.ex. högljudd reklam under tysta program)</string>
-    <string name="settings_drc_title">Dynamisk omfångskomprimering</string>
-    <string name="label_high">Hög</string>
+<string name="label_high">Hög</string>
     <string name="label_low">Låg</string>
     <string name="label_medium">Medel</string>
     <string name="label_sensitivity">Känslighet</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Ingen mapp vald. Inspelningen sparas i applagringen.</string>
     <string name="recording_saf_picker_unavailable">Mappväljaren är inte tillgänglig på den här enheten. Inspelningen sparas i applagringen.</string>
     <string name="recording_saved_app_storage">Inspelning sparad i applagringen. Använd "Exportera till mapp" i Inspelningar för att kopiera den till delad lagring.</string>
+    <string name="settings_drc_title">Kompressor</string>
 </resources>

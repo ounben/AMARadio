@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">Globális beállítás használata</string>
     <string name="drc_station_use_global_summary">Globális: %1$s</string>
     <string name="settings_drc_desc">Kisímítja a hirtelen hangerőugrásokat (pl. hangos reklámok halk műsorok alatt)</string>
-    <string name="settings_drc_title">Dinamikatartomány-tömörítés</string>
-    <string name="label_high">Magas</string>
+<string name="label_high">Magas</string>
     <string name="label_low">Alacsony</string>
     <string name="label_medium">Közepes</string>
     <string name="label_sensitivity">Érzékenység</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">Nincs kiválasztva mappa. A felvétel az alkalmazás tárhelyére lesz mentve.</string>
     <string name="recording_saf_picker_unavailable">A mappaválasztó nem érhető el ezen az eszközön. A felvétel az alkalmazás tárhelyére lesz mentve.</string>
     <string name="recording_saved_app_storage">A felvétel az alkalmazás tárhelyére lett mentve. Használja a Felvételek között az "Exportálás mappába" lehetőséget a megosztott tárhelyre másolásához.</string>
+    <string name="settings_drc_title">Kompresszor</string>
 </resources>

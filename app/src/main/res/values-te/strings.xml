@@ -584,8 +584,7 @@
     <string name="drc_station_use_global">గ్లోబల్ సెట్టింగ్‌ను ఉపయోగించండి</string>
     <string name="drc_station_use_global_summary">గ్లోబల్: %1$s</string>
     <string name="settings_drc_desc">వాల్యూమ్‌లో ఆకస్మిక పెరుగుదలలను సున్నితంగా చేస్తుంది (ఉదా. నిశ్శబ్ద కార్యక్రమాల సమయంలో బిగ్గరగా ప్రకటనలు)</string>
-    <string name="settings_drc_title">డైనమిక్ రేంజ్ కంప్రెషన్</string>
-    <string name="label_high">ఎక్కువ</string>
+<string name="label_high">ఎక్కువ</string>
     <string name="label_low">తక్కువ</string>
     <string name="label_medium">మధ్యస్థం</string>
     <string name="label_sensitivity">సున్నితత్వం</string>
@@ -630,4 +629,5 @@
     <string name="recording_saf_cancelled_fallback">ఫోల్డర్ ఏదీ ఎంచుకోబడలేదు. రికార్డింగ్ యాప్ నిల్వలో సేవ్ చేయబడుతుంది.</string>
     <string name="recording_saf_picker_unavailable">ఈ పరికరంలో ఫోల్డర్ పికర్ అందుబాటులో లేదు. రికార్డింగ్ యాప్ నిల్వలో సేవ్ చేయబడుతుంది.</string>
     <string name="recording_saved_app_storage">రికార్డింగ్ యాప్ నిల్వలో సేవ్ చేయబడింది. భాగస్వామ్య నిల్వకు కాపీ చేయడానికి రికార్డింగ్‌లలో "ఫోల్డర్‌కు ఎగుమతి చేయి" ఉపయోగించండి.</string>
+    <string name="settings_drc_title">కంప్రెసర్</string>
 </resources>

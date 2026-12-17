@@ -586,8 +586,7 @@
     <string name="drc_station_use_global">ਗਲੋਬਲ ਸੈਟਿੰਗ ਵਰਤੋ</string>
     <string name="drc_station_use_global_summary">ਗਲੋਬਲ: %1$s</string>
     <string name="settings_drc_desc">ਅਚਾਨਕ ਵਾਲੀਅਮ ਵਾਧੇ ਨੂੰ ਨਰਮ ਕਰੋ (ਜਿਵੇਂ ਸ਼ਾਂਤ ਪ੍ਰੋਗਰਾਮਾਂ ਦੌਰਾਨ ਉੱਚੇ ਇਸ਼ਤਿਹਾਰ)</string>
-    <string name="settings_drc_title">ਡਾਇਨਾਮਿਕ ਰੇਂਜ ਕੰਪਰੈਸ਼ਨ</string>
-    <string name="label_high">ਉੱਚਾ</string>
+<string name="label_high">ਉੱਚਾ</string>
     <string name="label_low">ਨੀਵਾਂ</string>
     <string name="label_medium">ਦਰਮਿਆਨਾ</string>
     <string name="label_sensitivity">ਸੰਵੇਦਨਸ਼ੀਲਤਾ</string>
@@ -632,4 +631,5 @@
     <string name="recording_saf_cancelled_fallback">ਕੋਈ ਫੋਲਡਰ ਨਹੀਂ ਚੁਣਿਆ ਗਿਆ। ਰਿਕਾਰਡਿੰਗ ਐਪ ਸਟੋਰੇਜ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਜਾਵੇਗੀ।</string>
     <string name="recording_saf_picker_unavailable">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਫੋਲਡਰ ਚੋਣਕਾਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਰਿਕਾਰਡਿੰਗ ਐਪ ਸਟੋਰੇਜ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਜਾਵੇਗੀ।</string>
     <string name="recording_saved_app_storage">ਰਿਕਾਰਡਿੰਗ ਐਪ ਸਟੋਰੇਜ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ ਹੈ। ਸਾਂਝੀ ਸਟੋਰੇਜ ਵਿੱਚ ਕਾਪੀ ਕਰਨ ਲਈ ਰਿਕਾਰਡਿੰਗਜ਼ ਵਿੱਚ "ਫੋਲਡਰ ਵਿੱਚ ਨਿਰਯਾਤ ਕਰੋ" ਵਰਤੋ।</string>
+    <string name="settings_drc_title">ਕੰਪ੍ਰੈਸਰ</string>
 </resources>
