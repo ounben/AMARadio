@@ -22,11 +22,11 @@ import kotlin.math.sqrt
 /**
  * Pure-Kotlin shake detection state machine.
  *
- * Uses two distinct acceleration peaks within [shakeWindowMs] (separated by at least
- * [minPeakGapMs]) to confirm a deliberate back-and-forth shake while filtering out
- * single bumps or placing the device down. When fed raw accelerometer data
- * (`isLinearAcceleration = false`), a low-pass gravity estimate removes 1g reliably
- * without triggering on the very first sample.
+ * Requires [requiredPeaks] (default 3) distinct, direction-reversing acceleration peaks within
+ * [shakeWindowMs] (separated by at least [minPeakGapMs]) to confirm a deliberate back-and-forth
+ * shake while filtering out single bumps, pocket jostling, or placing the device down quickly
+ * on a table. When fed raw accelerometer data (`isLinearAcceleration = false`), a low-pass
+ * gravity estimate removes 1g reliably without triggering on the very first sample.
  */
 internal class ShakeDetectionAlgorithm(
     @Volatile
@@ -45,6 +45,10 @@ internal class ShakeDetectionAlgorithm(
     private var peakCount = 0
     private var firstPeakMs = Long.MIN_VALUE
     private var lastPeakMs = Long.MIN_VALUE
+    private var lastPeakX = 0f
+    private var lastPeakY = 0f
+    private var lastPeakZ = 0f
+    private var lastPeakMag = 0f
     private var lastTriggerMs = Long.MIN_VALUE
 
     fun reset() {
@@ -52,9 +56,7 @@ internal class ShakeDetectionAlgorithm(
         gravityX = 0f
         gravityY = 0f
         gravityZ = 0f
-        peakCount = 0
-        firstPeakMs = Long.MIN_VALUE
-        lastPeakMs = Long.MIN_VALUE
+        clearPeakState()
     }
 
     /**
@@ -111,22 +113,31 @@ internal class ShakeDetectionAlgorithm(
             timestampMs < firstPeakMs ||
             (timestampMs - firstPeakMs) > shakeWindowMs
         ) {
-            firstPeakMs = timestampMs
-            lastPeakMs = timestampMs
-            peakCount = 1
-            return if (peakCount >= requiredPeaks) {
-                completeTrigger(timestampMs)
-                true
-            } else {
-                false
-            }
+            return startNewSequence(lx, ly, lz, magnitude, timestampMs)
         }
 
         if (timestampMs < lastPeakMs || (timestampMs - lastPeakMs) < minPeakGapMs) {
             return false
         }
 
+        val denom = lastPeakMag * magnitude
+        if (denom > 0f) {
+            val cosAngle = (lastPeakX * lx + lastPeakY * ly + lastPeakZ * lz) / denom
+            if (cosAngle > MAX_REVERSAL_COSINE) {
+                // If an orthogonal axis starts shaking after a lone stray bump, start a fresh sequence
+                if (peakCount == 1 && cosAngle <= SAME_DIRECTION_COSINE) {
+                    return startNewSequence(lx, ly, lz, magnitude, timestampMs)
+                }
+                // Same-direction bounce (e.g. placing phone down on a table) -> ignore
+                return false
+            }
+        }
+
         lastPeakMs = timestampMs
+        lastPeakX = lx
+        lastPeakY = ly
+        lastPeakZ = lz
+        lastPeakMag = magnitude
         peakCount++
         if (peakCount >= requiredPeaks) {
             completeTrigger(timestampMs)
@@ -135,19 +146,51 @@ internal class ShakeDetectionAlgorithm(
         return false
     }
 
-    private fun completeTrigger(timestampMs: Long) {
-        lastTriggerMs = timestampMs
+    private fun startNewSequence(
+        lx: Float,
+        ly: Float,
+        lz: Float,
+        magnitude: Float,
+        timestampMs: Long
+    ): Boolean {
+        firstPeakMs = timestampMs
+        lastPeakMs = timestampMs
+        lastPeakX = lx
+        lastPeakY = ly
+        lastPeakZ = lz
+        lastPeakMag = magnitude
+        peakCount = 1
+        return if (peakCount >= requiredPeaks) {
+            completeTrigger(timestampMs)
+            true
+        } else {
+            false
+        }
+    }
+
+    private fun clearPeakState() {
         peakCount = 0
         firstPeakMs = Long.MIN_VALUE
         lastPeakMs = Long.MIN_VALUE
+        lastPeakX = 0f
+        lastPeakY = 0f
+        lastPeakZ = 0f
+        lastPeakMag = 0f
+    }
+
+    private fun completeTrigger(timestampMs: Long) {
+        lastTriggerMs = timestampMs
+        clearPeakState()
     }
 
     companion object {
         private const val GRAVITY_ALPHA = 0.8f
-        const val DEFAULT_SHAKE_WINDOW_MS = 600L
+        private const val MAX_REVERSAL_COSINE = -0.25f
+        private const val SAME_DIRECTION_COSINE = 0.3f
+        const val DEFAULT_SHAKE_WINDOW_MS = 750L
         const val DEFAULT_MIN_PEAK_GAP_MS = 90L
         const val DEFAULT_COOLDOWN_MS = 1_500L
-        const val DEFAULT_REQUIRED_PEAKS = 2
+        const val DEFAULT_REQUIRED_PEAKS = 3
     }
 }
 
@@ -218,6 +261,33 @@ object ShakeCoordinator {
     }
 }
 
+enum class ShakeHapticStyle(
+    val timings: LongArray,
+    val amplitudes: IntArray
+) {
+    /** Single crisp pulse for station skip / random shake. */
+    STANDARD(
+        timings = longArrayOf(0L, 85L),
+        amplitudes = intArrayOf(0, 220)
+    ),
+    /** Three longer pulses so recording start is unmistakable without looking. */
+    RECORDING_START(
+        timings = longArrayOf(0L, 180L, 110L, 180L, 110L, 320L),
+        amplitudes = intArrayOf(0, 255, 0, 255, 0, 255)
+    ),
+    /** Two strong pulses so recording stop is clearly distinguishable from start. */
+    RECORDING_STOP(
+        timings = longArrayOf(0L, 240L, 120L, 240L),
+        amplitudes = intArrayOf(0, 240, 0, 240)
+    );
+
+    val totalDurationMs: Long
+        get() = timings.sum()
+
+    val pulseCount: Int
+        get() = amplitudes.count { it > 0 }
+}
+
 /**
  * Provides clear tactile confirmation when a shake gesture triggers, working in both
  * foreground and background via the system [Vibrator] with media usage attributes so it
@@ -225,8 +295,6 @@ object ShakeCoordinator {
  */
 object ShakeFeedback {
     private const val TAG = "ShakeFeedback"
-    private const val VIBRATION_DURATION_MS = 85L
-    private const val VIBRATION_AMPLITUDE = 220
 
     private fun resolveVibrator(context: Context): Vibrator? {
         return try {
@@ -253,7 +321,7 @@ object ShakeFeedback {
         }
     }
 
-    fun performHaptic(context: Context) {
+    fun performHaptic(context: Context, style: ShakeHapticStyle = ShakeHapticStyle.STANDARD) {
         try {
             val vibrator = resolveVibrator(context)
             if (vibrator == null || !vibrator.hasVibrator()) {
@@ -263,12 +331,19 @@ object ShakeFeedback {
                 return
             }
 
-            val amplitude = if (vibrator.hasAmplitudeControl()) {
-                VIBRATION_AMPLITUDE
+            val hasAmplitude = vibrator.hasAmplitudeControl()
+            val effect = if (style.timings.size == 2 && style.timings[0] == 0L) {
+                val amplitude = if (hasAmplitude) {
+                    style.amplitudes[1]
+                } else {
+                    VibrationEffect.DEFAULT_AMPLITUDE
+                }
+                VibrationEffect.createOneShot(style.timings[1], amplitude)
+            } else if (hasAmplitude) {
+                VibrationEffect.createWaveform(style.timings, style.amplitudes, -1)
             } else {
-                VibrationEffect.DEFAULT_AMPLITUDE
+                VibrationEffect.createWaveform(style.timings, -1)
             }
-            val effect = VibrationEffect.createOneShot(VIBRATION_DURATION_MS, amplitude)
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 val attrs = VibrationAttributes.Builder()
@@ -285,7 +360,10 @@ object ShakeFeedback {
                 vibrator.vibrate(effect, attrs)
             }
             if (Utils.isDebug) {
-                Log.d(TAG, "Triggered haptic feedback (${VIBRATION_DURATION_MS}ms, amplitude=$amplitude)")
+                Log.d(
+                    TAG,
+                    "Triggered haptic feedback (style=$style, pulses=${style.pulseCount}, total=${style.totalDurationMs}ms, hasAmplitude=$hasAmplitude)"
+                )
             }
         } catch (se: SecurityException) {
             Log.w(TAG, "Vibrator permission denied for haptic feedback", se)

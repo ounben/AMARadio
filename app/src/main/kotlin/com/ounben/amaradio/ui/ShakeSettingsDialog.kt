@@ -58,6 +58,7 @@ fun shakeConfigSummaryLabel(config: ShakeConfig): String {
         ShakeActionMode.OFF -> stringResource(R.string.shake_action_off)
         ShakeActionMode.NEXT -> stringResource(R.string.shake_action_next)
         ShakeActionMode.RANDOM -> stringResource(R.string.shake_action_random)
+        ShakeActionMode.RECORD -> stringResource(R.string.shake_action_record)
     }
     if (config.actionMode == ShakeActionMode.RANDOM) {
         parts += when (config.randomSource) {
@@ -131,54 +132,26 @@ fun ShakeSettingsDialog(
 
     val isEnabled = config.isEnabled
     val isRandom = config.actionMode == ShakeActionMode.RANDOM
+    val isRecord = config.actionMode == ShakeActionMode.RECORD
 
-    val actionOptions = listOf(
-        Triple(
-            ShakeActionMode.OFF,
-            stringResource(R.string.shake_action_off),
-            null
-        ),
-        Triple(
-            ShakeActionMode.NEXT,
-            stringResource(R.string.shake_action_next),
-            stringResource(R.string.shake_action_next_desc)
-        ),
-        Triple(
-            ShakeActionMode.RANDOM,
-            stringResource(R.string.shake_action_random),
-            stringResource(R.string.shake_action_random_desc)
-        )
-    )
+    val actionOptions = buildList {
+        add(ShakeActionMode.OFF to stringResource(R.string.shake_action_off))
+        add(ShakeActionMode.NEXT to stringResource(R.string.shake_action_next))
+        add(ShakeActionMode.RANDOM to stringResource(R.string.shake_action_random))
+        if (showRecorderOption) {
+            add(ShakeActionMode.RECORD to stringResource(R.string.shake_action_record))
+        }
+    }
 
     val randomSourceOptions = listOf(
-        Triple(
-            ShakeRandomSource.CURRENT_LIST,
-            stringResource(R.string.shake_random_source_current_list),
-            stringResource(R.string.shake_random_source_current_list_desc)
-        ),
-        Triple(
-            ShakeRandomSource.ALL_STATIONS,
-            stringResource(R.string.shake_random_source_all_stations),
-            stringResource(R.string.shake_random_source_all_stations_desc)
-        )
+        ShakeRandomSource.CURRENT_LIST to stringResource(R.string.shake_random_source_current_list),
+        ShakeRandomSource.ALL_STATIONS to stringResource(R.string.shake_random_source_all_stations)
     )
 
     val sensitivityOptions = listOf(
-        Triple(
-            ShakeSensitivity.LOW,
-            stringResource(R.string.label_low),
-            stringResource(R.string.shake_sensitivity_low_desc)
-        ),
-        Triple(
-            ShakeSensitivity.MEDIUM,
-            stringResource(R.string.label_medium),
-            stringResource(R.string.shake_sensitivity_medium_desc)
-        ),
-        Triple(
-            ShakeSensitivity.HIGH,
-            stringResource(R.string.label_high),
-            stringResource(R.string.shake_sensitivity_high_desc)
-        )
+        ShakeSensitivity.LOW to stringResource(R.string.label_low),
+        ShakeSensitivity.MEDIUM to stringResource(R.string.label_medium),
+        ShakeSensitivity.HIGH to stringResource(R.string.label_high)
     )
 
     AlertDialog(
@@ -206,10 +179,9 @@ fun ShakeSettingsDialog(
                 // 1. Shake Action
                 ShakeSectionHeader(title = stringResource(R.string.shake_section_action))
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    actionOptions.forEach { (mode, label, desc) ->
+                    actionOptions.forEach { (mode, label) ->
                         ShakeRadioOptionRow(
                             label = label,
-                            description = desc,
                             selected = config.actionMode == mode,
                             enabled = true,
                             onClick = {
@@ -225,10 +197,9 @@ fun ShakeSettingsDialog(
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     ShakeSectionHeader(title = stringResource(R.string.shake_section_random_source))
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        randomSourceOptions.forEach { (source, label, desc) ->
+                        randomSourceOptions.forEach { (source, label) ->
                             ShakeRadioOptionRow(
                                 label = label,
-                                description = desc,
                                 selected = config.randomSource == source,
                                 enabled = true,
                                 onClick = {
@@ -250,10 +221,9 @@ fun ShakeSettingsDialog(
                 ) {
                     ShakeSectionHeader(title = stringResource(R.string.label_sensitivity))
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        sensitivityOptions.forEach { (sensitivity, label, desc) ->
+                        sensitivityOptions.forEach { (sensitivity, label) ->
                             ShakeRadioOptionRow(
                                 label = label,
-                                description = desc,
                                 selected = config.sensitivity == sensitivity,
                                 enabled = isEnabled,
                                 onClick = {
@@ -269,7 +239,6 @@ fun ShakeSettingsDialog(
 
                     ShakeSwitchOptionRow(
                         label = stringResource(R.string.shake_work_in_background),
-                        description = stringResource(R.string.shake_work_in_background_desc),
                         checked = config.workInBackground,
                         enabled = isEnabled,
                         onCheckedChange = { checked ->
@@ -278,10 +247,9 @@ fun ShakeSettingsDialog(
                         }
                     )
 
-                    if (showRecorderOption) {
+                    if (showRecorderOption && !isRecord) {
                         ShakeSwitchOptionRow(
                             label = stringResource(R.string.shake_ignore_while_recording),
-                            description = stringResource(R.string.shake_ignore_while_recording_desc),
                             checked = config.ignoreWhileRecording,
                             enabled = isEnabled,
                             onCheckedChange = { checked ->
@@ -294,14 +262,18 @@ fun ShakeSettingsDialog(
                     if (hasVibrator) {
                         ShakeSwitchOptionRow(
                             label = stringResource(R.string.shake_haptic_feedback),
-                            description = stringResource(R.string.shake_haptic_feedback_desc),
                             checked = config.hapticFeedback,
                             enabled = isEnabled,
                             onCheckedChange = { checked ->
                                 config = config.copy(hapticFeedback = checked)
                                 ShakeSettings.saveHapticFeedback(sharedPrefs, checked)
                                 if (checked) {
-                                    com.ounben.amaradio.shake.ShakeFeedback.performHaptic(context)
+                                    val previewStyle = if (config.actionMode == ShakeActionMode.RECORD) {
+                                        com.ounben.amaradio.shake.ShakeHapticStyle.RECORDING_START
+                                    } else {
+                                        com.ounben.amaradio.shake.ShakeHapticStyle.STANDARD
+                                    }
+                                    com.ounben.amaradio.shake.ShakeFeedback.performHaptic(context, previewStyle)
                                 }
                             }
                         )
@@ -340,7 +312,6 @@ private fun ShakeSectionHeader(title: String) {
 @Composable
 private fun ShakeRadioOptionRow(
     label: String,
-    description: String?,
     selected: Boolean,
     enabled: Boolean,
     onClick: () -> Unit
@@ -355,7 +326,7 @@ private fun ShakeRadioOptionRow(
                 role = Role.RadioButton,
                 onClick = onClick
             )
-            .padding(horizontal = 4.dp, vertical = 6.dp),
+            .padding(horizontal = 4.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         RadioButton(
@@ -368,27 +339,18 @@ private fun ShakeRadioOptionRow(
             )
         )
         Spacer(modifier = Modifier.width(10.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            if (!description.isNullOrBlank()) {
-                Text(
-                    text = description,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f)
+        )
     }
 }
 
 @Composable
 private fun ShakeSwitchOptionRow(
     label: String,
-    description: String?,
     checked: Boolean,
     enabled: Boolean,
     onCheckedChange: (Boolean) -> Unit
@@ -396,30 +358,22 @@ private fun ShakeSwitchOptionRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 52.dp)
+            .heightIn(min = 48.dp)
             .toggleable(
                 value = checked,
                 enabled = enabled,
                 role = Role.Switch,
                 onValueChange = onCheckedChange
             )
-            .padding(horizontal = 4.dp, vertical = 6.dp),
+            .padding(horizontal = 4.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            if (!description.isNullOrBlank()) {
-                Text(
-                    text = description,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f)
+        )
         Spacer(modifier = Modifier.width(8.dp))
         Switch(
             checked = checked,

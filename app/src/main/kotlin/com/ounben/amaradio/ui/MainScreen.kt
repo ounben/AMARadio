@@ -309,10 +309,14 @@ fun MainScreen(
         }
     }
 
-    // Foreground Shake-to-Skip / Shake-to-Random gesture handling
+    val recordingStorageGate = com.ounben.amaradio.recorder.rememberRecordingStorageGate()
+
+    // Foreground Shake-to-Skip / Shake-to-Random / Shake-to-Record gesture handling
     val lifecycleOwner = LocalLifecycleOwner.current
     val shakeConfig = settingsUiState.shakeConfig
     val latestShakeConfig by rememberUpdatedState(shakeConfig)
+    val latestResources by rememberUpdatedState(androidx.compose.ui.platform.LocalResources.current)
+    val latestCurrentStation by rememberUpdatedState(playerUiState.currentStation)
     val latestCurrentStationUuid by rememberUpdatedState(playerUiState.currentStation?.StationUuid)
     var isAppResumed by remember {
         mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
@@ -374,7 +378,10 @@ fun MainScreen(
                             android.util.Log.w("MainScreen", "Failed to check recording state on shake", t)
                             false
                         }
-                        if (cfg.ignoreWhileRecording && recordingActive) {
+                        if (cfg.actionMode != com.ounben.amaradio.shake.ShakeActionMode.RECORD &&
+                            cfg.ignoreWhileRecording &&
+                            recordingActive
+                        ) {
                             if (Utils.isDebug) {
                                 android.util.Log.d("MainScreen", "Foreground shake ignored: recording active")
                             }
@@ -387,20 +394,53 @@ fun MainScreen(
                                 "Foreground shake triggered (action=${cfg.actionMode}, source=${cfg.randomSource}, sensitivity=${cfg.sensitivity})"
                             )
                         }
-                        if (cfg.hapticFeedback) {
-                            com.ounben.amaradio.shake.ShakeFeedback.performHaptic(context)
-                        }
                         when (cfg.actionMode) {
                             com.ounben.amaradio.shake.ShakeActionMode.NEXT -> {
+                                if (cfg.hapticFeedback) {
+                                    com.ounben.amaradio.shake.ShakeFeedback.performHaptic(context)
+                                }
                                 shakeNextOriginStationUuid = latestCurrentStationUuid
                                 pendingShakeNextAnnouncementUntilMs = android.os.SystemClock.elapsedRealtime() + 4_000L
                                 playerViewModel.skipToNext()
                             }
                             com.ounben.amaradio.shake.ShakeActionMode.RANDOM -> {
+                                if (cfg.hapticFeedback) {
+                                    com.ounben.amaradio.shake.ShakeFeedback.performHaptic(context)
+                                }
                                 performShufflePlay(
                                     forceAllDatabase = cfg.randomSource == com.ounben.amaradio.shake.ShakeRandomSource.ALL_STATIONS,
                                     announceStation = true
                                 )
+                            }
+                            com.ounben.amaradio.shake.ShakeActionMode.RECORD -> {
+                                if (!showRecorderFeature) return@ShakeDetector
+                                val recordManager = RecordManager.getInstance(context)
+                                if (recordingActive) {
+                                    if (cfg.hapticFeedback) {
+                                        com.ounben.amaradio.shake.ShakeFeedback.performHaptic(
+                                            context,
+                                            com.ounben.amaradio.shake.ShakeHapticStyle.RECORDING_STOP
+                                        )
+                                    }
+                                    recordManager.stopRecording()
+                                } else {
+                                    val station = latestCurrentStation ?: return@ShakeDetector
+                                    recordingStorageGate.runWithStorage {
+                                        if (recordManager.recordingState.value.isRecording) return@runWithStorage
+                                        com.ounben.amaradio.recorder.requestRecordingNotificationPermissionIfNeeded(context)
+                                        recordManager.startRecording(station, 0L)
+                                        if (latestShakeConfig.hapticFeedback) {
+                                            com.ounben.amaradio.shake.ShakeFeedback.performHaptic(
+                                                context,
+                                                com.ounben.amaradio.shake.ShakeHapticStyle.RECORDING_START
+                                            )
+                                        }
+                                        showAppToast(
+                                            context,
+                                            latestResources.getString(R.string.shake_recording_started, station.Name)
+                                        )
+                                    }
+                                }
                             }
                             com.ounben.amaradio.shake.ShakeActionMode.OFF -> Unit
                         }
@@ -541,8 +581,6 @@ fun MainScreen(
         if (sharedPrefHasExternalPlayer(context)) showPlayerSelectorDialog = station
         else playerViewModel.play(station)
     }
-
-    val recordingStorageGate = com.ounben.amaradio.recorder.rememberRecordingStorageGate()
 
     fun toggleRecordingShortcut() {
         if (!showRecorderFeature) return

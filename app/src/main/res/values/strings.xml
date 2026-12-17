@@ -661,6 +661,8 @@
     <string name="shake_action_next_desc">Skip to the next station in the current list</string>
     <string name="shake_action_random">Random station</string>
     <string name="shake_action_random_desc">Play a random station (also helpful for fast browsing with TalkBack)</string>
+    <string name="shake_action_record">Record current station</string>
+    <string name="shake_action_record_desc">Shake once to start recording, shake again to stop</string>
     <string name="shake_section_random_source">Random station source</string>
     <string name="shake_random_source_current_list">Current list</string>
     <string name="shake_random_source_current_list_desc">Pick from active favorites, playlist, filter, search, or full database</string>
@@ -682,5 +684,6 @@
     <string name="shake_haptic_feedback">Haptic feedback</string>
     <string name="shake_haptic_feedback_desc">Short vibration when a shake is detected</string>
     <string name="shake_ignored_recording_active">Shake ignored while recording</string>
+    <string name="shake_recording_started">Recording started: %1$s</string>
 
 </resources>

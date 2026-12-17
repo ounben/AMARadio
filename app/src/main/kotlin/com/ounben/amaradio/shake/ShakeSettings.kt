@@ -9,7 +9,8 @@ import com.ounben.amaradio.station.DataRadioStation
 enum class ShakeActionMode(val prefValue: String) {
     OFF("off"),
     NEXT("next"),
-    RANDOM("random");
+    RANDOM("random"),
+    RECORD("record");
 
     companion object {
         fun fromPrefValue(value: String?): ShakeActionMode =
@@ -32,9 +33,9 @@ enum class ShakeSensitivity(
     /** Linear acceleration magnitude threshold in m/s² (gravity removed). */
     val thresholdMetersPerSecSq: Float
 ) {
-    LOW("low", 17.5f),
-    MEDIUM("medium", 13.0f),
-    HIGH("high", 9.0f);
+    LOW("low", 27.0f),
+    MEDIUM("medium", 20.0f),
+    HIGH("high", 14.5f);
 
     companion object {
         fun fromPrefValue(value: String?): ShakeSensitivity =

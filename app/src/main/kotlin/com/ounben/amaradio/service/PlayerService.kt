@@ -409,6 +409,25 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         }
         handler = Handler(mainLooper)
         com.ounben.amaradio.shake.ShakeCoordinator.addForegroundListener(shakeForegroundListener)
+        if (com.ounben.amaradio.recorder.schedule.isRecordingFeatureEnabled(applicationContext)) {
+            serviceScope.launch {
+                var lastRecordingState: Boolean? = null
+                try {
+                    com.ounben.amaradio.recorder.RecordManager.getInstance(applicationContext)
+                        .recordingState
+                        .collect { recState ->
+                            if (lastRecordingState != recState.isRecording) {
+                                lastRecordingState = recState.isRecording
+                                handler?.post { updateBackgroundShakeDetector() }
+                            }
+                        }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    Log.w(tag, "Recording state observer for background shake failed", t)
+                }
+            }
+        }
 
         itsContext = this
 
@@ -1435,13 +1454,27 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     private fun updateBackgroundShakeDetector() {
         try {
             val config = com.ounben.amaradio.shake.ShakeSettings.load(sharedPref)
+            val recordingFeatureEnabled = com.ounben.amaradio.recorder.schedule.isRecordingFeatureEnabled(applicationContext)
+            val recordModeUnsupported =
+                config.actionMode == com.ounben.amaradio.shake.ShakeActionMode.RECORD && !recordingFeatureEnabled
             val playbackActive = currentPlayStateForShake == PlayState.Playing ||
                 currentPlayStateForShake == PlayState.PrePlaying ||
                 isTransitioning
+            val activeRecordingForShake =
+                config.actionMode == com.ounben.amaradio.shake.ShakeActionMode.RECORD &&
+                    recordingFeatureEnabled &&
+                    try {
+                        com.ounben.amaradio.recorder.RecordManager.getInstance(applicationContext)
+                            .recordingState.value.isRecording
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to check recording state in updateBackgroundShakeDetector", t)
+                        false
+                    }
             val shouldListen = config.isEnabled &&
+                !recordModeUnsupported &&
                 config.workInBackground &&
                 !com.ounben.amaradio.shake.ShakeCoordinator.isForegroundActive &&
-                playbackActive &&
+                (playbackActive || activeRecordingForShake) &&
                 com.ounben.amaradio.shake.ShakeDetector.isSupported(applicationContext)
 
             if (shouldListen) {
@@ -1474,14 +1507,18 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 }
                 return
             }
+            val recordingFeatureEnabled = com.ounben.amaradio.recorder.schedule.isRecordingFeatureEnabled(applicationContext)
             val recordingActive = try {
-                com.ounben.amaradio.recorder.schedule.isRecordingFeatureEnabled(applicationContext) &&
+                recordingFeatureEnabled &&
                     com.ounben.amaradio.recorder.RecordManager.getInstance(applicationContext).recordingState.value.isRecording
             } catch (t: Throwable) {
                 Log.w(tag, "Failed to check recording state on background shake", t)
                 false
             }
-            if (config.ignoreWhileRecording && recordingActive) {
+            if (config.actionMode != com.ounben.amaradio.shake.ShakeActionMode.RECORD &&
+                config.ignoreWhileRecording &&
+                recordingActive
+            ) {
                 if (Utils.isDebug) {
                     Log.d(tag, "Background shake ignored: recording active")
                 }
@@ -1493,15 +1530,47 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     "Background shake triggered (action=${config.actionMode}, source=${config.randomSource}, sensitivity=${config.sensitivity})"
                 )
             }
-            if (config.hapticFeedback) {
-                com.ounben.amaradio.shake.ShakeFeedback.performHaptic(applicationContext)
-            }
             when (config.actionMode) {
-                com.ounben.amaradio.shake.ShakeActionMode.NEXT -> next()
+                com.ounben.amaradio.shake.ShakeActionMode.NEXT -> {
+                    if (config.hapticFeedback) {
+                        com.ounben.amaradio.shake.ShakeFeedback.performHaptic(applicationContext)
+                    }
+                    next()
+                }
                 com.ounben.amaradio.shake.ShakeActionMode.RANDOM -> {
+                    if (config.hapticFeedback) {
+                        com.ounben.amaradio.shake.ShakeFeedback.performHaptic(applicationContext)
+                    }
                     playRandomStationFromShake(
                         fromCurrentList = config.randomSource == com.ounben.amaradio.shake.ShakeRandomSource.CURRENT_LIST
                     )
+                }
+                com.ounben.amaradio.shake.ShakeActionMode.RECORD -> {
+                    if (!recordingFeatureEnabled) return
+                    val recordManager = com.ounben.amaradio.recorder.RecordManager.getInstance(applicationContext)
+                    if (recordingActive) {
+                        if (config.hapticFeedback) {
+                            com.ounben.amaradio.shake.ShakeFeedback.performHaptic(
+                                applicationContext,
+                                com.ounben.amaradio.shake.ShakeHapticStyle.RECORDING_STOP
+                            )
+                        }
+                        recordManager.stopRecording()
+                    } else {
+                        val station = itsCurrentStation ?: run {
+                            if (Utils.isDebug) {
+                                Log.d(tag, "Background shake-to-record skipped: no current station")
+                            }
+                            return
+                        }
+                        recordManager.startRecording(station, 0L)
+                        if (config.hapticFeedback) {
+                            com.ounben.amaradio.shake.ShakeFeedback.performHaptic(
+                                applicationContext,
+                                com.ounben.amaradio.shake.ShakeHapticStyle.RECORDING_START
+                            )
+                        }
+                    }
                 }
                 com.ounben.amaradio.shake.ShakeActionMode.OFF -> Unit
             }
