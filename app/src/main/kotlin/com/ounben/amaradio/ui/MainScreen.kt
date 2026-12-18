@@ -176,7 +176,6 @@ fun MainScreen(
     )
     
     val settingsViewModel: SettingsViewModel = viewModel()
-    val filterViewModel: FilterViewModel = viewModel()
     val starredViewModel: LocalStationsViewModel = viewModel(key = "starred", factory = LocalStationsViewModelFactory(app, LocalManagerType.FAVOURITES))
     val historyViewModel: LocalStationsViewModel = viewModel(key = "history", factory = LocalStationsViewModelFactory(app, LocalManagerType.HISTORY))
     val settingsUiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
@@ -238,7 +237,6 @@ fun MainScreen(
             listRoutes = listRoutes
         )
         val liveMainState = mainViewModel.uiState.value
-        val liveSearchResults = searchViewModel.uiState.value.results
         val currentUuid = playerViewModel.uiState.value.currentStation?.StationUuid
 
         coroutineScope.launch(kotlinx.coroutines.Dispatchers.IO) {
@@ -253,100 +251,49 @@ fun MainScreen(
                     return picked?.toDataStation()
                 }
 
-                val stationToPlay: DataRadioStation? = if (forceAllDatabase) {
-                    randomFromDatabase()
-                } else {
-                    when {
-                        liveMainState.isSearching -> {
-                            com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(
-                                liveSearchResults,
-                                currentUuid
+                val stationToPlay: DataRadioStation? = if (
+                    !forceAllDatabase &&
+                    !liveMainState.isSearching &&
+                    effectiveRoute == Screen.Favourites.route
+                ) {
+                    val favState = starredViewModel.uiState.value
+                    val favStations = favState.filteredStations
+                    val picked = com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(
+                        favStations,
+                        currentUuid
+                    )
+                    if (picked != null) {
+                        val selectedListId = favState.selectedListId
+                        if (selectedListId != null) {
+                            val isolated = favStations.map { s -> s.copy().apply { playableUrl = s.playableUrl } }
+                            val queue = com.ounben.amaradio.InMemoryStationQueue(
+                                context,
+                                isolated,
+                                source = com.ounben.amaradio.service.PlaybackSource.SOURCE_FAVORITES,
+                                playlistId = selectedListId
                             )
-                        }
-                        effectiveRoute == Screen.Favourites.route -> {
-                            val favState = starredViewModel.uiState.value
-                            val favStations = favState.filteredStations
-                            val picked = com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(
-                                favStations,
-                                currentUuid
-                            )
-                            if (picked != null) {
-                                val selectedListId = favState.selectedListId
-                                if (selectedListId != null) {
-                                    val isolated = favStations.map { s -> s.copy().apply { playableUrl = s.playableUrl } }
-                                    val queue = com.ounben.amaradio.InMemoryStationQueue(
-                                        context,
-                                        isolated,
-                                        source = com.ounben.amaradio.service.PlaybackSource.SOURCE_FAVORITES,
-                                        playlistId = selectedListId
-                                    )
-                                    isolated.find { it.StationUuid == picked.StationUuid }
-                                        ?: picked.copy().apply {
-                                            playableUrl = picked.playableUrl
-                                            this.queue = queue
-                                        }
-                                } else {
-                                    picked.copy().apply {
-                                        playableUrl = picked.playableUrl
-                                        this.queue = app.favouriteManager
-                                    }
+                            isolated.find { it.StationUuid == picked.StationUuid }
+                                ?: picked.copy().apply {
+                                    playableUrl = picked.playableUrl
+                                    this.queue = queue
                                 }
-                            } else {
-                                null
-                            }
-                        }
-                        effectiveRoute == Screen.History.route -> {
-                            val picked = com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(
-                                historyViewModel.uiState.value.filteredStations,
-                                currentUuid
-                            )
-                            picked?.copy()?.apply {
+                        } else {
+                            picked.copy().apply {
                                 playableUrl = picked.playableUrl
-                                this.queue = app.historyManager
+                                this.queue = app.favouriteManager
                             }
                         }
-                        else -> {
-                            val activeSubTab = liveMainState.activeStationsSubTab
-                            if (activeSubTab >= 1) {
-                                val filterState = filterViewModel.uiState.value
-                                val currentFilterTab = filterState.tabs.getOrNull(activeSubTab - 1)
-                                    ?: filterState.tabs.getOrNull(filterState.selectedTabIndex)
-                                val filterStations = currentFilterTab?.stations
-                                if (!filterStations.isNullOrEmpty()) {
-                                    val picked = com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(
-                                        filterStations,
-                                        currentUuid
-                                    )
-                                    if (picked != null) {
-                                        val isolated = filterStations.map { s -> s.copy().apply { playableUrl = s.playableUrl } }
-                                        val queue = com.ounben.amaradio.InMemoryStationQueue(
-                                            context,
-                                            isolated,
-                                            source = com.ounben.amaradio.service.PlaybackSource.SOURCE_FILTER,
-                                            filterId = currentFilterTab.id
-                                        )
-                                        isolated.find { it.StationUuid == picked.StationUuid }
-                                            ?: picked.copy().apply {
-                                                playableUrl = picked.playableUrl
-                                                this.queue = queue
-                                            }
-                                    } else {
-                                        null
-                                    }
-                                } else {
-                                    randomFromDatabase()
-                                }
-                            } else {
-                                randomFromDatabase()
-                            }
-                        }
+                    } else {
+                        null
                     }
+                } else {
+                    randomFromDatabase()
                 }
 
                 if (Utils.isDebug) {
                     android.util.Log.d(
                         "MainScreen",
-                        "performShufflePlay(forceAll=$forceAllDatabase, activeRoute=$activeRoute, effectiveRoute=$effectiveRoute, subTab=${liveMainState.activeStationsSubTab}) -> '${stationToPlay?.Name}'"
+                        "performShufflePlay(forceAll=$forceAllDatabase, activeRoute=$activeRoute, effectiveRoute=$effectiveRoute) -> '${stationToPlay?.Name}'"
                     )
                 }
 
