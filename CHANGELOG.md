@@ -3,6 +3,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.69] - 2026-12-18
+### Added
+- **Equalizer Presets (#146)**: Added built-in audio equalizer presets (`EqualizerPreset.kt`, `InAppEqualizerManager.kt`, `AudioDialogs.kt`) with localized labels across 89 languages and unit tests (`EqualizerPresetTest`).
+- **Shake-to-Record & Enhanced Shake Detection (#195)**: Added **Start / Stop Recording** as a shake gesture action (`ShakeActionMode.RECORD`, FOSS) with distinct multi-pulse start/stop haptic patterns (`ShakeHapticStyle`), hardened 3-peak opposing-direction detection and higher sensitivity thresholds to avoid false triggers when setting the phone down, simplified `ShakeSettingsDialog`, and expanded unit tests (`ShakeDetectorUnitTest`).
+- **Android 8/9 Recording Storage & SAF Fallback (#201)**: Added `RecordingStorageHelper` (`RecordingStorageHelper.kt`, `MediaWriter.kt`, `RecordManager.kt`, `RecordingsTab.kt`, `RecordingScheduleUi.kt`, `RecordButtonWithTimer.kt`, `Dialogs.kt`, `RecordDao.kt`) with Android 8 (SDK 26) SAF folder handling, automatic app-internal storage fallback, hardened error handling/logging, localized strings across 89 languages, and unit tests (`RecordingStorageHelperTest`).
+- **Complete Backup v5 & Head-Unit Import Fallbacks**: Upgraded `BackupManager` to v5 with type-safe backup/restore of all app settings (`settingTypes`), Room `station_audio_settings` merge, post-restore refresh for locale/proxy/sync/equalizer/widgets, and full `radioAlarms` + `recordingSchedules` backup/restore (`RadioAlarmCoordinator`, `RecordingScheduleCoordinator`, `InAppEqualizerManager`); added `BackupFileHelper` with `ACTION_GET_CONTENT` and export fallbacks for car head units without system `documentsui`, plus `ACTION_VIEW` / `ACTION_SEND` `.zip` import with `backup.json` inspection and confirmation dialog (`ActivityMain`, `FavoriteListDialogs`, `BackupFileHelperTest`, `BackupManagerSettingsTest`).
+
+### Changed
+- **Adaptive Player UI & Static Fullscreen Cover (#186)**: Improved fullscreen cover, side panel, and player screens (`PlayerScreens.kt`, `MainScreen.kt`, `AdaptiveLayout.kt`, `AdaptivePreviews.kt`, `FullscreenCoverOverlay.kt`) with left-aligned text, equal 2-line title and artist typography, and `TextMeasurer`-locked static slot heights and artwork positioning so cover art and text rows never jump on station switches or delayed metadata.
+- **Localization & Documentation (#191, #195)**: Updated DRC/Compressor terminology and synchronized all new Equalizer, Recorder, Shake, and Backup strings across 89 supported languages (`values-*/strings.xml`), and added Google Play privacy policy text (`docs/Privacy/PrivacyPolicy_GooglePlay.txt`).
+
+### Fixed
+- **Shuffle & Shake List Scope (#195)**: Fixed stale closures and Settings-screen fallback in `MainScreen` shuffle/shake (`ShakeSettings.resolveEffectiveListRoute`), ensuring Shuffle selects from the active list **only** in Favorites while picking from the full station database across Stations (Local and all Filter tabs), History, and Search.
+- **Stations Active Tab Restoration**: Hoisted `FilterViewModel` to `MainScreen`, restricted `TabsScreen` auto-scrolling strictly to explicit `+` add-tab taps instead of async Room DB loads, and preserved `activeStationsSubTab` when navigating back from Favorites to Stations (`MainScreen.kt`, `MainViewModel.kt`, `TabsScreen.kt`).
+
 ## [1.68] - 2026-12-15
 ### Added
 - **Dynamic Range Compression / Night Mode (#188, #191)**: Added crash-safe real-time Dynamic Range Compression & Limiting (`DynamicRangeCompressorManager.kt`, `DynamicRangeCompressionDialog`, `StationDrcDialog`) powered by Android API 28+ `DynamicsProcessing` (1-band fullband MBC + Limiter) alongside `InAppEqualizerManager` and `VolumeNormalizationAudioProcessor`, with **Off**, **Gentle / Balanced**, and **Night Mode (Strong)** presets, global and per-station Room overrides (`StationAudioManager`, `StationAudioEntity`), explicit `AudioEffect.setEnabled` status checks, debug-gated logging, localized strings across 89 languages, and unit tests (`DynamicRangeCompressorTest`).

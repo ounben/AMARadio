@@ -1,0 +1,5 @@
+New in 1.69 (since 1.68):
+- Equalizer Presets (#146) & Shake-to-Record (#195) with refined sensitivity and start/stop haptics.
+- Complete Backup v5: Restores all settings, alarms & schedules, plus car head-unit file picker fallbacks and .zip open/share import.
+- Android 8/9 Recording (#201): Improved SAF folder handling with app-storage fallback.
+- UI & Navigation (#186, #195): Static fullscreen cover layout, Favorites-only list shuffle, and fixed Stations tab restore.
