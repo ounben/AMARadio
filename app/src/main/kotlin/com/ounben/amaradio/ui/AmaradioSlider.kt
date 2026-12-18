@@ -2,12 +2,15 @@ package com.ounben.amaradio.ui
 
 import android.util.Log
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
@@ -25,6 +28,11 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.dp
@@ -33,7 +41,8 @@ private const val SLIDER_LOG_TAG = "ama_slider"
 
 /**
  * Thin wrapper around Material 3 [Slider] using AMARadio's color scheme,
- * a generous touch-safe thumb footprint inside the slider bounds, and
+ * a generous touch-safe thumb footprint inside the slider bounds,
+ * D-Pad Left/Right stepping with a visible focus outline for TV/keyboard users, and
  * drag-safe state handling.
  */
 @Composable
@@ -58,6 +67,7 @@ fun AmaradioSlider(
     val interactionSource = remember { MutableInteractionSource() }
     val isDragged by interactionSource.collectIsDraggedAsState()
     val isPressed by interactionSource.collectIsPressedAsState()
+    val isFocused by interactionSource.collectIsFocusedAsState()
     var dragValue by remember { mutableFloatStateOf(value.coerceIn(safeRange.start, safeRange.endInclusive)) }
     var lastBoundsLog by remember { mutableStateOf("") }
 
@@ -96,6 +106,13 @@ fun AmaradioSlider(
         activeTrackColor = AmaradioAmber,
         inactiveTrackColor = MaterialTheme.colorScheme.outline
     )
+
+    val keyStepDelta = remember(safeRange, safeSteps) {
+        val span = safeRange.endInclusive - safeRange.start
+        if (span <= 0f) 0f
+        else if (safeSteps > 0) span / (safeSteps + 1)
+        else span / 20f
+    }
 
     Slider(
         state = sliderState,
@@ -139,6 +156,34 @@ fun AmaradioSlider(
         },
         modifier = modifier
             .fillMaxWidth()
+            .then(
+                if (isFocused) {
+                    Modifier
+                        .border(2.dp, AmaradioAmber, RoundedCornerShape(8.dp))
+                        .padding(horizontal = 4.dp)
+                } else {
+                    Modifier
+                }
+            )
+            .onPreviewKeyEvent { keyEvent ->
+                if (!enabled || keyStepDelta <= 0f || keyEvent.type != KeyEventType.KeyDown) {
+                    return@onPreviewKeyEvent false
+                }
+                val direction = when (keyEvent.key) {
+                    Key.DirectionLeft, Key.Minus -> -1f
+                    Key.DirectionRight, Key.Plus, Key.Equals -> 1f
+                    else -> 0f
+                }
+                if (direction == 0f) return@onPreviewKeyEvent false
+                val stepped = (displayValue + direction * keyStepDelta)
+                    .coerceIn(safeRange.start, safeRange.endInclusive)
+                if (stepped != displayValue) {
+                    dragValue = stepped
+                    onValueChange(stepped)
+                    onValueChangeFinished?.invoke()
+                }
+                true
+            }
             .systemGestureExclusion()
             .onGloballyPositioned { coords ->
                 val rect = coords.boundsInWindow()

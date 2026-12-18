@@ -635,13 +635,15 @@ fun SettingsSwitch(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
             .toggleable(
                 value = checked,
                 enabled = enabled,
                 role = Role.Switch,
                 onValueChange = onCheckedChange
             )
-            .padding(vertical = 12.dp),
+            .padding(vertical = 12.dp, horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
@@ -690,8 +692,10 @@ fun SettingsClickable(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
             .clickable { onClick() }
-            .padding(vertical = verticalPadding),
+            .padding(vertical = verticalPadding, horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
@@ -746,8 +750,10 @@ fun SettingsListPreference(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
             .clickable { showDialog = true }
-            .padding(vertical = 12.dp),
+            .padding(vertical = 12.dp, horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
@@ -799,6 +805,8 @@ fun SettingsListPreference(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
                                     .clickable { 
                                         onValueChange(entryValues[index])
                                         showDialog = false 
@@ -829,6 +837,7 @@ fun SettingsListPreference(
             confirmButton = {
                 TextButton(
                     onClick = { showDialog = false },
+                    modifier = Modifier.amaradioFocusHover(shape = RoundedCornerShape(8.dp)),
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
                 ) {
                     Text(

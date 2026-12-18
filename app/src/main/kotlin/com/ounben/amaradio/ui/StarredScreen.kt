@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
@@ -117,11 +118,13 @@ fun StarredScreen(
             Tab(
                 selected = pagerState.currentPage == 0,
                 onClick = { coroutineScope.launch { pagerState.animateScrollToPage(0) } },
+                modifier = Modifier.amaradioFocusHover(shape = RoundedCornerShape(8.dp)),
                 text = { Text(text = stringResource(R.string.nav_item_starred)) }
             )
             Tab(
                 selected = pagerState.currentPage == 1,
                 onClick = { coroutineScope.launch { pagerState.animateScrollToPage(1) } },
+                modifier = Modifier.amaradioFocusHover(shape = RoundedCornerShape(8.dp)),
                 text = { Text(text = stringResource(R.string.label_custom)) }
             )
         }
@@ -308,7 +311,9 @@ private fun StarredStationsListPane(
                     if (favUiState.stations.isNotEmpty()) {
                         Button(
                             onClick = { onAddStationsToPlaylist(activePlaylist.id) },
-                            modifier = Modifier.heightIn(min = 48.dp),
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .amaradioFocusHover(shape = RoundedCornerShape(24.dp)),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = AmaradioAmber,
                                 contentColor = Color.Black
@@ -426,7 +431,9 @@ private fun FavoritePlaylistsSidebar(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(
                     onClick = onCreateListClick,
-                    modifier = Modifier.size(48.dp),
+                    modifier = Modifier
+                        .size(48.dp)
+                        .amaradioFocusHover(shape = CircleShape),
                 ) {
                     Icon(
                         imageVector = Icons.Default.Add,
@@ -437,7 +444,9 @@ private fun FavoritePlaylistsSidebar(
                 }
                 IconButton(
                     onClick = onImportListClick,
-                    modifier = Modifier.size(48.dp),
+                    modifier = Modifier
+                        .size(48.dp)
+                        .amaradioFocusHover(shape = CircleShape),
                 ) {
                     Icon(
                         imageVector = Icons.Default.FileDownload,
@@ -448,7 +457,9 @@ private fun FavoritePlaylistsSidebar(
                 }
                 IconButton(
                     onClick = onManageListsClick,
-                    modifier = Modifier.size(48.dp),
+                    modifier = Modifier
+                        .size(48.dp)
+                        .amaradioFocusHover(shape = CircleShape),
                 ) {
                     Icon(
                         imageVector = Icons.Default.Settings,
@@ -515,6 +526,7 @@ private fun FavoriteSidebarRow(
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(8.dp))
             .background(containerColor)
+            .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
             .stationDropTarget(
                 enabled = onStationDropped != null,
                 highlightShape = RoundedCornerShape(8.dp),

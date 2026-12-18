@@ -71,7 +71,7 @@
     </queries>
 
     <application
-        android:banner="@mipmap/ic_banner"
+        android:banner="@drawable/tv_banner"
         android:name=".AMARadioApp"
         android:allowBackup="true"
         android:enableOnBackInvokedCallback="true"

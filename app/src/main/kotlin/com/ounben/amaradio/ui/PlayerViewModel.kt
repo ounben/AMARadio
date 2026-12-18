@@ -240,40 +240,67 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
     fun togglePlayPause() {
         try {
             if (PlayerServiceUtil.isPlaying()) {
-                PlayerServiceUtil.pause(PauseReason.USER)
+                pausePlayback()
             } else {
-                val app = getApplication<AMARadioApp>()
-                val current = _uiState.value.currentStation
-                if (current != null) {
-                    play(current)
-                } else if (PlaybackSource.needsDeferredRestore(app)) {
-                    viewModelScope.launch {
-                        try {
-                            val station = PlaybackSource.awaitAndGetLastPlayedStation(app)
-                                ?: app.historyManager.first
-                                ?: app.favouriteManager.first
-                                ?: app.customStationManager.first
-                            if (station != null && !PlayerServiceUtil.isPlaying()) {
-                                play(station)
-                            }
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (t: Throwable) {
-                            Log.e(TAG, "Deferred togglePlayPause() failed", t)
-                        }
-                    }
-                } else {
-                    val station = PlaybackSource.getLastPlayedStation(app)
-                        ?: app.historyManager.first
-                        ?: app.favouriteManager.first
-                        ?: app.customStationManager.first
-                    if (station != null) {
-                        play(station)
-                    }
-                }
+                playIfNotPlaying()
             }
         } catch (t: Throwable) {
             Log.e(TAG, "togglePlayPause() failed", t)
+        }
+    }
+
+    /**
+     * Starts or resumes playback only if the player is currently not playing.
+     * Prevents dedicated TV remote PLAY keys from disconnecting an active stream.
+     */
+    fun playIfNotPlaying() {
+        try {
+            if (PlayerServiceUtil.isPlaying()) return
+            val app = getApplication<AMARadioApp>()
+            val current = _uiState.value.currentStation
+            if (current != null) {
+                play(current)
+            } else if (PlaybackSource.needsDeferredRestore(app)) {
+                viewModelScope.launch {
+                    try {
+                        val station = PlaybackSource.awaitAndGetLastPlayedStation(app)
+                            ?: app.historyManager.first
+                            ?: app.favouriteManager.first
+                            ?: app.customStationManager.first
+                        if (station != null && !PlayerServiceUtil.isPlaying()) {
+                            play(station)
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "Deferred playIfNotPlaying() failed", t)
+                    }
+                }
+            } else {
+                val station = PlaybackSource.getLastPlayedStation(app)
+                    ?: app.historyManager.first
+                    ?: app.favouriteManager.first
+                    ?: app.customStationManager.first
+                if (station != null) {
+                    play(station)
+                }
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "playIfNotPlaying() failed", t)
+        }
+    }
+
+    /**
+     * Pauses playback only if the player is currently active.
+     * Prevents dedicated TV remote PAUSE/STOP keys from starting playback unintentionally.
+     */
+    fun pausePlayback() {
+        try {
+            if (PlayerServiceUtil.isPlaying()) {
+                PlayerServiceUtil.pause(PauseReason.USER)
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "pausePlayback() failed", t)
         }
     }
 

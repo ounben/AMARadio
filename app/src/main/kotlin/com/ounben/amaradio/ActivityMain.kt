@@ -3,6 +3,7 @@ package com.ounben.amaradio
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.media.AudioManager
 import android.os.Bundle
 import android.util.Log
 import android.view.KeyEvent
@@ -287,6 +288,7 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        volumeControlStream = AudioManager.STREAM_MUSIC
         try {
             enableEdgeToEdge()
         } catch (t: Throwable) {

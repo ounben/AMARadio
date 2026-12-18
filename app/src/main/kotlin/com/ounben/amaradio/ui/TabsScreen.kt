@@ -7,6 +7,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
@@ -147,6 +149,7 @@ fun TabsScreen(
                                     pagerState.animateScrollToPage(index)
                                 }
                             },
+                            modifier = Modifier.amaradioFocusHover(shape = RoundedCornerShape(8.dp)),
                             text = { 
                                 val manualCountry = try {
                                     val sp = androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
@@ -186,7 +189,9 @@ fun TabsScreen(
                         scrollToNewTabAfterCount = tabs.size
                         filterViewModel.addTab()
                     },
-                    modifier = Modifier.size(48.dp)
+                    modifier = Modifier
+                        .size(48.dp)
+                        .amaradioFocusHover(shape = CircleShape)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Add,

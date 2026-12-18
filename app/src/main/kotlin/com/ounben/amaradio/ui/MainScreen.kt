@@ -588,11 +588,38 @@ fun MainScreen(
             .onPreviewKeyEvent { keyEvent ->
                 if (keyEvent.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
 
+                val isInitialPress = keyEvent.nativeKeyEvent.repeatCount == 0
                 val hasCtrl = keyEvent.isCtrlPressed && !keyEvent.isAltPressed && !keyEvent.isMetaPressed
                 val hasNoModifiers = !keyEvent.isCtrlPressed && !keyEvent.isAltPressed &&
                     !keyEvent.isShiftPressed && !keyEvent.isMetaPressed
 
                 when {
+                    // Android TV / Google TV remote & hardware media keys (TV-PP)
+                    keyEvent.key == Key.MediaPlayPause && hasNoModifiers -> {
+                        if (isInitialPress) playerViewModel.togglePlayPause()
+                        true
+                    }
+
+                    keyEvent.key == Key.MediaPlay && hasNoModifiers -> {
+                        if (isInitialPress) playerViewModel.playIfNotPlaying()
+                        true
+                    }
+
+                    (keyEvent.key == Key.MediaPause || keyEvent.key == Key.MediaStop) && hasNoModifiers -> {
+                        if (isInitialPress) playerViewModel.pausePlayback()
+                        true
+                    }
+
+                    (keyEvent.key == Key.MediaNext || keyEvent.key == Key.ChannelUp) && hasNoModifiers -> {
+                        if (isInitialPress) playerViewModel.skipToNext()
+                        true
+                    }
+
+                    (keyEvent.key == Key.MediaPrevious || keyEvent.key == Key.ChannelDown) && hasNoModifiers -> {
+                        if (isInitialPress) playerViewModel.skipToPrevious()
+                        true
+                    }
+
                     keyEvent.key == Key.Escape && hasNoModifiers -> {
                         when {
                             isFullscreenCoverActive -> {

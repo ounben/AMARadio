@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -167,7 +168,8 @@ fun StationGainDialog(
                             },
                             modifier = Modifier
                                 .weight(1f)
-                                .heightIn(min = 40.dp),
+                                .heightIn(min = 40.dp)
+                                .amaradioFocusHover(shape = RoundedCornerShape(8.dp)),
                             border = BorderStroke(
                                 width = if (isSelected) 1.5.dp else 1.dp,
                                 color = if (isSelected) AmaradioAmber else MaterialTheme.colorScheme.outline
@@ -198,7 +200,9 @@ fun StationGainDialog(
                 TextButton(
                     onClick = { applyGain(0f) },
                     enabled = abs(sliderValue) >= 0.01f,
-                    modifier = Modifier.heightIn(min = 48.dp),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp)),
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
                 ) {
                     Text(
@@ -212,7 +216,9 @@ fun StationGainDialog(
                 }
                 TextButton(
                     onClick = onDismiss,
-                    modifier = Modifier.heightIn(min = 48.dp),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp)),
                     colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
                 ) {
                     Text(
@@ -296,7 +302,18 @@ fun InAppEqualizerDialog(
             ) {
                 // Enable / Disable Switch (Global or Per-Station Override)
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                        .toggleable(
+                            value = uiState.enabled,
+                            role = Role.Switch,
+                            onValueChange = { checked ->
+                                eqManager.setEnabled(checked, PlayerServiceUtil.getAudioSessionId(), stationUuid)
+                            }
+                        )
+                        .padding(horizontal = 4.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
@@ -311,9 +328,7 @@ fun InAppEqualizerDialog(
                     )
                     Switch(
                         checked = uiState.enabled,
-                        onCheckedChange = { checked ->
-                            eqManager.setEnabled(checked, PlayerServiceUtil.getAudioSessionId(), stationUuid)
-                        },
+                        onCheckedChange = null,
                         colors = SwitchDefaults.colors(
                             checkedThumbColor = Color.Black,
                             checkedTrackColor = AmaradioAmber
@@ -395,6 +410,7 @@ fun InAppEqualizerDialog(
                                         modifier = Modifier
                                             .weight(1f)
                                             .heightIn(min = 40.dp)
+                                            .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
                                             .semantics {
                                                 contentDescription = presetContentDesc
                                             },
@@ -535,7 +551,9 @@ fun InAppEqualizerDialog(
                         eqManager.reset(PlayerServiceUtil.getAudioSessionId(), stationUuid)
                     },
                     enabled = canReset,
-                    modifier = Modifier.heightIn(min = 48.dp),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp)),
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
                 ) {
                     Text(
@@ -549,7 +567,9 @@ fun InAppEqualizerDialog(
                 }
                 TextButton(
                     onClick = onDismiss,
-                    modifier = Modifier.heightIn(min = 48.dp),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp)),
                     colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
                 ) {
                     Text(
@@ -785,7 +805,9 @@ fun DynamicRangeCompressionDialog(
             ) {
                 TextButton(
                     onClick = onDismiss,
-                    modifier = Modifier.heightIn(min = 48.dp),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp)),
                     colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
                 ) {
                     Text(
@@ -811,6 +833,7 @@ private fun DrcRadioOptionRow(
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(8.dp))
+            .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
             .selectable(
                 selected = selected,
                 onClick = onClick,

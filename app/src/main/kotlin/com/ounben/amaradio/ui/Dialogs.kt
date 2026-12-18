@@ -31,6 +31,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -171,7 +172,10 @@ fun SleepTimerDialog(onDismiss: () -> Unit) {
                                             )
                                         }
                                     },
-                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .heightIn(min = 48.dp)
+                                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp)),
                                     colors = FilterChipDefaults.filterChipColors(
                                         containerColor = MaterialTheme.colorScheme.surfaceVariant,
                                         labelColor = MaterialTheme.colorScheme.onSurface,
@@ -193,7 +197,9 @@ fun SleepTimerDialog(onDismiss: () -> Unit) {
                     sharedPref.edit { putInt("sleep_timer_default_minutes", totalMinutes) }
                     onDismiss()
                 },
-                modifier = Modifier.heightIn(min = 48.dp),
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .amaradioFocusHover(shape = RoundedCornerShape(8.dp)),
                 colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
             ) {
                 Text(stringResource(R.string.sleep_timer_apply), fontWeight = FontWeight.Bold, color = AmaradioAmber)
@@ -205,7 +211,9 @@ fun SleepTimerDialog(onDismiss: () -> Unit) {
                     PlayerServiceUtil.clearTimer()
                     onDismiss()
                 },
-                modifier = Modifier.heightIn(min = 48.dp),
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .amaradioFocusHover(shape = RoundedCornerShape(8.dp)),
                 colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
             ) {
                 Text(stringResource(R.string.sleep_timer_clear), color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -496,10 +504,13 @@ fun StationOptionsDialog(
                         ) 
                     },
                     leadingContent = { Icon(Icons.Default.PlayCircle, contentDescription = null, tint = AmaradioAmber) },
-                    modifier = Modifier.clickable {
-                        StationActions.playInAMARadio(context, station)
-                        onDismiss()
-                    },
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                        .clickable {
+                            StationActions.playInAMARadio(context, station)
+                            onDismiss()
+                        },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                 )
                 ListItem(
@@ -510,12 +521,15 @@ fun StationOptionsDialog(
                         ) 
                     },
                     leadingContent = { Icon(Icons.Default.PlayArrow, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
-                    modifier = Modifier.clickable {
-                        Utils.playAndWarnIfMetered(context, station, PlayerType.EXTERNAL) {
-                            PlayStationTask.playExternal(station, context).execute()
-                        }
-                        onDismiss()
-                    },
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                        .clickable {
+                            Utils.playAndWarnIfMetered(context, station, PlayerType.EXTERNAL) {
+                                PlayStationTask.playExternal(station, context).execute()
+                            }
+                            onDismiss()
+                        },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                 )
                 if (showRecorder) {
@@ -533,14 +547,17 @@ fun StationOptionsDialog(
                                 tint = recordRedColor
                             ) 
                         },
-                        modifier = Modifier.clickable {
-                            if (isThisStationRecording) {
-                                recordManager.stopRecording()
-                                onDismiss()
-                            } else {
-                                showRecordTimerDialog = true
-                            }
-                        },
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                            .clickable {
+                                if (isThisStationRecording) {
+                                    recordManager.stopRecording()
+                                    onDismiss()
+                                } else {
+                                    showRecordTimerDialog = true
+                                }
+                            },
                         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                     )
                 }
@@ -558,9 +575,12 @@ fun StationOptionsDialog(
                             tint = MaterialTheme.colorScheme.onSurface
                         )
                     },
-                    modifier = Modifier.clickable {
-                        showAlarmDialog = true
-                    },
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                        .clickable {
+                            showAlarmDialog = true
+                        },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                 )
                 ListItem(
@@ -577,10 +597,13 @@ fun StationOptionsDialog(
                             tint = if (isFavorite) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                         ) 
                     },
-                    modifier = Modifier.clickable {
-                        onFavoriteClick()
-                        onDismiss()
-                    },
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                        .clickable {
+                            onFavoriteClick()
+                            onDismiss()
+                        },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                 )
                 ListItem(
@@ -597,9 +620,12 @@ fun StationOptionsDialog(
                             tint = MaterialTheme.colorScheme.onSurface
                         )
                     },
-                    modifier = Modifier.clickable {
-                        showAssignPlaylistsDialog = true
-                    },
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                        .clickable {
+                            showAssignPlaylistsDialog = true
+                        },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                 )
                 if (activePlaylistName != null && onRemoveFromPlaylistClick != null) {
@@ -617,10 +643,13 @@ fun StationOptionsDialog(
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
                         },
-                        modifier = Modifier.clickable {
-                            onRemoveFromPlaylistClick()
-                            onDismiss()
-                        },
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                            .clickable {
+                                onRemoveFromPlaylistClick()
+                                onDismiss()
+                            },
                         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                     )
                 }
@@ -647,9 +676,12 @@ fun StationOptionsDialog(
                             tint = if (kotlin.math.abs(stationManualGainDb) >= 0.01f) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                         )
                     },
-                    modifier = Modifier.clickable {
-                        showStationGainDialog = true
-                    },
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                        .clickable {
+                            showStationGainDialog = true
+                        },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                 )
                 ListItem(
@@ -675,9 +707,12 @@ fun StationOptionsDialog(
                             tint = if (stationEqProfile != null) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                         )
                     },
-                    modifier = Modifier.clickable {
-                        showStationEqualizerDialog = true
-                    },
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                        .clickable {
+                            showStationEqualizerDialog = true
+                        },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                 )
                 if (com.ounben.amaradio.audio.DynamicRangeCompressorManager.isApiSupported) {
@@ -704,9 +739,12 @@ fun StationOptionsDialog(
                                 tint = if (stationDrcMode != null) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                             )
                         },
-                        modifier = Modifier.clickable {
-                            showStationDrcDialog = true
-                        },
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                            .clickable {
+                                showStationDrcDialog = true
+                            },
                         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                     )
                 }
@@ -718,10 +756,13 @@ fun StationOptionsDialog(
                         ) 
                     },
                     leadingContent = { Icon(Icons.Default.Language, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
-                    modifier = Modifier.clickable {
-                        StationActions.openStationHomeUrl(context, station)
-                        onDismiss()
-                    },
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                        .clickable {
+                            StationActions.openStationHomeUrl(context, station)
+                            onDismiss()
+                        },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                 )
                 ListItem(
@@ -732,10 +773,13 @@ fun StationOptionsDialog(
                         ) 
                     },
                     leadingContent = { Icon(Icons.Default.Share, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
-                    modifier = Modifier.clickable {
-                        StationActions.share(context, station)
-                        onDismiss()
-                    },
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                        .clickable {
+                            StationActions.share(context, station)
+                            onDismiss()
+                        },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                 )
                 if (onDeleteClick != null) {
@@ -748,10 +792,13 @@ fun StationOptionsDialog(
                             ) 
                         },
                         leadingContent = { Icon(painter = painterResource(R.drawable.delete_24), contentDescription = null, tint = MaterialTheme.colorScheme.error) },
-                        modifier = Modifier.clickable {
-                            onDeleteClick()
-                            onDismiss()
-                        },
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                            .clickable {
+                                onDeleteClick()
+                                onDismiss()
+                            },
                         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
                     )
                 }
@@ -759,7 +806,10 @@ fun StationOptionsDialog(
         },
         confirmButton = {
             TextButton(
-                onClick = onDismiss
+                onClick = onDismiss,
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
             ) {
                 Text(stringResource(R.string.action_cancel), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
