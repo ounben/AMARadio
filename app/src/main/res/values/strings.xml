@@ -192,9 +192,15 @@
     <string name="settings_show_scroll_buttons_desc">Show quick scroll-to-top and scroll-to-bottom buttons in bottom right navigation bar</string>
     <string name="action_shuffle_play">Shuffle random station</string>
     <string name="backup_export_success">Backup saved successfully</string>
+    <string name="backup_export_saved_downloads">Backup saved to %1$s</string>
     <string name="backup_export_error">Failed to save backup</string>
     <string name="backup_import_success">Backup restored successfully</string>
     <string name="backup_import_error">Failed to restore backup</string>
+    <string name="backup_import_invalid_file">Selected file is not a valid AMARadio backup</string>
+    <string name="backup_import_confirm_title">Restore backup?</string>
+    <string name="backup_import_confirm_message">Restore \"%1$s\"?\n\nFavorites: %2$d\nCustom stations: %3$d\nPlaylists: %4$d\n\nExisting settings may be overwritten.</string>
+    <string name="backup_import_confirm_action">Restore</string>
+    <string name="playlist_export_saved_downloads">Playlist saved to %1$s</string>
     <string name="settings_equalizer">Equalizer</string>
     <string name="settings_volume_normalization">Volume normalization</string>
     <string name="settings_volume_normalization_desc">Automatically balance loudness between radio stations</string>

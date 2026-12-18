@@ -98,6 +98,28 @@ class InAppEqualizerManager(
             false
         }
 
+    /**
+     * Re-reads global equalizer preferences (e.g. after a backup restore), syncs any attached
+     * audio session hardware, and refreshes the UI state immediately.
+     */
+    fun reloadFromPreferences() {
+        synchronized(lock) {
+            try {
+                if (attachedSessionId > 0) {
+                    if (isEffectiveEqEnabledLocked() || dialogOpen) {
+                        ensureHardwareAttachedLocked(attachedSessionId)
+                        applyEffectiveProfileLocked()
+                    } else {
+                        releaseHardwareLocked()
+                    }
+                }
+                refreshUiStateLocked()
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed to reload equalizer state from preferences", t)
+            }
+        }
+    }
+
     fun getPresetDisplayName(presetIndex: Int): String? {
         return EqualizerPreset.fromIndex(presetIndex)?.key
     }

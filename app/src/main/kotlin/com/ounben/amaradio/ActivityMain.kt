@@ -13,8 +13,18 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModelProvider
 import androidx.preference.PreferenceManager
+import com.ounben.amaradio.backup.BackupFileHelper
+import com.ounben.amaradio.backup.BackupInspection
+import com.ounben.amaradio.backup.BackupManager
 import com.ounben.amaradio.service.MediaSessionCallback
 import com.ounben.amaradio.service.PlayerService
 import com.ounben.amaradio.service.PlayerServiceUtil
@@ -32,11 +42,20 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileInputStream
 
 class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceChangeListener {
 
+    private data class PendingBackupImport(
+        val tempFile: File,
+        val displayName: String,
+        val inspection: BackupInspection
+    )
+
     private lateinit var mainViewModel: MainViewModel
     private var sharedPref: SharedPreferences? = null
+    private var pendingBackupImport by mutableStateOf<PendingBackupImport?>(null)
     private val scope = CoroutineScope(
         Dispatchers.Main + SupervisorJob() + CoroutineExceptionHandler { _, throwable ->
             Log.e("MAIN", "Uncaught coroutine exception in ActivityMain", throwable)
@@ -185,7 +204,7 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                                     false
                                 } else {
                                     os.use { stream ->
-                                        com.ounben.amaradio.backup.BackupManager.exportBackup(appContext, stream)
+                                        BackupManager.exportBackup(appContext, stream)
                                     }
                                 }
                             } catch (e: CancellationException) {
@@ -226,7 +245,7 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                                     false
                                 } else {
                                     isStr.use { stream ->
-                                        com.ounben.amaradio.backup.BackupManager.importBackup(appContext, stream)
+                                        BackupManager.importBackup(appContext, stream)
                                     }
                                 }
                             } catch (e: CancellationException) {
@@ -314,6 +333,33 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                         onExportBackup = { triggerExportBackup() },
                         onImportBackup = { triggerImportBackup() }
                     )
+                    pendingBackupImport?.let { pending ->
+                        AlertDialog(
+                            onDismissRequest = { dismissPendingBackupImport() },
+                            title = { Text(stringResource(R.string.backup_import_confirm_title)) },
+                            text = {
+                                Text(
+                                    stringResource(
+                                        R.string.backup_import_confirm_message,
+                                        pending.displayName,
+                                        pending.inspection.favoritesCount,
+                                        pending.inspection.customStationsCount,
+                                        pending.inspection.favoriteListsCount
+                                    )
+                                )
+                            },
+                            confirmButton = {
+                                TextButton(onClick = { confirmPendingBackupImport(pending) }) {
+                                    Text(stringResource(R.string.backup_import_confirm_action))
+                                }
+                            },
+                            dismissButton = {
+                                TextButton(onClick = { dismissPendingBackupImport() }) {
+                                    Text(stringResource(R.string.action_cancel))
+                                }
+                            }
+                        )
+                    }
                 }
             }
             
@@ -445,13 +491,139 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                 }
 
                 Intent.ACTION_VIEW -> {
-                    val uri = intent.data ?: return
+                    val uri = BackupFileHelper.extractIncomingUri(intent) ?: return
+                    val mimeType = intent.type
                     intent.action = null
-                    importAndPlayPlaylistUri(uri)
+                    handleIncomingViewUri(uri, mimeType)
+                }
+
+                Intent.ACTION_SEND -> {
+                    val uri = BackupFileHelper.extractIncomingUri(intent) ?: return
+                    intent.action = null
+                    prepareIncomingBackupImport(uri)
                 }
             }
         } catch (t: Throwable) {
             Log.e("MAIN", "Failed to handle incoming intent: ${intent.action}", t)
+        }
+    }
+
+    private fun handleIncomingViewUri(uri: android.net.Uri, mimeType: String?) {
+        scope.launch {
+            try {
+                val displayName = withContext(Dispatchers.IO) { resolveDisplayName(uri) }
+                val isZip = when {
+                    BackupFileHelper.isLikelyZipBackup(mimeType, displayName, uri) -> true
+                    BackupFileHelper.isLikelyPlaylist(mimeType, displayName, uri) -> false
+                    else -> withContext(Dispatchers.IO) {
+                        try {
+                            contentResolver.openInputStream(uri)?.use { stream ->
+                                BackupFileHelper.hasZipMagicHeader(stream)
+                            } ?: false
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (t: Throwable) {
+                            Log.w("MAIN", "Failed sniffing header for ACTION_VIEW uri=$uri", t)
+                            false
+                        }
+                    }
+                }
+                if (isZip) {
+                    prepareIncomingBackupImport(uri, displayName)
+                } else {
+                    importAndPlayPlaylistUri(uri)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e("MAIN", "Failed routing ACTION_VIEW uri=$uri", t)
+                Utils.showToast(this@ActivityMain, R.string.backup_import_error)
+            }
+        }
+    }
+
+    private fun prepareIncomingBackupImport(uri: android.net.Uri, preResolvedDisplayName: String? = null) {
+        scope.launch {
+            try {
+                val displayName = preResolvedDisplayName
+                    ?: withContext(Dispatchers.IO) { resolveDisplayName(uri) }
+                    ?: "backup.zip"
+                val tempFile = BackupFileHelper.stageIncomingBackupToTempFile(this@ActivityMain, uri)
+                if (tempFile == null) {
+                    Utils.showToast(this@ActivityMain, R.string.backup_import_invalid_file)
+                    return@launch
+                }
+                val inspection = withContext(Dispatchers.IO) {
+                    try {
+                        FileInputStream(tempFile).use { fis ->
+                            BackupManager.inspectBackup(fis)
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.w("MAIN", "Failed inspecting incoming backup $displayName", t)
+                        null
+                    }
+                }
+                if (inspection == null) {
+                    runCatching { tempFile.delete() }
+                    Utils.showToast(this@ActivityMain, R.string.backup_import_invalid_file)
+                    return@launch
+                }
+                pendingBackupImport?.tempFile?.let { previous ->
+                    if (previous != tempFile) runCatching { previous.delete() }
+                }
+                pendingBackupImport = PendingBackupImport(
+                    tempFile = tempFile,
+                    displayName = displayName,
+                    inspection = inspection
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e("MAIN", "Failed preparing incoming backup import from uri=$uri", t)
+                Utils.showToast(this@ActivityMain, R.string.backup_import_error)
+            }
+        }
+    }
+
+    private fun dismissPendingBackupImport() {
+        val current = pendingBackupImport
+        pendingBackupImport = null
+        current?.tempFile?.let { file ->
+            scope.launch(Dispatchers.IO) { runCatching { file.delete() } }
+        }
+    }
+
+    private fun confirmPendingBackupImport(pending: PendingBackupImport) {
+        pendingBackupImport = null
+        val appContext = applicationContext
+        scope.launch {
+            try {
+                val success = withContext(Dispatchers.IO) {
+                    try {
+                        FileInputStream(pending.tempFile).use { fis ->
+                            BackupManager.importBackup(appContext, fis)
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("MAIN", "Confirmed backup import failed", t)
+                        false
+                    } finally {
+                        runCatching { pending.tempFile.delete() }
+                    }
+                }
+                Utils.showToast(
+                    this@ActivityMain,
+                    if (success) R.string.backup_import_success else R.string.backup_import_error
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e("MAIN", "Confirmed backup import handler failed", t)
+                Utils.showToast(this@ActivityMain, R.string.backup_import_error)
+            }
         }
     }
 
@@ -559,56 +731,134 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
     }
 
     private fun triggerSaveM3U() {
-        try {
-            val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                addCategory(Intent.CATEGORY_OPENABLE)
-                type = "audio/x-mpegurl"
-                putExtra(Intent.EXTRA_TITLE, "playlist.m3u")
-            }
+        val launched = BackupFileHelper.launchCreateDocument(
+            context = this,
+            mimeType = "audio/x-mpegurl",
+            fileName = DEFAULT_M3U_EXPORT_NAME
+        ) { intent ->
             saveM3ULauncher.launch(intent)
-        } catch (t: Throwable) {
-            Log.e("MAIN", "Failed to launch document creator", t)
-            Utils.showToast(this, R.string.error_no_file_manager)
+        }
+        if (!launched) {
+            exportM3UFallback()
+        }
+    }
+
+    private fun exportM3UFallback() {
+        val app = application as? AMARadioApp ?: return
+        scope.launch {
+            try {
+                val result = BackupFileHelper.exportWithFallback(
+                    context = this@ActivityMain,
+                    fileName = DEFAULT_M3U_EXPORT_NAME,
+                    mimeType = "audio/x-mpegurl",
+                    chooserTitle = getString(R.string.nav_item_save_playlist)
+                ) { stream ->
+                    app.favouriteManager.exportM3U(stream.bufferedWriter(Charsets.UTF_8))
+                }
+                when (result) {
+                    is BackupFileHelper.FallbackExportResult.SavedToDownloads -> {
+                        val msg = try {
+                            getString(R.string.playlist_export_saved_downloads, result.displayPath)
+                        } catch (_: Throwable) {
+                            getString(R.string.notify_save_playlist_ok)
+                        }
+                        Utils.showToast(this@ActivityMain, msg)
+                    }
+                    BackupFileHelper.FallbackExportResult.SharedViaChooser -> Unit
+                    BackupFileHelper.FallbackExportResult.Failed -> {
+                        Utils.showToast(this@ActivityMain, R.string.error_no_file_manager)
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e("MAIN", "M3U fallback export failed", t)
+                Utils.showToast(this@ActivityMain, R.string.notify_save_playlist_nok)
+            }
         }
     }
 
     private fun triggerLoadM3U() {
-        try {
-            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                addCategory(Intent.CATEGORY_OPENABLE)
-                type = "audio/x-mpegurl"
-            }
+        val launched = BackupFileHelper.launchOpenFileWithFallback(
+            context = this,
+            mimeType = "*/*",
+            extraMimeTypes = arrayOf(
+                "audio/x-mpegurl",
+                "audio/mpegurl",
+                "application/vnd.apple.mpegurl",
+                "application/x-mpegurl",
+                "text/plain",
+                "application/octet-stream",
+                "*/*"
+            ),
+            chooserTitle = getString(R.string.nav_item_load_playlist)
+        ) { intent ->
             loadM3ULauncher.launch(intent)
-        } catch (t: Throwable) {
-            Log.e("MAIN", "Failed to launch document picker", t)
+        }
+        if (!launched) {
             Utils.showToast(this, R.string.error_no_file_manager)
         }
     }
 
     private fun triggerExportBackup() {
-        try {
-            val dateStr = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.getDefault()).format(java.util.Date())
-            val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                addCategory(Intent.CATEGORY_OPENABLE)
-                type = "application/zip"
-                putExtra(Intent.EXTRA_TITLE, "AMARadio_Backup_$dateStr.zip")
-            }
+        val dateStr = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.getDefault()).format(java.util.Date())
+        val fileName = "AMARadio_Backup_$dateStr.zip"
+        val launched = BackupFileHelper.launchCreateDocument(
+            context = this,
+            mimeType = "application/zip",
+            fileName = fileName
+        ) { intent ->
             exportBackupLauncher.launch(intent)
-        } catch (t: Throwable) {
-            Log.e("MAIN", "Failed to launch backup creator", t)
-            Utils.showToast(this, R.string.error_no_file_manager)
+        }
+        if (!launched) {
+            exportBackupFallback(fileName)
+        }
+    }
+
+    private fun exportBackupFallback(fileName: String) {
+        val appContext = applicationContext
+        scope.launch {
+            try {
+                val result = BackupFileHelper.exportWithFallback(
+                    context = this@ActivityMain,
+                    fileName = fileName,
+                    mimeType = "application/zip",
+                    chooserTitle = getString(R.string.settings_export_backup)
+                ) { stream ->
+                    BackupManager.exportBackup(appContext, stream)
+                }
+                when (result) {
+                    is BackupFileHelper.FallbackExportResult.SavedToDownloads -> {
+                        val msg = try {
+                            getString(R.string.backup_export_saved_downloads, result.displayPath)
+                        } catch (_: Throwable) {
+                            getString(R.string.backup_export_success)
+                        }
+                        Utils.showToast(this@ActivityMain, msg)
+                    }
+                    BackupFileHelper.FallbackExportResult.SharedViaChooser -> Unit
+                    BackupFileHelper.FallbackExportResult.Failed -> {
+                        Utils.showToast(this@ActivityMain, R.string.error_no_file_manager)
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e("MAIN", "Backup fallback export failed", t)
+                Utils.showToast(this@ActivityMain, R.string.backup_export_error)
+            }
         }
     }
 
     private fun triggerImportBackup() {
-        try {
-            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                addCategory(Intent.CATEGORY_OPENABLE)
-                type = "*/*"
-            }
+        val launched = BackupFileHelper.launchOpenFileWithFallback(
+            context = this,
+            mimeType = "*/*",
+            chooserTitle = getString(R.string.settings_import_backup)
+        ) { intent ->
             importBackupLauncher.launch(intent)
-        } catch (t: Throwable) {
-            Log.e("MAIN", "Failed to launch backup picker", t)
+        }
+        if (!launched) {
             Utils.showToast(this, R.string.error_no_file_manager)
         }
     }
@@ -655,11 +905,14 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
         } catch (t: Throwable) {
             Log.w("MAIN", "Failed to unregister SharedPreferences listener", t)
         }
+        pendingBackupImport = null
+        BackupFileHelper.cleanupStagedImports(applicationContext)
         scope.cancel()
         super.onDestroy()
     }
 
     companion object {
+        private const val DEFAULT_M3U_EXPORT_NAME = "playlist.m3u"
         const val ACTION_SHOW_LOADING = "com.ounben.amaradio.show_loading"
         const val ACTION_HIDE_LOADING = "com.ounben.amaradio.hide_loading"
         const val EXTRA_OPENED_IN_NEW_WINDOW = "com.ounben.amaradio.extra_opened_in_new_window"

@@ -60,6 +60,71 @@ class RecordingScheduleManager private constructor(context: Context) {
 
     fun getPendingSchedule(scheduleId: String): RecordingSchedule? = store.getById(scheduleId)
 
+    fun getAllSchedulesForBackup(): List<RecordingSchedule> = store.getAll()
+
+    /**
+     * Restores scheduled recordings imported from a backup ZIP, updates reactive UI state, and
+     * schedules active repeating or future one-shot schedules without firing overdue catch-ups.
+     */
+    fun restoreSchedulesFromBackup(importedSchedules: List<RecordingSchedule>): Int {
+        if (importedSchedules.isEmpty()) return 0
+        var restoredCount = 0
+        try {
+            val now = System.currentTimeMillis()
+            val featureEnabled = isRecordingFeatureEnabled(appContext)
+            val canExact = featureEnabled && canScheduleExactAlarms()
+            for (raw in importedSchedules) {
+                if (raw.id.isBlank() ||
+                    raw.stationUuid.isBlank() ||
+                    raw.streamUrl.isBlank() ||
+                    raw.endTimeMs <= raw.startTimeMs
+                ) {
+                    continue
+                }
+                val normalized = when {
+                    raw.isRepeating -> {
+                        val (sH, sM) = raw.effectiveStartHourMinute()
+                        val (eH, eM) = raw.effectiveEndHourMinute()
+                        val nextWindow = RecordingScheduleTimeCalculator.computeNextRepeatingWindow(
+                            startHour = sH,
+                            startMinute = sM,
+                            endHour = eH,
+                            endMinute = eM,
+                            repeatDays = raw.repeatDays,
+                            nowMs = now
+                        )
+                        raw.copy(
+                            startTimeMs = nextWindow.startTimeMs,
+                            endTimeMs = nextWindow.endTimeMs,
+                            startHour = sH,
+                            startMinute = sM,
+                            endHour = eH,
+                            endMinute = eM
+                        )
+                    }
+                    raw.endTimeMs <= now -> {
+                        // Skip already-elapsed one-shot schedules from older backups
+                        continue
+                    }
+                    raw.startTimeMs <= now -> {
+                        raw.copy(enabled = false)
+                    }
+                    else -> raw
+                }
+                cancelStartAlarmOnly(normalized.id)
+                store.upsert(normalized)
+                if (featureEnabled && normalized.enabled && normalized.startTimeMs > now && canExact) {
+                    registerStartAlarm(normalized)
+                }
+                restoredCount++
+            }
+            Log.i(RECORDING_SCHEDULE_TAG, "Restored $restoredCount recording schedules from backup")
+        } catch (t: Throwable) {
+            Log.e(RECORDING_SCHEDULE_TAG, "Failed restoring recording schedules from backup", t)
+        }
+        return restoredCount
+    }
+
     fun dismissFailure(failureId: String): Boolean {
         return try {
             val removed = store.removeFailure(failureId)

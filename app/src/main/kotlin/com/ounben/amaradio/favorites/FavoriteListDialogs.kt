@@ -1,11 +1,13 @@
 package com.ounben.amaradio.favorites
 
+import android.app.Activity
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import com.ounben.amaradio.backup.BackupFileHelper
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -1553,6 +1555,9 @@ fun rememberPlaylistM3UActions(
 ): PlaylistM3UActions {
     val context = LocalContext.current
     val defaultImportedPlaylistName = stringResource(R.string.favorite_list_imported_default_name)
+    val exportPlaylistTitle = stringResource(R.string.favorite_list_export)
+    val importPlaylistTitle = stringResource(R.string.favorite_list_import)
+    val exportOkMessage = stringResource(R.string.notify_save_playlist_ok)
     val coroutineScope = androidx.compose.runtime.rememberCoroutineScope()
 
     var listToExport by remember { mutableStateOf<FavoriteListEntity?>(null) }
@@ -1560,8 +1565,9 @@ fun rememberPlaylistM3UActions(
     var pendingImportTarget by remember { mutableStateOf<PendingImportTarget?>(null) }
 
     val exportPlaylistLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("audio/x-mpegurl")
-    ) { uri: Uri? ->
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val uri: Uri? = if (result.resultCode == Activity.RESULT_OK) result.data?.data else null
         val targetList = listToExport
         listToExport = null
         if (uri == null || targetList == null) return@rememberLauncherForActivityResult
@@ -1596,8 +1602,9 @@ fun rememberPlaylistM3UActions(
     }
 
     val importPlaylistLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument()
-    ) { uri: Uri? ->
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val uri: Uri? = if (result.resultCode == Activity.RESULT_OK) result.data?.data else null
         if (uri == null) return@rememberLauncherForActivityResult
         val app = context.applicationContext as? AMARadioApp ?: return@rememberLauncherForActivityResult
         coroutineScope.launch {
@@ -1780,14 +1787,86 @@ fun rememberPlaylistM3UActions(
         )
     }
 
-    return remember(exportPlaylistLauncher, importPlaylistLauncher) {
+    return remember(
+        exportPlaylistLauncher,
+        importPlaylistLauncher,
+        context,
+        exportPlaylistTitle,
+        importPlaylistTitle,
+        exportOkMessage
+    ) {
         PlaylistM3UActions(
             exportPlaylist = { list ->
+                val suggestedName = FavoritePlaylistM3U.suggestExportFilename(list.name)
                 listToExport = list
-                exportPlaylistLauncher.launch(FavoritePlaylistM3U.suggestExportFilename(list.name))
+                val launched = BackupFileHelper.launchCreateDocument(
+                    context = context,
+                    mimeType = "audio/x-mpegurl",
+                    fileName = suggestedName
+                ) { intent ->
+                    exportPlaylistLauncher.launch(intent)
+                }
+                if (!launched) {
+                    listToExport = null
+                    val app = context.applicationContext as? AMARadioApp
+                    if (app == null) {
+                        Utils.showToast(context, R.string.notify_save_playlist_nok)
+                    } else {
+                        val orderedStations = app.favoriteListManager.getOrderedStationsForListSync(
+                            list.id,
+                            app.favouriteManager.getList()
+                        )
+                        coroutineScope.launch {
+                            try {
+                                val result = BackupFileHelper.exportWithFallback(
+                                    context = context,
+                                    fileName = suggestedName,
+                                    mimeType = "audio/x-mpegurl",
+                                    chooserTitle = exportPlaylistTitle
+                                ) { stream ->
+                                    app.favouriteManager.exportM3U(
+                                        writer = stream.bufferedWriter(Charsets.UTF_8),
+                                        stations = orderedStations,
+                                        playlistId = list.id,
+                                        playlistName = list.name
+                                    )
+                                }
+                                when (result) {
+                                    is BackupFileHelper.FallbackExportResult.SavedToDownloads -> {
+                                        val msg = try {
+                                            context.resources.getString(R.string.playlist_export_saved_downloads, result.displayPath)
+                                        } catch (_: Throwable) {
+                                            exportOkMessage
+                                        }
+                                        Utils.showToast(context, msg)
+                                    }
+                                    BackupFileHelper.FallbackExportResult.SharedViaChooser -> Unit
+                                    BackupFileHelper.FallbackExportResult.Failed -> {
+                                        Utils.showToast(context, R.string.error_no_file_manager)
+                                    }
+                                }
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (t: Throwable) {
+                                Log.e("PlaylistM3UActions", "Playlist M3U fallback export failed", t)
+                                Utils.showToast(context, R.string.notify_save_playlist_nok)
+                            }
+                        }
+                    }
+                }
             },
             importPlaylist = {
-                importPlaylistLauncher.launch(M3U_IMPORT_MIME_TYPES)
+                val launched = BackupFileHelper.launchOpenFileWithFallback(
+                    context = context,
+                    mimeType = "*/*",
+                    extraMimeTypes = M3U_IMPORT_MIME_TYPES,
+                    chooserTitle = importPlaylistTitle
+                ) { intent ->
+                    importPlaylistLauncher.launch(intent)
+                }
+                if (!launched) {
+                    Utils.showToast(context, R.string.error_no_file_manager)
+                }
             }
         )
     }

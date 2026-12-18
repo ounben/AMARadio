@@ -45,6 +45,56 @@ class RadioAlarmManager private constructor(context: Context) {
 
     fun getAlarm(alarmId: String): RadioAlarm? = store.getById(alarmId)
 
+    fun getAllAlarmsForBackup(): List<RadioAlarm> = store.getAll()
+
+    /**
+     * Restores radio alarms imported from a backup ZIP, updates reactive UI state, and schedules
+     * active repeating or future one-shot alarms without firing already-elapsed one-shot alarms.
+     */
+    fun restoreAlarmsFromBackup(importedAlarms: List<RadioAlarm>): Int {
+        if (importedAlarms.isEmpty()) return 0
+        var restoredCount = 0
+        try {
+            val now = System.currentTimeMillis()
+            val canExact = canScheduleExactAlarms()
+            for (raw in importedAlarms) {
+                if (raw.id.isBlank() ||
+                    raw.stationUuid.isBlank() ||
+                    raw.streamUrl.isBlank() ||
+                    raw.hour !in 0..23 ||
+                    raw.minute !in 0..59
+                ) {
+                    continue
+                }
+                val normalized = when {
+                    raw.isRepeating && raw.enabled -> {
+                        val nextTrigger = RadioAlarmTimeCalculator.computeNextRepeatingTriggerMs(
+                            hour = raw.hour,
+                            minute = raw.minute,
+                            repeatDays = raw.repeatDays,
+                            nowMs = now
+                        )
+                        raw.copy(nextTriggerTimeMs = nextTrigger)
+                    }
+                    !raw.isRepeating && raw.enabled && raw.nextTriggerTimeMs <= now -> {
+                        raw.copy(enabled = false)
+                    }
+                    else -> raw
+                }
+                cancelAlarmById(normalized.id)
+                store.upsert(normalized)
+                if (normalized.enabled && canExact) {
+                    registerAlarm(normalized)
+                }
+                restoredCount++
+            }
+            Log.i(RADIO_ALARM_TAG, "Restored $restoredCount radio alarms from backup")
+        } catch (t: Throwable) {
+            Log.e(RADIO_ALARM_TAG, "Failed restoring radio alarms from backup", t)
+        }
+        return restoredCount
+    }
+
     fun canScheduleExactAlarms(): Boolean {
         return try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
