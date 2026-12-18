@@ -51,13 +51,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -65,6 +70,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ounben.amaradio.R
 import com.ounben.amaradio.players.PlayState
+import kotlinx.coroutines.flow.StateFlow
 
 private const val FULLSCREEN_TAG = "FullscreenCoverOverlay"
 
@@ -217,7 +223,7 @@ fun FullscreenCoverOverlay(
             }
         }
 
-        // Main Cover Art + Station/Track Typography
+        // Main Cover Art + Station/Track Typography (hard-locked pixel heights & top anchor so nothing shifts by even 1px)
         if (isWide) {
             val artSize = minOf(maxHeight - 88.dp, maxWidth * 0.44f).coerceIn(160.dp, 420.dp)
             Row(
@@ -245,59 +251,52 @@ fun FullscreenCoverOverlay(
                     )
                 }
 
-                Column(
+                FullscreenTrackMetadata(
+                    stationName = station?.Name.orEmpty(),
+                    songTitle = songTitle,
+                    artistName = artistName,
+                    playState = uiState.playState,
+                    bandwidthFlow = playerViewModel.bandwidth,
+                    errorMessageResId = uiState.errorMessageResId,
+                    warningMessageResId = uiState.warningMessageResId,
+                    stationStyle = MaterialTheme.typography.headlineLarge,
+                    titleStyle = MaterialTheme.typography.headlineMedium,
+                    artistStyle = MaterialTheme.typography.headlineMedium,
+                    rowSpacing = 8.dp,
                     modifier = Modifier.weight(1f),
-                    horizontalAlignment = Alignment.Start,
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = station?.Name.orEmpty(),
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = AmaradioAmber,
-                        textAlign = TextAlign.Start,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (songTitle.isNotBlank()) {
-                        Text(
-                            text = songTitle,
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = Color.White,
-                            textAlign = TextAlign.Start,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    if (artistName.isNotBlank()) {
-                        Text(
-                            text = artistName,
-                            style = MaterialTheme.typography.titleLarge,
-                            color = Color.White,
-                            textAlign = TextAlign.Start,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    PlayerStatusRow(
-                        playState = uiState.playState,
-                        bandwidthFlow = playerViewModel.bandwidth,
-                        errorMessageResId = uiState.errorMessageResId,
-                        warningMessageResId = uiState.warningMessageResId,
-                        maxLines = 1,
-                    )
-                }
+                )
             }
         } else {
-            val artSize = minOf(maxWidth - 32.dp, maxHeight * 0.46f).coerceIn(160.dp, 380.dp)
+            val stationStyle = MaterialTheme.typography.headlineMedium
+            val titleStyle = MaterialTheme.typography.titleLarge
+            val artistStyle = MaterialTheme.typography.titleLarge
+            val rowSpacing = 6.dp
+            val stationSlotHeight = rememberFixedTextSlotHeight(stationStyle, FontWeight.Bold, lines = 2)
+            val titleSlotHeight = rememberFixedTextSlotHeight(titleStyle, FontWeight.SemiBold, lines = 2)
+            val artistSlotHeight = rememberFixedTextSlotHeight(artistStyle, FontWeight.SemiBold, lines = 2)
+            val metadataHeight = stationSlotHeight +
+                titleSlotHeight +
+                artistSlotHeight +
+                STATUS_ROW_FIXED_HEIGHT +
+                rowSpacing * 3
+            val topBarReserve = 48.dp
+            val bottomBarReserve = 76.dp
+            val coverToTextGap = 16.dp
+            val availableStageHeight = (maxHeight - topBarReserve - bottomBarReserve).coerceAtLeast(160.dp)
+            val artSize = minOf(
+                maxWidth - 32.dp,
+                maxHeight * 0.44f,
+                (availableStageHeight - metadataHeight - coverToTextGap).coerceAtLeast(160.dp),
+            ).coerceIn(160.dp, 380.dp)
+            val totalBlockHeight = artSize + coverToTextGap + metadataHeight
+            val coverTopOffset = topBarReserve + ((availableStageHeight - totalBlockHeight) / 2f).coerceAtLeast(0.dp)
+
             Column(
                 modifier = Modifier
-                    .align(Alignment.Center)
+                    .align(Alignment.TopCenter)
                     .width(artSize)
-                    .padding(top = 36.dp, bottom = 72.dp),
+                    .padding(top = coverTopOffset, bottom = bottomBarReserve),
                 horizontalAlignment = Alignment.Start,
-                verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
             ) {
                 Surface(
                     modifier = Modifier.size(artSize),
@@ -315,47 +314,21 @@ fun FullscreenCoverOverlay(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(coverToTextGap))
 
-                Text(
-                    text = station?.Name.orEmpty(),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = AmaradioAmber,
-                    textAlign = TextAlign.Start,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                if (songTitle.isNotBlank()) {
-                    Text(
-                        text = songTitle,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        color = Color.White,
-                        textAlign = TextAlign.Start,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-                if (artistName.isNotBlank()) {
-                    Text(
-                        text = artistName,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = Color.White,
-                        textAlign = TextAlign.Start,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-                PlayerStatusRow(
+                FullscreenTrackMetadata(
+                    stationName = station?.Name.orEmpty(),
+                    songTitle = songTitle,
+                    artistName = artistName,
                     playState = uiState.playState,
                     bandwidthFlow = playerViewModel.bandwidth,
                     errorMessageResId = uiState.errorMessageResId,
                     warningMessageResId = uiState.warningMessageResId,
-                    maxLines = 1,
+                    stationStyle = stationStyle,
+                    titleStyle = titleStyle,
+                    artistStyle = artistStyle,
+                    rowSpacing = rowSpacing,
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         }
@@ -425,6 +398,147 @@ fun FullscreenCoverOverlay(
                     }
                 }
             }
+        }
+    }
+}
+
+private val STATUS_ROW_FIXED_HEIGHT = 22.dp
+
+/**
+ * Measures the exact pixel height of [lines] rendered lines for the current font, weight,
+ * density, and system font scale so a fixed-height [Box] never clips line 2 to 1 line
+ * (e.g. when OEM font metrics + font padding exceed nominal `lineHeight`) while remaining
+ * 100% constant across station/track changes.
+ */
+@Composable
+private fun rememberFixedTextSlotHeight(
+    style: TextStyle,
+    fontWeight: FontWeight,
+    lines: Int,
+): Dp {
+    val textMeasurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val resolvedStyle = remember(style, fontWeight) {
+        style.copy(fontWeight = fontWeight)
+    }
+    return remember(textMeasurer, density, resolvedStyle, lines) {
+        val sampleText = (1..lines).joinToString("\n") { "Äg" }
+        val measuredHeightPx = textMeasurer.measure(
+            text = sampleText,
+            style = resolvedStyle,
+            maxLines = lines,
+            softWrap = false,
+        ).size.height
+        with(density) { measuredHeightPx.toDp() } + 4.dp
+    }
+}
+
+/**
+ * Fixed-height metadata stack for [FullscreenCoverOverlay].
+ * Every slot (station name, track title, artist, status) is wrapped in a hard-sized [Box]
+ * measured via [rememberFixedTextSlotHeight] so 2-line texts always render both lines cleanly
+ * while artwork and neighboring rows stay completely static.
+ */
+@Composable
+private fun FullscreenTrackMetadata(
+    stationName: String,
+    songTitle: String,
+    artistName: String,
+    playState: PlayState,
+    bandwidthFlow: StateFlow<String>,
+    errorMessageResId: Int?,
+    warningMessageResId: Int?,
+    stationStyle: TextStyle,
+    titleStyle: TextStyle,
+    artistStyle: TextStyle,
+    rowSpacing: Dp,
+    modifier: Modifier = Modifier,
+) {
+    val stationSlotHeight = rememberFixedTextSlotHeight(stationStyle, FontWeight.Bold, lines = 2)
+    val titleSlotHeight = rememberFixedTextSlotHeight(titleStyle, FontWeight.SemiBold, lines = 2)
+    val artistSlotHeight = rememberFixedTextSlotHeight(artistStyle, FontWeight.SemiBold, lines = 2)
+
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.Start,
+        verticalArrangement = Arrangement.spacedBy(rowSpacing),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(stationSlotHeight),
+            contentAlignment = Alignment.TopStart,
+        ) {
+            if (stationName.isNotBlank()) {
+                Text(
+                    text = stationName,
+                    style = stationStyle,
+                    fontWeight = FontWeight.Bold,
+                    color = AmaradioAmber,
+                    textAlign = TextAlign.Start,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                Spacer(modifier = Modifier.clearAndSetSemantics {})
+            }
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(titleSlotHeight),
+            contentAlignment = Alignment.TopStart,
+        ) {
+            if (songTitle.isNotBlank()) {
+                Text(
+                    text = songTitle,
+                    style = titleStyle,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.White,
+                    textAlign = TextAlign.Start,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                Spacer(modifier = Modifier.clearAndSetSemantics {})
+            }
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(artistSlotHeight),
+            contentAlignment = Alignment.TopStart,
+        ) {
+            if (artistName.isNotBlank()) {
+                Text(
+                    text = artistName,
+                    style = artistStyle,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.White,
+                    textAlign = TextAlign.Start,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                Spacer(modifier = Modifier.clearAndSetSemantics {})
+            }
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(STATUS_ROW_FIXED_HEIGHT),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            PlayerStatusRow(
+                playState = playState,
+                bandwidthFlow = bandwidthFlow,
+                errorMessageResId = errorMessageResId,
+                warningMessageResId = warningMessageResId,
+                maxLines = 1,
+            )
         }
     }
 }
