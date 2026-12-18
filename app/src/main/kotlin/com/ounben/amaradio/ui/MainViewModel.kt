@@ -28,8 +28,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val isGridView: Boolean = false,
         val stationsInitialTab: Int = 0,
         val activeStationsSubTab: Int = 0,
+        val stationsTabRequest: Pair<Int, Int>? = null,
         val favoriteIds: Set<String> = emptySet()
     )
+
+    private var nextStationsTabRequestId = 0
 
     private val _uiState = MutableStateFlow(MainUiState())
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
@@ -90,7 +93,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setStationsInitialTab(tabIndex: Int) {
-        _uiState.update { it.copy(stationsInitialTab = tabIndex) }
+        val requestId = ++nextStationsTabRequestId
+        _uiState.update {
+            it.copy(
+                stationsInitialTab = tabIndex,
+                activeStationsSubTab = tabIndex,
+                stationsTabRequest = requestId to tabIndex
+            )
+        }
+    }
+
+    fun consumeStationsTabRequest(requestId: Int) {
+        _uiState.update { state ->
+            if (state.stationsTabRequest?.first == requestId) {
+                state.copy(stationsTabRequest = null)
+            } else {
+                state
+            }
+        }
     }
 
     fun setActiveStationsSubTab(tabIndex: Int) {

@@ -176,6 +176,7 @@ fun MainScreen(
     )
     
     val settingsViewModel: SettingsViewModel = viewModel()
+    val filterViewModel: FilterViewModel = viewModel()
     val starredViewModel: LocalStationsViewModel = viewModel(key = "starred", factory = LocalStationsViewModelFactory(app, LocalManagerType.FAVOURITES))
     val historyViewModel: LocalStationsViewModel = viewModel(key = "history", factory = LocalStationsViewModelFactory(app, LocalManagerType.HISTORY))
     val settingsUiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
@@ -522,7 +523,6 @@ fun MainScreen(
             // Jump back to main settings if on sub-screen
             navController.popBackStack(Screen.Settings.route, false)
         } else {
-            if (screen == Screen.Stations) mainViewModel.setStationsInitialTab(0)
             if (activeRoute != screen.route) {
                 navController.navigate(screen.route) {
                     popUpTo(navController.graph.findStartDestination().id) {
@@ -1197,8 +1197,11 @@ fun MainScreen(
                         ) {
                             composable(Screen.Stations.route) {
                                 TabsScreen(
-                                    initialTab = mainUiState.stationsInitialTab,
+                                    initialTab = mainUiState.activeStationsSubTab,
+                                    requestedTab = mainUiState.stationsTabRequest,
+                                    onTabRequestConsumed = { requestId -> mainViewModel.consumeStationsTabRequest(requestId) },
                                     onTabChanged = { tabIndex -> mainViewModel.setActiveStationsSubTab(tabIndex) },
+                                    filterViewModel = filterViewModel,
                                     onStationClick = { station -> 
                                         if (sharedPrefHasExternalPlayer(context)) showPlayerSelectorDialog = station
                                         else playerViewModel.play(station)

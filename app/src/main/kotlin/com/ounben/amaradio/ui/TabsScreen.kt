@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -37,14 +38,16 @@ private sealed class MainTab {
 @Composable
 fun TabsScreen(
     initialTab: Int = 0,
+    requestedTab: Pair<Int, Int>? = null,
+    onTabRequestConsumed: (Int) -> Unit = {},
     onTabChanged: (Int) -> Unit = {},
+    filterViewModel: FilterViewModel = viewModel(),
     onStationClick: (DataRadioStation) -> Unit,
     onCategoryClick: (String) -> Unit
 ) {
     val context = LocalContext.current
     val app = context.applicationContext as AMARadioApp
     val countryCode = Utils.getCountryCode(context) ?: "DE"
-    val filterViewModel: FilterViewModel = viewModel()
     val filterState by filterViewModel.uiState.collectAsStateWithLifecycle()
     val coroutineScope = rememberCoroutineScope()
 
@@ -63,8 +66,34 @@ fun TabsScreen(
         pageCount = { tabs.size }
     )
 
-    // Sync Pager -> ViewModel
-    LaunchedEffect(pagerState.currentPage, tabs) {
+    // Restore the previously active tab once Room finishes loading filter tabs on cold start
+    var hasSyncedInitialTab by rememberSaveable { mutableStateOf(filterState.isLoadedFromDb) }
+    LaunchedEffect(filterState.isLoadedFromDb, tabs.size) {
+        if (filterState.isLoadedFromDb && !hasSyncedInitialTab) {
+            hasSyncedInitialTab = true
+            val targetPage = initialTab.coerceIn(0, (tabs.size - 1).coerceAtLeast(0))
+            if (pagerState.currentPage != targetPage) {
+                pagerState.scrollToPage(targetPage)
+            }
+        }
+    }
+
+    // Handle explicit one-shot tab jumps (e.g. top-bar Filter shortcut)
+    LaunchedEffect(requestedTab, filterState.isLoadedFromDb, tabs.size) {
+        val request = requestedTab ?: return@LaunchedEffect
+        if (!filterState.isLoadedFromDb) return@LaunchedEffect
+        val requestId = request.first
+        val targetTab = request.second
+        val safeTarget = targetTab.coerceIn(0, (tabs.size - 1).coerceAtLeast(0))
+        if (pagerState.currentPage != safeTarget) {
+            pagerState.scrollToPage(safeTarget)
+        }
+        onTabRequestConsumed(requestId)
+    }
+
+    // Sync Pager -> ViewModel only once tabs are loaded so cold-start 1-tab frame never clobbers saved tab
+    LaunchedEffect(pagerState.currentPage, tabs, filterState.isLoadedFromDb) {
+        if (!filterState.isLoadedFromDb) return@LaunchedEffect
         onTabChanged(pagerState.currentPage)
         val currentTab = tabs.getOrNull(pagerState.currentPage)
         if (currentTab is MainTab.Filter) {
@@ -72,13 +101,13 @@ fun TabsScreen(
         }
     }
 
-    // Auto-scroll to new tab when added
-    var lastTabCount by remember { mutableIntStateOf(tabs.size) }
-    LaunchedEffect(tabs.size) {
-        if (tabs.size > lastTabCount) {
+    // Auto-scroll to a newly created tab ONLY after the user explicitly taps the '+' button
+    var scrollToNewTabAfterCount by remember { mutableIntStateOf(-1) }
+    LaunchedEffect(tabs.size, scrollToNewTabAfterCount) {
+        if (scrollToNewTabAfterCount >= 0 && tabs.size > scrollToNewTabAfterCount) {
+            scrollToNewTabAfterCount = -1
             pagerState.animateScrollToPage(tabs.size - 1)
         }
-        lastTabCount = tabs.size
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -153,7 +182,10 @@ fun TabsScreen(
 
             if (filterState.tabs.size < 5) {
                 IconButton(
-                    onClick = { filterViewModel.addTab() },
+                    onClick = {
+                        scrollToNewTabAfterCount = tabs.size
+                        filterViewModel.addTab()
+                    },
                     modifier = Modifier.size(48.dp)
                 ) {
                     Icon(
