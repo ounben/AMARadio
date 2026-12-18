@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">பெயர்</string>
     <string name="detail_tags">குறிச்சொற்கள்</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">நிறுத்து</string>
     <string name="detail_share">பகிர்</string>
     <string name="detail_play_in_AMARadio">AMARadio-வில் இயக்கு</string>
-
     <string name="action_links">இணைப்புகள்</string>
     <string name="action_homepage">முகப்புப்பக்கம்</string>
     <string name="action_favorite">விருப்பமானவை</string>
     <string name="action_starred_add">விருப்பமானவற்றில் சேர்க்கவும்</string>
     <string name="action_starred_remove">விருப்பமானவற்றிலிருந்து நீக்கவும்</string>
-
     <string name="action_station_visit_website">இணையதளத்தைப் பார்வையிடவும்</string>
     <string name="action_station_copy_stream_url">ஸ்ட்ரீம் URL-ஐ நகலெடுக்கவும்</string>
     <string name="action_station_share">பகிர்</string>
-
     <string name="action_local">உள்ளூர்</string>
     <string name="action_skip_to_next">அடுத்தது</string>
     <string name="action_pause">இடைநிறுத்தம்</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">இந்தக் காட்சியைச் சேமிக்க மேலே உள்ள புலத்தில் ஒரு பெயரைத் தட்டச்சு செய்யவும்!</string>
     <string name="error_station_load">வானொலி நிலையத்துடன் இணைக்க முடியவில்லை</string>
     <string name="error_list_update">Radio-Browser சேவையகத்துடன் இணைக்க முடியவில்லை</string>
-
     <string name="error_no_connection">இணைய இணைப்பு இல்லை.</string>
     <string name="warning_volume_zero">ஒலி அளவு பூஜ்ஜியத்தில் உள்ளது. உங்களால் எதையும் கேட்க முடியாது.</string>
-
     <string name="share_action">வானொலி நிலைய இணைப்பை இதனுடன் பகிரவும்…</string>
-
     <string name="nav_item_stations">வானொலி நிலையங்கள்</string>
     <string name="nav_item_starred">விருப்பமானவை</string>
     <string name="nav_item_history">வரலாறு</string>
     <string name="nav_item_settings">அமைப்புகள்</string>
-
     <string name="about_text">AMARadio 100% விளம்பரங்கள் இல்லாதது மற்றும் தனியுரிமையில் கவனம் செலுத்துகிறது.\n\nதொந்தரவான விளம்பரங்கள் அல்லது கண்காணிப்பு இல்லாத எளிய, நேர்மையான வானொலி அனுபவத்தை வழங்க எனது தாயாருக்காக முதலில் இந்தப் பயன்பாட்டை உருவாக்கினேன். இதனால்தான் AMARadio எப்போதும் விளம்பரங்கள் இல்லாமல் இருக்கும் - இது அவருக்கு நான் அளித்த வாக்குறுதி, உங்கள் அனைவருடனும் பகிர்ந்து கொள்ளப்படுகிறது.\n\nஇந்தத் திட்டம் RadioDroid இன் ஃபோர்க் (fork) ஆகும். பயன்பாடு நவீனமாகவும் எதிர்கால ஆண்ட்ராய்டு பதிப்புகளுடன் இணக்கமாகவும் இருப்பதை உறுதிசெய்ய முழு மூலக் குறியீடும் ஜாவாவிலிருந்து கோட்லினுக்கு மாற்றப்பட்டுள்ளது.\n\nமூலக் குறியீடு இங்கே கிடைக்கிறது: https://github.com/ounben/AMARadio\n\nஇந்தப் பயன்பாடு https://www.radio-browser.info-இல் உள்ள இலவச வானொலி நிலைய கோப்பகத்தைப் பயன்படுத்துகிறது. எவரும் இதில் நிலையங்களைச் சேர்க்கலாம். இது ஆன்லைன் வானொலி நிலையங்களுக்கான விக்கி போன்றது.\n\nதொடர்பு: ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nஉங்களுக்கு மென்பொருள் பிடித்திருந்தால் உதவ விரும்பினால், எனக்கு மின்னஞ்சல் அனுப்பவும். புதிய அம்சங்களுக்கான யோசனைகளும் எப்போதும் வரவேற்கப்படுகின்றன!\n\nஇந்தப் பயன்பாடு GPLv3 உரிமத்தின் கீழ் உள்ள இலவச மென்பொருளாகும். https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">பதிப்பு: %1$s</string>
     <string name="detail_star">விருப்பமானவற்றில் சேர்க்கவும்</string>
     <string name="detail_unstar">விருப்பமானவற்றிலிருந்து நீக்கவும்</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">ஏற்றப்படுகிறது…</string>
-
     <string name="sleep_timer" formatted="true">உறக்க டைமர்: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">தேர்ந்தெடுக்கப்பட்ட நிமிடத்திற்குப் பிறகு இயக்கத்தை நிறுத்தவும்</string>
     <string name="sleep_timer_apply">செயல்படுத்து</string>
     <string name="sleep_timer_clear">அழி</string>
     <string name="nav_item_add_sleep">உறக்க டைமர்</string>
-
     <string name="nav_item_save_playlist">விருப்பங்களை பிளேலிஸ்ட்டாக ஏற்றுமதி செய்யவும்</string>
     <string name="nav_item_load_playlist">பிளேலிஸ்ட்டிலிருந்து விருப்பங்களை இறக்குமதி செய்யவும்</string>
     <string name="nav_item_save_history_playlist">வரலாற்றை பிளேலிஸ்ட்டாக ஏற்றுமதி செய்யவும்</string>
@@ -91,14 +82,13 @@
     <string name="error_invalid_file_name">தவறான கோப்பு பெயர்</string>
     <string name="label_button_cancel">ரத்துசெய்</string>
     <string name="label_button_overwrite">மேலெழுது</string>
-    <string name="notify_load_playlist_nok">%1$s&#47;%2$s-இலிருந்து இறக்குமதி செய்ய முடியவில்லை</string>
-    <string name="notify_load_playlist_now">%1$s&#47;%2$s-இலிருந்து இறக்குமதி செய்யப்படுகிறது, தயவுசெய்து காத்திருக்கவும்.</string>
-    <string name="notify_load_playlist_ok">%2$s&#47;%3$s-இலிருந்து %1$d நிலையங்கள் இறக்குமதி செய்யப்பட்டன</string>
-    <string name="notify_save_playlist_nok">%1$s&#47;%2$s-இல் ஏற்றுமதி செய்ய முடியவில்லை</string>
-    <string name="notify_save_playlist_now">%1$s&#47;%2$s-இல் ஏற்றுமதி செய்யப்படுகிறது, தயவுசெய்து காத்திருக்கவும்.</string>
-    <string name="notify_save_playlist_ok">%1$s&#47;%2$s-இல் வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது</string>
+    <string name="notify_load_playlist_nok">%1$s/%2$s-இலிருந்து இறக்குமதி செய்ய முடியவில்லை</string>
+    <string name="notify_load_playlist_now">%1$s/%2$s-இலிருந்து இறக்குமதி செய்யப்படுகிறது, தயவுசெய்து காத்திருக்கவும்.</string>
+    <string name="notify_load_playlist_ok">%2$s/%3$s-இலிருந்து %1$d நிலையங்கள் இறக்குமதி செய்யப்பட்டன</string>
+    <string name="notify_save_playlist_nok">%1$s/%2$s-இல் ஏற்றுமதி செய்ய முடியவில்லை</string>
+    <string name="notify_save_playlist_now">%1$s/%2$s-இல் ஏற்றுமதி செய்யப்படுகிறது, தயவுசெய்து காத்திருக்கவும்.</string>
+    <string name="notify_save_playlist_ok">%1$s/%2$s-இல் வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது</string>
     <string name="notify_sync_list_deleted_entries">பட்டியலில் உள்ள %2$d உள்ளூர் நிலையங்களில் %1$d நிலையங்கள் சேவையகத்தில் இல்லை எனக் குறிக்கப்பட்டுள்ளன</string>
-
     <string name="searchpreference_clear_history">வரலாற்றை அழி</string>
     <string name="searchpreference_no_results">முடிவுகள் இல்லை</string>
     <string name="searchpreference_search">தேடு…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">சிஸ்டம் தரநிலை</string>
     <string name="ui_scale_large">பெரிய</string>
     <string name="ui_scale_extra_large">மிகப் பெரிய</string>
-
     <string name="settings_interaction">தொடர்பு</string>
     <string name="settings_single_use_tags">அரிதாகப் பயன்படுத்தப்படும் குறிச்சொற்களைக் காட்டு</string>
     <string name="settings_single_use_tags_desc_off">அரிதாகப் பயன்படுத்தப்படும் குறிச்சொற்கள் காட்டப்படாது</string>
     <string name="settings_single_use_tags_desc_on">அரிதாகப் பயன்படுத்தப்படும் குறிச்சொற்கள் காட்டப்படும்</string>
-
     <string name="settings_show_broken">இயங்காத வானொலி நிலையங்கள்</string>
     <string name="settings_show_broken_on">பட்டியலில் இயங்காத வானொலி நிலையங்களைக் காட்டு</string>
     <string name="settings_show_broken_off">பட்டியலில் இயங்காத வானொலி நிலையங்களைக் காட்டாதே</string>
-
     <string name="settings_startup_behaviour">தொடக்க நடத்தை</string>
     <string name="action_grid_view">கட்டம் காட்சி</string>
     <string name="action_list_view">பட்டியல் காட்சி</string>
-
     <string name="startup_action_title">தொடக்க செயல்</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">அனைத்து வானொலி நிலையங்களையும் காட்டு</string>
     <string name="startup_show_favorites">விருப்பங்களைக் காட்டு</string>
     <string name="startup_show_history">வரலாற்றைக் காட்டு</string>
     <string name="startup_show_last_view">கடைசி காட்சி</string>
-
     <string name="settings_load_icons">வானொலி நிலைய ஐகான்களைக் காட்டு</string>
     <string name="settings_load_icons_on">ஐகான்கள் தரவிறக்கம் செய்யப்படும்</string>
     <string name="settings_load_icons_off">ஐகான்கள் தரவிறக்கம் செய்யப்படாது</string>
-
     <string name="settings_auto_favorite">தானியங்கி விருப்பங்கள்</string>
     <string name="settings_auto_favorite_on">இயக்கும்போது வானொலி நிலையங்களைத் தானாகவே விருப்பங்களில் சேர்க்கவும்</string>
     <string name="settings_auto_favorite_off">இயக்கும்போது வானொலி நிலையங்களைத் தானாகவே விருப்பங்களில் சேர்க்காதே</string>
-
     <string name="settings_play">பிளேயர்</string>
     <string name="settings_auto_play_on_startup">தானியங்கி இயக்கம்</string>
     <string name="settings_auto_play_on_startup_on">தொடங்கும் போது கடைசி வானொலி நிலையத்தை இயக்கு</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">வெளிப்புற பிளேயர் மூலம் வானொலி நிலையங்களை இயக்கு</string>
     <string name="settings_play_external_desc_off">AMARadio மூலம் வானொலி நிலையங்களை இயக்கு</string>
     <string name="settings_equalizer">ஈக்வலைசர்</string>
-
     <string name="settings_connectivity">இணைப்பு</string>
     <string name="settings_connect_timeout">இணைப்பு காலாவதி</string>
     <string name="settings_read_timeout">வாசிப்பு காலாவதி</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">தவறான புராக்ஸி அமைப்புகள் புறக்கணிக்கப்பட்டன</string>
     <string name="settings_seconds_format">%d வினாடிகள்</string>
     <string name="settings_milliseconds_format">%d மில்லி வினாடிகள்</string>
-
     <string name="settings_pause_when_noisy">ஹெட்செட் அகற்றப்படும்போது இடைநிறுத்து</string>
-
     <string name="settings_auto_resume_do_not_resume">தொடர வேண்டாம்</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">கம்பி இணைப்பில் தொடரவும்</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">கம்பி ஹெட்செட் இணைக்கப்படும்போது இயக்கத்தைத் தொடரவும்</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">புளூடூத் இணைப்பில் தொடரவும்</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">புளூடூத் A2DP சாதனம் இணைக்கப்படும்போது இயக்கத்தைத் தொடரவும்</string>
-
     <string name="settings_auto_resume_on_any_connected">எந்த இணைப்பிலும் தொடரவும்</string>
-
     <string name="settings_warn_no_wifi">Wi-Fi இல்லாத எச்சரிக்கை</string>
     <string name="settings_warn_no_wifi_on">Wi-Fi இணைப்பு இல்லாமல் இயக்கும்போது எச்சரிக்கவும்</string>
     <string name="settings_warn_no_wifi_off">Wi-Fi இணைப்பு இல்லாதபோது எச்சரிக்க வேண்டாம்</string>
-
     <string name="notify_pre_play">இணைகிறது</string>
     <string name="notify_play">ஒலிக்கிறது</string>
     <string name="notify_paused">இடைநிறுத்தப்பட்டது</string>
     <string name="notify_metered_connection">கட்டண இணைப்பு</string>
-
     <string name="notify_starred">வானொலி நிலையம் விருப்பங்களில் சேர்க்கப்பட்டது</string>
     <string name="notify_autostarred">வானொலி நிலையம் தானாகவே விருப்பங்களில் சேர்க்கப்பட்டது</string>
     <string name="notify_unstarred">வானொலி நிலையம் விருப்பங்களிலிருந்து நீக்கப்பட்டது</string>
     <string name="notify_deleted_favorites">விருப்பங்கள் நீக்கப்பட்டன</string>
     <string name="notify_deleted_history">வரலாறு நீக்கப்பட்டது</string>
-
     <string name="notify_open_link_failure">இணைப்பைத் திறக்க எந்தப் பயன்பாடும் கிடைக்கவில்லை</string>
-
     <string name="notify_station_removed_from_list">1 நீக்கப்பட்டது</string>
     <string name="action_station_removed_from_list_undo">மீட்கவும்</string>
-
     <string name="alert_delete_history">வரலாற்றை நிச்சயமாக நீக்க வேண்டுமா?</string>
     <string name="alert_delete_favorites">அனைத்து விருப்பங்களையும் நிச்சயமாக நீக்க வேண்டுமா?</string>
     <string name="yes">ஆம்</string>
     <string name="no">இல்லை</string>
-
     <string name="alert_select_player">தயவுசெய்து ஒரு பிளேயரைத் தேர்ந்தெடுக்கவும்</string>
     <string name="alert_select_player_name">பெயர்</string>
     <string name="hostname">சேவையக முகவரி</string>
     <string name="port">பிணைய போர்ட்</string>
-
     <string name="alert_press_back_to_exit">வெளியேற மீண்டும் ஒருமுறை \'Back\' அழுத்தவும்</string>
-
     <string name="error_stream_url">ஸ்ட்ரீம் URL சிக்கல்</string>
     <string name="error_caching_stream">ஸ்ட்ரீம் கேச்சிங் சிக்கல்</string>
     <string name="error_play_stream">ஸ்ட்ரீமை இயக்க முடியவில்லை</string>
     <string name="error_stream_reconnect_timeout">ஸ்ட்ரீமுடன் மீண்டும் இணைக்க முடியவில்லை: நேரம் முடிந்தது</string>
     <string name="warning_no_network_trying_resume">பிணைய இணைப்பு இல்லை. இணைப்பு வந்ததும் மீண்டும் தொடங்க முயற்சிக்கிறது.</string>
     <string name="giving_up_resume">இயக்கத்தை மீண்டும் தொடங்கும் முயற்சி கைவிடப்படுகிறது</string>
-
     <string name="error_grant_audiofocus">ஆடியோ ஃபோகஸ் கோரிக்கையை சிஸ்டம் அனுமதிக்கவில்லை</string>
-
     <string name="error_no_equalizer_found">ஈக்வலைசர் பயன்பாடு எதுவும் கிடைக்கவில்லை</string>
-
-    <string name="player_info_status">நிலை:&#160;</string>
+    <string name="player_info_status">நிலை: </string>
     <string name="player_info_status_stopped">நிறுத்தப்பட்டது</string>
     <string name="player_info_status_playing">ஒலிக்கிறது</string>
     <string name="player_info_transferred">பரிமாற்றப்பட்ட தரவு: %1$s</string>
-
     <string name="tab_player_art">ஆல்பம் ஆர்ட்</string>
     <string name="tab_player_info">தகவல்</string>
     <string name="tab_player_history">பாடல் வரலாறு</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">பழுதானது</string>
     <string name="station_detail_deleted_on_server">நீக்கப்பட்டது</string>
-
     <string name="station_details_clicks">%1$d கிளிக்குகள்</string>
     <string name="station_details_votes">%1$d வாக்குகள்</string>
-
     <string name="image_button_disable">முடக்கு</string>
     <string name="image_button_delete">நீக்கு</string>
     <string name="image_button_more">மேலும்</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">பிரபலம் குறைகிறது</string>
     <string name="icon_click_trend_increasing">பிரபலம் அதிகரிக்கிறது</string>
     <string name="icon_click_trend_stable">பிரபலம் நிலையானது</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% விளம்பரம் இல்லாதது &amp; தனிப்பட்டது</string>
-
     <string name="action_play_in_external">வெளிப்புற பிளேயரில் இயக்கு</string>
     <string name="action_choose_external_player">வெளிப்புற பிளேயரைத் தேர்வு செய்யவும்</string>
-
     <string name="settings_disable_battery_optimization">பின்னணி இயக்கம்</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">மற்றவை</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">GitHub இல் ஒரு நட்சத்திரத்தை விடுங்கள்! இது மற்றவர்கள் பயன்பாட்டைக் கண்டறிய உதவுகிறது மற்றும் எதிர்கால மேம்பாட்டை ஆதரிக்கிறது.</string>
     <string name="settings_statistics">புள்ளிவிவரங்கள்</string>
     <string name="settings_about">AMARadio பற்றி</string>
-
     <string name="description_btn_skip_to_next">அடுத்ததற்குச் செல்</string>
     <string name="description_btn_skip_to_previous">முந்தையதற்குச் செல்</string>
-
     <string-array name="weekdays">
         <item>ஞா</item>
         <item>தி</item>
@@ -286,15 +242,12 @@
         <item>வெ</item>
         <item>ச</item>
     </string-array>
-
     <string name="notify_stream_url_copied">ஸ்ட்ரீம் URL வெற்றிகரமாக நகலெடுக்கப்பட்டது</string>
     <string name="notify_track_info_copied">பாடல் தகவல் வெற்றிகரமாக நகலெடுக்கப்பட்டது</string>
-
     <string-array name="actions_station_link">
         <item>இணையதளத்தைப் பார்வையிடவும்</item>
         <item>ஸ்ட்ரீம் URL-ஐ நகலெடுக்கவும்</item>
     </string-array>
-
     <string name="alert_metered_connection_title">கட்டண இணைப்பு கண்டறியப்பட்டது</string>
     <string name="alert_metered_connection_message">கட்டண இணைப்பு கூடுதல் கட்டணங்களை ஏற்படுத்தக்கூடும், தொடர \'சரி\' அழுத்தவும்.</string>
     <string name="nav_item_statistics">புள்ளிவிவரங்கள்</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">மொழியைத் தேர்ந்தெடுக்கவும்</string>
     <string name="filter_type_tag">குறிச்சொல்லைத் தட்டச்சு செய்யவும்…</string>
     <string name="filter_tap_to_configure">அமைக்க தட்டவும்</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">வானொலி நிலைய சின்னம்</string>
     <string name="accessibility_favorite_selected">விருப்பமானது, தேர்ந்தெடுக்கப்பட்டது</string>
     <string name="accessibility_favorite_not_selected">விருப்பமானது, தேர்ந்தெடுக்கப்படவில்லை</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">வானொலி நிலைய விருப்பங்கள்</string>
     <string name="not_applicable">பொருந்தாது</string>
     <string name="accessibility_station_description">நிலையம்: %1$s, மொழி: %2$s, குறிச்சொற்கள்: %3$s</string>
-
     <string name="error_no_file_manager">கணினி கோப்பு மேலாளரைக் கண்டுபிடிக்க முடியவில்லை. கோப்பு எக்ஸ்ப்ளோரர் நிறுவப்பட்டு இயக்கப்பட்டிருப்பதை உறுதி செய்யவும்.</string>
     <string name="error_no_browser">இணைய உலாவியைக் கண்டுபிடிக்க முடியவில்லை. இந்த இணைப்பைத் திறக்க உலாவியை நிறுவவும்.</string>
     <string name="error_no_homepage">இந்த வானொலி நிலையத்திற்கான முகப்புப்பக்கம் இல்லை</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">விரைவான பிளேயர் கட்டுப்பாடுகள்</string>
     <string name="widget_description_full">பிளேயர் மற்றும் வானொலி நிலையப் பட்டியல்</string>
-
     <string name="settings_auto_db_update">பின்னணி தரவு ஒத்திசைவு</string>
     <string name="settings_auto_db_update_desc">Radio-Browser API வழியாக நிலைய தரவுத்தளத்தை தானாகப் புதுப்பிக்கவும் (பரிந்துரைக்கப்படுகிறது).</string>
     <string name="settings_station_click_counter">வானொலி நிலைய கிளிக் கவுண்டர்</string>
     <string name="settings_station_click_counter_desc">இயக்க நிகழ்வுகளை அநாமதேயமாகப் பகிர்வதன் மூலம் Radio-Browser புள்ளிவிவரங்களை ஆதரிக்கவும்.</string>
-
     <string name="settings_remove_notification_on_stop">நிறுத்தும்போது அறிவிப்பை அகற்றவும்</string>
     <string name="settings_remove_notification_on_stop_desc">இயக்கம் நிறுத்தப்படும் போது மீடியா அறிவிப்பை தானாகவே நிராகரிக்கும்</string>
     <string name="settings_auto_resume_audio_focus">ஆடியோ ஃபோகஸ் இழந்த பிறகு மீண்டும் தொடங்கவும்</string>
     <string name="settings_auto_resume_audio_focus_desc">தொலைபேசி அழைப்புகள், அலாரங்கள் அல்லது பிற ஆடியோ நிறுத்தங்களுக்குப் பிறகு தானாகவே பிளேபேக்கைத் தொடங்கும்</string>
-
     <string name="settings_backup_restore">காப்புப்பிரதி மற்றும் மீட்டமைப்பு</string>
     <string name="settings_export_backup">முழு காப்புப்பிரதியை உருவாக்கவும் (ZIP)</string>
     <string name="settings_export_backup_desc">அனைத்து விருப்பங்களையும், தனிப்பயன் நிலையங்களையும் ஐகான்களையும் ஒரு ZIP கோப்பில் சேமிக்கிறது</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">காப்புப்பிரதியை சேமிக்க முடியவில்லை</string>
     <string name="backup_import_success">காப்புப்பிரதி வெற்றிகரமாக மீட்டமைக்கப்பட்டது</string>
     <string name="backup_import_error">காப்புப்பிரதியை மீட்டமைக்க முடியவில்லை</string>
-
     <string name="database_summary_title">உள்ளூர் தரவுத்தளம்</string>
     <string name="database_total_stations">மொத்த வானொலி நிலையங்கள்</string>
     <string name="database_last_sync">கடைசி புதுப்பிப்பு</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">இணைய இணைப்பு இல்லை</string>
     <string name="database_error_no_space">போதுமான நினைவக இடம் இல்லை</string>
     <string name="database_error_failed">தரவுத்தளப் புதுப்பிப்பு தோல்வியடைந்தது</string>
-
     <string name="settings_disable_battery_optimization_desc">திரை அணைக்கப்படும்போதும் இயக்கத்தைத் தொடர, பேட்டரி பயன்பாட்டை \'Unrestricted\' ஆக அமைக்கவும்.</string>
     <string name="battery_opt_open_settings">அமைப்புகளைத் திறக்கவும்</string>
     <string name="battery_opt_later">பிறகு</string>
-
     <string name="cast_network_title">Cast சாதனங்களைக் கண்டறியவும்</string>
     <string name="cast_network_reason">உங்கள் வைஃபையில் காஸ்ட் ஸ்பீக்கர்கள் மற்றும் டிவிகளைக் கண்டறிந்து இணைக்க உள்ளூர் நெட்வொர்க் அணுகலை அனுமதிக்கவும். அணுகலை அனுமதித்த பிறகு, சாதனத்தைத் தேர்வுசெய்ய மீண்டும் Cast என்பதைத் தட்டவும்.</string>
     <string name="cast_network_denied">உள்ளூர் நெட்வொர்க் அணுகல் முடக்கப்பட்டுள்ளது. பயன்பாட்டு அமைப்புகளில் அருகிலுள்ள சாதனங்களை அனுமதித்து, மீண்டும் அனுப்பு என்பதைத் தட்டவும். இந்த மொபைலில் ரேடியோ பிளேபேக் இன்னும் உள்ளது.</string>
     <string name="cast_network_settings">அமைப்புகளைத் திறக்கவும்</string>
     <string name="cast_network_continue">தொடரவும்</string>
-
     <string name="action_later">பின்னர்</string>
-
     <string name="action_open_file_location">கோப்பு இருப்பிடத்தைத் திறக்கவும்</string>
     <string name="action_record">பதிவு</string>
     <string name="tab_recordings">பதிவுகள்</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">கோப்பை திறக்க முடியவில்லை</string>
     <string name="error_external_player_not_found">வெளிப்புற ஆடியோ பிளேயர் பயன்பாடு எதுவும் இல்லை</string>
     <string name="error_sharing">பகிர்வதில் பிழை</string>
-
     <string name="accessibility_reorder">நிலையத்தை நகர்த்தவும்</string>
     <string name="action_stop_recording">பதிவு செய்வதை நிறுத்து</string>
     <string name="filter_all">அனைத்தும்</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">உலகளாவிய அமைப்பைப் பயன்படுத்து</string>
     <string name="drc_station_use_global_summary">உலகளாவிய: %1$s</string>
     <string name="settings_drc_desc">ஒலியளவில் திடீர் மாற்றங்களைச் சமன் செய்கிறது (எ.கா. அமைதியான நிகழ்ச்சிகளின்போது உரத்த விளம்பரங்கள்)</string>
-<string name="label_high">அதிகம்</string>
+    <string name="label_high">அதிகம்</string>
     <string name="label_low">குறைவு</string>
     <string name="label_medium">நடுத்தரம்</string>
     <string name="label_sensitivity">உணர்திறன்</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">இந்தச் சாதனத்தில் கோப்புறைத் தேர்வி இல்லை. பதிவு ஆப்ஸ் சேமிப்பகத்தில் சேமிக்கப்படும்.</string>
     <string name="recording_saved_app_storage">பதிவு ஆப்ஸ் சேமிப்பகத்தில் சேமிக்கப்பட்டது. பகிரப்பட்ட சேமிப்பகத்திற்கு நகலெடுக்க, பதிவுகளில் "கோப்புறைக்கு ஏற்றுமதி செய்" என்பதைப் பயன்படுத்தவும்.</string>
     <string name="settings_drc_title">கம்ப்ரசர்</string>
+    <string name="backup_export_saved_downloads">காப்புப்பிரதி %1$s இல் சேமிக்கப்பட்டது</string>
+    <string name="backup_import_confirm_action">மீட்டமை</string>
+    <string name="backup_import_confirm_message">"%1$s" ஐ மீட்டெடுக்கவா?</string>
+    <string name="backup_import_confirm_title">காப்புப்பிரதியை மீட்டெடுக்கவா?</string>
+    <string name="backup_import_invalid_file">தேர்ந்தெடுக்கப்பட்ட கோப்பு சரியான AMARadio காப்புப்பிரதி அல்ல</string>
+    <string name="playlist_export_saved_downloads">பிளேலிஸ்ட் %1$s இல் சேமிக்கப்பட்டது</string>
+    <string name="shake_action_record">தற்போதைய நிலையத்தை பதிவு செய்</string>
+    <string name="shake_action_record_desc">பதிவைத் தொடங்க ஒருமுறை குலுக்கவும், நிறுத்த மீண்டும் குலுக்கவும்</string>
+    <string name="shake_recording_started">பதிவு தொடங்கியது: %1$s</string>
 </resources>

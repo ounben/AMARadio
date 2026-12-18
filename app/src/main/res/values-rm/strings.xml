@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Num</string>
     <string name="detail_tags">Tags</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Fermar</string>
     <string name="detail_share">Partir</string>
     <string name="detail_play_in_AMARadio">Sunar en AMARadio</string>
-
     <string name="action_links">Links</string>
     <string name="action_homepage">Pagina principala</string>
     <string name="action_favorite">Favorits</string>
     <string name="action_starred_add">Agiuntar als favorits</string>
     <string name="action_starred_remove">Allontanar dals favorits</string>
-
     <string name="action_station_visit_website">Visitar la pagina web</string>
     <string name="action_station_copy_stream_url">Copiar l\'URL dal stream</string>
     <string name="action_station_share">Partir</string>
-
     <string name="action_local">Local</string>
     <string name="action_skip_to_next">Proxim</string>
     <string name="action_pause">Pausa</string>
@@ -47,7 +44,6 @@
     <string name="action_edit">Modifitgar</string>
     <string name="action_copy_info">Copiar las infurmaziuns</string>
     <string name="action_rename_tab">Renumnar il tab</string>
-
     <string name="error_filter_name_required">Endatescha p.s.v. l\'emprim in num per quest tab da filter</string>
     <string name="confirm_delete_filter_tab">Es ti segir da vulair stizzar il filter \"%1$s\"?</string>
     <string name="filter_empty_title">Creescha tes agen tab da staziuns da radio</string>
@@ -57,33 +53,26 @@
     <string name="filter_empty_sort_by">Zavrar tenor:</string>
     <string name="filter_empty_sort_desc">Clics, alfabet, vuschs u l\'ultima modificaziun</string>
     <string name="filter_empty_hint">Endatescha in num en il champ sura per salvar questa vista persunalisada!</string>
-
     <string name="error_station_load">Betg pussaivel da liar cun la staziun da radio</string>
     <string name="error_list_update">Betg pussaivel da liar cun il server da Radio-Browser</string>
-
     <string name="error_no_connection">Nagina connexiun d\'internet.</string>
     <string name="warning_volume_zero">Il volum è sin zero. Ti na vegns probabel dad udir nagut.</string>
-
     <string name="share_action">Partir il link da la staziun da radio cun…</string>
-
     <string name="nav_item_stations">Staziuns da radio</string>
     <string name="nav_item_starred">Favorits</string>
     <string name="nav_item_history">Cronologia</string>
     <string name="nav_item_settings">Preferenzas</string>
-
     <string name="about_text">AMARadio è 100% liber da reclamas e persunalisà sin la protecziun da datas.\n\nJau hai sviluppà questa app per mia mamma per lezza dar in\'experientscha da radio simpla e sincera senza reclamas perturbantas u tracking. Perquai resta AMARadio per adina liber da reclamas – quai è in\'empermischun per ella, spartida cun vus tuts.\n\nQuest project è in fork dal famus RadioDroid. Tut il code da funtauna è vegnì translatà da Java a Kotlin.\n\nCode da funtauna: https://github.com/ounben/AMARadio\n\nQuesta app utilisescha il directori da staziuns da radio gratuit sin https://www.radio-browser.info .\n\nContact: ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nLicenza GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Versiun: %1$s</string>
     <string name="detail_star">Agiuntar als favorits</string>
     <string name="detail_unstar">Allontanar dals favorits</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">Chargiar…</string>
-
     <string name="sleep_timer" formatted="true">Timer da durmir: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Fermar la reproducziun suenter las minutas tschernidas</string>
     <string name="sleep_timer_apply">Applitgar</string>
     <string name="sleep_timer_clear">Stizzar</string>
     <string name="nav_item_add_sleep">Timer da durmir</string>
-
     <string name="nav_item_save_playlist">Exportar ils favorits sco playlist</string>
     <string name="nav_item_load_playlist">Importar favorits dad ina playlist</string>
     <string name="nav_item_save_history_playlist">Exportar la cronologia sco playlist</string>
@@ -100,14 +89,13 @@
     <string name="error_sharing">Errur cun cundivider</string>
     <string name="label_button_cancel">Interrumper</string>
     <string name="label_button_overwrite">Recuvrir</string>
-    <string name="notify_load_playlist_nok">Betg pussaivel dad importar da %1$s&#47;%2$s</string>
-    <string name="notify_load_playlist_now">Importar da %1$s&#47;%2$s, p.s.v. spitgar.</string>
-    <string name="notify_load_playlist_ok">Importà cun success %1$d staziuns da %2$s&#47;%3$s</string>
-    <string name="notify_save_playlist_nok">Betg pussaivel dad exportar sin %1$s&#47;%2$s</string>
-    <string name="notify_save_playlist_now">Exportar sin %1$s&#47;%2$s, p.s.v. spitgar.</string>
-    <string name="notify_save_playlist_ok">Exportà cun success sin %1$s&#47;%2$s</string>
+    <string name="notify_load_playlist_nok">Betg pussaivel dad importar da %1$s/%2$s</string>
+    <string name="notify_load_playlist_now">Importar da %1$s/%2$s, p.s.v. spitgar.</string>
+    <string name="notify_load_playlist_ok">Importà cun success %1$d staziuns da %2$s/%3$s</string>
+    <string name="notify_save_playlist_nok">Betg pussaivel dad exportar sin %1$s/%2$s</string>
+    <string name="notify_save_playlist_now">Exportar sin %1$s/%2$s, p.s.v. spitgar.</string>
+    <string name="notify_save_playlist_ok">Exportà cun success sin %1$s/%2$s</string>
     <string name="notify_sync_list_deleted_entries">%1$d da %2$d staziuns localas en la glista èn vegnidas marcadas sco betg existentas sin il server</string>
-
     <string name="searchpreference_clear_history">Stizzar la cronologia</string>
     <string name="searchpreference_no_results">Nagins resultats chattads</string>
     <string name="searchpreference_search">Tschertgar…</string>
@@ -126,35 +114,28 @@
     <string name="ui_scale_standard">Standard dal sistem</string>
     <string name="ui_scale_large">Grond</string>
     <string name="ui_scale_extra_large">Fitg grond</string>
-
     <string name="settings_interaction">Interacziun</string>
     <string name="settings_single_use_tags">Mussar tags rars</string>
     <string name="settings_single_use_tags_desc_off">Tags rars na vegnan betg mussads</string>
     <string name="settings_single_use_tags_desc_on">Tags rars vegnan mussads</string>
-
     <string name="settings_show_broken">Staziuns inactivas</string>
     <string name="settings_show_broken_on">Mussar staziuns inactivas en las glistas</string>
     <string name="settings_show_broken_off">Betg mussar staziuns inactivas en las glistas</string>
-
     <string name="settings_startup_behaviour">Cumportament tar l\'avertura</string>
     <string name="action_grid_view">Vista da giatter</string>
     <string name="action_list_view">Vista da glista</string>
-
     <string name="startup_action_title">Acziun tar l\'avertura</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Mussar tut las staziuns</string>
     <string name="startup_show_favorites">Mussar ils favorits</string>
     <string name="startup_show_history">Mussar la cronologia</string>
     <string name="startup_show_last_view">L\'ultima vista</string>
-
     <string name="settings_load_icons">Chargiar ils simbols da las staziuns</string>
     <string name="settings_load_icons_on">Els simbols vegnan telechargiads</string>
     <string name="settings_load_icons_off">Els simbols na vegnan betg telechargiads</string>
-
     <string name="settings_auto_favorite">Auto-favorits</string>
     <string name="settings_auto_favorite_on">Agiuntar automaticamain las staziuns als favorits cura ch\'ellas vegnan sunadas</string>
     <string name="settings_auto_favorite_off">Betg agiuntar automaticamain las staziuns als favorits cura ch\'ellas vegnan sunadas</string>
-
     <string name="settings_play">Reproductur</string>
     <string name="settings_auto_play_on_startup">Auto-sunar</string>
     <string name="settings_auto_play_on_startup_on">Sunar l\'ultima staziun tar l\'avertura</string>
@@ -168,7 +149,6 @@
     <string name="settings_play_external_desc_on">Sunar las staziuns cun in reproductur extern</string>
     <string name="settings_play_external_desc_off">Sunar las staziuns en AMARadio</string>
     <string name="settings_equalizer">Equalisatur</string>
-
     <string name="settings_connectivity">Connexiun</string>
     <string name="settings_connect_timeout">Temps da spetga per la connexiun</string>
     <string name="settings_read_timeout">Temps da spetga da lectura</string>
@@ -185,78 +165,57 @@
     <string name="ignore_proxy_settings_invalid">Injurà la configuraziun nunvalida dal proxy</string>
     <string name="settings_seconds_format">%d secundas</string>
     <string name="settings_milliseconds_format">%d millisecundas</string>
-
     <string name="settings_pause_when_noisy">Far pausa sche las auscultaturas vegnan staccadas</string>
-
     <string name="settings_auto_resume_do_not_resume">Betg cuntinuar</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Cuntinuar sche auscultaturas per cabel vegnan colliadas</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Cuntinuar la sunada sche auscultaturas per cabel vegnan colliadas</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Cuntinuar sche Bluetooth è collià</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Cuntinuar la sunada sche in apparat Bluetooth A2DP vegn collià</string>
-
     <string name="settings_auto_resume_on_any_connected">Cuntinuar tar mintga connexiun</string>
-
     <string name="settings_warn_no_wifi">Avis senza Wi-Fi</string>
     <string name="settings_warn_no_wifi_on">Avisar avant da sunar senza connexiun Wi-Fi</string>
     <string name="settings_warn_no_wifi_off">Nagin avis avant da sunar senza Wi-Fi</string>
-
     <string name="notify_pre_play">Connectescha…</string>
     <string name="notify_play">Suna</string>
     <string name="notify_paused">En pausa</string>
     <string name="notify_metered_connection">Connexiun a pajament (mesurada)</string>
-
     <string name="notify_starred">Staziun agiuntada als favorits</string>
     <string name="notify_autostarred">Staziun agiuntada automaticamain als favorits</string>
     <string name="notify_unstarred">Staziun allontanada dals favorits</string>
     <string name="notify_deleted_favorites">Favorits stizzads</string>
     <string name="notify_deleted_history">Cronologia stizzada</string>
-
     <string name="notify_open_link_failure">Nagina app per avrir il link</string>
-
     <string name="notify_station_removed_from_list">1 staziun allontanada</string>
     <string name="action_station_removed_from_list_undo">ANNULLAR</string>
-
     <string name="alert_delete_history">Vuls ti propi stizzar la cronologia?</string>
     <string name="alert_delete_favorites">Vuls ti propi stizzar tut ils favorits?</string>
     <string name="yes">Gea</string>
     <string name="no">Na</string>
-
     <string name="alert_select_player">Tscherna p.s.v. in reproductur</string>
     <string name="alert_select_player_name">Num</string>
     <string name="hostname">Adressa dal server</string>
     <string name="port">Port</string>
-
     <string name="alert_press_back_to_exit">Smatga anc ina giada «Inavos» per sortir</string>
-
     <string name="error_stream_url">URL dal stream nunvalid u erron</string>
     <string name="error_caching_stream">Errur tar il buffer temporan dal stream</string>
     <string name="error_play_stream">Betg pussaivel da sunar il stream</string>
     <string name="error_stream_reconnect_timeout">Betg pussaivel da reconnectar al stream: temp surpassà</string>
     <string name="warning_no_network_trying_resume">Nagina rait disponibla. Empruvein da cuntinuar cura che la connexiun turna.</string>
     <string name="giving_up_resume">Interrut ils empruaments da reconnectar</string>
-
     <string name="error_grant_audiofocus">Il focus d\'audio na vegn betg concedì dal sistem</string>
-
     <string name="error_no_equalizer_found">Nagina app d\'equalisatur chattada</string>
-
-    <string name="player_info_status">Stadi:&#160;</string>
+    <string name="player_info_status">Stadi: </string>
     <string name="player_info_status_stopped">fermà</string>
     <string name="player_info_status_playing">suna</string>
     <string name="player_info_transferred">Datas transferidas: %1$s</string>
-
     <string name="tab_player_art">Cuverta dal album</string>
     <string name="tab_player_info">Info</string>
     <string name="tab_player_history">Cronologia dals titels</string>
-
     <string name="station_detail_bitrate">%1$d kbps</string>
     <string name="station_detail_broken">INACTIV</string>
     <string name="station_detail_deleted_on_server">STIZZÀ</string>
-
     <string name="station_details_clicks">%1$d clics</string>
     <string name="station_details_votes">%1$d vuschs</string>
-
     <string name="image_button_disable">Deactivar</string>
     <string name="image_button_delete">Stizzar</string>
     <string name="image_button_more">Dapli</string>
@@ -266,13 +225,10 @@
     <string name="icon_click_trend_decreasing">La popularitad sa reducescha</string>
     <string name="icon_click_trend_increasing">La popularitad crescha</string>
     <string name="icon_click_trend_stable">Popularitad stabla</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% Liber da reclamas &amp; Privat</string>
-
     <string name="action_play_in_external">Sunar en in reproductur extern</string>
     <string name="action_choose_external_player">Tscherner in reproductur extern</string>
-
     <string name="settings_disable_battery_optimization">Sunar en il fund davos</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Auter</string>
@@ -282,10 +238,8 @@
     <string name="settings_rate_app_github_summary">Dada ina staila sin GitHub! Quai gida auters a chattar l\'app e sustegna il svilup futur.</string>
     <string name="settings_statistics">Statistica</string>
     <string name="settings_about">Davart AMARadio</string>
-
     <string name="description_btn_skip_to_next">Siglir al proxim titel</string>
     <string name="description_btn_skip_to_previous">Siglir al titel precedent</string>
-
     <string-array name="weekdays">
         <item>D</item>
         <item>G</item>
@@ -295,15 +249,12 @@
         <item>V</item>
         <item>S</item>
     </string-array>
-
     <string name="notify_stream_url_copied">URL dal stream copiada cun success</string>
     <string name="notify_track_info_copied">Infurmaziun dal titel copiada cun success</string>
-
     <string-array name="actions_station_link">
         <item>Visitar la pagina web</item>
         <item>Copiar l\'URL dal stream</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Connexiun a pajament (mesurada)</string>
     <string name="alert_metered_connection_message">Ina connexiun mesurada po chaschunar custs supplementars. Smatga \'OK\' per cuntinuar.</string>
     <string name="nav_item_statistics">Statistica</string>
@@ -324,15 +275,12 @@
     <string name="filter_select_language">Tscherner il linguatg</string>
     <string name="filter_type_tag">Endatar in tag…</string>
     <string name="filter_tap_to_configure">Smatgar per configurar</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Logo da la staziun</string>
     <string name="accessibility_favorite_selected">Favorit, tschernì</string>
     <string name="accessibility_favorite_not_selected">Favorit, betg tschernì</string>
@@ -350,7 +298,6 @@
     <string name="accessibility_reorder">Spustar la staziun</string>
     <string name="not_applicable">N/A</string>
     <string name="accessibility_station_description">Staziun: %1$s, Linguatg: %2$s, Tags: %3$s</string>
-
     <string name="error_no_file_manager">Nagin administratur da datotecas chattà sin il sistem. Controllescha p.s.v. sch\'in exploratur da datotecas è installà ed activà.</string>
     <string name="error_no_browser">Nagin navigatur web chattà. Installescha p.s.v. in navigatur per avrir questa colliaziun.</string>
     <string name="error_no_homepage">Nagina pagina principala disponibla per questa staziun</string>
@@ -366,17 +313,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Controllas spertas dal reproductur</string>
     <string name="widget_description_full">Reproductur e glista da staziuns</string>
-
     <string name="settings_auto_db_update">Actualisaziun da la banca da datas en il fund davos</string>
     <string name="settings_auto_db_update_desc">Actualisar automaticamain la banca da datas da las staziuns sur l\'API da Radio-Browser.</string>
     <string name="settings_station_click_counter">Contadur da clics per las staziuns</string>
     <string name="settings_station_click_counter_desc">Sustegnair la statistica da Radio-Browser cun transmetter anonimamain clics da sunar.</string>
-
     <string name="settings_remove_notification_on_stop">Allontanar la notificaziun cura ch\'i vegn fermà</string>
     <string name="settings_remove_notification_on_stop_desc">Allontanar automaticamain la notificaziun multimediala cura che la reproducziun vegn armada</string>
     <string name="settings_auto_resume_audio_focus">Cuntinuar suenter avair pers il focus d\'audio</string>
     <string name="settings_auto_resume_audio_focus_desc">Cuntinuar automaticamain la reproducziun suenter telefonadas u alarmas</string>
-
     <string name="settings_backup_restore">Copia da segirtad e restauraziun</string>
     <string name="settings_export_backup">Crear ina copia da segirtad cumpletta (ZIP)</string>
     <string name="settings_export_backup_desc">Salva tut ils favorits, las staziuns persunalisadas e las iconas en ina datoteca ZIP</string>
@@ -386,7 +330,6 @@
     <string name="backup_export_error">Betg pussaivel da salvar la copia da segirtad</string>
     <string name="backup_import_success">Copia da segirtad restaurada cun success</string>
     <string name="backup_import_error">Betg pussaivel da restaurar la copia da segirtad</string>
-
     <string name="database_summary_title">Banca da datas locala</string>
     <string name="database_total_stations">Total da las staziuns</string>
     <string name="database_last_sync">Ultima actualisaziun</string>
@@ -400,12 +343,10 @@
     <string name="database_error_no_connection">Nagina connexiun d\'internet</string>
     <string name="database_error_no_space">Mancanza da spazi sin la memoria</string>
     <string name="database_error_failed">Actualisaziun da la banca da datas betg reussida</string>
-
     <string name="settings_disable_battery_optimization_desc">Per pudair cuntinuar a sunar cura che l\'ecran è stizzà, definescha l\'utilisaziun da la batteria sin «Betg restrenschì» (Unrestricted).</string>
     <string name="battery_opt_open_settings">Avrir las preferenzas</string>
     <string name="battery_opt_later">Pli tard</string>
     <string name="action_later">Pli tard</string>
-
     <string name="cast_network_title">Tschertgar apparats da Cast</string>
     <string name="cast_network_reason">Conceder l\'access a la rait locala per tschertgar e colliar cun ils autpledaders e televisurs da Cast sin il Wi-Fi. Suenter avair concedì l\'access, smatga puspè sin Cast per tscherner in apparat.</string>
     <string name="cast_network_denied">L\'access a la rait locala è deactivà. Permetta ils apparats en la vischinanza en las preferenzas da l\'applicaziun, lura smatga puspè sin Cast. La reproducziun dal radio sin quest telefon resta pussaivla.</string>
@@ -583,7 +524,7 @@
     <string name="drc_station_use_global">Diever la configuraziun globala</string>
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="settings_drc_desc">Egalisescha augments subits dal volumen (p.ex. reklamas fermas durant emissiuns quietas)</string>
-<string name="label_high">Auta</string>
+    <string name="label_high">Auta</string>
     <string name="label_low">Bassa</string>
     <string name="label_medium">Mesauna</string>
     <string name="label_sensitivity">Sensibilitad</string>
@@ -629,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">La tscherna d\'ordinaturs n\'è betg disponibla sin quest apparat. La registraziun vegn memorisada en ilAG/memorisaziun da l\'app.</string>
     <string name="recording_saved_app_storage">Registraziun memorisada en la memoria da l\'app. Douvra «Exportar en in ordinatur» en Registraziuns per la copiar sin la memoria communabla.</string>
     <string name="settings_drc_title">Cumpressur</string>
+    <string name="backup_export_saved_downloads">Backup arcivià en %1$s</string>
+    <string name="backup_import_confirm_action">Restaurar</string>
+    <string name="backup_import_confirm_message">Restaurar "%1$s"?</string>
+    <string name="backup_import_confirm_title">Restaurar il backup?</string>
+    <string name="backup_import_invalid_file">La datoteca tschernida n\'è nagin backup valid d\'AMARadio</string>
+    <string name="playlist_export_saved_downloads">Playlist arciviada en %1$s</string>
+    <string name="shake_action_record">Registrar l\'emettur actual</string>
+    <string name="shake_action_record_desc">Squassar ina giada per cumenzar a registrar, squassar anc ina giada per fermar</string>
+    <string name="shake_recording_started">Registraziun cumenzada: %1$s</string>
 </resources>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Nosaukums</string>
     <string name="detail_tags">Birkas</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Apturēt</string>
     <string name="detail_share">Kopīgot</string>
     <string name="detail_play_in_AMARadio">Atskaņot AMARadio</string>
-
     <string name="action_links">Saites</string>
     <string name="action_homepage">Mājaslapa</string>
     <string name="action_favorite">Izlase</string>
     <string name="action_starred_add">Pievienot izlasei</string>
     <string name="action_starred_remove">Noņemt no izlases</string>
-
     <string name="action_station_visit_website">Apmeklēt tīmekļa vietni</string>
     <string name="action_station_copy_stream_url">Kopēt straumes URL</string>
     <string name="action_station_share">Kopīgot</string>
-
     <string name="action_local">Vietējais</string>
     <string name="action_skip_to_next">Nākamais</string>
     <string name="action_pause">Pauze</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Ievadiet nosaukumu laukā augstāk, lai saglabātu šo skatu!</string>
     <string name="error_station_load">Neizdevās izveidot savienojumu ar radio staciju</string>
     <string name="error_list_update">Neizdevās izveidot savienojumu ar Radio-Browser serveri</string>
-
     <string name="error_no_connection">Nav pieejams interneta savienojums.</string>
     <string name="warning_volume_zero">Skaļums ir iestatīts uz nulli. Jūs varētu neko nedzirdēt.</string>
-
     <string name="share_action">Kopīgot radio stacijas saiti ar…</string>
-
     <string name="nav_item_stations">Radio stacijas</string>
     <string name="nav_item_starred">Izlase</string>
     <string name="nav_item_history">Vēsture</string>
     <string name="nav_item_settings">Iestatījumi</string>
-
     <string name="about_text">AMARadio ir 100% bez reklāmām un vērsts uz privātumu.\n\nSākotnēji es izstrādāju šo lietotni savai mātei, lai sniegtu viņai vienkāršu, godīgu radio klausīšanās pieredzi bez kaitinošām reklāmām vai izsekošanas. Tāpēc AMARadio vienmēr paliks bez reklāmām – tas ir solījums viņai, ar ko dalos ar jums visiem.\n\nŠis projekts ir lieliskā RadioDroid atzarojums. Viss pirmkods tika migrēts no Java uz Kotlin, lai nodrošinātu lietotnes mūsdienīgumu un saderību ar nākamajām Android versijām.\n\nPirmkods ir pieejams: https://github.com/ounben/AMARadio\n\nŠī lietotne izmanto bezmaksas radio staciju direktoriju https://www.radio-browser.info .\nIkviens var tajā pievienot stacijas. Tas darbojas kā vikipēdija tiešsaistes radio stacijām.\n\nKontakti: ben@ounben.com\n\nKļūdu ziņošana: https://github.com/ounben/AMARadio/issues\n\nJa jums patīk šī programmatūra un vēlaties palīdzēt, droši sūtiet man e-pastu.\nArī idejas par jaunām funkcijām vienmēr tiek novērtētas!\n\nŠī lietotne ir brīvā programmatūra, licencēta saskaņā ar GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Versija: %1$s</string>
     <string name="detail_star">Pievienot izlasei</string>
     <string name="detail_unstar">Noņemt no izlases</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">Ielādē…</string>
-
     <string name="sleep_timer" formatted="true">Miega taimeris: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Apturēt atskaņošanu pēc izvēlētā laika</string>
     <string name="sleep_timer_apply">Lietot</string>
     <string name="sleep_timer_clear">Notīrīt</string>
     <string name="nav_item_add_sleep">Miega taimeris</string>
-
     <string name="nav_item_save_playlist">Eksportēt izlasi kā atskaņošanas sarakstu</string>
     <string name="nav_item_load_playlist">Importēt izlasi no atskaņošanas saraksta</string>
     <string name="nav_item_save_history_playlist">Eksportēt vēsturi kā atskaņošanas sarakstu</string>
@@ -91,14 +82,13 @@
     <string name="error_invalid_file_name">Nederīgs faila nosaukums</string>
     <string name="label_button_cancel">Atcelt</string>
     <string name="label_button_overwrite">Pārrakstīt</string>
-    <string name="notify_load_playlist_nok">Neizdevās importēt no %1$s&#47;%2$s</string>
-    <string name="notify_load_playlist_now">Importē no %1$s&#47;%2$s, lūdzu, uzgaidiet.</string>
-    <string name="notify_load_playlist_ok">Importētas %1$d stacijas no %2$s&#47;%3$s</string>
-    <string name="notify_save_playlist_nok">Neizdevās eksportēt uz %1$s&#47;%2$s</string>
-    <string name="notify_save_playlist_now">Eksportē uz %1$s&#47;%2$s, lūdzu, uzgaidiet.</string>
-    <string name="notify_save_playlist_ok">Eksportēšana uz %1$s&#47;%2$s noritēja veiksmīgi</string>
+    <string name="notify_load_playlist_nok">Neizdevās importēt no %1$s/%2$s</string>
+    <string name="notify_load_playlist_now">Importē no %1$s/%2$s, lūdzu, uzgaidiet.</string>
+    <string name="notify_load_playlist_ok">Importētas %1$d stacijas no %2$s/%3$s</string>
+    <string name="notify_save_playlist_nok">Neizdevās eksportēt uz %1$s/%2$s</string>
+    <string name="notify_save_playlist_now">Eksportē uz %1$s/%2$s, lūdzu, uzgaidiet.</string>
+    <string name="notify_save_playlist_ok">Eksportēšana uz %1$s/%2$s noritēja veiksmīgi</string>
     <string name="notify_sync_list_deleted_entries">%1$d no %2$d vietējām stacijām sarakstā ir atzīmētas kā serverī neeksistējošas</string>
-
     <string name="searchpreference_clear_history">Notīrīt vēsturi</string>
     <string name="searchpreference_no_results">Nav rezultātu</string>
     <string name="searchpreference_search">Meklēt…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Sistēmas standarts</string>
     <string name="ui_scale_large">Liels</string>
     <string name="ui_scale_extra_large">Ļoti liels</string>
-
     <string name="settings_interaction">Mijiedarbība</string>
     <string name="settings_single_use_tags">Rādīt reti lietotas birkas</string>
     <string name="settings_single_use_tags_desc_off">Reti lietotas birkas netiks rādītas</string>
     <string name="settings_single_use_tags_desc_on">Reti lietotas birkas tiks rādītas</string>
-
     <string name="settings_show_broken">Nedarbojošās radio stacijas</string>
     <string name="settings_show_broken_on">Rādīt nedarbojošās radio stacijas sarakstos</string>
     <string name="settings_show_broken_off">Nerādīt nedarbojošās radio stacijas sarakstos</string>
-
     <string name="settings_startup_behaviour">Startēšanas uzvedība</string>
     <string name="action_grid_view">Režģa skats</string>
     <string name="action_list_view">Saraksta skats</string>
-
     <string name="startup_action_title">Startēšanas darbība</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Rādīt visas radio stacijas</string>
     <string name="startup_show_favorites">Rādīt izlasi</string>
     <string name="startup_show_history">Rādīt vēsturi</string>
     <string name="startup_show_last_view">Pēdējais skats</string>
-
     <string name="settings_load_icons">Rādīt radio staciju ikonas</string>
     <string name="settings_load_icons_on">Ikonas tiks lejupielādētas</string>
     <string name="settings_load_icons_off">Ikonas netiks lejupielādētas</string>
-
     <string name="settings_auto_favorite">Automātiskā izlase</string>
     <string name="settings_auto_favorite_on">Automātiski pievienot radio stacijas izlasei atskaņošanas laikā</string>
     <string name="settings_auto_favorite_off">Nepievienot radio stacijas automātiski izlasei atskaņošanas laikā</string>
-
     <string name="settings_play">Atskaņotājs</string>
     <string name="settings_auto_play_on_startup">Automātiskā atskaņošana</string>
     <string name="settings_auto_play_on_startup_on">Atskaņot pēdējo radio staciju startēšanas laikā</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Atskaņot radio stacijas ar ārējo atskaņotāju</string>
     <string name="settings_play_external_desc_off">Atskaņot radio stacijas ar AMARadio</string>
     <string name="settings_equalizer">Ekvalaizers</string>
-
     <string name="settings_connectivity">Savienojamība</string>
     <string name="settings_connect_timeout">Savienojuma noildze</string>
     <string name="settings_read_timeout">Lasīšanas noildze</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Nederīgie starpniekservera iestatījumi ignorēti</string>
     <string name="settings_seconds_format">%d sekundes</string>
     <string name="settings_milliseconds_format">%d milisekundes</string>
-
     <string name="settings_pause_when_noisy">Pauze, atvienojot austiņas</string>
-
     <string name="settings_auto_resume_do_not_resume">Neatsākt</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Atsākt ar vadu savienojumu</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Atsākt atskaņošanu, pievienojot vadu austiņas</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Atsākt ar Bluetooth savienojumu</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Atsākt atskaņošanu, pievienojot Bluetooth A2DP ierīci</string>
-
     <string name="settings_auto_resume_on_any_connected">Atsākt ar jebkuru savienojumu</string>
-
     <string name="settings_warn_no_wifi">Brīdinājums bez Wi-Fi</string>
     <string name="settings_warn_no_wifi_on">Brīdināt, ja atskaņo bez Wi-Fi savienojuma</string>
     <string name="settings_warn_no_wifi_off">Bez brīdinājuma, ja nav Wi-Fi savienojuma</string>
-
     <string name="notify_pre_play">Savieno</string>
     <string name="notify_play">Atskaņo</string>
     <string name="notify_paused">Pauzēts</string>
     <string name="notify_metered_connection">Savienojums ar datu uzskaiti</string>
-
     <string name="notify_starred">Radio stacija pievienota izlasei</string>
     <string name="notify_autostarred">Radio stacija automātiski pievienota izlasei</string>
     <string name="notify_unstarred">Radio stacija noņemta no izlases</string>
     <string name="notify_deleted_favorites">Izlase ir izdzēsta</string>
     <string name="notify_deleted_history">Vēsture ir izdzēsta</string>
-
     <string name="notify_open_link_failure">Netika atrasta lietotne saites atvēršanai</string>
-
     <string name="notify_station_removed_from_list">1 noņemta</string>
     <string name="action_station_removed_from_list_undo">ATSAUKT</string>
-
     <string name="alert_delete_history">Vai tiešām vēlaties dzēst vēsturi?</string>
     <string name="alert_delete_favorites">Vai tiešām vēlaties dzēst visu izlasi?</string>
     <string name="yes">Jā</string>
     <string name="no">Nē</string>
-
     <string name="alert_select_player">Lūdzu, izvēlieties atskaņotāju</string>
     <string name="alert_select_player_name">Nosaukums</string>
     <string name="hostname">Servera adrese</string>
     <string name="port">Tīkla ports</string>
-
     <string name="alert_press_back_to_exit">Nospiediet atpakaļ vēlreiz, lai izietu</string>
-
     <string name="error_stream_url">Straumes URL problēma</string>
     <string name="error_caching_stream">Straumes kešatmiņas problēma</string>
     <string name="error_play_stream">Nevar atskaņot straumi</string>
     <string name="error_stream_reconnect_timeout">Neizdevās atkārtoti izveidot savienojumu ar straumi: noildze</string>
     <string name="warning_no_network_trying_resume">Nav tīkla savienojuma. Mēģina atsākt, kad savienojums atjaunosies.</string>
     <string name="giving_up_resume">Pārtrauc mēģinājumus atsākt atskaņošanu</string>
-
     <string name="error_grant_audiofocus">Sistēma nepiešķīra audio fokusu</string>
-
     <string name="error_no_equalizer_found">Netika atrasta ekvalaizera lietotne</string>
-
-    <string name="player_info_status">Statuss:&#160;</string>
+    <string name="player_info_status">Statuss: </string>
     <string name="player_info_status_stopped">apturēts</string>
     <string name="player_info_status_playing">atskaņo</string>
     <string name="player_info_transferred">Pārsūtītie dati: %1$s</string>
-
     <string name="tab_player_art">Albuma noformējums</string>
     <string name="tab_player_info">Informācija</string>
     <string name="tab_player_history">Dziesmu vēsture</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">BOJĀTS</string>
     <string name="station_detail_deleted_on_server">DZĒSTS</string>
-
     <string name="station_details_clicks">%1$d klikšķi</string>
     <string name="station_details_votes">%1$d balsis</string>
-
     <string name="image_button_disable">Atspējot</string>
     <string name="image_button_delete">Dzēst</string>
     <string name="image_button_more">Vairāk</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Popularitāte samazinās</string>
     <string name="icon_click_trend_increasing">Popularitāte palielinās</string>
     <string name="icon_click_trend_stable">Popularitāte ir stabila</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% bez reklāmām un privāti</string>
-
     <string name="action_play_in_external">Atskaņot ārējā atskaņotājā</string>
     <string name="action_choose_external_player">Izvēlēties ārējo atskaņotāju</string>
-
     <string name="settings_disable_battery_optimization">Fona atskaņošana</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Cits</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">Atstājiet zvaigznīti vietnē GitHub! Tas palīdz citiem atklāt lietotni un atbalsta turpmāko attīstību.</string>
     <string name="settings_statistics">Statistika</string>
     <string name="settings_about">Par AMARadio</string>
-
     <string name="description_btn_skip_to_next">Pāriet uz nākamo</string>
     <string name="description_btn_skip_to_previous">Pāriet uz iepriekšējo</string>
-
     <string-array name="weekdays">
         <item>S</item>
         <item>P</item>
@@ -286,15 +242,12 @@
         <item>P</item>
         <item>S</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Straumes URL veiksmīgi nokopēts</string>
     <string name="notify_track_info_copied">Dziesmas informācija veiksmīgi nokopēta</string>
-
     <string-array name="actions_station_link">
         <item>Apmeklēt tīmekļa vietni</item>
         <item>Kopēt straumes URL</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Konstatēts savienojums ar uzskaiti</string>
     <string name="alert_metered_connection_message">Savienojums ar datu uzskaiti var radīt papildu izmaksas, nospiediet \'Labi\', lai turpinātu.</string>
     <string name="nav_item_statistics">Statistika</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">Izvēlieties valodu</string>
     <string name="filter_type_tag">Ievadiet birku…</string>
     <string name="filter_tap_to_configure">Pieskarieties, lai konfigurētu</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Radio stacijas logotips</string>
     <string name="accessibility_favorite_selected">Izlase, atlasīta</string>
     <string name="accessibility_favorite_not_selected">Izlase, nav atlasīta</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">Radio stacijas opcijas</string>
     <string name="not_applicable">nav piemērojams</string>
     <string name="accessibility_station_description">Stacija: %1$s, Valoda: %2$s, Birkas: %3$s</string>
-
     <string name="error_no_file_manager">Nevarēja atrast sistēmas failu pārvaldnieku. Lūdzu, pārliecinieties, vai ir instalēts un iespējots failu pārlūks.</string>
     <string name="error_no_browser">Nevarēja atrast tīmekļa pārlūkprogrammu. Lūdzu, instalējiet pārlūkprogrammu, lai atvērtu šo saiti.</string>
     <string name="error_no_homepage">Šai radio stacijai nav pieejama mājaslapa</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Ātrās atskaņotāja vadīklas</string>
     <string name="widget_description_full">Atskaņotājs un radio staciju saraksts</string>
-
     <string name="settings_auto_db_update">Fona datu sinhronizācija</string>
     <string name="settings_auto_db_update_desc">Automātiski atjaunināt staciju datu bāzi, izmantojot Radio-Browser API (ieteicams).</string>
     <string name="settings_station_click_counter">Radio stacijas klikšķu skaitītājs</string>
     <string name="settings_station_click_counter_desc">Atbalstiet Radio-Browser statistiku, anonīmi kopīgojot atskaņošanas notikumus.</string>
-
     <string name="settings_remove_notification_on_stop">Noņemt paziņojumu apturot</string>
     <string name="settings_remove_notification_on_stop_desc">Automātiski noraidīt multivides paziņojumu, kad atskaņošana tiek apturēta</string>
     <string name="settings_auto_resume_audio_focus">Atsākt pēc audio fokusa zuduma</string>
     <string name="settings_auto_resume_audio_focus_desc">Automātiski atsākt atskaņošanu pēc tālruņa zvaniem, modinātājiem vai cita veida skaņas apturēšanas</string>
-
     <string name="settings_backup_restore">Dublēšana un atjaunošana</string>
     <string name="settings_export_backup">Izveidot pilnu dublējumu (ZIP)</string>
     <string name="settings_export_backup_desc">Saglabā visas izlases, pielāgotās stacijas un ikonas ZIP failā</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Neizdevās saglabāt dublējumu</string>
     <string name="backup_import_success">Dublējums veiksmīgi atjaunots</string>
     <string name="backup_import_error">Neizdevās atjaunot dublējumu</string>
-
     <string name="database_summary_title">Vietējā datubāze</string>
     <string name="database_total_stations">Kopā radio stacijas</string>
     <string name="database_last_sync">Pēdējais atjauninājums</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Nav interneta savienojuma</string>
     <string name="database_error_no_space">Nepietiek vietas diskā</string>
     <string name="database_error_failed">Datubāzes atjaunināšana neizdevās</string>
-
     <string name="settings_disable_battery_optimization_desc">Lai turpinātu atskaņošanu ar izslēgtu ekrānu, iestatiet akumulatora lietojumu uz \'Neierobežots\'.</string>
     <string name="battery_opt_open_settings">Atvērt iestatījumus</string>
     <string name="battery_opt_later">Vēlāk</string>
-
     <string name="cast_network_title">Atrodiet Cast ierīces</string>
     <string name="cast_network_reason">Atļaujiet piekļuvi vietējam tīklam, lai Wi-Fi tīklā atrastu un izveidotu savienojumu ar Cast skaļruņiem un televizoriem. Pēc piekļuves atļaušanas vēlreiz pieskarieties apraide, lai izvēlētos ierīci.</string>
     <string name="cast_network_denied">Vietējā tīkla piekļuve ir atspējota. Atļaut tuvumā esošās ierīces lietotņu iestatījumos, pēc tam vēlreiz pieskarieties Apraide. Radio atskaņošana šajā tālrunī joprojām ir pieejama.</string>
     <string name="cast_network_settings">Atveriet iestatījumus</string>
     <string name="cast_network_continue">Turpināt</string>
-
     <string name="action_later">Vēlāk</string>
-
     <string name="action_open_file_location">Atveriet faila atrašanās vietu</string>
     <string name="action_record">Ieraksts</string>
     <string name="tab_recordings">Ieraksti</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Nevar atvērt failu</string>
     <string name="error_external_player_not_found">Nav atrasta ārēja audio atskaņotāja lietotne</string>
     <string name="error_sharing">Kopīgošanas kļūda</string>
-
     <string name="accessibility_reorder">Pārvietot staciju</string>
     <string name="action_stop_recording">Apturēt ierakstīšanu</string>
     <string name="filter_all">Visi</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Izmantot globālo iestatījumu</string>
     <string name="drc_station_use_global_summary">Globālais: %1$s</string>
     <string name="settings_drc_desc">Izlīdzina pēkšņus skaļuma lēcienus (piem., skaļas reklāmas klusu raidījumu laikā)</string>
-<string name="label_high">Augsta</string>
+    <string name="label_high">Augsta</string>
     <string name="label_low">Zema</string>
     <string name="label_medium">Vidēja</string>
     <string name="label_sensitivity">Jutīgums</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Mapju atlasītājs šajā ierīcē nav pieejams. Ieraksts tiks saglabāts lietotnes krātuvē.</string>
     <string name="recording_saved_app_storage">Ieraksts saglabāts lietotnes krātuvē. Lai kopētu to koplietotā krātuvē, Ierakstos izmantojiet "Eksportēt uz mapi".</string>
     <string name="settings_drc_title">Kompresors</string>
+    <string name="backup_export_saved_downloads">Dublējums saglabāts mapē %1$s</string>
+    <string name="backup_import_confirm_action">Atjaunot</string>
+    <string name="backup_import_confirm_message">Vai atjaunot „%1$s“?</string>
+    <string name="backup_import_confirm_title">Vai atjaunot dublējumu?</string>
+    <string name="backup_import_invalid_file">Atlasītais fails nav derīgs AMARadio dublējums</string>
+    <string name="playlist_export_saved_downloads">Atskaņošanas saraksts saglabāts mapē %1$s</string>
+    <string name="shake_action_record">Ierakstīt pašreizējo staciju</string>
+    <string name="shake_action_record_desc">Sakratiet vienreiz, lai sāktu ierakstīšanu, un vēlreiz, lai apturētu</string>
+    <string name="shake_recording_started">Ierakstīšana sākta: %1$s</string>
 </resources>

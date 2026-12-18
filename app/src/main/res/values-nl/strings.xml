@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Naam</string>
     <string name="detail_tags">Labels</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Stoppen</string>
     <string name="detail_share">Delen</string>
     <string name="detail_play_in_AMARadio">Afspelen in AMARadio</string>
-
     <string name="action_links">Links</string>
     <string name="action_homepage">Startpagina</string>
     <string name="action_favorite">Favoriet</string>
     <string name="action_starred_add">Toevoegen aan favorieten</string>
     <string name="action_starred_remove">Verwijderen uit favorieten</string>
-
     <string name="action_station_visit_website">Website bezoeken</string>
     <string name="action_station_copy_stream_url">Stream-URL kopiëren</string>
     <string name="action_station_share">Delen</string>
-
     <string name="action_local">Lokaal</string>
     <string name="action_skip_to_next">Volgende</string>
     <string name="action_pause">Pauzeren</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Typ een naam in het veld hierboven om deze aangepaste weergave op te slaan!</string>
     <string name="error_station_load">Kan geen verbinding maken met het radiostation</string>
     <string name="error_list_update">Kan geen verbinding maken met de Radio-Browser-server</string>
-
     <string name="error_no_connection">Geen internetverbinding beschikbaar</string>
     <string name="warning_volume_zero">Volume staat op nul. Je hoort mogelijk niets.</string>
-
-    <string name="share_action">Radiostationlink delen met&#8230;</string>
-
+    <string name="share_action">Radiostationlink delen met…</string>
     <string name="nav_item_stations">Radiostations</string>
     <string name="nav_item_starred">Favorieten</string>
     <string name="nav_item_history">Geschiedenis</string>
     <string name="nav_item_settings">Instellingen</string>
-
     <string name="about_text">AMARadio is 100% reclamevrij en gericht op privacy.\n\nIk heb deze app oorspronkelijk ontwikkeld voor mijn moeder om haar een eenvoudige, eerlijke radio-ervaring te bieden zonder irritante advertenties of tracking. Daarom zal AMARadio altijd reclamevrij blijven – het is een belofte aan haar, gedeeld met jullie allemaal.\n\nDit project is een fork van RadioDroid. De volledige codebasis is gemigreerd van Java naar Kotlin om ervoor te zorgen dat de app modern blijft en compatibel is met toekomstige Android-versies.\n\nDeze app gebruikt de gratis radiostationsindex op https://www.radio-browser.info .\nIedereen kan stations toevoegen. Het werkt als een wiki voor online radiostations.\n\nContact: ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nAls je deze software fijn vindt en wilt helpen, stuur me dan een e-mail.\nIdeeën voor nieuwe functies zijn ook altijd welkom!\n\nDeze app is vrije software onder de GPLv3-licentie. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Versie: %1$s</string>
     <string name="detail_star">Toevoegen aan favorieten</string>
     <string name="detail_unstar">Verwijderen uit favorieten</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
-    <string name="progress_loading">Laden&#8230;</string>
-
+    <string name="progress_loading">Laden…</string>
     <string name="sleep_timer" formatted="true">Slaaptimer: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Stoppen met afspelen na de geselecteerde minuut</string>
     <string name="sleep_timer_apply">Toepassen</string>
     <string name="sleep_timer_clear">Wissen</string>
     <string name="nav_item_add_sleep">Slaaptimer</string>
-
     <string name="nav_item_save_playlist">Favorieten exporteren als afspeellijst</string>
     <string name="nav_item_load_playlist">Favorieten importeren uit afspeellijst</string>
     <string name="nav_item_save_history_playlist">Geschiedenis exporteren als afspeellijst</string>
@@ -98,10 +89,9 @@
     <string name="notify_save_playlist_now">Afspeellijst exporteren, even geduld…</string>
     <string name="notify_save_playlist_ok">Afspeellijst succesvol geëxporteerd</string>
     <string name="notify_sync_list_deleted_entries">%1$d van de %2$d lokale stations in de lijst gemarkeerd als niet bestaand op de server</string>
-
     <string name="searchpreference_clear_history">Geschiedenis wissen</string>
     <string name="searchpreference_no_results">Geen resultaten</string>
-    <string name="searchpreference_search">Zoeken&#8230;</string>
+    <string name="searchpreference_search">Zoeken…</string>
     <string name="settings_appearance">Uiterlijk</string>
     <string name="settings_theme_selection_title">Thema</string>
     <string name="theme_light">Licht</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Systeemstandaard</string>
     <string name="ui_scale_large">Groot</string>
     <string name="ui_scale_extra_large">Zeer groot</string>
-
     <string name="settings_interaction">Interactie</string>
     <string name="settings_single_use_tags">Zeldzame labels tonen</string>
     <string name="settings_single_use_tags_desc_off">Zelden gebruikte labels worden verborgen</string>
     <string name="settings_single_use_tags_desc_on">Zelden gebruikte labels worden getoond</string>
-
     <string name="settings_show_broken">Defecte radiostations</string>
     <string name="settings_show_broken_on">Defecte radiostations in lijsten tonen</string>
     <string name="settings_show_broken_off">Defecte radiostations in lijsten verbergen</string>
-
     <string name="settings_startup_behaviour">Opstartgedrag</string>
     <string name="action_grid_view">Rasterweergave</string>
     <string name="action_list_view">Lijstweergave</string>
-
     <string name="startup_action_title">Opstartactie</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Alle radiostations tonen</string>
     <string name="startup_show_favorites">Favorieten tonen</string>
     <string name="startup_show_history">Geschiedenis tonen</string>
     <string name="startup_show_last_view">Laatste weergave</string>
-
     <string name="settings_load_icons">Radiostationlogo\'s tonen</string>
     <string name="settings_load_icons_on">Logo\'s worden gedownload</string>
     <string name="settings_load_icons_off">Logo\'s worden niet gedownload</string>
-
     <string name="settings_auto_favorite">Automatische favorieten</string>
     <string name="settings_auto_favorite_on">Radiostations automatisch aan favorieten toevoegen bij afspelen</string>
     <string name="settings_auto_favorite_off">Radiostations niet automatisch aan favorieten toevoegen bij afspelen</string>
-
     <string name="settings_play">Speler</string>
     <string name="settings_auto_play_on_startup">Automatisch afspelen</string>
     <string name="settings_auto_play_on_startup_on">Laatste radiostation afspelen bij opstarten</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Radiostations afspelen met externe speler</string>
     <string name="settings_play_external_desc_off">Radiostations afspelen met AMARadio</string>
     <string name="settings_equalizer">Equalizer</string>
-
     <string name="settings_connectivity">Connectiviteit</string>
     <string name="settings_connect_timeout">Verbindingstime-out</string>
     <string name="settings_read_timeout">Leestime-out</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Ongeldige proxy-instellingen genegeerd</string>
     <string name="settings_seconds_format">%d seconden</string>
     <string name="settings_milliseconds_format">%d milliseconden</string>
-
     <string name="settings_pause_when_noisy">Pauzeren bij loskoppelen headset</string>
-
     <string name="settings_auto_resume_do_not_resume">Niet hervatten</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Hervatten bij bedrade verbinding</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Afspelen hervatten bij aansluiten bedrade headset</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Hervatten bij Bluetooth-verbinding</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Afspelen hervatten bij verbinden Bluetooth A2DP-apparaat</string>
-
     <string name="settings_auto_resume_on_any_connected">Hervatten op elke verbinding</string>
-
     <string name="settings_warn_no_wifi">Wi-Fi-waarschuwing</string>
     <string name="settings_warn_no_wifi_on">Waarschuwen bij afspelen zonder Wi-Fi</string>
     <string name="settings_warn_no_wifi_off">Geen waarschuwing bij ontbreken Wi-Fi</string>
-
     <string name="notify_pre_play">Verbinden</string>
     <string name="notify_play">Afspelen</string>
     <string name="notify_paused">Gepauzeerd</string>
     <string name="notify_metered_connection">Verbinding met datalimiet</string>
-
     <string name="notify_starred">Radiostation toegevoegd aan favorieten</string>
     <string name="notify_autostarred">Radiostation automatisch toegevoegd aan favorieten</string>
     <string name="notify_unstarred">Radiostation verwijderd uit favorieten</string>
     <string name="notify_deleted_favorites">Favorieten zijn verwijderd</string>
     <string name="notify_deleted_history">Geschiedenis is gewist</string>
-
     <string name="notify_open_link_failure">Geen app gevonden om link te openen</string>
-
     <string name="notify_station_removed_from_list">1 verwijderd</string>
     <string name="action_station_removed_from_list_undo">ONGEDAAN MAKEN</string>
-
     <string name="alert_delete_history">Wilt u de geschiedenis echt wissen?</string>
     <string name="alert_delete_favorites">Wilt u alle favorieten echt verwijderen?</string>
     <string name="yes">Ja</string>
     <string name="no">Nee</string>
-
     <string name="alert_select_player">Selecteer een speler</string>
     <string name="alert_select_player_name">Naam</string>
     <string name="hostname">Serveradres</string>
     <string name="port">Netwerkpoort</string>
-
     <string name="alert_press_back_to_exit">Druk nogmaals op terug om af te sluiten</string>
-
     <string name="error_stream_url">Stream-URL probleem</string>
     <string name="error_caching_stream">Stream-caching probleem</string>
     <string name="error_play_stream">Kan stream niet afspelen</string>
     <string name="error_stream_reconnect_timeout">Kan niet opnieuw verbinden met stream: time-out</string>
     <string name="warning_no_network_trying_resume">Geen netwerkverbinding. Poging tot hervatten bij verbinding.</string>
     <string name="giving_up_resume">Poging tot hervatten afspelen gestaakt</string>
-
     <string name="error_grant_audiofocus">Audiofocus-verzoek niet ingewilligd door systeem</string>
-
     <string name="error_no_equalizer_found">Geen equalizer-app gevonden</string>
-
-    <string name="player_info_status">Status:&#160;</string>
+    <string name="player_info_status">Status: </string>
     <string name="player_info_status_stopped">gestopt</string>
     <string name="player_info_status_playing">speelt af</string>
     <string name="player_info_transferred">Verzonden gegevens: %1$s</string>
-
     <string name="tab_player_art">Albumhoezen</string>
     <string name="tab_player_info">Info</string>
     <string name="tab_player_history">Trackgeschiedenis</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">DEFECT</string>
     <string name="station_detail_deleted_on_server">VERWIJDERD</string>
-
     <string name="station_details_clicks">%1$d klikken</string>
     <string name="station_details_votes">%1$d stemmen</string>
-
     <string name="image_button_disable">Uitschakelen</string>
     <string name="image_button_delete">Verwijderen</string>
     <string name="image_button_more">Meer</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Populariteit neemt af</string>
     <string name="icon_click_trend_increasing">Populariteit neemt toe</string>
     <string name="icon_click_trend_stable">Stabiliteit populariteit</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% reclamevrij &amp; privé</string>
-
     <string name="action_play_in_external">Afspelen in externe speler</string>
     <string name="action_choose_external_player">Kies externe speler</string>
-
     <string name="settings_disable_battery_optimization">Achtergrondweergave</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Overige</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">Laat een ster achter op GitHub! Het helpt anderen de app te ontdekken en ondersteunt toekomstige ontwikkeling.</string>
     <string name="settings_statistics">Statistieken</string>
     <string name="settings_about">Over AMARadio</string>
-
     <string name="description_btn_skip_to_next">Naar volgende springen</string>
     <string name="description_btn_skip_to_previous">Naar vorige springen</string>
-
     <string-array name="weekdays">
         <item>Z</item>
         <item>M</item>
@@ -286,15 +242,12 @@
         <item>V</item>
         <item>Z</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Stream-URL succesvol gekopieerd</string>
     <string name="notify_track_info_copied">Track-info succesvol gekopieerd</string>
-
     <string-array name="actions_station_link">
         <item>Website bezoeken</item>
         <item>Stream-URL kopiëren</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Verbinding met datalimiet gedetecteerd</string>
     <string name="alert_metered_connection_message">Een verbinding met datalimiet kan extra kosten veroorzaken, druk op \'Oké\' om door te gaan.</string>
     <string name="nav_item_statistics">Statistieken</string>
@@ -313,17 +266,14 @@
     <string name="sort_lastchange">Laatste wijziging</string>
     <string name="filter_select_country">Selecteer land</string>
     <string name="filter_select_language">Selecteer taal</string>
-    <string name="filter_type_tag">Typ label&#8230;</string>
+    <string name="filter_type_tag">Typ label…</string>
     <string name="filter_tap_to_configure">Tik om te configureren</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Radiostationlogo</string>
     <string name="accessibility_favorite_selected">Favoriet, geselecteerd</string>
     <string name="accessibility_favorite_not_selected">Favoriet, niet geselecteerd</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">Radiostationopties</string>
     <string name="not_applicable">N.v.t.</string>
     <string name="accessibility_station_description">Station: %1$s, Taal: %2$s, Tags: %3$s</string>
-
     <string name="error_no_file_manager">Kon geen systeembestandsbeheerder vinden. Zorg ervoor dat een bestandsverkenner is geïnstalleerd en ingeschakeld.</string>
     <string name="error_no_browser">Kon geen webbrowser vinden. Installeer een browser om deze link te openen.</string>
     <string name="error_no_homepage">Er is geen homepage beschikbaar voor dit radiostation</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Snelle bediening van de speler</string>
     <string name="widget_description_full">Speler en radiostationslijst</string>
-
     <string name="settings_auto_db_update">Synchronisatie van achtergrondgegevens</string>
     <string name="settings_auto_db_update_desc">Automatische update van de zenderdatabase via Radio-Browser API (aanbevolen).</string>
     <string name="settings_station_click_counter">Radiostationklikteller</string>
     <string name="settings_station_click_counter_desc">Ondersteun Radio-Browser-statistieken door anoniem afspeelevenementen te delen.</string>
-
     <string name="settings_remove_notification_on_stop">Verwijder de melding bij stoppen</string>
     <string name="settings_remove_notification_on_stop_desc">Sluit automatisch de mediamelding af wanneer het afspelen wordt gestopt</string>
     <string name="settings_auto_resume_audio_focus">Hervatten na verlies van audiofocus</string>
     <string name="settings_auto_resume_audio_focus_desc">Hervat het afspelen automatisch nadat telefoongesprekken, alarmen of andere audio zijn gestopt</string>
-
     <string name="settings_backup_restore">Back-up en herstel</string>
     <string name="settings_export_backup">Volledige back-up maken (ZIP)</string>
     <string name="settings_export_backup_desc">Slaat alle favorieten, aangepaste stations en pictogrammen op in een ZIP-bestand</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Opslaan van back-up mislukt</string>
     <string name="backup_import_success">Back-up succesvol hersteld</string>
     <string name="backup_import_error">Herstellen van back-up mislukt</string>
-
     <string name="database_summary_title">Lokale database</string>
     <string name="database_total_stations">Totaal aantal radiostations</string>
     <string name="database_last_sync">Laatste update</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Geen internetverbinding</string>
     <string name="database_error_no_space">Onvoldoende schijfruimte</string>
     <string name="database_error_failed">Update van database mislukt</string>
-
     <string name="settings_disable_battery_optimization_desc">Om het afspelen voort te zetten wanneer het scherm is uitgeschakeld, stelt u het batterijgebruik in op \'Onbeperkt\'.</string>
     <string name="battery_opt_open_settings">Instellingen openen</string>
     <string name="battery_opt_later">Later</string>
-
     <string name="cast_network_title">Zoek Cast-apparaten</string>
     <string name="cast_network_reason">Geef toegang tot het lokale netwerk om Cast-luidsprekers en tv\'s te vinden en er verbinding mee te maken via je wifi-netwerk. Nadat je toegang hebt verleend, tik je nogmaals op Casten om een ​​apparaat te kiezen.</string>
     <string name="cast_network_denied">Lokale netwerktoegang is uitgeschakeld. Sta apparaten in de buurt toe in de app-instellingen en tik vervolgens nogmaals op Casten. Radio afspelen op deze telefoon blijft beschikbaar.</string>
     <string name="cast_network_settings">Instellingen openen</string>
     <string name="cast_network_continue">Doorgaan</string>
-
     <string name="action_later">Later</string>
-
     <string name="action_open_file_location">Bestandslocatie openen</string>
     <string name="action_record">Opnemen</string>
     <string name="tab_recordings">Opnames</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Kan bestand niet openen</string>
     <string name="error_external_player_not_found">Geen externe audiospeler-app gevonden</string>
     <string name="error_sharing">Fout bij delen</string>
-
     <string name="accessibility_reorder">Verplaats station</string>
     <string name="action_stop_recording">Opname stoppen</string>
     <string name="filter_all">Alle</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Globale instelling gebruiken</string>
     <string name="drc_station_use_global_summary">Globaal: %1$s</string>
     <string name="settings_drc_desc">Vlakt plotselinge volumesprongen af (bijv. luide reclame tijdens rustige programma\'s)</string>
-<string name="label_high">Hoog</string>
+    <string name="label_high">Hoog</string>
     <string name="label_low">Laag</string>
     <string name="label_medium">Gemiddeld</string>
     <string name="label_sensitivity">Gevoeligheid</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Mapkiezer is niet beschikbaar op dit apparaat. De opname wordt opgeslagen in de app-opslag.</string>
     <string name="recording_saved_app_storage">Opname opgeslagen in app-opslag. Gebruik "Exporteren naar map" in Opnamen om deze naar gedeelde opslag te kopiëren.</string>
     <string name="settings_drc_title">Compressor</string>
+    <string name="backup_export_saved_downloads">Back-up opgeslagen in %1$s</string>
+    <string name="backup_import_confirm_action">Herstellen</string>
+    <string name="backup_import_confirm_message">"%1$s" herstellen?</string>
+    <string name="backup_import_confirm_title">Back-up herstellen?</string>
+    <string name="backup_import_invalid_file">Het geselecteerde bestand is geen geldige AMARadio-back-up</string>
+    <string name="playlist_export_saved_downloads">Afspeellijst opgeslagen in %1$s</string>
+    <string name="shake_action_record">Huidige zender opnemen</string>
+    <string name="shake_action_record_desc">Schud één keer om de opname te starten, schud opnieuw om te stoppen</string>
+    <string name="shake_recording_started">Opname gestart: %1$s</string>
 </resources>

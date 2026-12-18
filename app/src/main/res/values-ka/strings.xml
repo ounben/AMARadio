@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">სახელი</string>
     <string name="detail_tags">ტეგები</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">შეწყვეტა</string>
     <string name="detail_share">გაზიარება</string>
     <string name="detail_play_in_AMARadio">AMARadio-ში დაკვრა</string>
-
     <string name="action_links">ბმულები</string>
     <string name="action_homepage">მთავარი გვერდი</string>
     <string name="action_favorite">ფავორიტი</string>
     <string name="action_starred_add">ფავორიტებში დამატება</string>
     <string name="action_starred_remove">ფავორიტებიდან ამოშლა</string>
-
     <string name="action_station_visit_website">ვებ-საიტზე გადასვლა</string>
     <string name="action_station_copy_stream_url">ნაკადის URL-ის კოპირება</string>
     <string name="action_station_share">გაზიარება</string>
-
     <string name="action_local">ლოკალური</string>
     <string name="action_skip_to_next">შემდეგი</string>
     <string name="action_pause">პაუზა</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">ჩაწერეთ სახელი ზედა ველში ამ ხედის შესანახად!</string>
     <string name="error_station_load">რადიოსადგურთან დაკავშირება ვერ მოხერხდა</string>
     <string name="error_list_update">Radio-Browser სერვერთან დაკავშირება ვერ მოხერხდა</string>
-
     <string name="error_no_connection">ინტერნეტ კავშირი მიუწვდომელია.</string>
     <string name="warning_volume_zero">ხმა ნულზეა. შესაძლოა ვერაფერი გაიგონოთ.</string>
-
     <string name="share_action">რადიოსადგურის ბმულის გაზიარება…</string>
-
     <string name="nav_item_stations">რადიოსადგურები</string>
     <string name="nav_item_starred">ფავორიტები</string>
     <string name="nav_item_history">ისტორია</string>
     <string name="nav_item_settings">პარამეტრები</string>
-
     <string name="about_text">AMARadio 100%-ით თავისუფალია რეკლამისგან და ორიენტირებულია კონფიდენციალურობაზე.\n\nმე თავდაპირველად ეს აპლიკაცია დედაჩემისთვის შევქმენი, რათა მისთვის მარტივი, პატიოსანი რადიო გამოცდილება მიმეცა გამაღიზიანებელი რეკლამებისა და თვალთვალის გარეშე. სწორედ ამიტომ AMARadio ყოველთვის დარჩება უფასო – ეს არის მისთვის მიცემული დაპირება, რომელიც ყველას გიზიარებთ.\n\nეს პროექტი შესანიშნავი RadioDroid-ის ფორკია. მთელი კოდი გადატანილია Java-დან Kotlin-ზე, რათა აპლიკაცია დარჩეს თანამედროვე და თავსებადი Android-ის მომავალ ვერსიებთან.\n\nწყარო ხელმისაწვდომია: https://github.com/ounben/AMARadio\n\nეს აპლიკაცია იყენებს უფასო რადიოსადგურების დირექტორიას https://www.radio-browser.info . ნებისმიერ მსურველს შეუძლია მასში სადგურების დამატება. ის მუშაობს როგორც ვიკიპედია ონლაინ რადიოსადგურებისთვის.\n\nკონტაქტი: ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nთუ მოგწონთ პროგრამა და გსურთ დახმარება, ნუ მოგერიდებათ გამომიგზავნოთ ელფოსტა. ასევე იდეები ახალი ფუნქციებისთვის ყოველთვის მისასალმებელია!\n\nეს აპლიკაცია არის თავისუფალი პროგრამული უზრუნველყოფა, ლიცენზირებული GPLv3-ით. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">ვერსია: %1$s</string>
     <string name="detail_star">ფავორიტებში დამატება</string>
     <string name="detail_unstar">ფავორიტებიდან ამოშლა</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">იტვირთება…</string>
-
     <string name="sleep_timer" formatted="true">ძილის ტაიმერი: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">დაკვრის შეწყვეტა არჩეული დროის შემდეგ</string>
     <string name="sleep_timer_apply">გამოყენება</string>
     <string name="sleep_timer_clear">გაუქმება</string>
     <string name="nav_item_add_sleep">ძილის ტაიმერი</string>
-
     <string name="nav_item_save_playlist">ფავორიტების ექსპორტი პლეილისტად</string>
     <string name="nav_item_load_playlist">ფავორიტების იმპორტი პლეილისტიდან</string>
     <string name="nav_item_save_history_playlist">ისტორიის ექსპორტი პლეილისტად</string>
@@ -98,7 +89,6 @@
     <string name="notify_save_playlist_now">მიმდინარეობს პლეილისტის ექსპორტი, გთხოვთ დაელოდოთ…</string>
     <string name="notify_save_playlist_ok">პლეილისტი წარმატებით ექსპორტირዳ</string>
     <string name="notify_sync_list_deleted_entries">სიიდან %2$d ლოკალური სადგურიდან %1$d მონიშნულია როგორც სერვერზე არარსებული</string>
-
     <string name="searchpreference_clear_history">ისტორიის გასუფთავება</string>
     <string name="searchpreference_no_results">შედეგი ვერ მოიძებნა</string>
     <string name="searchpreference_search">ძიება…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">სისტემური სტანდარტი</string>
     <string name="ui_scale_large">დიდი</string>
     <string name="ui_scale_extra_large">ძალიან დიდი</string>
-
     <string name="settings_interaction">ინტერაქცია</string>
     <string name="settings_single_use_tags">იშვიათი ტეგების ჩვენება</string>
     <string name="settings_single_use_tags_desc_off">იშვიათი ტეგები არ გამოჩნდება</string>
     <string name="settings_single_use_tags_desc_on">იშვიათი ტეგები გამოჩნდება</string>
-
     <string name="settings_show_broken">გაუმართავი რადიოსადგურები</string>
     <string name="settings_show_broken_on">გაუმართავი რადიოსადგურების ჩვენება სიებში</string>
     <string name="settings_show_broken_off">გაუმართავი რადიოსადგურების დამალვა სიებში</string>
-
     <string name="settings_startup_behaviour">ქცევა გაშვებისას</string>
     <string name="action_grid_view">ბადისებრი ხედი</string>
     <string name="action_list_view">სიისებრი ხედი</string>
-
     <string name="startup_action_title">მოქმედება გაშვებისას</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">ყველა რადიოსადგურის ჩვენება</string>
     <string name="startup_show_favorites">ფავორიტების ჩვენება</string>
     <string name="startup_show_history">ისტორიის ჩვენება</string>
     <string name="startup_show_last_view">ბოლო ხედი</string>
-
     <string name="settings_load_icons">რადიოსადგურის ხატულების ჩვენება</string>
     <string name="settings_load_icons_on">ხატულები ჩამოიტვირთება</string>
     <string name="settings_load_icons_off">ხატულები არ ჩამოიტვირთება</string>
-
     <string name="settings_auto_favorite">ავტო-ფავორიტი</string>
     <string name="settings_auto_favorite_on">რადიოსადგურების ავტომატური დამატება ფავორიტებში დაკვრისას</string>
     <string name="settings_auto_favorite_off">რადიოსადგურების ავტომატური დამატების გამორთვა</string>
-
     <string name="settings_play">ფლეიერი</string>
     <string name="settings_auto_play_on_startup">ავტო-დაკვრა</string>
     <string name="settings_auto_play_on_startup_on">ბოლო რადიოსადგურის დაკვრა გაშვებისას</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">რადიოსადგურების დაკვრა გარე ფლეიერით</string>
     <string name="settings_play_external_desc_off">რადიოსადგურების დაკვრა AMARadio-თი</string>
     <string name="settings_equalizer">ეკვალაიზერი</string>
-
     <string name="settings_connectivity">კავშირი</string>
     <string name="settings_connect_timeout">კავშირის მოლოდინის დრო</string>
     <string name="settings_read_timeout">კითხვის მოლოდინის დრო</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">არასწორი პროქსი პარამეტრები იგნორირებულია</string>
     <string name="settings_seconds_format">%d წამი</string>
     <string name="settings_milliseconds_format">%d მილიწამი</string>
-
     <string name="settings_pause_when_noisy">პაუზა ყურსასმენების გამორთვისას</string>
-
     <string name="settings_auto_resume_do_not_resume">არ გააგრძელო</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">გააგრძელე კაბელიან კავშირზე</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">დაკვრის გაგრძელება ყურსასმენების შეერთებისას</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">გააგრძელე Bluetooth კავშირზე</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">დაკვრის გაგრძელება Bluetooth A2DP მოწყობილობის შეერთებისას</string>
-
     <string name="settings_auto_resume_on_any_connected">გააგრძელე ნებისმიერ კავშირზე</string>
-
     <string name="settings_warn_no_wifi">გაფრთხილება Wi-Fi-ს გარეშე</string>
     <string name="settings_warn_no_wifi_on">გაფრთხილება Wi-Fi-ს გარეშე დაკვრისას</string>
     <string name="settings_warn_no_wifi_off">გაფრთხილების გარეშე Wi-Fi-ს გარეშე</string>
-
     <string name="notify_pre_play">მიმდინარეობს დაკავშირება</string>
     <string name="notify_play">უკრავს</string>
     <string name="notify_paused">პაუზა</string>
     <string name="notify_metered_connection">ლიმიტირებული კავშირი</string>
-
     <string name="notify_starred">რადიოსადგური დაემატა ფავორიტებში</string>
     <string name="notify_autostarred">რადიოსადგური ავტომატურად დაემატა ფავორიტებში</string>
     <string name="notify_unstarred">რადიოსადგური ამოიშალა ფავორიტებიდან</string>
     <string name="notify_deleted_favorites">ფავორიტები წაიშალა</string>
     <string name="notify_deleted_history">ისტორია წაიშალა</string>
-
     <string name="notify_open_link_failure">ბმულის გასახსნელი აპლიკაცია ვერ მოიძებნა</string>
-
     <string name="notify_station_removed_from_list">1 ამოშლილია</string>
     <string name="action_station_removed_from_list_undo">დაბრუნება</string>
-
     <string name="alert_delete_history">ნამდვილად გსურთ ისტორიის წაშლა?</string>
     <string name="alert_delete_favorites">ნამდვილად გსურთ ყველა ფავორიტის წაშლა?</string>
     <string name="yes">დიახ</string>
     <string name="no">არა</string>
-
     <string name="alert_select_player">გთხოვთ აირჩიოთ ფლეიერი</string>
     <string name="alert_select_player_name">სახელი</string>
     <string name="hostname">სერვერის მისამართი</string>
     <string name="port">ქსელური პორტი</string>
-
     <string name="alert_press_back_to_exit">გასასვლელად კიდევ ერთხელ დააჭირეთ „უკან“ ღილაკს</string>
-
     <string name="error_stream_url">ნაკადის URL-ის პრობლემა</string>
     <string name="error_caching_stream">ნაკადის კეშირების პრობლემა</string>
     <string name="error_play_stream">ნაკადის დაკვრა ვერ მოხერხდა</string>
     <string name="error_stream_reconnect_timeout">ნაკადთან ხელახალი დაკავშირება ვერ მოხერხდა: დრო ამოიწურა</string>
     <string name="warning_no_network_trying_resume">ინტერნეტი არ არის. კავშირის აღდგენისას დაკვრა გაგრძელდება.</string>
     <string name="giving_up_resume">დაკვრის გაგრძელების მცდელობა შეწყვეტილია</string>
-
     <string name="error_grant_audiofocus">სისტემამ აუდიო ფოკუსზე უარი თქვა</string>
-
     <string name="error_no_equalizer_found">ეკვალაიზერის აპლიკაცია ვერ მოიძებნა</string>
-
-    <string name="player_info_status">სტატუსი:&#160;</string>
+    <string name="player_info_status">სტატუსი: </string>
     <string name="player_info_status_stopped">შეჩერებული</string>
     <string name="player_info_status_playing">უკრავს</string>
     <string name="player_info_transferred">გადაცემული მონაცემები: %1$s</string>
-
     <string name="tab_player_art">ალბომის ყდა</string>
     <string name="tab_player_info">ინფო</string>
     <string name="tab_player_history">ტრეკების ისტორია</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">გაუმართავი</string>
     <string name="station_detail_deleted_on_server">წაშლილია</string>
-
     <string name="station_details_clicks">%1$d კლიკი</string>
     <string name="station_details_votes">%1$d ხმა</string>
-
     <string name="image_button_disable">გამორთვა</string>
     <string name="image_button_delete">წაშლა</string>
     <string name="image_button_more">მეტი</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">პოპულარობა იკლებს</string>
     <string name="icon_click_trend_increasing">პოპულარობა იმატებს</string>
     <string name="icon_click_trend_stable">პოპულარობა სტაბილურია</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100%-ით რეკლამის გარეშე</string>
-
     <string name="action_play_in_external">დაკვრა გარე ფლეიერში</string>
     <string name="action_choose_external_player">გარე ფლეიერის არჩევა</string>
-
     <string name="settings_disable_battery_optimization">ფონური დაკვრა</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">სხვა</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">დატოვე ვარსკვლავი GitHub-ზე! ის ეხმარება სხვებს აპის აღმოჩენაში და მხარს უჭერს მომავალ განვითარებას.</string>
     <string name="settings_statistics">სტატისტიკა</string>
     <string name="settings_about">AMARadio-ს შესახებ</string>
-
     <string name="description_btn_skip_to_next">შემდეგზე გადასვლა</string>
     <string name="description_btn_skip_to_previous">წინაზე გადასვლა</string>
-
     <string-array name="weekdays">
         <item>კვ</item>
         <item>ორ</item>
@@ -286,15 +242,12 @@
         <item>პარ</item>
         <item>შაბ</item>
     </string-array>
-
     <string name="notify_stream_url_copied">ნაკადის URL კოპირებულია</string>
     <string name="notify_track_info_copied">ტრეკის ინფორმაცია კოპირებულია</string>
-
     <string-array name="actions_station_link">
         <item>ვებ-საიტზე გადასვლა</item>
         <item>ნაკადის URL-ის კოპირება</item>
     </string-array>
-
     <string name="alert_metered_connection_title">აღმოჩენილია ლიმიტირებული კავშირი</string>
     <string name="alert_metered_connection_message">ლიმიტირებულმა კავშირმა შესაძლოა გამოიწვიოს დამატებითი ხარჯები, გასაგრძელებლად დააჭირეთ „OK“-ს.</string>
     <string name="nav_item_statistics">სტატისტიკა</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">აირჩიეთ ენა</string>
     <string name="filter_type_tag">ჩაწერეთ ტეგი…</string>
     <string name="filter_tap_to_configure">შეეხეთ პარამეტრებისთვის</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">რადიოსადგურის ლოგო</string>
     <string name="accessibility_favorite_selected">ფავორიტი, არჩეულია</string>
     <string name="accessibility_favorite_not_selected">ფავორიტი, არ არის არჩეული</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">რადიოსადგურის პარამეტრები</string>
     <string name="not_applicable">N/A</string>
     <string name="accessibility_station_description">სადგური: %1$s, ენა: %2$s, ტეგები: %3$s</string>
-
     <string name="error_no_file_manager">ვერ ვიპოვე სისტემის ფაილების მენეჯერი. გთხოვთ, დარწმუნდეთ, რომ ფაილების მკვლევარი დაინსტალირებული და ჩართულია.</string>
     <string name="error_no_browser">ვებ ბრაუზერი ვერ ვიპოვე. გთხოვთ დააინსტალიროთ ბრაუზერი ამ ბმულის გასახსნელად.</string>
     <string name="error_no_homepage">ამ რადიოსადგურისთვის მთავარი გვერდი არ არის ხელმისაწვდომი</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">დაკვრის სწრაფი მართვა</string>
     <string name="widget_description_full">ფლეიერი და რადიოსადგურების სია</string>
-
     <string name="settings_auto_db_update">ფონური მონაცემთა სინქრონიზაცია</string>
     <string name="settings_auto_db_update_desc">სადგურის მონაცემთა ბაზის ავტომატური განახლება Radio-Browser API-ით (რეკომენდებულია).</string>
     <string name="settings_station_click_counter">რადიოსადგურის დაწკაპუნების მრიცხველი</string>
     <string name="settings_station_click_counter_desc">მხარი დაუჭირეთ Radio-Browser-ის სტატისტიკას დაკვრის მოვლენების ანონიმურად გაზიარებით.</string>
-
     <string name="settings_remove_notification_on_stop">შეტყობინების წაშლა შეჩერებისას</string>
     <string name="settings_remove_notification_on_stop_desc">მედიის შეტყობინების ავტომატურად გაუქმება, როდესაც დაკვრა შეჩერდება</string>
     <string name="settings_auto_resume_audio_focus">განაახლეთ აუდიო ფოკუსის დაკარგვის შემდეგ</string>
     <string name="settings_auto_resume_audio_focus_desc">ავტომატურად განაახლეთ დაკვრა სატელეფონო ზარების, სიგნალიზაციის ან სხვა აუდიო გაჩერების შემდეგ</string>
-
     <string name="settings_backup_restore">სარეზერვო კოპირება და აღდგენა</string>
     <string name="settings_export_backup">სრული სარეზერვო ასლის შექმნა (ZIP)</string>
     <string name="settings_export_backup_desc">ინახავს ყველა ფავორიტს, საკუთარ სადგურს და ხატულას ZIP ფაილში</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">სარეზერვო ასლის შენახვა ვერ მოხერხდა</string>
     <string name="backup_import_success">სარეზერვო ასლი წარმატებით აღდგენილია</string>
     <string name="backup_import_error">სარეზერვო ასლის აღდგენა ვერ მოხერხდა</string>
-
     <string name="database_summary_title">ლოკალური მონაცემთა ბაზა</string>
     <string name="database_total_stations">სულ რადიოსადგური</string>
     <string name="database_last_sync">ბოლო განახლება</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">ინტერნეტ კავშირი არ არის</string>
     <string name="database_error_no_space">მეხსიერებაში საკმარისი ადგილი არ არის</string>
     <string name="database_error_failed">მონაცემთა ბაზის განახლება ვერ მოხერხდა</string>
-
     <string name="settings_disable_battery_optimization_desc">გამორთული ეკრანის დროს დაკვრის გასაგრძელებლად დააყენეთ ბატარეის მოხმარება რეჟიმზე \'შეუზღუდავი\'.</string>
     <string name="battery_opt_open_settings">პარამეტრების გახსნა</string>
     <string name="battery_opt_later">მოგვიანებით</string>
-
     <string name="cast_network_title">იპოვეთ Cast მოწყობილობები</string>
     <string name="cast_network_reason">მიეცით ადგილობრივ ქსელზე წვდომის ნებართვა, რომ იპოვოთ და დაუკავშირდეთ Cast დინამიკებსა და ტელევიზორებს თქვენს Wi-Fi-ზე. წვდომის დაშვების შემდეგ, მოწყობილობის ასარჩევად ხელახლა შეეხეთ ტრანსლაციას.</string>
     <string name="cast_network_denied">ლოკალურ ქსელზე წვდომა გათიშულია. დაუშვით Nearby მოწყობილობები აპის პარამეტრებში, შემდეგ კვლავ შეეხეთ ტრანსლირებას. ამ ტელეფონზე რადიოს დაკვრა ხელმისაწვდომი რჩება.</string>
     <string name="cast_network_settings">გახსენით პარამეტრები</string>
     <string name="cast_network_continue">განაგრძეთ</string>
-
     <string name="action_later">მოგვიანებით</string>
-
     <string name="action_open_file_location">გახსენით ფაილის ადგილმდებარეობა</string>
     <string name="action_record">ჩანაწერი</string>
     <string name="tab_recordings">ჩანაწერები</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">ფაილის გახსნა შეუძლებელია</string>
     <string name="error_external_player_not_found">გარე აუდიო დამკვრელის აპი ვერ მოიძებნა</string>
     <string name="error_sharing">შეცდომის გაზიარება</string>
-
     <string name="accessibility_reorder">სადგურის გადატანა</string>
     <string name="action_stop_recording">ჩაწერის შეჩერება</string>
     <string name="filter_all">ყველა</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">გლობალური პარამეტრის გამოყენება</string>
     <string name="drc_station_use_global_summary">გლობალური: %1$s</string>
     <string name="settings_drc_desc">არბილებს ხმის უეცარ ნახტომებს (მაგ. ხმამაღალი რეკლამები წყნარ გადაცემებში)</string>
-<string name="label_high">მაღალი</string>
+    <string name="label_high">მაღალი</string>
     <string name="label_low">დაბალი</string>
     <string name="label_medium">საშუალო</string>
     <string name="label_sensitivity">მგრძნობელობა</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">საქაღალდის ამომრჩევი მიუწვდომელია ამ მოწყობილობაზე. ჩანაწერი შეინახება აპის მეხსიერებაში.</string>
     <string name="recording_saved_app_storage">ჩანაწერი შენახულია აპის მეხსიერებაში. საზიარო მეხსიერებაში დასაკოპირებლად ჩანაწერებში გამოიყენეთ „საქაღალდეში ექსპორტი“.</string>
     <string name="settings_drc_title">კომპრესორი</string>
+    <string name="backup_export_saved_downloads">სარეზერვო ასლი შენახულია %1$s-ში</string>
+    <string name="backup_import_confirm_action">აღდგენა</string>
+    <string name="backup_import_confirm_message">აღდგეს „%1$s“?</string>
+    <string name="backup_import_confirm_title">აღდგეს სარეზერვო ასლი?</string>
+    <string name="backup_import_invalid_file">არჩეული ფაილი არ არის AMARadio-ს მოქმედი სარეზერვო ასლი</string>
+    <string name="playlist_export_saved_downloads">დასაკრავი სია შენახულია %1$s-ში</string>
+    <string name="shake_action_record">მიმდინარე სადგურის ჩაწერა</string>
+    <string name="shake_action_record_desc">შეანჯღრიეთ ერთხელ ჩაწერის დასაწყებად, კვლავ შეანჯღრიეთ გასაჩერებლად</string>
+    <string name="shake_recording_started">ჩაწერა დაიწყო: %1$s</string>
 </resources>

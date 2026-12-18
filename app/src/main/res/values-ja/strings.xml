@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">名前</string>
     <string name="detail_tags">タグ</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">停止</string>
     <string name="detail_share">共有</string>
     <string name="detail_play_in_AMARadio">AMARadioで再生</string>
-
     <string name="action_links">リンク</string>
     <string name="action_homepage">ホームページ</string>
     <string name="action_favorite">お気に入り</string>
     <string name="action_starred_add">お気に入りに追加</string>
     <string name="action_starred_remove">お気に入りから削除</string>
-
     <string name="action_station_visit_website">ウェブサイトを表示</string>
     <string name="action_station_copy_stream_url">ストリームURLをコピー</string>
     <string name="action_station_share">共有</string>
-
     <string name="action_local">ローカル</string>
     <string name="action_skip_to_next">次へ</string>
     <string name="action_pause">一時停止</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">上のフィールドに名前を入力して、このカスタム表示を保存しましょう！</string>
     <string name="error_station_load">ラジオ局に接続できませんでした</string>
     <string name="error_list_update">Radio-Browserサーバーに接続できませんでした</string>
-
     <string name="error_no_connection">インターネット接続がありません。</string>
     <string name="warning_volume_zero">音量がゼロです。何も聞こえない可能性があります。</string>
-
-    <string name="share_action">ラジオ局のリンクを共有&#8230;</string>
-
+    <string name="share_action">ラジオ局のリンクを共有…</string>
     <string name="nav_item_stations">ラジオ局</string>
     <string name="nav_item_starred">お気に入り</string>
     <string name="nav_item_history">履歴</string>
     <string name="nav_item_settings">設定</string>
-
     <string name="about_text">AMARadioは100%広告なしで、プライバシーを重視しています。\n\nもともと私は、母に迷惑な広告やトラッキングのない、シンプルで誠実なラジオ体験を提供するためにこのアプリを開発しました。そのため、AMARadioは常に広告なしであり続けます。これは母への約束であり、皆さんと共有する約束でもあります。\n\nこのプロジェクトは、優れた RadioDroid のフォークです。アプリの現代性と将来のAndroidバージョンへの互換性を保つため、コードベース全体をJavaからKotlinに移行しました。\n\nソースコードは https://github.com/ounben/AMARadio で公開されています。\n\nこのアプリは https://www.radio-browser.info の無料ラジオ局ディレクトリを使用しています。\n誰でも局を追加でき、オンラインラジオ局のウィキのように機能します。\n\n連絡先: ben@ounben.com\n\nバグトラッカー: https://github.com/ounben/AMARadio/issues\n\nソフトウェアを気に入っていただき、協力したいという方は、お気軽にメールをお送りください。\n新機能のアイデアも常に歓迎しています！\n\nこのアプリはGPLv3ライセンスの下で提供されるフリーソフトウェアです。 https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">バージョン: %1$s</string>
     <string name="detail_star">お気に入りに追加</string>
     <string name="detail_unstar">お気に入りから削除</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
-    <string name="progress_loading">読み込み中&#8230;</string>
-
+    <string name="progress_loading">読み込み中…</string>
     <string name="sleep_timer" formatted="true">スリープタイマー: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">指定した時間後に再生を停止</string>
     <string name="sleep_timer_apply">適用</string>
     <string name="sleep_timer_clear">解除</string>
     <string name="nav_item_add_sleep">スリープタイマー</string>
-
     <string name="nav_item_save_playlist">お気に入りをプレイリストとして書き出し</string>
     <string name="nav_item_load_playlist">プレイリストからお気に入りを読み込み</string>
     <string name="nav_item_save_history_playlist">履歴をプレイリストとして書き出し</string>
@@ -98,10 +89,9 @@
     <string name="notify_save_playlist_now">プレイリストを書き出し中、しばらくお待ちください…</string>
     <string name="notify_save_playlist_ok">プレイリストを書き出しました</string>
     <string name="notify_sync_list_deleted_entries">リスト内のローカル局 %2$d 局のうち %1$d 局がサーバー上に存在しないとマークされました</string>
-
     <string name="searchpreference_clear_history">履歴を消去</string>
     <string name="searchpreference_no_results">結果なし</string>
-    <string name="searchpreference_search">検索&#8230;</string>
+    <string name="searchpreference_search">検索…</string>
     <string name="settings_appearance">外観</string>
     <string name="settings_theme_selection_title">テーマ</string>
     <string name="theme_light">ライト</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">システム標準</string>
     <string name="ui_scale_large">大きく</string>
     <string name="ui_scale_extra_large">非常に大きく</string>
-
     <string name="settings_interaction">操作</string>
     <string name="settings_single_use_tags">使用頻度の低いタグを表示</string>
     <string name="settings_single_use_tags_desc_off">使用頻度の低いタグは表示されません</string>
     <string name="settings_single_use_tags_desc_on">使用頻度の低いタグも表示されます</string>
-
     <string name="settings_show_broken">動作しないラジオ局</string>
     <string name="settings_show_broken_on">リストに動作しないラジオ局を表示する</string>
     <string name="settings_show_broken_off">リストに動作しないラジオ局を表示しない</string>
-
     <string name="settings_startup_behaviour">起動時の動作</string>
     <string name="action_grid_view">グリッド表示</string>
     <string name="action_list_view">リスト表示</string>
-
     <string name="startup_action_title">起動時のアクション</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">すべてのラジオ局を表示</string>
     <string name="startup_show_favorites">お気に入りを表示</string>
     <string name="startup_show_history">履歴を表示</string>
     <string name="startup_show_last_view">前回の画面を表示</string>
-
     <string name="settings_load_icons">ラジオ局のアイコンを表示</string>
     <string name="settings_load_icons_on">アイコンをダウンロードします</string>
     <string name="settings_load_icons_off">アイコンをダウンロードしません</string>
-
     <string name="settings_auto_favorite">自動お気に入り</string>
     <string name="settings_auto_favorite_on">再生時にラジオ局を自動的にお気に入りに追加する</string>
     <string name="settings_auto_favorite_off">再生時にラジオ局を自動的にお気に入りに追加しない</string>
-
     <string name="settings_play">プレイヤー</string>
     <string name="settings_auto_play_on_startup">自動再生</string>
     <string name="settings_auto_play_on_startup_on">起動時に最後に聴いたラジオ局を再生する</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">ラジオ局を外部プレイヤーで再生する</string>
     <string name="settings_play_external_desc_off">ラジオ局をAMARadioで再生する</string>
     <string name="settings_equalizer">イコライザー</string>
-
     <string name="settings_connectivity">接続</string>
     <string name="settings_connect_timeout">接続タイムアウト</string>
     <string name="settings_read_timeout">読み込みタイムアウト</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">無効なプロキシ設定を無視しました</string>
     <string name="settings_seconds_format">%d 秒</string>
     <string name="settings_milliseconds_format">%d ミリ秒</string>
-
     <string name="settings_pause_when_noisy">ヘッドセット切断時に一時停止</string>
-
     <string name="settings_auto_resume_do_not_resume">再開しない</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">有線接続時に再開</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">有線ヘッドセット接続時に再生を再開する</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Bluetooth接続時に再開</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Bluetooth A2DPデバイス接続時に再生を再開する</string>
-
     <string name="settings_auto_resume_on_any_connected">あらゆる接続時に再開</string>
-
     <string name="settings_warn_no_wifi">Wi-Fi未接続時の警告</string>
     <string name="settings_warn_no_wifi_on">Wi-Fi未接続での再生時に警告を表示する</string>
     <string name="settings_warn_no_wifi_off">Wi-Fi未接続でも警告を表示しない</string>
-
     <string name="notify_pre_play">接続中</string>
     <string name="notify_play">再生中</string>
     <string name="notify_paused">一時停止中</string>
     <string name="notify_metered_connection">従量制接続</string>
-
     <string name="notify_starred">ラジオ局をお気に入りに追加しました</string>
     <string name="notify_autostarred">ラジオ局を自動的にお気に入りに追加しました</string>
     <string name="notify_unstarred">ラジオ局をお気に入りから削除しました</string>
     <string name="notify_deleted_favorites">お気に入りを削除しました</string>
     <string name="notify_deleted_history">履歴を削除しました</string>
-
     <string name="notify_open_link_failure">リンクを開くためのアプリが見つかりません</string>
-
     <string name="notify_station_removed_from_list">1局削除しました</string>
     <string name="action_station_removed_from_list_undo">元に戻す</string>
-
     <string name="alert_delete_history">履歴を本当に削除しますか？</string>
     <string name="alert_delete_favorites">すべてのお気に入りを本当に削除しますか？</string>
     <string name="yes">はい</string>
     <string name="no">いいえ</string>
-
     <string name="alert_select_player">プレイヤーを選択してください</string>
     <string name="alert_select_player_name">名前</string>
     <string name="hostname">サーバーアドレス</string>
     <string name="port">ネットワークポート</string>
-
     <string name="alert_press_back_to_exit">終了するにはもう一度「戻る」を押してください</string>
-
     <string name="error_stream_url">ストリームURLの問題</string>
     <string name="error_caching_stream">ストリームのキャッシュの問題</string>
     <string name="error_play_stream">ストリームを再生できません</string>
     <string name="error_stream_reconnect_timeout">ストリームへの再接続ができませんでした：タイムアウト</string>
     <string name="warning_no_network_trying_resume">ネットワーク接続がありません。接続回復時に再開を試みます。</string>
     <string name="giving_up_resume">再生の再開を断念しました</string>
-
     <string name="error_grant_audiofocus">システムからオーディオフォーカスの権限が得られませんでした</string>
-
     <string name="error_no_equalizer_found">イコライザーアプリが見つかりません</string>
-
-    <string name="player_info_status">ステータス：&#160;</string>
+    <string name="player_info_status">ステータス： </string>
     <string name="player_info_status_stopped">停止</string>
     <string name="player_info_status_playing">再生中</string>
     <string name="player_info_transferred">転送済みデータ: %1$s</string>
-
     <string name="tab_player_art">アルバムアート</string>
     <string name="tab_player_info">情報</string>
     <string name="tab_player_history">トラック履歴</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">エラー</string>
     <string name="station_detail_deleted_on_server">削除済み</string>
-
     <string name="station_details_clicks">%1$d クリック</string>
     <string name="station_details_votes">%1$d 投票</string>
-
     <string name="image_button_disable">無効</string>
     <string name="image_button_delete">削除</string>
     <string name="image_button_more">詳細</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">人気下降中</string>
     <string name="icon_click_trend_increasing">人気上昇中</string>
     <string name="icon_click_trend_stable">人気安定</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% 広告なし ＆ プライバシー重視</string>
-
     <string name="action_play_in_external">外部プレイヤーで再生</string>
     <string name="action_choose_external_player">外部プレイヤーを選択</string>
-
     <string name="settings_disable_battery_optimization">バックグラウンド再生</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">その他</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">GitHub にスターを残してください!他の人がアプリを発見するのに役立ち、将来の開発をサポートします。</string>
     <string name="settings_statistics">統計</string>
     <string name="settings_about">AMARadioについて</string>
-
     <string name="description_btn_skip_to_next">次へスキップ</string>
     <string name="description_btn_skip_to_previous">前へスキップ</string>
-
     <string-array name="weekdays">
         <item>日</item>
         <item>月</item>
@@ -286,15 +242,12 @@
         <item>金</item>
         <item>土</item>
     </string-array>
-
     <string name="notify_stream_url_copied">ストリームURLをコピーしました</string>
     <string name="notify_track_info_copied">トラック情報をコピーしました</string>
-
     <string-array name="actions_station_link">
         <item>ウェブサイトを表示</item>
         <item>ストリームURLをコピー</item>
     </string-array>
-
     <string name="alert_metered_connection_title">従量制接続を検出</string>
     <string name="alert_metered_connection_message">従量制接続では追加料金が発生する場合があります。「OK」を押して続行してください。</string>
     <string name="nav_item_statistics">統計</string>
@@ -313,17 +266,14 @@
     <string name="sort_lastchange">最終更新日</string>
     <string name="filter_select_country">国を選択</string>
     <string name="filter_select_language">言語を選択</string>
-    <string name="filter_type_tag">タグを入力&#8230;</string>
+    <string name="filter_type_tag">タグを入力…</string>
     <string name="filter_tap_to_configure">タップして設定</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">ラジオ局のロゴ</string>
     <string name="accessibility_favorite_selected">お気に入り、選択済み</string>
     <string name="accessibility_favorite_not_selected">お気に入り、未選択</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">ラジオ局のオプション</string>
     <string name="not_applicable">該当なし</string>
     <string name="accessibility_station_description">放送局：%1$s、言語：%2$s、タグ：%3$s</string>
-
     <string name="error_no_file_manager">システム ファイル マネージャーが見つかりませんでした。ファイル エクスプローラーがインストールされ、有効になっていることを確認してください。</string>
     <string name="error_no_browser">Web ブラウザが見つかりませんでした。このリンクを開くにはブラウザをインストールしてください。</string>
     <string name="error_no_homepage">このラジオ局にはホームページがありません</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">プレーヤーのクイックコントロール</string>
     <string name="widget_description_full">ラジオプレーヤーとラジオ局リスト</string>
-
     <string name="settings_auto_db_update">バックグラウンドデータ同期</string>
     <string name="settings_auto_db_update_desc">Radio-Browser API 経由でラジオ局データベースを自動更新します (推奨)。</string>
     <string name="settings_station_click_counter">ラジオ局クリックカウンター</string>
     <string name="settings_station_click_counter_desc">再生イベントを匿名で共有することで、Radio-Browser 統計をサポートします。</string>
-
     <string name="settings_remove_notification_on_stop">停止時に通知を削除する</string>
     <string name="settings_remove_notification_on_stop_desc">再生が停止したときにメディア通知を自動的に削除します</string>
     <string name="settings_auto_resume_audio_focus">音声フォーカスが失われた後に再開する</string>
     <string name="settings_auto_resume_audio_focus_desc">電話、アラーム、その他の音声が停止した後、自動的に再生を再開します</string>
-
     <string name="settings_backup_restore">バックアップと復元</string>
     <string name="settings_export_backup">完全なバックアップを作成 (ZIP)</string>
     <string name="settings_export_backup_desc">すべてのお気に入り、カスタム局、アイコンをZIPファイルに保存します</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">バックアップの保存に失敗しました</string>
     <string name="backup_import_success">バックアップが正常に復元されました</string>
     <string name="backup_import_error">バックアップの復元に失敗しました</string>
-
     <string name="database_summary_title">ローカルデータベース</string>
     <string name="database_total_stations">ラジオ局の合計数</string>
     <string name="database_last_sync">最終更新</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">インターネット接続がありません</string>
     <string name="database_error_no_space">ストレージの空き容量が不足しています</string>
     <string name="database_error_failed">データベースの更新に失敗しました</string>
-
     <string name="settings_disable_battery_optimization_desc">画面がオフの状態でも再生を継続するには、バッテリー使用量を「制限なし」に設定してください。</string>
     <string name="battery_opt_open_settings">設定を開く</string>
     <string name="battery_opt_later">後で</string>
-
     <string name="cast_network_title">キャスト デバイスを探す</string>
     <string name="cast_network_reason">Wi-Fi 上のキャスト スピーカーとテレビを検索して接続するためのローカル ネットワーク アクセスを許可します。アクセスを許可した後、もう一度「キャスト」をタップしてデバイスを選択します。</string>
     <string name="cast_network_denied">ローカルネットワークアクセスが無効になっています。アプリ設定で近くのデバイスを許可し、もう一度「キャスト」をタップします。この電話機でのラジオ再生は引き続き利用できます。</string>
     <string name="cast_network_settings">設定を開く</string>
     <string name="cast_network_continue">続行</string>
-
     <string name="action_later">後で</string>
-
     <string name="action_open_file_location">ファイルの場所を開く</string>
     <string name="action_record">録音</string>
     <string name="tab_recordings">録音</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">ファイルを開けません</string>
     <string name="error_external_player_not_found">外部オーディオプレーヤーアプリが見つかりません</string>
     <string name="error_sharing">共有エラー</string>
-
     <string name="accessibility_reorder">ラジオ局を移動</string>
     <string name="action_stop_recording">録音を停止</string>
     <string name="filter_all">すべて</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">全体設定を使用</string>
     <string name="drc_station_use_global_summary">全体: %1$s</string>
     <string name="settings_drc_desc">突然の音量の急上昇を滑らかにします（静かな番組中の大音量のCMなど）</string>
-<string name="label_high">高</string>
+    <string name="label_high">高</string>
     <string name="label_low">低</string>
     <string name="label_medium">中</string>
     <string name="label_sensitivity">感度</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">この端末ではフォルダピッカーを利用できません。録音はアプリストレージに保存されます。</string>
     <string name="recording_saved_app_storage">録音はアプリストレージに保存されました。共有ストレージにコピーするには、録音の「フォルダにエクスポート」を使用してください。</string>
     <string name="settings_drc_title">コンプレッサー</string>
+    <string name="backup_export_saved_downloads">バックアップを %1$s に保存しました</string>
+    <string name="backup_import_confirm_action">復元</string>
+    <string name="backup_import_confirm_message">「%1$s」を復元しますか？</string>
+    <string name="backup_import_confirm_title">バックアップを復元しますか？</string>
+    <string name="backup_import_invalid_file">選択したファイルは有効な AMARadio バックアップではありません</string>
+    <string name="playlist_export_saved_downloads">プレイリストを %1$s に保存しました</string>
+    <string name="shake_action_record">現在の放送局を録音</string>
+    <string name="shake_action_record_desc">1回振ると録音を開始し、もう一度振ると停止します</string>
+    <string name="shake_recording_started">録音を開始しました: %1$s</string>
 </resources>

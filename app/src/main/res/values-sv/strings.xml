@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Namn</string>
     <string name="detail_tags">Taggar</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Stoppa</string>
     <string name="detail_share">Dela</string>
     <string name="detail_play_in_AMARadio">Spela i AMARadio</string>
-
     <string name="action_links">Länkar</string>
     <string name="action_homepage">Hemsida</string>
     <string name="action_favorite">Favorit</string>
     <string name="action_starred_add">Lägg till i favoriter</string>
     <string name="action_starred_remove">Ta bort från favoriter</string>
-
     <string name="action_station_visit_website">Besök webbplats</string>
     <string name="action_station_copy_stream_url">Kopiera strömnings-URL</string>
     <string name="action_station_share">Dela</string>
-
     <string name="action_local">Lokal</string>
     <string name="action_skip_to_next">Nästa</string>
     <string name="action_pause">Pausa</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Skriv ett namn i fältet ovan för att spara denna vy!</string>
     <string name="error_station_load">Kunde inte ansluta till radiostationen</string>
     <string name="error_list_update">Kunde inte ansluta till Radio-Browser-servern</string>
-
     <string name="error_no_connection">Ingen internetanslutning tillgänglig.</string>
     <string name="warning_volume_zero">Volymen är noll. Du kanske inte hör något.</string>
-
     <string name="share_action">Dela radiostationslänk med…</string>
-
     <string name="nav_item_stations">Radiostationer</string>
     <string name="nav_item_starred">Favoriter</string>
     <string name="nav_item_history">Historik</string>
     <string name="nav_item_settings">Inställningar</string>
-
     <string name="about_text">AMARadio är 100% reklamfritt och integritetsfokuserat.\n\nJag utvecklade ursprungligen denna app för min mamma för att ge henne en enkel, ärlig radioupplevelse utan irriterande reklam eller spårning. Det är därför AMARadio alltid kommer att förbli reklamfritt – det är ett löfte till henne, som jag delar med er alla.\n\nDetta projekt är en fork av RadioDroid. Hela källkoden har migrerats från Java till Kotlin för att säkerställa att appen förblir modern och kompatibel med framtida Android-versioner.\n\nKällkoden finns tillgänglig på: https://github.com/ounben/AMARadio\n\nDenna app använder den kostnadsfria radiostationskatalogen på https://www.radio-browser.info .\nVem som helst kan lägga till stationer där. Det fungerar som ett wiki för onlineradiostationer.\n\nKontakt: ben@ounben.com\n\nFelrapportering: https://github.com/ounben/AMARadio/issues\n\nOm du gillar programvaran och vill hjälpa till, skicka gärna ett e-postmeddelande.\nIdéer om nya funktioner uppskattas också alltid!\n\nDenna app är fri programvara, licensierad under GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Version: %1$s</string>
     <string name="detail_star">Lägg till i favoriter</string>
     <string name="detail_unstar">Ta bort från favoriter</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">Laddar…</string>
-
     <string name="sleep_timer" formatted="true">Sömntimer: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Stoppa uppspelningen efter vald minut</string>
     <string name="sleep_timer_apply">Använd</string>
     <string name="sleep_timer_clear">Rensa</string>
     <string name="nav_item_add_sleep">Sömntimer</string>
-
     <string name="nav_item_save_playlist">Exportera favoriter som spellista</string>
     <string name="nav_item_load_playlist">Importera favoriter från spellista</string>
     <string name="nav_item_save_history_playlist">Exportera historik som spellista</string>
@@ -91,14 +82,13 @@
     <string name="error_invalid_file_name">Ogiltigt filnamn</string>
     <string name="label_button_cancel">Avbryt</string>
     <string name="label_button_overwrite">Skriv över</string>
-    <string name="notify_load_playlist_nok">Kunde inte importera från %1$s&#47;%2$s</string>
-    <string name="notify_load_playlist_now">Importerar från %1$s&#47;%2$s, vänligen vänta.</string>
-    <string name="notify_load_playlist_ok">Importerade %1$d stationer från %2$s&#47;%3$s</string>
-    <string name="notify_save_playlist_nok">Kunde inte exportera till %1$s&#47;%2$s</string>
-    <string name="notify_save_playlist_now">Exporterar till %1$s&#47;%2$s, vänligen vänta.</string>
-    <string name="notify_save_playlist_ok">Exporterades till %1$s&#47;%2$s framgångsrikt</string>
+    <string name="notify_load_playlist_nok">Kunde inte importera från %1$s/%2$s</string>
+    <string name="notify_load_playlist_now">Importerar från %1$s/%2$s, vänligen vänta.</string>
+    <string name="notify_load_playlist_ok">Importerade %1$d stationer från %2$s/%3$s</string>
+    <string name="notify_save_playlist_nok">Kunde inte exportera till %1$s/%2$s</string>
+    <string name="notify_save_playlist_now">Exporterar till %1$s/%2$s, vänligen vänta.</string>
+    <string name="notify_save_playlist_ok">Exporterades till %1$s/%2$s framgångsrikt</string>
     <string name="notify_sync_list_deleted_entries">%1$d av %2$d lokala stationer i listan markerades som icke-existerande på servern</string>
-
     <string name="searchpreference_clear_history">Rensa historik</string>
     <string name="searchpreference_no_results">Inga resultat</string>
     <string name="searchpreference_search">Sök…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Systemstandard</string>
     <string name="ui_scale_large">Stor</string>
     <string name="ui_scale_extra_large">Mycket stor</string>
-
     <string name="settings_interaction">Interaktion</string>
     <string name="settings_single_use_tags">Visa sällan använda taggar</string>
     <string name="settings_single_use_tags_desc_off">Sällan använda taggar kommer inte att visas</string>
     <string name="settings_single_use_tags_desc_on">Sällan använda taggar kommer att visas</string>
-
     <string name="settings_show_broken">Trasiga radiostationer</string>
     <string name="settings_show_broken_on">Visa trasiga radiostationer i listor</string>
     <string name="settings_show_broken_off">Visa inte trasiga radiostationer i listor</string>
-
     <string name="settings_startup_behaviour">Startbeteende</string>
     <string name="action_grid_view">Rutnätsvy</string>
     <string name="action_list_view">Listvy</string>
-
     <string name="startup_action_title">Startåtgärd</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Visa alla radiostationer</string>
     <string name="startup_show_favorites">Visa favoriter</string>
     <string name="startup_show_history">Visa historik</string>
     <string name="startup_show_last_view">Senaste vy</string>
-
     <string name="settings_load_icons">Visa radiostationsikoner</string>
     <string name="settings_load_icons_on">Ikoner kommer att laddas ner</string>
     <string name="settings_load_icons_off">Ikoner kommer inte att laddas ner</string>
-
     <string name="settings_auto_favorite">Auto-favoriter</string>
     <string name="settings_auto_favorite_on">Lägg automatiskt till radiostationer i favoriter vid uppspelning</string>
     <string name="settings_auto_favorite_off">Lägg inte automatiskt till radiostationer i favoriter vid uppspelning</string>
-
     <string name="settings_play">Spelare</string>
     <string name="settings_auto_play_on_startup">Auto-spela</string>
     <string name="settings_auto_play_on_startup_on">Spela senaste radiostation vid start</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Spela radiostationer med extern spelare</string>
     <string name="settings_play_external_desc_off">Spela radiostationer med AMARadio</string>
     <string name="settings_equalizer">Equalizer</string>
-
     <string name="settings_connectivity">Anslutning</string>
     <string name="settings_connect_timeout">Tidsgräns för anslutning</string>
     <string name="settings_read_timeout">Tidsgräns för läsning</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Ignorerade ogiltiga proxyinställningar</string>
     <string name="settings_seconds_format">%d sekunder</string>
     <string name="settings_milliseconds_format">%d millisekunder</string>
-
     <string name="settings_pause_when_noisy">Pausa när hörlurar kopplas ur</string>
-
     <string name="settings_auto_resume_do_not_resume">Återuppta inte</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Återuppta vid trådbunden anslutning</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Återuppta uppspelning vid anslutning av trådbundna hörlurar</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Återuppta vid Bluetooth-anslutning</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Återuppta uppspelning vid anslutning av Bluetooth A2DP-enhet</string>
-
     <string name="settings_auto_resume_on_any_connected">Återuppta vid valfri anslutning</string>
-
     <string name="settings_warn_no_wifi">Varning utan Wi-Fi</string>
     <string name="settings_warn_no_wifi_on">Varna vid uppspelning utan Wi-Fi-anslutning</string>
     <string name="settings_warn_no_wifi_off">Ingen varning utan Wi-Fi-anslutning</string>
-
     <string name="notify_pre_play">Ansluter</string>
     <string name="notify_play">Spelar</string>
     <string name="notify_paused">Pausad</string>
     <string name="notify_metered_connection">Anslutning med datataxa</string>
-
     <string name="notify_starred">Radiostationen har lagts till i favoriter</string>
     <string name="notify_autostarred">Radiostationen har lagts till automatiskt i favoriter</string>
     <string name="notify_unstarred">Radiostationen har tagits bort från favoriter</string>
     <string name="notify_deleted_favorites">Favoriterna har raderats</string>
     <string name="notify_deleted_history">Historiken har raderats</string>
-
     <string name="notify_open_link_failure">Ingen applikation hittades för att öppna länken</string>
-
     <string name="notify_station_removed_from_list">1 borttagen</string>
     <string name="action_station_removed_from_list_undo">ÅNGRA</string>
-
     <string name="alert_delete_history">Vill du verkligen radera historiken?</string>
     <string name="alert_delete_favorites">Vill du verkligen radera alla favoriter?</string>
     <string name="yes">Ja</string>
     <string name="no">Nej</string>
-
     <string name="alert_select_player">Vänligen välj en spelare</string>
     <string name="alert_select_player_name">Namn</string>
     <string name="hostname">Serveradress</string>
     <string name="port">Nätverksport</string>
-
     <string name="alert_press_back_to_exit">Tryck på bakåt en gång till för att avsluta</string>
-
     <string name="error_stream_url">Problem med strömnings-URL</string>
     <string name="error_caching_stream">Problem med strömningsbuffring</string>
     <string name="error_play_stream">Kan inte spela strömmen</string>
     <string name="error_stream_reconnect_timeout">Kunde inte återansluta till strömmen: tidsgräns överskriden</string>
     <string name="warning_no_network_trying_resume">Ingen nätverksanslutning. Försöker återuppta när anslutningen är tillbaka.</string>
     <string name="giving_up_resume">Ger upp försöket att återuppta uppspelningen</string>
-
     <string name="error_grant_audiofocus">Begäran om ljudfokus beviljades inte av systemet</string>
-
     <string name="error_no_equalizer_found">Ingen equalizer-app hittades</string>
-
-    <string name="player_info_status">Status:&#160;</string>
+    <string name="player_info_status">Status: </string>
     <string name="player_info_status_stopped">stoppad</string>
     <string name="player_info_status_playing">spelar</string>
     <string name="player_info_transferred">Överförd data: %1$s</string>
-
     <string name="tab_player_art">Albumomslag</string>
     <string name="tab_player_info">Info</string>
     <string name="tab_player_history">Låthistorik</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">TRASIG</string>
     <string name="station_detail_deleted_on_server">RADERAD</string>
-
     <string name="station_details_clicks">%1$d klick</string>
     <string name="station_details_votes">%1$d röster</string>
-
     <string name="image_button_disable">Inaktivera</string>
     <string name="image_button_delete">Radera</string>
     <string name="image_button_more">Mer</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Popularitet minskar</string>
     <string name="icon_click_trend_increasing">Popularitet ökar</string>
     <string name="icon_click_trend_stable">Popularitet stabil</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% reklamfritt &amp; privat</string>
-
     <string name="action_play_in_external">Spela i extern spelare</string>
     <string name="action_choose_external_player">Välj extern spelare</string>
-
     <string name="settings_disable_battery_optimization">Bakgrundsuppspelning</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Övrigt</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">Lämna en stjärna på GitHub! Det hjälper andra att upptäcka appen och stödjer framtida utveckling.</string>
     <string name="settings_statistics">Statistik</string>
     <string name="settings_about">Om AMARadio</string>
-
     <string name="description_btn_skip_to_next">Hoppa till nästa</string>
     <string name="description_btn_skip_to_previous">Hoppa till föregående</string>
-
     <string-array name="weekdays">
         <item>S</item>
         <item>M</item>
@@ -286,15 +242,12 @@
         <item>F</item>
         <item>L</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Strömnings-URL kopierad</string>
     <string name="notify_track_info_copied">Låtinfo kopierad</string>
-
     <string-array name="actions_station_link">
         <item>Besök webbplats</item>
         <item>Kopiera strömnings-URL</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Anslutning med datataxa upptäckt</string>
     <string name="alert_metered_connection_message">Anslutning med datataxa kan medföra extra kostnader, tryck på \'OK\' för att fortsätta.</string>
     <string name="nav_item_statistics">Statistik</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">Välj språk</string>
     <string name="filter_type_tag">Skriv tagg…</string>
     <string name="filter_tap_to_configure">Tryck för att konfigurera</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Stationslogotyp</string>
     <string name="accessibility_favorite_selected">Favorit, markerad</string>
     <string name="accessibility_favorite_not_selected">Favorit, inte markerad</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">Radiostationsalternativ</string>
     <string name="not_applicable">n/a</string>
     <string name="accessibility_station_description">Station: %1$s, Språk: %2$s, Taggar: %3$s</string>
-
     <string name="error_no_file_manager">Det gick inte att hitta en systemfilhanterare. Se till att en filutforskare är installerad och aktiverad.</string>
     <string name="error_no_browser">Det gick inte att hitta en webbläsare. Installera en webbläsare för att öppna denna länk.</string>
     <string name="error_no_homepage">Ingen hemsida tillgänglig för denna radiostation</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Snabba spelarkontroller</string>
     <string name="widget_description_full">Radiospelare och stationslista</string>
-
     <string name="settings_auto_db_update">Bakgrundsdatasynkronisering</string>
     <string name="settings_auto_db_update_desc">Uppdatera stationsdatabasen automatiskt via Radio-Browser API (rekommenderas).</string>
     <string name="settings_station_click_counter">Radiostationsklickräknare</string>
     <string name="settings_station_click_counter_desc">Stöd Radio-Browser-statistik genom att anonymt dela uppspelningshändelser.</string>
-
     <string name="settings_remove_notification_on_stop">Ta bort avisering vid stopp</string>
     <string name="settings_remove_notification_on_stop_desc">Ta bort medieaviseringen automatiskt när uppspelningen stoppas</string>
     <string name="settings_auto_resume_audio_focus">Återuppta efter förlust av ljudfokus</string>
     <string name="settings_auto_resume_audio_focus_desc">Återuppta uppspelningen automatiskt efter telefonsamtal, larm eller andra ljudstopp</string>
-
     <string name="settings_backup_restore">Säkerhetskopiering och återställning</string>
     <string name="settings_export_backup">Skapa fullständig säkerhetskopia (ZIP)</string>
     <string name="settings_export_backup_desc">Sparar alla favoriter, eganpassade stationer och ikoner i en ZIP-fil</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Kunde inte spara säkerhetskopia</string>
     <string name="backup_import_success">Säkerhetskopia återställd</string>
     <string name="backup_import_error">Kunde inte återställa säkerhetskopia</string>
-
     <string name="database_summary_title">Lokal databas</string>
     <string name="database_total_stations">Radiostationer totalt</string>
     <string name="database_last_sync">Senaste uppdatering</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Ingen internetanslutning</string>
     <string name="database_error_no_space">Inte tillräckligt med diskutrymme</string>
     <string name="database_error_failed">Uppdateringen av databasen misslyckades</string>
-
     <string name="settings_disable_battery_optimization_desc">För att fortsätta uppspelningen när skärmen är avstängd, ställ in batterianvändningen till \'Obegränsad\'.</string>
     <string name="battery_opt_open_settings">Öppna inställningar</string>
     <string name="battery_opt_later">Senare</string>
-
     <string name="cast_network_title">Hitta Cast-enheter</string>
     <string name="cast_network_reason">Tillåt lokal nätverksåtkomst för att hitta och ansluta till Cast-högtalare och TV-apparater på ditt Wi-Fi. När du har tillåtit åtkomst trycker du på Cast igen för att välja en enhet.</string>
     <string name="cast_network_denied">Lokal nätverksåtkomst är inaktiverad. Tillåt enheter i närheten i appinställningarna och tryck sedan på Casta igen. Radiouppspelning på den här telefonen är fortfarande tillgänglig.</string>
     <string name="cast_network_settings">Öppna inställningar</string>
     <string name="cast_network_continue">Fortsätt</string>
-
     <string name="action_later">Senare</string>
-
     <string name="action_open_file_location">Öppna filplatsen</string>
     <string name="action_record">Spela in</string>
     <string name="tab_recordings">Inspelningar</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Kan inte öppna filen</string>
     <string name="error_external_player_not_found">Ingen extern ljudspelare-app hittades</string>
     <string name="error_sharing">Fel vid delning</string>
-
     <string name="accessibility_reorder">Flytta station</string>
     <string name="action_stop_recording">Stoppa inspelning</string>
     <string name="filter_all">Alla</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Använd global inställning</string>
     <string name="drc_station_use_global_summary">Globalt: %1$s</string>
     <string name="settings_drc_desc">Jämnar ut plötsliga volymhopp (t.ex. högljudd reklam under tysta program)</string>
-<string name="label_high">Hög</string>
+    <string name="label_high">Hög</string>
     <string name="label_low">Låg</string>
     <string name="label_medium">Medel</string>
     <string name="label_sensitivity">Känslighet</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Mappväljaren är inte tillgänglig på den här enheten. Inspelningen sparas i applagringen.</string>
     <string name="recording_saved_app_storage">Inspelning sparad i applagringen. Använd "Exportera till mapp" i Inspelningar för att kopiera den till delad lagring.</string>
     <string name="settings_drc_title">Kompressor</string>
+    <string name="backup_export_saved_downloads">Säkerhetskopia sparad i %1$s</string>
+    <string name="backup_import_confirm_action">Återställ</string>
+    <string name="backup_import_confirm_message">Återställa "%1$s"?</string>
+    <string name="backup_import_confirm_title">Återställa säkerhetskopian?</string>
+    <string name="backup_import_invalid_file">Den valda filen är inte en giltig AMARadio-säkerhetskopia</string>
+    <string name="playlist_export_saved_downloads">Spellista sparad i %1$s</string>
+    <string name="shake_action_record">Spela in aktuell station</string>
+    <string name="shake_action_record_desc">Skaka en gång för att starta inspelningen, skaka igen för att stoppa</string>
+    <string name="shake_recording_started">Inspelning startad: %1$s</string>
 </resources>

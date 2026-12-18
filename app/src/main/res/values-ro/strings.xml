@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Nume</string>
     <string name="detail_tags">Etichete</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Stop</string>
     <string name="detail_share">Partajare</string>
     <string name="detail_play_in_AMARadio">Redare în AMARadio</string>
-
     <string name="action_links">Link-uri</string>
     <string name="action_homepage">Pagina de pornire</string>
     <string name="action_favorite">Favorit</string>
     <string name="action_starred_add">Adaugă la favorite</string>
     <string name="action_starred_remove">Elimină din favorite</string>
-
     <string name="action_station_visit_website">Vizitează site-ul web</string>
     <string name="action_station_copy_stream_url">Copiază URL-ul fluxului</string>
     <string name="action_station_share">Partajează</string>
-
     <string name="action_local">Local</string>
     <string name="action_skip_to_next">Următorul</string>
     <string name="action_pause">Pauză</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Introdu un nume în câmpul de mai sus pentru a salva această vizualizare!</string>
     <string name="error_station_load">Nu s-a putut conecta la postul radio</string>
     <string name="error_list_update">Nu s-a putut conecta la serverul Radio-Browser</string>
-
     <string name="error_no_connection">Nu există nicio conexiune la internet disponibilă</string>
     <string name="warning_volume_zero">Volumul este la zero. S-ar putea să nu auzi nimic.</string>
-
     <string name="share_action">Partajează link-ul postului radio cu…</string>
-
     <string name="nav_item_stations">Posturi radio</string>
     <string name="nav_item_starred">Favorite</string>
     <string name="nav_item_history">Istoric</string>
     <string name="nav_item_settings">Setări</string>
-
     <string name="about_text">AMARadio este 100% fără reclame și concentrat pe confidențialitate.\n\nInițial am dezvoltat această aplicație pentru mama mea, pentru a-i oferi o experiență radio simplă și onestă, fără reclame enervante sau urmărire. De aceea AMARadio va rămâne mereu fără publicitate – este o promisiune făcută ei, partajată cu voi toți.\n\nAcest proiect este un fork al RadioDroid. Întregul cod sursă a fost migrat din Java în Kotlin pentru a asigura că aplicația rămâne modernă și compatibilă cu viitoarele versiuni de Android.\n\nCodul sursă este disponibil la: https://github.com/ounben/AMARadio\n\nAceastă aplicație folosește directorul gratuit de posturi radio de la https://www.radio-browser.info .\nOricine poate adăuga posturi în el. Funcționează ca un wiki pentru posturile de radio online.\n\nContact: ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nDacă vă place software-ul și doriți să ajutați, nu ezitați să-mi trimiteți un e-mail.\nDe asemenea, ideile pentru funcții noi sunt întotdeauna apreciate!\n\nAceastă aplicație este software liber, licențiat sub GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Versiune: %1$s</string>
     <string name="detail_star">Adaugă la favorite</string>
     <string name="detail_unstar">Elimină din favorite</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">Se încarcă…</string>
-
     <string name="sleep_timer" formatted="true">Temporizator somn: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Oprește redarea după minutul selectat</string>
     <string name="sleep_timer_apply">Aplică</string>
     <string name="sleep_timer_clear">Șterge</string>
     <string name="nav_item_add_sleep">Temporizator somn</string>
-
     <string name="nav_item_save_playlist">Exportă favoritele ca listă de redare</string>
     <string name="nav_item_load_playlist">Importă favoritele din lista de redare</string>
     <string name="nav_item_save_history_playlist">Exportă istoricul ca listă de redare</string>
@@ -91,14 +82,13 @@
     <string name="error_invalid_file_name">Nume de fișier nevalid</string>
     <string name="label_button_cancel">Anulează</string>
     <string name="label_button_overwrite">Suprascrie</string>
-    <string name="notify_load_playlist_nok">Nu s-a putut importa din %1$s&#47;%2$s</string>
-    <string name="notify_load_playlist_now">Se importă din %1$s&#47;%2$s, vă rugăm așteptați.</string>
-    <string name="notify_load_playlist_ok">S-au importat %1$d posturi din %2$s&#47;%3$s</string>
-    <string name="notify_save_playlist_nok">Nu s-a putut exporta în %1$s&#47;%2$s</string>
-    <string name="notify_save_playlist_now">Se exportă în %1$s&#47;%2$s, vă rugăm așteptați.</string>
-    <string name="notify_save_playlist_ok">Exportat în %1$s&#47;%2$s cu succes</string>
+    <string name="notify_load_playlist_nok">Nu s-a putut importa din %1$s/%2$s</string>
+    <string name="notify_load_playlist_now">Se importă din %1$s/%2$s, vă rugăm așteptați.</string>
+    <string name="notify_load_playlist_ok">S-au importat %1$d posturi din %2$s/%3$s</string>
+    <string name="notify_save_playlist_nok">Nu s-a putut exporta în %1$s/%2$s</string>
+    <string name="notify_save_playlist_now">Se exportă în %1$s/%2$s, vă rugăm așteptați.</string>
+    <string name="notify_save_playlist_ok">Exportat în %1$s/%2$s cu succes</string>
     <string name="notify_sync_list_deleted_entries">%1$d din %2$d posturi locale din listă sunt marcate ca inexistente pe server</string>
-
     <string name="searchpreference_clear_history">Șterge istoricul</string>
     <string name="searchpreference_no_results">Niciun rezultat</string>
     <string name="searchpreference_search">Căutare…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Standard sistem</string>
     <string name="ui_scale_large">Mare</string>
     <string name="ui_scale_extra_large">Foarte mare</string>
-
     <string name="settings_interaction">Interacțiune</string>
     <string name="settings_single_use_tags">Afișează etichetele rar utilizate</string>
     <string name="settings_single_use_tags_desc_off">Etichetele rar utilizate nu vor fi afișate</string>
     <string name="settings_single_use_tags_desc_on">Etichetele rar utilizate vor fi afișate</string>
-
     <string name="settings_show_broken">Posturi radio nefuncționale</string>
     <string name="settings_show_broken_on">Afișează posturile radio nefuncționale în liste</string>
     <string name="settings_show_broken_off">Nu afișa posturile radio nefuncționale în liste</string>
-
     <string name="settings_startup_behaviour">Comportament pornire</string>
     <string name="action_grid_view">Vizualizare grilă</string>
     <string name="action_list_view">Vizualizare listă</string>
-
     <string name="startup_action_title">Acțiune pornire</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Afișează toate posturile radio</string>
     <string name="startup_show_favorites">Afișează favoritele</string>
     <string name="startup_show_history">Afișează istoricul</string>
     <string name="startup_show_last_view">Ultima vizualizare</string>
-
     <string name="settings_load_icons">Afișează pictogramele posturilor radio</string>
     <string name="settings_load_icons_on">Pictogramele vor fi descărcate</string>
     <string name="settings_load_icons_off">Pictogramele nu vor fi descărcate</string>
-
     <string name="settings_auto_favorite">Auto-favorite</string>
     <string name="settings_auto_favorite_on">Adaugă posturile radio automat la favorite în timpul redării</string>
     <string name="settings_auto_favorite_off">Nu adăuga posturile radio automat la favorite în timpul redării</string>
-
     <string name="settings_play">Player</string>
     <string name="settings_auto_play_on_startup">Redare automată</string>
     <string name="settings_auto_play_on_startup_on">Redă ultimul post radio la pornire</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Redă posturile radio cu player extern</string>
     <string name="settings_play_external_desc_off">Redă posturile radio cu AMARadio</string>
     <string name="settings_equalizer">Egalizator</string>
-
     <string name="settings_connectivity">Conectivitate</string>
     <string name="settings_connect_timeout">Timp expirare conectare</string>
     <string name="settings_read_timeout">Timp expirare citire</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">S-au ignorat setările proxy nevalide</string>
     <string name="settings_seconds_format">%d secunde</string>
     <string name="settings_milliseconds_format">%d milisecunde</string>
-
     <string name="settings_pause_when_noisy">Pauză la deconectarea căștilor</string>
-
     <string name="settings_auto_resume_do_not_resume">Nu relua</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Reluare la conexiunea prin cablu</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Reluare redare la conectarea căștilor prin cablu</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Reluare la conexiunea Bluetooth</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Reluare redare la conectarea unui dispozitiv Bluetooth A2DP</string>
-
     <string name="settings_auto_resume_on_any_connected">Reluare la orice conexiune</string>
-
     <string name="settings_warn_no_wifi">Avertizare lipsă Wi-Fi</string>
     <string name="settings_warn_no_wifi_on">Avertizează când redarea se face fără conexiune Wi-Fi</string>
     <string name="settings_warn_no_wifi_off">Fără avertizare când nu există conexiune Wi-Fi</string>
-
     <string name="notify_pre_play">Se conectează</string>
     <string name="notify_play">Redare</string>
     <string name="notify_paused">Pauză</string>
     <string name="notify_metered_connection">Conexiune contorizată</string>
-
     <string name="notify_starred">Postul radio a fost adăugat la favorite</string>
     <string name="notify_autostarred">Postul radio a fost adăugat automat la favorite</string>
     <string name="notify_unstarred">Postul radio a fost eliminat din favorite</string>
     <string name="notify_deleted_favorites">Favoritele au fost șterse</string>
     <string name="notify_deleted_history">Istoricul a fost șters</string>
-
     <string name="notify_open_link_failure">Nu s-a găsit nicio aplicație pentru a deschide link-ul</string>
-
     <string name="notify_station_removed_from_list">1 Eliminat</string>
     <string name="action_station_removed_from_list_undo">ANULEAZĂ</string>
-
     <string name="alert_delete_history">Doriți cu adevărat să ștergeți istoricul?</string>
     <string name="alert_delete_favorites">Doriți cu adevărat să ștergeți toate favoritele?</string>
     <string name="yes">Da</string>
     <string name="no">Nu</string>
-
     <string name="alert_select_player">Vă rugăm să selectați un player</string>
     <string name="alert_select_player_name">Nume</string>
     <string name="hostname">Adresă server</string>
     <string name="port">Port rețea</string>
-
     <string name="alert_press_back_to_exit">Apăsați înapoi încă o dată pentru a ieși</string>
-
     <string name="error_stream_url">Problemă URL flux</string>
     <string name="error_caching_stream">Problemă cache flux</string>
     <string name="error_play_stream">Nu s-a putut reda fluxul</string>
     <string name="error_stream_reconnect_timeout">Nu s-a putut reconecta la flux: timp expirat</string>
     <string name="warning_no_network_trying_resume">Nicio conexiune la rețea. Se încearcă reluarea când conexiunea revine.</string>
     <string name="giving_up_resume">Se renunță la încercarea de a relua redarea</string>
-
     <string name="error_grant_audiofocus">Cererea de focalizare audio nu a fost acordată de sistem</string>
-
     <string name="error_no_equalizer_found">Nu s-a găsit nicio aplicație de egalizator</string>
-
-    <string name="player_info_status">Stare:&#160;</string>
+    <string name="player_info_status">Stare: </string>
     <string name="player_info_status_stopped">oprit</string>
     <string name="player_info_status_playing">redare</string>
     <string name="player_info_transferred">Date transferate: %1$s</string>
-
     <string name="tab_player_art">Copertă album</string>
     <string name="tab_player_info">Info</string>
     <string name="tab_player_history">Istoric piese</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">DEFECT</string>
     <string name="station_detail_deleted_on_server">ȘTERS</string>
-
     <string name="station_details_clicks">%1$d accesări</string>
     <string name="station_details_votes">%1$d voturi</string>
-
     <string name="image_button_disable">Dezactivează</string>
     <string name="image_button_delete">Șterge</string>
     <string name="image_button_more">Mai mult</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Popularitate în scădere</string>
     <string name="icon_click_trend_increasing">Popularitate în creștere</string>
     <string name="icon_click_trend_stable">Popularitate stabilă</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% fără reclame și privat</string>
-
     <string name="action_play_in_external">Redare în player extern</string>
     <string name="action_choose_external_player">Alege player extern</string>
-
     <string name="settings_disable_battery_optimization">Redare în fundal</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Altele</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">Lăsați o stea pe GitHub! Îi ajută pe alții să descopere aplicația și sprijină dezvoltarea viitoare.</string>
     <string name="settings_statistics">Statistici</string>
     <string name="settings_about">Despre AMARadio</string>
-
     <string name="description_btn_skip_to_next">Sari la următorul</string>
     <string name="description_btn_skip_to_previous">Sari la anteriorul</string>
-
     <string-array name="weekdays">
         <item>D</item>
         <item>L</item>
@@ -286,15 +242,12 @@
         <item>V</item>
         <item>S</item>
     </string-array>
-
     <string name="notify_stream_url_copied">URL flux copiat cu succes</string>
     <string name="notify_track_info_copied">Info piesă copiată cu succes</string>
-
     <string-array name="actions_station_link">
         <item>Vizitează site-ul web</item>
         <item>Copiază URL-ul fluxului</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Conexiune contorizată detectată</string>
     <string name="alert_metered_connection_message">Conexiunea contorizată poate genera costuri suplimentare, apăsați \'OK\' pentru a continua.</string>
     <string name="nav_item_statistics">Statistici</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">Selectați limba</string>
     <string name="filter_type_tag">Introduceți eticheta…</string>
     <string name="filter_tap_to_configure">Atingeți pentru a configura</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Logoul postului radio</string>
     <string name="accessibility_favorite_selected">Favorit, selectat</string>
     <string name="accessibility_favorite_not_selected">Favorit, neselectat</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">Opțiuni post radio</string>
     <string name="not_applicable">N/A</string>
     <string name="accessibility_station_description">Post: %1$s, Limbă: %2$s, Etichete: %3$s</string>
-
     <string name="error_no_file_manager">Nu s-a putut găsi un manager de fișiere de sistem. Asigurați-vă că este instalat și activat un explorator de fișiere.</string>
     <string name="error_no_browser">Nu s-a putut găsi un browser web. Vă rugăm să instalați un browser pentru a deschide acest link.</string>
     <string name="error_no_homepage">Nicio pagină de pornire disponibilă pentru acest post radio</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Comenzi rapide ale playerului</string>
     <string name="widget_description_full">Player și listă de posturi radio</string>
-
     <string name="settings_auto_db_update">Sincronizarea datelor de fundal</string>
     <string name="settings_auto_db_update_desc">Actualizare automată a bazei de date a posturilor radio prin API-ul Radio-Browser (recomandat).</string>
     <string name="settings_station_click_counter">Contor de clicuri ale postului radio</string>
     <string name="settings_station_click_counter_desc">Sprijină statisticile Radio-Browser prin partajarea anonimă a evenimentelor de redare.</string>
-
     <string name="settings_remove_notification_on_stop">Eliminați notificarea la oprire</string>
     <string name="settings_remove_notification_on_stop_desc">Închideți automat notificarea media când redarea este oprită</string>
     <string name="settings_auto_resume_audio_focus">Reluați după pierderea focalizării audio</string>
     <string name="settings_auto_resume_audio_focus_desc">Reluați automat redarea după apeluri telefonice, alarme sau alte opriri audio</string>
-
     <string name="settings_backup_restore">Copiere de rezervă și restaurare</string>
     <string name="settings_export_backup">Creează copie de rezervă completă (ZIP)</string>
     <string name="settings_export_backup_desc">Salvează toate favoritele, posturile personalizate și pictogramele într-un fișier ZIP</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Salvarea copiei de rezervă a eșuat</string>
     <string name="backup_import_success">Copia de rezervă a fost restaurată cu succes</string>
     <string name="backup_import_error">Restaurarea copiei de rezervă a eșuat</string>
-
     <string name="database_summary_title">Bază de date locală</string>
     <string name="database_total_stations">Total posturi radio</string>
     <string name="database_last_sync">Ultima actualizare</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Fără conexiune la internet</string>
     <string name="database_error_no_space">Spațiu insuficient pe disc</string>
     <string name="database_error_failed">Actualizarea bazei de date a eșuat</string>
-
     <string name="settings_disable_battery_optimization_desc">Pentru a continua redarea când ecranul este oprit, setați utilizarea bateriei la \'Fără restricții\'.</string>
     <string name="battery_opt_open_settings">Deschide setările</string>
     <string name="battery_opt_later">Mai târziu</string>
-
     <string name="cast_network_title">Caută dispozitive Cast</string>
     <string name="cast_network_reason">Permite accesul la rețeaua locală pentru a găsi și conecta difuzoare și televizoare Cast din rețeaua Wi-Fi. După acordarea accesului, apasă din nou Cast pentru a alege un dispozitiv.</string>
     <string name="cast_network_denied">Accesul la rețeaua locală este dezactivat. Permite accesul la Dispozitive din apropiere în setările aplicației, apoi apasă din nou Cast. Radioul poate reda în continuare pe telefon.</string>
     <string name="cast_network_settings">Deschide setările</string>
     <string name="cast_network_continue">Continuă</string>
-
     <string name="action_later">Mai târziu</string>
-
     <string name="action_open_file_location">Deschideți locația fișierului</string>
     <string name="action_record">Înregistra</string>
     <string name="tab_recordings">Înregistrări</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Nu se poate deschide fișierul</string>
     <string name="error_external_player_not_found">Nu a fost găsită nicio aplicație de player audio extern</string>
     <string name="error_sharing">Eroare la partajare</string>
-
     <string name="accessibility_reorder">Mutați stația</string>
     <string name="action_stop_recording">Oprește înregistrarea</string>
     <string name="filter_all">Toate</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Folosește setarea globală</string>
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="settings_drc_desc">Atenuează salturile bruște de volum (de ex. reclame puternice în timpul emisiunilor liniștite)</string>
-<string name="label_high">Ridicată</string>
+    <string name="label_high">Ridicată</string>
     <string name="label_low">Scăzută</string>
     <string name="label_medium">Medie</string>
     <string name="label_sensitivity">Sensibilitate</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Selectorul de foldere nu este disponibil pe acest dispozitiv. Înregistrarea va fi salvată în spațiul de stocare al aplicației.</string>
     <string name="recording_saved_app_storage">Înregistrare salvată în spațiul de stocare al aplicației. Folosește „Exportă în folder” în Înregistrări pentru a o copia în spațiul partajat.</string>
     <string name="settings_drc_title">Compresor</string>
+    <string name="backup_export_saved_downloads">Backup salvat în %1$s</string>
+    <string name="backup_import_confirm_action">Restabilește</string>
+    <string name="backup_import_confirm_message">Restabiliți "%1$s"?</string>
+    <string name="backup_import_confirm_title">Restabiliți backupul?</string>
+    <string name="backup_import_invalid_file">Fișierul selectat nu este o copie de rezervă AMARadio validă</string>
+    <string name="playlist_export_saved_downloads">Lista de redare a fost salvată în %1$s</string>
+    <string name="shake_action_record">Înregistrează postul curent</string>
+    <string name="shake_action_record_desc">Agitați o dată pentru a începe înregistrarea, agitați din nou pentru a opri</string>
+    <string name="shake_recording_started">Înregistrarea a început: %1$s</string>
 </resources>

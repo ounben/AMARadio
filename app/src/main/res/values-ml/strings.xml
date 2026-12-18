@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">പേര്</string>
     <string name="detail_tags">ടാഗുകൾ</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">നിർത്തുക</string>
     <string name="detail_share">പങ്കുവെക്കുക</string>
     <string name="detail_play_in_AMARadio">AMARadio-യിൽ പ്ലേ ചെയ്യുക</string>
-
     <string name="action_links">ലിങ്കുകൾ</string>
     <string name="action_homepage">ഹോംപേജ്</string>
     <string name="action_favorite">പ്രിയപ്പെട്ടവ</string>
     <string name="action_starred_add">പ്രിയപ്പെട്ടവയിൽ ചേർക്കുക</string>
     <string name="action_starred_remove">പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കം ചെയ്യുക</string>
-
     <string name="action_station_visit_website">വെബ്സൈറ്റ് സന്ദർശിക്കുക</string>
     <string name="action_station_copy_stream_url">സ്ട്രീം URL പകർത്തെടുക്കുക</string>
     <string name="action_station_share">പങ്കുവെക്കുക</string>
-
     <string name="action_local">ലോക്കൽ</string>
     <string name="action_skip_to_next">അടുത്തത്</string>
     <string name="action_pause">താൽക്കാലികമായി നിർത്തുക</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">ഈ കാഴ്ച സേവ് ചെയ്യാൻ മുകളിലെ ഫീൽഡിൽ ഒരു പേര് ടൈപ്പ് ചെയ്യുക!</string>
     <string name="error_station_load">റേഡിയോ സ്റ്റേഷനുമായി ബന്ധപ്പെടാൻ കഴിഞ്ഞില്ല</string>
     <string name="error_list_update">Radio-Browser സെർവറുമായി ബന്ധപ്പെടാൻ കഴിഞ്ഞില്ല</string>
-
     <string name="error_no_connection">ഇന്റർനെറ്റ് കണക്ഷൻ ലഭ്യമല്ല.</string>
     <string name="warning_volume_zero">വോളിയം പൂജ്യത്തിലാണ്. നിങ്ങൾക്ക് ഒന്നും കേൾക്കാൻ കഴിഞ്ഞേക്കില്ല.</string>
-
     <string name="share_action">റേഡിയോ സ്റ്റേഷൻ ലിങ്ക് പങ്കുവെക്കുക…</string>
-
     <string name="nav_item_stations">റേഡിയോ സ്റ്റേഷനുകൾ</string>
     <string name="nav_item_starred">പ്രിയപ്പെട്ടവ</string>
     <string name="nav_item_history">ചരിത്രം</string>
     <string name="nav_item_settings">ക്രമീകരണങ്ങൾ</string>
-
     <string name="about_text">AMARadio 100% പരസ്യരഹിതവും സ്വകാര്യതയിൽ ഊന്നിയതുമാണ്.\n\nശല്യപ്പെടുത്തുന്ന പരസ്യങ്ങളോ ട്രാക്കിംഗോ ഇല്ലാതെ ലളിതവും സത്യസന്ധവുമായ റേഡിയോ അനുഭവം നൽകുന്നതിനായി എന്റെ അമ്മയ്ക്ക് വേണ്ടിയാണ് ഞാൻ ആദ്യം ഈ ആപ്പ് വികസിപ്പിച്ചത്. അതുകൊണ്ടാണ് AMARadio എല്ലായ്പ്പോഴും പരസ്യരഹിതമായി തുടരുന്നത് - ഇത് അവർക്ക് നൽകിയ വാഗ്ദാനമാണ്, അത് നിങ്ങളുമായെല്ലാം പങ്കിടുന്നു.\n\nഈ പ്രോജക്റ്റ് മികച്ച RadioDroid-ന്റെ ഒരു ഫോർക്ക് (fork) ആണ്. ആപ്പ് ആധുനികമായി തുടരാനും ഭാവിയിലെ ആൻഡ്രോയിഡ് പതിപ്പുകളുമായി പൊരുത്തപ്പെടാനും മുഴുവൻ സോഴ്സ് കോഡും ജാവയിൽ നിന്ന് കോട്ട്ലിനിലേക്ക് മാറ്റി.\n\nസോഴ്സ് കോഡ് ഇവിടെ ലഭ്യമാണ്: https://github.com/ounben/AMARadio\n\nഈ ആപ്പ് https://www.radio-browser.info എന്നതിലെ സൗജന്യ റേഡിയോ സ്റ്റേഷൻ ഡയറക്ടറി ഉപയോഗിക്കുന്നു. ആർക്കും ഇതിൽ സ്റ്റേഷനുകൾ ചേർക്കാം. ഇത് ഓൺലൈൻ റേഡിയോ സ്റ്റേഷനുകൾക്കായുള്ള ഒരു വിക്കി പോലെ പ്രവർത്തിക്കുന്നു.\n\nബന്ധപ്പെടുക: ben@ounben.com\n\nബഗ് ട്രാക്കർ: https://github.com/ounben/AMARadio/issues\n\nനിങ്ങൾക്ക് ഈ സോഫ്റ്റ്‌വെയർ ഇഷ്ടപ്പെടുകയും സഹായിക്കാൻ ആഗ്രഹിക്കുകയും ചെയ്യുന്നുവെങ്കിൽ, എനിക്ക് ഒരു ഇമെയിൽ അയക്കാൻ മടിക്കരുത്. പുതിയ ഫീച്ചറുകൾക്കുള്ള ആശയങ്ങളും എപ്പോഴും സ്വാഗതം ചെയ്യുന്നു!\n\nഈ ആപ്പ് GPLv3 ലൈസൻസിന് കീഴിലുള്ള ഒരു സ്വതന്ത്ര സോഫ്റ്റ്‌വെയറാണ്. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">പതിപ്പ്: %1$s</string>
     <string name="detail_star">പ്രിയപ്പെട്ടവയിൽ ചേർക്കുക</string>
     <string name="detail_unstar">പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കം ചെയ്യുക</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">ലോഡ് ചെയ്യുന്നു…</string>
-
     <string name="sleep_timer" formatted="true">സ്ലീപ്പ് ടൈമർ: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">തിരഞ്ഞെടുത്ത മിനിറ്റിന് ശേഷം പ്ലേ ചെയ്യുന്നത് നിർത്തുക</string>
     <string name="sleep_timer_apply">ഉപയോഗിക്കുക</string>
     <string name="sleep_timer_clear">നീക്കം ചെയ്യുക</string>
     <string name="nav_item_add_sleep">സ്ലീപ്പ് ടൈമർ</string>
-
     <string name="nav_item_save_playlist">പ്രിയപ്പെട്ടവ പ്ലേലിസ്റ്റായി എക്‌സ്‌പോർട്ട് ചെയ്യുക</string>
     <string name="nav_item_load_playlist">പ്ലേലിസ്റ്റിൽ നിന്ന് പ്രിയപ്പെട്ടവ ഇമ്പോർട്ട് ചെയ്യുക</string>
     <string name="nav_item_save_history_playlist">ചരിത്രം പ്ലേലിസ്റ്റായി എക്‌സ്‌പോർട്ട് ചെയ്യുക</string>
@@ -91,14 +82,13 @@
     <string name="error_invalid_file_name">അസാധുവായ ഫയൽ നാമം</string>
     <string name="label_button_cancel">റദ്ദാക്കുക</string>
     <string name="label_button_overwrite">ഓവർറൈറ്റ് ചെയ്യുക</string>
-    <string name="notify_load_playlist_nok">%1$s&#47;%2$s-ൽ നിന്ന് ഇമ്പോർട്ട് ചെയ്യാൻ കഴിഞ്ഞില്ല</string>
-    <string name="notify_load_playlist_now">%1$s&#47;%2$s-ൽ നിന്ന് ഇമ്പോർട്ട് ചെയ്യുന്നു, ദയവായി കാത്തിരിക്കുക.</string>
-    <string name="notify_load_playlist_ok">%2$s&#47;%3$s-ൽ നിന്ന് %1$d സ്റ്റേഷനുകൾ ഇമ്പോർട്ട് ചെയ്തു</string>
-    <string name="notify_save_playlist_nok">%1$s&#47;%2$s-ലേക്ക് എക്‌സ്‌പോർട്ട് ചെയ്യാൻ കഴിഞ്ഞില്ല</string>
-    <string name="notify_save_playlist_now">%1$s&#47;%2$s-ലേക്ക് എക്‌സ്‌പോർട്ട് ചെയ്യുന്നു, ദയവായി കാത്തിരിക്കുക.</string>
-    <string name="notify_save_playlist_ok">%1$s&#47;%2$s-ലേക്ക് വിജയകരമായി എക്‌സ്‌പോർട്ട് ചെയ്തു</string>
+    <string name="notify_load_playlist_nok">%1$s/%2$s-ൽ നിന്ന് ഇമ്പോർട്ട് ചെയ്യാൻ കഴിഞ്ഞില്ല</string>
+    <string name="notify_load_playlist_now">%1$s/%2$s-ൽ നിന്ന് ഇമ്പോർട്ട് ചെയ്യുന്നു, ദയവായി കാത്തിരിക്കുക.</string>
+    <string name="notify_load_playlist_ok">%2$s/%3$s-ൽ നിന്ന് %1$d സ്റ്റേഷനുകൾ ഇമ്പോർട്ട് ചെയ്തു</string>
+    <string name="notify_save_playlist_nok">%1$s/%2$s-ലേക്ക് എക്‌സ്‌പോർട്ട് ചെയ്യാൻ കഴിഞ്ഞില്ല</string>
+    <string name="notify_save_playlist_now">%1$s/%2$s-ലേക്ക് എക്‌സ്‌പോർട്ട് ചെയ്യുന്നു, ദയവായി കാത്തിരിക്കുക.</string>
+    <string name="notify_save_playlist_ok">%1$s/%2$s-ലേക്ക് വിജയകരമായി എക്‌സ്‌പോർട്ട് ചെയ്തു</string>
     <string name="notify_sync_list_deleted_entries">പട്ടികയിലെ %2$d ലോക്കൽ സ്റ്റേഷനുകളിൽ %1$d എണ്ണം സെർവറിൽ ഇല്ലെന്ന് അടയാളപ്പെടുത്തിയിരിക്കുന്നു</string>
-
     <string name="searchpreference_clear_history">ചരിത്രം നീക്കം ചെയ്യുക</string>
     <string name="searchpreference_no_results">ഫലങ്ങളൊന്നുമില്ല</string>
     <string name="searchpreference_search">തിരയുക…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">സിസ്റ്റം സ്റ്റാൻഡേർഡ്</string>
     <string name="ui_scale_large">വലുത്</string>
     <string name="ui_scale_extra_large">വളരെ വലുത്</string>
-
     <string name="settings_interaction">ഇടപെടൽ</string>
     <string name="settings_single_use_tags">അപൂർവ്വമായി ഉപയോഗിക്കുന്ന ടാഗുകൾ കാണിക്കുക</string>
     <string name="settings_single_use_tags_desc_off">അപൂർവ്വമായി ഉപയോഗിക്കുന്ന ടാഗുകൾ കാണിക്കില്ല</string>
     <string name="settings_single_use_tags_desc_on">അപൂർവ്വമായി ഉപയോഗിക്കുന്ന ടാഗുകൾ കാണിക്കും</string>
-
     <string name="settings_show_broken">പ്രവർത്തനരഹിതമായ റേഡിയോ സ്റ്റേഷനുകൾ</string>
     <string name="settings_show_broken_on">പട്ടികയിൽ പ്രവർത്തനരഹിതമായ റേഡിയോ സ്റ്റേഷനുകൾ കാണിക്കുക</string>
     <string name="settings_show_broken_off">പട്ടികയിൽ പ്രവർത്തനരഹിതമായ റേഡിയോ സ്റ്റേഷനുകൾ കാണിക്കരുത്</string>
-
     <string name="settings_startup_behaviour">പ്രാരംഭ പ്രവർത്തനം</string>
     <string name="action_grid_view">ഗ്രിഡ് കാഴ്ച</string>
     <string name="action_list_view">ലിസ്റ്റ് കാഴ്ച</string>
-
     <string name="startup_action_title">തുടങ്ങുമ്പോൾ ചെയ്യേണ്ടത്</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">എല്ലാ റേഡിയോ സ്റ്റേഷനുകളും കാണിക്കുക</string>
     <string name="startup_show_favorites">പ്രിയപ്പെട്ടവ കാണിക്കുക</string>
     <string name="startup_show_history">ചരിത്രം കാണിക്കുക</string>
     <string name="startup_show_last_view">അവസാന കാഴ്ച</string>
-
     <string name="settings_load_icons">റേഡിയോ സ്റ്റേഷൻ ഐക്കണുകൾ കാണിക്കുക</string>
     <string name="settings_load_icons_on">ഐക്കണുകൾ ഡൗൺലോഡ് ചെയ്യും</string>
     <string name="settings_load_icons_off">ഐക്കണുകൾ ഡൗൺലോഡ് ചെയ്യില്ല</string>
-
     <string name="settings_auto_favorite">ഓട്ടോ-ഫേവറിറ്റ്</string>
     <string name="settings_auto_favorite_on">പ്ലേ ചെയ്യുമ്പോൾ റേഡിയോ സ്റ്റേഷനുകൾ സ്വയമേവ പ്രിയപ്പെട്ടവയിൽ ചേർക്കുക</string>
     <string name="settings_auto_favorite_off">പ്ലേ ചെയ്യുമ്പോൾ റേഡിയോ സ്റ്റേഷനുകൾ സ്വയമേവ പ്രിയപ്പെട്ടവയിൽ ചേർക്കരുത്</string>
-
     <string name="settings_play">പ്ലെയർ</string>
     <string name="settings_auto_play_on_startup">ഓട്ടോ-പ്ലേ</string>
     <string name="settings_auto_play_on_startup_on">ആരംഭിക്കുമ്പോൾ അവസാന റേഡിയോ സ്റ്റേഷൻ പ്ലേ ചെയ്യുക</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">എക്‌സ്‌റ്റേണൽ പ്ലെയർ വഴി റേഡിയോ സ്റ്റേഷനുകൾ പ്ലേ ചെയ്യുക</string>
     <string name="settings_play_external_desc_off">AMARadio വഴി റേഡിയോ സ്റ്റേഷനുകൾ പ്ലേ ചെയ്യുക</string>
     <string name="settings_equalizer">ഇക്വലൈസർ</string>
-
     <string name="settings_connectivity">ബന്ധിപ്പിക്കൽ</string>
     <string name="settings_connect_timeout">കണക്ഷൻ ടൈം ഔട്ട്</string>
     <string name="settings_read_timeout">റീഡിംഗ് ടൈം ഔട്ട്</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">അസാധുവായ പ്രോക്സി ക്രമീകരണങ്ങൾ അവഗണിച്ചു</string>
     <string name="settings_seconds_format">%d സെക്കൻഡ്</string>
     <string name="settings_milliseconds_format">%d മില്ലിസെക്കൻഡ്</string>
-
     <string name="settings_pause_when_noisy">ഹെഡ്‌സെറ്റ് വേർപെടുത്തുമ്പോൾ പ്ലേ ചെയ്യുന്നത് നിർത്തുക</string>
-
     <string name="settings_auto_resume_do_not_resume">പുനരാരംഭിക്കരുത്</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">വയർഡ് കണക്ഷനിൽ പുനരാരംഭിക്കുക</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">വയർഡ് ഹെഡ്‌സെറ്റ് കുത്തുമ്പോൾ പ്ലേബാക്ക് പുനരാരംഭിക്കുക</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">ബ്ലൂടൂത്ത് കണക്ഷനിൽ പുനരാരംഭിക്കുക</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">ബ്ലൂടൂത്ത് A2DP ഉപകരണം കണക്ട് ചെയ്യുമ്പോൾ പ്ലേബാക്ക് പുനരാരംഭിക്കുക</string>
-
     <string name="settings_auto_resume_on_any_connected">ഏത് കണക്ഷനിലും പുനരാരംഭിക്കുക</string>
-
     <string name="settings_warn_no_wifi">Wi-Fi ഇല്ലാത്തപ്പോഴുള്ള മുന്നറിയിപ്പ്</string>
     <string name="settings_warn_no_wifi_on">Wi-Fi കണക്ഷൻ ഇല്ലാതെ പ്ലേ ചെയ്യുമ്പോൾ മുന്നറിയിപ്പ് നൽകുക</string>
     <string name="settings_warn_no_wifi_off">Wi-Fi കണക്ഷൻ ഇല്ലാത്തപ്പോൾ മുന്നറിയിപ്പ് നൽകരുത്</string>
-
     <string name="notify_pre_play">ബന്ധിപ്പിക്കുന്നു</string>
     <string name="notify_play">പ്ലേ ചെയ്യുന്നു</string>
     <string name="notify_paused">താൽക്കാലികമായി നിർത്തിയിരിക്കുന്നു</string>
     <string name="notify_metered_connection">മീറ്റർ ചെയ്ത കണക്ഷൻ</string>
-
     <string name="notify_starred">റേഡിയോ സ്റ്റേഷൻ പ്രിയപ്പെട്ടവയിൽ ചേർത്തു</string>
     <string name="notify_autostarred">റേഡിയോ സ്റ്റേഷൻ സ്വയമേവ പ്രിയപ്പെട്ടവയിൽ ചേർത്തു</string>
     <string name="notify_unstarred">റേഡിയോ സ്റ്റേഷൻ പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കം ചെയ്തു</string>
     <string name="notify_deleted_favorites">പ്രിയപ്പെട്ടവ ഇല്ലാതാക്കി</string>
     <string name="notify_deleted_history">ചരിത്രം ഇല്ലാതാക്കി</string>
-
     <string name="notify_open_link_failure">ലിങ്ക് തുറക്കാൻ ആപ്പൊന്നും കണ്ടെത്തിയില്ല</string>
-
     <string name="notify_station_removed_from_list">1 എണ്ണം നീക്കം ചെയ്തു</string>
     <string name="action_station_removed_from_list_undo">പഴയപടിയാക്കുക</string>
-
     <string name="alert_delete_history">ചരിത്രം ഇല്ലാതാക്കണമെന്ന് ഉറപ്പാണോ?</string>
     <string name="alert_delete_favorites">പ്രിയപ്പെട്ടവയെല്ലാം ഇല്ലാതാക്കണമെന്ന് ഉറപ്പാണോ?</string>
     <string name="yes">അതെ</string>
     <string name="no">അല്ല</string>
-
     <string name="alert_select_player">ദയവായി ഒരു പ്ലെയർ തിരഞ്ഞെടുക്കുക</string>
     <string name="alert_select_player_name">പേര്</string>
     <string name="hostname">സെർവർ വിലാസം</string>
     <string name="port">നെറ്റ്‌വർക്ക് പോർട്ട്</string>
-
     <string name="alert_press_back_to_exit">പുറത്തുകടക്കാൻ ഒരിക്കൽ കൂടി ബാക്ക് അമർത്തുക</string>
-
     <string name="error_stream_url">സ്ട്രീം URL പ്രശ്നം</string>
     <string name="error_caching_stream">സ്ട്രീം കാഷിംഗ് പ്രശ്നം</string>
     <string name="error_play_stream">സ്ട്രീം പ്ലേ ചെയ്യാൻ കഴിഞ്ഞില്ല</string>
     <string name="error_stream_reconnect_timeout">സ്ട്രീമുമായി വീണ്ടും ബന്ധപ്പെടാൻ കഴിഞ്ഞില്ല: സമയം കഴിഞ്ഞു</string>
     <string name="warning_no_network_trying_resume">നെറ്റ്‌വർക്ക് കണക്ഷൻ ഇല്ല. കണക്ഷൻ തിരികെ ലഭിക്കുമ്പോൾ പുനരാരംഭിക്കാൻ ശ്രമിക്കുന്നു.</string>
     <string name="giving_up_resume">പ്ലേബാക്ക് പുനരാരംഭിക്കാനുള്ള ശ്രമം ഉപേക്ഷിക്കുന്നു</string>
-
     <string name="error_grant_audiofocus">സിസ്റ്റം ഓഡിയോ ഫോക്കസ് അനുവദിച്ചില്ല</string>
-
     <string name="error_no_equalizer_found">ഇക്വലൈസർ ആപ്പൊന്നും കണ്ടെത്തിയില്ല</string>
-
-    <string name="player_info_status">നില:&#160;</string>
+    <string name="player_info_status">നില: </string>
     <string name="player_info_status_stopped">നിർത്തിയിരിക്കുന്നു</string>
     <string name="player_info_status_playing">പ്ലേ ചെയ്യുന്നു</string>
     <string name="player_info_transferred">കൈമാറിയ ഡാറ്റ: %1$s</string>
-
     <string name="tab_player_art">ആൽബം ആർട്ട്</string>
     <string name="tab_player_info">വിവരങ്ങൾ</string>
     <string name="tab_player_history">പാട്ടുകളുടെ ചരിത്രം</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">തകരാറിലായവ</string>
     <string name="station_detail_deleted_on_server">നീക്കം ചെയ്തവ</string>
-
     <string name="station_details_clicks">%1$d ക്ലിക്കുകൾ</string>
     <string name="station_details_votes">%1$d വോട്ടുകൾ</string>
-
     <string name="image_button_disable">പ്രവർത്തനരഹിതമാക്കുക</string>
     <string name="image_button_delete">ഇല്ലാതാക്കുക</string>
     <string name="image_button_more">കൂടുതൽ</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">ജനപ്രീതി കുറയുന്നു</string>
     <string name="icon_click_trend_increasing">ജനപ്രീതി കൂടുന്നു</string>
     <string name="icon_click_trend_stable">ജനപ്രീതി സ്ഥിരമാണ്</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% പരസ്യരഹിതവും സ്വകാര്യവും</string>
-
     <string name="action_play_in_external">എക്‌സ്‌റ്റേണൽ പ്ലെയറിൽ പ്ലേ ചെയ്യുക</string>
     <string name="action_choose_external_player">എക്‌സ്‌റ്റേണൽ പ്ലെയർ തിരഞ്ഞെടുക്കുക</string>
-
     <string name="settings_disable_battery_optimization">പശ്ചാത്തല പ്ലേബാക്ക്</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">മറ്റുള്ളവ</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">GitHub-ൽ ഒരു നക്ഷത്രം ഇടുക! ഇത് ആപ്പ് കണ്ടെത്താനും ഭാവി വികസനത്തെ പിന്തുണയ്ക്കാനും മറ്റുള്ളവരെ സഹായിക്കുന്നു.</string>
     <string name="settings_statistics">സ്ഥിതിവിവരക്കണക്കുകൾ</string>
     <string name="settings_about">AMARadio-യെ കുറിച്ച്</string>
-
     <string name="description_btn_skip_to_next">അടുത്തതിലേക്ക് പോവുക</string>
     <string name="description_btn_skip_to_previous">മുമ്പത്തേതിലേക്ക് പോവുക</string>
-
     <string-array name="weekdays">
         <item>ഞാ</item>
         <item>തി</item>
@@ -286,15 +242,12 @@
         <item>വെ</item>
         <item>ശ</item>
     </string-array>
-
     <string name="notify_stream_url_copied">സ്ട്രീം URL വിജയകരമായി പകർത്തി</string>
     <string name="notify_track_info_copied">പാട്ടിന്റെ വിവരങ്ങൾ വിജയകരമായി പകർത്തി</string>
-
     <string-array name="actions_station_link">
         <item>വെബ്സൈറ്റ് സന്ദർശിക്കുക</item>
         <item>സ്ട്രീം URL പകർത്തെടുക്കുക</item>
     </string-array>
-
     <string name="alert_metered_connection_title">മീറ്റർ ചെയ്ത കണക്ഷൻ കണ്ടെത്തി</string>
     <string name="alert_metered_connection_message">മീറ്റർ ചെയ്ത കണക്ഷൻ അധിക ചിലവുകൾക്ക് കാരണമായേക്കാം, തുടരാൻ \'ശരി\' അമർത്തുക.</string>
     <string name="nav_item_statistics">സ്ഥിതിവിവരക്കണക്കുകൾ</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">ഭാഷ തിരഞ്ഞെടുക്കുക</string>
     <string name="filter_type_tag">ടാഗ് ടൈപ്പ് ചെയ്യുക…</string>
     <string name="filter_tap_to_configure">ക്രമീകരിക്കാൻ ടാപ്പ് ചെയ്യുക</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">റേഡിയോ സ്റ്റേഷൻ ലോഗോ</string>
     <string name="accessibility_favorite_selected">പ്രിയപ്പെട്ടവ, തിരഞ്ഞെടുത്തു</string>
     <string name="accessibility_favorite_not_selected">പ്രിയപ്പെട്ടവ, തിരഞ്ഞെടുത്തില്ല</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">റേഡിയോ സ്റ്റേഷൻ ഓപ്ഷനുകൾ</string>
     <string name="not_applicable">ബാധകമല്ല</string>
     <string name="accessibility_station_description">സ്റ്റേഷൻ: %1$s, ഭാഷ: %2$s, ടാഗുകൾ: %3$s</string>
-
     <string name="error_no_file_manager">ഒരു സിസ്റ്റം ഫയൽ മാനേജർ കണ്ടെത്താൻ കഴിഞ്ഞില്ല. ഒരു ഫയൽ എക്സ്പ്ലോറർ ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടെന്നും പ്രവർത്തനക്ഷമമാക്കിയിട്ടുണ്ടെന്നും ഉറപ്പാക്കുക.</string>
     <string name="error_no_browser">ഒരു വെബ് ബ്രൗസർ കണ്ടെത്താൻ കഴിഞ്ഞില്ല. ഈ ലിങ്ക് തുറക്കാൻ ഒരു ബ്രൗസർ ഇൻസ്റ്റാൾ ചെയ്യുക.</string>
     <string name="error_no_homepage">ഈ റേഡിയോ സ്റ്റേഷന് ഹോംപേജ് ലഭ്യമല്ല</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">ദ്രുത പ്ലെയർ നിയന്ത്രണങ്ങൾ</string>
     <string name="widget_description_full">റേഡിയോ പ്ലെയറും റേഡിയോ സ്റ്റേഷൻ ലിസ്റ്റും</string>
-
     <string name="settings_auto_db_update">പശ്ചാത്തല ഡാറ്റ സമന്വയം</string>
     <string name="settings_auto_db_update_desc">Radio-Browser API വഴി സ്റ്റേഷൻ ഡാറ്റാബേസ് സ്വയമേവ അപ്ഡേറ്റ് ചെയ്യുക (ശുപാർശ ചെയ്യുന്നത്).</string>
     <string name="settings_station_click_counter">റേഡിയോ സ്റ്റേഷൻ ക്ലിക്ക് കൗണ്ടർ</string>
     <string name="settings_station_click_counter_desc">പ്ലേബാക്ക് ഇവന്റുകൾ അജ്ഞാതമായി പങ്കിട്ടുകൊണ്ട് Radio-Browser സ്ഥിതിവിവരക്കണക്കുകൾ പിന്തുണയ്ക്കുക.</string>
-
     <string name="settings_remove_notification_on_stop">നിർത്തുമ്പോൾ അറിയിപ്പ് നീക്കം ചെയ്യുക</string>
     <string name="settings_remove_notification_on_stop_desc">പ്ലേബാക്ക് നിർത്തുമ്പോൾ മീഡിയ അറിയിപ്പ് സ്വയമേവ ഒഴിവാക്കുക</string>
     <string name="settings_auto_resume_audio_focus">ഓഡിയോ ഫോക്കസ് നഷ്ടപ്പെട്ടതിന് ശേഷം പുനരാരംഭിക്കുക</string>
     <string name="settings_auto_resume_audio_focus_desc">ഫോൺ കോളുകൾ, അലാറങ്ങൾ അല്ലെങ്കിൽ മറ്റ് ഓഡിയോ സ്റ്റോപ്പുകൾ എന്നിവയ്ക്ക് ശേഷം സ്വയമേവ പ്ലേബാക്ക് പുനരാരംഭിക്കുക</string>
-
     <string name="settings_backup_restore">ബാക്കപ്പും റീസ്റ്റോറും</string>
     <string name="settings_export_backup">പൂർണ്ണ ബാക്കപ്പ് സൃഷ്ടിക്കുക (ZIP)</string>
     <string name="settings_export_backup_desc">എല്ലാ പ്രിയപ്പെട്ടവയും, കസ്റ്റം സ്റ്റേഷനുകളും ഐക്കണുകളും ഒരു ZIP ഫയലിലേക്ക് സേവ് ചെയ്യുന്നു</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">ബാക്കപ്പ് സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല</string>
     <string name="backup_import_success">ബാക്കപ്പ് വിജയകരമായി റീസ്റ്റോർ ചെയ്തു</string>
     <string name="backup_import_error">ബാക്കപ്പ് റീസ്റ്റോർ ചെയ്യാൻ കഴിഞ്ഞില്ല</string>
-
     <string name="database_summary_title">ലോക്കൽ ഡാറ്റാബേസ്</string>
     <string name="database_total_stations">ആകെ റേഡിയോ സ്റ്റേഷനുകൾ</string>
     <string name="database_last_sync">അവസാന അപ്ഡേറ്റ്</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">ഇന്റർനെറ്റ് കണക്ഷൻ ഇല്ല</string>
     <string name="database_error_no_space">മതിയായ ഡിസ്ക് സ്പേസ് ഇല്ല</string>
     <string name="database_error_failed">ഡാറ്റാബേസ് അപ്ഡേറ്റ് പരാജയപ്പെട്ടു</string>
-
     <string name="settings_disable_battery_optimization_desc">സ്ക്രീൻ ഓഫ് ആകുമ്പോഴും പ്ലേബാക്ക് തുടരാൻ ബാറ്ററി ഉപയോഗം \'Unrestricted\' ആക്കുക.</string>
     <string name="battery_opt_open_settings">ക്രമീകരണങ്ങൾ തുറക്കുക</string>
     <string name="battery_opt_later">പിന്നീട്</string>
-
     <string name="cast_network_title">Cast ഉപകരണങ്ങൾ കണ്ടെത്തുക</string>
     <string name="cast_network_reason">നിങ്ങളുടെ വൈഫൈയിൽ കാസ്റ്റ് സ്‌പീക്കറുകളും ടിവികളും കണ്ടെത്താനും കണക്‌റ്റ് ചെയ്യാനും പ്രാദേശിക നെറ്റ്‌വർക്ക് ആക്‌സസ് അനുവദിക്കുക. ആക്‌സസ് അനുവദിച്ചതിന് ശേഷം, ഒരു ഉപകരണം തിരഞ്ഞെടുക്കാൻ വീണ്ടും Cast ടാപ്പ് ചെയ്യുക.</string>
     <string name="cast_network_denied">ലോക്കൽ നെറ്റ്‌വർക്ക് ആക്‌സസ് അപ്രാപ്‌തമാക്കി. ആപ്പ് ക്രമീകരണത്തിൽ സമീപമുള്ള ഉപകരണങ്ങളെ അനുവദിക്കുക, തുടർന്ന് വീണ്ടും Cast ടാപ്പ് ചെയ്യുക. ഈ ഫോണിൽ റേഡിയോ പ്ലേബാക്ക് ലഭ്യമാണ്.</string>
     <string name="cast_network_settings">ക്രമീകരണങ്ങൾ തുറക്കുക</string>
     <string name="cast_network_continue">തുടരുക</string>
-
     <string name="action_later">പിന്നീട്</string>
-
     <string name="action_open_file_location">ഫയൽ ലൊക്കേഷൻ തുറക്കുക</string>
     <string name="action_record">രേഖപ്പെടുത്തുക</string>
     <string name="tab_recordings">റെക്കോർഡിംഗുകൾ</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">ഫയൽ തുറക്കാൻ കഴിയില്ല</string>
     <string name="error_external_player_not_found">ബാഹ്യ ഓഡിയോ പ്ലെയർ ആപ്പൊന്നും കണ്ടെത്തിയില്ല</string>
     <string name="error_sharing">പങ്കിടുന്നതിൽ പിശക്</string>
-
     <string name="accessibility_reorder">സ്റ്റേഷൻ മാറ്റുക</string>
     <string name="action_stop_recording">റെക്കോർഡിംഗ് നിർത്തുക</string>
     <string name="filter_all">എല്ലാം</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">ആഗോള ക്രമീകരണം ഉപയോഗിക്കുക</string>
     <string name="drc_station_use_global_summary">ആഗോളം: %1$s</string>
     <string name="settings_drc_desc">വോളിയത്തിലെ പെട്ടെന്നുള്ള മാറ്റങ്ങൾ മിനുസപ്പെടുത്തുക (ഉദാ. ശാന്തമായ പരിപാടികൾക്കിടയിലെ ഉച്ചത്തിലുള്ള പരസ്യങ്ങൾ)</string>
-<string name="label_high">ഉയർന്നത്</string>
+    <string name="label_high">ഉയർന്നത്</string>
     <string name="label_low">കുറഞ്ഞത്</string>
     <string name="label_medium">ഇടത്തരം</string>
     <string name="label_sensitivity">സംവേദനക്ഷമത</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">ഈ ഉപകരണത്തിൽ ഫോൾഡർ പിക്കർ ലഭ്യമല്ല. റെക്കോർഡിംഗ് ആപ്പ് സ്റ്റോറേജിൽ സേവ് ചെയ്യും.</string>
     <string name="recording_saved_app_storage">റെക്കോർഡിംഗ് ആപ്പ് സ്റ്റോറേജിൽ സേവ് ചെയ്തു. പങ്കിട്ട സ്റ്റോറേജിലേക്ക് പകർത്താൻ റെക്കോർഡിംഗുകളിൽ "ഫോൾഡറിലേക്ക് കയറ്റുമതി ചെയ്യുക" ഉപയോഗിക്കുക.</string>
     <string name="settings_drc_title">കംപ്രസ്സർ</string>
+    <string name="backup_export_saved_downloads">ബാക്കപ്പ് %1$s-ലേക്ക് സേവ് ചെയ്തു</string>
+    <string name="backup_import_confirm_action">പുനഃസ്ഥാപിക്കുക</string>
+    <string name="backup_import_confirm_message">"%1$s" പുനഃസ്ഥാപിക്കണോ?</string>
+    <string name="backup_import_confirm_title">ബാക്കപ്പ് പുനഃസ്ഥാപിക്കണോ?</string>
+    <string name="backup_import_invalid_file">തിരഞ്ഞെടുത്ത ഫയൽ സാധുവായ AMARadio ബാക്കപ്പ് അല്ല</string>
+    <string name="playlist_export_saved_downloads">പ്ലേലിസ്റ്റ് %1$s-ലേക്ക് സേവ് ചെയ്തു</string>
+    <string name="shake_action_record">നിലവിലെ സ്റ്റേഷൻ റെക്കോർഡ് ചെയ്യുക</string>
+    <string name="shake_action_record_desc">റെക്കോർഡിംഗ് ആരംഭിക്കാൻ ഒരിക്കൽ കുലുക്കുക, നിർത്താൻ വീണ്ടും കുലുക്കുക</string>
+    <string name="shake_recording_started">റെക്കോർഡിംഗ് ആരംഭിച്ചു: %1$s</string>
 </resources>

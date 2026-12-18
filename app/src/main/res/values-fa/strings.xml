@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">نام</string>
     <string name="detail_tags">برچسب‌ها</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">توقف</string>
     <string name="detail_share">اشتراک‌گذاری</string>
     <string name="detail_play_in_AMARadio">پخش در AMARadio</string>
-
     <string name="action_links">لینک‌ها</string>
     <string name="action_homepage">صفحه اصلی</string>
     <string name="action_favorite">علاقه‌مندی</string>
     <string name="action_starred_add">افزودن به علاقه‌مندی‌ها</string>
     <string name="action_starred_remove">حذف از علاقه‌مندی‌ها</string>
-
     <string name="action_station_visit_website">مشاهده وب‌سایت</string>
     <string name="action_station_copy_stream_url">کپی لینک پخش</string>
     <string name="action_station_share">اشتراک‌گذاری</string>
-
     <string name="action_local">محلی</string>
     <string name="action_skip_to_next">بعدی</string>
     <string name="action_pause">توقف موقت</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">برای ذخیره این نما، یک نام در فیلد بالا تایپ کنید!</string>
     <string name="error_station_load">اتصال به ایستگاه رادیویی برقرار نشد</string>
     <string name="error_list_update">اتصال به سرور Radio-Browser برقرار نشد</string>
-
     <string name="error_no_connection">اتصال به اینترنت در دسترس نیست</string>
     <string name="warning_volume_zero">صدا روی صفر است. ممکن است چیزی نشنوید.</string>
-
     <string name="share_action">اشتراک‌گذاری لینک ایستگاه رادیویی با…</string>
-
     <string name="nav_item_stations">ایستگاه‌های رادیویی</string>
     <string name="nav_item_starred">علاقه‌مندی‌ها</string>
     <string name="nav_item_history">تاریخچه</string>
     <string name="nav_item_settings">تنظیمات</string>
-
     <string name="about_text">برنامه AMARadio ۱۰۰٪ بدون تبلیغات و متمرکز بر حریم خصوصی است.\n\nمن این برنامه را در ابتدا برای مادرم توسعه دادم تا تجربه رادیویی ساده و صادقانه‌ای بدون تبلیغات آزاردهنده یا ردیابی داشته باشد. به همین دلیل AMARadio همیشه بدون تبلیغات باقی خواهد ماند – این قولی است به او که با همه شما به اشتراک گذاشته شده است.\n\nاین پروژه انشعابی (fork) از برنامه عالی RadioDroid است. کل کدها از جاوا به کاتلین منتقل شده است تا برنامه مدرن و با نسخه‌های آینده اندروید سازگار بماند.\n\nسورس کد در این آدرس در دسترس است: https://github.com/ounben/AMARadio\n\nاین برنامه از فهرست رایگان ایستگاه‌های رادیویی در https://www.radio-browser.info استفاده می‌کند. هر کسی می‌تواند به آن ایستگاه اضافه کند. این سایت مانند ویکی‌پدیا برای ایستگاه‌های رادیویی آنلاین عمل می‌کند.\n\nتماس: ben@ounben.com\n\nگزارش مشکلات: https://github.com/ounben/AMARadio/issues\n\nاگر از این نرم‌افزار خوشتان می‌آید و می‌خواهید کمک کنید، در ارسال ایمیل به من تردید نکنید. همچنین ایده‌ها برای ویژگی‌های جدید همیشه مورد استقبال قرار می‌گیرند!\n\nاین برنامه یک نرم‌افزار آزاد است که تحت لایسنس GPLv3 منتشر شده است. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">نسخه: %1$s</string>
     <string name="detail_star">افزودن به علاقه‌مندی‌ها</string>
     <string name="detail_unstar">حذف از علاقه‌مندی‌ها</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">در حال بارگذاری…</string>
-
     <string name="sleep_timer" formatted="true">تایمر خواب: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">توقف پخش بعد از زمان انتخاب شده</string>
     <string name="sleep_timer_apply">اعمال</string>
     <string name="sleep_timer_clear">لغو</string>
     <string name="nav_item_add_sleep">تایمر خواب</string>
-
     <string name="nav_item_save_playlist">خروجی علاقه‌مندی‌ها به صورت لیست پخش</string>
     <string name="nav_item_load_playlist">ورود علاقه‌مندی‌ها از لیست پخش</string>
     <string name="nav_item_save_history_playlist">خروجی تاریخچه به صورت لیست پخش</string>
@@ -98,7 +89,6 @@
     <string name="notify_save_playlist_now">در حال خروجی گرفتن از لیست پخش، لطفاً منتظر بمانید…</string>
     <string name="notify_save_playlist_ok">لیست پخش با موفقیت صادر شد</string>
     <string name="notify_sync_list_deleted_entries">%1$d از %2$d ایستگاه محلی در لیست، در سرور موجود نیستند</string>
-
     <string name="searchpreference_clear_history">پاکسازی تاریخچه</string>
     <string name="searchpreference_no_results">نتیجه‌ای یافت نشد</string>
     <string name="searchpreference_search">جستجو…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">استاندارد سیستم</string>
     <string name="ui_scale_large">بزرگ</string>
     <string name="ui_scale_extra_large">خیلی بزرگ</string>
-
     <string name="settings_interaction">تعامل</string>
     <string name="settings_single_use_tags">نمایش برچسب‌های کم‌کاربرد</string>
     <string name="settings_single_use_tags_desc_off">برچسب‌های کم‌کاربرد نشان داده نمی‌شوند</string>
     <string name="settings_single_use_tags_desc_on">برچسب‌های کم‌کاربرد نشان داده می‌شوند</string>
-
     <string name="settings_show_broken">ایستگاه‌های رادیویی خراب</string>
     <string name="settings_show_broken_on">نمایش ایستگاه‌های رادیویی خراب در لیست‌ها</string>
     <string name="settings_show_broken_off">عدم نمایش ایستگاه‌های رادیویی خراب در لیست‌ها</string>
-
     <string name="settings_startup_behaviour">رفتار هنگام شروع</string>
     <string name="action_grid_view">نمای شبکه‌ای</string>
     <string name="action_list_view">نمای لیستی</string>
-
     <string name="startup_action_title">عملیات شروع</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">نمایش همه ایستگاه‌های رادیویی</string>
     <string name="startup_show_favorites">نمایش علاقه‌مندی‌ها</string>
     <string name="startup_show_history">نمایش تاریخچه</string>
     <string name="startup_show_last_view">آخرین نما</string>
-
     <string name="settings_load_icons">نمایش آیکون ایستگاه‌های رادیویی</string>
     <string name="settings_load_icons_on">آیکون‌ها دانلود خواهند شد</string>
     <string name="settings_load_icons_off">آیکون‌ها دانلود نخواهند شد</string>
-
     <string name="settings_auto_favorite">علاقه‌مندی خودکار</string>
     <string name="settings_auto_favorite_on">افزودن خودکار ایستگاه‌ها به علاقه‌مندی هنگام پخش</string>
     <string name="settings_auto_favorite_off">عدم افزودن خودکار ایستگاه‌ها به علاقه‌مندی هنگام پخش</string>
-
     <string name="settings_play">پخش‌کننده</string>
     <string name="settings_auto_play_on_startup">پخش خودکار</string>
     <string name="settings_auto_play_on_startup_on">پخش آخرین ایستگاه رادیویی هنگام شروع برنامه</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">پخش ایستگاه‌های رادیویی با پخش‌کننده خارجی</string>
     <string name="settings_play_external_desc_off">پخش ایستگاه‌های رادیویی با AMARadio</string>
     <string name="settings_equalizer">اکولایزر</string>
-
     <string name="settings_connectivity">اتصال</string>
     <string name="settings_connect_timeout">زمان انتظار اتصال</string>
     <string name="settings_read_timeout">زمان انتظار خواندن</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">تنظیمات نامعتبر پروکسی نادیده گرفته شد</string>
     <string name="settings_seconds_format">%d ثانیه</string>
     <string name="settings_milliseconds_format">%d میلی‌ثانیه</string>
-
     <string name="settings_pause_when_noisy">توقف هنگام قطع شدن هندزفری</string>
-
     <string name="settings_auto_resume_do_not_resume">عدم ادامه پخش</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">ادامه پخش در اتصال با سیم</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">ادامه پخش هنگام وصل کردن هندزفری با سیم</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">ادامه پخش در اتصال بلوتوث</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">ادامه پخش هنگام وصل شدن دستگاه بلوتوث A2DP</string>
-
     <string name="settings_auto_resume_on_any_connected">ادامه پخش در هر نوع اتصال</string>
-
     <string name="settings_warn_no_wifi">هشدار عدم استفاده از وای‌فای</string>
     <string name="settings_warn_no_wifi_on">هشدار هنگام پخش بدون اتصال وای‌فای</string>
     <string name="settings_warn_no_wifi_off">عدم هشدار هنگام پخش بدون اتصال وای‌فای</string>
-
     <string name="notify_pre_play">در حال اتصال</string>
     <string name="notify_play">در حال پخش</string>
     <string name="notify_paused">متوقف شده</string>
     <string name="notify_metered_connection">اتصال با هزینه داده</string>
-
     <string name="notify_starred">ایستگاه رادیویی به علاقه‌مندی‌ها اضافه شد</string>
     <string name="notify_autostarred">ایستگاه رادیویی به طور خودکار به علاقه‌مندی‌ها اضافه شد</string>
     <string name="notify_unstarred">ایستگاه رادیویی از علاقه‌مندی‌ها حذف شد</string>
     <string name="notify_deleted_favorites">علاقه‌مندی‌ها حذف شدند</string>
     <string name="notify_deleted_history">تاریخچه حذف شد</string>
-
     <string name="notify_open_link_failure">برنامه‌ای برای باز کردن لینک یافت نشد</string>
-
     <string name="notify_station_removed_from_list">۱ مورد حذف شد</string>
     <string name="action_station_removed_from_list_undo">بازگشت</string>
-
     <string name="alert_delete_history">آیا واقعاً می‌خواهید تاریخچه را حذف کنید؟</string>
     <string name="alert_delete_favorites">آیا واقعاً می‌خواهید همه علاقه‌مندی‌ها را حذف کنید؟</string>
     <string name="yes">بله</string>
     <string name="no">خیر</string>
-
     <string name="alert_select_player">لطفاً یک پخش‌کننده انتخاب کنید</string>
     <string name="alert_select_player_name">نام</string>
     <string name="hostname">آدرس سرور</string>
     <string name="port">پورت شبکه</string>
-
     <string name="alert_press_back_to_exit">برای خروج، یک بار دیگر دکمه بازگشت را بزنید</string>
-
     <string name="error_stream_url">مشکل در لینک پخش</string>
     <string name="error_caching_stream">مشکل در ذخیره‌سازی پخش (Caching)</string>
     <string name="error_play_stream">امکان پخش وجود ندارد</string>
     <string name="error_stream_reconnect_timeout">امکان اتصال مجدد وجود ندارد: زمان تمام شد</string>
     <string name="warning_no_network_trying_resume">اتصال شبکه وجود ندارد. تلاش برای ادامه پخش هنگام وصل شدن شبکه.</string>
     <string name="giving_up_resume">انصراف از تلاش برای ادامه پخش</string>
-
     <string name="error_grant_audiofocus">مجوز دسترسی به صدا توسط سیستم صادر نشد</string>
-
     <string name="error_no_equalizer_found">برنامه اکولایزر یافت نشد</string>
-
-    <string name="player_info_status">وضعیت:&#160;</string>
+    <string name="player_info_status">وضعیت: </string>
     <string name="player_info_status_stopped">متوقف شده</string>
     <string name="player_info_status_playing">در حال پخش</string>
     <string name="player_info_transferred">داده‌های منتقل شده: %1$s</string>
-
     <string name="tab_player_art">کاور آلبوم</string>
     <string name="tab_player_info">اطلاعات</string>
     <string name="tab_player_history">تاریخچه آهنگ‌ها</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">خراب</string>
     <string name="station_detail_deleted_on_server">حذف شده</string>
-
     <string name="station_details_clicks">%1$d کلیک</string>
     <string name="station_details_votes">%1$d رای</string>
-
     <string name="image_button_disable">غیرفعال کردن</string>
     <string name="image_button_delete">حذف</string>
     <string name="image_button_more">بیشتر</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">کاهش محبوبیت</string>
     <string name="icon_click_trend_increasing">افزایش محبوبیت</string>
     <string name="icon_click_trend_stable">محبوبیت پایدار</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">۱۰۰٪ بدون تبلیغات و خصوصی</string>
-
     <string name="action_play_in_external">پخش در پخش‌کننده خارجی</string>
     <string name="action_choose_external_player">انتخاب پخش‌کننده خارجی</string>
-
     <string name="settings_disable_battery_optimization">پخش در پس‌زمینه</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">سایر</string>
@@ -271,10 +229,8 @@
     <string name="settings_rate_app_summary">اگر برنامه را دوست دارید، لطفاً در فروشگاه Play نظر بدهید!</string>
     <string name="settings_statistics">آمار</string>
     <string name="settings_about">درباره AMARadio</string>
-
     <string name="description_btn_skip_to_next">رفتن به بعدی</string>
     <string name="description_btn_skip_to_previous">رفتن به قبلی</string>
-
     <string-array name="weekdays">
         <item>ی</item>
         <item>د</item>
@@ -284,15 +240,12 @@
         <item>ج</item>
         <item>ش</item>
     </string-array>
-
     <string name="notify_stream_url_copied">لینک پخش با موفقیت کپی شد</string>
     <string name="notify_track_info_copied">اطلاعات آهنگ با موفقیت کپی شد</string>
-
     <string-array name="actions_station_link">
         <item>مشاهده وب‌سایت</item>
         <item>کپی لینک پخش</item>
     </string-array>
-
     <string name="alert_metered_connection_title">اتصال با هزینه داده شناسایی شد</string>
     <string name="alert_metered_connection_message">این اتصال ممکن است شامل هزینه‌های اضافی باشد، برای ادامه تایید را بزنید.</string>
     <string name="nav_item_statistics">آمار</string>
@@ -313,15 +266,12 @@
     <string name="filter_select_language">انتخاب زبان</string>
     <string name="filter_type_tag">تایپ برچسب…</string>
     <string name="filter_tap_to_configure">برای تنظیم ضربه بزنید</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">لوگوی ایستگاه رادیویی</string>
     <string name="accessibility_favorite_selected">برگزیده، انتخاب شده</string>
     <string name="accessibility_favorite_not_selected">برگزیده، انتخاب نشده</string>
@@ -338,7 +288,6 @@
     <string name="accessibility_station_options">گزینه‌های ایستگاه رادیویی</string>
     <string name="not_applicable">نامربوط</string>
     <string name="accessibility_station_description">ایستگاه: %1$s، زبان: %2$s، برچسب‌ها: %3$s</string>
-
     <string name="error_no_file_manager">مدیر فایل سیستم پیدا نشد. لطفاً مطمئن شوید که فایل کاوشگر نصب و فعال است.</string>
     <string name="error_no_browser">مرورگر وب پیدا نشد. لطفا یک مرورگر برای باز کردن این لینک نصب کنید.</string>
     <string name="error_no_homepage">هیچ صفحه اصلی برای این ایستگاه موجود نیست</string>
@@ -354,19 +303,16 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">کنترل سریع پخش‌کننده</string>
     <string name="widget_description_full">پخش‌کننده و لیست ایستگاه‌های رادیویی</string>
-
     <string name="settings_auto_db_update">همگام‌سازی داده‌های پس‌زمینه</string>
     <string name="settings_auto_db_update_desc">به‌روزرسانی خودکار پایگاه داده ایستگاه‌ها از طریق Radio-Browser API (توصیه می‌شود).</string>
     <string name="settings_station_click_counter">شمارنده کلیک ایستگاه رادیویی</string>
     <string name="settings_station_click_counter_desc">با به اشتراک‌گذاری ناشناس رویدادهای پخش، از آمار Radio-Browser پشتیبانی کنید.</string>
     <string name="settings_rate_app_github">از AMARadio لذت می‌برید؟</string>
     <string name="settings_rate_app_github_summary">یک ستاره در GitHub بگذارید! این به دیگران کمک می‌کند تا برنامه را کشف کنند و از توسعه آینده پشتیبانی می‌کند.</string>
-
     <string name="settings_remove_notification_on_stop">حذف اعلان هنگام متوقف شدن</string>
     <string name="settings_remove_notification_on_stop_desc">هنگام متوقف شدن پخش، اعلان رسانه را به طور خودکار حذف کنید</string>
     <string name="settings_auto_resume_audio_focus">ادامه پخش پس از از دست دادن تمرکز صوتی</string>
     <string name="settings_auto_resume_audio_focus_desc">ادامه خودکار پخش پس از تماس‌های تلفنی، هشدارها یا سایر توقف‌های صوتی</string>
-
     <string name="settings_backup_restore">پشتیبان‌گیری و بازیابی</string>
     <string name="settings_export_backup">ایجاد پشتیبان کامل (ZIP)</string>
     <string name="settings_export_backup_desc">تمام علاقه‌مندی‌ها، ایستگاه‌های سفارشی و آیکون‌ها را در یک فایل ZIP ذخیره می‌کند</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">ذخیره پشتیبان انجام نشد</string>
     <string name="backup_import_success">بازیابی پشتیبان با موفقیت انجام شد</string>
     <string name="backup_import_error">بازیابی پشتیبان انجام نشد</string>
-
     <string name="database_summary_title">پایگاه داده محلی</string>
     <string name="database_total_stations">مجموع ایستگاه‌های رادیویی</string>
     <string name="database_last_sync">آخرین بروزرسانی</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">اتصال اینترنت وجود ندارد</string>
     <string name="database_error_no_space">فضای کافی در حافظه وجود ندارد</string>
     <string name="database_error_failed">بروزرسانی پایگاه داده با خطا مواجه شد</string>
-
     <string name="settings_disable_battery_optimization_desc">برای ادامه پخش هنگام خاموش بودن صفحه، مصرف باتری را روی \'بدون محدودیت\' قرار دهید.</string>
     <string name="battery_opt_open_settings">باز کردن تنظیمات</string>
     <string name="battery_opt_later">بعداً</string>
-
     <string name="cast_network_title">دستگاه‌های Cast را پیدا کنید</string>
     <string name="cast_network_reason">به شبکه محلی اجازه دهید تا بلندگوها و تلویزیون‌های Cast را در Wi-Fi خود پیدا کند و به آن‌ها متصل شود. پس از اجازه دسترسی، برای انتخاب دستگاه، دوباره روی Cast ضربه بزنید.</string>
     <string name="cast_network_denied">دسترسی به شبکه محلی غیرفعال است. به دستگاه‌های Nearby در تنظیمات برنامه اجازه دهید، سپس دوباره روی Cast ضربه بزنید. پخش رادیو در این تلفن همچنان در دسترس است.</string>
     <string name="cast_network_settings">تنظیمات را باز کنید</string>
     <string name="cast_network_continue">ادامه دهید</string>
-
     <string name="action_later">بعدا</string>
-
     <string name="action_open_file_location">باز کردن مکان فایل</string>
     <string name="action_record">ضبط کنید</string>
     <string name="tab_recordings">ضبط‌ها</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">فایل باز نمیشه</string>
     <string name="error_external_player_not_found">هیچ برنامه پخش کننده صوتی خارجی پیدا نشد</string>
     <string name="error_sharing">خطا در اشتراک گذاری</string>
-
     <string name="accessibility_reorder">جابجایی ایستگاه</string>
     <string name="action_stop_recording">توقف ضبط</string>
     <string name="filter_all">همه</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">استفاده از تنظیمات عمومی</string>
     <string name="drc_station_use_global_summary">عمومی: %1$s</string>
     <string name="settings_drc_desc">یکسان‌سازی جهش‌های ناگهانی صدا (مثلاً تبلیغات بلند هنگام برنامه‌های آرام)</string>
-<string name="label_high">زیاد</string>
+    <string name="label_high">زیاد</string>
     <string name="label_low">کم</string>
     <string name="label_medium">متوسط</string>
     <string name="label_sensitivity">حساسیت</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">انتخابگر پوشه در این دستگاه در دسترس نیست. ضبط در حافظه برنامه ذخیره خواهد شد.</string>
     <string name="recording_saved_app_storage">ضبط در حافظه برنامه ذخیره شد. برای کپی در حافظه مشترک، در بخش ضبط‌ها از «خروجی به پوشه» استفاده کنید.</string>
     <string name="settings_drc_title">کمپرسور</string>
+    <string name="backup_export_saved_downloads">پشتیبان در %1$s ذخیره شد</string>
+    <string name="backup_import_confirm_action">بازیابی</string>
+    <string name="backup_import_confirm_message">"%1$s" بازیابی شود؟</string>
+    <string name="backup_import_confirm_title">بازیابی پشتیبان؟</string>
+    <string name="backup_import_invalid_file">فایل انتخاب‌شده یک پشتیبان معتبر AMARadio نیست</string>
+    <string name="playlist_export_saved_downloads">لیست پخش در %1$s ذخیره شد</string>
+    <string name="shake_action_record">ضبط ایستگاه فعلی</string>
+    <string name="shake_action_record_desc">برای شروع ضبط یک بار تکان دهید، برای توقف دوباره تکان دهید</string>
+    <string name="shake_recording_started">ضبط شروع شد: %1$s</string>
 </resources>

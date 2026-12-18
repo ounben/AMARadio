@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Nimi</string>
     <string name="detail_tags">Sildid</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Peata</string>
     <string name="detail_share">Jaga</string>
     <string name="detail_play_in_AMARadio">Esita AMARadios</string>
-
     <string name="action_links">Lingid</string>
     <string name="action_homepage">Koduleht</string>
     <string name="action_favorite">Lemmik</string>
     <string name="action_starred_add">Lisa lemmikutesse</string>
     <string name="action_starred_remove">Eemalda lemmikutest</string>
-
     <string name="action_station_visit_website">Külasta veebisaiti</string>
     <string name="action_station_copy_stream_url">Kopeeri voo URL</string>
     <string name="action_station_share">Jaga</string>
-
     <string name="action_local">Kohalik</string>
     <string name="action_skip_to_next">Järgmine</string>
     <string name="action_pause">Paus</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Selle vaate salvestamiseks sisestage nimi ülalolevasse välja!</string>
     <string name="error_station_load">Raadiojaamaga ei õnnestunud ühendust saada</string>
     <string name="error_list_update">Radio-Browseri serveriga ei õnnestunud ühendust saada</string>
-
     <string name="error_no_connection">Interneti-ühendus puudub</string>
     <string name="warning_volume_zero">Helitugevus on nullis. Te ei pruugi midagi kuulda.</string>
-
     <string name="share_action">Jaga raadiojaama linki…</string>
-
     <string name="nav_item_stations">Raadiojaamad</string>
     <string name="nav_item_starred">Lemmikud</string>
     <string name="nav_item_history">Ajalugu</string>
     <string name="nav_item_settings">Seaded</string>
-
     <string name="about_text">AMARadio on 100% reklaamivaba ja privaatsusele suunatud.\n\nArendasin selle rakenduse algselt oma emale, et pakkuda talle lihtsat ja ausat raadiokogemust ilma tüütute reklaamide või jälgimiseta. Seetõttu jääb AMARadio alati reklaamivabaks – see on lubadus temale, mida jagan teie kõigiga.\n\nSee projekt on fork suurepärasest RadioDroid projektist. Kogu koodibaas on porditud Javast Kotlini, et tagada rakenduse kaasaegsus ja ühilduvus tulevaste Androidi versioonidega.\n\nSee rakendus kasutab tasuta raadiojaamade kataloogi aadressil https://www.radio-browser.info .\nIgaüks saab sinna jaamu lisada. See toimib nagu veebiraadiojaamade viki.\n\nKontakt: ben@ounben.com\n\nVigadest teatamine: https://github.com/ounben/AMARadio/issues\n\nKui teile tarkvara meeldib ja soovite aidata, saatke mulle e-kiri.\nSamuti on uued funktsioonide ideed alati oodatud!\n\nSee rakendus on vaba tarkvara, litsentsitud GPLv3 alusel. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Versioon: %1$s</string>
     <string name="detail_star">Lisa lemmikutesse</string>
     <string name="detail_unstar">Eemalda lemmikutest</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">Laadimine…</string>
-
     <string name="sleep_timer" formatted="true">Unetaimer: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Peata esitus valitud minuti pärast</string>
     <string name="sleep_timer_apply">Rakenda</string>
     <string name="sleep_timer_clear">Tühjenda</string>
     <string name="nav_item_add_sleep">Unetaimer</string>
-
     <string name="nav_item_save_playlist">Ekspordi lemmikud esitusloendina</string>
     <string name="nav_item_load_playlist">Impordi lemmikud esitusloendist</string>
     <string name="nav_item_save_history_playlist">Ekspordi ajalugu esitusloendina</string>
@@ -98,7 +89,6 @@
     <string name="notify_save_playlist_now">Esitusloendi eksportimine, palun oodake…</string>
     <string name="notify_save_playlist_ok">Esitusloend edukalt eksporditud</string>
     <string name="notify_sync_list_deleted_entries">%1$d %2$d-st kohalikust jaamast nimekirjas on serveris märgitud olematuks</string>
-
     <string name="searchpreference_clear_history">Tühjenda ajalugu</string>
     <string name="searchpreference_no_results">Tulemusi ei leitud</string>
     <string name="searchpreference_search">Otsi…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Süsteemi standard</string>
     <string name="ui_scale_large">Suur</string>
     <string name="ui_scale_extra_large">Väga suur</string>
-
     <string name="settings_interaction">Interaktsioon</string>
     <string name="settings_single_use_tags">Näita harva kasutatavaid silte</string>
     <string name="settings_single_use_tags_desc_off">Harva kasutatavaid silte ei näidata</string>
     <string name="settings_single_use_tags_desc_on">Harva kasutatavaid silte näidatakse</string>
-
     <string name="settings_show_broken">Defektsed raadiojaamad</string>
     <string name="settings_show_broken_on">Näita defektseid raadiojaamu loendites</string>
     <string name="settings_show_broken_off">Ära näita defektseid raadiojaamu loendites</string>
-
     <string name="settings_startup_behaviour">Käivitumine</string>
     <string name="action_grid_view">Ruudustikvaade</string>
     <string name="action_list_view">Loendivaade</string>
-
     <string name="startup_action_title">Käivitamise tegevus</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Näita kõiki raadiojaamu</string>
     <string name="startup_show_favorites">Näita lemmikuid</string>
     <string name="startup_show_history">Näita ajalugu</string>
     <string name="startup_show_last_view">Viimane vaade</string>
-
     <string name="settings_load_icons">Näita raadiojaamade ikoone</string>
     <string name="settings_load_icons_on">Ikoonid laetakse alla</string>
     <string name="settings_load_icons_off">Ikoone ei laeta alla</string>
-
     <string name="settings_auto_favorite">Automaatne lemmikuks lisamine</string>
     <string name="settings_auto_favorite_on">Lisa raadiojaamad mängimisel automaatselt lemmikutesse</string>
     <string name="settings_auto_favorite_off">Ära lisa raadiojaamu mängimisel automaatselt lemmikutesse</string>
-
     <string name="settings_play">Mängija</string>
     <string name="settings_auto_play_on_startup">Automaatne esitus</string>
     <string name="settings_auto_play_on_startup_on">Esita käivitamisel viimast raadiojaama</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Esita raadiojaamu välise mängijaga</string>
     <string name="settings_play_external_desc_off">Esita raadiojaamu AMARadioga</string>
     <string name="settings_equalizer">Ekvalaiser</string>
-
     <string name="settings_connectivity">Ühenduvus</string>
     <string name="settings_connect_timeout">Ühenduse aegumine</string>
     <string name="settings_read_timeout">Lugemise aegumine</string>
@@ -176,84 +158,61 @@
     <string name="ignore_proxy_settings_invalid">Vigaseid proksi seadeid ignoreeriti</string>
     <string name="settings_seconds_format">%d sekundit</string>
     <string name="settings_milliseconds_format">%d millisekundit</string>
-
     <string name="settings_auto_db_update">Taustaandmete sünkroonimine</string>
     <string name="settings_auto_db_update_desc">Raadiojaamade andmebaasi automaatne värskendamine Radio-Browser API kaudu (soovitatav).</string>
-
     <string name="settings_station_click_counter">Raadiojaama klikiloendur</string>
     <string name="settings_station_click_counter_desc">Toetage Radio-Browseri statistikat, jagades taasesitussündmusi anonüümselt.</string>
-
     <string name="settings_pause_when_noisy">Paus kõrvaklappide eemaldamisel</string>
-
     <string name="settings_auto_resume_do_not_resume">Ära jätka</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Jätka juhtme ühendamisel</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Jätka esitust juhtmeühendusega kõrvaklappide ühendamisel</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Jätka Bluetoothi ühendamisel</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Jätka esitust Bluetooth A2DP seadme ühendamisel</string>
-
     <string name="settings_auto_resume_on_any_connected">Jätka mis tahes ühenduse puhul</string>
-
     <string name="settings_warn_no_wifi">Hoiatus ilma Wi-Fita</string>
     <string name="settings_warn_no_wifi_on">Hoiata, kui esitatakse ilma Wi-Fi ühenduseta</string>
     <string name="settings_warn_no_wifi_off">Ära hoiata, kui Wi-Fi ühendust pole</string>
-
     <string name="notify_pre_play">Ühendamine</string>
     <string name="notify_play">Esitamine</string>
     <string name="notify_paused">Pausil</string>
     <string name="notify_metered_connection">Mõõdetud ühendus</string>
-
     <string name="notify_starred">Raadiojaam lisati lemmikutesse</string>
     <string name="notify_autostarred">Raadiojaam lisati automaatselt lemmikutesse</string>
     <string name="notify_unstarred">Raadiojaam eemaldati lemmikutest</string>
     <string name="notify_deleted_favorites">Lemmikud on kustutatud</string>
     <string name="notify_deleted_history">Ajalugu on kustutatud</string>
-
     <string name="notify_open_link_failure">Lingi avamiseks ei leitud sobivat rakendust</string>
-
     <string name="notify_station_removed_from_list">1 eemaldatud</string>
     <string name="action_station_removed_from_list_undo">VÕTA TAGASI</string>
-
     <string name="alert_delete_history">Kas soovite tõesti ajaloo kustutada?</string>
     <string name="alert_delete_favorites">Kas soovite tõesti kõik lemmikud kustutada?</string>
     <string name="yes">Jah</string>
     <string name="no">Ei</string>
-
     <string name="alert_select_player">Palun vali mängija</string>
     <string name="alert_select_player_name">Nimi</string>
     <string name="hostname">Serveri aadress</string>
     <string name="port">Võrguport</string>
-
     <string name="alert_press_back_to_exit">Väljumiseks vajutage veel kord tagasi</string>
-
     <string name="error_stream_url">Voo URL-i probleem</string>
     <string name="error_caching_stream">Voo puhverdamise probleem</string>
     <string name="error_play_stream">Vood ei õnnestu mängida</string>
     <string name="error_stream_reconnect_timeout">Voo uuesti ühendamine ebaõnnestus: aegumine</string>
     <string name="warning_no_network_trying_resume">Võrguühendus puudub. Proovitakse jätkata, kui ühendus taastub.</string>
     <string name="giving_up_resume">Loobutakse esituse jätkamise katsest</string>
-
     <string name="error_grant_audiofocus">Süsteem ei andnud helifookust</string>
-
     <string name="error_no_equalizer_found">Ekvalaiseri rakendust ei leitud</string>
-
-    <string name="player_info_status">Olek:&#160;</string>
+    <string name="player_info_status">Olek: </string>
     <string name="player_info_status_stopped">peatatud</string>
     <string name="player_info_status_playing">mängib</string>
     <string name="player_info_transferred">Ülekantud andmed: %1$s</string>
-
     <string name="tab_player_art">Albumi kaas</string>
     <string name="tab_player_info">Info</string>
     <string name="tab_player_history">Lugude ajalugu</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">DEFEKTNE</string>
     <string name="station_detail_deleted_on_server">KUSTUTATUD</string>
-
     <string name="station_details_clicks">%1$d klikki</string>
     <string name="station_details_votes">%1$d häält</string>
-
     <string name="image_button_disable">Lülita välja</string>
     <string name="image_button_delete">Kustuta</string>
     <string name="image_button_more">Rohkem</string>
@@ -263,13 +222,10 @@
     <string name="icon_click_trend_decreasing">Populaarsus langeb</string>
     <string name="icon_click_trend_increasing">Populaarsus kasvab</string>
     <string name="icon_click_trend_stable">Populaarsus on stabiilne</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% reklaamivaba ja privaatne</string>
-
     <string name="action_play_in_external">Mängi välises mängijas</string>
     <string name="action_choose_external_player">Vali väline mängija</string>
-
     <string name="settings_disable_battery_optimization">Taustal taasesitus</string>
     <string name="settings_disable_battery_optimization_desc">Taasesituse jätkamiseks väljalülitatud ekraaniga määrake aku kasutus valikule \'Piiranguteta\'.</string>
     <string name="battery_opt_open_settings">Ava seaded</string>
@@ -282,10 +238,8 @@
     <string name="settings_rate_app_github_summary">Jäta GitHubi tärn! See aitab teistel rakendust avastada ja toetab edasist arengut.</string>
     <string name="settings_statistics">Statistika</string>
     <string name="settings_about">AMARadio teave</string>
-
     <string name="description_btn_skip_to_next">Järgmisele hüppamine</string>
     <string name="description_btn_skip_to_previous">Eelmisele hüppamine</string>
-
     <string-array name="weekdays">
         <item>P</item>
         <item>E</item>
@@ -295,15 +249,12 @@
         <item>R</item>
         <item>L</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Voo URL kopeeritud</string>
     <string name="notify_track_info_copied">Loo info kopeeritud</string>
-
     <string-array name="actions_station_link">
         <item>Külasta veebisaiti</item>
         <item>Kopeeri voo URL</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Tuvastati mõõdetud ühendus</string>
     <string name="alert_metered_connection_message">Mõõdetud ühendus võib kaasa tuua lisakulusid, jätkamiseks vajutage \'OK\'.</string>
     <string name="nav_item_statistics">Statistika</string>
@@ -324,15 +275,12 @@
     <string name="filter_select_language">Vali keel</string>
     <string name="filter_type_tag">Trüki silt…</string>
     <string name="filter_tap_to_configure">Puuduta seadistamiseks</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Raadiojaama logo</string>
     <string name="accessibility_favorite_selected">Lemmik, valitud</string>
     <string name="accessibility_favorite_not_selected">Lemmik, valimata</string>
@@ -349,7 +297,6 @@
     <string name="accessibility_station_options">Raadiojaama valikud</string>
     <string name="not_applicable">n/a</string>
     <string name="accessibility_station_description">Jaam: %1$s, Keel: %2$s, Sildid: %3$s</string>
-
     <string name="error_no_file_manager">Süsteemi failihaldurit ei leitud. Veenduge, et failiuurija oleks installitud ja lubatud.</string>
     <string name="error_no_browser">Veebibrauserit ei leitud. Selle lingi avamiseks installige brauser.</string>
     <string name="error_no_homepage">Selle jaama jaoks pole kodulehte saadaval</string>
@@ -365,12 +312,10 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Kiire mängija juhtnupud</string>
     <string name="widget_description_full">Mängija ja raadiojaamade loend</string>
-
     <string name="settings_remove_notification_on_stop">Eemaldage märguanne peatamisel</string>
     <string name="settings_remove_notification_on_stop_desc">Lülitage meediumiteatis automaatselt välja, kui taasesitus peatatakse</string>
     <string name="settings_auto_resume_audio_focus">Jätkake pärast heli fookuse kadumist</string>
     <string name="settings_auto_resume_audio_focus_desc">Jätkake taasesitust automaatselt pärast telefonikõnesid, äratusi või muu heli peatamist</string>
-
     <string name="settings_backup_restore">Varundamine ja taastamine</string>
     <string name="settings_export_backup">Loo täielik varukoopia (ZIP)</string>
     <string name="settings_export_backup_desc">Salvestab kõik lemmikud, kohandatud jaamad ja ikoonid ühte ZIP-faili</string>
@@ -380,7 +325,6 @@
     <string name="backup_export_error">Varukoopia salvestamine ebaõnnestus</string>
     <string name="backup_import_success">Varukoopia taastatud</string>
     <string name="backup_import_error">Varukoopia taastamine ebaõnnestus</string>
-
     <string name="database_summary_title">Kohalik andmebaas</string>
     <string name="database_total_stations">Raadiojaamu kokku</string>
     <string name="database_last_sync">Viimane värskendus</string>
@@ -394,15 +338,12 @@
     <string name="database_error_no_connection">Interneti-ühendus puudub</string>
     <string name="database_error_no_space">Kettaruumi pole piisavalt</string>
     <string name="database_error_failed">Andmebaasi värskendamine ebaõnnestus</string>
-
     <string name="cast_network_title">Otsige üles Cast-seadmed</string>
     <string name="cast_network_reason">Lubage juurdepääs kohalikule võrgule, et leida WiFi kaudu ülekande kõlarid ja telerid ning nendega ühenduse luua. Pärast juurdepääsu lubamist puudutage seadme valimiseks uuesti ülekandmist.</string>
     <string name="cast_network_denied">Juurdepääs kohalikule võrgule on keelatud. Lubage rakenduse seadetes Läheduses olevad seadmed, seejärel puudutage uuesti ülekandmist. Raadio taasesitus selles telefonis on endiselt saadaval.</string>
     <string name="cast_network_settings">Ava seaded</string>
     <string name="cast_network_continue">Jätka</string>
-
     <string name="action_later">Hiljem</string>
-
     <string name="action_open_file_location">Ava faili asukoht</string>
     <string name="action_record">Salvestus</string>
     <string name="tab_recordings">Salvestised</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Faili ei saa avada</string>
     <string name="error_external_player_not_found">Välist helipleieri rakendust ei leitud</string>
     <string name="error_sharing">Viga jagamisel</string>
-
     <string name="accessibility_reorder">Liiguta jaam</string>
     <string name="action_stop_recording">Peata salvestamine</string>
     <string name="filter_all">Kõik</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Kasuta globaalset seadistust</string>
     <string name="drc_station_use_global_summary">Globaalne: %1$s</string>
     <string name="settings_drc_desc">Silub äkilisi helitugevuse hüppeid (nt valjud reklaamid vaiksete saadete ajal)</string>
-<string name="label_high">Kõrge</string>
+    <string name="label_high">Kõrge</string>
     <string name="label_low">Madal</string>
     <string name="label_medium">Keskmine</string>
     <string name="label_sensitivity">Tundlikkus</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Kaustavalija pole selles seadmes saadaval. Salvestis salvestatakse rakenduse salvestusruumi.</string>
     <string name="recording_saved_app_storage">Salvestis on salvestatud rakenduse salvestusruumi. Selle kopeerimiseks jagatud salvestusruumi kasuta jaotises Salvestised valikut "Ekspordi kausta".</string>
     <string name="settings_drc_title">Kompressor</string>
+    <string name="backup_export_saved_downloads">Varukoopia salvestati asukohta %1$s</string>
+    <string name="backup_import_confirm_action">Taasta</string>
+    <string name="backup_import_confirm_message">Kas taastada "%1$s"?</string>
+    <string name="backup_import_confirm_title">Kas taastada varukoopia?</string>
+    <string name="backup_import_invalid_file">Valitud fail ei ole kehtiv AMARadio varukoopia</string>
+    <string name="playlist_export_saved_downloads">Esitusloend salvestati asukohta %1$s</string>
+    <string name="shake_action_record">Salvesta praegune jaam</string>
+    <string name="shake_action_record_desc">Salvestamise alustamiseks raputage üks kord, peatamiseks raputage uuesti</string>
+    <string name="shake_recording_started">Salvestamine algas: %1$s</string>
 </resources>

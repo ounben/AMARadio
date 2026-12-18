@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Nomi</string>
     <string name="detail_tags">Teglar</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Toʻxtatish</string>
     <string name="detail_share">Ulashish</string>
     <string name="detail_play_in_AMARadio">AMARadio-da tinglash</string>
-
     <string name="action_links">Havolalar</string>
     <string name="action_homepage">Bosh sahifa</string>
     <string name="action_favorite">Saralangan</string>
     <string name="action_starred_add">Saralanganlarga qoʻshish</string>
     <string name="action_starred_remove">Saralanganlardan olib tashlash</string>
-
     <string name="action_station_visit_website">Veb-saytga oʻtish</string>
     <string name="action_station_copy_stream_url">Oqim URL-ni nusxalash</string>
     <string name="action_station_share">Ulashish</string>
-
     <string name="action_local">Mahalliy</string>
     <string name="action_skip_to_next">Keyingi</string>
     <string name="action_pause">Pauza</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Ushbu koʻrinishni saqlash uchun yuqoridagi maydonga nom yozing!</string>
     <string name="error_station_load">Radio stansiyaga ulanib boʻlmadi</string>
     <string name="error_list_update">Radio-Browser serveriga ulanib boʻlmadi</string>
-
     <string name="error_no_connection">Internet ulanishi mavjud emas</string>
     <string name="warning_volume_zero">Ovoz darajasi nolga teng. Hech narsa eshitilmasligi mumkin.</string>
-
     <string name="share_action">Radio stansiya havolasini ulashish…</string>
-
     <string name="nav_item_stations">Radio stansiyalar</string>
     <string name="nav_item_starred">Saralanganlar</string>
     <string name="nav_item_history">Tarix</string>
     <string name="nav_item_settings">Sozlamalar</string>
-
     <string name="about_text">AMARadio 100% reklamasiz va maxfiylikka yoʻnaltirilgan.\n\nMen ushbu ilovani dastlab onam uchun, unga bezovta qiluvchi reklamalar yoki kuzatuvlarsiz oddiy va halol radio tajribasini taqdim etish uchun ishlab chiqqanman. Shuning uchun AMARadio doimo reklamasiz qoladi – bu unga berilgan vaʼda boʻlib, uni barchangiz bilan baham koʻraman.\n\nUshbu loyiha RadioDroid loyihasining forki (fork) hisoblanadi. Ilova zamonaviy boʻlib qolishi va kelajakdagi Android versiyalari bilan mos kelishi uchun barcha manba kodi Java-dan Kotlin-ga oʻtkazildi.\n\nManba kodi ushbu manzilda mavjud: https://github.com/ounben/AMARadio\n\nUshbu ilova https://www.radio-browser.info saytidagi bepul radio stansiyalar katalogidan foydalanadi. Har kim unga stansiyalar qoʻshishi mumkin. U onlayn radio stansiyalar uchun viki kabi ishlaydi.\n\nBogʻlanish: ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nAgar sizga dastur yoqsa va yordam bermoqchi boʻlsangiz, menga elektron pochta orqali xabar yuboring. Shuningdek, yangi xususiyatlar boʻyicha gʻoyalar doimo mamnuniyat bilan qabul qilinadi!\n\nUshbu ilova GPLv3 litsenziyasi ostidagi bepul dasturiy taʼminotdir. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Versiya: %1$s</string>
     <string name="detail_star">Saralanganlarga qoʻshish</string>
     <string name="detail_unstar">Saralanganlardan olib tashlash</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">Yuklanmoqda…</string>
-
     <string name="sleep_timer" formatted="true">Uyqu taymeri: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Tanlangan vaqtdan soʻng tinglashni toʻxtatish</string>
     <string name="sleep_timer_apply">Qoʻllash</string>
     <string name="sleep_timer_clear">Oʻchirish</string>
     <string name="nav_item_add_sleep">Uyqu taymeri</string>
-
     <string name="nav_item_save_playlist">Saralanganlarni pleylist sifatida eksport qilish</string>
     <string name="nav_item_load_playlist">Pleylistdan saralanganlarni import qilish</string>
     <string name="nav_item_save_history_playlist">Tarixni pleylist sifatida eksport qilish</string>
@@ -91,14 +82,13 @@
     <string name="error_invalid_file_name">Fayl nomi notoʻgʻri</string>
     <string name="label_button_cancel">Bekor qilish</string>
     <string name="label_button_overwrite">Almashtirish</string>
-    <string name="notify_load_playlist_nok">%1$s&#47;%2$s dan import qilib boʻlmadi</string>
-    <string name="notify_load_playlist_now">%1$s&#47;%2$s dan import qilinmoqda, iltimos kuting.</string>
-    <string name="notify_load_playlist_ok">%2$s&#47;%3$s dan %1$d ta stansiya import qilindi</string>
-    <string name="notify_save_playlist_nok">%1$s&#47;%2$s ga eksport qilib boʻlmadi</string>
-    <string name="notify_save_playlist_now">%1$s&#47;%2$s ga eksport qilinmoqda, iltimos kuting.</string>
-    <string name="notify_save_playlist_ok">%1$s&#47;%2$s ga muvaffaqiyatli eksport qilindi</string>
+    <string name="notify_load_playlist_nok">%1$s/%2$s dan import qilib boʻlmadi</string>
+    <string name="notify_load_playlist_now">%1$s/%2$s dan import qilinmoqda, iltimos kuting.</string>
+    <string name="notify_load_playlist_ok">%2$s/%3$s dan %1$d ta stansiya import qilindi</string>
+    <string name="notify_save_playlist_nok">%1$s/%2$s ga eksport qilib boʻlmadi</string>
+    <string name="notify_save_playlist_now">%1$s/%2$s ga eksport qilinmoqda, iltimos kuting.</string>
+    <string name="notify_save_playlist_ok">%1$s/%2$s ga muvaffaqiyatli eksport qilindi</string>
     <string name="notify_sync_list_deleted_entries">Roʻyxatdagi %2$d ta mahalliy stansiyadan %1$d tasi serverda mavjud emas deb belgilandi</string>
-
     <string name="searchpreference_clear_history">Tarixni tozalash</string>
     <string name="searchpreference_no_results">Natijalar yoʻq</string>
     <string name="searchpreference_search">Qidirish…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Tizim standarti</string>
     <string name="ui_scale_large">Katta</string>
     <string name="ui_scale_extra_large">Juda katta</string>
-
     <string name="settings_interaction">Oʻzaro taʻsir</string>
     <string name="settings_single_use_tags">Kam foydalaniladigan teglarni koʻrsatish</string>
     <string name="settings_single_use_tags_desc_off">Kam foydalaniladigan teglar koʻrsatilmaydi</string>
     <string name="settings_single_use_tags_desc_on">Kam foydalaniladigan teglar koʻrsatiladi</string>
-
     <string name="settings_show_broken">Ishlamayotgan radio stansiyalar</string>
     <string name="settings_show_broken_on">Ishlamayotgan radio stansiyalarni roʻyxatda koʻrsatish</string>
     <string name="settings_show_broken_off">Ishlamayotgan radio stansiyalarni roʻyxatda koʻrsatmaslik</string>
-
     <string name="settings_startup_behaviour">Boshlanish harakati</string>
     <string name="action_grid_view">Toʻr koʻrinishi</string>
     <string name="action_list_view">Roʻyxat koʻrinishi</string>
-
     <string name="startup_action_title">Boshlanish harakati</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Barcha radio stansiyalarni koʻrsatish</string>
     <string name="startup_show_favorites">Saralanganlarni koʻrsatish</string>
     <string name="startup_show_history">Tarixni koʻrsatish</string>
     <string name="startup_show_last_view">Oxirgi koʻrinish</string>
-
     <string name="settings_load_icons">Radio stansiya piktogrammalarini koʻrsatish</string>
     <string name="settings_load_icons_on">Piktogrammalar yuklab olinadi</string>
     <string name="settings_load_icons_off">Piktogrammalar yuklab olinmaydi</string>
-
     <string name="settings_auto_favorite">Avto-saralangan</string>
     <string name="settings_auto_favorite_on">Tinglash vaqtida radio stansiyalarni avtomatik ravishda saralanganlarga qoʻshish</string>
     <string name="settings_auto_favorite_off">Tinglash vaqtida radio stansiyalarni avtomatik ravishda saralanganlarga qoʻshmaslik</string>
-
     <string name="settings_play">Pleyer</string>
     <string name="settings_auto_play_on_startup">Avto-tinglash</string>
     <string name="settings_auto_play_on_startup_on">Ilovaga kirganda oxirgi radio stansiyani tinglash</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Radio stansiyalarni tashqi pleyerda tinglash</string>
     <string name="settings_play_external_desc_off">Radio stansiyalarni AMARadio-da tinglash</string>
     <string name="settings_equalizer">Ekvalayzer</string>
-
     <string name="settings_connectivity">Ulanish</string>
     <string name="settings_connect_timeout">Ulanish kutish vaqti</string>
     <string name="settings_read_timeout">Oʻqish kutish vaqti</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Notoʻgʻri proksi sozlamalari eʼtiborga olinmadi</string>
     <string name="settings_seconds_format">%d soniya</string>
     <string name="settings_milliseconds_format">%d millisoniya</string>
-
     <string name="settings_pause_when_noisy">Quloqchin uzilganda toʻxtatish</string>
-
     <string name="settings_auto_resume_do_not_resume">Davom ettirmaslik</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Simli ulanishda davom ettirish</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Simli quloqchin ulanganda tinglashni davom ettirish</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Bluetooth ulanishda davom ettirish</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Bluetooth A2DP qurilmasi ulanganda tinglashni davom ettirish</string>
-
     <string name="settings_auto_resume_on_any_connected">Har qanday ulanishda davom ettirish</string>
-
     <string name="settings_warn_no_wifi">Wi-Fi yoʻqligi haqida ogohlantirish</string>
     <string name="settings_warn_no_wifi_on">Wi-Fi ulanishisiz tinglaganda ogohlantirish</string>
     <string name="settings_warn_no_wifi_off">Wi-Fi ulanishi boʻlmasa ham ogohlantirmaslik</string>
-
     <string name="notify_pre_play">Ulanmoqda</string>
     <string name="notify_play">Tinglanmoqda</string>
     <string name="notify_paused">Toʻxtatib turildi</string>
     <string name="notify_metered_connection">Pullik ulanish</string>
-
     <string name="notify_starred">Radio stansiya saralanganlarga qoʻshildi</string>
     <string name="notify_autostarred">Radio stansiya avtomatik ravishda saralanganlarga qoʻshildi</string>
     <string name="notify_unstarred">Radio stansiya saralanganlardan olib tashlandi</string>
     <string name="notify_deleted_favorites">Saralanganlar oʻchirildi</string>
     <string name="notify_deleted_history">Tarix oʻchirildi</string>
-
     <string name="notify_open_link_failure">Havolani ochish uchun ilova topilmadi</string>
-
     <string name="notify_station_removed_from_list">1 tasi olib tashlandi</string>
     <string name="action_station_removed_from_list_undo">QAYTARISH</string>
-
     <string name="alert_delete_history">Haqiqatan ham tarixni oʻchirmoqchimisiz?</string>
     <string name="alert_delete_favorites">Haqiqatan ham barcha saralanganlarni oʻchirmoqchimisiz?</string>
     <string name="yes">Ha</string>
     <string name="no">Yoʻq</string>
-
     <string name="alert_select_player">Iltimos, pleyerni tanlang</string>
     <string name="alert_select_player_name">Nomi</string>
     <string name="hostname">Server manzili</string>
     <string name="port">Tarmoq porti</string>
-
     <string name="alert_press_back_to_exit">Chiqish uchun orqaga tugmasini yana bir marta bosing</string>
-
     <string name="error_stream_url">Oqim URL manzili bilan muammo</string>
     <string name="error_caching_stream">Oqim keshlanishi bilan muammo</string>
     <string name="error_play_stream">Oqimni tinglab boʻlmadi</string>
     <string name="error_stream_reconnect_timeout">Oqimga qayta ulanib boʻlmadi: vaqt tugadi</string>
     <string name="warning_no_network_trying_resume">Internet aloqasi yoʻq. Aloqa tiklanganda davom ettirishga harakat qilinadi.</string>
     <string name="giving_up_resume">Tinglashni davom ettirish harakati toʻxtatildi</string>
-
     <string name="error_grant_audiofocus">Tizim tomonidan audio fokus ruxsati berilmadi</string>
-
     <string name="error_no_equalizer_found">Ekvalayzer ilovasi topilmadi</string>
-
-    <string name="player_info_status">Holati:&#160;</string>
+    <string name="player_info_status">Holati: </string>
     <string name="player_info_status_stopped">toʻxtatilgan</string>
     <string name="player_info_status_playing">tinglanmoqda</string>
     <string name="player_info_transferred">Oʻtkazilgan maʻlumot: %1$s</string>
-
     <string name="tab_player_art">Albom rasmi</string>
     <string name="tab_player_info">Maʻlumot</string>
     <string name="tab_player_history">Treklar tarixi</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">ISHLAMAYAPTI</string>
     <string name="station_detail_deleted_on_server">OʻCHIRILGAN</string>
-
     <string name="station_details_clicks">%1$d marta tinglangan</string>
     <string name="station_details_votes">%1$d ovoz</string>
-
     <string name="image_button_disable">Oʻchirish</string>
     <string name="image_button_delete">Oʻchirish</string>
     <string name="image_button_more">Koʻproq</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Ommabopligi kamaymoqda</string>
     <string name="icon_click_trend_increasing">Ommabopligi ortmoqda</string>
     <string name="icon_click_trend_stable">Ommabopligi barqaror</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% Reklamasiz va Maxfiy</string>
-
     <string name="action_play_in_external">Tashqi pleyerda tinglash</string>
     <string name="action_choose_external_player">Tashqi pleyerni tanlash</string>
-
     <string name="settings_disable_battery_optimization">Fonda ijro etish</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Boshqa</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">GitHub\'da yulduz qoldiring! Bu boshqalarga ilovani topishga yordam beradi va kelajakdagi rivojlanishni qoʻllab-quvvatlaydi.</string>
     <string name="settings_statistics">Statistika</string>
     <string name="settings_about">AMARadio haqida</string>
-
     <string name="description_btn_skip_to_next">Keyingisiga oʻtish</string>
     <string name="description_btn_skip_to_previous">Oldingisiga oʻtish</string>
-
     <string-array name="weekdays">
         <item>Y</item>
         <item>D</item>
@@ -286,15 +242,12 @@
         <item>J</item>
         <item>Sh</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Oqim URL manzili muvaffaqiyatli nusxalandi</string>
     <string name="notify_track_info_copied">Trek maʻlumoti muvaffaqiyatli nusxalandi</string>
-
     <string-array name="actions_station_link">
         <item>Veb-saytga oʻtish</item>
         <item>Oqim URL-ni nusxalash</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Pullik ulanish aniqlandi</string>
     <string name="alert_metered_connection_message">Pullik ulanish qoʻshimcha xarajatlarga olib kelishi mumkin, davom ettirish uchun \'OK\' tugmasini bosing.</string>
     <string name="nav_item_statistics">Statistika</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">Tilni tanlang</string>
     <string name="filter_type_tag">Tegni kiriting…</string>
     <string name="filter_tap_to_configure">Sozlash uchun bosing</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Radio stansiya logotipi</string>
     <string name="accessibility_favorite_selected">Saralangan, tanlangan</string>
     <string name="accessibility_favorite_not_selected">Saralangan, tanlanmagan</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">Radio stansiya variantlari</string>
     <string name="not_applicable">mavjud emas</string>
     <string name="accessibility_station_description">Stansiya: %1$s, Til: %2$s, Teglar: %3$s</string>
-
     <string name="error_no_file_manager">Tizim fayl boshqaruvchisi topilmadi. Iltimos, fayl tadqiqotchisi oʻrnatilgan va yoqilganligiga ishonch hosil qiling.</string>
     <string name="error_no_browser">Veb-brauzer topilmadi. Iltimos, ushbu havolani ochish uchun brauzerni oʻrnating.</string>
     <string name="error_no_homepage">Bu radio stansiya uchun bosh sahifa mavjud emas</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Pleyerni tezkor boshqarish</string>
     <string name="widget_description_full">Pleyer va radio stansiyalar roʻyxati</string>
-
     <string name="settings_auto_db_update">Fon maʻlumotlarini sinxronlash</string>
     <string name="settings_auto_db_update_desc">Radio-Browser API orqali stansiya maʻlumotlar bazasini avtomatik yangilash (tavsiya etiladi).</string>
     <string name="settings_station_click_counter">Radio stansiyani bosish hisoblagichi</string>
     <string name="settings_station_click_counter_desc">Tinglash hodisalarini anonim ravishda almashish orqali Radio-Browser statistikalarini qoʻllab-quvvatlang.</string>
-
     <string name="settings_remove_notification_on_stop">Toʻxtatilganda bildirishnomani olib tashlang</string>
     <string name="settings_remove_notification_on_stop_desc">Tinglash toʻxtatilganda media bildirishnomasini avtomatik ravishda olib tashlang</string>
     <string name="settings_auto_resume_audio_focus">Audio fokus yoʻqolganidan keyin davom eting</string>
     <string name="settings_auto_resume_audio_focus_desc">Telefon qoʻngʻiroqlari, signallar yoki boshqa audio toʻxtashlardan keyin avtomatik ravishda oʻynatishni davom ettiring</string>
-
     <string name="settings_backup_restore">Zahira nusxa va tiklash</string>
     <string name="settings_export_backup">Toʻliq zahira nusxasini yaratish (ZIP)</string>
     <string name="settings_export_backup_desc">Barcha saralanganlar, shaxsiy stansiyalar va belgilarni ZIP faylida saqlaydi</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Zahira nusxasini saqlab boʻlmadi</string>
     <string name="backup_import_success">Zahira nusxasi muvaffaqiyatli tiklandi</string>
     <string name="backup_import_error">Zahira nusxasini tiklab boʻlmadi</string>
-
     <string name="database_summary_title">Mahalliy maʻlumotlar bazasi</string>
     <string name="database_total_stations">Jami radio stansiyalar</string>
     <string name="database_last_sync">Oxirgi yangilanish</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Internet ulanishi yoʻq</string>
     <string name="database_error_no_space">Diskkda yetarli joy yoʻq</string>
     <string name="database_error_failed">Maʻlumotlar bazasini yangilash amalga oshmadi</string>
-
     <string name="settings_disable_battery_optimization_desc">Ekran oʻchirilganda ham tinglashni davom ettirish uchun batareya sarfini \'Unrestricted\' deb sozlang.</string>
     <string name="battery_opt_open_settings">Sozlamalarni ochish</string>
     <string name="battery_opt_later">Keyinroq</string>
-
     <string name="cast_network_title">Cast qurilmalarini toping</string>
     <string name="cast_network_reason">Wi-Fi orqali Cast karnaylari va televizorlarini topish va ularga ulanish uchun mahalliy tarmoqqa ruxsat bering. Ruxsat berilgandan so‘ng, qurilmani tanlash uchun Translatsiya tugmasini yana bosing.</string>
     <string name="cast_network_denied">Mahalliy tarmoqqa kirish o\'chirilgan. Ilova sozlamalarida “Yaqin-atrofdagi” qurilmalarga ruxsat bering, so‘ng “Translatsiya” tugmasini yana bir marta bosing. Ushbu telefonda radio tinglash mavjud bo\'lib qoladi.</string>
     <string name="cast_network_settings">Sozlamalarni oching</string>
     <string name="cast_network_continue">Davom eting</string>
-
     <string name="action_later">Keyinchalik</string>
-
     <string name="action_open_file_location">Fayl joylashuvini oching</string>
     <string name="action_record">Yozib olish</string>
     <string name="tab_recordings">Yozuvlar</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Faylni ochib bo\'lmadi</string>
     <string name="error_external_player_not_found">Hech qanday tashqi audio pleyer ilovasi topilmadi</string>
     <string name="error_sharing">Ulashishda xatolik yuz berdi</string>
-
     <string name="accessibility_reorder">Stantsiyani ko\'chirish</string>
     <string name="action_stop_recording">Yozishni to‘xtatish</string>
     <string name="filter_all">Barchasi</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Global sozlamadan foydalanish</string>
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="settings_drc_desc">Ovoz balandligining keskin sakrashlarini tekislaydi (mas. sokin dasturlardagi baland reklamalar)</string>
-<string name="label_high">Yuqori</string>
+    <string name="label_high">Yuqori</string>
     <string name="label_low">Past</string>
     <string name="label_medium">O‘rta</string>
     <string name="label_sensitivity">Sezuvchanlik</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Bu qurilmada jild tanlagich mavjud emas. Yozuv ilova xotirasiga saqlanadi.</string>
     <string name="recording_saved_app_storage">Yozuv ilova xotirasiga saqlandi. Umumiy xotiraga nusxalash uchun Yozuvlar bo‘limida «Jildga eksport qilish» bandidan foydalaning.</string>
     <string name="settings_drc_title">Kompressor</string>
+    <string name="backup_export_saved_downloads">Zaxira nusxa %1$s ga saqlandi</string>
+    <string name="backup_import_confirm_action">Tiklash</string>
+    <string name="backup_import_confirm_message">«%1$s» tiklansinmi?</string>
+    <string name="backup_import_confirm_title">Zaxira nusxasi tiklansinmi?</string>
+    <string name="backup_import_invalid_file">Tanlangan fayl yaroqli AMARadio zaxira nusxasi emas</string>
+    <string name="playlist_export_saved_downloads">Pleylist %1$s ga saqlandi</string>
+    <string name="shake_action_record">Joriy stansiyani yozib olish</string>
+    <string name="shake_action_record_desc">Yozishni boshlash uchun bir marta silkiting, to‘xtatish uchun yana silkiting</string>
+    <string name="shake_recording_started">Yozib olish boshlandi: %1$s</string>
 </resources>

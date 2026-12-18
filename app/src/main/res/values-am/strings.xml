@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">ስም</string>
     <string name="detail_tags">መለያዎች</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">አቁም</string>
     <string name="detail_share">አጋራ</string>
     <string name="detail_play_in_AMARadio">በAMARadio አጫውት</string>
-
     <string name="action_links">አገናኞች</string>
     <string name="action_homepage">መነሻ ገጽ</string>
     <string name="action_favorite">ተወዳጅ</string>
     <string name="action_starred_add">ወደ ተወዳጆች አክል</string>
     <string name="action_starred_remove">ከተወዳጆች አስወግድ</string>
-
     <string name="action_station_visit_website">ድህረ ገጽ ይጎብኙ</string>
     <string name="action_station_copy_stream_url">የዥረት ዩአርኤል ቅዳ</string>
     <string name="action_station_share">አጋራ</string>
-
     <string name="action_local">አካባቢያዊ</string>
     <string name="action_skip_to_next">ቀጣይ</string>
     <string name="action_pause">አቁም</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">ይህንን እይታ ለማስቀመጥ ከላይ ባለው ሳጥን ውስጥ ስም ይተይቡ!</string>
     <string name="error_station_load">ከሬዲዮ ጣቢያው ጋር መገናኘት አልተቻለም</string>
     <string name="error_list_update">ከ Radio-Browser አገልጋይ ጋር መገናኘት አልተቻለም</string>
-
     <string name="error_no_connection">የኢንተርኔት ግንኙነት የለም</string>
     <string name="warning_volume_zero">ድምጹ ዜሮ ላይ ነው። ምንም ላይሰማዎት ይችላል።</string>
-
     <string name="share_action">የሬዲዮ ጣቢያ አገናኝ አጋራ ከ…</string>
-
     <string name="nav_item_stations">የሬዲዮ ጣቢያዎች</string>
     <string name="nav_item_starred">ተወዳጆች</string>
     <string name="nav_item_history">ታሪክ</string>
     <string name="nav_item_settings">ቅንብሮች</string>
-
     <string name="about_text">AMARadio 100% ከማስታወቂያ ነጻ እና በግላዊነት ላይ ያተኮረ ነው።\n\nመጀመሪያ ላይ ይህን መተግበሪያ ያዘጋጀሁት ለእናቴ ያለምንም የሚያበሳጭ ማስታወቂያ ወይም ክትትል ቀላል እና እውነተኛ የሬዲዮ ተሞክሮ እንዲኖራት ነው። ለዚህም ነው AMARadio ሁልጊዜ ከማስታወቂያ ነጻ ሆኖ የሚቀጥለው - ይህ ለእሷ የተገባ ቃል ነው፣ ለሁላችሁም የሚጋራ።\n\nይህ ፕሮጀክት የጥሩው https://github.com/segler-alex/RadioDroid ቅርንጫፍ ነው። መተግበሪያው ዘመናዊ ሆኖ እንዲቀጥል እና ወደፊት ከሚመጡት የአንድሮይድ ስሪቶች ጋር ተኳሃኝ እንዲሆን ሙሉው የኮድ መሰረት ከጃቫ ወደ ኮትሊን ተቀይሯል።\n\nየምንጭ ኮዱ እዚህ ይገኛል፡ https://github.com/ounben/AMARadio\n\nይህ መተግበሪያ በ https://www.radio-browser.info የሚገኘውን ነጻ የሬዲዮ ጣቢያ ዝርዝር ይጠቀማል። ማንኛውም ሰው ጣቢያዎችን በእሱ ላይ ማከል ይችላል። ለኦንላይን የሬዲዮ ጣቢያዎች እንደ ዊኪ ይሰራል::\n\nእውቂያ: ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nሶፍትዌሩን ከወደዱት እና መርዳት ከፈለጉ ኢሜል ለመላክ ነፃነት ይሰማዎ። እንዲሁም ለአዳዲስ ባህሪያት ሀሳቦች ሁል ጊዜ አድናቆት አላቸው!\n\nይህ መተግበሪያ በGPLv3 ስር ፍቃድ ያለው ነጻ ሶፍትዌር ነው። https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">ስሪት፡ %1$s</string>
     <string name="detail_star">ወደ ተወዳጆች አክል</string>
     <string name="detail_unstar">ከተወዳጆች ሰርዝ</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">በመጫን ላይ…</string>
-
     <string name="sleep_timer" formatted="true">የእንቅልፍ ሰዓት ቆጣሪ፡ %1$02d:%2$02d</string>
     <string name="sleep_timer_title">ከተመረጠው ደቂቃ በኋላ መጫወቱን አቁም</string>
     <string name="sleep_timer_apply">ተግብር</string>
     <string name="sleep_timer_clear">አጽዳ</string>
     <string name="nav_item_add_sleep">የእንቅልፍ ሰዓት ቆጣሪ</string>
-
     <string name="nav_item_save_playlist">ተወዳጆችን እንደ አጫዋች ዝርዝር ላክ</string>
     <string name="nav_item_load_playlist">ተወዳጆችን ከአጫዋች ዝርዝር አስገባ</string>
     <string name="nav_item_save_history_playlist">ታሪክን እንደ አጫዋች ዝርዝር ላክ</string>
@@ -98,7 +89,6 @@
     <string name="notify_save_playlist_now">አጫዋች ዝርዝር በመላክ ላይ፣ እባክዎ ይጠብቁ…</string>
     <string name="notify_save_playlist_ok">አጫዋች ዝርዝር በተሳካ ሁኔታ ተልኳል</string>
     <string name="notify_sync_list_deleted_entries">በዝርዝሩ ውስጥ ካሉት %2$d የአካባቢ ጣቢያዎች %1$d በአገልጋዩ ላይ እንደሌሉ ተለይተዋል</string>
-
     <string name="searchpreference_clear_history">ታሪክ አጽዳ</string>
     <string name="searchpreference_no_results">ምንም ውጤት አልተገኘም</string>
     <string name="searchpreference_search">ፈልግ…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">የስርዓት ደረጃ</string>
     <string name="ui_scale_large">ትልቅ</string>
     <string name="ui_scale_extra_large">በጣም ትልቅ</string>
-
     <string name="settings_interaction">መስተጋብር</string>
     <string name="settings_single_use_tags">አልፎ አልፎ ጥቅም ላይ የሚውሉ መለያዎችን አሳይ</string>
     <string name="settings_single_use_tags_desc_off">አልፎ አልፎ ጥቅም ላይ የሚውሉ መለያዎች አይታዩም</string>
     <string name="settings_single_use_tags_desc_on">አልፎ አልፎ ጥቅም ላይ የሚውሉ መለያዎች ይታያሉ</string>
-
     <string name="settings_show_broken">የተበላሹ የሬዲዮ ጣቢያዎች</string>
     <string name="settings_show_broken_on">የተበላሹ የሬዲዮ ጣቢያዎችን በዝርዝሮች ውስጥ አሳይ</string>
     <string name="settings_show_broken_off">የተበላሹ የሬዲዮ ጣቢያዎችን በዝርዝሮች ውስጥ አታሳይ</string>
-
     <string name="settings_startup_behaviour">የመጀመሪያ ባህሪ</string>
     <string name="action_grid_view">የፍርግርግ እይታ</string>
     <string name="action_list_view">የዝርዝር እይታ</string>
-
     <string name="startup_action_title">የመጀመሪያ ተግባር</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">ሁሉንም የሬዲዮ ጣቢያዎች አሳይ</string>
     <string name="startup_show_favorites">ተወዳጆችን አሳይ</string>
     <string name="startup_show_history">ታሪክን አሳይ</string>
     <string name="startup_show_last_view">የመጨረሻ እይታ</string>
-
     <string name="settings_load_icons">የጣቢያ አዶዎችን አሳይ</string>
     <string name="settings_load_icons_on">አዶዎች ይወርዳሉ</string>
     <string name="settings_load_icons_off">አዶዎች አይወርዱም</string>
-
     <string name="settings_auto_favorite">ራስ-ተወዳጅ</string>
     <string name="settings_auto_favorite_on">ጣቢያዎች በሚጫወቱበት ጊዜ በራስ-ሰር ወደ ተወዳጆች ይታከላሉ</string>
     <string name="settings_auto_favorite_off">ጣቢያዎች በሚጫወቱበት ጊዜ በራስ-ሰር ወደ ተወዳጆች አይታከሉም</string>
-
     <string name="settings_play">ማጫወቻ</string>
     <string name="settings_auto_play_on_startup">ራስ-አጫውት</string>
     <string name="settings_auto_play_on_startup_on">መተግበሪያው ሲጀምር የመጨረሻውን የሬዲዮ ጣቢያ አጫውት</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">የሬዲዮ ጣቢያዎችን በውጫዊ ማጫወቻ አጫውት</string>
     <string name="settings_play_external_desc_off">የሬዲዮ ጣቢያዎችን በAMARadio አጫውት</string>
     <string name="settings_equalizer">ኢኳላይዘር</string>
-
     <string name="settings_connectivity">ግንኙነት</string>
     <string name="settings_connect_timeout">የግንኙነት ጊዜ ማብቂያ</string>
     <string name="settings_read_timeout">የንባብ ጊዜ ማብቂያ</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">ልክ ያልሆኑ የፕሮክሲ ቅንብሮች ችላ ተብለዋል</string>
     <string name="settings_seconds_format">%d ሰከንዶች</string>
     <string name="settings_milliseconds_format">%d ሚሊሰከንዶች</string>
-
     <string name="settings_pause_when_noisy">የጆሮ ማዳመጫ ሲነቀል አቁም</string>
-
     <string name="settings_auto_resume_do_not_resume">አትቀጥል</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">በባለገመድ ግንኙነት ላይ ቀጥል</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">ባለገመድ የጆሮ ማዳመጫ ሲሰካ መልሶ ማጫወትን ቀጥል</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">በብሉቱዝ ግንኙነት ላይ ቀጥል</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">የብሉቱዝ A2DP መሳሪያ ሲገናኝ መልሶ ማጫወትን ቀጥል</string>
-
     <string name="settings_auto_resume_on_any_connected">በማንኛውም ግንኙነት ላይ ቀጥል</string>
-
     <string name="settings_warn_no_wifi">ያለ ዋይፋይ ማስጠንቀቂያ</string>
     <string name="settings_warn_no_wifi_on">ያለ ዋይፋይ ግንኙነት ሲጫወት አስጠንቅቅ</string>
     <string name="settings_warn_no_wifi_off">የዋይፋይ ግንኙነት በማይኖርበት ጊዜ ማስጠንቀቂያ የለም</string>
-
     <string name="notify_pre_play">በመገናኘት ላይ</string>
     <string name="notify_play">በመጫወት ላይ</string>
     <string name="notify_paused">ቆሟል</string>
     <string name="notify_metered_connection">የተገደበ ግንኙነት</string>
-
     <string name="notify_starred">የሬዲዮ ጣቢያ ወደ ተወዳጆች ታክሏል</string>
     <string name="notify_autostarred">የሬዲዮ ጣቢያ በራስ-ሰር ወደ ተወዳጆች ታክሏል</string>
     <string name="notify_unstarred">የሬዲዮ ጣቢያ ከተወዳጆች ተወግዷል</string>
     <string name="notify_deleted_favorites">ተወዳጆቹ ተሰርዘዋል</string>
     <string name="notify_deleted_history">ታሪኩ ተሰርዟል</string>
-
     <string name="notify_open_link_failure">አገናኙን ለመክፈት ምንም መተግበሪያ አልተገኘም</string>
-
     <string name="notify_station_removed_from_list">1 ተወግዷል</string>
     <string name="action_station_removed_from_list_undo">መልስ</string>
-
     <string name="alert_delete_history">በእርግጥ ታሪኩን መሰረዝ ይፈልጋሉ?</string>
     <string name="alert_delete_favorites">በእርግጥ ሁሉንም ተወዳጆች መሰረዝ ይፈልጋሉ?</string>
     <string name="yes">አዎ</string>
     <string name="no">አይ</string>
-
     <string name="alert_select_player">እባክዎ ማጫወቻ ይምረጡ</string>
     <string name="alert_select_player_name">ስም</string>
     <string name="hostname">የአገልጋይ አድራሻ</string>
     <string name="port">የአውታረ መረብ ወደብ</string>
-
     <string name="alert_press_back_to_exit">ለመውጣት አንዴ ድጋሚ የኋሊት ቁልፍን ይጫኑ</string>
-
     <string name="error_stream_url">የዥረት ዩአርኤል ችግር</string>
     <string name="error_caching_stream">የዥረት መሸጎጫ ችግር</string>
     <string name="error_play_stream">ዥረቱን ማጫወት አልተቻለም</string>
     <string name="error_stream_reconnect_timeout">ከዥረቱ ጋር እንደገና መገናኘት አልተቻለም፡ ጊዜው አልቋል</string>
     <string name="warning_no_network_trying_resume">ምንም የአውታረ መረብ ግንኙነት የለም። ግንኙነቱ ሲመለስ ለመቀጠል እየሞከረ ነው።</string>
     <string name="giving_up_resume">መልሶ ማጫወትን ለመቀጠል የሚደረገው ሙከራ ተቋርጧል</string>
-
     <string name="error_grant_audiofocus">የኦዲዮ ፎከስ ጥያቄ በስርዓቱ አልተፈቀደም</string>
-
     <string name="error_no_equalizer_found">ምንም የኢኳላይዘር መተግበሪያ አልተገኘም</string>
-
-    <string name="player_info_status">ሁኔታ፡&#160;</string>
+    <string name="player_info_status">ሁኔታ፡ </string>
     <string name="player_info_status_stopped">ቆሟል</string>
     <string name="player_info_status_playing">በመጫወት ላይ</string>
     <string name="player_info_transferred">የተላለፈ ውሂብ፡ %1$s</string>
-
     <string name="tab_player_art">የአልበም ምስል</string>
     <string name="tab_player_info">መረጃ</string>
     <string name="tab_player_history">የዘፈን ታሪክ</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">የተበላሸ</string>
     <string name="station_detail_deleted_on_server">ተሰርዟል</string>
-
     <string name="station_details_clicks">%1$d ጠቅታዎች</string>
     <string name="station_details_votes">%1$d ድምጾች</string>
-
     <string name="image_button_disable">አሰናክል</string>
     <string name="image_button_delete">ሰርዝ</string>
     <string name="image_button_more">ተጨማሪ</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">ተወዳጅነት እየቀነሰ ነው</string>
     <string name="icon_click_trend_increasing">ተወዳጅነት እየጨመረ ነው</string>
     <string name="icon_click_trend_stable">ተወዳጅነት የተረጋጋ ነው</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% ከማስታወቂያ ነጻ እና ግላዊ</string>
-
     <string name="action_play_in_external">በውጫዊ ማጫወቻ አጫውት</string>
     <string name="action_choose_external_player">ውጫዊ ማጫወቻ ይምረጡ</string>
-
     <string name="settings_disable_battery_optimization">የበስተጀርባ መልሶ ማጫወት</string>
     <string name="settings_ignore_battery_optimization_summary_on">የባትሪ ማመቻቸት ችላ ተብሏል፣ AMARadio ሁልጊዜ ፎከስን መልሶ ማግኘት መቻል አለበት።</string>
     <string name="settings_ignore_battery_optimization_summary_off">የባትሪ ማመቻቸት ነቅቷል፣ AMARadio ከበስተጀርባ ከሆነ ፎከስን መልሶ ማግኘት ላይችል ይችላል።</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_summary">መተግበሪያውን ከወደዱ እባክዎን በPlay መደብር ላይ ግምገማ ይተው!</string>
     <string name="settings_statistics">ስታቲስቲክስ</string>
     <string name="settings_about">ስለ AMARadio</string>
-
     <string name="description_btn_skip_to_next">ወደ ቀጣዩ ዝለል</string>
     <string name="description_btn_skip_to_previous">ወደ ቀዳሚው ዝለል</string>
-
     <string-array name="weekdays">
         <item>እ</item>
         <item>ሰ</item>
@@ -286,15 +242,12 @@
         <item>ዓ</item>
         <item>ቅ</item>
     </string-array>
-
     <string name="notify_stream_url_copied">የዥረት ዩአርኤል በተሳካ ሁኔታ ተቀድቷል</string>
     <string name="notify_track_info_copied">የዘፈን መረጃ በተሳካ ሁኔታ ተቀድቷል</string>
-
     <string-array name="actions_station_link">
         <item>ድህረ ገጽ ይጎብኙ</item>
         <item>የዥረት ዩአርኤል ቅዳ</item>
     </string-array>
-
     <string name="alert_metered_connection_title">የተገደበ ግንኙነት ተገኝቷል</string>
     <string name="alert_metered_connection_message">የተገደበ ግንኙነት ተጨማሪ ክፍያ ሊያስከትል ይችላል፣ ለመቀጠል \'እሺ\' ይጫኑ።</string>
     <string name="nav_item_statistics">ስታቲስቲክስ</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">ቋንቋ ይምረጡ</string>
     <string name="filter_type_tag">መለያ ይተይቡ…</string>
     <string name="filter_tap_to_configure">ለማዋቀር ይንኩ</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">የሬዲዮ ጣቢያ አርማ</string>
     <string name="accessibility_favorite_selected">ተወዳጅ፣ ተመርጧል</string>
     <string name="accessibility_favorite_not_selected">ተወዳጅ፣ አልተመረጠም</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">የሬዲዮ ጣቢያ አማራጮች</string>
     <string name="not_applicable">N/A</string>
     <string name="accessibility_station_description">ጣቢያ፡ %1$s፣ ቋንቋ፡ %2$s፣ መለያዎች፡ %3$s</string>
-
     <string name="error_no_file_manager">የስርዓት ፋይል አቀናባሪ ማግኘት አልተቻለም። እባክዎ የፋይል አሳሽ መጫኑን እና መንቃቱን ያረጋግጡ።</string>
     <string name="error_no_browser">የድር አሳሽ ማግኘት አልተቻለም። እባክዎ ይህን ሊንክ ለመክፈት አሳሽ ይጫኑ።</string>
     <string name="error_no_homepage">ለዚህ ጣቢያ ምንም መነሻ ገጽ የለም።</string>
@@ -356,19 +305,16 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">ፈጣን የተጫዋች መቆጣጠሪያዎች</string>
     <string name="widget_description_full">የተጫዋች እና የጣቢያ ዝርዝር</string>
-
     <string name="settings_auto_db_update">የበስተጀርባ ውሂብ ማመሳሰል</string>
     <string name="settings_auto_db_update_desc">በ Radio-Browser ኤፒአይ በኩል የጣቢያ ዳታቤዝ በራስ-አዘምን (የሚመከር)።</string>
     <string name="settings_station_click_counter">የሬዲዮ ጣቢያ ጠቅታ ቆጣሪ</string>
     <string name="settings_station_click_counter_desc">ማንነታቸው ሳይታወቅ የመልሶ ማጫወት ክስተቶችን በማጋራት የ Radio-Browser ስታቲስቲክስን ይደግፉ።</string>
     <string name="settings_rate_app_github">በAMARadio እየተዝናኑ ነው?</string>
     <string name="settings_rate_app_github_summary">በ GitHub ላይ ኮከብ ይተው! ሌሎች መተግበሪያውን እንዲያገኙ ያግዛል እና የወደፊት እድገትን ይደግፋል።</string>
-
     <string name="settings_remove_notification_on_stop">ሲቆም ማሳወቂያን ያስወግዱ</string>
     <string name="settings_remove_notification_on_stop_desc">መልሶ ማጫወት ሲቆም የማህደረ መረጃ ማሳወቂያውን በራስ-ሰር ያሰናብቱ።</string>
     <string name="settings_auto_resume_audio_focus">የኦዲዮ ትኩረት ከጠፋ በኋላ ከቆመበት ቀጥል</string>
     <string name="settings_auto_resume_audio_focus_desc">ከስልክ ጥሪዎች፣ ማንቂያዎች ወይም ሌላ የድምጽ ማቆሚያዎች በኋላ መልሶ ማጫወትን በራስ-ሰር ይቀጥሉ</string>
-
     <string name="settings_backup_restore">ምትኬ እና እነበረበት መልስ</string>
     <string name="settings_export_backup">ሙሉ የመጠባበቂያ ፍጠር (ZIP)</string>
     <string name="settings_export_backup_desc">ሁሉንም ተወዳጆች፣ ብጁ ጣቢያዎችን እና የአካባቢ አዶዎችን በአንድ የ ZIP ፋይል ውስጥ ያስቀምጣል</string>
@@ -378,7 +324,6 @@
     <string name="backup_export_error">ምትኬ ማስቀመጥ አልተቻለም</string>
     <string name="backup_import_success">ምትኬ በተሳካ ሁኔታ ተመልሷል</string>
     <string name="backup_import_error">የመጠባበቂያ ወደነበረበት መመለስ አልተሳካም</string>
-
     <string name="database_summary_title">የአካባቢ ዳታቤዝ</string>
     <string name="database_total_stations">ጠቅላላ የሬዲዮ ጣቢያዎች</string>
     <string name="database_last_sync">የመጨረሻው ማመሳሰል</string>
@@ -392,7 +337,6 @@
     <string name="database_error_no_connection">የበይነመረብ ግንኙነት የለም</string>
     <string name="database_error_no_space">በቂ የዲስክ ቦታ የለም</string>
     <string name="database_error_failed">የውሂብ ጎታ ማዘመን አልተሳካም</string>
-
     <string name="settings_disable_battery_optimization_desc">ማያ ገጹ ጠፍቶ መልሶ ማጫወትን ለማስቀጠል የባትሪ አጠቃቀምን ወደ \'ያልተገደበ\' ያዘጋጁ።</string>
     <string name="battery_opt_open_settings">ቅንብሮችን ይክፈቱ</string>
     <string name="battery_opt_later">በኋላ</string>
@@ -401,9 +345,7 @@
     <string name="cast_network_denied">የአካባቢ አውታረ መረብ መዳረሻ ተሰናክሏል። በአቅራቢያ ያሉ መሣሪያዎችን በመተግበሪያ ቅንብሮች ውስጥ ይፍቀዱ፣ ከዚያ Castን እንደገና ይንኩ። በዚህ ስልክ ላይ የሬዲዮ መልሶ ማጫወት እንዳለ ይቆያል።</string>
     <string name="cast_network_settings">ቅንብሮችን ይክፈቱ</string>
     <string name="cast_network_continue">ቀጥል</string>
-
     <string name="action_later">በኋላ</string>
-
     <string name="action_open_file_location">የፋይል ቦታን ክፈት</string>
     <string name="action_record">ቅዳ</string>
     <string name="tab_recordings">ቅጂዎች</string>
@@ -411,7 +353,6 @@
     <string name="error_cannot_open_file">ፋይል መክፈት አልተቻለም</string>
     <string name="error_external_player_not_found">ምንም ውጫዊ የድምጽ ማጫወቻ መተግበሪያ አልተገኘም</string>
     <string name="error_sharing">ማጋራት ላይ ስህተት</string>
-
     <string name="accessibility_reorder">ጣቢያ አንቀሳቅስ</string>
     <string name="action_stop_recording">ቀረጻ አቁም</string>
     <string name="filter_all">ሁሉም</string>
@@ -585,7 +526,7 @@
     <string name="drc_station_use_global">ዓለም አቀፍ ቅንብርን ተጠቀም</string>
     <string name="drc_station_use_global_summary">ዓለም አቀፍ፦ %1$s</string>
     <string name="settings_drc_desc">ድንገተኛ የድምጽ ዝላይዎችን ያለስላሳ ያድርጉ (ለምሳሌ በጸጥታ ፕሮግራሞች ወቅት ጮክ ያሉ ማስታወቂያዎች)</string>
-<string name="label_high">ከፍተኛ</string>
+    <string name="label_high">ከፍተኛ</string>
     <string name="label_low">ዝቅተኛ</string>
     <string name="label_medium">መካከለኛ</string>
     <string name="label_sensitivity">ስሜታዊነት</string>
@@ -631,4 +572,13 @@
     <string name="recording_saf_picker_unavailable">አቃፊ መራጭ በዚህ መሳሪያ ላይ አይገኝም። ቀረጻ በመተግበሪያ ማከማቻ ውስጥ ይቀመጣል።</string>
     <string name="recording_saved_app_storage">ቀረጻ በመተግበሪያ ማከማቻ ውስጥ ተቀምጧል። ወደ የተጋራ ማከማቻ ለመቅዳት በቀረጻዎች ውስጥ "ወደ አቃፊ ላክ" የሚለውን ይጠቀሙ።</string>
     <string name="settings_drc_title">ኮምፕረሰር</string>
+    <string name="backup_export_saved_downloads">ምትኬ ወደ %1$s ተቀምጧል</string>
+    <string name="backup_import_confirm_action">እነበረበት መልስ</string>
+    <string name="backup_import_confirm_message">"%1$s" ወደነበረበት ይመለስ?</string>
+    <string name="backup_import_confirm_title">ምትኬ ወደነበረበት ይመለስ?</string>
+    <string name="backup_import_invalid_file">የተመረጠው ፋይል ትክክለኛ የAMARadio ምትኬ አይደለም</string>
+    <string name="playlist_export_saved_downloads">አጫዋች ዝርዝር ወደ %1$s ተቀምጧል</string>
+    <string name="shake_action_record">የአሁኑን ጣቢያ ይቅረጹ</string>
+    <string name="shake_action_record_desc">መቅዳት ለመጀመር አንዴ ይንቀጥቀጡ፣ ለማቆም እንደገና ይንቀጥቀጡ</string>
+    <string name="shake_recording_started">መቅዳት ተጀምሯል: %1$s</string>
 </resources>

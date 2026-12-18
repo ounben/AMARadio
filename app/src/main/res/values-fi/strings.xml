@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Nimi</string>
     <string name="detail_tags">Tunnisteet</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Pysäytä</string>
     <string name="detail_share">Jaa</string>
     <string name="detail_play_in_AMARadio">Toista AMARadiolla</string>
-
     <string name="action_links">Linkit</string>
     <string name="action_homepage">Kotisivu</string>
     <string name="action_favorite">Suosikki</string>
     <string name="action_starred_add">Lisää suosikkeihin</string>
     <string name="action_starred_remove">Poista suosikeista</string>
-
     <string name="action_station_visit_website">Vieraile verkkosivustolla</string>
     <string name="action_station_copy_stream_url">Kopioi suoratoiston URL</string>
     <string name="action_station_share">Jaa</string>
-
     <string name="action_local">Paikallinen</string>
     <string name="action_skip_to_next">Seuraava</string>
     <string name="action_pause">Tauko</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Kirjoita nimi yllä olevaan kenttään tallentaaksesi tämän näkymän!</string>
     <string name="error_station_load">Ei voitu yhdistää radioasemaan</string>
     <string name="error_list_update">Ei voitu yhdistää Radio-Browser-palvelimeen</string>
-
     <string name="error_no_connection">Internet-yhteyttä ei ole käytettävissä</string>
     <string name="warning_volume_zero">Äänenvoimakkuus on nollassa. Et ehkä kuule mitään.</string>
-
-    <string name="share_action">Jaga radioaseman osoite sovelluksella&#8230;</string>
-
+    <string name="share_action">Jaga radioaseman osoite sovelluksella…</string>
     <string name="nav_item_stations">Radioasemat</string>
     <string name="nav_item_starred">Suosikit</string>
     <string name="nav_item_history">Historia</string>
     <string name="nav_item_settings">Asetukset</string>
-
     <string name="about_text">AMARadio on 100% mainosvapaa ja yksityisyyteen keskittyvä sovellus.\n\nKehitin tämän sovelluksen alun perin äidilleni tarjotakseni hänelle yksinkertaisen, rehellisen radiokokemuksen ilman ärsyttäviä mainoksia tai seurantaa. Siksi AMARadio pysyy aina mainosvapaana – se on lupaus hänelle ja jaettu teidän kaikkien kanssanne.\n\nTämä projekti on fork erinomaisesta RadioDroid-sovelluksesta. Koko koodikanta on siirretty Javasta Kotliniin sen varmistamiseksi, että sovellus pysyy nykyaikaisena ja yhteensopivana tulevien Android-versioiden kanssa.\n\nLähdekoodi on saatavilla osoitteessa: https://github.com/ounben/AMARadio\n\nTämä sovellus käyttää ilmaista radioasemaluetteloa osoitteessa https://www.radio-browser.info .\nKuka tahansa voi lisätä asemia. Se toimii kuin wiki online-radioasemille.\n\nOta yhteyttä: ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nJos pidät ohjelmistosta ja haluat auttaa, lähetä minulle sähköpostia.\nIdeoita uusiin ominaisuuksiin otetaan myös aina vastaan!\n\nTämä sovellus on ilmainen ohjelmisto, joka on lisensoitu GPLv3:lla. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Versio: %1$s</string>
     <string name="detail_star">Lisää suosikkeihin</string>
     <string name="detail_unstar">Poista suosikeista</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
-    <string name="progress_loading">Ladataan&#8230;</string>
-
+    <string name="progress_loading">Ladataan…</string>
     <string name="sleep_timer" formatted="true">Uniajastin: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Pysäytä toisto valitun minuutin kuluttua</string>
     <string name="sleep_timer_apply">Käytä</string>
     <string name="sleep_timer_clear">Tyhjennä</string>
     <string name="nav_item_add_sleep">Uniajastin</string>
-
     <string name="nav_item_save_playlist">Vie suosikit soittolistana</string>
     <string name="nav_item_load_playlist">Tuo suosikit soittolistalta</string>
     <string name="nav_item_save_history_playlist">Vie historia soittolistana</string>
@@ -98,10 +89,9 @@
     <string name="notify_save_playlist_now">Viedään soittolistaa, odota hetki…</string>
     <string name="notify_save_playlist_ok">Soittolista viety onnistuneesti</string>
     <string name="notify_sync_list_deleted_entries">%1$d/%2$d paikallisesta asemasta luettelossa merkitty palvelimelta puuttuviksi</string>
-
     <string name="searchpreference_clear_history">Tyhjennä historia</string>
     <string name="searchpreference_no_results">Ei tuloksia</string>
-    <string name="searchpreference_search">Hae&#8230;</string>
+    <string name="searchpreference_search">Hae…</string>
     <string name="settings_appearance">Ulkoasu</string>
     <string name="settings_theme_selection_title">Teema</string>
     <string name="theme_light">Vaalea</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Järjestelmän oletus</string>
     <string name="ui_scale_large">Suuri</string>
     <string name="ui_scale_extra_large">Erittäin suuri</string>
-
     <string name="settings_interaction">Vuorovaikutus</string>
     <string name="settings_single_use_tags">Näytä harvinaiset tunnisteet</string>
     <string name="settings_single_use_tags_desc_off">Harvoin käytettyjä tunnisteita ei näytetä</string>
     <string name="settings_single_use_tags_desc_on">Harvoin käytetyt tunnisteet näytetään</string>
-
     <string name="settings_show_broken">Rikkinäiset radioasemat</string>
     <string name="settings_show_broken_on">Näytä rikkinäiset radioasemat luetteloissa</string>
     <string name="settings_show_broken_off">Piilota rikkinäiset radioasemat luetteloissa</string>
-
     <string name="settings_startup_behaviour">Käynnistyskäyttäytyminen</string>
     <string name="action_grid_view">Ruudukkonäkymä</string>
     <string name="action_list_view">Luettelonäkymä</string>
-
     <string name="startup_action_title">Käynnistystoiminto</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Näytä kaikki radioasemat</string>
     <string name="startup_show_favorites">Näytä suosikit</string>
     <string name="startup_show_history">Näytä historia</string>
     <string name="startup_show_last_view">Viimeisin näkymä</string>
-
     <string name="settings_load_icons">Näytä radioasemien kuvakkeet</string>
     <string name="settings_load_icons_on">Kuvakkeet ladataan</string>
     <string name="settings_load_icons_off">Kuvakkeita ei ladata</string>
-
     <string name="settings_auto_favorite">Automaattiset suosikit</string>
     <string name="settings_auto_favorite_on">Lisää asemat automaattisesti suosikkeihin toistettaessa</string>
     <string name="settings_auto_favorite_off">Älä lisää asemia automaattisesti suosikkeihin toistettaessa</string>
-
     <string name="settings_play">Soitin</string>
     <string name="settings_auto_play_on_startup">Automaattinen toisto</string>
     <string name="settings_auto_play_on_startup_on">Toista viimeisin radioasema käynnistettäessä</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Toista radioasemia ulkoisella soittimella</string>
     <string name="settings_play_external_desc_off">Toista radioasemia AMARadiolla</string>
     <string name="settings_equalizer">Taajuuskorjain</string>
-
     <string name="settings_connectivity">Yhteydet</string>
     <string name="settings_connect_timeout">Yhteyden aikakatkaisu</string>
     <string name="settings_read_timeout">Lukemisen aikakatkaisu</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Sivuutettiin virheelliset välityspalvelimen asetukset</string>
     <string name="settings_seconds_format">%d sekuntia</string>
     <string name="settings_milliseconds_format">%d millisekuntia</string>
-
     <string name="settings_pause_when_noisy">Tauko kuulokkeiden irrottamisen yhteydessä</string>
-
     <string name="settings_auto_resume_do_not_resume">Älä jatka</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Jatka langallisessa yhteydessä</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Jatka toistoa, kun langalliset kuulokkeet kytketään</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Jatka Bluetooth-yhteydessä</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Jatka toistoa, kun Bluetooth A2DP -laite kytketään</string>
-
     <string name="settings_auto_resume_on_any_connected">Jatka millä tahansa yhteydellä</string>
-
     <string name="settings_warn_no_wifi">Varoitus ilman Wi-Fi-yhteyttä</string>
     <string name="settings_warn_no_wifi_on">Varoita, kun toistetaan ilman Wi-Fi-yhteyttä</string>
     <string name="settings_warn_no_wifi_off">Ei varoitusta, kun Wi-Fi-yhteyttä ei ole</string>
-
     <string name="notify_pre_play">Yhdistetään</string>
     <string name="notify_play">Toistetaan</string>
     <string name="notify_paused">Tauko</string>
     <string name="notify_metered_connection">Maksullinen yhteys</string>
-
     <string name="notify_starred">Radioasema lisätty suosikkeihin</string>
     <string name="notify_autostarred">Radioasema lisättiin automaattisesti suosikkeihin</string>
     <string name="notify_unstarred">Radioasema poistettu suosikeista</string>
     <string name="notify_deleted_favorites">Suosikit tyhjennetty</string>
     <string name="notify_deleted_history">Historia tyhjennetty</string>
-
     <string name="notify_open_link_failure">Sovellusta linkin avaamiseen ei löytynyt</string>
-
     <string name="notify_station_removed_from_list">1 poistettu</string>
     <string name="action_station_removed_from_list_undo">KUMOA</string>
-
     <string name="alert_delete_history">Haluatko varmasti tyhjentää historian?</string>
     <string name="alert_delete_favorites">Haluatko varmasti poistaa kaikki suosikit?</string>
     <string name="yes">Kyllä</string>
     <string name="no">Ei</string>
-
     <string name="alert_select_player">Valitse ohjelma</string>
     <string name="alert_select_player_name">Nimi</string>
     <string name="hostname">Palvelimen osoite</string>
     <string name="port">Verkkoportti</string>
-
     <string name="alert_press_back_to_exit">Paina takaisin vielä kerran poistuaksesi</string>
-
     <string name="error_stream_url">Ongelma suoratoiston URL-osoitteessa</string>
     <string name="error_caching_stream">Ongelma suoratoiston puskuroinnissa</string>
     <string name="error_play_stream">Suoratoistoa ei voida toistaa</string>
     <string name="error_stream_reconnect_timeout">Suoratoistoon ei voitu yhdistää uudelleen: aikakatkaisu</string>
     <string name="warning_no_network_trying_resume">Ei verkkoyhteyttä. Yritetään jatkaa, kun yhteys palaa.</string>
     <string name="giving_up_resume">Toiston jatkamisyrityksestä luovuttu</string>
-
     <string name="error_grant_audiofocus">Järjestelmä hylkäsi äänen kohdennuspyynnön</string>
-
     <string name="error_no_equalizer_found">Taajuuskorjainsovellusta ei löytynyt</string>
-
-    <string name="player_info_status">Tila:&#160;</string>
+    <string name="player_info_status">Tila: </string>
     <string name="player_info_status_stopped">pysäytetty</string>
     <string name="player_info_status_playing">toistaa</string>
     <string name="player_info_transferred">Siirretty data: %1$s</string>
-
     <string name="tab_player_art">Albumin kuvitus</string>
     <string name="tab_player_info">Tiedot</string>
     <string name="tab_player_history">Kappalehistoria</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">RIKKI</string>
     <string name="station_detail_deleted_on_server">POISTETTU</string>
-
     <string name="station_details_clicks">%1$d klikkausta</string>
     <string name="station_details_votes">%1$d ääntä</string>
-
     <string name="image_button_disable">Poista käytöstä</string>
     <string name="image_button_delete">Poista</string>
     <string name="image_button_more">Lisää</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Suosio laskee</string>
     <string name="icon_click_trend_increasing">Suosio kasvaa</string>
     <string name="icon_click_trend_stable">Suosio vakaa</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% mainosvapaa &amp; yksityinen</string>
-
     <string name="action_play_in_external">Toista ulkoisella soittimella</string>
     <string name="action_choose_external_player">Valitse ulkoinen soitin</string>
-
     <string name="settings_disable_battery_optimization">Taustatoisto</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Muuta</string>
@@ -271,28 +229,23 @@
     <string name="settings_rate_app_summary">Jos pidät sovelluksesta, jätä arvostelu Play Kauppaan!</string>
     <string name="settings_statistics">Tilastot</string>
     <string name="settings_about">Tietoa AMARadiosta</string>
-
     <string name="description_btn_skip_to_next">Siirry seuraavaan</string>
     <string name="description_btn_skip_to_previous">Siirry edelliseen</string>
-
-    <string-array name="weekdays">        
-        <item>S</item>        
-        <item>M</item>        
-        <item>T</item>        
-        <item>K</item>        
-        <item>T</item>        
-        <item>P</item>        
+    <string-array name="weekdays">
+        <item>S</item>
+        <item>M</item>
+        <item>T</item>
+        <item>K</item>
+        <item>T</item>
+        <item>P</item>
         <item>L</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Suoratoiston URL kopioitu onnistuneesti</string>
     <string name="notify_track_info_copied">Kappaleen tiedot kopioitu onnistuneesti</string>
-
     <string-array name="actions_station_link">
         <item>Vieraile verkkosivustolla</item>
         <item>Kopioi suoratoiston URL</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Maksullinen yhteys havaittu</string>
     <string name="alert_metered_connection_message">Maksullinen yhteys voi aiheuttaa lisäkustannuksia. Jatka painamalla \'OK\'.</string>
     <string name="nav_item_statistics">Tilastot</string>
@@ -311,17 +264,14 @@
     <string name="sort_lastchange">Viimeisin muutos</string>
     <string name="filter_select_country">Valitse maa</string>
     <string name="filter_select_language">Valitse kieli</string>
-    <string name="filter_type_tag">Kirjoita tunniste&#8230;</string>
+    <string name="filter_type_tag">Kirjoita tunniste…</string>
     <string name="filter_tap_to_configure">Napauta konfiguroidaksesi</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Radioaseman logo</string>
     <string name="accessibility_favorite_selected">Suosikki, valittu</string>
     <string name="accessibility_favorite_not_selected">Suosikki, ei valittu</string>
@@ -338,7 +288,6 @@
     <string name="accessibility_station_options">Radioaseman asetukset</string>
     <string name="not_applicable">n/a</string>
     <string name="accessibility_station_description">Asema: %1$s, Kieli: %2$s, Tunnisteet: %3$s</string>
-
     <string name="error_no_file_manager">Järjestelmän tiedostonhallintaa ei löytynyt. Varmista, että tiedostojen hallintaohjelma on asennettu ja käytössä.</string>
     <string name="error_no_browser">Verkkoselainta ei löytynyt. Asenna selain avataksesi tämän linkin.</string>
     <string name="error_no_homepage">Tälle radioasemalle ei ole saatavilla kotisivua</string>
@@ -354,19 +303,16 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Soittimen nopeat ohjaimet</string>
     <string name="widget_description_full">Soitin ja radioasemaluettelo</string>
-
     <string name="settings_auto_db_update">Taustatietojen synkronointi</string>
     <string name="settings_auto_db_update_desc">Päivitä radioasematietokanta automaattisesti Radio-Browser API:n kautta (suositus).</string>
     <string name="settings_station_click_counter">Radioaseman napsautuslaskuri</string>
     <string name="settings_station_click_counter_desc">Tue Radio-Browser-tilastoja jakamalla taustatoistotapahtumia nimettömästi.</string>
     <string name="settings_rate_app_github">Nautitko AMARadosta?</string>
     <string name="settings_rate_app_github_summary">Jätä tähti GitHubiin! Se auttaa muita löytämään sovelluksen ja tukee tulevaa kehitystä.</string>
-
     <string name="settings_remove_notification_on_stop">Poista ilmoitus pysäytettäessä</string>
     <string name="settings_remove_notification_on_stop_desc">Hylkää mediailmoitus automaattisesti, kun toisto pysäytetään</string>
     <string name="settings_auto_resume_audio_focus">Jatka äänen tarkennuksen häviämisen jälkeen</string>
     <string name="settings_auto_resume_audio_focus_desc">Jatka toistoa automaattisesti puhelun, hälytyksen tai muun äänen pysähtymisen jälkeen</string>
-
     <string name="settings_backup_restore">Varmuuskopiointi ja palautus</string>
     <string name="settings_export_backup">Luo täydellinen varmuuskopio (ZIP)</string>
     <string name="settings_export_backup_desc">Tallentaa kaikki suosikit, mukautetut asemat ja kuvakkeet ZIP-tiedostoon</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Varmuuskopion tallennus epäonnistui</string>
     <string name="backup_import_success">Varmuuskopio palautettu onnistuneesti</string>
     <string name="backup_import_error">Varmuuskopion palautus epäonnistui</string>
-
     <string name="database_summary_title">Paikallinen tietokanta</string>
     <string name="database_total_stations">Radioasemia yhteensä</string>
     <string name="database_last_sync">Viimeisin päivitys</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Ei internet-yhteyttä</string>
     <string name="database_error_no_space">Ei riittävästi levytilaa</string>
     <string name="database_error_failed">Tietokannan päivitys epäonnistui</string>
-
     <string name="settings_disable_battery_optimization_desc">Jotta toisto jatkuu näytön ollessa sammutettuna, aseta akun käyttöarvoksi \'Rajoittamaton\'.</string>
     <string name="battery_opt_open_settings">Avaa asetukset</string>
     <string name="battery_opt_later">Myöhemmin</string>
-
     <string name="cast_network_title">Etsi Cast-laitteet</string>
     <string name="cast_network_reason">Salli pääsy paikalliseen verkkoon, jotta voit löytää Wi-Fisi Cast-kaiuttimia ja televisioita ja muodostaa niihin yhteyden. Kun olet sallinut pääsyn, valitse laite napauttamalla Cast uudelleen.</string>
     <string name="cast_network_denied">Paikallisverkkoyhteys on poistettu käytöstä. Salli Nearby-laitteet sovellusasetuksissa ja napauta sitten Cast uudelleen. Radion toisto tällä puhelimella on edelleen käytettävissä.</string>
     <string name="cast_network_settings">Avaa asetukset</string>
     <string name="cast_network_continue">Jatka</string>
-
     <string name="action_later">Myöhemmin</string>
-
     <string name="action_open_file_location">Avaa tiedoston sijainti</string>
     <string name="action_record">Tallentaa</string>
     <string name="tab_recordings">Tallenteet</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Tiedostoa ei voi avata</string>
     <string name="error_external_player_not_found">Ulkoista äänisoitinsovellusta ei löytynyt</string>
     <string name="error_sharing">Virhe jakamisessa</string>
-
     <string name="accessibility_reorder">Siirrä asemaa</string>
     <string name="action_stop_recording">Lopeta tallennus</string>
     <string name="filter_all">Kaikki</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Käytä yleistä asetusta</string>
     <string name="drc_station_use_global_summary">Yleinen: %1$s</string>
     <string name="settings_drc_desc">Tasoittaa äkillisiä äänenvoimakkuuden hyppyjä (esim. kovat mainokset hiljaisten ohjelmien aikana)</string>
-<string name="label_high">Korkea</string>
+    <string name="label_high">Korkea</string>
     <string name="label_low">Matala</string>
     <string name="label_medium">Keskitaso</string>
     <string name="label_sensitivity">Herkkyys</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Kansionvalitsin ei ole käytettävissä tällä laitteella. Tallenne tallennetaan sovelluksen tallennustilaan.</string>
     <string name="recording_saved_app_storage">Tallenne on tallennettu sovelluksen tallennustilaan. Kopioi se jaettuun tallennustilaan valitsemalla Tallenteet-kohdassa "Vie kansioon".</string>
     <string name="settings_drc_title">Kompressori</string>
+    <string name="backup_export_saved_downloads">Varmuuskopio tallennettu kohteeseen %1$s</string>
+    <string name="backup_import_confirm_action">Palauta</string>
+    <string name="backup_import_confirm_message">Palautetaanko "%1$s"?</string>
+    <string name="backup_import_confirm_title">Palauta varmuuskopio?</string>
+    <string name="backup_import_invalid_file">Valittu tiedosto ei ole kelvollinen AMARadio-varmuuskopio</string>
+    <string name="playlist_export_saved_downloads">Soittolista tallennettu kohteeseen %1$s</string>
+    <string name="shake_action_record">Tallenna nykyinen asema</string>
+    <string name="shake_action_record_desc">Ravista kerran aloittaaksesi tallennuksen, ravista uudelleen lopettaaksesi</string>
+    <string name="shake_recording_started">Tallennus aloitettu: %1$s</string>
 </resources>

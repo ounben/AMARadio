@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Emri</string>
     <string name="detail_tags">Etiketat</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Ndalo</string>
     <string name="detail_share">Shpërndaj</string>
     <string name="detail_play_in_AMARadio">Luaj në AMARadio</string>
-
     <string name="action_links">Linqe</string>
     <string name="action_homepage">Faqja kryesore</string>
     <string name="action_favorite">I preferuar</string>
     <string name="action_starred_add">Shto te të preferuarat</string>
     <string name="action_starred_remove">Hiq nga të preferuarat</string>
-
     <string name="action_station_visit_website">Vizito faqen e internetit</string>
     <string name="action_station_copy_stream_url">Kopjo URL-në e transmetimit</string>
     <string name="action_station_share">Shpërndaj</string>
-
     <string name="action_local">Lokal</string>
     <string name="action_skip_to_next">Tjetri</string>
     <string name="action_pause">Pauzë</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Shkruani një emër në fushën më sipër për të ruajtur këtë pamje!</string>
     <string name="error_station_load">Nuk mund të lidhej me stacionin radiofonik</string>
     <string name="error_list_update">Nuk mund të lidhej me serverin e Radio-Browser</string>
-
     <string name="error_no_connection">Nuk ka lidhje interneti të disponueshme.</string>
     <string name="warning_volume_zero">Vëllimi është në zero. Mund të mos dëgjoni asgjë.</string>
-
     <string name="share_action">Shpërndaj linkun e stacionit radiofonik me…</string>
-
     <string name="nav_item_stations">Stacionet Radiofonike</string>
     <string name="nav_item_starred">Të preferuarat</string>
     <string name="nav_item_history">Historia</string>
     <string name="nav_item_settings">Cilësimet</string>
-
     <string name="about_text">AMARadio është 100% pa reklama dhe i fokusuar te privatësia.\n\nFillimisht e zhvillova këtë aplikacion për nënën time për t\'i ofruar asaj një përvojë radioje të thjeshtë dhe të ndershme pa reklama apo gjurmim të bezdisshëm. Kjo është arsyeja pse AMARadio do të mbetet gjithmonë pa reklama – është një premtim ndaj saj, i ndarë me të gjithë ju.\n\nKy projekt është një fork i RadioDroid. I gjithë kodi është migruar nga Java në Kotlin për të siguruar që aplikacioni të mbetet modern dhe i pajtueshëm me versionet e ardhshme të Android.\n\nKodi burim është i disponueshëm në: https://github.com/ounben/AMARadio\n\nKy aplikacion përdor direktorinë falas të stacioneve radio në https://www.radio-browser.info .\nÇdokush mund të shtojë stacione në të. Funksionon si një wiki për stacionet radio online.\n\nKontakt: ben@ounben.com\n\nGjurmuesi i gabimeve: https://github.com/ounben/AMARadio/issues\n\nNëse ju pëlqen softueri dhe dëshironi të ndihmoni, mos ngurroni të më dërgoni një email.\nGjithashtu idetë për funksione të reja janë gjithmonë të mirëseardhura!\n\nKy aplikacion është softuer i lirë, i licencuar sipas GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Versioni: %1$s</string>
     <string name="detail_star">Shto te të preferuarat</string>
     <string name="detail_unstar">Hiq nga të preferuarat</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">Duke u ngarkuar…</string>
-
     <string name="sleep_timer" formatted="true">Kohëmatësi i gjumit: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Ndalo luajtjen pas minutës së zgjedhur</string>
     <string name="sleep_timer_apply">Apliko</string>
     <string name="sleep_timer_clear">Pastro</string>
     <string name="nav_item_add_sleep">Kohëmatësi i gjumit</string>
-
     <string name="nav_item_save_playlist">Eksporto të preferuarat si listë dëgjimi</string>
     <string name="nav_item_load_playlist">Importo të preferuarat nga lista e dëgjimit</string>
     <string name="nav_item_save_history_playlist">Eksporto historinë si listë dëgjimi</string>
@@ -91,14 +82,13 @@
     <string name="error_invalid_file_name">Emër skedari i pavlefshëm</string>
     <string name="label_button_cancel">Anulo</string>
     <string name="label_button_overwrite">Mbishkruaj</string>
-    <string name="notify_load_playlist_nok">Nuk mund të importohej nga %1$s&#47;%2$s</string>
-    <string name="notify_load_playlist_now">Duke importuar nga %1$s&#47;%2$s, ju lutem prisni.</string>
-    <string name="notify_load_playlist_ok">U importuan %1$d stacione nga %2$s&#47;%3$s</string>
-    <string name="notify_save_playlist_nok">Nuk mund të eksportohej në %1$s&#47;%2$s</string>
-    <string name="notify_save_playlist_now">Duke eksportuar në %1$s&#47;%2$s, ju lutem prisni.</string>
-    <string name="notify_save_playlist_ok">Eksportimi në %1$s&#47;%2$s u krye me sukses</string>
+    <string name="notify_load_playlist_nok">Nuk mund të importohej nga %1$s/%2$s</string>
+    <string name="notify_load_playlist_now">Duke importuar nga %1$s/%2$s, ju lutem prisni.</string>
+    <string name="notify_load_playlist_ok">U importuan %1$d stacione nga %2$s/%3$s</string>
+    <string name="notify_save_playlist_nok">Nuk mund të eksportohej në %1$s/%2$s</string>
+    <string name="notify_save_playlist_now">Duke eksportuar në %1$s/%2$s, ju lutem prisni.</string>
+    <string name="notify_save_playlist_ok">Eksportimi në %1$s/%2$s u krye me sukses</string>
     <string name="notify_sync_list_deleted_entries">%1$d nga %2$d stacione lokale në listë u shënuan si jo-ekzistente në server</string>
-
     <string name="searchpreference_clear_history">Pastro historinë</string>
     <string name="searchpreference_no_results">Nuk u gjet asnjë rezultat</string>
     <string name="searchpreference_search">Kërko…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Standardi i Sistemit</string>
     <string name="ui_scale_large">I madh</string>
     <string name="ui_scale_extra_large">Shumë i madh</string>
-
     <string name="settings_interaction">Bashkëveprimi</string>
     <string name="settings_single_use_tags">Shfaq etiketat e përdorura rrallë</string>
     <string name="settings_single_use_tags_desc_off">Etiketat e përdorura rrallë nuk do të shfaqen</string>
     <string name="settings_single_use_tags_desc_on">Etiketat e përdorura rrallë do të shfaqen</string>
-
     <string name="settings_show_broken">Stacionet radiofonike të prishura</string>
     <string name="settings_show_broken_on">Shfaq stacionet radiofonike të prishura në lista</string>
     <string name="settings_show_broken_off">Mos shfaq stacionet radiofonike të prishura në lista</string>
-
     <string name="settings_startup_behaviour">Sjellja në Fillim</string>
     <string name="action_grid_view">Pamja me rrjetë</string>
     <string name="action_list_view">Pamja me listë</string>
-
     <string name="startup_action_title">Veprimi në fillim</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Shfaq të gjitha stacionet radiofonike</string>
     <string name="startup_show_favorites">Shfaq të preferuarat</string>
     <string name="startup_show_history">Shfaq historinë</string>
     <string name="startup_show_last_view">Pamja e fundit</string>
-
     <string name="settings_load_icons">Shfaq ikonat e stacioneve radiofonike</string>
     <string name="settings_load_icons_on">Ikonat do të shkarkohen</string>
     <string name="settings_load_icons_off">Ikonat nuk do të shkarkohen</string>
-
     <string name="settings_auto_favorite">Auto-preferuarat</string>
     <string name="settings_auto_favorite_on">Shto stacionet radiofonike automatikisht te të preferuarat kur luhen</string>
     <string name="settings_auto_favorite_off">Mos shto stacionet radiofonike automatikisht te të preferuarat kur luhen</string>
-
     <string name="settings_play">Luajtësi</string>
     <string name="settings_auto_play_on_startup">Auto-luaj</string>
     <string name="settings_auto_play_on_startup_on">Luaj stacionin radiofonik të fundit në fillim</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Luaj stacionet radiofonike me luajtës të jashtëm</string>
     <string name="settings_play_external_desc_off">Luaj stacionet radiofonike me AMARadio</string>
     <string name="settings_equalizer">Ekualizuesi</string>
-
     <string name="settings_connectivity">Lidhshmëria</string>
     <string name="settings_connect_timeout">Koha e pritjes së lidhjes</string>
     <string name="settings_read_timeout">Koha e pritjes së leximit</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">U shpërfillën cilësimet e pavlefshme të proxy-t</string>
     <string name="settings_seconds_format">%d sekonda</string>
     <string name="settings_milliseconds_format">%d milisekonda</string>
-
     <string name="settings_pause_when_noisy">Ndalo kur hiqen kufjet</string>
-
     <string name="settings_auto_resume_do_not_resume">Mos vazhdo</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Vazhdo në lidhje me tel</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Vazhdo riprodhimin kur futen kufjet me tel</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Vazhdo në lidhje Bluetooth</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Vazhdo riprodhimin kur lidhet pajisja Bluetooth A2DP</string>
-
     <string name="settings_auto_resume_on_any_connected">Vazhdo në çdo lidhje</string>
-
     <string name="settings_warn_no_wifi">Paralajmërim pa Wi-Fi</string>
     <string name="settings_warn_no_wifi_on">Paralajmëro kur luhet pa lidhje Wi-Fi</string>
     <string name="settings_warn_no_wifi_off">Pa paralajmërim kur nuk ka lidhje Wi-Fi</string>
-
     <string name="notify_pre_play">Duke u lidhur</string>
     <string name="notify_play">Duke luajtur</string>
     <string name="notify_paused">Në pauzë</string>
     <string name="notify_metered_connection">Lidhje me matje</string>
-
     <string name="notify_starred">Stacioni radiofonik u shtua te të preferuarat</string>
     <string name="notify_autostarred">Stacioni radiofonik u shtua automatikisht te të preferuarat</string>
     <string name="notify_unstarred">Stacioni radiofonik u hoq nga të preferuarat</string>
     <string name="notify_deleted_favorites">Të preferuarat u fshinë</string>
     <string name="notify_deleted_history">Historia u fshi</string>
-
     <string name="notify_open_link_failure">Nuk u gjet asnjë aplikacion për të hapur linkun</string>
-
     <string name="notify_station_removed_from_list">1 i hequr</string>
     <string name="action_station_removed_from_list_undo">ZMBRAPS</string>
-
     <string name="alert_delete_history">A dëshironi vërtet të fshini historinë?</string>
     <string name="alert_delete_favorites">A dëshironi vërtet të fshini të gjitha të preferuarat?</string>
     <string name="yes">Po</string>
     <string name="no">Jo</string>
-
     <string name="alert_select_player">Ju lutemi zgjidhni një luajtës</string>
     <string name="alert_select_player_name">Emri</string>
     <string name="hostname">Adresa e serverit</string>
     <string name="port">Porta e rrjetit</string>
-
     <string name="alert_press_back_to_exit">Shtypni mbrapa edhe një herë për të dalë</string>
-
     <string name="error_stream_url">Problem me URL-në e transmetimit</string>
     <string name="error_caching_stream">Problem me caching e transmetimit</string>
     <string name="error_play_stream">Nuk mund të luhej transmetimi</string>
     <string name="error_stream_reconnect_timeout">Nuk mund të rilidhej me transmetimin: mbaroi koha</string>
     <string name="warning_no_network_trying_resume">Nuk ka lidhje rrjeti. Duke u përpjekur të rifillojë kur të kthehet lidhja.</string>
     <string name="giving_up_resume">Duke hequr dorë nga përpjekja për të rifilluar riprodhimin</string>
-
     <string name="error_grant_audiofocus">Kërkesa për audio focus nuk u miratua nga sistemi</string>
-
     <string name="error_no_equalizer_found">Nuk u gjet asnjë aplikacion ekualizues</string>
-
-    <string name="player_info_status">Statusi:&#160;</string>
+    <string name="player_info_status">Statusi: </string>
     <string name="player_info_status_stopped">ndaluar</string>
     <string name="player_info_status_playing">duke luajtur</string>
     <string name="player_info_transferred">Të dhënat e transferuara: %1$s</string>
-
     <string name="tab_player_art">Kopertina</string>
     <string name="tab_player_info">Informacione</string>
     <string name="tab_player_history">Historia e këngëve</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">I PRISHUR</string>
     <string name="station_detail_deleted_on_server">I FSHIRË</string>
-
     <string name="station_details_clicks">%1$d klikime</string>
     <string name="station_details_votes">%1$d vota</string>
-
     <string name="image_button_disable">Çaktivizo</string>
     <string name="image_button_delete">Fshij</string>
     <string name="image_button_more">Më shumë</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Popullariteti në rënie</string>
     <string name="icon_click_trend_increasing">Popullariteti në rritje</string>
     <string name="icon_click_trend_stable">Popullaritet stabil</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% pa reklama &amp; privat</string>
-
     <string name="action_play_in_external">Luaj në luajtës të jashtëm</string>
     <string name="action_choose_external_player">Zgjidh luajtësin e jashtëm</string>
-
     <string name="settings_disable_battery_optimization">Luajtja në sfond</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Të tjera</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">Lini një yll në GitHub! Ai i ndihmon të tjerët të zbulojnë aplikacionin dhe mbështet zhvillimin e ardhshëm.</string>
     <string name="settings_statistics">Statistikat</string>
     <string name="settings_about">Rreth AMARadio</string>
-
     <string name="description_btn_skip_to_next">Kalo te tjetri</string>
     <string name="description_btn_skip_to_previous">Kalo te parapraku</string>
-
     <string-array name="weekdays">
         <item>D</item>
         <item>H</item>
@@ -286,15 +242,12 @@
         <item>P</item>
         <item>S</item>
     </string-array>
-
     <string name="notify_stream_url_copied">URL-ja e transmetimit u kopjua me sukses</string>
     <string name="notify_track_info_copied">Informacioni i këngës u kopjua me sukses</string>
-
     <string-array name="actions_station_link">
         <item>Vizito faqen e internetit</item>
         <item>Kopjo URL-në e transmetimit</item>
     </string-array>
-
     <string name="alert_metered_connection_title">U detektua lidhje me matje</string>
     <string name="alert_metered_connection_message">Lidhja me matje mund të shkaktojë kosto shtesë, shtypni \'OK\' për të vazhduar.</string>
     <string name="nav_item_statistics">Statistikat</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">Zgjidh gjuhën</string>
     <string name="filter_type_tag">Shkruani etiketën…</string>
     <string name="filter_tap_to_configure">Prekni për të konfiguruar</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Logotipa e stacionit radiofonik</string>
     <string name="accessibility_favorite_selected">E preferuar, e zgjedhur</string>
     <string name="accessibility_favorite_not_selected">E preferuar, e pazgjedhur</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">Opsionet e stacionit radiofonik</string>
     <string name="not_applicable">n/a</string>
     <string name="accessibility_station_description">Stacioni: %1$s, Gjuha: %2$s, Etiketat: %3$s</string>
-
     <string name="error_no_file_manager">Nuk mund të gjente një menaxher skedari të sistemit. Sigurohuni që një eksplorues skedari të jetë i instaluar dhe aktivizuar.</string>
     <string name="error_no_browser">Nuk mund të gjente një shfletues uebi. Ju lutemi instaloni një shfletues për të hapur këtë lidhje.</string>
     <string name="error_no_homepage">Nuk ka faqe kryesore të disponueshme për këtë stacion radiofonik</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Kontrolle të shpejta të luajtësit</string>
     <string name="widget_description_full">Lexuesi dhe lista e stacioneve radiofonike</string>
-
     <string name="settings_auto_db_update">Sinkronizimi i të dhënave në sfond</string>
     <string name="settings_auto_db_update_desc">Përditëso automatikisht bazën e të dhënave të stacionit nëpërmjet API-së së Radio-Browser (rekomandohet).</string>
     <string name="settings_station_click_counter">Numëruesi i klikimeve të stacionit radiofonik</string>
     <string name="settings_station_click_counter_desc">Mbështetni statistikat e Radio-Browser duke ndarë në mënyrë anonime ngjarjet e dëgjimit.</string>
-
     <string name="settings_remove_notification_on_stop">Hiq njoftimin kur ndalohet</string>
     <string name="settings_remove_notification_on_stop_desc">Hiq automatikisht njoftimin e medias kur dëgjimi ndalohet</string>
     <string name="settings_auto_resume_audio_focus">Rifilloni pas humbjes së fokusit audio</string>
     <string name="settings_auto_resume_audio_focus_desc">Rifilloni automatikisht riprodhimin pas telefonatave, alarmeve ose ndalimeve të tjera audio</string>
-
     <string name="settings_backup_restore">Ruajtja dhe rikthimi</string>
     <string name="settings_export_backup">Krijo kopje të plotë ruajtjeje (ZIP)</string>
     <string name="settings_export_backup_desc">Ruan të gjitha të preferuarat, stacionet e personalizuara dhe ikonat në një skedar ZIP</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Ruajtja e kopjes dështoi</string>
     <string name="backup_import_success">Rikthimi i kopjes u krye me sukses</string>
     <string name="backup_import_error">Rikthimi i kopjes dështoi</string>
-
     <string name="database_summary_title">Baza e të dhënave lokale</string>
     <string name="database_total_stations">Gjithsej stacione radiofonike</string>
     <string name="database_last_sync">Përditësimi i fundit</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Nuk ka lidhje interneti</string>
     <string name="database_error_no_space">Hapësirë e pamjaftueshme në disk</string>
     <string name="database_error_failed">Përditësimi i bazës së të dhënave dështoi</string>
-
     <string name="settings_disable_battery_optimization_desc">Për të vazhduar dëgjimin kur ekrani është i fikur, vendosni përdorimin e baterisë në \'Pa kufizime\'.</string>
     <string name="battery_opt_open_settings">Hap cilësimet</string>
     <string name="battery_opt_later">Më vonë</string>
-
     <string name="cast_network_title">Gjeni pajisjet e Cast</string>
     <string name="cast_network_reason">Lejo qasjen në rrjetin lokal për të gjetur dhe lidhur me altoparlantët dhe televizorët Cast në Wi-Fi. Pasi të keni lejuar aksesin, trokitni sërish Transmeto për të zgjedhur një pajisje.</string>
     <string name="cast_network_denied">Qasja në rrjetin lokal është çaktivizuar. Lejo pajisjet në afërsi te cilësimet e aplikacionit dhe më pas trokit sërish Transmeto. Riprodhimi i radios në këtë telefon mbetet i disponueshëm.</string>
     <string name="cast_network_settings">Hap cilësimet</string>
     <string name="cast_network_continue">Vazhdoni</string>
-
     <string name="action_later">Më vonë</string>
-
     <string name="action_open_file_location">Hap vendndodhjen e skedarit</string>
     <string name="action_record">Regjistro</string>
     <string name="tab_recordings">Regjistrimet</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Skedari nuk mund të hapet</string>
     <string name="error_external_player_not_found">Nuk u gjet asnjë aplikacion i jashtëm i riprodhuesit audio</string>
     <string name="error_sharing">Gabim në ndarjen</string>
-
     <string name="accessibility_reorder">Zhvendos stacionin</string>
     <string name="action_stop_recording">Ndalo regjistrimin</string>
     <string name="filter_all">Të gjitha</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Përdor cilësimin global</string>
     <string name="drc_station_use_global_summary">Global: %1$s</string>
     <string name="settings_drc_desc">Zbut rritjet e papritura të volumit (p.sh. reklama me zë të lartë gjatë emisioneve të qeta)</string>
-<string name="label_high">E lartë</string>
+    <string name="label_high">E lartë</string>
     <string name="label_low">E ulët</string>
     <string name="label_medium">E mesme</string>
     <string name="label_sensitivity">Ndjeshmëria</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Zgjedhësi i dosjeve nuk është i disponueshëm në këtë pajisje. Regjistrimi do të ruhet në hapësirën e aplikacionit.</string>
     <string name="recording_saved_app_storage">Regjistrimi u ruajt në hapësirën e aplikacionit. Përdor "Eksporto në dosje" te Regjistrimet për ta kopjuar në hapësirën e përbashkët.</string>
     <string name="settings_drc_title">Kompresor</string>
+    <string name="backup_export_saved_downloads">Kopja rezervë u ruajt në %1$s</string>
+    <string name="backup_import_confirm_action">Rivendos</string>
+    <string name="backup_import_confirm_message">Të rivendoset "%1$s"?</string>
+    <string name="backup_import_confirm_title">Të rivendoset kopja rezervë?</string>
+    <string name="backup_import_invalid_file">Skedari i zgjedhur nuk është një kopje rezervë e vlefshme e AMARadio</string>
+    <string name="playlist_export_saved_downloads">Lista e luajtjes u ruajt në %1$s</string>
+    <string name="shake_action_record">Regjistro stacionin aktual</string>
+    <string name="shake_action_record_desc">Shkundni një herë për të filluar regjistrimin, shkundni sërish për të ndaluar</string>
+    <string name="shake_recording_started">Regjistrimi filloi: %1$s</string>
 </resources>

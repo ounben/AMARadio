@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Jina</string>
     <string name="detail_tags">Lebo</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Simama</string>
     <string name="detail_share">Shiriki</string>
     <string name="detail_play_in_AMARadio">Cheza katika AMARadio</string>
-
     <string name="action_links">Viungo</string>
     <string name="action_homepage">Ukurasa wa nyumbani</string>
     <string name="action_favorite">Kipendwa</string>
     <string name="action_starred_add">Ongeza kwenye vipendwa</string>
     <string name="action_starred_remove">Ondoa kwenye vipendwa</string>
-
     <string name="action_station_visit_website">Tembelea Tovuti</string>
     <string name="action_station_copy_stream_url">Nakili URL ya Mtiririko</string>
     <string name="action_station_share">Shiriki</string>
-
     <string name="action_local">Ya ndani</string>
     <string name="action_skip_to_next">Inayofuata</string>
     <string name="action_pause">Sitisha</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Andika jina kwenye uwanja hapo juu ili kuhifadhi mtazamo huu!</string>
     <string name="error_station_load">Haikuweza kuunganishwa na kituo cha redio</string>
     <string name="error_list_update">Haikuweza kuunganishwa na seva ya Radio-Browser</string>
-
     <string name="error_no_connection">Hakuna muunganisho wa intaneti unaopatikana.</string>
     <string name="warning_volume_zero">Sauti iko kwenye sifuri. Huenda usisikie chochote.</string>
-
     <string name="share_action">Shiriki kiungo cha kituo cha redio na…</string>
-
     <string name="nav_item_stations">Vituo vya Redio</string>
     <string name="nav_item_starred">Vipendwa</string>
     <string name="nav_item_history">Historia</string>
     <string name="nav_item_settings">Mipangilio</string>
-
     <string name="about_text">AMARadio haina matangazo 100% na imezingatia faragha.\n\nMimi awali nilitengeneza programu hii kwa ajili ya mama yangu ili kumpa uzoefu rahisi na wa kweli wa redio bila matangazo ya kero au ufuatiliaji. Hii ndiyo sababu AMARadio itabaki bila matangazo daima – ni ahadi kwake, iliyoshirikiwa nanyi nyote.\n\nMradi huu ni fork ya RadioDroid. Kanuni nzima imehama kutoka Java hadi Kotlin ili kuhakikisha programu inabaki ya kisasa na inaendana na matoleo ya baadaye ya Android.\n\nSource code inapatikana katika: https://github.com/ounben/AMARadio\n\nProgramu hii inatumia saraka ya kituo cha redio cha bure katika https://www.radio-browser.info .\nKila mtu anaweza kuongeza vituo kwake. Inafanya kazi kama wiki kwa vituo vya redio mtandaoni.\n\nWasiliana: ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nIkiwa unapenda programu na unataka kusaidia, jisikie huru kunitumia barua pepe.\nPia mawazo kwa vipengele vipya yanathaminiwa daima!\n\nProgramu hii ni programu huru, iliyopewa leseni chini ya GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Toleo: %1$s</string>
     <string name="detail_star">Ongeza kwenye vipendwa</string>
     <string name="detail_unstar">Futa kwenye vipendwa</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">Inapakia…</string>
-
     <string name="sleep_timer" formatted="true">Kipima muda cha kulala: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Acha kucheza baada ya dakika iliyochaguliwa</string>
     <string name="sleep_timer_apply">Tumia</string>
     <string name="sleep_timer_clear">Futa</string>
     <string name="nav_item_add_sleep">Kipima muda cha kulala</string>
-
     <string name="nav_item_save_playlist">Hamisha vipendwa kama orodha ya kucheza</string>
     <string name="nav_item_load_playlist">Ingiza vipendwa kutoka kwenye orodha ya kucheza</string>
     <string name="nav_item_save_history_playlist">Hamisha historia kama orodha ya kucheza</string>
@@ -91,14 +82,13 @@
     <string name="error_invalid_file_name">Jina la faili si sahihi</string>
     <string name="label_button_cancel">Ghairi</string>
     <string name="label_button_overwrite">Badilisha</string>
-    <string name="notify_load_playlist_nok">Haikuweza kuingiza kutoka %1$s&#47;%2$s</string>
-    <string name="notify_load_playlist_now">Inaingiza kutoka %1$s&#47;%2$s, tafadhali subiri.</string>
-    <string name="notify_load_playlist_ok">Imeingiza vituo %1$d kutoka %2$s&#47;%3$s</string>
-    <string name="notify_save_playlist_nok">Haikuweza kuhamisha kwenda %1$s&#47;%2$s</string>
-    <string name="notify_save_playlist_now">Inahamisha kwenda %1$s&#47;%2$s, tafadhali subiri.</string>
-    <string name="notify_save_playlist_ok">Imehamishwa kwenda %1$s&#47;%2$s kwa mafanikio</string>
+    <string name="notify_load_playlist_nok">Haikuweza kuingiza kutoka %1$s/%2$s</string>
+    <string name="notify_load_playlist_now">Inaingiza kutoka %1$s/%2$s, tafadhali subiri.</string>
+    <string name="notify_load_playlist_ok">Imeingiza vituo %1$d kutoka %2$s/%3$s</string>
+    <string name="notify_save_playlist_nok">Haikuweza kuhamisha kwenda %1$s/%2$s</string>
+    <string name="notify_save_playlist_now">Inahamisha kwenda %1$s/%2$s, tafadhali subiri.</string>
+    <string name="notify_save_playlist_ok">Imehamishwa kwenda %1$s/%2$s kwa mafanikio</string>
     <string name="notify_sync_list_deleted_entries">%1$d kati ya %2$d ya vituo vya ndani kwenye orodha vimetiwa alama kama havipo kwenye seva</string>
-
     <string name="searchpreference_clear_history">Futa historia</string>
     <string name="searchpreference_no_results">Hakuna matokeo</string>
     <string name="searchpreference_search">Tafuta…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Kiwango cha Mfumo</string>
     <string name="ui_scale_large">Kubwa</string>
     <string name="ui_scale_extra_large">Kubwa Sana</string>
-
     <string name="settings_interaction">Uingiliano</string>
     <string name="settings_single_use_tags">Onyesha lebo zinazotumiwa mara chache</string>
     <string name="settings_single_use_tags_desc_off">Lebo zinazotumiwa mara chache hazitaonyeshwa</string>
     <string name="settings_single_use_tags_desc_on">Lebo zinazotumiwa mara chache zitaonyeshwa</string>
-
     <string name="settings_show_broken">Vituo vya redio vilivyoharibika</string>
     <string name="settings_show_broken_on">Onyesha vituo vya redio vilivyoharibika kwenye orodha</string>
     <string name="settings_show_broken_off">Usionyeshe vituo vya redio vilivyoharibika kwenye orodha</string>
-
     <string name="settings_startup_behaviour">Tabia ya Kuanza</string>
     <string name="action_grid_view">Mwonekano wa Gridi</string>
     <string name="action_list_view">Mwonekano wa Orodha</string>
-
     <string name="startup_action_title">Hatua ya kuanza</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Onyesha vituo vyote vya redio</string>
     <string name="startup_show_favorites">Onyesha vipendwa</string>
     <string name="startup_show_history">Onyesha historia</string>
     <string name="startup_show_last_view">Mtazamo wa mwisho</string>
-
     <string name="settings_load_icons">Onyesha ikon za kituo cha redio</string>
     <string name="settings_load_icons_on">Ikon zitapakuliwa</string>
     <string name="settings_load_icons_off">Ikon hazitapakuliwa</string>
-
     <string name="settings_auto_favorite">Vipendwa vya kiotomatiki</string>
     <string name="settings_auto_favorite_on">Ongeza vituo vya redio kiotomatiki kwenye vipendwa wakati unacheza</string>
     <string name="settings_auto_favorite_off">Usiongeze vituo vya redio kiotomatiki kwenye vipendwa wakati unacheza</string>
-
     <string name="settings_play">Mchezaji</string>
     <string name="settings_auto_play_on_startup">Cheza kiotomatiki</string>
     <string name="settings_auto_play_on_startup_on">Cheza kituo cha redio cha mwisho unapoanza</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Cheza vituo vya redio na mchezaji wa nje</string>
     <string name="settings_play_external_desc_off">Cheza vituo vya redio na AMARadio</string>
     <string name="settings_equalizer">Equalizer</string>
-
     <string name="settings_connectivity">Uunganishaji</string>
     <string name="settings_connect_timeout">Muda wa kuunganisha umekwisha</string>
     <string name="settings_read_timeout">Muda wa kusoma umekwisha</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Imepuuzwa mipangilio ya proxy isiyo sahihi</string>
     <string name="settings_seconds_format">sekunde %d</string>
     <string name="settings_milliseconds_format">milisetikundi %d</string>
-
     <string name="settings_pause_when_noisy">Sitisha wakati vichwa vya habari vimezimwa</string>
-
     <string name="settings_auto_resume_do_not_resume">Usianze tena</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Anza tena kwenye unganisho la waya</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Anza tena kucheza wakati vichwa vya habari vya waya vimechomekwa</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Anza tena kwenye unganisho la Bluetooth</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Anza tena kucheza wakati kifaa cha Bluetooth A2DP kimeunganishwa</string>
-
     <string name="settings_auto_resume_on_any_connected">Anza tena kwenye unganisho lolote</string>
-
     <string name="settings_warn_no_wifi">Onyo la kuzima Wi-Fi</string>
     <string name="settings_warn_no_wifi_on">Onyesha onyo wakati unacheza bila unganisho la Wi-Fi</string>
     <string name="settings_warn_no_wifi_off">Hakuna onyo wakati hauko kwenye unganisho la Wi-Fi</string>
-
     <string name="notify_pre_play">Inaunganisha</string>
     <string name="notify_play">Inacheza</string>
     <string name="notify_paused">Imesitishwa</string>
     <string name="notify_metered_connection">Muunganisho uliopimwa</string>
-
     <string name="notify_starred">Kituo cha redio kimeongezwa kwenye vipendwa</string>
     <string name="notify_autostarred">Kituo cha redio kimeongezwa kiotomatiki kwenye vipendwa</string>
     <string name="notify_unstarred">Kituo cha redio kimeondolewa kwenye vipendwa</string>
     <string name="notify_deleted_favorites">Vipendwa vimefutwa</string>
     <string name="notify_deleted_history">Historia imefutwa</string>
-
     <string name="notify_open_link_failure">Hakuna programu iliyopatikana kufungua kiungo</string>
-
     <string name="notify_station_removed_from_list">1 Imeondolewa</string>
     <string name="action_station_removed_from_list_undo">UNDO</string>
-
     <string name="alert_delete_history">Je, kweli unataka kufuta historia?</string>
     <string name="alert_delete_favorites">Je, kweli unataka kufuta vipendwa vyote?</string>
     <string name="yes">Ndiyo</string>
     <string name="no">Hapana</string>
-
     <string name="alert_select_player">Tafadhali chagua mchezaji</string>
     <string name="alert_select_player_name">Jina</string>
     <string name="hostname">Anwani ya seva</string>
     <string name="port">Lango la mtandao</string>
-
     <string name="alert_press_back_to_exit">Bonyeza nyuma mara moja zaidi ili kutoka</string>
-
     <string name="error_stream_url">Tatizo la URL ya Mtiririko</string>
     <string name="error_caching_stream">Tatizo la kuhifadhi mtiririko</string>
     <string name="error_play_stream">Haikuwezi kucheza mtiririko</string>
     <string name="error_stream_reconnect_timeout">Haikuwezi kuunganisha tena kwenye mtiririko: muda umekwisha</string>
     <string name="warning_no_network_trying_resume">Hakuna muunganisho wa mtandao. Inajaribu kuanza tena wakati muunganisho unarudi.</string>
     <string name="giving_up_resume">Kuacha jaribio la kuanza tena uchezaji</string>
-
     <string name="error_grant_audiofocus">Ombi la kuzingatia sauti halikukubaliwa na mfumo</string>
-
     <string name="error_no_equalizer_found">Hakuna programu ya kusawazisha iliyopatikana</string>
-
-    <string name="player_info_status">Hali:&#160;</string>
+    <string name="player_info_status">Hali: </string>
     <string name="player_info_status_stopped">imesimama</string>
     <string name="player_info_status_playing">inacheza</string>
     <string name="player_info_transferred">Data iliyohamishwa: %1$s</string>
-
     <string name="tab_player_art">Sanaa ya albamu</string>
     <string name="tab_player_info">Maelezo</string>
     <string name="tab_player_history">Historia ya nyimbo</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">IMEHARIBIKA</string>
     <string name="station_detail_deleted_on_server">IMEFUTWA</string>
-
     <string name="station_details_clicks">mibofyo %1$d</string>
     <string name="station_details_votes">kura %1$d</string>
-
     <string name="image_button_disable">Zima</string>
     <string name="image_button_delete">Futa</string>
     <string name="image_button_more">Zaidi</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Umaarufu unapungua</string>
     <string name="icon_click_trend_increasing">Umaarufu unaongezeka</string>
     <string name="icon_click_trend_stable">Umaarufu uko thabiti</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% Bila Matangazo &amp; Ya Faragha</string>
-
     <string name="action_play_in_external">Cheza katika mchezaji wa nje</string>
     <string name="action_choose_external_player">Chagua mchezaji wa nje</string>
-
     <string name="settings_disable_battery_optimization">Uchezaji wa Chini Chini</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Nyingine</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">Acha nyota kwenye GitHub! Husaidia wengine kugundua programu na kusaidia usanidi wa siku zijazo.</string>
     <string name="settings_statistics">Takwimu</string>
     <string name="settings_about">Kuhusu AMARadio</string>
-
     <string name="description_btn_skip_to_next">Ruka hadi inayofuata</string>
     <string name="description_btn_skip_to_previous">Ruka hadi iliyopita</string>
-
     <string-array name="weekdays">
         <item>P</item>
         <item>J</item>
@@ -286,15 +242,12 @@
         <item>I</item>
         <item>J</item>
     </string-array>
-
     <string name="notify_stream_url_copied">URL ya mtiririko imenakiliwa kwa mafanikio</string>
     <string name="notify_track_info_copied">Maelezo ya wimbo yamenakiliwa kwa mafanikio</string>
-
     <string-array name="actions_station_link">
         <item>Tembelea Tovuti</item>
         <item>Nakili URL ya Mtiririko</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Muunganisho uliopimwa umegunduliwa</string>
     <string name="alert_metered_connection_message">Muunganisho uliopimwa unaweza kusababisha gharama za ziada, bonyeza \'Sawa\' ili kuendelea.</string>
     <string name="nav_item_statistics">Takwimu</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">Chagua Lugha</string>
     <string name="filter_type_tag">Andika Lebo…</string>
     <string name="filter_tap_to_configure">Gusa ili kusanidi</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Nembo ya kituo cha redio</string>
     <string name="accessibility_favorite_selected">Kipendwa, kimechaguliwa</string>
     <string name="accessibility_favorite_not_selected">Kipendwa, hakijachaguliwa</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">Chaguo za kituo cha redio</string>
     <string name="not_applicable">haipatikani</string>
     <string name="accessibility_station_description">Kituo: %1$s, Lugha: %2$s, Lebo: %3$s</string>
-
     <string name="error_no_file_manager">Haikuweza kupata kidhibiti faili cha mfumo. Tafadhali hakikisha kuwa kichunguzi cha faili kimesakinishwa na kuwezeshwa.</string>
     <string name="error_no_browser">Haikuweza kupata kivinjari. Tafadhali sakinisha kivinjari ili kufungua kiungo hiki.</string>
     <string name="error_no_homepage">Hakuna ukurasa wa nyumbani unaopatikana kwa kituo hiki cha redio</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Vidhibiti vya haraka vya kicheza sauti</string>
     <string name="widget_description_full">Kicheza sauti na orodha ya vituo vya redio</string>
-
     <string name="settings_auto_db_update">Usawazishaji wa Data ya Mandharinyuma</string>
     <string name="settings_auto_db_update_desc">Sasisha hifadhidata ya kituo kiotomatiki kupitia API ya Radio-Browser (inapendekezwa).</string>
     <string name="settings_station_click_counter">Kaunta ya kubofya kituo cha redio</string>
     <string name="settings_station_click_counter_desc">Tumia takwimu za Radio-Browser kwa kushiriki matukio ya uchezaji sauti bila kujulikana.</string>
-
     <string name="settings_remove_notification_on_stop">Ondoa arifa inapowekwa kando</string>
     <string name="settings_remove_notification_on_stop_desc">Ondoa arifa ya media kiotomatiki wakati uchezaji unaposimama</string>
     <string name="settings_auto_resume_audio_focus">Endelea baada ya kupoteza umakini wa sauti</string>
     <string name="settings_auto_resume_audio_focus_desc">Rejesha uchezaji kiotomatiki baada ya simu, kengele au sauti zingine kusimama</string>
-
     <string name="settings_backup_restore">Hifadhi na Rejesha</string>
     <string name="settings_export_backup">Unda Hifadhi Kamili (ZIP)</string>
     <string name="settings_export_backup_desc">Inahifadhi vipendwa vyote, vituo maalum na aikoni kwenye faili ya ZIP</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Imeshindwa kuhifadhi hifadhi</string>
     <string name="backup_import_success">Hifadhi imerejeshwa kwa mafanikio</string>
     <string name="backup_import_error">Imeshindwa kurejesha hifadhi</string>
-
     <string name="database_summary_title">Hifadhidata ya Ndani</string>
     <string name="database_total_stations">Jumla ya Vituo vya Redio</string>
     <string name="database_last_sync">Masasisho ya Mwisho</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Hakuna muunganisho wa intaneti</string>
     <string name="database_error_no_space">Nafasi haitoshi kwenye diski</string>
     <string name="database_error_failed">Usasisho wa hifadhidata umeshindwa</string>
-
     <string name="settings_disable_battery_optimization_desc">Ili kuendelea kucheza skrini ikiwa imezimwa, weka matumizi ya betri kuwa \'Bila Vikwazo\'.</string>
     <string name="battery_opt_open_settings">Fungua Mipangilio</string>
     <string name="battery_opt_later">Baadaye</string>
-
     <string name="cast_network_title">Pata vifaa vya Cast</string>
     <string name="cast_network_reason">Ruhusu ufikiaji wa mtandao wa ndani ili kupata na kuunganisha kwa spika za Cast na TV kwenye Wi-Fi yako. Baada ya kuruhusu ufikiaji, gusa Cast tena ili kuchagua kifaa.</string>
     <string name="cast_network_denied">Ufikiaji wa mtandao wa ndani umezimwa. Ruhusu vifaa vya Karibu katika mipangilio ya programu, kisha uguse Cast tena. Uchezaji wa redio kwenye simu hii bado unapatikana.</string>
     <string name="cast_network_settings">Fungua mipangilio</string>
     <string name="cast_network_continue">Endelea</string>
-
     <string name="action_later">Baadaye</string>
-
     <string name="action_open_file_location">Fungua eneo la faili</string>
     <string name="action_record">Rekodi</string>
     <string name="tab_recordings">Rekodi</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Haiwezi kufungua faili</string>
     <string name="error_external_player_not_found">Hakuna programu ya kicheza sauti ya nje iliyopatikana</string>
     <string name="error_sharing">Hitilafu kushiriki</string>
-
     <string name="accessibility_reorder">Hamisha kituo</string>
     <string name="action_stop_recording">Simamisha kurekodi</string>
     <string name="filter_all">Zote</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Tumia mpangilio wa kimataifa</string>
     <string name="drc_station_use_global_summary">Kimataifa: %1$s</string>
     <string name="settings_drc_desc">Hulainisha ongezeko la ghafla la sauti (k.m. matangazo makali wakati wa vipindi tulivu)</string>
-<string name="label_high">Juu</string>
+    <string name="label_high">Juu</string>
     <string name="label_low">Chini</string>
     <string name="label_medium">Wastani</string>
     <string name="label_sensitivity">Unyeti</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Kiteua folda hakipatikani kwenye kifaa hiki. Rekodi itahifadhiwa kwenye hifadhi ya programu.</string>
     <string name="recording_saved_app_storage">Rekodi imehifadhiwa kwenye hifadhi ya programu. Tumia "Hamisha kwenye folda" katika Rekodi ili kuinakili kwenye hifadhi iliyoshirikiwa.</string>
     <string name="settings_drc_title">Kifinyizi</string>
+    <string name="backup_export_saved_downloads">Hifadhi rudufu imehifadhiwa kwenye %1$s</string>
+    <string name="backup_import_confirm_action">Rejesha</string>
+    <string name="backup_import_confirm_message">Rejesha "%1$s"?</string>
+    <string name="backup_import_confirm_title">Rejesha hifadhi rudufu?</string>
+    <string name="backup_import_invalid_file">Faili iliyochaguliwa si hifadhi rudufu halali ya AMARadio</string>
+    <string name="playlist_export_saved_downloads">Orodha ya kucheza imehifadhiwa kwenye %1$s</string>
+    <string name="shake_action_record">Rekodi kituo cha sasa</string>
+    <string name="shake_action_record_desc">Tikisa mara moja ili kuanza kurekodi, tikisa tena ili kusimamisha</string>
+    <string name="shake_recording_started">Kurekodi kumeanza: %1$s</string>
 </resources>

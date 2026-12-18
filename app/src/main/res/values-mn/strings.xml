@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Нэр</string>
     <string name="detail_tags">Шошго</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Зогсоох</string>
     <string name="detail_share">Хуваалцах</string>
     <string name="detail_play_in_AMARadio">AMARadio-р тоглуулах</string>
-
     <string name="action_links">Холбоосууд</string>
     <string name="action_homepage">Нүүр хуудас</string>
     <string name="action_favorite">Дуртай</string>
     <string name="action_starred_add">Дуртайд нэмэх</string>
     <string name="action_starred_remove">Дуртайхаас хасах</string>
-
     <string name="action_station_visit_website">Веб сайтад зочлох</string>
     <string name="action_station_copy_stream_url">Урсгалын URL хуулах</string>
     <string name="action_station_share">Хуваалцах</string>
-
     <string name="action_local">Локал</string>
     <string name="action_skip_to_next">Дараах</string>
     <string name="action_pause">Түр зогсоох</string>
@@ -47,7 +44,6 @@
     <string name="action_edit">Засах</string>
     <string name="action_copy_info">Мэдээллийг хуулах</string>
     <string name="action_rename_tab">Цонхны нэрийг өөрчлөх</string>
-
     <string name="error_filter_name_required">Эхлээд энэ шүүлтүүрийн цонхны нэрийг оруулна уу</string>
     <string name="confirm_delete_filter_tab">\"%1$s\" шүүлтүүрийг устгахдаа итгэлтэй байна уу?</string>
     <string name="filter_empty_title">Өөрийн радио сувгийн жагсаалтыг үүсгээрэй</string>
@@ -57,33 +53,26 @@
     <string name="filter_empty_sort_by">Эрэмбэлэх:</string>
     <string name="filter_empty_sort_desc">Даралт, Цагаан толгой, Санал эсвэл Сүүлчийн өөрчлөлт</string>
     <string name="filter_empty_hint">Энэ харагдацыг хадгалахын тулд дээд талын талбарт нэр бичээрэй!</string>
-
     <string name="error_station_load">Радио станцад холбогдож чадсангүй</string>
     <string name="error_list_update">Radio-Browser серверт холбогдож чадсангүй</string>
-
     <string name="error_no_connection">Интернет холболт алга.</string>
     <string name="warning_volume_zero">Дууны хэмжээ тэглэгдсэн байна. Та юу ч сонсохгүй байж магадгүй.</string>
-
     <string name="share_action">Радио станцын холбоосыг хуваалцах…</string>
-
     <string name="nav_item_stations">Радио станцууд</string>
     <string name="nav_item_starred">Дуртай</string>
     <string name="nav_item_history">Түүх</string>
     <string name="nav_item_settings">Тохиргоо</string>
-
     <string name="about_text">AMARadio нь 100% сурталчилгаагүй ба хувийн нууцыг хамгаалахад чиглэсэн.\n\nБи энэхүү аппликейшнийг ээждээ зориулж, төвөгтэй сурталчилгаа ба мөрдлөггүйгээр радио сонсох хялбар боломжийг олгохын тулд бүтээсэн. Тиймээс AMARadio нь үргэлж сурталчилгаагүй байх болно – энэ бол та бүхэнтэй хуваалцаж буй амлалт юм.\n\nЭнэхүү төсөл нь RadioDroid төслийн са салаа (fork) юм. Кодыг бүхэлд нь Java-с Kotlin руу шилжүүлсэн.\n\nБастапқы код: https://github.com/ounben/AMARadio\n\nЭнэхүү апп нь https://www.radio-browser.info дээрх үнэгүй радио станцын лавлахыг ашигладаг.\n\nХолбоо барих: ben@ounben.com\n\nАлдааны мэдээлэл: https://github.com/ounben/AMARadio/issues\n\nЭнэхүү апп нь GPLv3 лицензтэй үнэгүй программ юм. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Хувилбар: %1$s</string>
     <string name="detail_star">Дуртайд нэмэх</string>
     <string name="detail_unstar">Дуртайхаас хасах</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">Уншиж байна…</string>
-
     <string name="sleep_timer" formatted="true">Унтах таймер: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Сонгосон хугацааны дараа тоглуулахыг зогсоох</string>
     <string name="sleep_timer_apply">Ашиглах</string>
     <string name="sleep_timer_clear">Цэвэрлэх</string>
     <string name="nav_item_add_sleep">Унтах таймер</string>
-
     <string name="nav_item_save_playlist">Дуртайнуудыг жагсаалт болгон экспортлох</string>
     <string name="nav_item_load_playlist">Жагсаалтаас дуртайг импортлох</string>
     <string name="nav_item_save_history_playlist">Түүхийг жагсаалт болгон экспортлох</string>
@@ -93,14 +82,13 @@
     <string name="error_invalid_file_name">Буруу файлын нэр</string>
     <string name="label_button_cancel">Цуцлах</string>
     <string name="label_button_overwrite">Дахин бичих</string>
-    <string name="notify_load_playlist_nok">%1$s&#47;%2$s-с импортлох боломжгүй</string>
-    <string name="notify_load_playlist_now">%1$s&#47;%2$s-с импортлож байна, түр хүлээнэ үү.</string>
-    <string name="notify_load_playlist_ok">%2$s&#47;%3$s-с %1$d радио станц импортлогдлоо</string>
-    <string name="notify_save_playlist_nok">%1$s&#47;%2$s руу экспортлох боломжгүй</string>
-    <string name="notify_save_playlist_now">%1$s&#47;%2$s руу экспортлож байна, түр хүлээнэ үү.</string>
-    <string name="notify_save_playlist_ok">%1$s&#47;%2$s руу амжилттай экспортлогдлоо</string>
+    <string name="notify_load_playlist_nok">%1$s/%2$s-с импортлох боломжгүй</string>
+    <string name="notify_load_playlist_now">%1$s/%2$s-с импортлож байна, түр хүлээнэ үү.</string>
+    <string name="notify_load_playlist_ok">%2$s/%3$s-с %1$d радио станц импортлогдлоо</string>
+    <string name="notify_save_playlist_nok">%1$s/%2$s руу экспортлох боломжгүй</string>
+    <string name="notify_save_playlist_now">%1$s/%2$s руу экспортлож байна, түр хүлээнэ үү.</string>
+    <string name="notify_save_playlist_ok">%1$s/%2$s руу амжилттай экспортлогдлоо</string>
     <string name="notify_sync_list_deleted_entries">Жагсаалт дахь %2$d дотоод станцаас %1$d нь серверт байхгүй гэж тэмдэглэгдсэн</string>
-
     <string name="searchpreference_clear_history">Түүхийг цэвэрлэх</string>
     <string name="searchpreference_no_results">Илэрц олдсонгүй</string>
     <string name="searchpreference_search">Хайх…</string>
@@ -119,35 +107,28 @@
     <string name="ui_scale_standard">Системийн стандарт</string>
     <string name="ui_scale_large">Том</string>
     <string name="ui_scale_extra_large">Маш том</string>
-
     <string name="settings_interaction">Харьцах</string>
     <string name="settings_single_use_tags">Ховор ашиглагддаг шошго харуулах</string>
     <string name="settings_single_use_tags_desc_off">Ховор ашиглагддаг шошго харагдахгүй</string>
     <string name="settings_single_use_tags_desc_on">Ховор ашиглагддаг шошго харагдана</string>
-
     <string name="settings_show_broken">Ажиллахгүй байгаа радио станцууд</string>
     <string name="settings_show_broken_on">Жагсаалтад ажиллахгүй байгаа радио станцуудыг харуулах</string>
     <string name="settings_show_broken_off">Жагсаалтад ажиллахгүй байгаа радио станцуудыг харуулахгүй</string>
-
     <string name="settings_startup_behaviour">Эхлүүлэх үеийн үйлдэл</string>
     <string name="action_grid_view">Торон харагдац</string>
     <string name="action_list_view">Жагсаалтан харагдац</string>
-
     <string name="startup_action_title">Эхлүүлэх үеийн үйлдэл</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Бүх радио станцыг харуулах</string>
     <string name="startup_show_favorites">Дуртай зүйлсийг харуулах</string>
     <string name="startup_show_history">Түүхийг харуулах</string>
     <string name="startup_show_last_view">Сүүлчийн харагдац</string>
-
     <string name="settings_load_icons">Радио станцын дүрсийг харуулах</string>
     <string name="settings_load_icons_on">Дүрсүүд татагдана</string>
     <string name="settings_load_icons_off">Дүрсүүд татагдахгүй</string>
-
     <string name="settings_auto_favorite">Автоматаар дуртайд нэмэх</string>
     <string name="settings_auto_favorite_on">Тоглуулах үед радио станцыг автоматаар дуртайд нэмэх</string>
     <string name="settings_auto_favorite_off">Тоглуулах үед радио станцыг автоматаар дуртайд нэмэхгүй</string>
-
     <string name="settings_play">Тоглуулагч</string>
     <string name="settings_auto_play_on_startup">Автоматаар тоглуулах</string>
     <string name="settings_auto_play_on_startup_on">Апп эхлэхэд сүүлчийн радио станцыг тоглуулах</string>
@@ -161,7 +142,6 @@
     <string name="settings_play_external_desc_on">Радио станцуудыг гадаад тоглуулагчаар тоглуулах</string>
     <string name="settings_play_external_desc_off">Радио станцуудыг AMARadio-р тоглуулах</string>
     <string name="settings_equalizer">Эквалайзер</string>
-
     <string name="settings_connectivity">Холболт</string>
     <string name="settings_connect_timeout">Холболтын хугацаа дуусах</string>
     <string name="settings_read_timeout">Унших хугацаа дуусах</string>
@@ -178,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Буруу прокси тохиргоог хэрэгсэхгүй болголоо</string>
     <string name="settings_seconds_format">%d секунд</string>
     <string name="settings_milliseconds_format">%d миллисекунд</string>
-
     <string name="settings_pause_when_noisy">Чихэвч салгахад түр зогсоох</string>
-
     <string name="settings_auto_resume_do_not_resume">Үргэлжлүүлэхгүй</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Утастай холболтод үргэлжлүүлэх</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Утастай чихэвч залгахад тоглуулахыг үргэлжлүүлэх</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Bluetooth холболтод үргэлжлүүлэх</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Bluetooth A2DP төхөөрөмж холбогдоход тоглуулахыг үргэлжлүүлэх</string>
-
     <string name="settings_auto_resume_on_any_connected">Аливаа холболтод үргэлжлүүлэх</string>
-
     <string name="settings_warn_no_wifi">Wi-Fi холболтгүй үеийн анхааруулга</string>
     <string name="settings_warn_no_wifi_on">Wi-Fi холболтгүй тоглуулах үед анхааруулах</string>
     <string name="settings_warn_no_wifi_off">Wi-Fi холболтгүй байсан ч анхааруулахгүй</string>
-
     <string name="notify_pre_play">Холбогдож байна</string>
     <string name="notify_play">Тоглож байна</string>
     <string name="notify_paused">Түр зогссон</string>
     <string name="notify_metered_connection">Төлбөртэй холболт</string>
-
     <string name="notify_starred">Радио станц дуртайд нэмэгдлээ</string>
     <string name="notify_autostarred">Радио станц автоматаар дуртайд нэмэгдлээ</string>
     <string name="notify_unstarred">Радио станц дуртайхаас хасагдлаа</string>
     <string name="notify_deleted_favorites">Дуртай зүйлс устгагдлаа</string>
     <string name="notify_deleted_history">Түүх устгагдлаа</string>
-
     <string name="notify_open_link_failure">Холбоосыг нээх аппликейшн олдсонгүй</string>
-
     <string name="notify_station_removed_from_list">1 радио станц хасагдлаа</string>
     <string name="action_station_removed_from_list_undo">БУЦААХ</string>
-
     <string name="alert_delete_history">Түүхийг устгахдаа итгэлтэй байна уу?</string>
     <string name="alert_delete_favorites">Бүх дуртайг устгахдаа итгэлтэй байна уу?</string>
     <string name="yes">Тийм</string>
     <string name="no">Үгүй</string>
-
     <string name="alert_select_player">Тоглуулагчийг сонгоно уу</string>
     <string name="alert_select_player_name">Нэр</string>
     <string name="hostname">Серверийн хаяг</string>
     <string name="port">Сүлжээний порт</string>
-
     <string name="alert_press_back_to_exit">Гарахын тулд \"Буцах\" товчийг дахин нэг дарна уу</string>
-
     <string name="error_stream_url">Урсгалын URL асуудалтай байна</string>
     <string name="error_caching_stream">Урсгал кэшлэхэд асуудал гарлаа</string>
     <string name="error_play_stream">Урсгалыг тоглуулах боломжгүй байна</string>
     <string name="error_stream_reconnect_timeout">Урсгалд дахин холбогдож чадсангүй: хугацаа дууссан</string>
     <string name="warning_no_network_trying_resume">Сүлжээний холболт алга. Холболт сэргэхэд үргэлжлүүлнэ.</string>
     <string name="giving_up_resume">Тоглуулахыг үргэлжлүүлэх оролдлогыг зогсоолоо</string>
-
     <string name="error_grant_audiofocus">Систем аудио фокусын зөвшөөрөл өгсөнгүй</string>
-
     <string name="error_no_equalizer_found">Эквалайзер апп олдсонгүй</string>
-
-    <string name="player_info_status">Төлөв:&#160;</string>
+    <string name="player_info_status">Төлөв: </string>
     <string name="player_info_status_stopped">зогссон</string>
     <string name="player_info_status_playing">тоглож байна</string>
     <string name="player_info_transferred">Дамжуулсан дата: %1$s</string>
-
     <string name="tab_player_art">Альбомын зураг</string>
     <string name="tab_player_info">Мэдээлэл</string>
     <string name="tab_player_history">Дууны түүх</string>
-
     <string name="station_detail_bitrate">%1$d kbps</string>
     <string name="station_detail_broken">АЖИЛЛАХГҮЙ</string>
     <string name="station_detail_deleted_on_server">УСТГАГДСАН</string>
-
     <string name="station_details_clicks">%1$d даралт</string>
     <string name="station_details_votes">%1$d санал</string>
-
     <string name="image_button_disable">Идэвхгүй болгох</string>
     <string name="image_button_delete">Устгах</string>
     <string name="image_button_more">Илүү</string>
@@ -259,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Нэр хүнд буурч байна</string>
     <string name="icon_click_trend_increasing">Нэр хүнд өсч байна</string>
     <string name="icon_click_trend_stable">Нэр хүнд тогтвортой</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% сурталчилгаагүй ба хувийн нууц</string>
-
     <string name="action_play_in_external">Гадаад тоглуулагчаар тоглуулах</string>
     <string name="action_choose_external_player">Гадаад тоглуулагчийг сонгох</string>
-
     <string name="settings_disable_battery_optimization">Дараах горимд тоглуулах</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Бусад</string>
@@ -275,10 +231,8 @@
     <string name="settings_rate_app_github_summary">GitHub дээр одон тэмдэг үлдээнэ үү! Энэ нь бусдад апп-ыг олоход тусалж, цаашдын хөгжүүлэлтийг дэмжинэ.</string>
     <string name="settings_statistics">Статистик</string>
     <string name="settings_about">AMARadio-н тухай</string>
-
     <string name="description_btn_skip_to_next">Дараагийн руу шилжих</string>
     <string name="description_btn_skip_to_previous">Өмнөх рүү шилжих</string>
-
     <string-array name="weekdays">
         <item>Ня</item>
         <item>Да</item>
@@ -288,15 +242,12 @@
         <item>Ба</item>
         <item>Бям</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Урсгалын URL амжилттай хуулагдлаа</string>
     <string name="notify_track_info_copied">Дууны мэдээлэл амжилттай хуулагдлаа</string>
-
     <string-array name="actions_station_link">
         <item>Веб сайтад зочлох</item>
         <item>Урсгалын URL хуулах</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Төлбөртэй холболт илэрлээ</string>
     <string name="alert_metered_connection_message">Төлбөртэй холболт нь нэмэлт зардал үүсгэж болзошгүй тул үргэлжлүүлэхийн тулд \'За\' гэж дарна уу.</string>
     <string name="nav_item_statistics">Статистик</string>
@@ -317,15 +268,12 @@
     <string name="filter_select_language">Хэлийг сонгоно уу</string>
     <string name="filter_type_tag">Шошго бичнэ үү…</string>
     <string name="filter_tap_to_configure">Тохируулахын тулд дарна уу</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Радио станцын лого</string>
     <string name="accessibility_favorite_selected">Дуртай, сонгогдсон</string>
     <string name="accessibility_favorite_not_selected">Дуртай, сонгогдоогүй</string>
@@ -342,7 +290,6 @@
     <string name="accessibility_station_options">Радио станцын сонголтууд</string>
     <string name="not_applicable">Н/А</string>
     <string name="accessibility_station_description">Радио станц: %1$s, Хэл: %2$s, Шошго: %3$s</string>
-
     <string name="error_no_file_manager">Системийн файл менежер олдсонгүй. Файл браузер суулгаж, идэвхжүүлсэн эсэхээ шалгана уу.</string>
     <string name="error_no_browser">Веб браузер олдсонгүй. Энэ холбоосыг нээхийн тулд браузер суулгана уу.</string>
     <string name="error_no_homepage">Энэ радио станцад зориулсан нүүр хуудас байхгүй байна</string>
@@ -358,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Түргэн тоглуулагчийн удирдлага</string>
     <string name="widget_description_full">Тоглуулагч болон радио станцын жагсаалт</string>
-
     <string name="settings_auto_db_update">Дэвсгэр дата синхрончлол</string>
     <string name="settings_auto_db_update_desc">Radio-Browser API-аар дамжуулан радио станцын мэдээллийн санг автоматаар шинэчлэх (зөвлөмж болгож байна).</string>
     <string name="settings_station_click_counter">Радио станцын даралтын тоолуур</string>
     <string name="settings_station_click_counter_desc">Тоглуулах үйлдлийг үл мэдэгдэх байдлаар хуваалцаж Radio-Browser-н статистикийг дэмжинэ үү.</string>
-
     <string name="settings_remove_notification_on_stop">Зогсоох үед мэдэгдлийг хасах</string>
     <string name="settings_remove_notification_on_stop_desc">Тоглуулахыг зогсоох үед медиа мэдэгдлийг автоматаар арилгах</string>
     <string name="settings_auto_resume_audio_focus">Аудио фокусыг алдсаны дараа үргэлжлүүлэх</string>
     <string name="settings_auto_resume_audio_focus_desc">Утасны дуудлага, сэрүүлэг дууссаны дараа тоглуулахыг автоматаар үргэлжлүүлнэ</string>
-
     <string name="settings_backup_restore">Нөөцлөх ба сэргээх</string>
     <string name="settings_export_backup">Бүрэн нөөцлөлт үүсгэх (ZIP)</string>
     <string name="settings_export_backup_desc">Бүх дуртай зүйлс, өөрийн станцууд болон дүрсүүдийг ZIP файлд хадгална</string>
@@ -378,7 +322,6 @@
     <string name="backup_export_error">Нөөцлөлтийг хадгалж чадсангүй</string>
     <string name="backup_import_success">Нөөцлөлт амжилттай сэргээгдлээ</string>
     <string name="backup_import_error">Нөөцлөлтийг сэргээж чадсангүй</string>
-
     <string name="database_summary_title">Локал мэдээллийн сан</string>
     <string name="database_total_stations">Нийт радио станцууд</string>
     <string name="database_last_sync">Сүүлчийн шинэчлэлт</string>
@@ -392,19 +335,15 @@
     <string name="database_error_no_connection">Интернет холболт алга</string>
     <string name="database_error_no_space">Дискэнд хангалттай зай байхгүй байна</string>
     <string name="database_error_failed">Мэдээллийн санг шинэчилж чадсангүй</string>
-
     <string name="settings_disable_battery_optimization_desc">Дэлгэц унтарсан үед тоглуулахыг үргэлжлүүлэхийн тулд батерейны ашиглалтыг \'Unrestricted\' болгож тохируулна уу.</string>
     <string name="battery_opt_open_settings">Тохиргоог нээх</string>
     <string name="battery_opt_later">Дараа</string>
-
     <string name="cast_network_title">Дамжуулах төхөөрөмжүүдийг олоорой</string>
     <string name="cast_network_reason">Өөрийн Wi-Fi дээрх дамжуулагч чанга яригч болон ТВ-г олж холбогдохын тулд дотоод сүлжээнд хандахыг зөвшөөрнө үү. Хандалтыг зөвшөөрсний дараа төхөөрөмж сонгохын тулд Дамжуулах товчийг дахин товшино уу.</string>
     <string name="cast_network_denied">Дотоод сүлжээний хандалтыг идэвхгүй болгосон. Програмын тохиргоонд Ойролцоох төхөөрөмжүүдийг зөвшөөрч, Дамжуулах товчийг дахин товшино уу. Энэ утсан дээр радио тоглуулах боломжтой хэвээр байна.</string>
     <string name="cast_network_settings">Тохиргоог нээх</string>
     <string name="cast_network_continue">Үргэлжлүүлэх</string>
-
     <string name="action_later">Дараа нь</string>
-
     <string name="action_open_file_location">Файлын байршлыг нээх</string>
     <string name="action_record">Бичлэг</string>
     <string name="tab_recordings">Бичлэгүүд</string>
@@ -412,7 +351,6 @@
     <string name="error_cannot_open_file">Файлыг нээх боломжгүй</string>
     <string name="error_external_player_not_found">Гадаад аудио тоглуулагчийн програм олдсонгүй</string>
     <string name="error_sharing">Хуваалцахад алдаа гарлаа</string>
-
     <string name="accessibility_reorder">Станцыг шилжүүлэх</string>
     <string name="action_stop_recording">Бичлэг зогсоох</string>
     <string name="filter_all">Бүгд</string>
@@ -586,7 +524,7 @@
     <string name="drc_station_use_global">Глобал тохиргоог ашиглах</string>
     <string name="drc_station_use_global_summary">Глобал: %1$s</string>
     <string name="settings_drc_desc">Дууны огцом өсөлтийг жигд болгоно (жнь: нам гүм нэвтрүүлгийн үеэр чанга зар сурталчилгаа)</string>
-<string name="label_high">Өндөр</string>
+    <string name="label_high">Өндөр</string>
     <string name="label_low">Бага</string>
     <string name="label_medium">Дунд</string>
     <string name="label_sensitivity">Мэдрэмж</string>
@@ -632,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Энэ төхөөрөмж дээр хавтас сонгогч боломжгүй. Бичлэгийг аппын санд хадгална.</string>
     <string name="recording_saved_app_storage">Бичлэгийг аппын санд хадгаллаа. Нийтийн санд хуулахын тулд Бичлэг дотроос «Хавтас руу экспортлох» гэснийг ашиглана уу.</string>
     <string name="settings_drc_title">Компрессор</string>
+    <string name="backup_export_saved_downloads">Нөөцлөлтийг %1$s руу хадгалсан</string>
+    <string name="backup_import_confirm_action">Сэргээх</string>
+    <string name="backup_import_confirm_message">«%1$s»-ийг сэргээх үү?</string>
+    <string name="backup_import_confirm_title">Нөөцлөлтийг сэргээх үү?</string>
+    <string name="backup_import_invalid_file">Сонгосон файл хүчинтэй AMARadio нөөц биш байна</string>
+    <string name="playlist_export_saved_downloads">Тоглуулах жагсаалтыг %1$s руу хадгалсан</string>
+    <string name="shake_action_record">Одоогийн станцыг бичих</string>
+    <string name="shake_action_record_desc">Бичлэг эхлэхийн тулд нэг удаа сэгсэрч, зогсоохын тулд дахин сэгсэрнэ үү</string>
+    <string name="shake_recording_started">Бичлэг эхэлсэн: %1$s</string>
 </resources>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">নাম</string>
     <string name="detail_tags">টেগসমূহ</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">বন্ধ কৰক</string>
     <string name="detail_share">শ্বেয়াৰ কৰক</string>
     <string name="detail_play_in_AMARadio">AMARadio ত প্লে কৰক</string>
-
     <string name="action_links">লিংকসমূহ</string>
     <string name="action_homepage">হோம்পেজ</string>
     <string name="action_favorite">প্ৰিয়</string>
     <string name="action_starred_add">প্ৰিয় তালিকাত যোগ কৰক</string>
     <string name="action_starred_remove">প্ৰিয় তালিকাৰ পৰা আঁতৰাওক</string>
-
     <string name="action_station_visit_website">ৱেবছাইট ভিজিট কৰক</string>
     <string name="action_station_copy_stream_url">ষ্ট্ৰীম URL কপি কৰক</string>
     <string name="action_station_share">শ্বেয়াৰ কৰক</string>
-
     <string name="action_local">স্থানীয়</string>
     <string name="action_skip_to_next">পৰৱৰ্তী</string>
     <string name="action_pause">বিৰাম</string>
@@ -47,7 +44,6 @@
     <string name="action_edit">সম্পাদনা কৰক</string>
     <string name="action_copy_info">তথ্য কপি কৰক</string>
     <string name="action_rename_tab">টেবৰ নাম সলনি কৰক</string>
-
     <string name="error_filter_name_required">প্ৰথমে এই ফিল্টাৰৰ বাবে এটা নাম দিয়ক</string>
     <string name="confirm_delete_filter_tab">আপুনি সঁচাকৈয়ে \"%1$s\" ফিল্টাৰটো মচিব বিচাৰেনে?</string>
     <string name="filter_empty_title">আপোনাৰ নিজা ৰেডিঅ\' ষ্টেচন তালিকা বনাক</string>
@@ -57,33 +53,26 @@
     <string name="filter_empty_sort_by">সজাওক</string>
     <string name="filter_empty_sort_desc">ক্লিক, বৰ্ণমালা, ভোট বা শেষ সলনি</string>
     <string name="filter_empty_hint">ভিউটো সংৰক্ষণ কৰিবলৈ ওপৰৰ বাকচত এটা নাম লিখক!</string>
-
     <string name="error_station_load">ৰেডিঅ\' ষ্টেচনৰ সৈতে সংযোগ কৰিব পৰা নগ\'ল</string>
     <string name="error_list_update">Radio-Browser ছাৰ্ভাৰৰ সৈতে সংযোগ হোৱা নাই</string>
-
     <string name="error_no_connection">ইণ্টাৰনেট সংযোগ উপলব্ধ নহয়</string>
     <string name="warning_volume_zero">ভলিউম শূন্যত আছে। আপুনি একো নুশুনকও পাৰে।</string>
-
     <string name="share_action">ৰেডিঅ\' ষ্টেচন লিংক শ্বেয়াৰ কৰক…</string>
-
     <string name="nav_item_stations">ৰেডিঅ\' ষ্টেচন</string>
     <string name="nav_item_starred">প্ৰিয়সমূহ</string>
     <string name="nav_item_history">ইতিহাস</string>
     <string name="nav_item_settings">ছেটিংছ</string>
-
     <string name="about_text">AMARadio ১০০% বিজ্ঞাপন-মুক্ত আৰু গোপনীয়তাক গুৰুত্ব দিয়ে।\n\nমই এই অ্যাপটো মোৰ মাতৃৰ বাবে তৈয়াৰ কৰিছিলো যাতে কোনো বিৰক্তিকৰ বিজ্ঞাপন অবিহনে ৰেডিঅ\' শুনিব পাৰি। সেইবাবেই AMARadio সদায় বিজ্ঞাপন-মুক্ত থাকিব।\n\nএই প্ৰকল্পটো https://github.com/segler-alex/RadioDroid ৰ এটা শাখা (Fork)। সম্পূৰ্ণ ক\'ডবেছ Java ৰ পৰা Kotlin লৈ নিয়া হৈছে।\n\nউৎস ক\'ড ইয়াত পাব: https://github.com/ounben/AMARadio\n\nএই অ্যাপে https://www.radio-browser.info ৰ ৰেডিঅ\' ডাইৰেক্টৰী ব্যৱহাৰ কৰে।\n\nযোগাযোগ: ben@ounben.com\n\nGPLv3 অনুজ্ঞাপত্ৰৰ অধীনত মুক্ত ছফ্টৱেৰ। https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">সংস্কৰণ: %1$s</string>
     <string name="detail_star">প্ৰিয় তালিকাত যোগ কৰক</string>
     <string name="detail_unstar">প্ৰিয় তালিকাৰ পৰা মচক</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">লোড হৈ আছে…</string>
-
     <string name="sleep_timer" formatted="true">টোপনিৰ টাইমাৰ: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">নিৰ্বাচিত মিনিটৰ পিছত প্লে বন্ধ কৰক</string>
     <string name="sleep_timer_apply">প্ৰয়োগ কৰক</string>
     <string name="sleep_timer_clear">পৰিষ্কাৰ কৰক</string>
     <string name="nav_item_add_sleep">টোপনিৰ টাইমাৰ</string>
-
     <string name="nav_item_save_playlist">প্ৰিয় তালিকা প্লে-লিষ্ট হিচাপে এক্সপোৰ্ট কৰক</string>
     <string name="nav_item_load_playlist">প্লে-লিষ্টৰ পৰা প্ৰিয় তালিকা ইম্পোৰ্ট কৰক</string>
     <string name="nav_item_save_history_playlist">ইতিহাস প্লে-লিষ্ট হিচাপে এক্সপোৰ্ট কৰক</string>
@@ -100,7 +89,6 @@
     <string name="notify_save_playlist_now">প্লে-লিষ্ট এক্সপোৰ্ট হৈ আছে, অপেক্ষা কৰক…</string>
     <string name="notify_save_playlist_ok">প্লে-লিষ্ট সফলতাৰে এক্সপোৰ্ট হ\'ল</string>
     <string name="notify_sync_list_deleted_entries">তালিকাৰ %2$d ৰ ভিতৰত %1$d টা স্থানীয় ষ্টেচন ছাৰ্ভাৰত নাই</string>
-
     <string name="searchpreference_clear_history">সন্ধান ইতিহাস মচক</string>
     <string name="searchpreference_no_results">কোনো ফলাফল পোৱা নগ\'ল</string>
     <string name="searchpreference_search">সন্ধান কৰক…</string>
@@ -119,35 +107,28 @@
     <string name="ui_scale_standard">ছিষ্টেম মানদণ্ড</string>
     <string name="ui_scale_large">ডাঙৰ</string>
     <string name="ui_scale_extra_large">অতি ডাঙৰ</string>
-
     <string name="settings_interaction">ইণ্টাৰেকচন</string>
     <string name="settings_single_use_tags">কম ব্যৱহৃত টেগ দেখুৱাওক</string>
     <string name="settings_single_use_tags_desc_off">কম ব্যৱহৃত টেগ লুকুৱাই ৰখা হ\'ব</string>
     <string name="settings_single_use_tags_desc_on">কম ব্যৱহৃত টেগ দেখুওৱা হ\'ব</string>
-
     <string name="settings_show_broken">অচল ৰেডিঅ\' ষ্টেচন</string>
     <string name="settings_show_broken_on">তালிகাত অচল ষ্টেচন দেখুৱাওক</string>
     <string name="settings_show_broken_off">তালிகাত অচল ষ্টেচন নেদেখুৱাব</string>
-
     <string name="settings_startup_behaviour">আৰম্ভণি আচৰণ</string>
     <string name="action_grid_view">গ্ৰীড ভিউ</string>
     <string name="action_list_view">তালিকা ভিউ</string>
-
     <string name="startup_action_title">আৰম্ভণি কাৰ্য</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">সকলো ৰেডিঅ\' ষ্টেচন দেখুৱাওক</string>
     <string name="startup_show_favorites">প্ৰিয় তালিকা দেখুৱাওক</string>
     <string name="startup_show_history">ইতিহাস দেখুৱাওক</string>
     <string name="startup_show_last_view">শেষ ভিউ</string>
-
     <string name="settings_load_icons">ষ্টেচন আইকন দেখুৱাওক</string>
     <string name="settings_load_icons_on">আইকনসমূহ ডাউনলোড কৰা হ\'ব</string>
     <string name="settings_load_icons_off">আইকনসমূহ ডাউনলোড কৰা নহ\'ব</string>
-
     <string name="settings_auto_favorite">অটো-ফেভাৰিট</string>
     <string name="settings_auto_favorite_on">প্লে হোৱাৰ সময়ত স্বয়ংক্ৰিয়ভাৱে প্ৰিয় তালিকাত যোগ কৰক</string>
     <string name="settings_auto_favorite_off">প্লে হোৱাৰ সময়ত স্বয়ংক্ৰিয়ভাৱে প্ৰিয় তালিকাত যোগ নকৰিব</string>
-
     <string name="settings_play">প্লেয়াৰ</string>
     <string name="settings_auto_play_on_startup">অটো-প্লে</string>
     <string name="settings_auto_play_on_startup_on">আৰম্ভণিতে শেষৰ ৰেডিঅ\' ষ্টেচন প্লে কৰক</string>
@@ -161,7 +142,6 @@
     <string name="settings_play_external_desc_on">বহিৰাগত প্লেয়াৰৰ সৈতে ৰেডিঅ\' ষ্টেচন প্লে কৰক</string>
     <string name="settings_play_external_desc_off">AMARadio ৰ সৈতে ৰেডিঅ\' ষ্টেচন প্লে কৰক</string>
     <string name="settings_equalizer">ইকুৱেলিজাৰ</string>
-
     <string name="settings_connectivity">সংযোজকসমূহ</string>
     <string name="settings_connect_timeout">সংযোগ টাইমআউট</string>
     <string name="settings_read_timeout">পঢ়াৰ টাইমআউট</string>
@@ -178,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">অসিদ্ধ প্ৰক্সী ছেটিংছ উপেক্ষা কৰা হ\'ল</string>
     <string name="settings_seconds_format">%d ছেকেণ্ড</string>
     <string name="settings_milliseconds_format">%d মিলিশেকেণ্ড</string>
-
     <string name="settings_pause_when_noisy">হেডফোন বিচ্ছিন্ন হ\'লে বিৰাম দিয়ক</string>
-
     <string name="settings_auto_resume_do_not_resume">পুনৰ আৰম্ভ নকৰিব</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">তাঁৰযুক্ত হেডফোনত পুনৰ আৰম্ভ কৰক</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">তাঁৰযুক্ত হেডফোন লগালে প্লে পুনৰ আৰম্ভ কৰক</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">ব্লুটুথ সংযোগত পুনৰ আৰম্ভ কৰক</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Bluetooth A2DP সংযোগ হ\'লে প্লে পুনৰ আৰম্ভ কৰক</string>
-
     <string name="settings_auto_resume_on_any_connected">যিকোনো সংযোগত পুনৰ আৰম্ভ কৰক</string>
-
     <string name="settings_warn_no_wifi">Wi-Fi নথকাৰ সতৰ্কবাণী</string>
     <string name="settings_warn_no_wifi_on">Wi-Fi অবিহনে প্লে হ\'লে সতৰ্ক কৰক</string>
     <string name="settings_warn_no_wifi_off">Wi-Fi নহ\'লেও সতৰ্ক নকৰিব</string>
-
     <string name="notify_pre_play">সংযোগ হৈ আছে</string>
     <string name="notify_play">প্লে হৈ আছে</string>
     <string name="notify_paused">বিৰাম দিয়া হৈছে</string>
     <string name="notify_metered_connection">সীমাবদ্ধ নেটৱৰ্ক সংযোগ</string>
-
     <string name="notify_starred">ৰেডিঅ\' ষ্টেচন প্ৰিয় তালিকাত যোগ কৰা হ\'ল</string>
     <string name="notify_autostarred">ৰেডিঅ\' ষ্টেচন স্বয়ংক্ৰিয়ভাৱে প্ৰিয় তালিকাত যোগ হ\'ল</string>
     <string name="notify_unstarred">ৰেডিঅ\' ষ্টেচন প্ৰিয় তালিকাৰ পৰা আঁতৰোৱা হ\'ল</string>
     <string name="notify_deleted_favorites">প্ৰিয় তালিকা মচি পেলোৱা হ\'ল</string>
     <string name="notify_deleted_history">ইতিহাস মচি পেলোৱা হ\'ল</string>
-
     <string name="notify_open_link_failure">লিংক খুলিবলৈ কোনো অ্যাপ পোৱা নগ\'ল</string>
-
     <string name="notify_station_removed_from_list">১ টা আঁতৰোৱা হ\'ল</string>
     <string name="action_station_removed_from_list_undo">পূৰ্ববত কৰক</string>
-
     <string name="alert_delete_history">আপুনি সঁচাকৈয়ে ইতিহাস মচিব বিচাৰেনে?</string>
     <string name="alert_delete_favorites">আপুনি সঁচাকৈয়ে সকলো প্ৰিয় ষ্টেচন মচিব বিচাৰেনে?</string>
     <string name="yes">হয়</string>
     <string name="no">নহয়</string>
-
     <string name="alert_select_player">অনুগ্ৰহ কৰি এটা প্লেয়াৰ বাছক</string>
     <string name="alert_select_player_name">নাম</string>
     <string name="hostname">ছাৰ্ভাৰ ঠিকনা</string>
     <string name="port">নেটৱৰ্ক পৰ্ট (Port)</string>
-
     <string name="alert_press_back_to_exit">ওলাই যাবলৈ আকৌ পিছলৈ টিপক</string>
-
     <string name="error_stream_url">ষ্ট্ৰীম URL ৰ সমস্যা</string>
     <string name="error_caching_stream">ষ্ট্ৰীম কেচিং সমস্যা</string>
     <string name="error_play_stream">ষ্ট্ৰীম প্লে কৰিব পৰা নগ\'ল</string>
     <string name="error_stream_reconnect_timeout">ষ্ট্ৰীম পুনৰ সংযোগ কৰিব পৰা নগ\'ল: টাইমআউট</string>
     <string name="warning_no_network_trying_resume">কোনো নেটৱৰ্ক সংযোগ নাই। সংযোগ ঘূৰি অহাৰ পিছত চেষ্টা কৰা হ\'ব।</string>
     <string name="giving_up_resume">প্লে পুনৰ আৰম্ভ কৰাৰ চেষ্টা বাতিল কৰা হ\'ল</string>
-
     <string name="error_grant_audiofocus">ছিষ্টেমে ওডিও ফকাছৰ অনুমতি নিদিলে</string>
-
     <string name="error_no_equalizer_found">কোনো ইকুৱেলিজাৰ অ্যাপ পোৱা নগ\'ল</string>
-
-    <string name="player_info_status">স্থিতি:&#160;</string>
+    <string name="player_info_status">স্থিতি: </string>
     <string name="player_info_status_stopped">বন্ধ</string>
     <string name="player_info_status_playing">প্লে হৈ আছে</string>
     <string name="player_info_transferred">স্থানান্তৰিত ডাটা: %1$s</string>
-
     <string name="tab_player_art">এলবাম আৰ্ট</string>
     <string name="tab_player_info">তথ্য</string>
     <string name="tab_player_history">গানৰ ইতিহাস</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">অচল</string>
     <string name="station_detail_deleted_on_server">মচি পেলোৱা হৈছে</string>
-
     <string name="station_details_clicks">%1$d ক্লিক</string>
     <string name="station_details_votes">%1$d ভোট</string>
-
     <string name="image_button_disable">নিষ্ক্ৰিয় কৰক</string>
     <string name="image_button_delete">মচি পেলাওক</string>
     <string name="image_button_more">অধিক</string>
@@ -259,13 +218,10 @@
     <string name="icon_click_trend_decreasing">জনপ্ৰিয়তা হ্ৰাস পাইছে</string>
     <string name="icon_click_trend_increasing">জনপ্ৰিয়তা বৃদ্ধি পাইছে</string>
     <string name="icon_click_trend_stable">জনপ্ৰিয়তা স্থিৰ</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">১০০% বিজ্ঞাপন-মুক্ত আৰু ব্যক্তিগত</string>
-
     <string name="action_play_in_external">বহিৰাগত প্লেয়াৰত প্লে কৰক</string>
     <string name="action_choose_external_player">বহিৰাগত প্লেয়াৰ বাছক</string>
-
     <string name="settings_disable_battery_optimization">বেকগ্ৰাউণ্ড প্লে</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">অন্যান্য</string>
@@ -273,10 +229,8 @@
     <string name="settings_rate_app_summary">যদি অ্যাপটো ভালো লাগে, Play Store ত এটি পৰ্যালোচনা দিয়ক!</string>
     <string name="settings_statistics">পৰিসংখ্যা</string>
     <string name="settings_about">AMARadio সম্পৰ্কে</string>
-
     <string name="description_btn_skip_to_next">পৰৱৰ্তীলৈ স্কিপ কৰক</string>
     <string name="description_btn_skip_to_previous">পূৰ্বৱৰ্তীলৈ স্কিপ কৰক</string>
-
     <string-array name="weekdays">
         <item>দে</item>
         <item>সো</item>
@@ -286,15 +240,12 @@
         <item>শু</item>
         <item>শ</item>
     </string-array>
-
     <string name="notify_stream_url_copied">ষ্ট্ৰীম URL কপি কৰা হ\'ল</string>
     <string name="notify_track_info_copied">গানৰ তথ্য কপি কৰা হ\'ল</string>
-
     <string-array name="actions_station_link">
         <item>ৱেবছাইট ভিজিট কৰক</item>
         <item>ষ্ট্ৰীম URL কপি কৰক</item>
     </string-array>
-
     <string name="alert_metered_connection_title">সীমাবদ্ধ নেটৱৰ্ক সংযোগ ধৰা পৰিল</string>
     <string name="alert_metered_connection_message">সীমাবদ্ধ নেটৱৰ্কত অতিৰিক্ত খৰচ হ\'ব পাৰে, আগবাঢ়িবলৈ \'ঠিক আছে\' টিপক।</string>
     <string name="nav_item_statistics">পৰিসংখ্যা</string>
@@ -315,15 +266,12 @@
     <string name="filter_select_language">ভাষা বাছক</string>
     <string name="filter_type_tag">টেগ লিখক…</string>
     <string name="filter_tap_to_configure">কনফিগাৰ কৰিবলৈ টিপক</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">ৰেডিঅ\' ষ্টেচনৰ ল\'গ\'</string>
     <string name="accessibility_favorite_selected">প্ৰিয়, নিৰ্বাচিত</string>
     <string name="accessibility_favorite_not_selected">প্ৰিয়, নিৰ্বাচিত নহয়</string>
@@ -340,7 +288,6 @@
     <string name="accessibility_station_options">ৰেডিঅ\' ষ্টেচনৰ বিকল্পসমূহ</string>
     <string name="not_applicable">প্ৰযোজ্য নহয়</string>
     <string name="accessibility_station_description">ষ্টেচন: %1$s, ভাষা: %2$s, টেগ: %3$s</string>
-
     <string name="error_no_file_manager">ছিষ্টেম ফাইল মেনেজাৰ পোৱা নগ\'ল। অনুগ্ৰহ কৰি এটা ফাইল এক্সপ্লোৰাৰ ইনষ্টল আৰু সক্ৰিয় থকাটো নিশ্চিত কৰক।</string>
     <string name="error_no_browser">ৱেব ব্ৰাউজাৰ পোৱা নগ\'ল। এই লিংক খুলিবলৈ অনুগ্ৰহ কৰি ব্ৰাউজাৰ ইনষ্টল কৰক।</string>
     <string name="error_no_homepage">এই ষ্টেচনৰ বাবে কোনো হோம்পেজ উপলব্ধ নহয়</string>
@@ -356,19 +303,16 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">দ্ৰুত প্লেয়াৰ নিয়ন্ত্ৰণ</string>
     <string name="widget_description_full">প্লেয়াৰ আৰু ষ্টেচনৰ তালিকা</string>
-
     <string name="settings_auto_db_update">বেকগ্ৰাউণ্ড ডাটা ছিংক</string>
     <string name="settings_auto_db_update_desc">Radio-Browser API ৰ মাধ্যমেৰে ৰেডিঅ\' ষ্টেচনৰ ডাটাবেছ স্বয়ংক্ৰিয়ভাৱে আপডেত কৰক (পৰামৰ্শিত)।</string>
     <string name="settings_station_click_counter">ৰেডিঅ\' ষ্টেচনৰ ক্লিক কাউণ্টাৰ</string>
     <string name="settings_station_click_counter_desc">প্লে ইভেন্টসমূহ বেনামীভাৱে শ্বেয়াৰ কৰি Radio-Browser পৰিসংখ্যা সমৰ্থন কৰক।</string>
     <string name="settings_rate_app_github">AMARadio ব্যৱহাৰ কৰি ভাল পাইছেনে?</string>
     <string name="settings_rate_app_github_summary">GitHub ত এটা ষ্টাৰ দিয়ক! ই আনকো অ্যাপটো বিচাৰি পোৱাত সহায় কৰে।</string>
-
     <string name="settings_remove_notification_on_stop">ষ্টপ কৰিলে জাননী আঁতৰাওক</string>
     <string name="settings_remove_notification_on_stop_desc">প্লে বন্ধ হ\'লে স্বয়ংক্ৰিয়ভাৱে মিডিয়া জাননী উঠাই দিয়ক</string>
     <string name="settings_auto_resume_audio_focus">ওডিও ফকাছ হেৰুৱাৰ পিছত পুনৰ আৰম্ভ কৰক</string>
     <string name="settings_auto_resume_audio_focus_desc">ফোন কল বা আলৰ্মৰ পিছত স্বয়ংক্ৰিয়ভাৱে প্লে পুনৰ আৰম্ভ কৰক</string>
-
     <string name="settings_backup_restore">বেকআপ আৰু ৰিষ্ট\'ৰ</string>
     <string name="settings_export_backup">সম্পূৰ্ণ বেকআপ তৈয়াৰ কৰক (ZIP)</string>
     <string name="settings_export_backup_desc">সকলো প্ৰিয় তালিকা, নিজস্ব ষ্টেচন আৰু আইকন এটা ZIP ফাইলত সংৰক্ষণ কৰে</string>
@@ -378,7 +322,6 @@
     <string name="backup_export_error">বেকআপ সংৰক্ষণ কৰিব পৰা নগ\'ল</string>
     <string name="backup_import_success">বেকআপ সফলতাৰে ৰিষ্ট\'ৰ হ\'ল</string>
     <string name="backup_import_error">বেকআপ ৰিষ্ট\'ৰ কৰিব পৰা নগ\'ল</string>
-
     <string name="database_summary_title">স্থানীয় ডাটাবেছ</string>
     <string name="database_total_stations">মুঠ ৰেডিঅ\' ষ্টেচন</string>
     <string name="database_last_sync">শেষ ছিংক</string>
@@ -392,19 +335,15 @@
     <string name="database_error_no_connection">কোনো ইণ্টাৰনেট সংযোগ নাই</string>
     <string name="database_error_no_space">পৰ্যাপ্ত ডিস্ক স্পেছ নাই</string>
     <string name="database_error_failed">ডাটাবেছ আপডেত ব্যৰ্থ হ\'ল</string>
-
     <string name="settings_disable_battery_optimization_desc">স্ক্ৰীন বন্ধ থাকিলেও প্লে চলাই ৰাখিবলৈ বেটাৰী ব্যৱহাৰ \'Unrestricted\' লৈ ছেট কৰক।</string>
     <string name="battery_opt_open_settings">ছেটিংছ খোলক</string>
     <string name="battery_opt_later">পিছত</string>
-
     <string name="cast_network_title">Cast ডিভাইচসমূহ বিচাৰি উলিয়াওক</string>
     <string name="cast_network_reason">আপোনাৰ ৱাই-ফাইত কাষ্ট স্পীকাৰ আৰু টিভিসমূহ বিচাৰিবলৈ আৰু সংযোগ কৰিবলৈ স্থানীয় নেটৱৰ্ক অভিগমৰ অনুমতি দিয়ক। অভিগমৰ অনুমতি দিয়াৰ পিছত, এটা ডিভাইচ নিৰ্ব্বাচন কৰিবলে পুনৰ কাষ্ট টেপ কৰক।</string>
     <string name="cast_network_denied">স্থানীয় নে\'টৱৰ্ক অভিগম নিষ্ক্ৰিয় কৰা হৈছে। এপ ছেটিংছত ওচৰৰ ডিভাইচসমূহক অনুমতি দিয়ক, তাৰ পিছত পুনৰ কাষ্ট টেপ কৰক। এই ফোনত ৰেডিঅ’ প্লেবেক উপলব্ধ হৈয়েই আছে।</string>
     <string name="cast_network_settings">ছেটিংছ খোলক</string>
     <string name="cast_network_continue">অব্যাহত ৰাখক</string>
-
     <string name="action_later">পাছত</string>
-
     <string name="action_open_file_location">ফাইলৰ অৱস্থান খোলক</string>
     <string name="action_record">ৰেকৰ্ড কৰক</string>
     <string name="tab_recordings">ৰেকৰ্ডিং</string>
@@ -412,7 +351,6 @@
     <string name="error_cannot_open_file">ফাইল খোলিব নোৱাৰি</string>
     <string name="error_external_player_not_found">কোনো বাহ্যিক অডিঅ\' প্লেয়াৰ এপ পোৱা নগ\'ল</string>
     <string name="error_sharing">ত্ৰুটি অংশীদাৰী কৰা</string>
-
     <string name="accessibility_reorder">ষ্টেচন স্থানান্তৰ কৰক</string>
     <string name="action_stop_recording">ৰেকৰ্ডিং বন্ধ কৰক</string>
     <string name="filter_all">সকলো</string>
@@ -586,7 +524,7 @@
     <string name="drc_station_use_global">গ্লোবেল ছেটিং ব্যৱহাৰ কৰক</string>
     <string name="drc_station_use_global_summary">গ্লোবেল: %1$s</string>
     <string name="settings_drc_desc">হঠাতে ভলিউম বাঢ়ি যোৱা মসৃণ কৰক (যেনে শান্ত অনুষ্ঠানৰ সময়ত জোৰেৰে চলা বিজ্ঞাপন)</string>
-<string name="label_high">উচ্চ</string>
+    <string name="label_high">উচ্চ</string>
     <string name="label_low">নিম্ন</string>
     <string name="label_medium">মধ্যম</string>
     <string name="label_sensitivity">সংবেদনশীলতা</string>
@@ -632,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">এই ডিভাইচত ফোল্ডাৰ পিকাৰ উপলব্ধ নহয়। ৰেকৰ্ডিং এপ ষ্ট\'ৰেজত সংৰক্ষণ কৰা হ\'ব।</string>
     <string name="recording_saved_app_storage">ৰেকৰ্ডিং এপ ষ্ট\'ৰেজত সংৰক্ষণ কৰা হ\'ল। ইয়াক শ্বেয়াৰ্ড ষ্ট\'ৰেজলৈ কপি কৰিবলৈ ৰেকৰ্ডিংসমূহত "ফোল্ডাৰলৈ ৰপ্তানি কৰক" ব্যৱহাৰ কৰক।</string>
     <string name="settings_drc_title">কম্প্ৰেছৰ</string>
+    <string name="backup_export_saved_downloads">বেকআপ %1$s-ত সংৰক্ষণ কৰা হ\'ল</string>
+    <string name="backup_import_confirm_action">পুনৰুদ্ধাৰ কৰক</string>
+    <string name="backup_import_confirm_message">"%1$s" পুনৰুদ্ধাৰ কৰিব নেকি?</string>
+    <string name="backup_import_confirm_title">বেকআপ পুনৰুদ্ধাৰ কৰিব নেকি?</string>
+    <string name="backup_import_invalid_file">নিৰ্বাচিত ফাইলটো এটা বৈধ AMARadio বেকআপ নহয়</string>
+    <string name="playlist_export_saved_downloads">প্লেলিষ্ট %1$s-ত সংৰক্ষণ কৰা হ\'ল</string>
+    <string name="shake_action_record">বৰ্তমানৰ ষ্টেচন ৰেকৰ্ড কৰক</string>
+    <string name="shake_action_record_desc">ৰেকৰ্ডিং আৰম্ভ কৰিবলৈ এবাৰ জোকাৰক, বন্ধ কৰিবলৈ আকৌ জোকাৰক</string>
+    <string name="shake_recording_started">ৰেকৰ্ডিং আৰম্ভ হ\'ল: %1$s</string>
 </resources>

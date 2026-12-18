@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Անուն</string>
     <string name="detail_tags">Պիտակներ</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Կանգնեցնել</string>
     <string name="detail_share">Կիսվել</string>
     <string name="detail_play_in_AMARadio">Նվագարկել AMARadio-ում</string>
-
     <string name="action_links">Հղումներ</string>
     <string name="action_homepage">Գլխավոր էջ</string>
     <string name="action_favorite">Ֆավորիտ</string>
     <string name="action_starred_add">Ավելացնել ֆավորիտների մեջ</string>
     <string name="action_starred_remove">Հեռացնել ֆավորիտներից</string>
-
     <string name="action_station_visit_website">Այցելել վեբկայք</string>
     <string name="action_station_copy_stream_url">Պատճենել հոսքի URL-ը</string>
     <string name="action_station_share">Կիսվել</string>
-
     <string name="action_local">Տեղական</string>
     <string name="action_skip_to_next">Հաջորդը</string>
     <string name="action_pause">Դադար</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Մուտքագրեք անուն վերևի դաշտում այս տեսքը պահպանելու համար:</string>
     <string name="error_station_load">Չհաջողվեց միանալ ռադիոկայանին</string>
     <string name="error_list_update">Չհաջողվեց միանալ Radio-Browser սերվերին</string>
-
     <string name="error_no_connection">Ինտերնետ կապը հասանելի չէ:</string>
     <string name="warning_volume_zero">Ձայնի մակարդակը զրո է: Հնարավոր է՝ ոչինչ չլսեք։</string>
-
     <string name="share_action">Կիսվել ռադիոկայանի հղումով…</string>
-
     <string name="nav_item_stations">Ռադիոկայաններ</string>
     <string name="nav_item_starred">Ֆավորիտներ</string>
     <string name="nav_item_history">Պատմություն</string>
     <string name="nav_item_settings">Կարգավորումներ</string>
-
     <string name="about_text">AMARadio-ն 100% առանց գովազդի է և կենտրոնացված է գաղտնիության վրա:\n\nԵս ի սկզբանե մշակել եմ այս հավելվածը մայրիկիս համար՝ նրան ապահովելու պարզ, ազնիվ ռադիո փորձառություն առանց նյարդայնացնող գովազդների կամ հետևելու: Ահա թե ինչու AMARadio-ն միշտ կմնա առանց գովազդի. դա նրան տրված խոստում է, որը կիսում եմ բոլորիդ հետ:\n\nԱյս նախագիծը հիանալի RadioDroid-ի ֆորկն (fork) է: Ամբողջ կոդը տեղափոխվել է Java-ից Kotlin՝ ապահովելու համար հավելվածի արդիականությունը և համատեղելիությունը Android-ի ապագա տարբերակների հետ:\n\nԱղբյուրի կոդը հասանելի է այստեղ՝ https://github.com/ounben/AMARadio\n\nԱյս հավելվածն օգտագործում է անվճար ռադիոկայանների գրացուցակը https://www.radio-browser.info կայքում: Յուրաքանչյուրը կարող է կայաններ ավելացնել այնտեղ: Այն աշխատում է որպես վիքի առցանց ռադիոկայանների համար:\n\nԿապ՝ ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nԵթե ձեզ դուր է գալիս ծրագիրը և ցանկանում եք օգնել, մի հապաղեք ինձ էլեկտրոնային նամակ ուղարկել: Նաև նոր հնարավորությունների վերաբերյալ գաղափարները միշտ ողջունելի են:\n\nԱյս հավելվածը անվճար ծրագրակազմ է, լիցենզավորված GPLv3-ի ներքո: https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Տարբերակ՝ %1$s</string>
     <string name="detail_star">Ավելացնել ֆավորիտների մեջ</string>
     <string name="detail_unstar">Հեռացնել ֆավորիտներից</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">Բեռնում…</string>
-
     <string name="sleep_timer" formatted="true">Քնի ժամաչափ՝ %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Դադարեցնել նվագարկումը ընտրված րոպեից հետո</string>
     <string name="sleep_timer_apply">Կիրառել</string>
     <string name="sleep_timer_clear">Մաքրել</string>
     <string name="nav_item_add_sleep">Քնի ժամաչափ</string>
-
     <string name="nav_item_save_playlist">Արտահանել ֆավորիտները որպես երգացանկ</string>
     <string name="nav_item_load_playlist">Ներմուծել ֆավորիտները երգացանկից</string>
     <string name="nav_item_save_history_playlist">Արտահանել պատմությունը որպես երգացանկ</string>
@@ -98,7 +89,6 @@
     <string name="notify_save_playlist_now">Արտահանվում է երգացանկը, խնդրում ենք սպասել…</string>
     <string name="notify_save_playlist_ok">Երգացանկը հաջողությամբ արտահանվել է</string>
     <string name="notify_sync_list_deleted_entries">Ցուցակում առկա %2$d տեղական կայաններից %1$d-ը նշված են որպես սերվերում գոյություն չունեցող</string>
-
     <string name="searchpreference_clear_history">Մաքրել պատմությունը</string>
     <string name="searchpreference_no_results">Արդյունքներ չկան</string>
     <string name="searchpreference_search">Փնտրել…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Համակարգային ստանդարտ</string>
     <string name="ui_scale_large">Մեծ</string>
     <string name="ui_scale_extra_large">Շատ մեծ</string>
-
     <string name="settings_interaction">Փոխազդեցություն</string>
     <string name="settings_single_use_tags">Ցուցադրել հազվադեպ օգտագործվող պիտակները</string>
     <string name="settings_single_use_tags_desc_off">Հազվադեպ օգտագործվող պիտակները չեն ցուցադրվի</string>
     <string name="settings_single_use_tags_desc_on">Հազվադեպ օգտագործվող պիտակները կցուցադրվեն</string>
-
     <string name="settings_show_broken">Չաշխատող ռադիոկայաններ</string>
     <string name="settings_show_broken_on">Ցուցադրել չաշխատող ռադիոկայանները ցուցակներում</string>
     <string name="settings_show_broken_off">Չցուցադրել չաշխատող ռադիոկայանները ցուցակներում</string>
-
     <string name="settings_startup_behaviour">Մեկնարկի վարքագիծ</string>
     <string name="action_grid_view">Ցանցի տեսք</string>
     <string name="action_list_view">Ցուցակի տեսք</string>
-
     <string name="startup_action_title">Մեկնարկի գործողություն</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Ցույց տալ բոլոր ռադիոկայանները</string>
     <string name="startup_show_favorites">Ցույց տալ ֆավորիտները</string>
     <string name="startup_show_history">Ցույց տալ պատմությունը</string>
     <string name="startup_show_last_view">Վերջին դիտվածը</string>
-
     <string name="settings_load_icons">Ցուցադրել ռադիոկայանների պատկերակները</string>
     <string name="settings_load_icons_on">Պատկերակները կներբեռնվեն</string>
     <string name="settings_load_icons_off">Պատկերակները չեն ներբեռնվի</string>
-
     <string name="settings_auto_favorite">Ավտո-ֆավորիտ</string>
     <string name="settings_auto_favorite_on">Նվագարկելիս ռադիոկայանները ավտոմատ ավելացնել ֆավորիտների մեջ</string>
     <string name="settings_auto_favorite_off">Նվագարկելիս ռադիոկայանները ավտոմատ չավելացնել ֆավորիտների մեջ</string>
-
     <string name="settings_play">Նվագարկիչ</string>
     <string name="settings_auto_play_on_startup">Ավտո-նվագարկում</string>
     <string name="settings_auto_play_on_startup_on">Մեկնարկելիս նվագարկել վերջին ռադիոկայանը</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Նվագարկել ռադիոկայանները արտաքին նվագարկիչով</string>
     <string name="settings_play_external_desc_off">Նվագարկել ռադիոկայանները AMARadio-ով</string>
     <string name="settings_equalizer">Էկվալայզեր</string>
-
     <string name="settings_connectivity">Կապ</string>
     <string name="settings_connect_timeout">Միացման ժամանակի սպառում</string>
     <string name="settings_read_timeout">Ընթերցման ժամանակի սպառում</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Անտեսվել են պրոքսիի անվավեր կարգավորումները</string>
     <string name="settings_seconds_format">%d վայրկյան</string>
     <string name="settings_milliseconds_format">%d միլիվայրկյան</string>
-
     <string name="settings_pause_when_noisy">Դադարեցնել ականջակալների անջատման դեպքում</string>
-
     <string name="settings_auto_resume_do_not_resume">Չվերսկսել</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Վերսկսել լարային միացման դեպքում</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Վերսկսել նվագարկումը լարային ականջակալների միացման դեպքում</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Վերսկսել Bluetooth միացման դեպքում</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Վերսկսել նվագարկումը Bluetooth A2DP սարքի միացման դեպքում</string>
-
     <string name="settings_auto_resume_on_any_connected">Վերսկսել ցանկացած միացման դեպքում</string>
-
     <string name="settings_warn_no_wifi">Զգուշացում Wi-Fi-ի բացակայության մասին</string>
     <string name="settings_warn_no_wifi_on">Զգուշացնել առանց Wi-Fi միացման նվագարկելիս</string>
     <string name="settings_warn_no_wifi_off">Չզգուշացնել Wi-Fi միացման բացակայության դեպքում</string>
-
     <string name="notify_pre_play">Միացում</string>
     <string name="notify_play">Նվագարկվում է</string>
     <string name="notify_paused">Դադարեցված է</string>
     <string name="notify_metered_connection">Սահմանափակմամբ միացում</string>
-
     <string name="notify_starred">Ռադիոկայանն ավելացվել է ֆավորիտների մեջ</string>
     <string name="notify_autostarred">Ռադիոկայանն ավտոմատ ավելացվել է ֆավորիտների մեջ</string>
     <string name="notify_unstarred">Ռադիոկայանը հեռացվել է ֆավորիտներից</string>
     <string name="notify_deleted_favorites">Ֆավորիտները ջնջվել են</string>
     <string name="notify_deleted_history">Պատմությունը ջնջվել է</string>
-
     <string name="notify_open_link_failure">Հղումը բացելու համար հավելված չգտնվեց</string>
-
     <string name="notify_station_removed_from_list">1 հեռացված է</string>
     <string name="action_station_removed_from_list_undo">ՀԵՏԱՐԿԵԼ</string>
-
     <string name="alert_delete_history">Իսկապե՞ս ցանկանում եք ջնջել պատմությունը:</string>
     <string name="alert_delete_favorites">Իսկապե՞ս ցանկանում եք ջնջել բոլոր ֆավորիտները:</string>
     <string name="yes">Այո</string>
     <string name="no">Ոչ</string>
-
     <string name="alert_select_player">Խնդրում ենք ընտրել նվագարկիչ</string>
     <string name="alert_select_player_name">Անուն</string>
     <string name="hostname">Սերվերի հասցեն</string>
     <string name="port">Ցանցային պորտ</string>
-
     <string name="alert_press_back_to_exit">Ելքի համար ևս մեկ անգամ սեղմեք «Հետ»</string>
-
     <string name="error_stream_url">Հոսքի URL-ի խնդիր</string>
     <string name="error_caching_stream">Հոսքի քեշավորման խնդիր</string>
     <string name="error_play_stream">Հնարավոր չէ նվագարկել հոսքը</string>
     <string name="error_stream_reconnect_timeout">Հնարավոր չէ վերամիանալ հոսքին. ժամանակի սպառում</string>
     <string name="warning_no_network_trying_resume">Ցանցային միացում չկա: Փորձ է արվում վերսկսել, երբ կապը վերականգնվի:</string>
     <string name="giving_up_resume">Նվագարկումը վերսկսելու փորձի դադարեցում</string>
-
     <string name="error_grant_audiofocus">Աուդիո ֆոկուսի հարցումը չի բավարարվել համակարգի կողմից</string>
-
     <string name="error_no_equalizer_found">Էկվալայզեր հավելված չգտնվեց</string>
-
-    <string name="player_info_status">Կարգավիճակ՝&#160;</string>
+    <string name="player_info_status">Կարգավիճակ՝ </string>
     <string name="player_info_status_stopped">կանգնեցված</string>
     <string name="player_info_status_playing">նվագարկվում է</string>
     <string name="player_info_transferred">Փոխանցված տվյալներ՝ %1$s</string>
-
     <string name="tab_player_art">Ալբոմի շապիկ</string>
     <string name="tab_player_info">Ինֆո</string>
     <string name="tab_player_history">Երգերի պատմություն</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">ԽԱՓԱՆՎԱԾ</string>
     <string name="station_detail_deleted_on_server">ՋՆՋՎԱԾ</string>
-
     <string name="station_details_clicks">%1$d սեղմում</string>
     <string name="station_details_votes">%1$d ձայն</string>
-
     <string name="image_button_disable">Անջատել</string>
     <string name="image_button_delete">Ջնջել</string>
     <string name="image_button_more">Ավելին</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Պոպուլյարությունը նվազում է</string>
     <string name="icon_click_trend_increasing">Պոպուլյարությունը աճում է</string>
     <string name="icon_click_trend_stable">Պոպուլյարությունը կայուն է</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% առանց գովազդի և անձնական</string>
-
     <string name="action_play_in_external">Նվագարկել արտաքին նվագարկիչով</string>
     <string name="action_choose_external_player">Ընտրել արտաքին նվագարկիչ</string>
-
     <string name="settings_disable_battery_optimization">Հետնապլանային նվագարկում</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Այլ</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">Թողեք աստղ GitHub-ում: Այն օգնում է ուրիշներին բացահայտել հավելվածը և աջակցում է հետագա զարգացմանը:</string>
     <string name="settings_statistics">Վիճակագրություն</string>
     <string name="settings_about">AMARadio-ի մասին</string>
-
     <string name="description_btn_skip_to_next">Անցնել հաջորդին</string>
     <string name="description_btn_skip_to_previous">Անցնել նախորդին</string>
-
     <string-array name="weekdays">
         <item>Կիր</item>
         <item>Երկ</item>
@@ -286,15 +242,12 @@
         <item>Ուրբ</item>
         <item>Շաբ</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Հոսքի URL-ը հաջողությամբ պատճենվեց</string>
     <string name="notify_track_info_copied">Երգի տեղեկությունը հաջողությամբ պատճենվեց</string>
-
     <string-array name="actions_station_link">
         <item>Այցելել վեբկայք</item>
         <item>Պատճենել հոսքի URL-ը</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Հայտնաբերվել է սահմանափակմամբ միացում</string>
     <string name="alert_metered_connection_message">Սահմանափակմամբ միացումը կարող է լրացուցիչ ծախսեր առաջացնել, շարունակելու համար սեղմեք «OK»:</string>
     <string name="nav_item_statistics">Վիճակագրություն</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">Ընտրել լեզուն</string>
     <string name="filter_type_tag">Մուտքագրեք պիտակը…</string>
     <string name="filter_tap_to_configure">Հպվեք կարգավորելու համար</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Ռադիոկայանի պատկերանշան</string>
     <string name="accessibility_favorite_selected">Ընտրյալ, ընտրված է</string>
     <string name="accessibility_favorite_not_selected">Ընտրյալ, ընտրված չէ</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">Ռադիոկայանի ընտրանքներ</string>
     <string name="not_applicable">N/A</string>
     <string name="accessibility_station_description">Կայան՝ %1$s, Լեզու՝ %2$s, Պիտակներ՝ %3$s</string>
-
     <string name="error_no_file_manager">Չհաջողվեց գտնել համակարգի ֆայլերի կառավարիչ: Խնդրում ենք համոզվել, որ ֆայլերի ուսումնասիրիչը տեղադրված է և միացված է:</string>
     <string name="error_no_browser">Չհաջողվեց գտնել վեբ բրաուզեր: Խնդրում ենք տեղադրել զննարկիչ՝ այս հղումը բացելու համար:</string>
     <string name="error_no_homepage">Այս ռադիոկայանի համար հիմնական էջ չկա</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Արագ նվագարկչի վերահսկում</string>
     <string name="widget_description_full">Նվագարկիչ և ռադիոկայանների ցանկ</string>
-
     <string name="settings_auto_db_update">Ֆոնային տվյալների համաժամացում</string>
     <string name="settings_auto_db_update_desc">Ավտոմատ թարմացնել կայանի տվյալների բազան Radio-Browser API-ի միջոցով (խորհուրդ է տրվում):</string>
     <string name="settings_station_click_counter">Ռադիոկայանի սեղմումների հաշվիչ</string>
     <string name="settings_station_click_counter_desc">Աջակցեք Radio-Browser-ի վիճակագրությանը` անանուն կերպով կիսելով նվագարկման իրադարձությունները:</string>
-
     <string name="settings_remove_notification_on_stop">Հեռացնել ծանուցումը կանգնեցնելիս</string>
     <string name="settings_remove_notification_on_stop_desc">Ավտոմատ կերպով մերժել ծանուցումը, երբ նվագարկումը դադարեցվում է</string>
     <string name="settings_auto_resume_audio_focus">Վերսկսել աուդիո ֆոկուսի կորստից հետո</string>
     <string name="settings_auto_resume_audio_focus_desc">Ավտոմատ կերպով վերսկսել նվագարկումը հեռախոսազանգերից, զարթուցիչներից կամ ձայնային այլ դադարներից հետո</string>
-
     <string name="settings_backup_restore">Պահուստավորում և վերականգնում</string>
     <string name="settings_export_backup">Ստեղծել ամբողջական պահուստապատճեն (ZIP)</string>
     <string name="settings_export_backup_desc">Պահպանում է բոլոր ֆավորիտները, անհատական կայանները և պատկերակները ZIP ֆայլում</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Չհաջողվեց պահպանել պահուստապատճենը</string>
     <string name="backup_import_success">Պահուստապատճենը հաջողությամբ վերականգնվեց</string>
     <string name="backup_import_error">Չհաջողվեց վերականգնել պահուստապատճենը</string>
-
     <string name="database_summary_title">Տեղական տվյալների բազա</string>
     <string name="database_total_stations">Ընդհանուր ռադիոկայաններ</string>
     <string name="database_last_sync">Վերջին թարմացում</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Ինտերնետ կապ չկա</string>
     <string name="database_error_no_space">Սկավառակի վրա բավարար տեղ չկա</string>
     <string name="database_error_failed">Տվյալների բազայի թարմացումը ձախողվեց</string>
-
     <string name="settings_disable_battery_optimization_desc">Էկրանն անջատված ժամանակ նվագարկումը շարունակելու համար մարտկոցի օգտագործումը սահմանեք \'Անսահմանափակ\':</string>
     <string name="battery_opt_open_settings">Բացել կարգավորումները</string>
     <string name="battery_opt_later">Ավելի ուշ</string>
-
     <string name="cast_network_title">Գտեք Cast սարքեր</string>
     <string name="cast_network_reason">Թույլ տվեք տեղական ցանց մուտք գործել՝ գտնելու և միանալու Cast բարձրախոսներին և հեռուստացույցներին ձեր Wi-Fi-ով: Մուտքը թույլ տալուց հետո կրկին հպեք «Հեռարձակել»՝ սարք ընտրելու համար:</string>
     <string name="cast_network_denied">Տեղական ցանցի հասանելիությունն անջատված է: Թույլատրել Nearby սարքերը հավելվածի կարգավորումներում, այնուհետև կրկին հպեք Հեռարձակել: Ռադիոյի նվագարկումն այս հեռախոսով մնում է հասանելի:</string>
     <string name="cast_network_settings">Բացեք կարգավորումները</string>
     <string name="cast_network_continue">Շարունակեք</string>
-
     <string name="action_later">Ավելի ուշ</string>
-
     <string name="action_open_file_location">Բացեք ֆայլի գտնվելու վայրը</string>
     <string name="action_record">Ձայնագրեք</string>
     <string name="tab_recordings">Ձայնագրություններ</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Հնարավոր չէ բացել ֆայլը</string>
     <string name="error_external_player_not_found">Արտաքին աուդիո նվագարկիչի հավելված չի գտնվել</string>
     <string name="error_sharing">Համօգտագործման սխալ</string>
-
     <string name="accessibility_reorder">Տեղափոխել կայանը</string>
     <string name="action_stop_recording">Դադարեցնել ձայնագրությունը</string>
     <string name="filter_all">Բոլորը</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Օգտագործել ընդհանուր կարգավորումը</string>
     <string name="drc_station_use_global_summary">Ընդհանուր. %1$s</string>
     <string name="settings_drc_desc">Հարթեցնում է ձայնի հանկարծակի թռիչքները (օրինակ՝ բարձր գովազդները հանգիստ հաղորդումների ժամանակ)</string>
-<string name="label_high">Բարձր</string>
+    <string name="label_high">Բարձր</string>
     <string name="label_low">Ցածր</string>
     <string name="label_medium">Միջին</string>
     <string name="label_sensitivity">Զգայունություն</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Թղթապանակի ընտրիչը հասանելի չէ այս սարքում։ Ձայնագրությունը կպահվի հավելվածի պահեստում։</string>
     <string name="recording_saved_app_storage">Ձայնագրությունը պահված է հավելվածի պահեստում։ Ընդհանուր պահեստ պատճենելու համար Ձայնագրություններում օգտագործեք «Արտահանել թղթապանակ»։</string>
     <string name="settings_drc_title">Կոմպրեսոր</string>
+    <string name="backup_export_saved_downloads">Պահուստը պահպանվեց %1$s-ում</string>
+    <string name="backup_import_confirm_action">Վերականգնել</string>
+    <string name="backup_import_confirm_message">Վերականգնե՞լ "%1$s"-ը:</string>
+    <string name="backup_import_confirm_title">Վերականգնե՞լ պահուստը</string>
+    <string name="backup_import_invalid_file">Ընտրված ֆայլը վավեր AMARadio պահուստ չէ</string>
+    <string name="playlist_export_saved_downloads">Երգացանկը պահպանվեց %1$s-ում</string>
+    <string name="shake_action_record">Ձայնագրել ընթացիկ կայանը</string>
+    <string name="shake_action_record_desc">Թափահարեք մեկ անգամ՝ ձայնագրությունը սկսելու համար, նորից՝ դադարեցնելու համար</string>
+    <string name="shake_recording_started">Ձայնագրությունը սկսվեց: %1$s</string>
 </resources>

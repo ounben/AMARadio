@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">이름</string>
     <string name="detail_tags">태그</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">중지</string>
     <string name="detail_share">공유</string>
     <string name="detail_play_in_AMARadio">AMARadio에서 재생</string>
-
     <string name="action_links">링크</string>
     <string name="action_homepage">홈페이지</string>
     <string name="action_favorite">즐겨찾기</string>
     <string name="action_starred_add">즐겨찾기에 추가</string>
     <string name="action_starred_remove">즐겨찾기에서 제거</string>
-
     <string name="action_station_visit_website">웹사이트 방문</string>
     <string name="action_station_copy_stream_url">스트림 URL 복사</string>
     <string name="action_station_share">공유</string>
-
     <string name="action_local">로컬</string>
     <string name="action_skip_to_next">다음</string>
     <string name="action_pause">일시정지</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">이 보기를 저장하려면 위의 필드에 이름을 입력하세요!</string>
     <string name="error_station_load">라디오 방송국에 연결할 수 없습니다</string>
     <string name="error_list_update">Radio-Browser 서버에 연결할 수 없습니다</string>
-
     <string name="error_no_connection">인터넷에 연결되어 있지 않습니다.</string>
     <string name="warning_volume_zero">볼륨이 0입니다. 소리가 들리지 않을 수 있습니다.</string>
-
     <string name="share_action">라디오 방송국 링크 공유 대상…</string>
-
     <string name="nav_item_stations">라디오 방송국</string>
     <string name="nav_item_starred">즐겨찾기</string>
     <string name="nav_item_history">기록</string>
     <string name="nav_item_settings">설정</string>
-
     <string name="about_text">AMARadio는 100% 광고가 없으며 개인 정보 보호를 최우선으로 합니다.\n\n저는 원래 어머니께 광고나 추적 없이 간단하고 정직한 라디오 경험을 제공하기 위해 이 앱을 개발했습니다. 이것이 AMARadio가 항상 광고 없이 유지될 이유이며, 이는 여러분 모두와 공유하는 어머니와의 약속입니다.\n\n이 프로젝트는 RadioDroid 의 포크입니다. 앱이 최신 상태를 유지하고 향후 Android 버전과 호환되도록 모든 소스 코드를 Java에서 Kotlin으로 마이그레이션했습니다.\n\n소스 코드는 다음에서 확인할 수 있습니다: https://github.com/ounben/AMARadio\n\n이 앱은 https://www.radio-browser.info 의 무료 라디오 방송국 디렉토리를 사용합니다.\n누구나 방송국을 추가할 수 있습니다. 온라인 라디오 방송국을 위한 위키처럼 작동합니다.\n\n연락처: ben@ounben.com\n\n버그 제보: https://github.com/ounben/AMARadio/issues\n\n이 소프트웨어가 마음에 들고 돕고 싶으시다면 언제든지 이메일을 보내주세요.\n새로운 기능에 대한 아이디어도 언제나 환영합니다!\n\n이 앱은 GPLv3 라이선스 하에 제공되는 자유 소프트웨어입니다. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">버전: %1$s</string>
     <string name="detail_star">즐겨찾기에 추가</string>
     <string name="detail_unstar">즐겨찾기에서 삭제</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">로딩 중…</string>
-
     <string name="sleep_timer" formatted="true">취침 예약: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">선택한 시간 후에 재생 중지</string>
     <string name="sleep_timer_apply">적용</string>
     <string name="sleep_timer_clear">해제</string>
     <string name="nav_item_add_sleep">취침 예약</string>
-
     <string name="nav_item_save_playlist">즐겨찾기를 플레이리스트로 내보내기</string>
     <string name="nav_item_load_playlist">플레이리스트에서 즐겨찾기 가져오기</string>
     <string name="nav_item_save_history_playlist">기록을 플레이리스트로 내보내기</string>
@@ -98,7 +89,6 @@
     <string name="notify_save_playlist_now">플레이리스트를 내보내는 중입니다. 잠시만 기다려 주세요…</string>
     <string name="notify_save_playlist_ok">플레이리스트를 성공적으로 내보냈습니다</string>
     <string name="notify_sync_list_deleted_entries">목록의 로컬 방송국 %2$d개 중 %1$d개가 서버에 존재하지 않는 것으로 표시되었습니다</string>
-
     <string name="searchpreference_clear_history">기록 삭제</string>
     <string name="searchpreference_no_results">결과 없음</string>
     <string name="searchpreference_search">검색…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">시스템 표준</string>
     <string name="ui_scale_large">크게</string>
     <string name="ui_scale_extra_large">매우 크게</string>
-
     <string name="settings_interaction">상호작용</string>
     <string name="settings_single_use_tags">드문 태그 표시</string>
     <string name="settings_single_use_tags_desc_off">자주 사용되지 않는 태그는 표시하지 않음</string>
     <string name="settings_single_use_tags_desc_on">자주 사용되지 않는 태그도 표시</string>
-
     <string name="settings_show_broken">끊긴 라디오 방송국</string>
     <string name="settings_show_broken_on">목록에 끊긴 라디오 방송국 표시</string>
     <string name="settings_show_broken_off">목록에 끊긴 라디오 방송국 표시하지 않음</string>
-
     <string name="settings_startup_behaviour">시작 동작</string>
     <string name="action_grid_view">그리드 보기</string>
     <string name="action_list_view">목록 보기</string>
-
     <string name="startup_action_title">시작 시 동작</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">모든 라디오 방송국 표시</string>
     <string name="startup_show_favorites">즐겨찾기 표시</string>
     <string name="startup_show_history">기록 표시</string>
     <string name="startup_show_last_view">마지막 보기</string>
-
     <string name="settings_load_icons">라디오 방송국 아이콘 표시</string>
     <string name="settings_load_icons_on">아이콘을 다운로드함</string>
     <string name="settings_load_icons_off">아이콘을 다운로드하지 않음</string>
-
     <string name="settings_auto_favorite">자동 즐겨찾기</string>
     <string name="settings_auto_favorite_on">재생 시 라디오 방송국을 자동으로 즐겨찾기에 추가</string>
     <string name="settings_auto_favorite_off">재생 시 라디오 방송국을 자동으로 즐겨찾기에 추가하지 않음</string>
-
     <string name="settings_play">플레이어</string>
     <string name="settings_auto_play_on_startup">자동 재생</string>
     <string name="settings_auto_play_on_startup_on">시작 시 마지막 라디오 방송국 재생</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">외부 플레이어로 라디오 방송국 재생</string>
     <string name="settings_play_external_desc_off">AMARadio로 라디오 방송국 재생</string>
     <string name="settings_equalizer">이퀄라이저</string>
-
     <string name="settings_connectivity">연결성</string>
     <string name="settings_connect_timeout">연결 타임아웃</string>
     <string name="settings_read_timeout">읽기 타임아웃</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">유효하지 않은 프록시 설정을 무시했습니다</string>
     <string name="settings_seconds_format">%d초</string>
     <string name="settings_milliseconds_format">%d밀리초</string>
-
     <string name="settings_pause_when_noisy">헤드셋 연결 해제 시 일시정지</string>
-
     <string name="settings_auto_resume_do_not_resume">재개하지 않음</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">유선 연결 시 재개</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">유선 헤드셋 연결 시 재생 재개</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">블루투스 연결 시 재개</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">블루투스 A2DP 장치 연결 시 재생 재개</string>
-
     <string name="settings_auto_resume_on_any_connected">모든 연결 시 재개</string>
-
     <string name="settings_warn_no_wifi">Wi-Fi 아님 경고</string>
     <string name="settings_warn_no_wifi_on">Wi-Fi 연결 없이 재생할 때 경고</string>
     <string name="settings_warn_no_wifi_off">Wi-Fi 연결 없어도 경고하지 않음</string>
-
     <string name="notify_pre_play">연결 중</string>
     <string name="notify_play">재생 중</string>
     <string name="notify_paused">일시정지됨</string>
     <string name="notify_metered_connection">종량제 연결</string>
-
     <string name="notify_starred">라디오 방송국이 즐겨찾기에 추가되었습니다</string>
     <string name="notify_autostarred">라디오 방송국이 자동으로 즐겨찾기에 추가되었습니다</string>
     <string name="notify_unstarred">라디오 방송국이 즐겨찾기에서 제거되었습니다</string>
     <string name="notify_deleted_favorites">즐겨찾기가 삭제되었습니다</string>
     <string name="notify_deleted_history">기록이 삭제되었습니다</string>
-
     <string name="notify_open_link_failure">링크를 열 수 있는 앱을 찾을 수 없습니다</string>
-
     <string name="notify_station_removed_from_list">1개 제거됨</string>
     <string name="action_station_removed_from_list_undo">실행 취소</string>
-
     <string name="alert_delete_history">정말로 기록을 삭제하시겠습니까?</string>
     <string name="alert_delete_favorites">정말로 즐겨찾기를 모두 삭제하시겠습니까?</string>
     <string name="yes">예</string>
     <string name="no">아니요</string>
-
     <string name="alert_select_player">플레이어를 선택하세요</string>
     <string name="alert_select_player_name">이름</string>
     <string name="hostname">서버 주소</string>
     <string name="port">네트워크 포트</string>
-
     <string name="alert_press_back_to_exit">종료하려면 뒤로 버튼을 한 번 더 누르세요</string>
-
     <string name="error_stream_url">스트림 URL 문제</string>
     <string name="error_caching_stream">스트림 캐싱 문제</string>
     <string name="error_play_stream">스트림을 재생할 수 없습니다</string>
     <string name="error_stream_reconnect_timeout">스트림에 재연결할 수 없음: 타임아웃</string>
     <string name="warning_no_network_trying_resume">네트워크 연결 없음. 연결 시 재개 시도 중.</string>
     <string name="giving_up_resume">재생 재개 시도 중단</string>
-
     <string name="error_grant_audiofocus">시스템에서 오디오 포커스 권한을 부여하지 않았습니다</string>
-
     <string name="error_no_equalizer_found">이퀄라이저 앱을 찾을 수 없습니다</string>
-
-    <string name="player_info_status">상태:&#160;</string>
+    <string name="player_info_status">상태: </string>
     <string name="player_info_status_stopped">중지됨</string>
     <string name="player_info_status_playing">재생 중</string>
     <string name="player_info_transferred">전송된 데이터: %1$s</string>
-
     <string name="tab_player_art">앨범 아트</string>
     <string name="tab_player_info">정보</string>
     <string name="tab_player_history">곡 기록</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">손상됨</string>
     <string name="station_detail_deleted_on_server">삭제됨</string>
-
     <string name="station_details_clicks">%1$d 클릭</string>
     <string name="station_details_votes">%1$d 추천</string>
-
     <string name="image_button_disable">비활성화</string>
     <string name="image_button_delete">삭제</string>
     <string name="image_button_more">더 보기</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">인기 하락 중</string>
     <string name="icon_click_trend_increasing">인기 상승 중</string>
     <string name="icon_click_trend_stable">인기 유지 중</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% 광고 없음 및 개인 정보 보호</string>
-
     <string name="action_play_in_external">외부 플레이어에서 재생</string>
     <string name="action_choose_external_player">외부 플레이어 선택</string>
-
     <string name="settings_disable_battery_optimization">백그라운드 재생</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">기타</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">GitHub에 별표를 남겨주세요! 이는 다른 사람들이 앱을 발견하는 데 도움이 되고 향후 개발을 지원합니다.</string>
     <string name="settings_statistics">통계</string>
     <string name="settings_about">AMARadio 정보</string>
-
     <string name="description_btn_skip_to_next">다음으로 건너뛰기</string>
     <string name="description_btn_skip_to_previous">이전으로 건너뛰기</string>
-
     <string-array name="weekdays">
         <item>일</item>
         <item>월</item>
@@ -286,15 +242,12 @@
         <item>금</item>
         <item>토</item>
     </string-array>
-
     <string name="notify_stream_url_copied">스트림 URL이 복사되었습니다</string>
     <string name="notify_track_info_copied">곡 정보가 복사되었습니다</string>
-
     <string-array name="actions_station_link">
         <item>웹사이트 방문</item>
         <item>스트림 URL 복사</item>
     </string-array>
-
     <string name="alert_metered_connection_title">데이터 요금제 연결 감지됨</string>
     <string name="alert_metered_connection_message">데이터 요금이 발생할 수 있습니다. 계속하려면 \'확인\'을 누르세요.</string>
     <string name="nav_item_statistics">통계</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">언어 선택</string>
     <string name="filter_type_tag">태그 입력…</string>
     <string name="filter_tap_to_configure">탭하여 설정</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">라디오 방송국 로고</string>
     <string name="accessibility_favorite_selected">즐겨찾기, 선택됨</string>
     <string name="accessibility_favorite_not_selected">즐겨찾기, 선택 안 됨</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">라디오 방송국 옵션</string>
     <string name="not_applicable">해당 없음</string>
     <string name="accessibility_station_description">방송국: %1$s, 언어: %2$s, 태그: %3$s</string>
-
     <string name="error_no_file_manager">시스템 파일 관리자를 찾을 수 없습니다. 파일 탐색기가 설치되어 활성화되어 있는지 확인하세요.</string>
     <string name="error_no_browser">웹 브라우저를 찾을 수 없습니다. 이 링크를 열려면 브라우저를 설치하세요.</string>
     <string name="error_no_homepage">이 라디오 방송국에 사용할 수 있는 홈페이지가 없습니다.</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">빠른 플레이어 컨트롤</string>
     <string name="widget_description_full">플레이어 및 라디오 방송국 목록</string>
-
     <string name="settings_auto_db_update">백그라운드 데이터 동기화</string>
     <string name="settings_auto_db_update_desc">Radio-Browser API를 통해 라디오 방송국 데이터베이스를 자동 업데이트합니다(권장).</string>
     <string name="settings_station_click_counter">라디오 방송국 클릭 카운터</string>
     <string name="settings_station_click_counter_desc">익명으로 재생 이벤트를 공유하여 Radio-Browser 통계를 지원합니다.</string>
-
     <string name="settings_remove_notification_on_stop">정지 시 알림 제거</string>
     <string name="settings_remove_notification_on_stop_desc">재생이 정지되면 미디어 알림을 자동으로 제거합니다</string>
     <string name="settings_auto_resume_audio_focus">오디오 포커스 손실 후 재개</string>
     <string name="settings_auto_resume_audio_focus_desc">전화 통화, 알람 또는 기타 오디오 중지 후 자동으로 재생을 재개합니다.</string>
-
     <string name="settings_backup_restore">백업 및 복원</string>
     <string name="settings_export_backup">전체 백업 생성 (ZIP)</string>
     <string name="settings_export_backup_desc">모든 즐겨찾기, 사용자 지정 방송국 및 아이콘을 ZIP 파일로 저장합니다</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">백업 저장 실패</string>
     <string name="backup_import_success">백업이 성공적으로 복원되었습니다</string>
     <string name="backup_import_error">백업 복원 실패</string>
-
     <string name="database_summary_title">로컬 데이터베이스</string>
     <string name="database_total_stations">총 라디오 방송국</string>
     <string name="database_last_sync">최근 업데이트</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">인터넷 연결이 없습니다</string>
     <string name="database_error_no_space">디스크 공간이 부족합니다</string>
     <string name="database_error_failed">데이터베이스 업데이트 실패</string>
-
     <string name="settings_disable_battery_optimization_desc">화면이 꺼진 상태에서도 재생을 유지하려면 배터리 사용량을 \'제한 없음\'으로 설정하세요.</string>
     <string name="battery_opt_open_settings">설정 열기</string>
     <string name="battery_opt_later">나중에</string>
-
     <string name="cast_network_title">Cast 기기 찾기</string>
     <string name="cast_network_reason">Wi-Fi에서 Cast 스피커와 TV를 찾아 연결하려면 로컬 네트워크 액세스를 허용하세요. 액세스를 허용한 후 전송을 다시 탭하여 기기를 선택하세요.</string>
     <string name="cast_network_denied">로컬 네트워크 액세스가 비활성화되었습니다. 앱 설정에서 주변 기기를 허용한 다음 전송을 다시 탭하세요. 이 휴대전화에서는 계속해서 라디오를 재생할 수 있습니다.</string>
     <string name="cast_network_settings">설정 열기</string>
     <string name="cast_network_continue">계속</string>
-
     <string name="action_later">나중에</string>
-
     <string name="action_open_file_location">파일 위치 열기</string>
     <string name="action_record">녹음</string>
     <string name="tab_recordings">녹음</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">파일을 열 수 없습니다</string>
     <string name="error_external_player_not_found">외부 오디오 플레이어 앱을 찾을 수 없습니다</string>
     <string name="error_sharing">공유 오류</string>
-
     <string name="accessibility_reorder">방송국 이동</string>
     <string name="action_stop_recording">녹음 중지</string>
     <string name="filter_all">전체</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">전역 설정 사용</string>
     <string name="drc_station_use_global_summary">전역: %1$s</string>
     <string name="settings_drc_desc">갑작스러운 음량 급증을 부드럽게 줄입니다(예: 조용한 프로그램 중 큰 광고)</string>
-<string name="label_high">높음</string>
+    <string name="label_high">높음</string>
     <string name="label_low">낮음</string>
     <string name="label_medium">중간</string>
     <string name="label_sensitivity">민감도</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">이 기기에서 폴더 선택기를 사용할 수 없습니다. 녹음이 앱 저장소에 저장됩니다.</string>
     <string name="recording_saved_app_storage">녹음이 앱 저장소에 저장되었습니다. 공유 저장소에 복사하려면 녹음에서 "폴더로 내보내기"를 사용하세요.</string>
     <string name="settings_drc_title">컴프레서</string>
+    <string name="backup_export_saved_downloads">백업이 %1$s에 저장되었습니다</string>
+    <string name="backup_import_confirm_action">복원</string>
+    <string name="backup_import_confirm_message">"%1$s"을(를) 복원할까요?</string>
+    <string name="backup_import_confirm_title">백업을 복원할까요?</string>
+    <string name="backup_import_invalid_file">선택한 파일은 올바른 AMARadio 백업이 아닙니다</string>
+    <string name="playlist_export_saved_downloads">재생목록이 %1$s에 저장되었습니다</string>
+    <string name="shake_action_record">현재 방송국 녹음</string>
+    <string name="shake_action_record_desc">한 번 흔들면 녹음을 시작하고, 다시 흔들면 중지합니다</string>
+    <string name="shake_recording_started">녹음 시작됨: %1$s</string>
 </resources>

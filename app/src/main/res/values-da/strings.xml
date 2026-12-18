@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Navn</string>
     <string name="detail_tags">Mærker</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Stop</string>
     <string name="detail_share">Del</string>
     <string name="detail_play_in_AMARadio">Afspil i AMARadio</string>
-
     <string name="action_links">Henvisninger</string>
     <string name="action_homepage">Hjemmeside</string>
     <string name="action_favorite">Favorit</string>
     <string name="action_starred_add">Føj til favoritter</string>
     <string name="action_starred_remove">Fjern fra favoritter</string>
-
     <string name="action_station_visit_website">Besøg netsted</string>
     <string name="action_station_copy_stream_url">Kopiér strøm-URL</string>
     <string name="action_station_share">Del</string>
-
     <string name="action_local">Lokal</string>
     <string name="action_skip_to_next">Næste</string>
     <string name="action_pause">Pause</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Skriv et navn i feltet ovenfor for at gemme denne brugerdefinerede visning!</string>
     <string name="error_station_load">Kunne ikke forbinde til radiostationen</string>
     <string name="error_list_update">Kunne ikke forbinde til Radio-Browser-serveren</string>
-
     <string name="error_no_connection">Ingen internetforbindelse tilgængelig</string>
     <string name="warning_volume_zero">Lydstyrken er på nul. Du hører muligvis ikke noget.</string>
-
-    <string name="share_action">Del radiostationshenvisning med&#8230;</string>
-
+    <string name="share_action">Del radiostationshenvisning med…</string>
     <string name="nav_item_stations">Radiostationer</string>
     <string name="nav_item_starred">Favoritter</string>
     <string name="nav_item_history">Historik</string>
     <string name="nav_item_settings">Opsætning</string>
-
     <string name="about_text">AMARadio er 100% reklamefri og privatlivsfokuseret.\n\nJeg udviklede oprindeligt denne app til min mor for at give hende en enkel, ærlig radiooplevelse uden irriterende reklamer eller sporing. Derfor vil AMARadio altid forblive reklamefri – det er et løfte til hende, delt med jer alle.\n\nDette projekt er en fork af den fremragende RadioDroid. Hele kildekoden er migreret fra Java til Kotlin for at sikre, at appen forbliver moderne og kompatibel med fremtidige Android-versioner.\n\nDenne app bruger det gratis radiostationskatalog på https://www.radio-browser.info .\nAlle kan tilføje stationer. Det fungerer som en wiki for online radiostationer.\n\nKontakt: ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nHvis du kan lide softwaren og vil hjælpe, er du velkommen til at sende mig en e-mail.\nIdéer til nye funktioner er også altid velkomne!\n\nDenne app er gratis software licenseret under GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Version: %1$s</string>
     <string name="detail_star">Tilføj til favoritter</string>
     <string name="detail_unstar">Slet fra favoritter</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
-    <string name="progress_loading">Indlæser&#8230;</string>
-
+    <string name="progress_loading">Indlæser…</string>
     <string name="sleep_timer" formatted="true">Søvntimer: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Stop afspilning efter det valgte antal minutter</string>
     <string name="sleep_timer_apply">Anvend</string>
     <string name="sleep_timer_clear">Ryd</string>
     <string name="nav_item_add_sleep">Søvntimer</string>
-
     <string name="nav_item_save_playlist">Eksporter favoritter som afspilningsliste</string>
     <string name="nav_item_load_playlist">Importer favoritter fra afspilningsliste</string>
     <string name="nav_item_save_history_playlist">Eksporter historik som afspilningsliste</string>
@@ -98,10 +89,9 @@
     <string name="notify_save_playlist_now">Eksporterer afspilningsliste, vent venligst…</string>
     <string name="notify_save_playlist_ok">Afspilningsliste eksporteret</string>
     <string name="notify_sync_list_deleted_entries">%1$d af %2$d lokale stationer i listen er markeret som ikke-eksisterende på serveren</string>
-
     <string name="searchpreference_clear_history">Ryd historik</string>
     <string name="searchpreference_no_results">Intet resultat</string>
-    <string name="searchpreference_search">Søg&#8230;</string>
+    <string name="searchpreference_search">Søg…</string>
     <string name="settings_appearance">Udseende</string>
     <string name="settings_theme_selection_title">Tema</string>
     <string name="theme_light">Lys</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Systemstandard</string>
     <string name="ui_scale_large">Stor</string>
     <string name="ui_scale_extra_large">Meget stor</string>
-
     <string name="settings_interaction">Interaktion</string>
     <string name="settings_single_use_tags">Vis sjældent brugte mærker</string>
     <string name="settings_single_use_tags_desc_off">Sjældent brugte mærker vises ikke</string>
     <string name="settings_single_use_tags_desc_on">Sjældent brugte mærker vises</string>
-
     <string name="settings_show_broken">Defekte radiostationer</string>
     <string name="settings_show_broken_on">Vis defekte radiostationer i lister</string>
     <string name="settings_show_broken_off">Vis ikke defekte radiostationer i lister</string>
-
     <string name="settings_startup_behaviour">Startadfærd</string>
     <string name="action_grid_view">Gittervisning</string>
     <string name="action_list_view">Listevisning</string>
-
     <string name="startup_action_title">Start håndtering</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Vis alle radiostationer</string>
     <string name="startup_show_favorites">Vis favoritter</string>
     <string name="startup_show_history">Vis historik</string>
     <string name="startup_show_last_view">Seneste visning</string>
-
     <string name="settings_load_icons">Vis radiostationsikoner</string>
     <string name="settings_load_icons_on">Ikoner bliver hentet</string>
     <string name="settings_load_icons_off">Ikoner bliver ikke hentet</string>
-
     <string name="settings_auto_favorite">Automatisk favoritter</string>
     <string name="settings_auto_favorite_on">Tilføj radiostationer automatisk til favoritter når der afspilles</string>
     <string name="settings_auto_favorite_off">Tilføj ikke radiostationer automatisk til favoritter når der afspilles</string>
-
     <string name="settings_play">Afspiller</string>
     <string name="settings_auto_play_on_startup">Automatisk afspilning</string>
     <string name="settings_auto_play_on_startup_on">Afspil seneste radiostation ved opstart</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Afspil radiostationer med ekstern afspiller</string>
     <string name="settings_play_external_desc_off">Afspil radiostationer med AMARadio</string>
     <string name="settings_equalizer">Equalizer</string>
-
     <string name="settings_connectivity">Tilslutningsmuligheder</string>
     <string name="settings_connect_timeout">Forbindelsestimeout</string>
     <string name="settings_read_timeout">Læsetimeout</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Ignorerede ugyldige proxy-indstillinger</string>
     <string name="settings_seconds_format">%d sekunder</string>
     <string name="settings_milliseconds_format">%d millisekunder</string>
-
     <string name="settings_pause_when_noisy">Pause når hovedtelefon afbrydes</string>
-
     <string name="settings_auto_resume_do_not_resume">Genoptag ikke</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Genoptag ved trådet forbindelse</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Genoptag afspilning ved tilslutning af kablet hovedtelefon</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Genoptag ved Bluetooth forbindelse</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Genoptag afspilning ved forbindelse til Bluetooth A2DP-enhed</string>
-
     <string name="settings_auto_resume_on_any_connected">Genoptag ved enhver forbindelse</string>
-
     <string name="settings_warn_no_wifi">Advarsel ved manglende Wi-Fi</string>
     <string name="settings_warn_no_wifi_on">Advar ved afspilning uden Wi-Fi-forbindelse</string>
     <string name="settings_warn_no_wifi_off">Ingen advarsel uden Wi-Fi-forbindelse</string>
-
     <string name="notify_pre_play">Forbinder</string>
     <string name="notify_play">Afspiller</string>
     <string name="notify_paused">Pauset</string>
     <string name="notify_metered_connection">Afmålt forbindelse</string>
-
     <string name="notify_starred">Radiostation tilføjet til favoritter</string>
     <string name="notify_autostarred">Radiostation tilføjet automatisk til favoritter</string>
     <string name="notify_unstarred">Radiostation fjernet fra favoritter</string>
     <string name="notify_deleted_favorites">Favoritter blev slettet</string>
     <string name="notify_deleted_history">Historikken blev slettet</string>
-
     <string name="notify_open_link_failure">Intet program fundet til at åbne henvisning</string>
-
     <string name="notify_station_removed_from_list">1 fjernet</string>
     <string name="action_station_removed_from_list_undo">GENSKAB</string>
-
     <string name="alert_delete_history">Slet historik?</string>
     <string name="alert_delete_favorites">Slet alle favoritter?</string>
     <string name="yes">Ja</string>
     <string name="no">Nej</string>
-
     <string name="alert_select_player">Vælg afspiller</string>
     <string name="alert_select_player_name">Navn</string>
     <string name="hostname">Serveradresse</string>
     <string name="port">Netværksport</string>
-
     <string name="alert_press_back_to_exit">Tryk tilbage én gang mere for at afslutte</string>
-
     <string name="error_stream_url">Strøm-URL-problem</string>
     <string name="error_caching_stream">Strømbufferproblem</string>
     <string name="error_play_stream">Kan ikke afspille strøm</string>
     <string name="error_stream_reconnect_timeout">Kan ikke forbinde til strøm: tidsudløb</string>
     <string name="warning_no_network_trying_resume">Ingen netværksforbindelse. Genoptager når forbindelsen er tilbage.</string>
     <string name="giving_up_resume">Forsøg på at genoptage afspilning opgivet</string>
-
     <string name="error_grant_audiofocus">Anmodning om lydfokus blev ikke tildelt af systemet</string>
-
     <string name="error_no_equalizer_found">Intet equalizer program fundet</string>
-
-    <string name="player_info_status">Status:&#160;</string>
+    <string name="player_info_status">Status: </string>
     <string name="player_info_status_stopped">stoppet</string>
     <string name="player_info_status_playing">afspiller</string>
     <string name="player_info_transferred">Overført data: %1$s</string>
-
     <string name="tab_player_art">Album-cover</string>
     <string name="tab_player_info">Information</string>
     <string name="tab_player_history">Sporhistorik</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">VIRKER IKKE</string>
     <string name="station_detail_deleted_on_server">SLETTET</string>
-
     <string name="station_details_clicks">%1$d klik</string>
     <string name="station_details_votes">%1$d stemmer</string>
-
     <string name="image_button_disable">Deaktiver</string>
     <string name="image_button_delete">Slet</string>
     <string name="image_button_more">Mere</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Popularitet faldende</string>
     <string name="icon_click_trend_increasing">Popularitet stigende</string>
     <string name="icon_click_trend_stable">Popularitet stabil</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% reklamefri &amp; privat</string>
-
     <string name="action_play_in_external">Afspil i ekstern afspiller</string>
     <string name="action_choose_external_player">Vælg ekstern afspiller</string>
-
     <string name="settings_disable_battery_optimization">Baggrundsafspilning</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Andet</string>
@@ -271,10 +229,8 @@
     <string name="settings_rate_app_summary">Hvis du kan lide appen, bedes du efterlade en anmeldelse i Play Store!</string>
     <string name="settings_statistics">Statistikker</string>
     <string name="settings_about">Om AMARadio</string>
-
     <string name="description_btn_skip_to_next">Hop til næste</string>
     <string name="description_btn_skip_to_previous">Hop til forrige</string>
-
     <string-array name="weekdays">
         <item>S</item>
         <item>M</item>
@@ -284,15 +240,12 @@
         <item>F</item>
         <item>L</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Strøm-URL kopieret</string>
     <string name="notify_track_info_copied">Spor-info kopieret</string>
-
     <string-array name="actions_station_link">
         <item>Besøg netsted</item>
         <item>Kopiér strøm-URL</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Forbrugsafregnet forbindelse registreret</string>
     <string name="alert_metered_connection_message">Forbrugsafregnet forbindelse kan medføre ekstra gebyrer, tryk \'OK\' for at fortsætte.</string>
     <string name="nav_item_statistics">Statistikker</string>
@@ -311,17 +264,14 @@
     <string name="sort_lastchange">Sidste ændring</string>
     <string name="filter_select_country">Vælg land</string>
     <string name="filter_select_language">Vælg sprog</string>
-    <string name="filter_type_tag">Indtast mærke&#8230;</string>
+    <string name="filter_type_tag">Indtast mærke…</string>
     <string name="filter_tap_to_configure">Tryk for at konfigurere</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Radiostationslogo</string>
     <string name="accessibility_favorite_selected">Favorit, valgt</string>
     <string name="accessibility_favorite_not_selected">Favorit, ikke valgt</string>
@@ -338,7 +288,6 @@
     <string name="accessibility_station_options">Radiostationsindstillinger</string>
     <string name="not_applicable">n/v</string>
     <string name="accessibility_station_description">Station: %1$s, Sprog: %2$s, Tags: %3$s</string>
-
     <string name="error_no_file_manager">Kunne ikke finde en systemfilhåndtering. Sørg for, at en filstifinder er installeret og aktiveret.</string>
     <string name="error_no_browser">Kunne ikke finde en webbrowser. Installer venligst en browser for at åbne dette link.</string>
     <string name="error_no_homepage">Ingen hjemmeside tilgængelig for denne station</string>
@@ -354,19 +303,16 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Hurtig afspillerbetjening</string>
     <string name="widget_description_full">Afspiller og radiostationsliste</string>
-
     <string name="settings_auto_db_update">Baggrundsdatasynkronisering</string>
     <string name="settings_auto_db_update_desc">Automatisk opdatering af stationsdatabase via Radio-Browser API (anbefales).</string>
     <string name="settings_station_click_counter">Radiostationskliktæller</string>
     <string name="settings_station_click_counter_desc">Støt Radio-Browser-statistikker ved anonymt at dele afspilningsbegivenheder.</string>
     <string name="settings_rate_app_github">Nyder du AMARadio?</string>
     <string name="settings_rate_app_github_summary">Efterlad en stjerne på GitHub! Det hjælper andre med at opdage appen og understøtter fremtidig udvikling.</string>
-
     <string name="settings_remove_notification_on_stop">Fjern notifikation ved stop</string>
     <string name="settings_remove_notification_on_stop_desc">Afvis automatisk mediemeddelelsen, når afspilning stoppes</string>
     <string name="settings_auto_resume_audio_focus">Genoptag efter tab af lydfokus</string>
     <string name="settings_auto_resume_audio_focus_desc">Genoptag automatisk afspilning efter telefonopkald, alarmer eller anden lydstop</string>
-
     <string name="settings_backup_restore">Sikkerhedskopiering og gendannelse</string>
     <string name="settings_export_backup">Opret fuld sikkerhedskopi (ZIP)</string>
     <string name="settings_export_backup_desc">Gemmer alle favoritter, brugerdefinerede stationer og ikoner i en ZIP-fil</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Kunne ikke gemme sikkerhedskopi</string>
     <string name="backup_import_success">Sikkerhedskopi gendannet</string>
     <string name="backup_import_error">Kunne ikke gendanne sikkerhedskopi</string>
-
     <string name="database_summary_title">Lokal database</string>
     <string name="database_total_stations">Samlet antal radiostationer</string>
     <string name="database_last_sync">Seneste opdatering</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Ingen internetforbindelse</string>
     <string name="database_error_no_space">Ikke nok diskplads</string>
     <string name="database_error_failed">Opdatering af database mislykkedes</string>
-
     <string name="settings_disable_battery_optimization_desc">For at fortsætte afspilningen med slukket skærm skal du indstille batteribrug til \'Ubegrænset\'.</string>
     <string name="battery_opt_open_settings">Åbn indstillinger</string>
     <string name="battery_opt_later">Senere</string>
-
     <string name="cast_network_title">Find Cast-enheder</string>
     <string name="cast_network_reason">Tillad lokal netværksadgang for at finde og oprette forbindelse til Cast-højttalere og tv\'er på dit Wi-Fi. Når du har givet adgang, skal du trykke på Cast igen for at vælge en enhed.</string>
     <string name="cast_network_denied">Lokal netværksadgang er deaktiveret. Tillad Enheder i nærheden i appindstillingerne, og tryk derefter på Cast igen. Radioafspilning på denne telefon forbliver tilgængelig.</string>
     <string name="cast_network_settings">Åbn indstillinger</string>
     <string name="cast_network_continue">Fortsæt</string>
-
     <string name="action_later">Senere</string>
-
     <string name="action_open_file_location">Åbn filplacering</string>
     <string name="action_record">Optag</string>
     <string name="tab_recordings">Optagelser</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Kan ikke åbne filen</string>
     <string name="error_external_player_not_found">Der blev ikke fundet nogen ekstern lydafspiller-app</string>
     <string name="error_sharing">Fejl ved deling</string>
-
     <string name="accessibility_reorder">Flyt station</string>
     <string name="action_stop_recording">Stop optagelsen</string>
     <string name="filter_all">Alle</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Brug global indstilling</string>
     <string name="drc_station_use_global_summary">Globalt: %1$s</string>
     <string name="settings_drc_desc">Udjævn pludselige lydstyrkespring (f.eks. høje reklamer under stille programmer)</string>
-<string name="label_high">Høj</string>
+    <string name="label_high">Høj</string>
     <string name="label_low">Lav</string>
     <string name="label_medium">Mellem</string>
     <string name="label_sensitivity">Følsomhed</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Mappevælger er ikke tilgængelig på denne enhed. Optagelsen gemmes i applageret.</string>
     <string name="recording_saved_app_storage">Optagelse gemt i applageret. Brug "Eksporter til mappe" i Optagelser for at kopiere den til delt lager.</string>
     <string name="settings_drc_title">Kompressor</string>
+    <string name="backup_export_saved_downloads">Sikkerhedskopi gemt til %1$s</string>
+    <string name="backup_import_confirm_action">Gendan</string>
+    <string name="backup_import_confirm_message">Gendan "%1$s"?</string>
+    <string name="backup_import_confirm_title">Gendan sikkerhedskopi?</string>
+    <string name="backup_import_invalid_file">Den valgte fil er ikke en gyldig AMARadio-sikkerhedskopi</string>
+    <string name="playlist_export_saved_downloads">Afspilningsliste gemt til %1$s</string>
+    <string name="shake_action_record">Optag den aktuelle station</string>
+    <string name="shake_action_record_desc">Ryst én gang for at starte optagelsen, ryst igen for at stoppe</string>
+    <string name="shake_recording_started">Optagelse startet: %1$s</string>
 </resources>

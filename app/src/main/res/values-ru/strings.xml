@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Имя</string>
     <string name="detail_tags">Теги</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Стоп</string>
     <string name="detail_share">Поделиться</string>
     <string name="detail_play_in_AMARadio">Играть в AMARadio</string>
-
     <string name="action_links">Ссылки</string>
     <string name="action_homepage">Главная страница</string>
     <string name="action_favorite">Избранное</string>
     <string name="action_starred_add">Добавить в избранное</string>
     <string name="action_starred_remove">Удалить из избранного</string>
-
     <string name="action_station_visit_website">Посетить веб-сайт</string>
     <string name="action_station_copy_stream_url">Копировать URL потока</string>
     <string name="action_station_share">Поделиться</string>
-
     <string name="action_local">Локальные</string>
     <string name="action_skip_to_next">Следующая</string>
     <string name="action_pause">Пауза</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Введите имя в поле выше, чтобы сохранить этот вид!</string>
     <string name="error_station_load">Не удалось подключиться к радиостанции</string>
     <string name="error_list_update">Не удалось подключиться к серверу Radio-Browser</string>
-
     <string name="error_no_connection">Нет подключения к интернету</string>
     <string name="warning_volume_zero">Уровень громкости — ноль. Вы можете ничего не услышать.</string>
-
-    <string name="share_action">Поделиться ссылкой на радиостанцию с&#8230;</string>
-
+    <string name="share_action">Поделиться ссылкой на радиостанцию с…</string>
     <string name="nav_item_stations">Радиостанции</string>
     <string name="nav_item_starred">Избранное</string>
     <string name="nav_item_history">История</string>
     <string name="nav_item_settings">Настройки</string>
-
     <string name="about_text">AMARadio на 100% свободно от рекламы и ориентировано на конфиденциальность.\n\nИзначально я разработал это приложение для своей мамы, чтобы обеспечить ей простой и честный радио-опыт без раздражающей рекламы и слежки. Вот почему AMARadio всегда будет оставаться бесплатным – это обещание ей, которым я делюсь со всеми вами.\n\nЭтот проект является форком отличного RadioDroid. Весь код был перенесен с Java на Kotlin, чтобы приложение оставалось современным и совместимым с будущими версиями Android.\n\nИсходный код доступен по адресу: https://github.com/ounben/AMARadio\n\nЭто приложение использует свободную базу станций на https://www.radio-browser.info .\nКаждый может добавить станцию. База работает как вики для онлайн радиостанций.\n\nКонтакты: ben@ounben.com\n\nБаг-трекер: https://github.com/ounben/AMARadio/issues\n\nЕсли вам понравилось программное обеспечение и вы хотите помочь, напишите мне.\nИдеи для новых функций также всегда приветствуются!\n\nЭто свободное программное обеспечение, лицензированное под GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Версия: %1$s</string>
     <string name="detail_star">Добавить в избранное</string>
     <string name="detail_unstar">Удалить из избранного</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
-    <string name="progress_loading">Загрузка&#8230;</string>
-
+    <string name="progress_loading">Загрузка…</string>
     <string name="sleep_timer" formatted="true">Таймер сна: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Остановить воспроизведение через указанное время</string>
     <string name="sleep_timer_apply">Применить</string>
     <string name="sleep_timer_clear">Очистить</string>
     <string name="nav_item_add_sleep">Таймер сна</string>
-
     <string name="nav_item_save_playlist">Экспорт избранного как плейлист</string>
     <string name="nav_item_load_playlist">Импорт избранного из плейлиста</string>
     <string name="nav_item_save_history_playlist">Экспорт истории как плейлист</string>
@@ -98,10 +89,9 @@
     <string name="notify_save_playlist_now">Экспорт плейлиста, пожалуйста, подождите…</string>
     <string name="notify_save_playlist_ok">Плейлист успешно экспортирован</string>
     <string name="notify_sync_list_deleted_entries">%1$d из %2$d локальных станций в списке отмечены как несуществующие на сервере</string>
-
     <string name="searchpreference_clear_history">Очистить историю</string>
     <string name="searchpreference_no_results">Нет результатов</string>
-    <string name="searchpreference_search">Поиск&#8230;</string>
+    <string name="searchpreference_search">Поиск…</string>
     <string name="settings_appearance">Внешний вид</string>
     <string name="settings_theme_selection_title">Тема</string>
     <string name="theme_light">Светлая</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Стандартный</string>
     <string name="ui_scale_large">Крупный</string>
     <string name="ui_scale_extra_large">Очень крупный</string>
-
     <string name="settings_interaction">Взаимодействие</string>
     <string name="settings_single_use_tags">Показывать редкие теги</string>
     <string name="settings_single_use_tags_desc_off">Редко используемые теги будут скрыты</string>
     <string name="settings_single_use_tags_desc_on">Редко используемые теги будут показаны</string>
-
     <string name="settings_show_broken">Нерабочие радиостанции</string>
     <string name="settings_show_broken_on">Показывать нерабочие радиостанции в списках</string>
     <string name="settings_show_broken_off">Скрывать нерабочие радиостанции в списках</string>
-
     <string name="settings_startup_behaviour">Поведение при запуске</string>
     <string name="action_grid_view">Вид сеткой</string>
     <string name="action_list_view">Вид списком</string>
-
     <string name="startup_action_title">Действие при запуске</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Показать все радиостанции</string>
     <string name="startup_show_favorites">Показать избранное</string>
     <string name="startup_show_history">Показать историю</string>
     <string name="startup_show_last_view">Последний открытый экран</string>
-
     <string name="settings_load_icons">Показывать иконки радиостанций</string>
     <string name="settings_load_icons_on">Иконки будут загружаться</string>
     <string name="settings_load_icons_off">Иконки не будут загружаться</string>
-
     <string name="settings_auto_favorite">Авто-избранное</string>
     <string name="settings_auto_favorite_on">Автоматически добавлять радиостанции в избранное при воспроизведении</string>
     <string name="settings_auto_favorite_off">Не добавлять радиостанции в избранное автоматически при воспроизведении</string>
-
     <string name="settings_play">Плеер</string>
     <string name="settings_auto_play_on_startup">Автозапуск</string>
     <string name="settings_auto_play_on_startup_on">Играть последнюю радиостанцию при запуске</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Играть радиостанции через внешний плеер</string>
     <string name="settings_play_external_desc_off">Играть радиостанции в AMARadio</string>
     <string name="settings_equalizer">Эквалайзер</string>
-
     <string name="settings_connectivity">Соединение</string>
     <string name="settings_connect_timeout">Таймаут соединения</string>
     <string name="settings_read_timeout">Таймаут чтения</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Игнорирование неверных настроек прокси</string>
     <string name="settings_seconds_format">%d сек.</string>
     <string name="settings_milliseconds_format">%d мс</string>
-
     <string name="settings_pause_when_noisy">Пауза при отключении гарнитуры</string>
-
     <string name="settings_auto_resume_do_not_resume">Не возобновлять</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">При проводном подключении</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Возобновлять при подключении наушников</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">При Bluetooth подключении</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Возобновлять при подключении Bluetooth A2DP</string>
-
     <string name="settings_auto_resume_on_any_connected">При любом подключении</string>
-
     <string name="settings_warn_no_wifi">Предупреждать об отсутствии Wi-Fi</string>
     <string name="settings_warn_no_wifi_on">Предупреждать при воспроизведении без Wi-Fi</string>
     <string name="settings_warn_no_wifi_off">Не предупреждать при отсутствии Wi-Fi</string>
-
     <string name="notify_pre_play">Подключение</string>
     <string name="notify_play">Играет</string>
     <string name="notify_paused">На паузе</string>
     <string name="notify_metered_connection">Лимитное соединение</string>
-
     <string name="notify_starred">Радиостанция добавлена в избранное</string>
     <string name="notify_autostarred">Радиостанция автоматически добавлена в избранное</string>
     <string name="notify_unstarred">Радиостанция удалена из избранного</string>
     <string name="notify_deleted_favorites">Избранное удалено</string>
     <string name="notify_deleted_history">История очищена</string>
-
     <string name="notify_open_link_failure">Не найдено приложение для открытия ссылки</string>
-
     <string name="notify_station_removed_from_list">Удалена 1 радиостанция</string>
     <string name="action_station_removed_from_list_undo">ОТМЕНИТЬ</string>
-
     <string name="alert_delete_history">Вы действительно хотите очистить историю?</string>
     <string name="alert_delete_favorites">Вы действительно хотите удалить всё избранное?</string>
     <string name="yes">Да</string>
     <string name="no">Нет</string>
-
     <string name="alert_select_player">Выберите проигрыватель</string>
     <string name="alert_select_player_name">Имя</string>
     <string name="hostname">Адрес сервера</string>
     <string name="port">Сетевой порт</string>
-
     <string name="alert_press_back_to_exit">Нажмите «Назад» ещё раз для выхода</string>
-
     <string name="error_stream_url">Ошибка URL потока</string>
     <string name="error_caching_stream">Ошибка кэширования потока</string>
     <string name="error_play_stream">Не удалось воспроизвести поток</string>
     <string name="error_stream_reconnect_timeout">Ошибка переподключения к потоку: таймаут</string>
     <string name="warning_no_network_trying_resume">Нет сети. Попытка возобновления при подключении.</string>
     <string name="giving_up_resume">Попытка возобновления воспроизведения отменена</string>
-
     <string name="error_grant_audiofocus">Система отказала в аудиофокусе</string>
-
     <string name="error_no_equalizer_found">Приложение-эквалайзер не найдено</string>
-
-    <string name="player_info_status">Статус:&#160;</string>
+    <string name="player_info_status">Статус: </string>
     <string name="player_info_status_stopped">остановлено</string>
     <string name="player_info_status_playing">играет</string>
     <string name="player_info_transferred">Передано данных: %1$s</string>
-
     <string name="tab_player_art">Обложка</string>
     <string name="tab_player_info">Инфо</string>
     <string name="tab_player_history">История треков</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">СЛОМАНА</string>
     <string name="station_detail_deleted_on_server">УДАЛЕНА</string>
-
     <string name="station_details_clicks">%1$d кликов</string>
     <string name="station_details_votes">%1$d голосов</string>
-
     <string name="image_button_disable">Отключить</string>
     <string name="image_button_delete">Удалить</string>
     <string name="image_button_more">Больше</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Популярность падает</string>
     <string name="icon_click_trend_increasing">Популярность растёт</string>
     <string name="icon_click_trend_stable">Стабильная популярность</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% без рекламы и приватно</string>
-
     <string name="action_play_in_external">Играть во внешнем плеере</string>
     <string name="action_choose_external_player">Выбрать внешний плеер</string>
-
     <string name="settings_disable_battery_optimization">Воспроизведение в фоновом режиме</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Другое</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">Оставьте звезду на GitHub! Это помогает другим найти приложение и поддерживает его развитие.</string>
     <string name="settings_statistics">Статистика</string>
     <string name="settings_about">О AMARadio</string>
-
     <string name="description_btn_skip_to_next">Перейти к следующему</string>
     <string name="description_btn_skip_to_previous">Перейти к предыдущему</string>
-
     <string-array name="weekdays">
         <item>В</item>
         <item>П</item>
@@ -286,15 +242,12 @@
         <item>П</item>
         <item>С</item>
     </string-array>
-
     <string name="notify_stream_url_copied">URL потока успешно скопирован</string>
     <string name="notify_track_info_copied">Информация о треке успешно скопирована</string>
-
     <string-array name="actions_station_link">
         <item>Посетить веб-сайт</item>
         <item>Копировать URL потока</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Обнаружено лимитное соединение</string>
     <string name="alert_metered_connection_message">Лимитное соединение может повлечь дополнительные расходы, нажмите «OK» для продолжения.</string>
     <string name="nav_item_statistics">Статистика</string>
@@ -313,17 +266,14 @@
     <string name="sort_lastchange">Последнее изменение</string>
     <string name="filter_select_country">Выбрать страну</string>
     <string name="filter_select_language">Выбрать язык</string>
-    <string name="filter_type_tag">Введите тег&#8230;</string>
+    <string name="filter_type_tag">Введите тег…</string>
     <string name="filter_tap_to_configure">Нажмите для настройки</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Логотип радиостанции</string>
     <string name="accessibility_favorite_selected">Избранное, выбрано</string>
     <string name="accessibility_favorite_not_selected">Избранное, не выбрано</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">Опции радиостанции</string>
     <string name="not_applicable">Н/Д</string>
     <string name="accessibility_station_description">Станция: %1$s, Язык: %2$s, Теги: %3$s</string>
-
     <string name="error_no_file_manager">Не удалось найти системный файловый менеджер. Убедитесь, что файловый менеджер установлен и включен.</string>
     <string name="error_no_browser">Не удалось найти веб-браузер. Пожалуйста, установите браузер, чтобы открыть эту ссылку.</string>
     <string name="error_no_homepage">Для этой радиостанции нет домашней страницы</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Быстрое управление плеером</string>
     <string name="widget_description_full">Плеер и список радиостанций</string>
-
     <string name="settings_auto_db_update">Фоновая синхронизация данных</string>
     <string name="settings_auto_db_update_desc">Автообновление базы данных станций через API Radio-Browser (рекомендуется).</string>
     <string name="settings_station_click_counter">Счетчик кликов радиостанции</string>
     <string name="settings_station_click_counter_desc">Поддерживайте статистику Radio-Browser, анонимно делясь событиями воспроизведения.</string>
-
     <string name="settings_remove_notification_on_stop">Удалить уведомление при остановке</string>
     <string name="settings_remove_notification_on_stop_desc">Автоматически закрывать медиа-уведомление при остановке воспроизведения</string>
     <string name="settings_auto_resume_audio_focus">Возобновление после потери фокуса звука</string>
     <string name="settings_auto_resume_audio_focus_desc">Автоматически возобновлять воспроизведение после телефонных звонков, сигналов тревоги или других остановок звука</string>
-
     <string name="settings_backup_restore">Резервное копирование и восстановление</string>
     <string name="settings_export_backup">Создать полную резервную копию (ZIP)</string>
     <string name="settings_export_backup_desc">Сохраняет все избранные, свои станции и иконки в ZIP-файл</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Не удалось сохранить резервную копию</string>
     <string name="backup_import_success">Резервная копия успешно восстановлена</string>
     <string name="backup_import_error">Не удалось восстановить резервную копию</string>
-
     <string name="database_summary_title">Локальная база данных</string>
     <string name="database_total_stations">Всего радиостанций</string>
     <string name="database_last_sync">Последнее обновление</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Нет подключения к интернету</string>
     <string name="database_error_no_space">Недостаточно места на диске</string>
     <string name="database_error_failed">Не удалось обновить базу данных</string>
-
     <string name="settings_disable_battery_optimization_desc">Чтобы продолжить воспроизведение при выключенном экране, установите использование батареи на \'Без ограничений\'.</string>
     <string name="battery_opt_open_settings">Открыть настройки</string>
     <string name="battery_opt_later">Позже</string>
-
     <string name="cast_network_title">Найти устройства Cast</string>
     <string name="cast_network_reason">Разрешите доступ к локальной сети, чтобы находить и подключаться к колонкам и телевизорам Cast на вашем Wi-Fi. После разрешения доступа снова коснитесь Cast, чтобы выбрать устройство.</string>
     <string name="cast_network_denied">Доступ к локальной сети отключен. Разрешите «Устройства поблизости» в настройках приложения, затем снова нажмите «Трансляция». Воспроизведение радио на этом телефоне остается доступным.</string>
     <string name="cast_network_settings">Открыть настройки</string>
     <string name="cast_network_continue">Продолжить</string>
-
     <string name="action_later">Позже</string>
-
     <string name="action_open_file_location">Открыть местоположение файла</string>
     <string name="action_record">Записывать</string>
     <string name="tab_recordings">Записи</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Не могу открыть файл</string>
     <string name="error_external_player_not_found">Приложение внешнего аудиоплеера не найдено</string>
     <string name="error_sharing">Ошибка обмена</string>
-
     <string name="accessibility_reorder">Переместить станцию</string>
     <string name="action_stop_recording">Остановить запись</string>
     <string name="filter_all">Все</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Использовать общую настройку</string>
     <string name="drc_station_use_global_summary">Общая: %1$s</string>
     <string name="settings_drc_desc">Сглаживает резкие скачки громкости (напр. громкую рекламу во время тихих передач)</string>
-<string name="label_high">Высокая</string>
+    <string name="label_high">Высокая</string>
     <string name="label_low">Низкая</string>
     <string name="label_medium">Средняя</string>
     <string name="label_sensitivity">Чувствительность</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Выбор папки недоступен на этом устройстве. Запись будет сохранена в хранилище приложения.</string>
     <string name="recording_saved_app_storage">Запись сохранена в хранилище приложения. Чтобы скопировать её в общее хранилище, используйте «Экспортировать в папку» в разделе «Записи».</string>
     <string name="settings_drc_title">Компрессор</string>
+    <string name="backup_export_saved_downloads">Резервная копия сохранена в %1$s</string>
+    <string name="backup_import_confirm_action">Восстановить</string>
+    <string name="backup_import_confirm_message">Восстановить «%1$s»?</string>
+    <string name="backup_import_confirm_title">Восстановить резервную копию?</string>
+    <string name="backup_import_invalid_file">Выбранный файл не является действительной резервной копией AMARadio</string>
+    <string name="playlist_export_saved_downloads">Плейлист сохранён в %1$s</string>
+    <string name="shake_action_record">Записать текущую станцию</string>
+    <string name="shake_action_record_desc">Встряхните один раз, чтобы начать запись, встряхните ещё раз, чтобы остановить</string>
+    <string name="shake_recording_started">Запись началась: %1$s</string>
 </resources>

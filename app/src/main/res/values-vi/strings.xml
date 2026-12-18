@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Tên</string>
     <string name="detail_tags">Thẻ</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Dừng</string>
     <string name="detail_share">Chia sẻ</string>
     <string name="detail_play_in_AMARadio">Phát trong AMARadio</string>
-
     <string name="action_links">Liên kết</string>
     <string name="action_homepage">Trang chủ</string>
     <string name="action_favorite">Yêu thích</string>
     <string name="action_starred_add">Thêm vào yêu thích</string>
     <string name="action_starred_remove">Xóa khỏi yêu thích</string>
-
     <string name="action_station_visit_website">Truy cập trang web</string>
     <string name="action_station_copy_stream_url">Sao chép URL luồng</string>
     <string name="action_station_share">Chia sẻ</string>
-
     <string name="action_local">Nội bộ</string>
     <string name="action_skip_to_next">Tiếp theo</string>
     <string name="action_pause">Tạm dừng</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Nhập tên vào ô trên để lưu chế độ xem này!</string>
     <string name="error_station_load">Không thể kết nối đến đài radio</string>
     <string name="error_list_update">Không thể kết nối đến máy chủ Radio-Browser</string>
-
     <string name="error_no_connection">Không có kết nối internet.</string>
     <string name="warning_volume_zero">Âm lượng đang ở mức 0. Bạn có thể không nghe thấy gì.</string>
-
     <string name="share_action">Chia sẻ liên kết đài radio với…</string>
-
     <string name="nav_item_stations">Đài radio</string>
     <string name="nav_item_starred">Yêu thích</string>
     <string name="nav_item_history">Lịch sử</string>
     <string name="nav_item_settings">Cài đặt</string>
-
     <string name="about_text">AMARadio 100% không quảng cáo và tập trung vào quyền riêng tư.\n\nBan đầu tôi phát triển ứng dụng này cho mẹ mình để mang đến cho bà một trải nghiệm radio đơn giản, trung thực mà không có quảng cáo phiền phức hay theo dõi. Đó là lý do tại sao AMARadio sẽ luôn miễn phí quảng cáo – đó là lời hứa với bà, được chia sẻ với tất cả các bạn.\n\nDự án này là một nhánh của RadioDroid. Toàn bộ mã nguồn đã được chuyển từ Java sang Kotlin để đảm bảo ứng dụng luôn hiện đại và tương thích với các phiên bản Android trong tương lai.\n\nMã nguồn có tại: https://github.com/ounben/AMARadio\n\nỨng dụng này sử dụng danh mục đài phát thanh miễn phí tại https://www.radio-browser.info .\nMọi người đều có thể thêm đài vào đó. Nó hoạt động như một wiki cho các đài phát thanh trực tuyến.\n\nLiên hệ: ben@ounben.com\n\nTheo dõi lỗi: https://github.com/ounben/AMARadio/issues\n\nNếu bạn thích phần mềm này và muốn giúp đỡ, đừng ngần ngại gửi email cho tôi.\nCác ý tưởng cho tính năng mới cũng luôn được trân trọng!\n\nỨng dụng này là phần mềm tự do, được cấp phép theo GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Phiên bản: %1$s</string>
     <string name="detail_star">Thêm vào yêu thích</string>
     <string name="detail_unstar">Xóa khỏi yêu thích</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">Đang tải…</string>
-
     <string name="sleep_timer" formatted="true">Hẹn giờ ngủ: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Dừng phát sau số phút đã chọn</string>
     <string name="sleep_timer_apply">Áp dụng</string>
     <string name="sleep_timer_clear">Xóa</string>
     <string name="nav_item_add_sleep">Hẹn giờ ngủ</string>
-
     <string name="nav_item_save_playlist">Xuất yêu thích thành danh sách phát</string>
     <string name="nav_item_load_playlist">Nhập yêu thích từ danh sách phát</string>
     <string name="nav_item_save_history_playlist">Xuất lịch sử thành danh sách phát</string>
@@ -91,14 +82,13 @@
     <string name="error_invalid_file_name">Tên tệp không hợp lệ</string>
     <string name="label_button_cancel">Hủy</string>
     <string name="label_button_overwrite">Ghi đè</string>
-    <string name="notify_load_playlist_nok">Không thể nhập từ %1$s&#47;%2$s</string>
-    <string name="notify_load_playlist_now">Đang nhập từ %1$s&#47;%2$s, vui lòng đợi.</string>
-    <string name="notify_load_playlist_ok">Đã nhập %1$d đài từ %2$s&#47;%3$s</string>
-    <string name="notify_save_playlist_nok">Không thể xuất sang %1$s&#47;%2$s</string>
-    <string name="notify_save_playlist_now">Đang xuất sang %1$s&#47;%2$s, vui lòng đợi.</string>
-    <string name="notify_save_playlist_ok">Đã xuất sang %1$s&#47;%2$s thành công</string>
+    <string name="notify_load_playlist_nok">Không thể nhập từ %1$s/%2$s</string>
+    <string name="notify_load_playlist_now">Đang nhập từ %1$s/%2$s, vui lòng đợi.</string>
+    <string name="notify_load_playlist_ok">Đã nhập %1$d đài từ %2$s/%3$s</string>
+    <string name="notify_save_playlist_nok">Không thể xuất sang %1$s/%2$s</string>
+    <string name="notify_save_playlist_now">Đang xuất sang %1$s/%2$s, vui lòng đợi.</string>
+    <string name="notify_save_playlist_ok">Đã xuất sang %1$s/%2$s thành công</string>
     <string name="notify_sync_list_deleted_entries">%1$d trong số %2$d đài nội bộ trong danh sách được đánh dấu không tồn tại trên máy chủ</string>
-
     <string name="searchpreference_clear_history">Xóa lịch sử</string>
     <string name="searchpreference_no_results">Không có kết quả</string>
     <string name="searchpreference_search">Tìm kiếm…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Tiêu chuẩn</string>
     <string name="ui_scale_large">Lớn</string>
     <string name="ui_scale_extra_large">Rất lớn</string>
-
     <string name="settings_interaction">Tương tác</string>
     <string name="settings_single_use_tags">Hiện thẻ hiếm dùng</string>
     <string name="settings_single_use_tags_desc_off">Các thẻ hiếm khi được sử dụng sẽ không được hiển thị</string>
     <string name="settings_single_use_tags_desc_on">Các thẻ hiếm khi được sử dụng sẽ được hiển thị</string>
-
     <string name="settings_show_broken">Đài radio bị lỗi</string>
     <string name="settings_show_broken_on">Hiện đài radio bị lỗi trong danh sách</string>
     <string name="settings_show_broken_off">Không hiện đài radio bị lỗi trong danh sách</string>
-
     <string name="settings_startup_behaviour">Hành vi khi khởi động</string>
     <string name="action_grid_view">Xem dạng lưới</string>
     <string name="action_list_view">Xem dạng danh sách</string>
-
     <string name="startup_action_title">Hành động khi khởi động</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Hiện tất cả đài radio</string>
     <string name="startup_show_favorites">Hiện yêu thích</string>
     <string name="startup_show_history">Hiện lịch sử</string>
     <string name="startup_show_last_view">Xem lần cuối</string>
-
     <string name="settings_load_icons">Hiện biểu tượng đài radio</string>
     <string name="settings_load_icons_on">Biểu tượng sẽ được tải xuống</string>
     <string name="settings_load_icons_off">Biểu tượng sẽ không được tải xuống</string>
-
     <string name="settings_auto_favorite">Tự động yêu thích</string>
     <string name="settings_auto_favorite_on">Tự động thêm đài radio vào yêu thích khi phát</string>
     <string name="settings_auto_favorite_off">Không tự động thêm đài radio vào yêu thích khi phát</string>
-
     <string name="settings_play">Trình phát</string>
     <string name="settings_auto_play_on_startup">Tự động phát</string>
     <string name="settings_auto_play_on_startup_on">Phát đài radio cuối cùng khi khởi động</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Phát đài radio bằng trình phát bên ngoài</string>
     <string name="settings_play_external_desc_off">Phát đài radio bằng AMARadio</string>
     <string name="settings_equalizer">Bộ cân bằng</string>
-
     <string name="settings_connectivity">Kết nối</string>
     <string name="settings_connect_timeout">Thời gian chờ kết nối</string>
     <string name="settings_read_timeout">Thời gian chờ đọc</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Đã bỏ qua cài đặt proxy không hợp lệ</string>
     <string name="settings_seconds_format">%d giây</string>
     <string name="settings_milliseconds_format">%d mili giây</string>
-
     <string name="settings_pause_when_noisy">Tạm dừng khi rút tai nghe</string>
-
     <string name="settings_auto_resume_do_not_resume">Không tiếp tục</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Tiếp tục khi cắm dây</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Tiếp tục phát khi cắm tai nghe có dây</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Tiếp tục khi kết nối Bluetooth</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Tiếp tục phát khi kết nối thiết bị Bluetooth A2DP</string>
-
     <string name="settings_auto_resume_on_any_connected">Tiếp tục khi có bất kỳ kết nối nào</string>
-
     <string name="settings_warn_no_wifi">Cảnh báo khi không có Wi-Fi</string>
     <string name="settings_warn_no_wifi_on">Cảnh báo khi phát mà không có kết nối Wi-Fi</string>
     <string name="settings_warn_no_wifi_off">Không cảnh báo khi không có kết nối Wi-Fi</string>
-
     <string name="notify_pre_play">Đang kết nối</string>
     <string name="notify_play">Đang phát</string>
     <string name="notify_paused">Đã tạm dừng</string>
     <string name="notify_metered_connection">Kết nối có tính phí</string>
-
     <string name="notify_starred">Đài radio đã được thêm vào yêu thích</string>
     <string name="notify_autostarred">Đài radio đã được tự động thêm vào yêu thích</string>
     <string name="notify_unstarred">Đài radio đã được xóa khỏi yêu thích</string>
     <string name="notify_deleted_favorites">Yêu thích đã bị xóa</string>
     <string name="notify_deleted_history">Lịch sử đã bị xóa</string>
-
     <string name="notify_open_link_failure">Không tìm thấy ứng dụng để mở liên kết</string>
-
     <string name="notify_station_removed_from_list">Đã xóa 1</string>
     <string name="action_station_removed_from_list_undo">HOÀN TÁC</string>
-
     <string name="alert_delete_history">Bạn có thực sự muốn xóa lịch sử không?</string>
     <string name="alert_delete_favorites">Bạn có thực sự muốn xóa tất cả yêu thích không?</string>
     <string name="yes">Có</string>
     <string name="no">Không</string>
-
     <string name="alert_select_player">Vui lòng chọn một trình phát</string>
     <string name="alert_select_player_name">Tên</string>
     <string name="hostname">Địa chỉ máy chủ</string>
     <string name="port">Cổng mạng</string>
-
     <string name="alert_press_back_to_exit">Nhấn quay lại lần nữa để thoát</string>
-
     <string name="error_stream_url">Sự cố URL luồng</string>
     <string name="error_caching_stream">Sự cố lưu đệm luồng</string>
     <string name="error_play_stream">Không thể phát luồng</string>
     <string name="error_stream_reconnect_timeout">Không thể kết nối lại luồng: quá thời gian</string>
     <string name="warning_no_network_trying_resume">Không có kết nối mạng. Đang thử tiếp tục khi có mạng lại.</string>
     <string name="giving_up_resume">Đã ngừng thử tiếp tục phát</string>
-
     <string name="error_grant_audiofocus">Yêu cầu quyền âm thanh không được hệ thống chấp nhận</string>
-
     <string name="error_no_equalizer_found">Không tìm thấy ứng dụng bộ cân bằng</string>
-
-    <string name="player_info_status">Trạng thái:&#160;</string>
+    <string name="player_info_status">Trạng thái: </string>
     <string name="player_info_status_stopped">đã dừng</string>
     <string name="player_info_status_playing">đang phát</string>
     <string name="player_info_transferred">Dữ liệu đã chuyển: %1$s</string>
-
     <string name="tab_player_art">Ảnh album</string>
     <string name="tab_player_info">Thông tin</string>
     <string name="tab_player_history">Lịch sử bài hát</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">BỊ LỖI</string>
     <string name="station_detail_deleted_on_server">ĐÃ XÓA</string>
-
     <string name="station_details_clicks">%1$d lượt click</string>
     <string name="station_details_votes">%1$d bình chọn</string>
-
     <string name="image_button_disable">Vô hiệu hóa</string>
     <string name="image_button_delete">Xóa</string>
     <string name="image_button_more">Thêm</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Phổ biến đang giảm</string>
     <string name="icon_click_trend_increasing">Phổ biến đang tăng</string>
     <string name="icon_click_trend_stable">Phổ biến ổn định</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% Không quảng cáo &amp; Riêng tư</string>
-
     <string name="action_play_in_external">Phát bằng trình phát ngoài</string>
     <string name="action_choose_external_player">Chọn trình phát bên ngoài</string>
-
     <string name="settings_disable_battery_optimization">Phát trong nền</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Khác</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">Tặng một ngôi sao trên GitHub! Điều này giúp người khác khám phá ứng dụng và hỗ trợ phát triển sau này.</string>
     <string name="settings_statistics">Thống kê</string>
     <string name="settings_about">Về AMARadio</string>
-
     <string name="description_btn_skip_to_next">Chuyển tiếp</string>
     <string name="description_btn_skip_to_previous">Quay lại</string>
-
     <string-array name="weekdays">
         <item>C</item>
         <item>2</item>
@@ -286,15 +242,12 @@
         <item>6</item>
         <item>7</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Đã sao chép URL luồng thành công</string>
     <string name="notify_track_info_copied">Đã sao chép thông tin bài hát thành công</string>
-
     <string-array name="actions_station_link">
         <item>Truy cập trang web</item>
         <item>Sao chép URL luồng</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Phát hiện kết nối có tính phí</string>
     <string name="alert_metered_connection_message">Kết nối có tính phí có thể phát sinh thêm chi phí, nhấn \'OK\' để tiếp tục.</string>
     <string name="nav_item_statistics">Thống kê</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">Chọn Ngôn ngữ</string>
     <string name="filter_type_tag">Nhập thẻ…</string>
     <string name="filter_tap_to_configure">Chạm để thiết lập</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Logo đài radio</string>
     <string name="accessibility_favorite_selected">Yêu thích, đã chọn</string>
     <string name="accessibility_favorite_not_selected">Yêu thích, chưa chọn</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">Tùy chọn đài radio</string>
     <string name="not_applicable">N/A</string>
     <string name="accessibility_station_description">Đài: %1$s, Ngôn ngữ: %2$s, Thẻ: %3$s</string>
-
     <string name="error_no_file_manager">Không thể tìm thấy trình quản lý tập tin hệ thống. Hãy đảm bảo rằng trình khám phá tệp đã được cài đặt và kích hoạt.</string>
     <string name="error_no_browser">Không thể tìm thấy trình duyệt web. Vui lòng cài đặt trình duyệt để mở liên kết này.</string>
     <string name="error_no_homepage">Không có trang chủ nào cho đài radio này</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Điều khiển trình phát nhanh</string>
     <string name="widget_description_full">Trình phát và danh sách đài radio</string>
-
     <string name="settings_auto_db_update">Đồng bộ hóa dữ liệu nền</string>
     <string name="settings_auto_db_update_desc">Tự động cập nhật cơ sở dữ liệu đài radio thông qua API Radio-Browser (được khuyến nghị).</string>
     <string name="settings_station_click_counter">Bộ đếm nhấp chuột đài radio</string>
     <string name="settings_station_click_counter_desc">Hỗ trợ số liệu thống kê của Radio-Browser bằng cách chia sẻ ẩn danh các sự kiện phát.</string>
-
     <string name="settings_remove_notification_on_stop">Xóa thông báo khi dừng phát</string>
     <string name="settings_remove_notification_on_stop_desc">Tự động loại bỏ thông báo phương tiện khi dừng phát</string>
     <string name="settings_auto_resume_audio_focus">Tiếp tục sau khi mất tiêu điểm âm thanh</string>
     <string name="settings_auto_resume_audio_focus_desc">Tự động tiếp tục phát lại sau khi gọi điện thoại, báo thức hoặc dừng âm thanh khác</string>
-
     <string name="settings_backup_restore">Sao lưu và khôi phục</string>
     <string name="settings_export_backup">Tạo bản sao lưu đầy đủ (ZIP)</string>
     <string name="settings_export_backup_desc">Lưu tất cả đài yêu thích, đài tùy chỉnh và biểu tượng vào tệp ZIP</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Lưu bản sao lưu thất bại</string>
     <string name="backup_import_success">Đã khôi phục bản sao lưu thành công</string>
     <string name="backup_import_error">Khôi phục bản sao lưu thất bại</string>
-
     <string name="database_summary_title">Cơ sở dữ liệu cục bộ</string>
     <string name="database_total_stations">Tổng số đài radio</string>
     <string name="database_last_sync">Cập nhật lần cuối</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Không có kết nối internet</string>
     <string name="database_error_no_space">Không đủ dung lượng đĩa</string>
     <string name="database_error_failed">Cập nhật cơ sở dữ liệu thất bại</string>
-
     <string name="settings_disable_battery_optimization_desc">Để tiếp tục phát khi tắt màn hình, hãy đặt mức sử dụng pin thành \'Unrestricted\' (Không hạn chế).</string>
     <string name="battery_opt_open_settings">Mở cài đặt</string>
     <string name="battery_opt_later">Để sau</string>
-
     <string name="cast_network_title">Tìm thiết bị truyền</string>
     <string name="cast_network_reason">Cho phép truy cập mạng cục bộ để tìm và kết nối với loa Cast và TV trên Wi-Fi của bạn. Sau khi cho phép truy cập, nhấn lại vào Truyền để chọn thiết bị.</string>
     <string name="cast_network_denied">Truy cập mạng cục bộ bị vô hiệu hóa. Cho phép các thiết bị lân cận trong cài đặt ứng dụng, sau đó nhấn lại vào Truyền. Tính năng phát lại radio trên điện thoại này vẫn khả dụng.</string>
     <string name="cast_network_settings">Mở cài đặt</string>
     <string name="cast_network_continue">Tiếp tục</string>
-
     <string name="action_later">Sau đó</string>
-
     <string name="action_open_file_location">Mở vị trí tệp</string>
     <string name="action_record">Ghi</string>
     <string name="tab_recordings">Bản ghi âm</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Không thể mở tập tin</string>
     <string name="error_external_player_not_found">Không tìm thấy ứng dụng trình phát âm thanh bên ngoài</string>
     <string name="error_sharing">Lỗi chia sẻ</string>
-
     <string name="accessibility_reorder">Di chuyển đài</string>
     <string name="action_stop_recording">Dừng ghi</string>
     <string name="filter_all">Tất cả</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Dùng cài đặt chung</string>
     <string name="drc_station_use_global_summary">Chung: %1$s</string>
     <string name="settings_drc_desc">Làm dịu các mức tăng âm lượng đột ngột (ví dụ: quảng cáo lớn khi chương trình đang yên tĩnh)</string>
-<string name="label_high">Cao</string>
+    <string name="label_high">Cao</string>
     <string name="label_low">Thấp</string>
     <string name="label_medium">Trung bình</string>
     <string name="label_sensitivity">Độ nhạy</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Trình chọn thư mục không khả dụng trên thiết bị này. Bản ghi sẽ được lưu trong bộ nhớ ứng dụng.</string>
     <string name="recording_saved_app_storage">Đã lưu bản ghi trong bộ nhớ ứng dụng. Dùng "Xuất ra thư mục" trong Bản ghi để sao chép sang bộ nhớ dùng chung.</string>
     <string name="settings_drc_title">Bộ nén</string>
+    <string name="backup_export_saved_downloads">Đã lưu bản sao lưu vào %1$s</string>
+    <string name="backup_import_confirm_action">Khôi phục</string>
+    <string name="backup_import_confirm_message">Khôi phục "%1$s"?</string>
+    <string name="backup_import_confirm_title">Khôi phục bản sao lưu?</string>
+    <string name="backup_import_invalid_file">Tệp đã chọn không phải là bản sao lưu AMRadio hợp lệ</string>
+    <string name="playlist_export_saved_downloads">Đã lưu danh sách phát vào %1$s</string>
+    <string name="shake_action_record">Ghi đài hiện tại</string>
+    <string name="shake_action_record_desc">Lắc một lần để bắt đầu ghi, lắc lại để dừng</string>
+    <string name="shake_recording_started">Đã bắt đầu ghi: %1$s</string>
 </resources>

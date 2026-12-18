@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Izena</string>
     <string name="detail_tags">Etiketak</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Gelditu</string>
     <string name="detail_share">Partekatu</string>
     <string name="detail_play_in_AMARadio">Erreproduzitu AMARadioen</string>
-
     <string name="action_links">Estekak</string>
     <string name="action_homepage">Hasierako orria</string>
     <string name="action_favorite">Gogokoa</string>
     <string name="action_starred_add">Gehitu gogokoetara</string>
     <string name="action_starred_remove">Kendu gogokoetatik</string>
-
     <string name="action_station_visit_website">Bisitatu webgunea</string>
     <string name="action_station_copy_stream_url">Kopiatu igorpenaren URLa</string>
     <string name="action_station_share">Partekatu</string>
-
     <string name="action_local">Lokala</string>
     <string name="action_skip_to_next">Hurrengoa</string>
     <string name="action_pause">Pausatu</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Idatzi izen bat goiko eremuan ikuspegi pertsonalizatu hau gordetzeko!</string>
     <string name="error_station_load">Ezin da irrati-etxearekin konektatu</string>
     <string name="error_list_update">Ezin izan da Radio-Browser zerbitzariarekin konektatu</string>
-
     <string name="error_no_connection">Ez dago Interneteko konexiorik erabilgarri</string>
     <string name="warning_volume_zero">Bolumena zeroan dago. Baliteke ezer ez entzutea.</string>
-
-    <string name="share_action">Partekatu irrati-etxearen esteka honekin&#8230;</string>
-
+    <string name="share_action">Partekatu irrati-etxearen esteka honekin…</string>
     <string name="nav_item_stations">Irrati-etxeak</string>
     <string name="nav_item_starred">Gogokoak</string>
     <string name="nav_item_history">Historiala</string>
     <string name="nav_item_settings">Ezarpenak</string>
-
     <string name="about_text">AMARadio %100 iragarkirik gabea da eta pribatutasunean zentratua.\n\nAplikazio hau jatorriz nire amarentzat garatu nuen, iragarki gogaikarririk edo jarraipenik gabeko irrati-esperientzia sinple eta zintzoa eskaintzeko. Horregatik, AMARadio beti iragarkirik gabe geratuko da – berari emandako hitza da, eta zuekin guztiekin partekatzen dut.\n\nProiektu hau RadioDroid aplikazio bikainaren sardexka (fork) bat da. Kode-base osoa Javatik Kotlinera migratu da aplikazioa modernoa izaten jarrai dezan eta etorkizuneko Android bertsioekin bateragarria izan dadin.\n\nAplikazio honek irratien direktorio libre hau erabiltzen du: https://www.radio-browser.info .\nEdozeinek gehitu ditzake irrati-etxeak. Internet bidez igortzen duten irrati-etxeen wiki gisa funtzionatzen du.\n\nKontaktua: ben@ounben.com\n\nIntzidentzien kudeaketa: https://github.com/ounben/AMARadio/issues\n\nSoftware hau gustuko baduzu eta lagundu nahi baduzu, bidali e-posta bat.\nFuntzionalitate berrientzako ideiak ere ongi etorriak dira beti!\n\nAplikazio hau software librea da GPLv3 lizentziapean. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Bertsioa: %1$s</string>
     <string name="detail_star">Gehitu gogokoetan</string>
     <string name="detail_unstar">Kendu gogokoetatik</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
-    <string name="progress_loading">Kargatzen&#8230;</string>
-
+    <string name="progress_loading">Kargatzen…</string>
     <string name="sleep_timer" formatted="true">Lo egiteko tenporizadorea: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Gelditu erreprodukzioa hautatutako minutua eta gero</string>
     <string name="sleep_timer_apply">Aplikatu</string>
     <string name="sleep_timer_clear">Ezabatu</string>
     <string name="nav_item_add_sleep">Lo egiteko tenporizadorea</string>
-
     <string name="nav_item_save_playlist">Esportatu gogokoak erreprodukzio-zerrenda gisa</string>
     <string name="nav_item_load_playlist">Inportatu gogokoak erreprodukzio-zerrendatik</string>
     <string name="nav_item_save_history_playlist">Esportatu historiala erreprodukzio-zerrenda gisa</string>
@@ -98,7 +89,6 @@
     <string name="notify_save_playlist_now">Erreprodukzio-zerrenda esportatzen, mesedez itxaron…</string>
     <string name="notify_save_playlist_ok">Erreprodukzio-zerrenda ondo esportatu da</string>
     <string name="notify_sync_list_deleted_entries">Zerrendako %2$d tokiko irrati-etxeetatik %1$d zerbitzarian ez daudela markatu da</string>
-
     <string name="searchpreference_clear_history">Garbitu historiala</string>
     <string name="searchpreference_no_results">Emaitzarik ez</string>
     <string name="searchpreference_search">Bilatu…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Sistemaren estandarra</string>
     <string name="ui_scale_large">Handia</string>
     <string name="ui_scale_extra_large">Oso handia</string>
-
     <string name="settings_interaction">Interakzioa</string>
     <string name="settings_single_use_tags">Erakutsi gutxi erabilitako etiketak</string>
     <string name="settings_single_use_tags_desc_off">Gutxi erabilitako etiketak ezkutatu egingo dira</string>
     <string name="settings_single_use_tags_desc_on">Gutxi erabilitako etiketak erakutsi egingo dira</string>
-
     <string name="settings_show_broken">Irrati-etxe hautsiak</string>
     <string name="settings_show_broken_on">Erakutsi irrati-etxe hautsiak zerrendetan</string>
     <string name="settings_show_broken_off">Ez erakutsi irrati-etxe hautsiak zerrendetan</string>
-
     <string name="settings_startup_behaviour">Hasierako jokabidea</string>
     <string name="action_grid_view">Sareta ikuspegia</string>
     <string name="action_list_view">Zerrenda ikuspegia</string>
-
     <string name="startup_action_title">Abiatu ekintza</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Erakutsi irrati-etxe guztiak</string>
     <string name="startup_show_favorites">Erakutsi gogokoak</string>
     <string name="startup_show_history">Erakutsi historiala</string>
     <string name="startup_show_last_view">Erakutsi azkena</string>
-
     <string name="settings_load_icons">Erakutsi irrati-etxeen ikonoak</string>
     <string name="settings_load_icons_on">Ikonoak deskargatuko dira</string>
     <string name="settings_load_icons_off">Ikonoak ez dira deskargatuko</string>
-
     <string name="settings_auto_favorite">Auto-gogokoak</string>
     <string name="settings_auto_favorite_on">Irrati-etxeak automatikoki gogokoetara gehitu erreproduzitzean</string>
     <string name="settings_auto_favorite_off">Ez gehitu irrati-etxeak automatikoki gogokoetara erreproduzitzean</string>
-
     <string name="settings_play">Erreproduzigailua</string>
     <string name="settings_auto_play_on_startup">Auto-erreprodukzioa</string>
     <string name="settings_auto_play_on_startup_on">Erreproduzitu azken irrati-etxea abioan</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Erreproduzitu irrati-etxeak kanpoko erreproduzitzaile baten bidez</string>
     <string name="settings_play_external_desc_off">Erreproduzitu irrati-etxeak AMARadiorekin</string>
     <string name="settings_equalizer">Ekualizadorea</string>
-
     <string name="settings_connectivity">Konexioa</string>
     <string name="settings_connect_timeout">Konexioaren itxaron-denbora</string>
     <string name="settings_read_timeout">Irakurketaren itxaron-denbora</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Proxy-ezarpen baliogabeak alde batera utzi dira</string>
     <string name="settings_seconds_format">%d segundo</string>
     <string name="settings_milliseconds_format">%d milisegundo</string>
-
     <string name="settings_pause_when_noisy">Pausatu aurikularrak deskonektatzean</string>
-
     <string name="settings_auto_resume_do_not_resume">Ez jarraitu</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Jarraitu kabledun aurikularrekin</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Jarraitu erreprodukzioa kabledun aurikularrak konektatzean</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Jarraitu Bluetooth bidez</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Jarraitu erreprodukzioa Bluetooth A2DP gailua konektatzean</string>
-
     <string name="settings_auto_resume_on_any_connected">Jarraitu edozein konexiorekin</string>
-
     <string name="settings_warn_no_wifi">Abisua Wi-Firik gabe</string>
     <string name="settings_warn_no_wifi_on">Abisatu Wi-Fi konexiorik gabe erreproduzitzean</string>
     <string name="settings_warn_no_wifi_off">Ez abisatu Wi-Fi konexiorik ez badago</string>
-
     <string name="notify_pre_play">Konektatzen</string>
     <string name="notify_play">Erreproduzitzen</string>
     <string name="notify_paused">Pausatua</string>
     <string name="notify_metered_connection">Erabilpen neurtuko konexioa</string>
-
     <string name="notify_starred">Irrati-etxea gogokoetara gehitu da</string>
     <string name="notify_autostarred">Irrati-etxea automatikoki gogokoetara gehitu da</string>
     <string name="notify_unstarred">Irrati-etxea gogokoetatik kendu da</string>
     <string name="notify_deleted_favorites">Gogokoak ezabatu dira</string>
     <string name="notify_deleted_history">Historiala ezabatu da</string>
-
     <string name="notify_open_link_failure">Ez da esteka irekitzeko aplikaziorik topatu</string>
-
     <string name="notify_station_removed_from_list">1 ezabatu da</string>
     <string name="action_station_removed_from_list_undo">DESEGIN</string>
-
     <string name="alert_delete_history">Ziur zaude historiala ezabatu nahi duzula?</string>
     <string name="alert_delete_favorites">Ziur zaude gogoko guztiak ezabatu nahi dituzula?</string>
     <string name="yes">Bai</string>
     <string name="no">Ez</string>
-
     <string name="alert_select_player">Mesedez, hautatu erreproduzigailu bat</string>
     <string name="alert_select_player_name">Izena</string>
     <string name="hostname">Zerbitzariaren helbidea</string>
     <string name="port">Sareko ataka</string>
-
     <string name="alert_press_back_to_exit">Sakatu atzera berriro ateratzeko</string>
-
     <string name="error_stream_url">Igorpenaren URL arazoa</string>
     <string name="error_caching_stream">Igorpenaren cache arazoa</string>
     <string name="error_play_stream">Ezin da igorpena erreproduzitu</string>
     <string name="error_stream_reconnect_timeout">Ezin izan da berriro konektatu igorpenera: itxaron-denbora agortu da</string>
     <string name="warning_no_network_trying_resume">Konexiorik ez. Konexioa berreskuratzean berrekitzen saiatzen.</string>
     <string name="giving_up_resume">Erreprodukzioa berrekiteko saiakera utzi da</string>
-
     <string name="error_grant_audiofocus">Sistemak ez du audio-fokua eman</string>
-
     <string name="error_no_equalizer_found">Ez da ekualizadore aplikaziorik aurkitu</string>
-
-    <string name="player_info_status">Egoera:&#160;</string>
+    <string name="player_info_status">Egoera: </string>
     <string name="player_info_status_stopped">geldirik</string>
     <string name="player_info_status_playing">erreproduzitzen</string>
     <string name="player_info_transferred">Datuak bidali dira: %1$s</string>
-
     <string name="tab_player_art">Albumaren irudia</string>
     <string name="tab_player_info">Info</string>
     <string name="tab_player_history">Pisten historiala</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">HAUTSIA</string>
     <string name="station_detail_deleted_on_server">EZABATUA</string>
-
     <string name="station_details_clicks">%1$d klik</string>
     <string name="station_details_votes">%1$d boto</string>
-
     <string name="image_button_disable">Ezgaitu</string>
     <string name="image_button_delete">Ezabatu</string>
     <string name="image_button_more">Gehiago</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Ospea jaisten</string>
     <string name="icon_click_trend_increasing">Ospea igotzen</string>
     <string name="icon_click_trend_stable">Ospe egonkorra</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">%100 iragarkirik gabea eta pribatua</string>
-
     <string name="action_play_in_external">Erreproduzitu kanpoko erreproduzigailuan</string>
     <string name="action_choose_external_player">Aukeratu kanpoko erreproduzigailua</string>
-
     <string name="settings_disable_battery_optimization">Atzeko planoko erreprodukzioa</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Bestelakoak</string>
@@ -271,10 +229,8 @@
     <string name="settings_rate_app_summary">Aplikazioa gustatzen bazaizu, utzi iritzi bat Play Store-n!</string>
     <string name="settings_statistics">Estatistikak</string>
     <string name="settings_about">AMARadiori buruz</string>
-
     <string name="description_btn_skip_to_next">Joan hurrengora</string>
     <string name="description_btn_skip_to_previous">Joan aurrekora</string>
-
     <string-array name="weekdays">
         <item>Ig</item>
         <item>Al</item>
@@ -284,15 +240,12 @@
         <item>Or</item>
         <item>Lr</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Igorpenaren URLa kopiatu da</string>
     <string name="notify_track_info_copied">Pistaren informazioa kopiatu da</string>
-
     <string-array name="actions_station_link">
         <item>Bisitatu webgunea</item>
         <item>Kopiatu igorpenaren URLa</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Erabilpen neurtuko konexioa detektatu da</string>
     <string name="alert_metered_connection_message">Erabilpen neurtuko konexioak gastu gehigarriak sor ditzake, sakatu \'Ados\' jarraitzeko.</string>
     <string name="nav_item_statistics">Estatistikak</string>
@@ -313,15 +266,12 @@
     <string name="filter_select_language">Hautatu hizkuntza</string>
     <string name="filter_type_tag">Idatzi etiketa…</string>
     <string name="filter_tap_to_configure">Sakatu konfiguratzeko</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Irratiaren logotipoa</string>
     <string name="accessibility_favorite_selected">Gogokoa, hautatuta</string>
     <string name="accessibility_favorite_not_selected">Gogokoa, hautatu gabe</string>
@@ -338,7 +288,6 @@
     <string name="accessibility_station_options">Irratiaren aukerak</string>
     <string name="not_applicable">e/g</string>
     <string name="accessibility_station_description">Irratia: %1$s, Hizkuntza: %2$s, Etiketak: %3$s</string>
-
     <string name="error_no_file_manager">Ezin izan da sistemako fitxategi-kudeatzailerik aurkitu. Mesedez, ziurtatu fitxategi-esploratzailea instalatuta eta gaituta dagoela.</string>
     <string name="error_no_browser">Ezin izan da web arakatzailerik aurkitu. Mesedez, instalatu arakatzaile bat esteka hau irekitzeko.</string>
     <string name="error_no_homepage">Ez dago hasierako orririk irrati-etxe honetarako</string>
@@ -354,19 +303,16 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Erreproduzitzailearen kontrol azkarrak</string>
     <string name="widget_description_full">Erreproduzitzailea eta irrati-etxeen zerrenda</string>
-
     <string name="settings_auto_db_update">Atzeko planoko datuen sinkronizazioa</string>
     <string name="settings_auto_db_update_desc">Eguneratu automatikoki irrati-etxeen datu-basea Radio-Browser API bidez (gomendatua).</string>
     <string name="settings_station_click_counter">Irrati-etxearen klik-kontagailua</string>
     <string name="settings_station_click_counter_desc">Lagundu Radio-Browser-en estatistikei erreprodukzio-gertaerak modu anonimoan partekatuz.</string>
     <string name="settings_rate_app_github">AMARadioz gozatzen?</string>
     <string name="settings_rate_app_github_summary">Utzi izar bat GitHub-en! Besteei aplikazioa aurkitzen laguntzen die eta etorkizuneko garapena onartzen du.</string>
-
     <string name="settings_remove_notification_on_stop">Kendu jakinarazpena gelditzean</string>
     <string name="settings_remove_notification_on_stop_desc">Baztertu automatikoki multimedia-jakinarazpena erreprodukzioa gelditzen denean</string>
     <string name="settings_auto_resume_audio_focus">Berrekizu audio fokua galdu ondoren</string>
     <string name="settings_auto_resume_audio_focus_desc">Berrekin automatikoki erreprodukzioari telefono-deiak, alarmak edo beste audio batzuk gelditu ondoren</string>
-
     <string name="settings_backup_restore">Babes-kopia eta lehengoratzea</string>
     <string name="settings_export_backup">Sortu babes-kopia osoa (ZIP)</string>
     <string name="settings_export_backup_desc">Gorde gogoko guztiak, irrati pertsonalizatuak eta ikonoak ZIP fitxategi batean</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Ezin izan da babes-kopia gorde</string>
     <string name="backup_import_success">Babes-kopia ondo lehengoratu da</string>
     <string name="backup_import_error">Ezin izan da babes-kopia lehengoratu</string>
-
     <string name="database_summary_title">Tokiko datu-basea</string>
     <string name="database_total_stations">Irrati-etxeak guztira</string>
     <string name="database_last_sync">Azken eguneratzea</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Ez dago Interneteko konexiorik</string>
     <string name="database_error_no_space">Ez dago nahikoa lekurik diskoan</string>
     <string name="database_error_failed">Datu-basearen eguneratzeak huts egin du</string>
-
     <string name="settings_disable_battery_optimization_desc">Erreprodukzioa pantaila itzalita mantentzeko, ezarri bateriaren erabilera \'Mugarik gabe\' moduan.</string>
     <string name="battery_opt_open_settings">Ireki ezarpenak</string>
     <string name="battery_opt_later">Geroago</string>
-
     <string name="cast_network_title">Bilatu Cast gailuak</string>
     <string name="cast_network_reason">Eman tokiko sarerako sarbidea zure Wi-Fi-ko Cast bozgorailuak eta telebistak aurkitzeko eta konektatzeko. Sarbidea baimendu ondoren, sakatu Igorri berriro gailu bat aukeratzeko.</string>
     <string name="cast_network_denied">Sare lokaleko sarbidea desgaituta dago. Baimendu Inguruko gailuak aplikazioaren ezarpenetan, eta, ondoren, sakatu Igorri berriro. Telefono honetan irrati-erreprodukzioak erabilgarri jarraitzen du.</string>
     <string name="cast_network_settings">Ireki ezarpenak</string>
     <string name="cast_network_continue">Jarraitu</string>
-
     <string name="action_later">Geroago</string>
-
     <string name="action_open_file_location">Ireki fitxategiaren kokapena</string>
     <string name="action_record">Grabatu</string>
     <string name="tab_recordings">Grabaketak</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Ezin da fitxategia ireki</string>
     <string name="error_external_player_not_found">Ez da aurkitu kanpoko audio erreproduzitzailearen aplikaziorik</string>
     <string name="error_sharing">Errore bat gertatu da partekatzean</string>
-
     <string name="accessibility_reorder">Geltokia mugitu</string>
     <string name="action_stop_recording">Gelditu grabazioa</string>
     <string name="filter_all">Denak</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Erabili ezarpen globala</string>
     <string name="drc_station_use_global_summary">Globala: %1$s</string>
     <string name="settings_drc_desc">Leundu bat-bateko bolumen-jauziak (adibidez, iragarki ozenak saio lasaietan)</string>
-<string name="label_high">Altua</string>
+    <string name="label_high">Altua</string>
     <string name="label_low">Baxua</string>
     <string name="label_medium">Ertaina</string>
     <string name="label_sensitivity">Sentikortasuna</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Karpeta-hautatzailea ez dago erabilgarri gailu honetan. Grabazioa aplikazioaren biltegian gordeko da.</string>
     <string name="recording_saved_app_storage">Grabazioa aplikazioaren biltegian gorde da. Erabili "Esportatu karpetara" Grabazioak atalean biltegiratze partekatuan kopiatzeko.</string>
     <string name="settings_drc_title">Konpresorea</string>
+    <string name="backup_export_saved_downloads">Babeskopia %1$s helbidean gorde da</string>
+    <string name="backup_import_confirm_action">Leheneratu</string>
+    <string name="backup_import_confirm_message">"%1$s" leheneratu?</string>
+    <string name="backup_import_confirm_title">Babeskopia leheneratu?</string>
+    <string name="backup_import_invalid_file">Hautatutako fitxategia ez da baliozko AMARadio babeskopia</string>
+    <string name="playlist_export_saved_downloads">Erreprodukzio-zerrenda %1$s helbidean gorde da</string>
+    <string name="shake_action_record">Grabatu uneko irratia</string>
+    <string name="shake_action_record_desc">Astindu behin grabatzen hasteko, astindu berriro gelditzeko</string>
+    <string name="shake_recording_started">Grabaketa hasi da: %1$s</string>
 </resources>

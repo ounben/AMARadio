@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Nom</string>
     <string name="detail_tags">Étiquettes</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Arrêter</string>
     <string name="detail_share">Partager</string>
     <string name="detail_play_in_AMARadio">Lire avec AMARadio</string>
-
     <string name="action_links">Liens</string>
     <string name="action_homepage">Page d\'accueil</string>
     <string name="action_favorite">Favoris</string>
     <string name="action_starred_add">Ajouter aux favoris</string>
     <string name="action_starred_remove">Supprimer des favoris</string>
-
     <string name="action_station_visit_website">Visiter le site web</string>
     <string name="action_station_copy_stream_url">Copier l\'URL du flux</string>
     <string name="action_station_share">Partager</string>
-
     <string name="action_local">Local</string>
     <string name="action_skip_to_next">Suivant</string>
     <string name="action_pause">Pause</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Tapez un nom dans le champ ci-dessus pour enregistrer cette vue personnalisée !</string>
     <string name="error_station_load">Impossible de se connecter à la station de radio</string>
     <string name="error_list_update">Impossible de se connecter au serveur Radio-Browser</string>
-
     <string name="error_no_connection">Pas de connexion Internet disponible</string>
     <string name="warning_volume_zero">Le volume est à zéro. Vous risquez de ne rien entendre.</string>
-
-    <string name="share_action">Partager le lien de la station de radio avec&#8230;</string>
-
+    <string name="share_action">Partager le lien de la station de radio avec…</string>
     <string name="nav_item_stations">Stations de radio</string>
     <string name="nav_item_starred">Favoris</string>
     <string name="nav_item_history">Historique</string>
     <string name="nav_item_settings">Réglages</string>
-
     <string name="about_text">AMARadio est 100% sans publicité et axé sur la confidentialité.\n\nJ\'ai initialement développé cette application pour ma mère afin de lui offrir une expérience radio simple et honnête, sans publicités gênantes ni traçage. C\'est pourquoi AMARadio restera toujours sans publicité – c\'est une promesse que je lui ai faite et que je partage avec vous tous.\n\nCe projet est un fork de l\'excellent RadioDroid. L\'ensemble de la base de code a été entièrement migré de Java vers Kotlin pour garantir que l\'application reste moderne et compatible avec les futures versions d\'Android.\n\nCette application utilise le répertoire libre de stations radios à l\'adresse https://www.radio-browser.info .\nChacun peut y ajouter des stations. Ce répertoire fonctionne comme un wiki pour les stations de radio en ligne.\n\nContact : ben@ounben.com\n\nBugtracker : https://github.com/ounben/AMARadio/issues\n\nSi vous appréciez le logiciel et que vous souhaitez nous aider, n\'hésitez pas à m\'envoyer un e-mail.\nLes idées de nouvelles fonctionnalités sont toujours les bienvenues !\n\nCette application est un logiciel libre sous licence GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Version : %1$s</string>
     <string name="detail_star">Ajouter aux favoris</string>
     <string name="detail_unstar">Supprimer des favoris</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
-    <string name="progress_loading">Chargement&#8230;</string>
-
+    <string name="progress_loading">Chargement…</string>
     <string name="sleep_timer" formatted="true">Minuterie de sommeil : %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Arrêter la lecture après la minute sélectionnée</string>
     <string name="sleep_timer_apply">Appliquer</string>
     <string name="sleep_timer_clear">Effacer</string>
     <string name="nav_item_add_sleep">Minuterie de sommeil</string>
-
     <string name="nav_item_save_playlist">Exporter les favoris comme liste de lecture</string>
     <string name="nav_item_load_playlist">Importer les favoris depuis une liste de lecture</string>
     <string name="nav_item_save_history_playlist">Exporter l\'historique comme liste de lecture</string>
@@ -98,10 +89,9 @@
     <string name="notify_save_playlist_now">Exportation de la liste de lecture, veuillez patienter…</string>
     <string name="notify_save_playlist_ok">Liste de lecture exportée avec succès</string>
     <string name="notify_sync_list_deleted_entries">%1$d sur %2$d stations locales dans la liste marquées comme inexistantes sur le serveur</string>
-
     <string name="searchpreference_clear_history">Effacer l\'historique</string>
     <string name="searchpreference_no_results">Pas de résultats</string>
-    <string name="searchpreference_search">Rechercher&#8230;</string>
+    <string name="searchpreference_search">Rechercher…</string>
     <string name="settings_appearance">Apparence</string>
     <string name="settings_theme_selection_title">Thème</string>
     <string name="theme_light">Clair</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Défaut système</string>
     <string name="ui_scale_large">Grand</string>
     <string name="ui_scale_extra_large">Très grand</string>
-
     <string name="settings_interaction">Interaction</string>
     <string name="settings_single_use_tags">Afficher les étiquettes rarement utilisées</string>
     <string name="settings_single_use_tags_desc_off">Les étiquettes rarement utilisées ne seront pas affichées</string>
     <string name="settings_single_use_tags_desc_on">Les étiquettes rarement utilisées seront affichées</string>
-
     <string name="settings_show_broken">Stations de radio défectueuses</string>
     <string name="settings_show_broken_on">Afficher les stations de radio défectueuses dans les listes</string>
     <string name="settings_show_broken_off">Ne pas afficher les stations de radio défectueuses dans les listes</string>
-
     <string name="settings_startup_behaviour">Comportament au démarrage</string>
     <string name="action_grid_view">Vue en grille</string>
     <string name="action_list_view">Vue en liste</string>
-
     <string name="startup_action_title">Commencer l\'action</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Afficher toutes les stations de radio</string>
     <string name="startup_show_favorites">Afficher les favoris</string>
     <string name="startup_show_history">Afficher l\'historique</string>
     <string name="startup_show_last_view">Dernière vue</string>
-
     <string name="settings_load_icons">Afficher les icônes des stations de radio</string>
     <string name="settings_load_icons_on">Les icônes seront téléchargées</string>
     <string name="settings_load_icons_off">Les icônes ne seront pas téléchargées</string>
-
     <string name="settings_auto_favorite">Mise en favoris automatique</string>
     <string name="settings_auto_favorite_on">Ajoute automatiquement les stations en favoris lors de la lecture</string>
     <string name="settings_auto_favorite_off">Ne met pas les stations automatiquement en favoris lors de la lecture</string>
-
     <string name="settings_play">Lecteur</string>
     <string name="settings_auto_play_on_startup">Lecture automatique</string>
     <string name="settings_auto_play_on_startup_on">Lire la dernière station de radio au démarrage</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Lire les stations de radio avec un lecteur externe</string>
     <string name="settings_play_external_desc_off">Lire les stations de radio avec AMARadio</string>
     <string name="settings_equalizer">Égaliseur</string>
-
     <string name="settings_connectivity">Connectivité</string>
     <string name="settings_connect_timeout">Délai de connexion dépassé</string>
     <string name="settings_read_timeout">Délai limite de lecture</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Réglages invalides du proxy ignorés</string>
     <string name="settings_seconds_format">%d secondes</string>
     <string name="settings_milliseconds_format">%d millisecondes</string>
-
     <string name="settings_pause_when_noisy">Pause à la déconnexion du casque</string>
-
     <string name="settings_auto_resume_do_not_resume">Ne pas reprendre</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Reprise sur la connexion filaire</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Reprendre la lecture au branchement d\'un casque filaire</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Reprendre à la connexion Bluetooth</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Reprendre la lecture à la connexion d\'un périphérique Bluetooth A2DP</string>
-
     <string name="settings_auto_resume_on_any_connected">Reprendre lors de n\'importe quelle connexion</string>
-
     <string name="settings_warn_no_wifi">Alerter lors de la lecture sans Wi-Fi</string>
     <string name="settings_warn_no_wifi_on">Alerter lors de la lecture sans connexion Wi-Fi</string>
     <string name="settings_warn_no_wifi_off">Pas d\'alerte lors de la lecture sans connexion Wi-Fi</string>
-
     <string name="notify_pre_play">Connexion</string>
     <string name="notify_play">En lecture</string>
     <string name="notify_paused">En pause</string>
     <string name="notify_metered_connection">Connexion monitorée</string>
-
     <string name="notify_starred">La station de radio a été mise en favoris</string>
     <string name="notify_autostarred">La station de radio a été automatiquement mise en favoris</string>
     <string name="notify_unstarred">La station de radio a été supprimée de la liste des favoris</string>
     <string name="notify_deleted_favorites">Les favoris ont été supprimés</string>
     <string name="notify_deleted_history">L\'historique a été supprimé</string>
-
     <string name="notify_open_link_failure">Pas d\'application trouvée pour ouvrir le lien</string>
-
     <string name="notify_station_removed_from_list">1 Supprimée</string>
     <string name="action_station_removed_from_list_undo">ANNULER</string>
-
     <string name="alert_delete_history">Voulez-vous vraiment supprimer votre historique ?</string>
     <string name="alert_delete_favorites">Voulez-vous vraiment supprimer tous vos favoris ?</string>
     <string name="yes">Oui</string>
     <string name="no">Non</string>
-
     <string name="alert_select_player">Veuillez sélectionner un lecteur</string>
     <string name="alert_select_player_name">Nom</string>
     <string name="hostname">Adresse du serveur</string>
     <string name="port">Port réseau</string>
-
     <string name="alert_press_back_to_exit">Appuyez une fois de plus sur retour pour quitter</string>
-
     <string name="error_stream_url">Problème avec le lien internet</string>
     <string name="error_caching_stream">Problème avec le cache du stream</string>
     <string name="error_play_stream">Impossible de lire le flux</string>
     <string name="error_stream_reconnect_timeout">Impossible de se connecter au flux : délai d\'attente dépassé</string>
     <string name="warning_no_network_trying_resume">Pas de connexion réseau. Tentative de reprise lorsque la connexion sera rétablie.</string>
     <string name="giving_up_resume">Tentative de reprise de la lecture ignorée</string>
-
     <string name="error_grant_audiofocus">La demande de focus audio n\'a pas été accordée par le système.</string>
-
     <string name="error_no_equalizer_found">Aucun égaliseur trouvé !</string>
-
     <string name="player_info_status">Statut : </string>
     <string name="player_info_status_stopped">Arrêté</string>
     <string name="player_info_status_playing">en lecture</string>
     <string name="player_info_transferred">Données transmises : %1$s</string>
-
     <string name="tab_player_art">Pochette d\'album</string>
     <string name="tab_player_info">Info</string>
     <string name="tab_player_history">Historique des pistes</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">INDISPONIBLE</string>
     <string name="station_detail_deleted_on_server">SUPPRIMÉ</string>
-
     <string name="station_details_clicks">%1$d clics</string>
     <string name="station_details_votes">%1$d votes</string>
-
     <string name="image_button_disable">Désactiver</string>
     <string name="image_button_delete">Supprimer</string>
     <string name="image_button_more">Plus</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Popularité en baisse</string>
     <string name="icon_click_trend_increasing">Popularité en hausse</string>
     <string name="icon_click_trend_stable">Popularité stable</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% sans publicité &amp; Privé</string>
-
     <string name="action_play_in_external">Lire dans un lecteur externe</string>
     <string name="action_choose_external_player">Choisir un lecteur externe</string>
-
     <string name="settings_disable_battery_optimization">Lecture en arrière-plan</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Autre</string>
@@ -271,10 +229,8 @@
     <string name="settings_rate_app_summary">Si vous aimez l\'application, n\'hésitez pas à laisser un avis sur le Play Store !</string>
     <string name="settings_statistics">Statistiques</string>
     <string name="settings_about">À propos de AMARadio</string>
-
     <string name="description_btn_skip_to_next">Passer au suivant</string>
     <string name="description_btn_skip_to_previous">Passer au précédent</string>
-
     <string-array name="weekdays">
         <item>D</item>
         <item>L</item>
@@ -284,15 +240,12 @@
         <item>V</item>
         <item>S</item>
     </string-array>
-
     <string name="notify_stream_url_copied">URL du flux copié avec succès</string>
     <string name="notify_track_info_copied">Informations de la piste copiées avec succès</string>
-
     <string-array name="actions_station_link">
         <item>Visiter le site Web</item>
         <item>Copier l\'URL du flux</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Connexion monitorée détectée</string>
     <string name="alert_metered_connection_message">Une connexion monitorée peut entraîner des frais supplémentaires, appuyez sur \'OK\' pour continuer.</string>
     <string name="nav_item_statistics">Statistiques</string>
@@ -311,17 +264,14 @@
     <string name="sort_lastchange">Dernier changement</string>
     <string name="filter_select_country">Sélectionner le pays</string>
     <string name="filter_select_language">Sélectionner la langue</string>
-    <string name="filter_type_tag">Saisir l\'étiquette&#8230;</string>
+    <string name="filter_type_tag">Saisir l\'étiquette…</string>
     <string name="filter_tap_to_configure">Appuyer pour configurer</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Logo de la station de radio</string>
     <string name="accessibility_favorite_selected">Favori, sélectionné</string>
     <string name="accessibility_favorite_not_selected">Favori, non sélectionné</string>
@@ -338,7 +288,6 @@
     <string name="accessibility_station_options">Options de la station de radio</string>
     <string name="not_applicable">N/A</string>
     <string name="accessibility_station_description">Station : %1$s, Langue : %2$s, Tags : %3$s</string>
-
     <string name="error_no_file_manager">Impossible de trouver un gestionnaire de fichiers système. Veuillez vous assurer qu\'un explorateur de fichiers est installé et activé.</string>
     <string name="error_no_browser">Impossible de trouver un navigateur Web. Veuillez installer un navigateur pour ouvrir ce lien.</string>
     <string name="error_no_homepage">Aucune page d\'accueil disponible pour cette station de radio</string>
@@ -354,19 +303,16 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Commandes rapides du lecteur</string>
     <string name="widget_description_full">Lecteur et liste des stations de radio</string>
-
     <string name="settings_auto_db_update">Synchronisation des données en arrière-plan</string>
     <string name="settings_auto_db_update_desc">Mise à jour automatique de la base de données de stations via l\'API Radio-Browser (recommandé).</string>
     <string name="settings_station_click_counter">Compteur de clics de station de radio</string>
     <string name="settings_station_click_counter_desc">Soutenez les statistiques de Radio-Browser en partageant de manière anonyme les événements de lecture.</string>
     <string name="settings_rate_app_github">Vous appréciez AMARadio ?</string>
     <string name="settings_rate_app_github_summary">Laissez une étoile sur GitHub ! Cela aide les autres à découvrir l’application et prend en charge le développement futur.</string>
-
     <string name="settings_remove_notification_on_stop">Supprimer la notification lors de l\'arrêt</string>
     <string name="settings_remove_notification_on_stop_desc">Effacer automatiquement la notification multimédia lorsque la lecture est arrêtée</string>
     <string name="settings_auto_resume_audio_focus">Reprendre après une perte de focus audio</string>
     <string name="settings_auto_resume_audio_focus_desc">Reprendre automatiquement la lecture après des appels téléphoniques, des alarmes ou d\'autres arrêts audio</string>
-
     <string name="settings_backup_restore">Sauvegarde et restauration</string>
     <string name="settings_export_backup">Créer une sauvegarde complète (ZIP)</string>
     <string name="settings_export_backup_desc">Enregistre tous les favoris, les stations personnalisées et les icônes dans un fichier ZIP</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Échec de l\'enregistrement de la sauvegarde</string>
     <string name="backup_import_success">Sauvegarde restaurée avec succès</string>
     <string name="backup_import_error">Échec de la restauration de la sauvegarde</string>
-
     <string name="database_summary_title">Base de données locale</string>
     <string name="database_total_stations">Total des stations de radio</string>
     <string name="database_last_sync">Dernière mise à jour</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Pas de connexion Internet</string>
     <string name="database_error_no_space">Espace disque insuffisant</string>
     <string name="database_error_failed">Échec de la mise à jour de la base de données</string>
-
     <string name="settings_disable_battery_optimization_desc">Pour maintenir la lecture avec l\'écran éteint, réglez l\'utilisation de la batterie sur \'Non restreinte\'.</string>
     <string name="battery_opt_open_settings">Ouvrir les paramètres</string>
     <string name="battery_opt_later">Plus tard</string>
-
     <string name="cast_network_title">Rechercher des appareils Cast</string>
     <string name="cast_network_reason">Autorisez l\'accès au réseau local pour rechercher et vous connecter aux enceintes et aux téléviseurs Cast sur votre réseau Wi-Fi. Après avoir autorisé l\'accès, appuyez à nouveau sur Cast pour choisir un appareil.</string>
     <string name="cast_network_denied">L\'accès au réseau local est désactivé. Autorisez les appareils à proximité dans les paramètres de l\'application, puis appuyez à nouveau sur Cast. La lecture radio sur ce téléphone reste disponible.</string>
     <string name="cast_network_settings">Ouvrir les paramètres</string>
     <string name="cast_network_continue">Continuer</string>
-
     <string name="action_later">Plus tard</string>
-
     <string name="action_open_file_location">Ouvrir l\'emplacement du fichier</string>
     <string name="action_record">Enregistrer</string>
     <string name="tab_recordings">Enregistrements</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Impossible d\'ouvrir le fichier</string>
     <string name="error_external_player_not_found">Aucune application de lecteur audio externe trouvée</string>
     <string name="error_sharing">Erreur lors du partage</string>
-
     <string name="accessibility_reorder">Déplacer la station</string>
     <string name="action_stop_recording">Arrêter l\'enregistrement</string>
     <string name="filter_all">Tous</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Utiliser le réglage global</string>
     <string name="drc_station_use_global_summary">Global : %1$s</string>
     <string name="settings_drc_desc">Lisse les variations brusques de volume (p. ex. publicités fortes pendant des émissions calmes)</string>
-<string name="label_high">Élevée</string>
+    <string name="label_high">Élevée</string>
     <string name="label_low">Faible</string>
     <string name="label_medium">Moyenne</string>
     <string name="label_sensitivity">Sensibilité</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Le sélecteur de dossiers n\'est pas disponible sur cet appareil. L\'enregistrement sera enregistré dans le stockage de l\'application.</string>
     <string name="recording_saved_app_storage">Enregistrement enregistré dans le stockage de l\'application. Utilisez « Exporter vers un dossier » dans Enregistrements pour le copier vers le stockage partagé.</string>
     <string name="settings_drc_title">Compresseur</string>
+    <string name="backup_export_saved_downloads">Sauvegarde enregistrée dans %1$s</string>
+    <string name="backup_import_confirm_action">Restaurer</string>
+    <string name="backup_import_confirm_message">Restaurer « %1$s » ?</string>
+    <string name="backup_import_confirm_title">Restaurer la sauvegarde ?</string>
+    <string name="backup_import_invalid_file">Le fichier sélectionné n\'est pas une sauvegarde AMARadio valide</string>
+    <string name="playlist_export_saved_downloads">Liste de lecture enregistrée dans %1$s</string>
+    <string name="shake_action_record">Enregistrer la station actuelle</string>
+    <string name="shake_action_record_desc">Secouez une fois pour démarrer l\'enregistrement, secouez à nouveau pour arrêter</string>
+    <string name="shake_recording_started">Enregistrement démarré : %1$s</string>
 </resources>

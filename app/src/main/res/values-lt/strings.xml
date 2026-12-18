@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Pavadinimas</string>
     <string name="detail_tags">Žymos</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Stabdyti</string>
     <string name="detail_share">Dalintis</string>
     <string name="detail_play_in_AMARadio">Groti per AMARadio</string>
-
     <string name="action_links">Nuorodos</string>
     <string name="action_homepage">Pradinis puslapis</string>
     <string name="action_favorite">Mėgstama</string>
     <string name="action_starred_add">Pridėti prie mėgstamų</string>
     <string name="action_starred_remove">Pašalinti iš mėgstamų</string>
-
     <string name="action_station_visit_website">Apsilankyti svetainėje</string>
     <string name="action_station_copy_stream_url">Kopijuoti srauto URL</string>
     <string name="action_station_share">Dalintis</string>
-
     <string name="action_local">Vietinė</string>
     <string name="action_skip_to_next">Kitas</string>
     <string name="action_pause">Pauzė</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Įveskite pavadinimą laukelyje aukščiau, kad išsaugotumėte šį rodinį!</string>
     <string name="error_station_load">Nepavyko prisijungti prie radijo stoties</string>
     <string name="error_list_update">Nepavyko prisijungti prie Radio-Browser serverio</string>
-
     <string name="error_no_connection">Nėra interneto ryšio.</string>
     <string name="warning_volume_zero">Garsumas nustatytas į nulį. Galite nieko negirdėti.</string>
-
     <string name="share_action">Dalintis radijo stoties nuoroda per…</string>
-
     <string name="nav_item_stations">Radijo stotys</string>
     <string name="nav_item_starred">Mėgstamos</string>
     <string name="nav_item_history">Istorija</string>
     <string name="nav_item_settings">Nustatymai</string>
-
     <string name="about_text">AMARadio yra 100 % be reklamų ir orientuota į privatumą.\n\nIš pradžių šią programėlę sukūriau savo mamai, kad ji galėtų paprastai ir sąžiningai klausytis radijo be erzinančių reklamų ar sekimo. Štai kodėl AMARadio visada išliks nemokama – tai pažadas jai, kuriuo dalinuosi su jumis visais.\n\nŠis projektas yra puikios RadioDroid programėlės atšaka. Visas kodas buvo perkeltas iš Java į Kotlin, kad programėlė išliktų šiuolaikiška ir suderinama su būsimomis Android versijomis.\n\nIšeities kodą galite rasti: https://github.com/ounben/AMARadio\n\nŠi programėlė naudoja nemokamą radijo stočių katalogą adresu https://www.radio-browser.info .\nKiekvienas gali ten pridėti stočių. Tai veikia kaip interneto radijo stočių viki.\n\nKontaktai: ben@ounben.com\n\nKlaidų registravimas: https://github.com/ounben/AMARadio/issues\n\nJei jums patinka ši programinė įranga ir norite padėti, nedvejodami rašykite man el. paštu.\nTaip pat idėjos naujoms funkcijoms visada laukiamos!\n\nŠi programėlė yra laisvoji programinė įranga, licencijuota pagal GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Versija: %1$s</string>
     <string name="detail_star">Pridėti prie mėgstamų</string>
     <string name="detail_unstar">Pašalinti iš mėgstamų</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">Įkeliama…</string>
-
     <string name="sleep_timer" formatted="true">Išjungimo laikmatis: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Sustabdyti grojimą po nurodyto laiko</string>
     <string name="sleep_timer_apply">Taikyti</string>
     <string name="sleep_timer_clear">Išvalyti</string>
     <string name="nav_item_add_sleep">Išjungimo laikmatis</string>
-
     <string name="nav_item_save_playlist">Eksportuoti mėgstamas kaip grojaraštį</string>
     <string name="nav_item_load_playlist">Importuoti mėgstamas iš grojaraščio</string>
     <string name="nav_item_save_history_playlist">Eksportuoti istoriją kaip grojaraštį</string>
@@ -91,14 +82,13 @@
     <string name="error_invalid_file_name">Neteisingas failo pavadinimas</string>
     <string name="label_button_cancel">Atšaukti</string>
     <string name="label_button_overwrite">Perrašyti</string>
-    <string name="notify_load_playlist_nok">Nepavyko importuoti iš %1$s&#47;%2$s</string>
-    <string name="notify_load_playlist_now">Importuojama iš %1$s&#47;%2$s, palaukite.</string>
-    <string name="notify_load_playlist_ok">Importuota %1$d stočių iš %2$s&#47;%3$s</string>
-    <string name="notify_save_playlist_nok">Nepavyko eksportuoti į %1$s&#47;%2$s</string>
-    <string name="notify_save_playlist_now">Eksportuojama į %1$s&#47;%2$s, palaukite.</string>
-    <string name="notify_save_playlist_ok">Sėkmingai eksportuota į %1$s&#47;%2$s</string>
+    <string name="notify_load_playlist_nok">Nepavyko importuoti iš %1$s/%2$s</string>
+    <string name="notify_load_playlist_now">Importuojama iš %1$s/%2$s, palaukite.</string>
+    <string name="notify_load_playlist_ok">Importuota %1$d stočių iš %2$s/%3$s</string>
+    <string name="notify_save_playlist_nok">Nepavyko eksportuoti į %1$s/%2$s</string>
+    <string name="notify_save_playlist_now">Eksportuojama į %1$s/%2$s, palaukite.</string>
+    <string name="notify_save_playlist_ok">Sėkmingai eksportuota į %1$s/%2$s</string>
     <string name="notify_sync_list_deleted_entries">%1$d iš %2$d vietinių stočių sąraše serveryje nebeegzistuoja</string>
-
     <string name="searchpreference_clear_history">Išvalyti istoriją</string>
     <string name="searchpreference_no_results">Rezultatų nėra</string>
     <string name="searchpreference_search">Paieška…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Sistemos standartas</string>
     <string name="ui_scale_large">Didelis</string>
     <string name="ui_scale_extra_large">Labai didelis</string>
-
     <string name="settings_interaction">Sąveika</string>
     <string name="settings_single_use_tags">Rodyti retai naudojamas žymas</string>
     <string name="settings_single_use_tags_desc_off">Retai naudojamos žymos nebus rodomos</string>
     <string name="settings_single_use_tags_desc_on">Retai naudojamos žymos bus rodomos</string>
-
     <string name="settings_show_broken">Neveikiančios radijo stotys</string>
     <string name="settings_show_broken_on">Rodyti neveikiančias radijo stotis sąrašuose</string>
     <string name="settings_show_broken_off">Nerodyti neveikiančių radijo stočių sąrašuose</string>
-
     <string name="settings_startup_behaviour">Pradžios elgsena</string>
     <string name="action_grid_view">Tinklelio rodinis</string>
     <string name="action_list_view">Sąrašo rodinis</string>
-
     <string name="startup_action_title">Pradžios veiksmas</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Rodyti visas radijo stotis</string>
     <string name="startup_show_favorites">Rodyti mėgstamas</string>
     <string name="startup_show_history">Rodyti istoriją</string>
     <string name="startup_show_last_view">Paskutinis rodinis</string>
-
     <string name="settings_load_icons">Rodyti radijo stočių ikonas</string>
     <string name="settings_load_icons_on">Ikonos bus atsisiunčiamos</string>
     <string name="settings_load_icons_off">Ikonos nebus atsisiunčiamos</string>
-
     <string name="settings_auto_favorite">Automatinis pridėjimas</string>
     <string name="settings_auto_favorite_on">Automatiškai pridėti radijo stotis prie mėgstamų klausantis</string>
     <string name="settings_auto_favorite_off">Nepridėti radijo stočių automatiškai prie mėgstamų klausantis</string>
-
     <string name="settings_play">Grotuvas</string>
     <string name="settings_auto_play_on_startup">Automatinis grojimas</string>
     <string name="settings_auto_play_on_startup_on">Paleisti paskutinę radijo stotį įjungus programėlę</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Groti radijo stotis per išorinį grotuvą</string>
     <string name="settings_play_external_desc_off">Groti radijo stotis per AMARadio</string>
     <string name="settings_equalizer">Glodintuvas</string>
-
     <string name="settings_connectivity">Ryšys</string>
     <string name="settings_connect_timeout">Prisijungimo laukimo laikas</string>
     <string name="settings_read_timeout">Skaitymo laukimo laikas</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Nepaisoma neteisingų tarpinio serverio nustatymų</string>
     <string name="settings_seconds_format">%d sek.</string>
     <string name="settings_milliseconds_format">%d milisek.</string>
-
     <string name="settings_pause_when_noisy">Sustabdyti atjungus ausines</string>
-
     <string name="settings_auto_resume_do_not_resume">Netęsti</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Tęsti prijungus laidines ausines</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Tęsti grojimą prijungus laidines ausines</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Tęsti prijungus Bluetooth įrenginį</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Tęsti grojimą prijungus Bluetooth A2DP įrenginį</string>
-
     <string name="settings_auto_resume_on_any_connected">Tęsti esant bet kokiam ryšiui</string>
-
     <string name="settings_warn_no_wifi">Įspėjimas dėl Wi-Fi</string>
     <string name="settings_warn_no_wifi_on">Įspėti, jei klausomasi be Wi-Fi ryšio</string>
     <string name="settings_warn_no_wifi_off">Neįspėti, jei klausomasi be Wi-Fi ryšio</string>
-
     <string name="notify_pre_play">Jungiamasi</string>
     <string name="notify_play">Grojama</string>
     <string name="notify_paused">Sustabdyta</string>
     <string name="notify_metered_connection">Mokamas ryšys</string>
-
     <string name="notify_starred">Radijo stotis pridėta prie mėgstamų</string>
     <string name="notify_autostarred">Radijo stotis automatiškai pridėta prie mėgstamų</string>
     <string name="notify_unstarred">Radijo stotis pašalinta iš mėgstamų</string>
     <string name="notify_deleted_favorites">Mėgstamos ištrintos</string>
     <string name="notify_deleted_history">Istorija išvalyta</string>
-
     <string name="notify_open_link_failure">Nerasta programa nuorodai atidaryti</string>
-
     <string name="notify_station_removed_from_list">1 pašalinta</string>
     <string name="action_station_removed_from_list_undo">ATŠAUKTI</string>
-
     <string name="alert_delete_history">Ar tikrai norite išvalyti istoriją?</string>
     <string name="alert_delete_favorites">Ar tikrai norite ištrinti visas mėgstamas?</string>
     <string name="yes">Taip</string>
     <string name="no">Ne</string>
-
     <string name="alert_select_player">Pasirinkite grotuvą</string>
     <string name="alert_select_player_name">Pavadinimas</string>
     <string name="hostname">Serverio adresas</string>
     <string name="port">Tinklo prievadas</string>
-
     <string name="alert_press_back_to_exit">Dar kartą paspauskite „Atgal“, kad išeitumėte</string>
-
     <string name="error_stream_url">Klaida su srauto URL</string>
     <string name="error_caching_stream">Klaida talpinant srautą</string>
     <string name="error_play_stream">Nepavyko paleisti srauto</string>
     <string name="error_stream_reconnect_timeout">Nepavyko vėl prisijungti prie srauto: baigėsi laikas</string>
     <string name="warning_no_network_trying_resume">Nėra ryšio. Bus bandoma tęsti, kai ryšys atsiras.</string>
     <string name="giving_up_resume">Nutraukiamas bandymas tęsti grojimą</string>
-
     <string name="error_grant_audiofocus">Sistema nesuteikė garso prioriteto</string>
-
     <string name="error_no_equalizer_found">Nerasta glodintuvo programa</string>
-
-    <string name="player_info_status">Būsena:&#160;</string>
+    <string name="player_info_status">Būsena: </string>
     <string name="player_info_status_stopped">sustabdyta</string>
     <string name="player_info_status_playing">grojama</string>
     <string name="player_info_transferred">Perduota duomenų: %1$s</string>
-
     <string name="tab_player_art">Viršelis</string>
     <string name="tab_player_info">Informacija</string>
     <string name="tab_player_history">Dainų istorija</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">SUTRIKUSI</string>
     <string name="station_detail_deleted_on_server">IŠTRINTA</string>
-
     <string name="station_details_clicks">%1$d paspaudimų</string>
     <string name="station_details_votes">%1$d balsų</string>
-
     <string name="image_button_disable">Išjungti</string>
     <string name="image_button_delete">Ištrinti</string>
     <string name="image_button_more">Daugiau</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Populiarumas mažėja</string>
     <string name="icon_click_trend_increasing">Populiarumas didėja</string>
     <string name="icon_click_trend_stable">Populiarumas stabilus</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100 % be reklamų ir privatumas</string>
-
     <string name="action_play_in_external">Groti išoriniame grotuve</string>
     <string name="action_choose_external_player">Pasirinkti išorinį grotuvą</string>
-
     <string name="settings_disable_battery_optimization">Grojimas fone</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Kita</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">Palikite žvaigždutę „GitHub“! Tai padeda kitiems atrasti programą ir palaiko būsimą plėtrą.</string>
     <string name="settings_statistics">Statistika</string>
     <string name="settings_about">Apie AMARadio</string>
-
     <string name="description_btn_skip_to_next">Pereiti prie kito</string>
     <string name="description_btn_skip_to_previous">Pereiti prie ankstesnio</string>
-
     <string-array name="weekdays">
         <item>S</item>
         <item>P</item>
@@ -286,15 +242,12 @@
         <item>P</item>
         <item>Š</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Srauto URL sėkmingai nukopijuotas</string>
     <string name="notify_track_info_copied">Dainos informacija sėkmingai nukopijuota</string>
-
     <string-array name="actions_station_link">
         <item>Apsilankyti svetainėje</item>
         <item>Kopijuoti srauto URL</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Aptiktas mokamas ryšys</string>
     <string name="alert_metered_connection_message">Mokamas ryšys gali kainuoti papildomai, spauskite „Gerai“, kad tęstumėte.</string>
     <string name="nav_item_statistics">Statistika</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">Pasirinkite kalbą</string>
     <string name="filter_type_tag">Įveskite žymą…</string>
     <string name="filter_tap_to_configure">Bakstelėkite konfigūruoti</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Radijo stoties logotipas</string>
     <string name="accessibility_favorite_selected">Mėgstama, pasirinkta</string>
     <string name="accessibility_favorite_not_selected">Mėgstama, nepasirinkta</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">Radijo stoties parinktys</string>
     <string name="not_applicable">n/a</string>
     <string name="accessibility_station_description">Stotis: %1$s, Kalba: %2$s, Žymos: %3$s</string>
-
     <string name="error_no_file_manager">Nepavyko rasti sistemos failų tvarkyklės. Įsitikinkite, kad įdiegta ir įjungta failų naršyklė.</string>
     <string name="error_no_browser">Nepavyko rasti žiniatinklio naršyklės. Įdiekite naršyklę, kad atidarytumėte šią nuorodą.</string>
     <string name="error_no_homepage">Nėra šios radijo stoties pagrindinio puslapio</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Greitas grotuvo valdymas</string>
     <string name="widget_description_full">Grotuvas ir radijo stočių sąrašas</string>
-
     <string name="settings_auto_db_update">Fono duomenų sinchronizavimas</string>
     <string name="settings_auto_db_update_desc">Automatiškai atnaujinti stoties duomenų bazę per Radio-Browser API (rekomenduojama).</string>
     <string name="settings_station_click_counter">Radijo stoties paspaudimų skaitiklis</string>
     <string name="settings_station_click_counter_desc">Palaikykite Radio-Browser statistiką anonimiškai bendrindami perklausų įvykius.</string>
-
     <string name="settings_remove_notification_on_stop">Pašalinkite pranešimą sustabdžius</string>
     <string name="settings_remove_notification_on_stop_desc">Automatiškai atsisakyti medijos pranešimo, kai grojimas sustabdomas</string>
     <string name="settings_auto_resume_audio_focus">Tęsti praradus garso fokusavimą</string>
     <string name="settings_auto_resume_audio_focus_desc">Automatiškai atnaujinkite atkūrimą po telefono skambučių, signalų ar kito garso sustabdymo</string>
-
     <string name="settings_backup_restore">Atsarginė kopija ir atkūrimas</string>
     <string name="settings_export_backup">Sukurti pilną atsarginę kopiją (ZIP)</string>
     <string name="settings_export_backup_desc">Išsaugo visas mėgstamas, pritaikytas stotis ir piktogramas ZIP faile</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Nepavyko išsaugoti atsarginės kopijos</string>
     <string name="backup_import_success">Atsarginė kopija sėkmingai atkurta</string>
     <string name="backup_import_error">Nepavyko atkurti atsarginės kopijos</string>
-
     <string name="database_summary_title">Vietinė duomenų bazė</string>
     <string name="database_total_stations">Iš viso radijo stočių</string>
     <string name="database_last_sync">Paskutinis atnaujinimas</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Nėra interneto ryšio</string>
     <string name="database_error_no_space">Trūksta vietos diske</string>
     <string name="database_error_failed">Duomenų bazės atnaujinimas nepavyko</string>
-
     <string name="settings_disable_battery_optimization_desc">Norėdami tęsti grojimą išjungtu ekranu, nustatykite baterijos naudojimą į \'Neribojama\'.</string>
     <string name="battery_opt_open_settings">Atidaryti nustatymus</string>
     <string name="battery_opt_later">Vėliau</string>
-
     <string name="cast_network_title">Raskite perdavimo įrenginius</string>
     <string name="cast_network_reason">Leiskite pasiekti vietinį tinklą, kad galėtumėte rasti ir prisijungti prie perdavimo garsiakalbių ir televizorių naudodami „Wi-Fi“. Suteikę prieigą, dar kartą palieskite Perduoti, kad pasirinktumėte įrenginį.</string>
     <string name="cast_network_denied">Prieiga prie vietinio tinklo išjungta. Programos nustatymuose leiskite netoliese esantiems įrenginiams, tada dar kartą palieskite Perduoti. Radijo atkūrimas šiame telefone išlieka pasiekiamas.</string>
     <string name="cast_network_settings">Atidarykite nustatymus</string>
     <string name="cast_network_continue">Tęsti</string>
-
     <string name="action_later">Vėliau</string>
-
     <string name="action_open_file_location">Atidaryti failo vietą</string>
     <string name="action_record">Įrašas</string>
     <string name="tab_recordings">Įrašai</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Negalima atidaryti failo</string>
     <string name="error_external_player_not_found">Nerasta jokios išorinės garso grotuvo programos</string>
     <string name="error_sharing">Bendrinant klaida</string>
-
     <string name="accessibility_reorder">Perkelti stotį</string>
     <string name="action_stop_recording">Stabdyti įrašymą</string>
     <string name="filter_all">Visi</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Naudoti visuotinį nustatymą</string>
     <string name="drc_station_use_global_summary">Visuotinis: %1$s</string>
     <string name="settings_drc_desc">Sušvelnina staigius garsumo šuolius (pvz., garsią reklamą tylių laidų metu)</string>
-<string name="label_high">Aukšta</string>
+    <string name="label_high">Aukšta</string>
     <string name="label_low">Žema</string>
     <string name="label_medium">Vidutinė</string>
     <string name="label_sensitivity">Jautrumas</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Aplanko parinkiklis šiame įrenginyje negalimas. Įrašas bus išsaugotas programos saugykloje.</string>
     <string name="recording_saved_app_storage">Įrašas išsaugotas programos saugykloje. Norėdami nukopijuoti jį į bendrinamą saugyklą, Įrašuose naudokite „Eksportuoti į aplanką“.</string>
     <string name="settings_drc_title">Kompresorius</string>
+    <string name="backup_export_saved_downloads">Atsarginė kopija išsaugota į %1$s</string>
+    <string name="backup_import_confirm_action">Atkurti</string>
+    <string name="backup_import_confirm_message">Atkurti „%1$s“?</string>
+    <string name="backup_import_confirm_title">Atkurti atsarginę kopiją?</string>
+    <string name="backup_import_invalid_file">Pasirinktas failas nėra tinkama AMARadio atsarginė kopija</string>
+    <string name="playlist_export_saved_downloads">Grojaraštis išsaugotas į %1$s</string>
+    <string name="shake_action_record">Įrašyti dabartinę stotį</string>
+    <string name="shake_action_record_desc">Pakratykite vieną kartą, kad pradėtumėte įrašyti, ir dar kartą, kad sustabdytumėte</string>
+    <string name="shake_recording_started">Įrašymas pradėtas: %1$s</string>
 </resources>

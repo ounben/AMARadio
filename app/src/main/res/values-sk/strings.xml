@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Názov</string>
     <string name="detail_tags">Značky</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Zastaviť</string>
     <string name="detail_share">Zdieľať</string>
     <string name="detail_play_in_AMARadio">Prehrať v AMARadio</string>
-
     <string name="action_links">Odkazy</string>
     <string name="action_homepage">Domovská stránka</string>
     <string name="action_favorite">Obľúbené</string>
     <string name="action_starred_add">Pridať k obľúbeným</string>
     <string name="action_starred_remove">Odstrániť z obľúbených</string>
-
     <string name="action_station_visit_website">Navštíviť webovú stránku</string>
     <string name="action_station_copy_stream_url">Kopírovať URL streamu</string>
     <string name="action_station_share">Zdieľať</string>
-
     <string name="action_local">Miestne</string>
     <string name="action_skip_to_next">Nasledujúca</string>
     <string name="action_pause">Pozastaviť</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Zadajte názov do poľa vyššie a uložte toto vlastné zobrazenie!</string>
     <string name="error_station_load">Nie je možné pripojiť sa k rádiostanici</string>
     <string name="error_list_update">Nie je možné pripojiť sa k serveru Radio-Browser</string>
-
     <string name="error_no_connection">Nie je k dispozícii internetové pripojenie.</string>
     <string name="warning_volume_zero">Hlasitosť je na nule. Možno nebudete nič počuť.</string>
-
-    <string name="share_action">Zdieľať odkaz na rádiostanicu&#8230;</string>
-
+    <string name="share_action">Zdieľať odkaz na rádiostanicu…</string>
     <string name="nav_item_stations">Rádiostanice</string>
     <string name="nav_item_starred">Obľúbené</string>
     <string name="nav_item_history">História</string>
     <string name="nav_item_settings">Nastavenia</string>
-
     <string name="about_text">AMARadio je 100% bez reklam a zamerané na súkromie.\n\nTúto aplikáciu som pôvodne vyvinul pre svoju matku, aby som jej poskytol jednoduchý a úprimný zážitok z rádia bez otravných reklám alebo sledovania. Preto AMARadio vždy zostane bez reklam – je to sľub daný jej, o ktorý sa delím s vami všetkými.\n\nTento projekt je fork aplikácie RadioDroid. Celý kód bol migrovaný z Javy do Kotlinu, aby sa zabezpečilo, že aplikácia zostane moderná a kompatibilná s budúcimi verziami Androidu.\n\nZdrojový kód je k dispozícii na: https://github.com/ounben/AMARadio\n\nTáto aplikácia používa bezplatný zoznam rádio staníc na https://www.radio-browser.info .\nKaždý môže pridávať stanice. Funguje ako wiki pre online rádio stanice.\n\nKontakt: ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nAk sa vám táto aplikácia páči a radi by ste pomohli, prosím ozvite sa emailom.\nNápady na nové vylepšenia sú tiež vítané!\n\nTáto aplikácia je slobodný softvér pod licenciou GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Verzia: %1$s</string>
     <string name="detail_star">Pridať do obľúbených</string>
     <string name="detail_unstar">Odstrániť z obľúbených</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
-    <string name="progress_loading">Načítavanie&#8230;</string>
-
+    <string name="progress_loading">Načítavanie…</string>
     <string name="sleep_timer" formatted="true">Časovač zaspávania: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Zastaviť prehrávanie po vybranej minúte</string>
     <string name="sleep_timer_apply">Použiť</string>
     <string name="sleep_timer_clear">Vynulovať</string>
     <string name="nav_item_add_sleep">Časovač zaspávania</string>
-
     <string name="nav_item_save_playlist">Exportovať obľúbené ako playlist</string>
     <string name="nav_item_load_playlist">Importovať obľúbené z playlistu</string>
     <string name="nav_item_save_history_playlist">Exportovať históriu ako playlist</string>
@@ -91,17 +82,16 @@
     <string name="error_invalid_file_name">Neplatný názov súboru</string>
     <string name="label_button_cancel">Zrušiť</string>
     <string name="label_button_overwrite">Prepísať</string>
-    <string name="notify_load_playlist_nok">Nepodarilo sa importovať z %1$s&#47;%2$s</string>
-    <string name="notify_load_playlist_now">Importuje sa z %1$s&#47;%2$s, čakajte prosím.</string>
-    <string name="notify_load_playlist_ok">Importovaných %1$d staníc z %2$s&#47;%3$s</string>
-    <string name="notify_save_playlist_nok">Nepodarilo sa exportovať do %1$s&#47;%2$s</string>
-    <string name="notify_save_playlist_now">Exportuje sa do %1$s&#47;%2$s, čakajte prosím.</string>
-    <string name="notify_save_playlist_ok">Úspešne exportované do %1$s&#47;%2$s</string>
+    <string name="notify_load_playlist_nok">Nepodarilo sa importovať z %1$s/%2$s</string>
+    <string name="notify_load_playlist_now">Importuje sa z %1$s/%2$s, čakajte prosím.</string>
+    <string name="notify_load_playlist_ok">Importovaných %1$d staníc z %2$s/%3$s</string>
+    <string name="notify_save_playlist_nok">Nepodarilo sa exportovať do %1$s/%2$s</string>
+    <string name="notify_save_playlist_now">Exportuje sa do %1$s/%2$s, čakajte prosím.</string>
+    <string name="notify_save_playlist_ok">Úspešne exportované do %1$s/%2$s</string>
     <string name="notify_sync_list_deleted_entries">%1$d z %2$d lokálnych staníc v zozname označených ako neexistujúce na serveri</string>
-
     <string name="searchpreference_clear_history">Vymazať históriu</string>
     <string name="searchpreference_no_results">Žiadne výsledky</string>
-    <string name="searchpreference_search">Hľadať&#8230;</string>
+    <string name="searchpreference_search">Hľadať…</string>
     <string name="settings_appearance">Vzhľad</string>
     <string name="settings_theme_selection_title">Téma</string>
     <string name="theme_light">Svetlý</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Systémový štandard</string>
     <string name="ui_scale_large">Veľké</string>
     <string name="ui_scale_extra_large">Veľmi veľké</string>
-
     <string name="settings_interaction">Interakcia</string>
     <string name="settings_single_use_tags">Zobraziť zriedkavé značky</string>
     <string name="settings_single_use_tags_desc_off">Zriedkavo používané značky sa nezobrazia</string>
     <string name="settings_single_use_tags_desc_on">Zriedkavo používané značky sa zobrazia</string>
-
     <string name="settings_show_broken">Nefunkčné rádiostanice</string>
     <string name="settings_show_broken_on">Zobraziť nefunkčné rádiostanice v zoznamoch</string>
     <string name="settings_show_broken_off">Skryť nefunkčné rádiostanice v zoznamoch</string>
-
     <string name="settings_startup_behaviour">Správanie po spustení</string>
     <string name="action_grid_view">Zobrazenie mriežky</string>
     <string name="action_list_view">Zobrazenie zoznamu</string>
-
     <string name="startup_action_title">Akcia po spustení</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Zobraziť všetky rádiostanice</string>
     <string name="startup_show_favorites">Zobraziť obľúbené</string>
     <string name="startup_show_history">Zobraziť históriu</string>
     <string name="startup_show_last_view">Posledné zobrazenie</string>
-
     <string name="settings_load_icons">Zobraziť ikony rádiostaníc</string>
     <string name="settings_load_icons_on">Ikony sa stiahnu</string>
     <string name="settings_load_icons_off">Ikony sa nestiahnu</string>
-
     <string name="settings_auto_favorite">Automatické obľúbené</string>
     <string name="settings_auto_favorite_on">Automaticky pridať rádiostanice do obľúbených pri prehrávaní</string>
     <string name="settings_auto_favorite_off">Nepridávať rádiostanice do obľúbených automaticky pri prehrávaní</string>
-
     <string name="settings_play">Prehrávač</string>
     <string name="settings_auto_play_on_startup">Automatické prehrávanie</string>
     <string name="settings_auto_play_on_startup_on">Prehrať poslednú rádiostanicu pri spustení</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Prehrávať rádiostanice pomocou externého prehrávača</string>
     <string name="settings_play_external_desc_off">Prehrávať rádiostanice v AMARadio</string>
     <string name="settings_equalizer">Ekvalizér</string>
-
     <string name="settings_connectivity">Pripojenie</string>
     <string name="settings_connect_timeout">Časový limit pripojenia</string>
     <string name="settings_read_timeout">Časový limit čítania</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Ignorované neplatné nastavenia proxy</string>
     <string name="settings_seconds_format">%d sekúnd</string>
     <string name="settings_milliseconds_format">%d milisekúnd</string>
-
     <string name="settings_pause_when_noisy">Pozastaviť pri odpojení slúchadiel</string>
-
     <string name="settings_auto_resume_do_not_resume">Nepokračovať</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Pokračovať pri káblovom pripojení</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Pokračovať v prehrávaní pri pripojení káblových slúchadiel</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Pokračovať pri Bluetooth pripojení</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Pokračovať v prehrávaní pri pripojení zariadenia Bluetooth A2DP</string>
-
     <string name="settings_auto_resume_on_any_connected">Pokračovať pri ľubovoľnom pripojení</string>
-
     <string name="settings_warn_no_wifi">Varovanie pri chýbajúcom Wi-Fi</string>
     <string name="settings_warn_no_wifi_on">Varovať pri prehrávaní bez pripojenia Wi-Fi</string>
     <string name="settings_warn_no_wifi_off">Bez varovania pri chýbajúcom Wi-Fi pripojení</string>
-
     <string name="notify_pre_play">Pripájanie</string>
     <string name="notify_play">Prehrávanie</string>
     <string name="notify_paused">Pozastavené</string>
     <string name="notify_metered_connection">Spoplatnené pripojenie</string>
-
     <string name="notify_starred">Rádiostanica pridaná do obľúbených</string>
     <string name="notify_autostarred">Rádiostanica bola automaticky pridaná do obľúbených</string>
     <string name="notify_unstarred">Rádiostanica odstránená z obľúbených</string>
     <string name="notify_deleted_favorites">Obľúbené boli vymazané</string>
     <string name="notify_deleted_history">História bola vymazaná</string>
-
     <string name="notify_open_link_failure">Nenašla sa žiadna aplikácia na otvorenie odkazu</string>
-
     <string name="notify_station_removed_from_list">1 odstránená</string>
     <string name="action_station_removed_from_list_undo">SPÄŤ</string>
-
     <string name="alert_delete_history">Naozaj chcete vymazať históriu?</string>
     <string name="alert_delete_favorites">Naozaj chcete vymazať všetky obľúbené?</string>
     <string name="yes">Áno</string>
     <string name="no">Nie</string>
-
     <string name="alert_select_player">Vyberte prosím prehrávač</string>
     <string name="alert_select_player_name">Názov</string>
     <string name="hostname">Adresa servera</string>
     <string name="port">Sieťový port</string>
-
     <string name="alert_press_back_to_exit">Stlačte Späť ešte raz pre ukončenie</string>
-
     <string name="error_stream_url">Problém s URL streamu</string>
     <string name="error_caching_stream">Problém s vyrovnávacou pamäťou streamu</string>
     <string name="error_play_stream">Nie je možné prehrať stream</string>
     <string name="error_stream_reconnect_timeout">Nepodarilo sa znova pripojiť k streamu: vypršal čas</string>
     <string name="warning_no_network_trying_resume">Žiadne sieťové pripojenie. Pokus o pokračovanie po pripojení.</string>
     <string name="giving_up_resume">Pokus o obnovenie prehrávania bol zrušený</string>
-
     <string name="error_grant_audiofocus">Žiadosť o audio fokus nebola systémom udelená</string>
-
     <string name="error_no_equalizer_found">Nenašla sa žiadna aplikácia ekvalizéra</string>
-
-    <string name="player_info_status">Stav:&#160;</string>
+    <string name="player_info_status">Stav: </string>
     <string name="player_info_status_stopped">zastavené</string>
     <string name="player_info_status_playing">hrá</string>
     <string name="player_info_transferred">Prenesené údaje: %1$s</string>
-
     <string name="tab_player_art">Obal albumu</string>
     <string name="tab_player_info">Info</string>
     <string name="tab_player_history">História skladieb</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">NEFUNKČNÁ</string>
     <string name="station_detail_deleted_on_server">VYMAZANÁ</string>
-
     <string name="station_details_clicks">%1$d kliknutí</string>
     <string name="station_details_votes">%1$d hlasov</string>
-
     <string name="image_button_disable">Zakázať</string>
     <string name="image_button_delete">Odstrániť</string>
     <string name="image_button_more">Viac</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Popularita klesá</string>
     <string name="icon_click_trend_increasing">Popularita stúpa</string>
     <string name="icon_click_trend_stable">Stabilná popularita</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% bez reklám &amp; súkromné</string>
-
     <string name="action_play_in_external">Prehrať v externom prehrávači</string>
     <string name="action_choose_external_player">Vybrať externý prehrávač</string>
-
     <string name="settings_disable_battery_optimization">Prehrávanie na pozadí</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Ostatné</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">Nechajte hviezdu na GitHub! Pomáha ostatným objaviť aplikáciu a podporuje budúci vývoj.</string>
     <string name="settings_statistics">Štatistiky</string>
     <string name="settings_about">O AMARadio</string>
-
     <string name="description_btn_skip_to_next">Preskočiť na ďalšie</string>
     <string name="description_btn_skip_to_previous">Preskočiť na predchádzajúce</string>
-
     <string-array name="weekdays">
         <item>N</item>
         <item>P</item>
@@ -286,15 +242,12 @@
         <item>P</item>
         <item>S</item>
     </string-array>
-
     <string name="notify_stream_url_copied">URL streamu úspešne skopírovaná</string>
     <string name="notify_track_info_copied">Informácie o skladbe úspešne skopírované</string>
-
     <string-array name="actions_station_link">
         <item>Navštíviť webovú stránku</item>
         <item>Kopírovať URL streamu</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Zistené spoplatnené pripojenie</string>
     <string name="alert_metered_connection_message">Spoplatnené pripojenie môže viesť k dodatočným nákladom, pokračujte stlačením \'OK\'.</string>
     <string name="nav_item_statistics">Štatistiky</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">Vyberte jazyk</string>
     <string name="filter_type_tag">Zadajte značku…</string>
     <string name="filter_tap_to_configure">Klepnutím nakonfigurujete</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Logo rádiostanice</string>
     <string name="accessibility_favorite_selected">Obľúbené, vybraté</string>
     <string name="accessibility_favorite_not_selected">Obľúbené, nevybraté</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">Možnosti rádiostanice</string>
     <string name="not_applicable">n/a</string>
     <string name="accessibility_station_description">Stanica: %1$s, Jazyk: %2$s, Štítky: %3$s</string>
-
     <string name="error_no_file_manager">Nepodarilo sa nájsť správcu systémových súborov. Uistite sa, že je nainštalovaný a povolený prieskumník súborov.</string>
     <string name="error_no_browser">Nepodarilo sa nájsť webový prehliadač. Ak chcete otvoriť tento odkaz, nainštalujte si prehliadač.</string>
     <string name="error_no_homepage">Pre túto rádiostanicu nie je k dispozícii žiadna domovská stránka</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Rýchle ovládanie prehrávača</string>
     <string name="widget_description_full">Prehrávač a zoznam rádiostaníc</string>
-
     <string name="settings_auto_db_update">Synchronizácia údajov na pozadí</string>
     <string name="settings_auto_db_update_desc">Automatická aktualizácia databázy staníc cez Radio-Browser API (odporúča sa).</string>
     <string name="settings_station_click_counter">Počítadlo kliknutí rádiostanice</string>
     <string name="settings_station_click_counter_desc">Podporujte štatistiky Radio-Browser anonymným zdieľaním udalostí prehrávania.</string>
-
     <string name="settings_remove_notification_on_stop">Odstrániť upozornenie pri zastavení</string>
     <string name="settings_remove_notification_on_stop_desc">Automaticky zrušiť mediálne upozornenie, keď sa prehrávanie zastaví</string>
     <string name="settings_auto_resume_audio_focus">Obnoviť po strate zamerania zvuku</string>
     <string name="settings_auto_resume_audio_focus_desc">Automaticky obnoviť prehrávanie po telefónnych hovoroch, budíkoch alebo iných zastaveniach zvuku</string>
-
     <string name="settings_backup_restore">Zálohovanie a obnovenie</string>
     <string name="settings_export_backup">Vytvoriť úplnú zálohu (ZIP)</string>
     <string name="settings_export_backup_desc">Uloží všetky obľúbené, vlastné stanice a ikony do súboru ZIP</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Nepodarilo sa uložiť zálohu</string>
     <string name="backup_import_success">Záloha bola úspešne obnovená</string>
     <string name="backup_import_error">Nepodarilo sa obnoviť zálohu</string>
-
     <string name="database_summary_title">Lokálna databáza</string>
     <string name="database_total_stations">Rádiostanice celkovo</string>
     <string name="database_last_sync">Posledná aktualizácia</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Žiadne internetové pripojenie</string>
     <string name="database_error_no_space">Nedostatok miesta na disku</string>
     <string name="database_error_failed">Aktualizácia databázy zlyhala</string>
-
     <string name="settings_disable_battery_optimization_desc">Ak chcete pokračovať v prehrávaní aj pri vypnutej obrazovke, nastavte využitie batérie na \'Bez obmedzenia\'.</string>
     <string name="battery_opt_open_settings">Otvoriť nastavenia</string>
     <string name="battery_opt_later">Neskôr</string>
-
     <string name="cast_network_title">Nájdite zariadenia Cast</string>
     <string name="cast_network_reason">Povoľte prístup k miestnej sieti, aby ste mohli nájsť a pripojiť sa k reproduktorom a televízorom Cast vo vašej sieti Wi-Fi. Po povolení prístupu znova klepnite na Prenášať a vyberte zariadenie.</string>
     <string name="cast_network_denied">Prístup k miestnej sieti je zakázaný. Povoľte zariadenia v okolí v nastaveniach aplikácie a potom znova klepnite na Prenášať. Prehrávanie rádia na tomto telefóne zostáva dostupné.</string>
     <string name="cast_network_settings">Otvorte nastavenia</string>
     <string name="cast_network_continue">Pokračovať</string>
-
     <string name="action_later">Neskôr</string>
-
     <string name="action_open_file_location">Otvorte umiestnenie súboru</string>
     <string name="action_record">Záznam</string>
     <string name="tab_recordings">Nahrávky</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Nie je možné otvoriť súbor</string>
     <string name="error_external_player_not_found">Nenašla sa žiadna aplikácia externého prehrávača zvuku</string>
     <string name="error_sharing">Chyba pri zdieľaní</string>
-
     <string name="accessibility_reorder">Presunúť stanicu</string>
     <string name="action_stop_recording">Zastaviť nahrávanie</string>
     <string name="filter_all">Všetky</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Použiť globálne nastavenie</string>
     <string name="drc_station_use_global_summary">Globálne: %1$s</string>
     <string name="settings_drc_desc">Vyhladzuje náhle skoky hlasitosti (napr. hlasné reklamy počas tichých relácií)</string>
-<string name="label_high">Vysoká</string>
+    <string name="label_high">Vysoká</string>
     <string name="label_low">Nízka</string>
     <string name="label_medium">Stredná</string>
     <string name="label_sensitivity">Citlivosť</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Výber priečinka nie je na tomto zariadení k dispozícii. Záznam sa uloží do úložiska aplikácie.</string>
     <string name="recording_saved_app_storage">Záznam uložený v úložisku aplikácie. Ak ho chcete skopírovať do zdieľaného úložiska, použite v Nahrávkach možnosť "Exportovať do priečinka".</string>
     <string name="settings_drc_title">Kompresor</string>
+    <string name="backup_export_saved_downloads">Záloha uložená do %1$s</string>
+    <string name="backup_import_confirm_action">Obnoviť</string>
+    <string name="backup_import_confirm_message">Obnoviť "%1$s"?</string>
+    <string name="backup_import_confirm_title">Obnoviť zálohu?</string>
+    <string name="backup_import_invalid_file">Vybraný súbor nie je platnou zálohou AMARadio</string>
+    <string name="playlist_export_saved_downloads">Zoznam skladieb uložený do %1$s</string>
+    <string name="shake_action_record">Nahrať aktuálnu stanici</string>
+    <string name="shake_action_record_desc">Zatrasením raz spustíte nahrávanie, ďalším zatrasením zastavíte</string>
+    <string name="shake_recording_started">Nahrávanie sa začalo: %1$s</string>
 </resources>

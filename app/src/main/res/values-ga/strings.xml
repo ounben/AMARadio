@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Ainm</string>
     <string name="detail_tags">Clibeanna</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Stop</string>
     <string name="detail_share">Comhroinn</string>
     <string name="detail_play_in_AMARadio">Seinn in AMARadio</string>
-
     <string name="action_links">Naisc</string>
     <string name="action_homepage">Baile</string>
     <string name="action_favorite">Is fearr liom</string>
     <string name="action_starred_add">Cuir leis na ceanáin</string>
     <string name="action_starred_remove">Bain de na ceanáin</string>
-
     <string name="action_station_visit_website">Tabhair cuairt ar an suíomh Gréasáin</string>
     <string name="action_station_copy_stream_url">Cóipeáil URL an tsrutha</string>
     <string name="action_station_share">Comhroinn</string>
-
     <string name="action_local">Áitiúil</string>
     <string name="action_skip_to_next">Ar aghaidh</string>
     <string name="action_pause">Sos</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Clóscríobh ainm sa réimse thuas chun an t-amharc seo a shábháil!</string>
     <string name="error_station_load">Níorbh fhéidir nascadh leis an stáisiún raidió</string>
     <string name="error_list_update">Níorbh fhéidir nascadh le freastalaí Radio-Browser</string>
-
     <string name="error_no_connection">Níl aon nasc idirlín ar fáil</string>
     <string name="warning_volume_zero">Tá an t-airde fuaime ag nialas. Seans nach gcloisfidh tú aon rud.</string>
-
     <string name="share_action">Comhroinn nasc an stáisiúin raidió le…</string>
-
     <string name="nav_item_stations">Stáisiúin Raidió</string>
     <string name="nav_item_starred">Ceanáin</string>
     <string name="nav_item_history">Stair</string>
     <string name="nav_item_settings">Socruithe</string>
-
     <string name="about_text">Tá AMARadio 100% saor ó fhógraí agus dírithe ar phríobháideacht.\n\nD\'fhorbair mé an aip seo ar dtús do mo mháthair chun eispéireas raidió simplí, macánta a thabhairt di gan fógraí corraitheacha nó rianú. Sin an fáth go mbeidh AMARadio saor ó fhógraí i gcónaí – is geallúint di é, roinnte libh go léir.\n\nIs forc é an tionscadal seo den sár-aip RadioDroid. Tá an códbhunús iomlán aistrithe ó Java go Kotlin chun a chinntiú go bhfanann an aip nua-aimseartha agus comhoiriúnach le leaganacha amach anseo de Android.\n\nTá an cód foinse ar fáil ag: https://github.com/ounben/AMARadio\n\nÚsáideann an aip seo an t-eolaire stáisiún raidió saor in aisce ag https://www.radio-browser.info .\nIs féidir le duine ar bith stáisiúin a chur leis. Oibríonn sé cosúil le vicipéid do stáisiúin raidió ar líne.\n\nTeagmháil: ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nMás maith leat an bogearraí agus más mian leat cabhrú, ná bíodh drogall ort ríomhphost a sheoladh chugam.\nTáimid buíoch i gcónaí as smaointe maidir le gnéithe nua!\n\nIs bogearraí saor in aisce an aip seo, ceadúnaithe faoi GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Leagan: %1$s</string>
     <string name="detail_star">Cuir leis na ceanáin</string>
     <string name="detail_unstar">Bain de na ceanáin</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">Ag lódáil…</string>
-
     <string name="sleep_timer" formatted="true">Timer codlata: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Stop an seinm tar éis an nóiméid roghnaithe</string>
     <string name="sleep_timer_apply">Cuir i bhfeidhm</string>
     <string name="sleep_timer_clear">Glan</string>
     <string name="nav_item_add_sleep">Timer codlata</string>
-
     <string name="nav_item_save_playlist">Easpórtáil ceanáin mar sheinnliosta</string>
     <string name="nav_item_load_playlist">Iompórtáil ceanáin ó sheinnliosta</string>
     <string name="nav_item_save_history_playlist">Easpórtáil stair mar sheinnliosta</string>
@@ -98,7 +89,6 @@
     <string name="notify_save_playlist_now">Ag easpórtáil seinmliosta, fan le do thoil…</string>
     <string name="notify_save_playlist_ok">Easpórtáladh an seinmliosta go rathúil</string>
     <string name="notify_sync_list_deleted_entries">Marcáladh %1$d as %2$d stáisiún áitiúil sa liosta mar stáisiúin nach bhfuil ann ar an bhfreastalaí</string>
-
     <string name="searchpreference_clear_history">Glan stair</string>
     <string name="searchpreference_no_results">Níl aon torthaí ann</string>
     <string name="searchpreference_search">Cuardaigh…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Caighdeán an Chórais</string>
     <string name="ui_scale_large">Mór</string>
     <string name="ui_scale_extra_large">An-Mhór</string>
-
     <string name="settings_interaction">Idirghníomhú</string>
     <string name="settings_single_use_tags">Taispeáin clibeanna nach n-úsáidtear go minic</string>
     <string name="settings_single_use_tags_desc_off">Ní thaispeánfar clibeanna nach n-úsáidtear go minic</string>
     <string name="settings_single_use_tags_desc_on">Taispeánfar clibeanna nach n-úsáidtear go minic</string>
-
     <string name="settings_show_broken">Stáisiúin raidió bhriste</string>
     <string name="settings_show_broken_on">Taispeáin stáisiúin raidió bhriste i liostaí</string>
     <string name="settings_show_broken_off">Ná taispeáin stáisiúin raidió bhriste i liostaí</string>
-
     <string name="settings_startup_behaviour">Iompar Tosaigh</string>
     <string name="action_grid_view">Amharc Eangaí</string>
     <string name="action_list_view">Amharc Liosta</string>
-
     <string name="startup_action_title">Gníomh tosaigh</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Taispeáin gach stáisiún raidió</string>
     <string name="startup_show_favorites">Taispeáin ceanáin</string>
     <string name="startup_show_history">Taispeáin stair</string>
     <string name="startup_show_last_view">Amharc deiridh</string>
-
     <string name="settings_load_icons">Taispeáin deilbhíní stáisiúin raidió</string>
     <string name="settings_load_icons_on">Íoslódálfar deilbhíní</string>
     <string name="settings_load_icons_off">Ní íoslódálfar deilbhíní</string>
-
     <string name="settings_auto_favorite">Auto-ceanáin</string>
     <string name="settings_auto_favorite_on">Cuir stáisiúin go huathoibríoch leis na ceanáin agus iad á seinm</string>
     <string name="settings_auto_favorite_off">Ná cuir stáisiúin go huathoibríoch leis na ceanáin agus iad á seinm</string>
-
     <string name="settings_play">Seinnteoir</string>
     <string name="settings_auto_play_on_startup">Auto-sheinm</string>
     <string name="settings_auto_play_on_startup_on">Seinn an stáisiún raidió deiridh ag an tosú</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Seinn stáisiúin raidió le seinnteoir seachtrach</string>
     <string name="settings_play_external_desc_off">Seinn stáisiúin raidió le AMARadio</string>
     <string name="settings_equalizer">Cothromóir</string>
-
     <string name="settings_connectivity">Nascacht</string>
     <string name="settings_connect_timeout">Am caite naisc</string>
     <string name="settings_read_timeout">Am caite léimh</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Tugadh neamhaird ar na socruithe seachfhreastalaí neamhbhailí</string>
     <string name="settings_seconds_format">%d soicind</string>
     <string name="settings_milliseconds_format">%d milleasoicind</string>
-
     <string name="settings_pause_when_noisy">Cuir ar sos nuair a bhaintear cluasáin amach</string>
-
     <string name="settings_auto_resume_do_not_resume">Ná atosaigh</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Atosaigh ar nasc sreangaithe</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Atosaigh seinm nuair a chuirtear cluasáin sreangaithe isteach</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Atosaigh ar nasc Bluetooth</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Atosaigh seinm nuair a nasctar gléas Bluetooth A2DP</string>
-
     <string name="settings_auto_resume_on_any_connected">Atosaigh ar aon nasc</string>
-
     <string name="settings_warn_no_wifi">Rabhadh gan Wi-Fi</string>
     <string name="settings_warn_no_wifi_on">Tabhair rabhadh agus tú ag seinm gan nasc Wi-Fi</string>
     <string name="settings_warn_no_wifi_off">Gan rabhadh nuair nach bhfuil ar nasc Wi-Fi</string>
-
     <string name="notify_pre_play">Ag nascadh</string>
     <string name="notify_play">Ag seinm</string>
     <string name="notify_paused">Ar sos</string>
     <string name="notify_metered_connection">Nasc tomhaiste</string>
-
     <string name="notify_starred">Cuireadh an stáisiún raidió leis na ceanáin</string>
     <string name="notify_autostarred">Cuireadh an stáisiún raidió leis na ceanáin go huathoibríoch</string>
     <string name="notify_unstarred">Baineadh an stáisiún raidió de na ceanáin</string>
     <string name="notify_deleted_favorites">Scriosadh na ceanáin</string>
     <string name="notify_deleted_history">Scriosadh an stair</string>
-
     <string name="notify_open_link_failure">Ní bhfuarthas aon fheidhmchlár chun an nasc a oscailt</string>
-
     <string name="notify_station_removed_from_list">1 Bainte</string>
     <string name="action_station_removed_from_list_undo">CEALAIGH</string>
-
     <string name="alert_delete_history">An dteastaíonn uait an stair a scriosadh i ndáiríre?</string>
     <string name="alert_delete_favorites">An dteastaíonn uait gach ceanán a scriosadh i ndáiríre?</string>
     <string name="yes">Sea</string>
     <string name="no">Ní hea</string>
-
     <string name="alert_select_player">Roghnaigh seinnteoir le do thoil</string>
     <string name="alert_select_player_name">Ainm</string>
     <string name="hostname">Seoladh an fhreastalaí</string>
     <string name="port">Port líonra</string>
-
     <string name="alert_press_back_to_exit">Brúigh siar uair amháin eile chun scoir</string>
-
     <string name="error_stream_url">Fadhb le URL an tsrutha</string>
     <string name="error_caching_stream">Fadhb le taisceadh an tsrutha</string>
     <string name="error_play_stream">Ní féidir an sruth a sheinm</string>
     <string name="error_stream_reconnect_timeout">Níorbh fhéidir athnasctha leis an sruth: am caite</string>
     <string name="warning_no_network_trying_resume">Níl aon nasc líonra ann. Ag iarradh tosú arís nuair a bheidh an nasc ar ais.</string>
     <string name="giving_up_resume">Éirí as iarracht an seinm a atosú</string>
-
     <string name="error_grant_audiofocus">Níor dheonaigh an córas iarratas ar fhócas fuaime</string>
-
     <string name="error_no_equalizer_found">Ní bhfuarthas aon aip cothromóra</string>
-
-    <string name="player_info_status">Stádas:&#160;</string>
+    <string name="player_info_status">Stádas: </string>
     <string name="player_info_status_stopped">stoptha</string>
     <string name="player_info_status_playing">ag seinm</string>
     <string name="player_info_transferred">Sonraí aistrithe: %1$s</string>
-
     <string name="tab_player_art">Ealaín albaim</string>
     <string name="tab_player_info">Eolas</string>
     <string name="tab_player_history">Stair na n-amhrán</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">BRISTE</string>
     <string name="station_detail_deleted_on_server">SCRIOSATHE</string>
-
     <string name="station_details_clicks">%1$d cliceanna</string>
     <string name="station_details_votes">%1$d vótaí</string>
-
     <string name="image_button_disable">Díchumasaigh</string>
     <string name="image_button_delete">Scrios</string>
     <string name="image_button_more">Tuilleadh</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Clú ag laghdú</string>
     <string name="icon_click_trend_increasing">Clú ag méadú</string>
     <string name="icon_click_trend_stable">Clú seasmhach</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% Saor ó Fhógraí &amp; Príobháideach</string>
-
     <string name="action_play_in_external">Seinn i seinnteoir seachtrach</string>
     <string name="action_choose_external_player">Roghnaigh seinnteoir seachtrach</string>
-
     <string name="settings_disable_battery_optimization">Athsheinm sa chúlra</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Eile</string>
@@ -271,10 +229,8 @@
     <string name="settings_rate_app_summary">Más maith leat an aip, fág léirmheas ar an Play Store le do thoil!</string>
     <string name="settings_statistics">Staitisticí</string>
     <string name="settings_about">Faoi AMARadio</string>
-
     <string name="description_btn_skip_to_next">Léim ar aghaidh</string>
     <string name="description_btn_skip_to_previous">Léim siar</string>
-
     <string-array name="weekdays">
         <item>D</item>
         <item>L</item>
@@ -284,15 +240,12 @@
         <item>A</item>
         <item>S</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Cóipeáladh URL an tsrutha go rathúil</string>
     <string name="notify_track_info_copied">Cóipeáladh eolas an amhráin go rathúil</string>
-
     <string-array name="actions_station_link">
         <item>Tabhair cuairt ar an suíomh Gréasáin</item>
         <item>Cóipeáil URL an tsrutha</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Braitheadh nasc tomhaiste</string>
     <string name="alert_metered_connection_message">D\'fhéadfadh costais bhreise a bheith ag baint le nasc tomhaiste, brúigh \'OK\' chun leanúint ar aghaidh.</string>
     <string name="nav_item_statistics">Staitisticí</string>
@@ -313,15 +266,12 @@
     <string name="filter_select_language">Roghnaigh Teanga</string>
     <string name="filter_type_tag">Clóscríobh Clibe…</string>
     <string name="filter_tap_to_configure">Tapáil chun cumrú</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Lógó an stáisiúin raidió</string>
     <string name="accessibility_favorite_selected">Is fearr leat, roghnaithe</string>
     <string name="accessibility_favorite_not_selected">Is fearr leat, gan roghnú</string>
@@ -338,7 +288,6 @@
     <string name="accessibility_station_options">Roghanna an stáisiúin raidió</string>
     <string name="not_applicable">n/b</string>
     <string name="accessibility_station_description">Stáisiún: %1$s, Teanga: %2$s, Clibeanna: %3$s</string>
-
     <string name="error_no_file_manager">Níorbh fhéidir bainisteoir comhaid córais a aimsiú. Cinntigh le do thoil go bhfuil taiscéalaí comhad suiteáilte agus cumasaithe.</string>
     <string name="error_no_browser">Níorbh fhéidir brabhsálaí gréasáin a aimsiú. Suiteáil brabhsálaí chun an nasc seo a oscailt.</string>
     <string name="error_no_homepage">Níl aon leathanach baile ar fáil don stáisiún raidió seo</string>
@@ -354,19 +303,16 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Rialuithe tapa an tseinnteora</string>
     <string name="widget_description_full">Seinnteoir agus liosta stáisiún raidió</string>
-
     <string name="settings_auto_db_update">Sioncronú Sonraí Cúlra</string>
     <string name="settings_auto_db_update_desc">Bunachar sonraí stáisiúin a nuashonrú go huathoibríoch trí API Radio-Browser (molta).</string>
     <string name="settings_station_click_counter">Clár cliceáil an stáisiúin raidió</string>
     <string name="settings_station_click_counter_desc">Tacaigh le staitisticí Radio-Browser trí imeachtaí athsheinm a roinnt gan ainm.</string>
     <string name="settings_rate_app_github">Ag baint suilt as AMARadio?</string>
     <string name="settings_rate_app_github_summary">Fág réalta ar GitHub! Cabhraíonn sé le daoine eile an aip a aimsiú agus tacaíonn sé le forbairt sa todhchaí.</string>
-
     <string name="settings_remove_notification_on_stop">Bain fógra nuair a stopfar</string>
     <string name="settings_remove_notification_on_stop_desc">Déan an fógra meán a dhíbhe go huathoibríoch nuair a stopfar an athsheinm</string>
     <string name="settings_auto_resume_audio_focus">Atosú tar éis caillteanas fócas fuaime</string>
     <string name="settings_auto_resume_audio_focus_desc">Athsheinm arís go huathoibríoch tar éis glaonna gutháin, aláraim nó stadanna fuaime eile</string>
-
     <string name="settings_backup_restore">Cúltaca agus athchóiriú</string>
     <string name="settings_export_backup">Cruthaigh cúltaca iomlán (ZIP)</string>
     <string name="settings_export_backup_desc">Sábhálann sé gach ceanán, stáisiún saincheaptha agus deilbhín i gcomhad ZIP</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Níorbh fhéidir an cúltaca a shábháil</string>
     <string name="backup_import_success">Athchóiríodh an cúltaca go rathúil</string>
     <string name="backup_import_error">Níorbh fhéidir an cúltaca a athchóiriú</string>
-
     <string name="database_summary_title">Bunachar sonraí áitiúil</string>
     <string name="database_total_stations">Stáisiúin raidió iomlána</string>
     <string name="database_last_sync">Nuashonrú deiridh</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Níl aon nasc idirlín ann</string>
     <string name="database_error_no_space">Níl go leor spáis ar an diosca</string>
     <string name="database_error_failed">Theip ar nuashonrú an bhunachair shonraí</string>
-
     <string name="settings_disable_battery_optimization_desc">Chun athsheinm a choinneáil ar siúl agus an scáileán múchta, socraigh úsáid ceallraí go \'Neamhtheoranta\'.</string>
     <string name="battery_opt_open_settings">Oscail socruithe</string>
     <string name="battery_opt_later">Níos déanaí</string>
-
     <string name="cast_network_title">Aimsigh feistí Cast</string>
     <string name="cast_network_reason">Ceadaigh rochtain líonra áitiúil chun cainteoirí Cast agus teilifíseáin ar do Wi-Fi a aimsiú agus nascadh leo. Tar éis rochtain a cheadú, sconna Cast arís chun gléas a roghnú.</string>
     <string name="cast_network_denied">Tá rochtain ar an líonra áitiúil díchumasaithe. Ceadaigh feistí In aice láimhe i socruithe app, ansin tapáil Cast arís. Tá athsheinm raidió ar an bhfón seo fós ar fáil.</string>
     <string name="cast_network_settings">Oscail socruithe</string>
     <string name="cast_network_continue">Lean ort</string>
-
     <string name="action_later">Níos déanaí</string>
-
     <string name="action_open_file_location">Oscail suíomh comhaid</string>
     <string name="action_record">Taifead</string>
     <string name="tab_recordings">Taifeadtaí</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Ní féidir an comhad a oscailt</string>
     <string name="error_external_player_not_found">Níor aimsíodh aon aip sheachtrach fuaime</string>
     <string name="error_sharing">Earráid á roinnt</string>
-
     <string name="accessibility_reorder">Bog stáisiún</string>
     <string name="action_stop_recording">Stop taifeadadh</string>
     <string name="filter_all">Gach ceann</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Úsáid socrú domhanda</string>
     <string name="drc_station_use_global_summary">Domhanda: %1$s</string>
     <string name="settings_drc_desc">Maolaíonn sé léimeanna tobanna toirte (e.g. fógraí glóracha le linn clár ciúin)</string>
-<string name="label_high">Ard</string>
+    <string name="label_high">Ard</string>
     <string name="label_low">Íseal</string>
     <string name="label_medium">Meánach</string>
     <string name="label_sensitivity">Íogaireacht</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Níl roghnóir fillteán ar fáil ar an ngléas seo. Sábhálfar an taifeadadh i stóras na haipe.</string>
     <string name="recording_saved_app_storage">Taifeadadh sábháilte i stóras na haipe. Bain úsáid as "Easpórtáil chuig fillteán" i dTaifeadtaí chun é a chóipeáil chuig stóras comhroinnte.</string>
     <string name="settings_drc_title">Comhbhrúiteoir</string>
+    <string name="backup_export_saved_downloads">Cúltaca sábháilte chuig %1$s</string>
+    <string name="backup_import_confirm_action">Athchóirigh</string>
+    <string name="backup_import_confirm_message">Athchóirigh "%1$s"?</string>
+    <string name="backup_import_confirm_title">Athchóirigh cúltaca?</string>
+    <string name="backup_import_invalid_file">Ní cúltaca bailí AMARadio é an comhad roghnaithe</string>
+    <string name="playlist_export_saved_downloads">Seinmliosta sábháilte chuig %1$s</string>
+    <string name="shake_action_record">Taifead stáisiún reatha</string>
+    <string name="shake_action_record_desc">Croith uair amháin chun taifeadadh a thosú, croith arís chun stopadh</string>
+    <string name="shake_recording_started">Taifeadadh tosaithe: %1$s</string>
 </resources>

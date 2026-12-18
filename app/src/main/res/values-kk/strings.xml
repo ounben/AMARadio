@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">Атауы</string>
     <string name="detail_tags">Тегтер</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">Тоқтату</string>
     <string name="detail_share">Бөлісу</string>
     <string name="detail_play_in_AMARadio">AMARadio арқылы ойнату</string>
-
     <string name="action_links">Сілтемелер</string>
     <string name="action_homepage">Басты бет</string>
     <string name="action_favorite">Таңдаулы</string>
     <string name="action_starred_add">Таңдаулыларға қосу</string>
     <string name="action_starred_remove">Таңдаулылардан алып тастау</string>
-
     <string name="action_station_visit_website">Веб-сайтқа өту</string>
     <string name="action_station_copy_stream_url">Ағын URL-ін көшіру</string>
     <string name="action_station_share">Бөлісу</string>
-
     <string name="action_local">Жергілікті</string>
     <string name="action_skip_to_next">Келесі</string>
     <string name="action_pause">Кідірту</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">Осы көріністі сақтау үшін жоғарыдағы өріске атау енгізіңіз!</string>
     <string name="error_station_load">Радиостанцияға қосылу мүмкін болмады</string>
     <string name="error_list_update">Radio-Browser серверіне қосылу мүмкін болмады</string>
-
     <string name="error_no_connection">Интернет қосылымы жоқ.</string>
     <string name="warning_volume_zero">Дыбыс деңгейі нөлге тең. Ештеңе естілмеуі мүмкін.</string>
-
     <string name="share_action">Радиостанция сілтемесімен бөлісу…</string>
-
     <string name="nav_item_stations">Радиостанциялар</string>
     <string name="nav_item_starred">Таңдаулылар</string>
     <string name="nav_item_history">Тарих</string>
     <string name="nav_item_settings">Параметрлер</string>
-
     <string name="about_text">AMARadio 100% жарнамасыз және құпиялылыққа бағытталған.\n\nМен бұл қолданбаны алғаш рет анам үшін, оған жарнамасыз немесе аңдусыз қарапайым радио тәжірибесін ұсыну үшін жасадым. Сондықтан AMARadio әрқашан жарнамасыз болып қалады – бұл оған берілген уәде және оны баршаңызбен бөлісемін.\n\nБұл жоба тамаша RadioDroid жобасының форкы (fork) болып табылады. Қолданба заманауи болып қалуы және болашақ Android нұсқаларымен үйлесімді болуы үшін барлық бастапқы код Java-дан Kotlin-ге көшірілді.\n\nБастапқы код мына мекенжайда қолжетімді: https://github.com/ounben/AMARadio\n\nБұл қолданба https://www.radio-browser.info сайтындағы тегін радиостанциялар каталогын пайдаланады. Кез келген адам оған станциялар қоса алады. Ол онлайн радиостанциялар үшін вики сияқты жұмыс істейді.\n\nБайланыс: ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nЕгер сізге бағдарлама ұнаса және көмектескіңіз келсе, маған электрондық хат жіберуден тартынбаңыз. Сондай-ақ жаңа мүмкіндіктер туралы идеялар әрқашан құпталады!\n\nБұл қолданба GPLv3 лицензиясы бойынша тегін бағдарламалық құрал болып табылады. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Нұсқа: %1$s</string>
     <string name="detail_star">Таңдаулыларға қосу</string>
     <string name="detail_unstar">Таңдаулылардан алып тастау</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">Жүктелуде…</string>
-
     <string name="sleep_timer" formatted="true">Ұйықтау таймері: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Таңдалған уақыттан кейін ойнатуды тоқтату</string>
     <string name="sleep_timer_apply">Қолдану</string>
     <string name="sleep_timer_clear">Тазалау</string>
     <string name="nav_item_add_sleep">Ұйықтау таймері</string>
-
     <string name="nav_item_save_playlist">Таңдаулыларды плейлист ретінде экспорттау</string>
     <string name="nav_item_load_playlist">Плейлисттен таңдаулыларды импорттау</string>
     <string name="nav_item_save_history_playlist">Тарихты плейлист ретінде экспорттау</string>
@@ -98,7 +89,6 @@
     <string name="notify_save_playlist_now">Плейлист экспортталуда, күте тұрыңыз…</string>
     <string name="notify_save_playlist_ok">Плейлист сәтті экспортталды</string>
     <string name="notify_sync_list_deleted_entries">Тізімдегі %2$d жергілікті станцияның %1$d серверде жоқ деп белгіленген</string>
-
     <string name="searchpreference_clear_history">Тарихты тазалау</string>
     <string name="searchpreference_no_results">Нәтижелер жоқ</string>
     <string name="searchpreference_search">Іздеу…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">Жүйелік стандарт</string>
     <string name="ui_scale_large">Үлкен</string>
     <string name="ui_scale_extra_large">Өте үлкен</string>
-
     <string name="settings_interaction">Өзара әрекеттесу</string>
     <string name="settings_single_use_tags">Сирек қолданылатын тегтерді көрсету</string>
     <string name="settings_single_use_tags_desc_off">Сирек қолданылатын тегтер көрсетілмейді</string>
     <string name="settings_single_use_tags_desc_on">Сирек қолданылатын тегтер көрсетіледі</string>
-
     <string name="settings_show_broken">Істен шыққан радиостанциялар</string>
     <string name="settings_show_broken_on">Тізімдерде істен шыққан радиостанцияларды көрсету</string>
     <string name="settings_show_broken_off">Тізімдерде істен шыққан радиостанцияларды көрсетпеу</string>
-
     <string name="settings_startup_behaviour">Іске қосу әрекеті</string>
     <string name="action_grid_view">Тор көрінісі</string>
     <string name="action_list_view">Тізім көрінісі</string>
-
     <string name="startup_action_title">Іске қосу әрекеті</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Барлық радиостанцияларды көрсету</string>
     <string name="startup_show_favorites">Таңдаулыларды көрсету</string>
     <string name="startup_show_history">Тарихты көрсету</string>
     <string name="startup_show_last_view">Соңғы көрініс</string>
-
     <string name="settings_load_icons">Радиостанция белгішелерін көрсету</string>
     <string name="settings_load_icons_on">Белгішелер жүктеледі</string>
     <string name="settings_load_icons_off">Белгішелер жүктелмейді</string>
-
     <string name="settings_auto_favorite">Авто-таңдаулы</string>
     <string name="settings_auto_favorite_on">Ойнату кезінде радиостанцияларды автоматты түрде таңдаулыларға қосу</string>
     <string name="settings_auto_favorite_off">Ойнату кезінде радиостанцияларды автоматты түрде таңдаулыларға қоспау</string>
-
     <string name="settings_play">Ойнатқыш</string>
     <string name="settings_auto_play_on_startup">Авто-ойнату</string>
     <string name="settings_auto_play_on_startup_on">Іске қосу кезінде соңғы радиостанцияны ойнату</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">Радиостанцияларды сыртқы ойнатқышпен ойнату</string>
     <string name="settings_play_external_desc_off">Радиостанцияларды AMARadio арқылы ойнату</string>
     <string name="settings_equalizer">Эквалайзер</string>
-
     <string name="settings_connectivity">Қосылым</string>
     <string name="settings_connect_timeout">Қосылым күту уақыты</string>
     <string name="settings_read_timeout">Оқу күту уақыты</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">Жарамсыз прокси параметрлері еленбеді</string>
     <string name="settings_seconds_format">%d секунд</string>
     <string name="settings_milliseconds_format">%d миллисекунд</string>
-
     <string name="settings_pause_when_noisy">Гарнитура ажыратылғанда кідірту</string>
-
     <string name="settings_auto_resume_do_not_resume">Жалғастырмау</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">Сымды қосылымда жалғастыру</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Сымды гарнитура қосылғанда ойнатуды жалғастыру</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Bluetooth қосылымында жалғастыру</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Bluetooth A2DP құрылғысы қосылғанда ойнатуды жалғастыру</string>
-
     <string name="settings_auto_resume_on_any_connected">Кез келген қосылымда жалғастыру</string>
-
     <string name="settings_warn_no_wifi">Wi-Fi жоқ кезде ескерту</string>
     <string name="settings_warn_no_wifi_on">Wi-Fi қосылымынсыз ойнатқанда ескерту</string>
     <string name="settings_warn_no_wifi_off">Wi-Fi қосылымы болмаса да ескерту жасамау</string>
-
     <string name="notify_pre_play">Қосылуда</string>
     <string name="notify_play">Ойнатуда</string>
     <string name="notify_paused">Кідіртілді</string>
     <string name="notify_metered_connection">Лимиттелген қосылым</string>
-
     <string name="notify_starred">Радиостанция таңдаулыларға қосылды</string>
     <string name="notify_autostarred">Радиостанция автоматты түрде таңдаулыларға қосылды</string>
     <string name="notify_unstarred">Радиостанция таңдаулылардан алынып тасталды</string>
     <string name="notify_deleted_favorites">Таңдаулылар өшірілді</string>
     <string name="notify_deleted_history">Тарих өшірілді</string>
-
     <string name="notify_open_link_failure">Сілтемені ашуға арналған қолданба табылмады</string>
-
     <string name="notify_station_removed_from_list">1 радиостанция жойылды</string>
     <string name="action_station_removed_from_list_undo">БОЛДЫРМАУ</string>
-
     <string name="alert_delete_history">Шынымен тарихты өшіргіңіз келе ме?</string>
     <string name="alert_delete_favorites">Шынымен барлық таңдаулыларды өшіргіңіז келе ме?</string>
     <string name="yes">Иә</string>
     <string name="no">Жоқ</string>
-
     <string name="alert_select_player">Ойнатқышты таңдаңыз</string>
     <string name="alert_select_player_name">Атауы</string>
     <string name="hostname">Сервер мекенжайы</string>
     <string name="port">Желілік порт</string>
-
     <string name="alert_press_back_to_exit">Шығу үшін \"Артқа\" түймесін тағы бір рет басыңыз</string>
-
     <string name="error_stream_url">Ағын URL мекенжайында ақау бар</string>
     <string name="error_caching_stream">Ағынды кэштеуде ақау бар</string>
     <string name="error_play_stream">Ағынды ойнату мүмкін емес</string>
     <string name="error_stream_reconnect_timeout">Ағынға қайта қосылу мүмкін болмады: уақыт бітті</string>
     <string name="warning_no_network_trying_resume">Желі қосылымы жоқ. Қосылым қалпына келгенде жалғастыруға тырысады.</string>
     <string name="giving_up_resume">Ойнатуды жалғастыру әрекетінен бас тарту</string>
-
     <string name="error_grant_audiofocus">Жүйе аудио фокус сұранысын мақұлдамады</string>
-
     <string name="error_no_equalizer_found">Эквалайзер қолданбасы табылмады</string>
-
-    <string name="player_info_status">Күйі:&#160;</string>
+    <string name="player_info_status">Күйі: </string>
     <string name="player_info_status_stopped">тоқтатылды</string>
     <string name="player_info_status_playing">ойнап тұр</string>
     <string name="player_info_transferred">Берілген деректер: %1$s</string>
-
     <string name="tab_player_art">Альбом мұқабасы</string>
     <string name="tab_player_info">Ақпарат</string>
     <string name="tab_player_history">Тректер тарихы</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">ІСТЕН ШЫҚҚАН</string>
     <string name="station_detail_deleted_on_server">ЖОЙЫЛҒАН</string>
-
     <string name="station_details_clicks">%1$d шерту</string>
     <string name="station_details_votes">%1$d дауыс</string>
-
     <string name="image_button_disable">Ажырату</string>
     <string name="image_button_delete">Өшіру</string>
     <string name="image_button_more">Көбірек</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">Популярлығы төмендеуде</string>
     <string name="icon_click_trend_increasing">Популярлығы артуда</string>
     <string name="icon_click_trend_stable">Популярлығы тұрақты</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% жарнамасыз және жеке</string>
-
     <string name="action_play_in_external">Сыртқы ойнатқышта ойнату</string>
     <string name="action_choose_external_player">Сыртқы ойнатқышты таңдау</string>
-
     <string name="settings_disable_battery_optimization">Фондық режимде ойнату</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">Басқалары</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">GitHub сайтында жұлдыз қалдырыңыз! Бұл басқаларға қолданбаны табуға көмектеседі және болашақ дамуды қолдайды.</string>
     <string name="settings_statistics">Статистика</string>
     <string name="settings_about">AMARadio туралы</string>
-
     <string name="description_btn_skip_to_next">Келесіге өту</string>
     <string name="description_btn_skip_to_previous">Алдыңғыға өту</string>
-
     <string-array name="weekdays">
         <item>Жк</item>
         <item>Дс</item>
@@ -286,15 +242,12 @@
         <item>Жм</item>
         <item>Сб</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Ағын URL мекенжайы сәтті көшірілді</string>
     <string name="notify_track_info_copied">Трек ақпараты сәтті көшірілді</string>
-
     <string-array name="actions_station_link">
         <item>Веб-сайтқа өту</item>
         <item>Ағын URL-ін көшіру</item>
     </string-array>
-
     <string name="alert_metered_connection_title">Лимиттелген қосылым анықталды</string>
     <string name="alert_metered_connection_message">Лимиттелген қосылым қосымша ақы тудыруы мүмкін, жалғастыру үшін \"ОК\" басыңыз.</string>
     <string name="nav_item_statistics">Статистика</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">Тілді таңдаңыз</string>
     <string name="filter_type_tag">Тегті енгізіңіз…</string>
     <string name="filter_tap_to_configure">Баптау үшін басыңыз</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">Радиостанция логотипі</string>
     <string name="accessibility_favorite_selected">Таңдаулы, таңдалды</string>
     <string name="accessibility_favorite_not_selected">Таңдаулы, таңдалмады</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">Радиостанция параметрлері</string>
     <string name="not_applicable">N/A</string>
     <string name="accessibility_station_description">Станция: %1$s, Тіл: %2$s, Тегтер: %3$s</string>
-
     <string name="error_no_file_manager">Жүйелік файл менеджері табылмады. Файл шолғышының орнатылғанын және қосылғанын тексеріңіз.</string>
     <string name="error_no_browser">Веб-шолғыш табылмады. Осы сілтемені ашу үшін браузерді орнатыңыз.</string>
     <string name="error_no_homepage">Бұл радиостанцияның басты беті жоқ</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">Жылдам ойнатқышты басқару</string>
     <string name="widget_description_full">Ойнатқыш және радиостанциялар тізімі</string>
-
     <string name="settings_auto_db_update">Фондық деректерді синхрондау</string>
     <string name="settings_auto_db_update_desc">Radio-Browser API арқылы радиостанциялар дерекқорын автоматты түрде жаңарту (ұсынылады).</string>
     <string name="settings_station_click_counter">Радиостанцияны басу есептегіші</string>
     <string name="settings_station_click_counter_desc">Ойнату оқиғаларын жасырын түрде бөлісу арқылы Radio-Browser статистикасын қолдаңыз.</string>
-
     <string name="settings_remove_notification_on_stop">Тоқтатылғанда хабарландыруды алып тастау</string>
     <string name="settings_remove_notification_on_stop_desc">Ойнату тоқтатылған кезде медиа хабарландыруын автоматты түрде жабу</string>
     <string name="settings_auto_resume_audio_focus">Дыбыс фокусын жоғалтқаннан кейін жалғастыру</string>
     <string name="settings_auto_resume_audio_focus_desc">Телефон қоңырауларынан, дабылдардан немесе басқа дыбыс тоқтағаннан кейін ойнатуды автоматты түрде жалғастыру</string>
-
     <string name="settings_backup_restore">Резервтік көшірме жасау және калпына келтіру</string>
     <string name="settings_export_backup">Толық резервтік көшірме жасау (ZIP)</string>
     <string name="settings_export_backup_desc">Барлық таңдаулыларды, пайдаланушы станцияларын және белгішелерді ZIP файлында сақтайды</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">Резервтік көшірмені сақтау мүмкін болмады</string>
     <string name="backup_import_success">Резервтік көшірме сәтті қалпына келтірілді</string>
     <string name="backup_import_error">Резервтік көшірмені қалпына келтіру мүмкін болмады</string>
-
     <string name="database_summary_title">Жергілікті дерекқор</string>
     <string name="database_total_stations">Барлығы радиостанциялар</string>
     <string name="database_last_sync">Соңғы жаңарту</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">Интернет қосылымы жоқ</string>
     <string name="database_error_no_space">Дискіде бос орын жеткіліксіз</string>
     <string name="database_error_failed">Дерекқорды жаңарту сәтсіз аяқталды</string>
-
     <string name="settings_disable_battery_optimization_desc">Экран өшірулі кезде ойнатуды жалғастыру үшін батареяны пайдалануды \'Шектеусіз\' күйіне орнатыңыз.</string>
     <string name="battery_opt_open_settings">Баптауларды ашу</string>
     <string name="battery_opt_later">Кейінірек</string>
-
     <string name="cast_network_title">Cast құрылғыларын табыңыз</string>
     <string name="cast_network_reason">Wi-Fi арқылы трансляциялау динамиктері мен теледидарларды табу және оларға қосылу үшін жергілікті желіге кіруге рұқсат беріңіз. Қол жеткізуге рұқсат бергеннен кейін құрылғыны таңдау үшін трансляциялау түймесін қайта түртіңіз.</string>
     <string name="cast_network_denied">Жергілікті желіге кіру өшірілген. Қолданба параметрлерінде Nearby құрылғыларына рұқсат беріңіз, содан кейін трансляциялау түймесін қайта түртіңіз. Бұл телефонда радио ойнату қолжетімді болып қалады.</string>
     <string name="cast_network_settings">Параметрлерді ашыңыз</string>
     <string name="cast_network_continue">Жалғастыру</string>
-
     <string name="action_later">Кейінірек</string>
-
     <string name="action_open_file_location">Файл орнын ашу</string>
     <string name="action_record">Жазба</string>
     <string name="tab_recordings">Жазбалар</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">Файлды ашу мүмкін емес</string>
     <string name="error_external_player_not_found">Сыртқы аудио ойнатқыш қолданбасы табылмады</string>
     <string name="error_sharing">Бөлісу қатесі</string>
-
     <string name="accessibility_reorder">Станцияны жылжыту</string>
     <string name="action_stop_recording">Жазуды тоқтату</string>
     <string name="filter_all">Барлығы</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">Ғаламдық параметрді пайдалану</string>
     <string name="drc_station_use_global_summary">Ғаламдық: %1$s</string>
     <string name="settings_drc_desc">Дыбыс деңгейінің кенет секірулерін тегістейді (мыс., тыныш бағдарламалар кезіндегі қатты жарнамалар)</string>
-<string name="label_high">Жоғары</string>
+    <string name="label_high">Жоғары</string>
     <string name="label_low">Төмен</string>
     <string name="label_medium">Орташа</string>
     <string name="label_sensitivity">Сезімталдық</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">Қалта таңдауыш бұл құрылғыда қолжетімсіз. Жазба қолданба жадында сақталады.</string>
     <string name="recording_saved_app_storage">Жазба қолданба жадында сақталды. Ортақ жадқа көшіру үшін Жазбалар ішіндегі «Қалтаға экспорттау» пәрменін пайдаланыңыз.</string>
     <string name="settings_drc_title">Компрессор</string>
+    <string name="backup_export_saved_downloads">Сақтық көшірме %1$s ішіне сақталды</string>
+    <string name="backup_import_confirm_action">Қалпына келтіру</string>
+    <string name="backup_import_confirm_message">«%1$s» қалпына келтірілсін бе?</string>
+    <string name="backup_import_confirm_title">Сақтық көшірме қалпына келтірілсін бе?</string>
+    <string name="backup_import_invalid_file">Таңдалған файл жарамды AMARadio сақтық көшірмесі емес</string>
+    <string name="playlist_export_saved_downloads">Ойнату тізімі %1$s ішіне сақталды</string>
+    <string name="shake_action_record">Ағымдағы станцияны жазу</string>
+    <string name="shake_action_record_desc">Жазуды бастау үшін бір рет шайқаңыз, тоқтату үшін қайта шайқаңыз</string>
+    <string name="shake_recording_started">Жазу басталды: %1$s</string>
 </resources>

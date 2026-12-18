@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">အမည်</string>
     <string name="detail_tags">တဂ်များ</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">ရပ်ရန်</string>
     <string name="detail_share">မျှဝေရန်</string>
     <string name="detail_play_in_AMARadio">AMARadio ဖြင့် ဖွင့်ရန်</string>
-
     <string name="action_links">လင့်ခ်များ</string>
     <string name="action_homepage">ပင်မစာမျက်နှာ</string>
     <string name="action_favorite">အကြိုက်ဆုံး</string>
     <string name="action_starred_add">အကြိုက်ဆုံးထဲသို့ ထည့်ရန်</string>
     <string name="action_starred_remove">အကြိုက်ဆုံးထဲမှ ဖယ်ရန်</string>
-
     <string name="action_station_visit_website">ဝဘ်ဆိုဒ်သို့ သွားရန်</string>
     <string name="action_station_copy_stream_url">Stream URL ကို ကူးယူရန်</string>
     <string name="action_station_share">မျှဝေရန်</string>
-
     <string name="action_local">ဒေသတွင်း</string>
     <string name="action_skip_to_next">နောက်တစ်ခု</string>
     <string name="action_pause">ခေတ္တရပ်ရန်</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">ဤမြင်ကွင်းကို သိမ်းဆည်းရန် အပေါ်ရှိ အကွက်တွင် အမည်တစ်ခု ရိုက်ထည့်ပါ!</string>
     <string name="error_station_load">ရေဒီယိုလိုင်းသို့ ချိတ်ဆက်၍မရပါ</string>
     <string name="error_list_update">Radio-Browser ဆာဗာသို့ ချိတ်ဆက်၍မရပါ</string>
-
     <string name="error_no_connection">အင်တာနက် ချိတ်ဆက်မှု မရှိပါ</string>
     <string name="warning_volume_zero">အသံပမာဏမှာ သုညဖြစ်နေသည်။ မည်သည့်အသံမှ ကြားရမည်မဟုတ်ပါ။</string>
-
     <string name="share_action">ရေဒီယိုလင့်ခ်ကို မျှဝေရန်…</string>
-
     <string name="nav_item_stations">ရေဒီယိုလိုင်းများ</string>
     <string name="nav_item_starred">အကြိုက်ဆုံးများ</string>
     <string name="nav_item_history">မှတ်တမ်း</string>
     <string name="nav_item_settings">ဆက်တင်များ</string>
-
     <string name="about_text">AMARadio သည် ၁၀၀% ကြော်ငြာမပါဘဲ ကိုယ်ရေးကိုယ်တာ လုံခြုံမှုကို အလေးထားပါသည်။\n\nကျွန်တော်သည် ဤအက်ပ်ကို ကျွန်တော့်အမေအတွက် ကြော်ငြာများ သို့မဟုတ် ခြေရာခံမှုများမပါဘဲ ရိုးရှင်းပြီး ရိုးသားသော ရေဒီယိုအတွေ့အကြုံကို ပေးနိုင်ရန် မူလက ဖန်တီးခဲ့ခြင်းဖြစ်ပါသည်။ ထို့ကြောင့် AMARadio သည် အမြဲတမ်း ကြော်ငြာမပါဘဲ ရှိနေပါလိမ့်မည် - ၎င်းမှာ ကျွန်တော့်အမေကို ပေးထားသော ကတိဖြစ်ပြီး သင်တို့အားလုံးကိုလည်း ဝေမျှပါသည်။\n\nဤပရောဂျက်သည် RadioDroid မှ ခွဲထွက်လာခြင်းဖြစ်သည်။ အက်ပ်သည် ခေတ်မီနေစေရန်နှင့် နောက်ပိုင်းထွက်မည့် Android ဗားရှင်းများနှင့် ကိုက်ညီမှုရှိစေရန် Source Code အားလုံးကို Java မှ Kotlin သို့ ပြောင်းလဲထားပါသည်။\n\nSource Code ကို ဤနေရာတွင် ရနိုင်ပါသည် - https://github.com/ounben/AMARadio\n\nဤအက်ပ်သည် https://www.radio-browser.info ရှိ အခမဲ့ ရေဒီယိုလိုင်း လမ်းညွှန်ကို အသုံးပြုပါသည်။ မည်သူမဆို ရေဒီယိုလိုင်းများ ထည့်သွင်းနိုင်ပါသည်။ ၎င်းသည် အွန်လိုင်း ရေဒီယိုလိုင်းများအတွက် ဝီကီပီးဒီးယားကဲ့သို့ အလုပ်လုပ်ပါသည်။\n\nဆက်သွယ်ရန် - ben@ounben.com\n\nBugtracker - https://github.com/ounben/AMARadio/issues\n\nအကယ်၍ သင်သည် ဤဆော့ဖ်ဝဲလ်ကို နှစ်သက်ပြီး ကူညီလိုပါက ကျွန်တော့်ထံ အီးမေးလ် ပေးပို့နိုင်ပါသည်။ ဝန်ဆောင်မှုအသစ်များအတွက် အကြံဉာဏ်များကိုလည်း အမြဲတမ်း ကြိုဆိုလျက်ရှိပါသည်။\n\nဤအက်ပ်သည် GPLv3 လိုင်စင်အောက်တွင် ရှိသော အခမဲ့ ဆော့ဖ်ဝဲလ် ဖြစ်ပါသည်။ https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">ဗားရှင်း - %1$s</string>
     <string name="detail_star">အကြိုက်ဆုံးထဲသို့ ထည့်ရန်</string>
     <string name="detail_unstar">အကြိုက်ဆုံးထဲမှ ဖယ်ရန်</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">ဖွင့်နေသည်…</string>
-
     <string name="sleep_timer" formatted="true">အိပ်စက်ချိန်စက် - %1$02d:%2$02d</string>
     <string name="sleep_timer_title">သတ်မှတ်ထားသော အချိန်ရောက်လျှင် ရပ်ရန်</string>
     <string name="sleep_timer_apply">သတ်မှတ်မည်</string>
     <string name="sleep_timer_clear">ပယ်ဖျက်မည်</string>
     <string name="nav_item_add_sleep">အိပ်စက်ချိန်စက်</string>
-
     <string name="nav_item_save_playlist">အကြိုက်ဆုံးများကို ပလေးလစ်အဖြစ် သိမ်းရန်</string>
     <string name="nav_item_load_playlist">ပလေးလစ်မှ အကြိုက်ဆုံးများ ထည့်ရန်</string>
     <string name="nav_item_save_history_playlist">မှတ်တမ်းကို ပလေးလစ်အဖြစ် သိမ်းရန်</string>
@@ -91,14 +82,13 @@
     <string name="error_invalid_file_name">ဖိုင်အမည် မမှန်ကန်ပါ</string>
     <string name="label_button_cancel">မလုပ်တော့ပါ</string>
     <string name="label_button_overwrite">ထပ်ရေးမည်</string>
-    <string name="notify_load_playlist_nok">%1$s&#47;%2$s မှ ထည့်သွင်း၍မရပါ</string>
-    <string name="notify_load_playlist_now">%1$s&#47;%2$s မှ ထည့်သွင်းနေသည်၊ ခေတ္တစောင့်ပါ။</string>
-    <string name="notify_load_playlist_ok">%2$s&#47;%3$s မှ လိုင်းပေါင်း %1$d ခု ထည့်သွင်းပြီးပါပြီ</string>
-    <string name="notify_save_playlist_nok">%1$s&#47;%2$s သို့ သိမ်းဆည်း၍မရပါ</string>
-    <string name="notify_save_playlist_now">%1$s&#47;%2$s သို့ သိမ်းဆည်းနေသည်၊ ခေတ္တစောင့်ပါ။</string>
-    <string name="notify_save_playlist_ok">%1$s&#47;%2$s သို့ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ</string>
+    <string name="notify_load_playlist_nok">%1$s/%2$s မှ ထည့်သွင်း၍မရပါ</string>
+    <string name="notify_load_playlist_now">%1$s/%2$s မှ ထည့်သွင်းနေသည်၊ ခေတ္တစောင့်ပါ။</string>
+    <string name="notify_load_playlist_ok">%2$s/%3$s မှ လိုင်းပေါင်း %1$d ခု ထည့်သွင်းပြီးပါပြီ</string>
+    <string name="notify_save_playlist_nok">%1$s/%2$s သို့ သိမ်းဆည်း၍မရပါ</string>
+    <string name="notify_save_playlist_now">%1$s/%2$s သို့ သိမ်းဆည်းနေသည်၊ ခေတ္တစောင့်ပါ။</string>
+    <string name="notify_save_playlist_ok">%1$s/%2$s သို့ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ</string>
     <string name="notify_sync_list_deleted_entries">ဒေသတွင်းလိုင်း %2$d ခုတွင် %1$d ခုမှာ ဆာဗာတွင် မရှိတော့ကြောင်း တွေ့ရပါသည်</string>
-
     <string name="searchpreference_clear_history">မှတ်တမ်း ရှင်းရန်</string>
     <string name="searchpreference_no_results">ရှာမတွေ့ပါ</string>
     <string name="searchpreference_search">ရှာဖွေရန်…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">စနစ်စံနှုန်း</string>
     <string name="ui_scale_large">ကြီးသော</string>
     <string name="ui_scale_extra_large">အလွန်ကြီးသော</string>
-
     <string name="settings_interaction">အပြန်အလှန် လုပ်ဆောင်မှု</string>
     <string name="settings_single_use_tags">အသုံးနည်းသော တဂ်များပြရန်</string>
     <string name="settings_single_use_tags_desc_off">အသုံးနည်းသော တဂ်များပြမည်မဟုတ်</string>
     <string name="settings_single_use_tags_desc_on">အသုံးနည်းသော တဂ်များပြမည်</string>
-
     <string name="settings_show_broken">အလုပ်မလုပ်သော လိုင်းများ</string>
     <string name="settings_show_broken_on">စာရင်းတွင် အလုပ်မလုပ်သော လိုင်းများ ပြမည်</string>
     <string name="settings_show_broken_off">စာရင်းတွင် အလုပ်မလုပ်သော လိုင်းများ ပြမည်မဟုတ်</string>
-
     <string name="settings_startup_behaviour">စတင်ချိန် လုပ်ဆောင်ချက်</string>
     <string name="action_grid_view">ဇယားကွက် မြင်ကွင်း</string>
     <string name="action_list_view">စာရင်း မြင်ကွင်း</string>
-
     <string name="startup_action_title">စတင်ချိန် လုပ်ဆောင်ချက်</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">လိုင်းအားလုံး ပြရန်</string>
     <string name="startup_show_favorites">အကြိုက်ဆုံးများ ပြရန်</string>
     <string name="startup_show_history">မှတ်တမ်း ပြရန်</string>
     <string name="startup_show_last_view">နောက်ဆုံး မြင်ကွင်း</string>
-
     <string name="settings_load_icons">လိုင်းအိုင်ကွန်များ ပြရန်</string>
     <string name="settings_load_icons_on">အိုင်ကွန်များ ဒေါင်းလုဒ်လုပ်မည်</string>
     <string name="settings_load_icons_off">အိုင်ကွန်များ ဒေါင်းလုဒ်လုပ်မည်မဟုတ်</string>
-
     <string name="settings_auto_favorite">အလိုအလျောက် အကြိုက်ဆုံးလုပ်ရန်</string>
     <string name="settings_auto_favorite_on">ဖွင့်နေချိန်တွင် လိုင်းများကို အကြိုက်ဆုံးထဲသို့ အလိုအလျောက် ထည့်မည်</string>
     <string name="settings_auto_favorite_off">ဖွင့်နေချိန်တွင် လိုင်းများကို အကြိုက်ဆုံးထဲသို့ အလိုအလျောက် ထည့်မည်မဟုတ်</string>
-
     <string name="settings_play">ပလေယာ</string>
     <string name="settings_auto_play_on_startup">အလိုအလျောက် ဖွင့်ရန်</string>
     <string name="settings_auto_play_on_startup_on">စတင်ချိန်တွင် နောက်ဆုံးဖွင့်ခဲ့သောလိုင်းကို ဖွင့်မည်</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">ရေဒီယိုလိုင်းများကို အပြင်ပလေယာဖြင့် ဖွင့်မည်</string>
     <string name="settings_play_external_desc_off">ရေဒီယိုလိုင်းများကို AMARadio ဖြင့် ဖွင့်မည်</string>
     <string name="settings_equalizer">Equalizer</string>
-
     <string name="settings_connectivity">ချိတ်ဆက်မှု</string>
     <string name="settings_connect_timeout">ချိတ်ဆက်မှု ကြာချိန်</string>
     <string name="settings_read_timeout">ဖတ်ရှုမှု ကြာချိန်</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">မမှန်ကန်သော Proxy ဆက်တင်များကို လျစ်လျူရှုခဲ့သည်</string>
     <string name="settings_seconds_format">%d စက္ကန့်</string>
     <string name="settings_milliseconds_format">%d မီလီစက္ကန့်</string>
-
     <string name="settings_pause_when_noisy">နားကြပ်ဖြုတ်လျှင် ခေတ္တရပ်ရန်</string>
-
     <string name="settings_auto_resume_do_not_resume">ပြန်မဖွင့်ရန်</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">ကြိုးနားကြပ်တပ်လျှင် ပြန်ဖွင့်ရန်</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">ကြိုးနားကြပ်တပ်လျှင် ဖွင့်လက်စကို ပြန်ဖွင့်မည်</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Bluetooth ချိတ်လျှင် ပြန်ဖွင့်ရန်</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Bluetooth A2DP ကိရိယာ ချိတ်ဆက်လျှင် ဖွင့်လက်စကို ပြန်ဖွင့်မည်</string>
-
     <string name="settings_auto_resume_on_any_connected">မည်သည့်အရာမဆို ချိတ်လျှင် ပြန်ဖွင့်ရန်</string>
-
     <string name="settings_warn_no_wifi">Wi-Fi မရှိလျှင် သတိပေးရန်</string>
     <string name="settings_warn_no_wifi_on">Wi-Fi မပါဘဲ ဖွင့်နေလျှင် သတိပေးမည်</string>
     <string name="settings_warn_no_wifi_off">Wi-Fi မပါဘဲ ဖွင့်နေလျှင် သတိပေးမည်မဟုတ်</string>
-
     <string name="notify_pre_play">ချိတ်ဆက်နေသည်</string>
     <string name="notify_play">ဖွင့်နေသည်</string>
     <string name="notify_paused">ခေတ္တရပ်ထားသည်</string>
     <string name="notify_metered_connection">ကုန်ကျစရိတ်ရှိသော ချိတ်ဆက်မှု</string>
-
     <string name="notify_starred">ရေဒီယိုလိုင်းကို အကြိုက်ဆုံးထဲသို့ ထည့်ပြီးပါပြီ</string>
     <string name="notify_autostarred">ရေဒီယိုလိုင်းကို အကြိုက်ဆုံးထဲသို့ အလိုအလျောက် ထည့်ပြီးပါပြီ</string>
     <string name="notify_unstarred">ရေဒီယိုလိုင်းကို အကြိုက်ဆုံးထဲမှ ဖယ်ပြီးပါပြီ</string>
     <string name="notify_deleted_favorites">အကြိုက်ဆုံးများ ဖျက်ပြီးပါပြီ</string>
     <string name="notify_deleted_history">မှတ်တမ်း ဖျက်ပြီးပါပြီ</string>
-
     <string name="notify_open_link_failure">လင့်ခ်ကို ဖွင့်ရန် အက်ပ်ရှာမတွေ့ပါ</string>
-
     <string name="notify_station_removed_from_list">၁ ခု ဖယ်ရှားပြီးပါပြီ</string>
     <string name="action_station_removed_from_list_undo">ပြန်ပြင်ရန်</string>
-
     <string name="alert_delete_history">မှတ်တမ်းကို တကယ်ဖျက်ချင်ပါသလား?</string>
     <string name="alert_delete_favorites">အကြိုက်ဆုံးအားလုံးကို တကယ်ဖျက်ချင်ပါသလား?</string>
     <string name="yes">ဟုတ်ကဲ့</string>
     <string name="no">မဟုတ်ပါ</string>
-
     <string name="alert_select_player">ပလေယာတစ်ခု ရွေးပါ</string>
     <string name="alert_select_player_name">အမည်</string>
     <string name="hostname">ဆာဗာလိပ်စာ</string>
     <string name="port">ကွန်ရက် ပေါ့တ်</string>
-
     <string name="alert_press_back_to_exit">ထွက်ရန် နောက်ပြန်ခလုတ်ကို နောက်တစ်ကြိမ် နှိပ်ပါ</string>
-
     <string name="error_stream_url">Stream URL ပြဿနာ</string>
     <string name="error_caching_stream">Stream Caching ပြဿနာ</string>
     <string name="error_play_stream">ဖွင့်၍မရပါ</string>
     <string name="error_stream_reconnect_timeout">ပြန်လည်ချိတ်ဆက်၍မရပါ - အချိန်ကုန်သွားပါသည်</string>
     <string name="warning_no_network_trying_resume">အင်တာနက်မရှိပါ။ အင်တာနက်ပြန်ရလျှင် ပြန်ဖွင့်ရန် ကြိုးစားနေပါသည်။</string>
     <string name="giving_up_resume">ပြန်ဖွင့်ရန် ကြိုးစားမှုကို ရပ်ဆိုင်းလိုက်ပါသည်</string>
-
     <string name="error_grant_audiofocus">စနစ်မှ အသံဆိုင်ရာခွင့်ပြုချက် မပေးပါ</string>
-
     <string name="error_no_equalizer_found">Equalizer အက်ပ် ရှာမတွေ့ပါ</string>
-
-    <string name="player_info_status">အခြေအနေ -&#160;</string>
+    <string name="player_info_status">အခြေအနေ - </string>
     <string name="player_info_status_stopped">ရပ်ထားသည်</string>
     <string name="player_info_status_playing">ဖွင့်နေသည်</string>
     <string name="player_info_transferred">ဒေတာအသုံးပြုမှု - %1$s</string>
-
     <string name="tab_player_art">အယ်လ်ဘမ်ကာဗာ</string>
     <string name="tab_player_info">အချက်အလက်</string>
     <string name="tab_player_history">သီချင်းမှတ်တမ်း</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">အလုပ်မလုပ်ပါ</string>
     <string name="station_detail_deleted_on_server">ဖျက်လိုက်ပါသည်</string>
-
     <string name="station_details_clicks">ကလစ် %1$d ခု</string>
     <string name="station_details_votes">မဲ %1$d မဲ</string>
-
     <string name="image_button_disable">ပိတ်ရန်</string>
     <string name="image_button_delete">ဖျက်ရန်</string>
     <string name="image_button_more">ပို၍</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">လူကြိုက်နည်းလာသည်</string>
     <string name="icon_click_trend_increasing">လူကြိုက်များလာသည်</string>
     <string name="icon_click_trend_stable">လူကြိုက်များမှု ပုံမှန်ရှိသည်</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">၁၀၀% ကြော်ငြာမပါ ကိုယ်ရေးလုံခြုံမှု အလေးထားသည်</string>
-
     <string name="action_play_in_external">အပြင်ပလေယာဖြင့် ဖွင့်ရန်</string>
     <string name="action_choose_external_player">အပြင်ပလေယာ ရွေးရန်</string>
-
     <string name="settings_disable_battery_optimization">နောက်ကွယ်မှ ဖွင့်လှစ်မှု</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">အခြား</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">GitHub တွင် ကြယ်တစ်ပွင့် ထားခဲ့ပါ။ ၎င်းသည် အခြားသူများကို အက်ပ်ကို ရှာဖွေတွေ့ရှိရန် ကူညီပေးပြီး အနာဂတ်ဖွံ့ဖြိုးတိုးတက်မှုကို ပံ့ပိုးပေးသည်။</string>
     <string name="settings_statistics">စာရင်းဇယားများ</string>
     <string name="settings_about">AMARadio အကြောင်း</string>
-
     <string name="description_btn_skip_to_next">နောက်တစ်ခုသို့ ကျော်ရန်</string>
     <string name="description_btn_skip_to_previous">ယခင်တစ်ခုသို့ ကျော်ရန်</string>
-
     <string-array name="weekdays">
         <item>တ</item>
         <item>တ</item>
@@ -286,15 +242,12 @@
         <item>သု</item>
         <item>စ</item>
     </string-array>
-
     <string name="notify_stream_url_copied">Stream URL ကူးယူပြီးပါပြီ</string>
     <string name="notify_track_info_copied">သီချင်းအချက်အလက် ကူးယူပြီးပါပြီ</string>
-
     <string-array name="actions_station_link">
         <item>ဝဘ်ဆိုဒ်သို့ သွားရန်</item>
         <item>Stream URL ကို ကူးယူရန်</item>
     </string-array>
-
     <string name="alert_metered_connection_title">ကုန်ကျစရိတ်ရှိနိုင်သော ချိတ်ဆက်မှုဖြစ်သည်</string>
     <string name="alert_metered_connection_message">ဤချိတ်ဆက်မှုသည် အပိုဒေတာဖိုး ကုန်ကျနိုင်ပါသည်၊ ဆက်လုပ်ရန် \'အိုကေ\' ကို နှိပ်ပါ။</string>
     <string name="nav_item_statistics">စာရင်းဇယားများ</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">ဘာသာစကားရွေးရန်</string>
     <string name="filter_type_tag">တဂ်ရိုက်ထည့်ပါ…</string>
     <string name="filter_tap_to_configure">ပြင်ဆင်ရန် နှိပ်ပါ</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">အသံလွှင့်ဌာန လိုဂို</string>
     <string name="accessibility_favorite_selected">အနှစ်သက်ဆုံး၊ ရွေးချယ်ထားသည်</string>
     <string name="accessibility_favorite_not_selected">အနှစ်သက်ဆုံး၊ ရွေးချယ်မထားပါ</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">အသံလွှင့်ဌာန ရွေးချယ်စရာများ</string>
     <string name="not_applicable">မသက်ဆိုင်ပါ</string>
     <string name="accessibility_station_description">အသံလွှင့်ဌာန- %1$s၊ ဘာသာစကား- %2$s၊ တဂ်များ- %3$s</string>
-
     <string name="error_no_file_manager">စနစ်ဖိုင်မန်နေဂျာကို ရှာမတွေ့ပါ။ ဖိုင်ရှာဖွေသူအား ထည့်သွင်းပြီး ဖွင့်ထားကြောင်း သေချာပါစေ။</string>
     <string name="error_no_browser">ဝဘ်ဘရောက်ဆာကို ရှာမတွေ့ပါ။ ဤလင့်ခ်ကိုဖွင့်ရန် ဘရောက်ဆာတစ်ခုကို ထည့်သွင်းပါ။</string>
     <string name="error_no_homepage">ဤရေဒီယိုလိုင်းအတွက် ပင်မစာမျက်နှာမရှိပါ။</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">အမြန် ပလေယာ ထိန်းချုပ်မှုများ</string>
     <string name="widget_description_full">ပလေယာ နှင့် ရေဒီယိုလိုင်းများ စာရင်း</string>
-
     <string name="settings_auto_db_update">နောက်ခံဒေတာ ချိတ်ဆက်မှု</string>
     <string name="settings_auto_db_update_desc">Radio-Browser API မှတစ်ဆင့် ရေဒီယိုလိုင်း ဒေတာဘေ့စ်ကို အလိုအလျောက် အပ်ဒိတ်လုပ်ရန် (အကြံပြုထားသည်)။</string>
     <string name="settings_station_click_counter">ရေဒီယိုလိုင်း ကလစ် ရေတွက်စက်</string>
     <string name="settings_station_click_counter_desc">ဖွင့်လှစ်မှု ဖြစ်စဉ်များကို အမည်ဝှက်ဖြင့် မျှဝေခြင်းဖြင့် Radio-Browser စာရင်းဇယားများကို ပံ့ပိုးပေးပါ။</string>
-
     <string name="settings_remove_notification_on_stop">ရပ်တန့်လိုက်လျှင် အကြောင်းကြားချက် ဖယ်ရှားရန်</string>
     <string name="settings_remove_notification_on_stop_desc">ဖွင့်လက်စ ရပ်တန့်လိုက်သည့်အခါ အကြောင်းကြားချက်ကို အလိုအလျောက် ဖယ်ရှားပါ</string>
     <string name="settings_auto_resume_audio_focus">အသံ ဦးစားပေး ပျောက်ဆုံးပြီးနောက် ပြန်လည်စတင်ရန်</string>
     <string name="settings_auto_resume_audio_focus_desc">ဖုန်းခေါ်ဆိုမှုများ သို့မဟုတ် နှိုးစက်များ ပြီးဆုံးပြီးနောက် အလိုအလျောက် ပြန်ဖွင့်ပါ</string>
-
     <string name="settings_backup_restore">နောက်ကြောင်းပြန် သိမ်းဆည်းမှုနှင့် ပြန်လည်ရယူမှု</string>
     <string name="settings_export_backup">အပြည့်အဝ နောက်ကြောင်းပြန် သိမ်းဆည်းမှု ပြုလုပ်ရန် (ZIP)</string>
     <string name="settings_export_backup_desc">အကြိုက်ဆုံးများ၊ စိတ်ကြိုက်လိုင်းများနှင့် အိုင်ကွန်အားလုံးကို ZIP ဖိုင်တစ်ခုတည်းတွင် သိမ်းဆည်းပေးသည်</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">နောက်ကြောင်းပြန် သိမ်းဆည်းရန် မအောင်မြင်ပါ</string>
     <string name="backup_import_success">နောက်ကြောင်းပြန် ပြန်လည်ရယူမှု အောင်မြင်ပါသည်</string>
     <string name="backup_import_error">နောက်ကြောင်းပြန် ပြန်လည်ရယူရန် မအောင်မြင်ပါ</string>
-
     <string name="database_summary_title">ဒေသတွင်း ဒေတာဘေ့စ်</string>
     <string name="database_total_stations">စုစုပေါင်း ရေဒီယိုလိုင်းများ</string>
     <string name="database_last_sync">နောက်ဆုံး အပ်ဒိတ်</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">အင်တာနက် ချိတ်ဆက်မှု မရှိပါ</string>
     <string name="database_error_no_space">ဒစ်ခ်အတွင်း နေရာလွတ် မလုံလောက်ပါ</string>
     <string name="database_error_failed">ဒေတာဘေ့စ် အပ်ဒိတ်လုပ်ရန် မအောင်မြင်ပါ</string>
-
     <string name="settings_disable_battery_optimization_desc">မျက်နှာပြင် ပိတ်ထားစဉ်တွင်လည်း သီချင်းဖွင့်နိုင်စေရန် ဘက်ထရီ အသုံးပြုမှုကို \'Unrestricted\' သို့ သတ်မှတ်ပါ။</string>
     <string name="battery_opt_open_settings">ဆက်တင်များ ဖွင့်ရန်</string>
     <string name="battery_opt_later">နောက်မှ</string>
-
     <string name="cast_network_title">Cast စက်ပစ္စည်းများကို ရှာပါ</string>
     <string name="cast_network_reason">သင်၏ Wi-Fi ရှိ Cast စပီကာများနှင့် TV များသို့ ရှာဖွေပြီး ချိတ်ဆက်ရန် ဒေသတွင်းကွန်ရက်ဝင်ရောက်ခွင့်ကို ခွင့်ပြုပါ။ အသုံးပြုခွင့်ကို ခွင့်ပြုပြီးနောက်၊ စက်ပစ္စည်းတစ်ခုကို ရွေးချယ်ရန် ကာစ်စ်ကို ထပ်မံနှိပ်ပါ။</string>
     <string name="cast_network_denied">ဒေသတွင်းကွန်ရက်ဝင်ရောက်ခွင့်ကို ပိတ်ထားသည်။ အက်ပ်ဆက်တင်များတွင် အနီးနားရှိ စက်များကို ခွင့်ပြုပါ၊ ထို့နောက် ကာစ်စ်ကို ထပ်မံနှိပ်ပါ။ ဤဖုန်းတွင် ရေဒီယိုကို ဖွင့်နိုင်သေးသည်။</string>
     <string name="cast_network_settings">ဆက်တင်များကိုဖွင့်ပါ</string>
     <string name="cast_network_continue">ဆက်ရန်</string>
-
     <string name="action_later">နောက်တော့</string>
-
     <string name="action_open_file_location">ဖိုင်တည်နေရာကိုဖွင့်ပါ</string>
     <string name="action_record">မှတ်တမ်း</string>
     <string name="tab_recordings">အသံသွင်းခြင်း</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">ဖိုင်ကိုဖွင့်၍မရပါ</string>
     <string name="error_external_player_not_found">ပြင်ပအသံဖွင့်စက်အက်ပ်ကို မတွေ့ပါ</string>
     <string name="error_sharing">မျှဝေမှုအမှား</string>
-
     <string name="accessibility_reorder">ရေဒီယိုလိုင်း ရွှေ့ရန်</string>
     <string name="action_stop_recording">အသံဖမ်းခြင်း ရပ်ရန်</string>
     <string name="filter_all">အားလုံး</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">ကမ္ဘာလုံးဆိုင်ရာ ဆက်တင်ကို သုံးရန်</string>
     <string name="drc_station_use_global_summary">ကမ္ဘာလုံးဆိုင်ရာ: %1$s</string>
     <string name="settings_drc_desc">ရုတ်တရတ် အသံခုန်တက်မှုများကို ညှိပေးသည် (ဥပမာ တိတ်ဆိတ်သော အစီအစဉ်များအတွင်း ကျယ်လောင်သော ကြော်ငြာများ)</string>
-<string name="label_high">မြင့်</string>
+    <string name="label_high">မြင့်</string>
     <string name="label_low">နိမ့်</string>
     <string name="label_medium">အလယ်အလတ်</string>
     <string name="label_sensitivity">ထိလွယ်ရှလွယ်မှု</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">ဤစက်ပစ္စည်းတွင် ဖိုင်တွဲရွေးချယ်စရာ မရရှိနိုင်ပါ။ အသံသွင်းမှုကို အက်ပ်သိုလှောင်မှုတွင် သိမ်းဆည်းပါမည်။</string>
     <string name="recording_saved_app_storage">အသံသွင်းမှုကို အက်ပ်သိုလှောင်မှုတွင် သိမ်းဆည်းထားသည်။ မျှဝေထားသော သိုလှောင်မှုသို့ ကူးယူရန် အသံသွင်းမှုများရှိ "ဖိုင်တွဲသို့ တင်ပို့ရန်" ကို အသုံးပြုပါ။</string>
     <string name="settings_drc_title">Compressor</string>
+    <string name="backup_export_saved_downloads">အရန်သိမ်းဖိုင်ကို %1$s သို့ သိမ်းဆည်းပြီးပါပြီ</string>
+    <string name="backup_import_confirm_action">ပြန်လည်ရယူရန်</string>
+    <string name="backup_import_confirm_message">"%1$s" ကို ပြန်လည်ရယူလိုပါသလား။</string>
+    <string name="backup_import_confirm_title">အရန်သိမ်းဖိုင်ကို ပြန်လည်ရယူလိုပါသလား။</string>
+    <string name="backup_import_invalid_file">ရွေးချယ်ထားသော ဖိုင်သည် မှန်ကန်သော AMARadio အရန်သိမ်းဖိုင် မဟုတ်ပါ</string>
+    <string name="playlist_export_saved_downloads">ဖွင့်စာရင်းကို %1$s သို့ သိမ်းဆည်းပြီးပါပြီ</string>
+    <string name="shake_action_record">လက်ရှိဌာနကို အသံသွင်းရန်</string>
+    <string name="shake_action_record_desc">အသံသွင်းခြင်း စတင်ရန် တစ်ကြိမ်လှုပ်ခါပါ၊ ရပ်တန့်ရန် ထပ်မံလှုပ်ခါပါ</string>
+    <string name="shake_recording_started">အသံသွင်းခြင်း စတင်ပါပြီ: %1$s</string>
 </resources>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">الاسم</string>
     <string name="detail_tags">الوسوم</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">إيقاف</string>
     <string name="detail_share">مشاركة</string>
     <string name="detail_play_in_AMARadio">التشغيل في AMARadio</string>
-
     <string name="action_links">الروابط</string>
     <string name="action_homepage">الصفحة الرئيسية</string>
     <string name="action_favorite">المفضلة</string>
     <string name="action_starred_add">إضافة إلى المفضلة</string>
     <string name="action_starred_remove">حذف من المفضلة</string>
-
     <string name="action_station_visit_website">زيارة الموقع الإلكتروني</string>
     <string name="action_station_copy_stream_url">نسخ رابط البث</string>
     <string name="action_station_share">مشاركة</string>
-
     <string name="action_local">محلي</string>
     <string name="action_skip_to_next">التالي</string>
     <string name="action_pause">إيقاف مؤقت</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">اكتب اسماً في الحقل أعلاه لحفظ هذا العرض المخصص!</string>
     <string name="error_station_load">تعذر الاتصال بمحطة الراديو</string>
     <string name="error_list_update">تعذر الاتصال بخادم دليل الراديو</string>
-
     <string name="error_no_connection">لا يتوفر اتصال بالإنترنت</string>
     <string name="warning_volume_zero">مستوى الصوت صفر. قد لا تتمكن من سماع أي شيء.</string>
-
     <string name="share_action">مشاركة رابط محطة الراديو مع…</string>
-
     <string name="nav_item_stations">محطات الراديو</string>
     <string name="nav_item_starred">المفضلة</string>
     <string name="nav_item_history">السجل</string>
     <string name="nav_item_settings">الإعدادات</string>
-
     <string name="about_text">تطبيق AMARadio خالٍ تماماً من الإعلانات بنسبة 100٪ ويهتم بالخصوصية.\n\nلقد قمت بتطوير هذا التطبيق في الأصل لوالدتي لتزويدها بتجربة راديو بسيطة وصادقة دون إعلانات مزعجة أو تتبع. لهذا السبب سيبقى AMARadio دائماً خالياً من الإعلانات – هذا وعد لها، وأشاركه معكم جميعاً.\n\nهذا المشروع هو نسخة مشتقة (Fork) من تطبيق RadioDroid المتميز. تم نقل قاعدة الكود بالكامل من Java إلى Kotlin لضمان بقاء التطبيق حديثاً ومتوافقاً مع إصدارات أندرويد المستقبل.\n\nيعتمد هذا التطبيق على دليل محطات الراديو المجاني المتاح على https://www.radio-browser.info .\nيمكن لأي شخص إضافة محطات إليه. فهو يعمل مثل ويكيبيديا لمحطات الراديو عبر الإنترنت.\n\nللتواصل: ben@ounben.com\n\nBugtracker: https://github.com/ounben/AMARadio/issues\n\nإذا كان البرنامج يعجبك وترغب في المساعدة، فلا تتردد في إرسال بريد إلكتروني إليّ.\nالأفكار للميزات الجديدة مرحب بها دائماً أيضاً!\n\nهذا التطبيق هو برنامج حر مرخص بموجب رخصة GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">الإصدار: %1$s</string>
     <string name="detail_star">إضافة إلى المفضلة</string>
     <string name="detail_unstar">حذف من المفضلة</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">جاري التحميل...</string>
-
     <string name="sleep_timer" formatted="true">مؤقت النوم: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">إيقاف التشغيل بعد الدقيقة المحددة</string>
     <string name="sleep_timer_apply">تطبيق</string>
     <string name="sleep_timer_clear">مسح</string>
     <string name="nav_item_add_sleep">مؤقت النوم</string>
-
     <string name="nav_item_save_playlist">تصدير المفضلة كقائمة تشغيل</string>
     <string name="nav_item_load_playlist">استيراد المفضلة من قائمة تشغيل</string>
     <string name="nav_item_save_history_playlist">تصدير السجل كقائمة تشغيل</string>
@@ -98,7 +89,6 @@
     <string name="notify_save_playlist_now">جاري تصدير قائمة التشغيل، يرجى الانتظار…</string>
     <string name="notify_save_playlist_ok">تم تصدير قائمة التشغيل بنجاح</string>
     <string name="notify_sync_list_deleted_entries">تم تحديد %1$d من أصل %2$d محطة محلية في القائمة على أنها غير موجودة في الخادم</string>
-
     <string name="searchpreference_clear_history">مسح سجل البحث</string>
     <string name="searchpreference_no_results">لا توجد نتائج</string>
     <string name="searchpreference_search">بحث…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">قياسي</string>
     <string name="ui_scale_large">كبير</string>
     <string name="ui_scale_extra_large">كبير جداً</string>
-
     <string name="settings_interaction">التفاعل</string>
     <string name="settings_single_use_tags">إظهار الوسوم نادرة الاستخدام</string>
     <string name="settings_single_use_tags_desc_off">لن يتم إظهار الوسوم نادرة الاستخدام</string>
     <string name="settings_single_use_tags_desc_on">سيتم إظهار الوسوم نادرة الاستخدام</string>
-
     <string name="settings_show_broken">محطات الراديو المعطلة</string>
     <string name="settings_show_broken_on">إظهار محطات الراديو المعطلة في القوائم</string>
     <string name="settings_show_broken_off">عدم إظهار محطات الراديو المعطلة في القوائم</string>
-
     <string name="settings_startup_behaviour">سلوك البدء</string>
     <string name="action_grid_view">عرض الشبكة</string>
     <string name="action_list_view">عرض القائمة</string>
-
     <string name="startup_action_title">إجراء البدء</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">إظهار جميع محطات الراديو</string>
     <string name="startup_show_favorites">إظهار المفضلة</string>
     <string name="startup_show_history">إظهار السجل</string>
     <string name="startup_show_last_view">العرض الأخير</string>
-
     <string name="settings_load_icons">إظهار أيقونات محطات الراديو</string>
     <string name="settings_load_icons_on">سيتم تحميل الأيقونات</string>
     <string name="settings_load_icons_off">لن يتم تحميل الأيقونات</string>
-
     <string name="settings_auto_favorite">المفضلة التلقائية</string>
     <string name="settings_auto_favorite_on">إضافة محطات الراديو تلقائياً إلى المفضلة عند التشغيل</string>
     <string name="settings_auto_favorite_off">عدم إضافة محطات الراديو تلقائياً إلى المفضلة عند التشغيل</string>
-
     <string name="settings_play">المشغل</string>
     <string name="settings_auto_play_on_startup">التشغيل التلقائي</string>
     <string name="settings_auto_play_on_startup_on">تشغيل محطة الراديو الأخيرة عند بدء التطبيق</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">تشغيل محطات الراديو باستخدام مشغل خارجي</string>
     <string name="settings_play_external_desc_off">تشغيل محطات الراديو باستخدام AMARadio</string>
     <string name="settings_equalizer">معدل الصوت</string>
-
     <string name="settings_connectivity">الاتصال</string>
     <string name="settings_connect_timeout">مهلة الاتصال</string>
     <string name="settings_read_timeout">مهلة القراءة</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">تم تجاهل إعدادات الوكيل غير الصالحة</string>
     <string name="settings_seconds_format">%d ثانية</string>
     <string name="settings_milliseconds_format">%d ميلي ثانية</string>
-
     <string name="settings_pause_when_noisy">إيقاف مؤقت عند فصل سماعة الرأس</string>
-
     <string name="settings_auto_resume_do_not_resume">عدم الاستئناف</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">الاستئناف عند التوصيل السلكي</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">استئناف التشغيل عند توصيل سماعة رأس سلكية</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">الاستئناف عند اتصال البلوتوث</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">استئناف التشغيل عند اتصال جهاز Bluetooth A2DP</string>
-
     <string name="settings_auto_resume_on_any_connected">الاستئناف عند أي اتصال</string>
-
     <string name="settings_warn_no_wifi">تحذير غياب الواي فاي</string>
     <string name="settings_warn_no_wifi_on">التحذير عند التشغيل بدون اتصال واي فاي</string>
     <string name="settings_warn_no_wifi_off">عدم التحذير عند عدم الاتصال بالواي فاي</string>
-
     <string name="notify_pre_play">جاري الاتصال</string>
     <string name="notify_play">جاري التشغيل</string>
     <string name="notify_paused">موقوف مؤقتاً</string>
     <string name="notify_metered_connection">اتصال محدود (بيانات الهاتف)</string>
-
     <string name="notify_starred">تم إضافة محطة الراديو إلى المفضلة</string>
     <string name="notify_autostarred">تم إضافة محطة الراديو تلقائياً إلى المفضلة</string>
     <string name="notify_unstarred">تم إزالة محطة الراديو من المفضلة</string>
     <string name="notify_deleted_favorites">تم حذف المفضلة</string>
     <string name="notify_deleted_history">تم مسح السجل</string>
-
     <string name="notify_open_link_failure">لم يتم العثور على تطبيق لفتح الرابط</string>
-
     <string name="notify_station_removed_from_list">تمت إزالة 1</string>
     <string name="action_station_removed_from_list_undo">تراجع</string>
-
     <string name="alert_delete_history">هل تريد حقاً مسح سجل البحث؟</string>
     <string name="alert_delete_favorites">هل تريد حقاً حذف جميع المحطات المفضلة؟</string>
     <string name="yes">نعم</string>
     <string name="no">لا</string>
-
     <string name="alert_select_player">يرجى اختيار مشغل</string>
     <string name="alert_select_player_name">الاسم</string>
     <string name="hostname">عنوان الخادم</string>
     <string name="port">منفذ الشبكة</string>
-
     <string name="alert_press_back_to_exit">اضغط على زر الرجوع مرة أخرى للخروج</string>
-
     <string name="error_stream_url">مشكلة في رابط البث</string>
     <string name="error_caching_stream">مشكلة في تخزين البث مؤقتاً</string>
     <string name="error_play_stream">تعذر تشغيل البث</string>
     <string name="error_stream_reconnect_timeout">تعذر إعادة الاتصال بالبث: انتهت المهلة</string>
     <string name="warning_no_network_trying_resume">لا يوجد اتصال بالشبكة. جاري محاولة الاستئناف عند عودة الاتصال.</string>
     <string name="giving_up_resume">تم التخلي عن محاولة استئناف التشغيل</string>
-
     <string name="error_grant_audiofocus">تم رفض طلب التركيز الصوتي (Audio Focus) من قبل النظام</string>
-
     <string name="error_no_equalizer_found">لم يتم العثور على تطبيق لمعدل الصوت</string>
-
-    <string name="player_info_status">الحالة:&#160;</string>
+    <string name="player_info_status">الحالة: </string>
     <string name="player_info_status_stopped">متوقف</string>
     <string name="player_info_status_playing">جاري التشغيل</string>
     <string name="player_info_transferred">البيانات المنقولة: %1$s</string>
-
     <string name="tab_player_art">غلاف الألبوم</string>
     <string name="tab_player_info">المعلومات</string>
     <string name="tab_player_history">سجل التراكات</string>
-
     <string name="station_detail_bitrate">%1$1d كيلوبت/ثانية</string>
     <string name="station_detail_broken">معطلة</string>
     <string name="station_detail_deleted_on_server">محذوفة</string>
-
     <string name="station_details_clicks">%1$d نقرة</string>
     <string name="station_details_votes">%1$d تصويت</string>
-
     <string name="image_button_disable">تعطيل</string>
     <string name="image_button_delete">حذف</string>
     <string name="image_button_more">المزيد</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">الشهرة تتراجع</string>
     <string name="icon_click_trend_increasing">الشهرة تزداد</string>
     <string name="icon_click_trend_stable">الشهرة مستقرة</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">100% خالٍ من الإعلانات وخاص</string>
-
     <string name="action_play_in_external">التشغيل في مشغل خارجي</string>
     <string name="action_choose_external_player">اختر مشغلاً خارجياً</string>
-
     <string name="settings_ignore_battery_optimization_summary_on">يتم تجاهل تحسين البطارية، يجب أن يكون AMARadio قادراً دائماً على استعادة التركيز بعد فقدانه.</string>
     <string name="settings_ignore_battery_optimization_summary_off">تم تفعيل تحسين البطارية، لن يتمكن AMARadio من استعادة التركيز بعد فقدانه إذا كان في الخلفية.</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
@@ -272,10 +230,8 @@
     <string name="settings_rate_app_summary">إذا أعجبك التطبيق، يرجى ترك مراجعة على متجر Play!</string>
     <string name="settings_statistics">الإحصائيات</string>
     <string name="settings_about">حول AMARadio</string>
-
     <string name="description_btn_skip_to_next">الانتقال إلى التالي</string>
     <string name="description_btn_skip_to_previous">الانتقال إلى السابق</string>
-
     <string-array name="weekdays">
         <item>ح</item>
         <item>ن</item>
@@ -285,15 +241,12 @@
         <item>ج</item>
         <item>س</item>
     </string-array>
-
     <string name="notify_stream_url_copied">تم نسخ رابط البث بنجاح</string>
     <string name="notify_track_info_copied">تم نسخ معلومات التراك بنجاح</string>
-
     <string-array name="actions_station_link">
         <item>زيارة الموقع الإلكتروني</item>
         <item>نسخ رابط البث</item>
     </string-array>
-
     <string name="alert_metered_connection_title">تم اكتشاف اتصال محدود للبيانات</string>
     <string name="alert_metered_connection_message">قد يؤدي الاتصال المحدود إلى فرض رسوم إضافية، اضغط على \'موافق\' للمتابعة.</string>
     <string name="nav_item_statistics">الإحصائيات</string>
@@ -314,15 +267,12 @@
     <string name="filter_select_language">اختر لغة</string>
     <string name="filter_type_tag">اكتب وسماً…</string>
     <string name="filter_tap_to_configure">اضغط للضبط</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">شعار محطة الراديو</string>
     <string name="accessibility_favorite_selected">المفضلة، تم التحديد</string>
     <string name="accessibility_favorite_not_selected">المفضلة، لم يتم التحديد</string>
@@ -339,7 +289,6 @@
     <string name="accessibility_station_options">خيارات محطة الراديو</string>
     <string name="not_applicable">غير متاح</string>
     <string name="accessibility_station_description">المحطة: %1$s، اللغة: %2$s، الوسوم: %3$s</string>
-
     <string name="error_no_file_manager">تعذر العثور على مدير ملفات النظام. يرجى التأكد من تثبيت مستكشف الملفات وتمكينه.</string>
     <string name="error_no_browser">تعذر العثور على متصفح الويب. الرجاء تثبيت متصفح لفتح هذا الرابط.</string>
     <string name="error_no_homepage">لا توجد صفحة رئيسية متاحة لهذه المحطة</string>
@@ -355,19 +304,16 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">عناصر تحكم المشغل السريعة</string>
     <string name="widget_description_full">المشغل وقائمة محطات الراديو</string>
-
     <string name="settings_auto_db_update">مزامنة بيانات الخلفية</string>
     <string name="settings_auto_db_update_desc">التحديث التلقائي لقاعدة بيانات محطة الراديو عبر Radio-Browser API (مستحسن).</string>
     <string name="settings_station_click_counter">عداد نقرات محطة الراديو</string>
     <string name="settings_station_click_counter_desc">دعم إحصائيات متصفح الراديو من خلال مشاركة أحداث التشغيل بشكل مجهول.</string>
     <string name="settings_rate_app_github">تتمتع AMARadio؟</string>
     <string name="settings_rate_app_github_summary">اترك نجمة على GitHub! يساعد الآخرين على اكتشاف التطبيق ويدعم التطوير المستقبلي.</string>
-
     <string name="settings_remove_notification_on_stop">إزالة الإشعار عند الإيقاف</string>
     <string name="settings_remove_notification_on_stop_desc">تجاهل إشعار الوسائط تلقائيًا عند إيقاف التشغيل</string>
     <string name="settings_auto_resume_audio_focus">استئناف بعد فقدان التركيز الصوتي</string>
     <string name="settings_auto_resume_audio_focus_desc">استئناف التشغيل تلقائيًا بعد المكالمات الهاتفية أو الإنذارات أو توقف الصوت الآخر</string>
-
     <string name="settings_backup_restore">النسخ الاحتياطي والاستعادة</string>
     <string name="settings_export_backup">إنشاء نسخة احتياطية كاملة (ZIP)</string>
     <string name="settings_export_backup_desc">يحفظ جميع المفضلة والمحطات المخصصة والأيقونات المحلية في ملف ZIP واحد</string>
@@ -377,7 +323,6 @@
     <string name="backup_export_error">فشل حفظ النسخة الاحتياطية</string>
     <string name="backup_import_success">تمت استعادة النسخة الاحتياطية بنجاح</string>
     <string name="backup_import_error">فشلت استعادة النسخة الاحتياطية</string>
-
     <string name="database_summary_title">قاعدة البيانات المحلية</string>
     <string name="database_total_stations">إجمالي محطات الراديو</string>
     <string name="database_last_sync">آخر تحديث</string>
@@ -391,20 +336,16 @@
     <string name="database_error_no_connection">لا يوجد اتصال بالإنترنت</string>
     <string name="database_error_no_space">لا توجد مساحة كافية على القرص</string>
     <string name="database_error_failed">فشل تحديث قاعدة البيانات</string>
-
     <string name="settings_disable_battery_optimization">التشغيل في الخلفية</string>
     <string name="settings_disable_battery_optimization_desc">للحفاظ على استمرار التشغيل عند إيقاف الشاشة، اضبط استخدام البطارية على \'غير مقيد\'.</string>
     <string name="battery_opt_open_settings">فتح الإعدادات</string>
     <string name="battery_opt_later">لاحقاً</string>
-
     <string name="cast_network_title">ابحث عن أجهزة البث</string>
     <string name="cast_network_reason">اسمح بالوصول إلى الشبكة المحلية للعثور على مكبرات الصوت وأجهزة التلفاز والاتصال بها على شبكة Wi-Fi لديك. بعد السماح بالوصول، انقر فوق Cast مرة أخرى لاختيار جهاز.</string>
     <string name="cast_network_denied">تم تعطيل الوصول إلى الشبكة المحلية. اسمح للأجهزة القريبة في إعدادات التطبيق، ثم اضغط على \"إرسال\" مرة أخرى. يظل تشغيل الراديو على هذا الهاتف متاحًا.</string>
     <string name="cast_network_settings">افتح الإعدادات</string>
     <string name="cast_network_continue">متابعة</string>
-
     <string name="action_later">لاحقاً</string>
-
     <string name="action_open_file_location">فتح موقع الملف</string>
     <string name="action_record">تسجيل</string>
     <string name="tab_recordings">التسجيلات</string>
@@ -412,7 +353,6 @@
     <string name="error_cannot_open_file">لا يمكن فتح الملف</string>
     <string name="error_external_player_not_found">لم يتم العثور على تطبيق مشغل صوت خارجي</string>
     <string name="error_sharing">خطأ في المشاركة</string>
-
     <string name="accessibility_reorder">نقل المحطة</string>
     <string name="action_stop_recording">إيقاف التسجيل</string>
     <string name="filter_all">الكل</string>
@@ -586,7 +526,7 @@
     <string name="drc_station_use_global">استخدام الإعداد العام</string>
     <string name="drc_station_use_global_summary">عام: %1$s</string>
     <string name="settings_drc_desc">تهدئة القفزات المفاجئة في مستوى الصوت (مثل الإعلانات الصاخبة أثناء البرامج الهادئة)</string>
-<string name="label_high">مرتفع</string>
+    <string name="label_high">مرتفع</string>
     <string name="label_low">منخفض</string>
     <string name="label_medium">متوسط</string>
     <string name="label_sensitivity">الحساسية</string>
@@ -632,4 +572,13 @@
     <string name="recording_saf_picker_unavailable">منتقي المجلدات غير متوفر على هذا الجهاز. سيتم حفظ التسجيل في مساحة تخزين التطبيق.</string>
     <string name="recording_saved_app_storage">تم حفظ التسجيل في مساحة تخزين التطبيق. استخدم "تصدير إلى مجلد" في التسجيلات لنسخه إلى مساحة التخزين المشتركة.</string>
     <string name="settings_drc_title">ضاغط</string>
+    <string name="backup_export_saved_downloads">تم حفظ النسخة الاحتياطية في %1$s</string>
+    <string name="backup_import_confirm_action">استعادة</string>
+    <string name="backup_import_confirm_message">استعادة "%1$s"؟</string>
+    <string name="backup_import_confirm_title">استعادة النسخة الاحتياطية؟</string>
+    <string name="backup_import_invalid_file">الملف المحدد ليس نسخة احتياطية صالحة لـ AMARadio</string>
+    <string name="playlist_export_saved_downloads">تم حفظ قائمة التشغيل في %1$s</string>
+    <string name="shake_action_record">تسجيل المحطة الحالية</string>
+    <string name="shake_action_record_desc">اهتز مرة واحدة لبدء التسجيل، ثم اهتز مرة أخرى للإيقاف</string>
+    <string name="shake_recording_started">بدأ التسجيل: %1$s</string>
 </resources>

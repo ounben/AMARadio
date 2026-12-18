@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="detail_name">ชื่อ</string>
     <string name="detail_tags">แท็ก</string>
@@ -12,17 +12,14 @@
     <string name="detail_stop">หยุด</string>
     <string name="detail_share">แชร์</string>
     <string name="detail_play_in_AMARadio">เล่นใน AMARadio</string>
-
     <string name="action_links">ลิงก์</string>
     <string name="action_homepage">หน้าแรก</string>
     <string name="action_favorite">รายการโปรด</string>
     <string name="action_starred_add">เพิ่มในรายการโปรด</string>
     <string name="action_starred_remove">ลบออกจากรายการโปรด</string>
-
     <string name="action_station_visit_website">ไปที่เว็บไซต์</string>
     <string name="action_station_copy_stream_url">คัดลอก URL สตรีม</string>
     <string name="action_station_share">แชร์</string>
-
     <string name="action_local">ในเครื่อง</string>
     <string name="action_skip_to_next">ถัดไป</string>
     <string name="action_pause">หยุดชั่วคราว</string>
@@ -58,30 +55,24 @@
     <string name="filter_empty_hint">พิมพ์ชื่อในช่องด้านบนเพื่อบันทึกมุมมองนี้!</string>
     <string name="error_station_load">ไม่สามารถเชื่อมต่อกับสถานีวิทยุได้</string>
     <string name="error_list_update">ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ Radio-Browser ได้</string>
-
     <string name="error_no_connection">ไม่มีการเชื่อมต่ออินเทอร์เน็ต</string>
     <string name="warning_volume_zero">ระดับเสียงเป็นศูนย์ คุณอาจไม่ได้ยินเสียงใดๆ</string>
-
     <string name="share_action">แชร์ลิงก์สถานีวิทยุไปยัง…</string>
-
     <string name="nav_item_stations">สถานีวิทยุ</string>
     <string name="nav_item_starred">รายการโปรด</string>
     <string name="nav_item_history">ประวัติ</string>
     <string name="nav_item_settings">ตั้งค่า</string>
-
     <string name="about_text">AMARadio ปราศจากโฆษณา 100% และมุ่งเน้นความเป็นส่วนตัว\n\nเดิมทีผมพัฒนาแอปนี้ให้แม่เพื่อให้ท่านได้รับประสบการณ์การฟังวิทยุที่เรียบง่ายและจริงใจ โดยไม่มีโฆษณาที่น่ารำคาญหรือการติดตาม นี่คือเหตุผลที่ AMARadio จะยังคงไม่มีโฆษณาตลอดไป – เป็นสัญญาที่ให้ไว้กับท่าน และแชร์ให้กับทุกคน\n\nโครงการนี้เป็นการ Fork มาจาก RadioDroid ที่ยอดเยี่ยม โค้ดทั้งหมดได้รับการพอร์ตจาก Java เป็น Kotlin เพื่อให้แน่ใจว่าแอปจะทันสมัยและเข้ากันได้กับ Android เวอร์ชันในอนาคต\n\nดูโค้ดต้นฉบับได้ที่: https://github.com/ounben/AMARadio\n\nแอปนี้ใช้ไดเรกทอรีสถานีวิทยุฟรีที่ https://www.radio-browser.info ทุกคนสามารถเพิ่มสถานีลงไปได้ ทำงานเหมือนวิกิสำหรับสถานีวิทยุออนไลน์\n\nติดต่อ: ben@ounben.com\n\nรายงานปัญหา: https://github.com/ounben/AMARadio/issues\n\nหากคุณชอบซอฟต์แวร์นี้และต้องการช่วยเหลือ สามารถส่งอีเมลหาผมได้ นอกจากนี้เรายังยินดีรับฟังไอเดียสำหรับคุณสมบัติใหม่ๆ เสมอ!\n\nแอปนี้เป็นซอฟต์แวร์เสรี ภายใต้ลิขสิทธิ์ GPLv3 https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">เวอร์ชัน: %1$s</string>
     <string name="detail_star">เพิ่มในรายการโปรด</string>
     <string name="detail_unstar">ลบออกจากรายการโปรด</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
     <string name="progress_loading">กำลังโหลด…</string>
-
     <string name="sleep_timer" formatted="true">ตั้งเวลาปิด: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">หยุดเล่นหลังจากเวลาที่เลือก</string>
     <string name="sleep_timer_apply">ใช้งาน</string>
     <string name="sleep_timer_clear">ยกเลิก</string>
     <string name="nav_item_add_sleep">ตั้งเวลาปิด</string>
-
     <string name="nav_item_save_playlist">ส่งออกรายการโปรดเป็นเพลย์ลิสต์</string>
     <string name="nav_item_load_playlist">นำเข้ารายการโปรดจากเพลย์ลิสต์</string>
     <string name="nav_item_save_history_playlist">ส่งออกประวัติเป็นเพลย์ลิสต์</string>
@@ -91,14 +82,13 @@
     <string name="error_invalid_file_name">ชื่อไฟล์ไม่ถูกต้อง</string>
     <string name="label_button_cancel">ยกเลิก</string>
     <string name="label_button_overwrite">เขียนทับ</string>
-    <string name="notify_load_playlist_nok">ไม่สามารถนำเข้าจาก %1$s&#47;%2$s</string>
-    <string name="notify_load_playlist_now">กำลังนำเข้าจาก %1$s&#47;%2$s กรุณารอสักครู่</string>
-    <string name="notify_load_playlist_ok">นำเข้าสถานี %1$d สถานีจาก %2$s&#47;%3$s</string>
-    <string name="notify_save_playlist_nok">ไม่สามารถส่งออกไปยัง %1$s&#47;%2$s</string>
-    <string name="notify_save_playlist_now">กำลังส่งออกไปยัง %1$s&#47;%2$s กรุณารอสักครู่</string>
-    <string name="notify_save_playlist_ok">ส่งออกไปยัง %1$s&#47;%2$s สำเร็จ</string>
+    <string name="notify_load_playlist_nok">ไม่สามารถนำเข้าจาก %1$s/%2$s</string>
+    <string name="notify_load_playlist_now">กำลังนำเข้าจาก %1$s/%2$s กรุณารอสักครู่</string>
+    <string name="notify_load_playlist_ok">นำเข้าสถานี %1$d สถานีจาก %2$s/%3$s</string>
+    <string name="notify_save_playlist_nok">ไม่สามารถส่งออกไปยัง %1$s/%2$s</string>
+    <string name="notify_save_playlist_now">กำลังส่งออกไปยัง %1$s/%2$s กรุณารอสักครู่</string>
+    <string name="notify_save_playlist_ok">ส่งออกไปยัง %1$s/%2$s สำเร็จ</string>
     <string name="notify_sync_list_deleted_entries">%1$d จาก %2$d สถานีในเครื่องถูกระบุว่าไม่มีอยู่บนเซิร์ฟเวอร์</string>
-
     <string name="searchpreference_clear_history">ล้างประวัติ</string>
     <string name="searchpreference_no_results">ไม่พบผลลัพธ์</string>
     <string name="searchpreference_search">ค้นหา…</string>
@@ -117,35 +107,28 @@
     <string name="ui_scale_standard">มาตรฐานระบบ</string>
     <string name="ui_scale_large">ใหญ่</string>
     <string name="ui_scale_extra_large">ใหญ่มาก</string>
-
     <string name="settings_interaction">การโต้ตอบ</string>
     <string name="settings_single_use_tags">แสดงแท็กที่ไม่ค่อยได้ใช้</string>
     <string name="settings_single_use_tags_desc_off">แท็กที่ไม่ค่อยได้ใช้จะไม่แสดง</string>
     <string name="settings_single_use_tags_desc_on">แท็กที่ไม่ค่อยได้ใช้จะแสดง</string>
-
     <string name="settings_show_broken">สถานีวิทยุที่ขัดข้อง</string>
     <string name="settings_show_broken_on">แสดงสถานีวิทยุที่ขัดข้องในรายการ</string>
     <string name="settings_show_broken_off">ไม่แสดงสถานีวิทยุที่ขัดข้องในรายการ</string>
-
     <string name="settings_startup_behaviour">พฤติกรรมการเริ่ม</string>
     <string name="action_grid_view">มุมมองตาราง</string>
     <string name="action_list_view">มุมมองรายการ</string>
-
     <string name="startup_action_title">การทำงานเมื่อเริ่ม</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">แสดงสถานีวิทยุทั้งหมด</string>
     <string name="startup_show_favorites">แสดงรายการโปรด</string>
     <string name="startup_show_history">แสดงประวัติ</string>
     <string name="startup_show_last_view">มุมมองล่าสุด</string>
-
     <string name="settings_load_icons">แสดงไอคอนสถานีวิทยุ</string>
     <string name="settings_load_icons_on">จะดาวน์โหลดไอคอน</string>
     <string name="settings_load_icons_off">จะไม่ดาวน์โหลดไอคอน</string>
-
     <string name="settings_auto_favorite">เพิ่มรายการโปรดอัตโนมัติ</string>
     <string name="settings_auto_favorite_on">เพิ่มสถานีวิทยุในรายการโปรดอัตโนมัติเมื่อเล่น</string>
     <string name="settings_auto_favorite_off">ไม่เพิ่มสถานีวิทยุในรายการโปรดอัตโนมัติเมื่อเล่น</string>
-
     <string name="settings_play">เครื่องเล่น</string>
     <string name="settings_auto_play_on_startup">เล่นอัตโนมัติ</string>
     <string name="settings_auto_play_on_startup_on">เล่นสถานีวิทยุล่าสุดเมื่อเปิดแอป</string>
@@ -159,7 +142,6 @@
     <string name="settings_play_external_desc_on">เล่นสถานีวิทยุด้วยเครื่องเล่นภายนอก</string>
     <string name="settings_play_external_desc_off">เล่นสถานีวิทยุด้วย AMARadio</string>
     <string name="settings_equalizer">อีควอไลเซอร์</string>
-
     <string name="settings_connectivity">การเชื่อมต่อ</string>
     <string name="settings_connect_timeout">เวลาหมดอายุการเชื่อมต่อ</string>
     <string name="settings_read_timeout">เวลาหมดอายุการอ่าน</string>
@@ -176,78 +158,57 @@
     <string name="ignore_proxy_settings_invalid">ข้ามการตั้งค่าพร็อกซีที่ไม่ถูกต้อง</string>
     <string name="settings_seconds_format">%d วินาที</string>
     <string name="settings_milliseconds_format">%d มิลลิวินาที</string>
-
     <string name="settings_pause_when_noisy">หยุดเมื่อถอดหูฟัง</string>
-
     <string name="settings_auto_resume_do_not_resume">ไม่ต้องเล่นต่อ</string>
-
     <string name="settings_auto_resume_on_wired_headset_connected">เล่นต่อเมื่อเสียบหูฟัง</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">เริ่มเล่นต่อเมื่อเสียบหูฟังแบบสาย</string>
-
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">เล่นต่อเมื่อเชื่อมต่อบลูทูธ</string>
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">เริ่มเล่นต่อเมื่อเชื่อมต่ออุปกรณ์ Bluetooth A2DP</string>
-
     <string name="settings_auto_resume_on_any_connected">เล่นต่อเมื่อมีการเชื่อมต่อใดๆ</string>
-
     <string name="settings_warn_no_wifi">คำเตือนเมื่อไม่มี Wi-Fi</string>
     <string name="settings_warn_no_wifi_on">เตือนเมื่อเล่นโดยไม่มีการเชื่อมต่อ Wi-Fi</string>
     <string name="settings_warn_no_wifi_off">ไม่มีการเตือนเมื่อไม่มีการเชื่อมต่อ Wi-Fi</string>
-
     <string name="notify_pre_play">กำลังเชื่อมต่อ</string>
     <string name="notify_play">กำลังเล่น</string>
     <string name="notify_paused">หยุดชั่วคราว</string>
     <string name="notify_metered_connection">การเชื่อมต่อแบบจำกัดปริมาณข้อมูล</string>
-
     <string name="notify_starred">สถานีวิทยุถูกเพิ่มในรายการโปรดแล้ว</string>
     <string name="notify_autostarred">สถานีวิทยุถูกเพิ่มในรายการโปรดโดยอัตโนมัติแล้ว</string>
     <string name="notify_unstarred">สถานีวิทยุถูกลบออกจากรายการโปรดแล้ว</string>
     <string name="notify_deleted_favorites">ลบรายการโปรดแล้ว</string>
     <string name="notify_deleted_history">ลบประวัติแล้ว</string>
-
     <string name="notify_open_link_failure">ไม่พบแอปพลิเคชันสำหรับเปิดลิงก์</string>
-
     <string name="notify_station_removed_from_list">ลบออกแล้ว 1</string>
     <string name="action_station_removed_from_list_undo">เลิกทำ</string>
-
     <string name="alert_delete_history">คุณต้องการลบประวัติจริงหรือไม่?</string>
     <string name="alert_delete_favorites">คุณต้องการลบรายการโปรดทั้งหมดจริงหรือไม่?</string>
     <string name="yes">ใช่</string>
     <string name="no">ไม่</string>
-
     <string name="alert_select_player">กรุณาเลือกเครื่องเล่น</string>
     <string name="alert_select_player_name">ชื่อ</string>
     <string name="hostname">ที่อยู่เซิร์ฟเวอร์</string>
     <string name="port">พอร์ตเครือข่าย</string>
-
     <string name="alert_press_back_to_exit">กดกลับอีกครั้งเพื่อออก</string>
-
     <string name="error_stream_url">ปัญหา URL สตรีม</string>
     <string name="error_caching_stream">ปัญหาการแคชสตรีม</string>
     <string name="error_play_stream">ไม่สามารถเล่นสตรีมได้</string>
     <string name="error_stream_reconnect_timeout">ไม่สามารถเชื่อมต่อสตรีมใหม่ได้: หมดเวลา</string>
     <string name="warning_no_network_trying_resume">ไม่มีการเชื่อมต่อเครือข่าย กำลังพยายามเล่นต่อเมื่อเชื่อมต่อได้</string>
     <string name="giving_up_resume">ยกเลิกความพยายามในการเล่นต่อ</string>
-
     <string name="error_grant_audiofocus">ระบบไม่อนุญาตการเข้าถึง Audio Focus</string>
-
     <string name="error_no_equalizer_found">ไม่พบแอปอีควอไลเซอร์</string>
-
-    <string name="player_info_status">สถานะ:&#160;</string>
+    <string name="player_info_status">สถานะ: </string>
     <string name="player_info_status_stopped">หยุด</string>
     <string name="player_info_status_playing">กำลังเล่น</string>
     <string name="player_info_transferred">ข้อมูลที่โอนถ่าย: %1$s</string>
-
     <string name="tab_player_art">หน้าปกอัลบั้ม</string>
     <string name="tab_player_info">ข้อมูล</string>
     <string name="tab_player_history">ประวัติเพลง</string>
-
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">เสีย</string>
     <string name="station_detail_deleted_on_server">ถูกลบ</string>
-
     <string name="station_details_clicks">%1$d คลิก</string>
     <string name="station_details_votes">%1$d โหวต</string>
-
     <string name="image_button_disable">ปิดใช้งาน</string>
     <string name="image_button_delete">ลบ</string>
     <string name="image_button_more">เพิ่มเติม</string>
@@ -257,13 +218,10 @@
     <string name="icon_click_trend_decreasing">ความนิยมลดลง</string>
     <string name="icon_click_trend_increasing">ความนิยมเพิ่มขึ้น</string>
     <string name="icon_click_trend_stable">ความนิยมคงที่</string>
-
     <string name="app_name">AMARadio</string>
     <string name="ad_free_promise">ไม่มีโฆษณา 100% &amp; เป็นส่วนตัว</string>
-
     <string name="action_play_in_external">เล่นในเครื่องเล่นภายนอก</string>
     <string name="action_choose_external_player">เลือกเครื่องเล่นภายนอก</string>
-
     <string name="settings_disable_battery_optimization">การเล่นในเบื้องหลัง</string>
     <string name="key_ignore_battery_optimization" translatable="false">ignore_battery_optimization</string>
     <string name="settings_other">อื่นๆ</string>
@@ -273,10 +231,8 @@
     <string name="settings_rate_app_github_summary">ทิ้งดาวบน GitHub! ช่วยให้ผู้อื่นค้นพบแอปและสนับสนุนการพัฒนาในอนาคต</string>
     <string name="settings_statistics">สถิติ</string>
     <string name="settings_about">เกี่ยวกับ AMARadio</string>
-
     <string name="description_btn_skip_to_next">ข้ามไปถัดไป</string>
     <string name="description_btn_skip_to_previous">ข้ามไปก่อนหน้า</string>
-
     <string-array name="weekdays">
         <item>อา</item>
         <item>จ</item>
@@ -286,15 +242,12 @@
         <item>ศ</item>
         <item>ส</item>
     </string-array>
-
     <string name="notify_stream_url_copied">คัดลอก URL สตรีมสำเร็จแล้ว</string>
     <string name="notify_track_info_copied">คัดลอกข้อมูลเพลงสำเร็จแล้ว</string>
-
     <string-array name="actions_station_link">
         <item>ไปที่เว็บไซต์</item>
         <item>คัดลอก URL สตรีม</item>
     </string-array>
-
     <string name="alert_metered_connection_title">ตรวจพบการเชื่อมต่อแบบจำกัดปริมาณข้อมูล</string>
     <string name="alert_metered_connection_message">การเชื่อมต่อแบบจำกัดปริมาณข้อมูลอาจมีค่าใช้จ่ายเพิ่มเติม กด \'ตกลง\' เพื่อดำเนินการต่อ</string>
     <string name="nav_item_statistics">สถิติ</string>
@@ -315,15 +268,12 @@
     <string name="filter_select_language">เลือกภาษา</string>
     <string name="filter_type_tag">พิมพ์แท็ก…</string>
     <string name="filter_tap_to_configure">แตะเพื่อตั้งค่า</string>
-
     <string name="context_menu_share">@string/detail_share</string>
     <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
     <string name="context_menu_play_in_AMARadio">@string/detail_play_in_AMARadio</string>
     <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
-
-    <!-- Accessibility -->
     <string name="accessibility_station_logo">โลโก้สถานีวิทยุ</string>
     <string name="accessibility_favorite_selected">รายการโปรด, เลือกแล้ว</string>
     <string name="accessibility_favorite_not_selected">รายการโปรด, ยังไม่ได้เลือก</string>
@@ -340,7 +290,6 @@
     <string name="accessibility_station_options">ตัวเลือกสถานีวิทยุ</string>
     <string name="not_applicable">ไม่มี</string>
     <string name="accessibility_station_description">สถานี: %1$s, ภาษา: %2$s, แท็ก: %3$s</string>
-
     <string name="error_no_file_manager">ไม่พบตัวจัดการไฟล์ระบบ โปรดตรวจสอบให้แน่ใจว่าได้ติดตั้งและเปิดใช้งาน File Explorer แล้ว</string>
     <string name="error_no_browser">ไม่พบเว็บเบราว์เซอร์ กรุณาติดตั้งเบราว์เซอร์เพื่อเปิดลิงก์นี้</string>
     <string name="error_no_homepage">ไม่มีหน้าแรกสำหรับสถานีวิทยุนี้</string>
@@ -356,17 +305,14 @@
     <string name="widget_name_full">AMARadio Player</string>
     <string name="widget_description_small">เครื่องมือควบคุมเครื่องเล่นแบบด่วน</string>
     <string name="widget_description_full">เครื่องเล่นและรายการสถานีวิทยุ</string>
-
     <string name="settings_auto_db_update">การซิงโครไนซ์ข้อมูลพื้นหลัง</string>
     <string name="settings_auto_db_update_desc">อัปเดตฐานข้อมูลสถานีวิทยุอัตโนมัติผ่าน Radio-Browser API (แนะนำ)</string>
     <string name="settings_station_click_counter">ตัวนับคลิกสถานีวิทยุ</string>
     <string name="settings_station_click_counter_desc">สนับสนุนสถิติ Radio-Browser โดยการแชร์เหตุการณ์การเล่นโดยไม่ระบุชื่อ</string>
-
     <string name="settings_remove_notification_on_stop">ลบการแจ้งเตือนเมื่อหยุดเล่น</string>
     <string name="settings_remove_notification_on_stop_desc">ปิดการแจ้งเตือนสื่อโดยอัตโนมัติเมื่อการเล่นหยุดลง</string>
     <string name="settings_auto_resume_audio_focus">ดำเนินการต่อหลังจากสูญเสียโฟกัสเสียง</string>
     <string name="settings_auto_resume_audio_focus_desc">เล่นต่อโดยอัตโนมัติหลังการโทร การปลุก หรือเสียงอื่นๆ หยุดลง</string>
-
     <string name="settings_backup_restore">สำรองและคืนค่าข้อมูล</string>
     <string name="settings_export_backup">สร้างไฟล์สำรองข้อมูลฉบับเต็ม (ZIP)</string>
     <string name="settings_export_backup_desc">บันทึกรายการโปรด สถานีที่กำหนดเอง และไอคอนทั้งหมดลงในไฟล์ ZIP</string>
@@ -376,7 +322,6 @@
     <string name="backup_export_error">ไม่สามารถบันทึกสำรองข้อมูลได้</string>
     <string name="backup_import_success">คืนค่าสำรองข้อมูลสำเร็จ</string>
     <string name="backup_import_error">ไม่สามารถคืนค่าสำรองข้อมูลได้</string>
-
     <string name="database_summary_title">ฐานข้อมูลในเครื่อง</string>
     <string name="database_total_stations">สถานีวิทยุทั้งหมด</string>
     <string name="database_last_sync">อัปเดตล่าสุด</string>
@@ -390,19 +335,15 @@
     <string name="database_error_no_connection">ไม่มีการเชื่อมต่ออินเทอร์เน็ต</string>
     <string name="database_error_no_space">พื้นที่ในดิสก์ไม่เพียงพอ</string>
     <string name="database_error_failed">อัปเดตฐานข้อมูลไม่สำเร็จ</string>
-
     <string name="settings_disable_battery_optimization_desc">เพื่อเล่นเสียงต่อเนื่องเมื่อปิดหน้าจอ โปรดตั้งค่าการใช้แบตเตอรี่เป็น \'Unrestricted\'</string>
     <string name="battery_opt_open_settings">เปิดการตั้งค่า</string>
     <string name="battery_opt_later">ภายหลัง</string>
-
     <string name="cast_network_title">ค้นหาอุปกรณ์แคสต์</string>
     <string name="cast_network_reason">อนุญาตให้เข้าถึงเครือข่ายท้องถิ่นเพื่อค้นหาและเชื่อมต่อกับลำโพง Cast และทีวีบน Wi-Fi ของคุณ หลังจากอนุญาตการเข้าถึงแล้ว ให้แตะ Cast อีกครั้งเพื่อเลือกอุปกรณ์</string>
     <string name="cast_network_denied">การเข้าถึงเครือข่ายท้องถิ่นถูกปิดใช้งาน อนุญาตอุปกรณ์ใกล้เคียงในการตั้งค่าแอพ จากนั้นแตะแคสต์อีกครั้ง การเล่นวิทยุบนโทรศัพท์เครื่องนี้ยังคงใช้งานได้</string>
     <string name="cast_network_settings">เปิดการตั้งค่า</string>
     <string name="cast_network_continue">ดำเนินการต่อ</string>
-
     <string name="action_later">ภายหลัง</string>
-
     <string name="action_open_file_location">เปิดตำแหน่งไฟล์</string>
     <string name="action_record">บันทึก</string>
     <string name="tab_recordings">การบันทึก</string>
@@ -410,7 +351,6 @@
     <string name="error_cannot_open_file">ไม่สามารถเปิดไฟล์ได้</string>
     <string name="error_external_player_not_found">ไม่พบแอปเครื่องเล่นเสียงภายนอก</string>
     <string name="error_sharing">เกิดข้อผิดพลาดในการแชร์</string>
-
     <string name="accessibility_reorder">ย้ายสถานี</string>
     <string name="action_stop_recording">หยุดการบันทึก</string>
     <string name="filter_all">ทั้งหมด</string>
@@ -584,7 +524,7 @@
     <string name="drc_station_use_global">ใช้การตั้งค่าส่วนกลาง</string>
     <string name="drc_station_use_global_summary">ส่วนกลาง: %1$s</string>
     <string name="settings_drc_desc">ทำให้ระดับเสียงที่พุ่งขึ้นกะทันหันนุ่มนวลขึ้น (เช่น โฆษณาเสียงดังระหว่างรายการที่เงียบ)</string>
-<string name="label_high">สูง</string>
+    <string name="label_high">สูง</string>
     <string name="label_low">ต่ำ</string>
     <string name="label_medium">ปานกลาง</string>
     <string name="label_sensitivity">ความไว</string>
@@ -630,4 +570,13 @@
     <string name="recording_saf_picker_unavailable">ไม่รองรับตัวเลือกโฟลเดอร์บนอุปกรณ์นี้ การบันทึกจะถูกบันทึกไว้ในที่เก็บข้อมูลของแอป</string>
     <string name="recording_saved_app_storage">บันทึกการอัดไว้ในที่เก็บข้อมูลของแอปแล้ว ใช้ "ส่งออกไปยังโฟลเดอร์" ในรายการบันทึกเพื่อคัดลอกไปยังที่เก็บข้อมูลที่ใช้ร่วมกัน</string>
     <string name="settings_drc_title">คอมเพรสเซอร์</string>
+    <string name="backup_export_saved_downloads">บันทึกข้อมูลสำรองไปที่ %1$s แล้ว</string>
+    <string name="backup_import_confirm_action">คืนค่า</string>
+    <string name="backup_import_confirm_message">คืนค่า "%1$s" หรือไม่</string>
+    <string name="backup_import_confirm_title">คืนค่าข้อมูลสำรองหรือไม่</string>
+    <string name="backup_import_invalid_file">ไฟล์ที่เลือกไม่ใช่ข้อมูลสำรอง AMARadio ที่ถูกต้อง</string>
+    <string name="playlist_export_saved_downloads">บันทึกเพลย์ลิสต์ไปที่ %1$s แล้ว</string>
+    <string name="shake_action_record">บันทึกสถานีปัจจุบัน</string>
+    <string name="shake_action_record_desc">เขย่าหนึ่งครั้งเพื่อเริ่มบันทึก เขย่าอีกครั้งเพื่อหยุด</string>
+    <string name="shake_recording_started">เริ่มบันทึกแล้ว: %1$s</string>
 </resources>
