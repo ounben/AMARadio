@@ -2,6 +2,7 @@ package com.ounben.amaradio.tv
 
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.media.AudioManager
 import android.os.Bundle
 import android.util.Log
@@ -22,6 +23,7 @@ import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import com.ounben.amaradio.service.PlayerServiceUtil
 import com.ounben.amaradio.ui.PlayerViewModel
 import com.ounben.amaradio.utils.LocaleUtils
+import com.ounben.amaradio.widget.WidgetUpdateHelper
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -36,13 +38,14 @@ import java.util.Locale
  * [com.ounben.amaradio.SplashActivity], while reusing all Room databases, Media3 playback
  * services, audio DSP managers, and ViewModels.
  */
-class TvMainActivity : AppCompatActivity() {
+class TvMainActivity : AppCompatActivity(), SharedPreferences.OnSharedPreferenceChangeListener {
 
     companion object {
         private const val TAG = "TvMainActivity"
     }
 
     private lateinit var playerViewModel: PlayerViewModel
+    private var sharedPref: SharedPreferences? = null
 
     private val exportBackupLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
@@ -103,6 +106,10 @@ class TvMainActivity : AppCompatActivity() {
         volumeControlStream = AudioManager.STREAM_MUSIC
         runCatching { enableEdgeToEdge() }
 
+        sharedPref = PreferenceManager.getDefaultSharedPreferences(this).also {
+            it.registerOnSharedPreferenceChangeListener(this)
+        }
+
         playerViewModel = ViewModelProvider(this)[PlayerViewModel::class.java]
 
         // Pre-warm Room databases off the Main Thread (mirrors SplashActivity)
@@ -136,6 +143,18 @@ class TvMainActivity : AppCompatActivity() {
                 )
             }
         }
+    }
+
+    override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
+        if (key == "theme_name" || key == "settings_language") {
+            runCatching { WidgetUpdateHelper.refreshAllWidgets(applicationContext) }
+            runCatching { recreate() }
+        }
+    }
+
+    override fun onDestroy() {
+        runCatching { sharedPref?.unregisterOnSharedPreferenceChangeListener(this) }
+        super.onDestroy()
     }
 
     /**

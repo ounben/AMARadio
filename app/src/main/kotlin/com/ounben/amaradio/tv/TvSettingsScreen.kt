@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.LiveHelp
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
@@ -26,13 +29,17 @@ import androidx.compose.material.icons.filled.Equalizer
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Monitor
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SpeakerGroup
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -42,6 +49,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -49,6 +57,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -109,6 +118,8 @@ fun TvSettingsScreen(
     var showDrcDialog by remember { mutableStateOf(false) }
     var showStationGainDialog by remember { mutableStateOf(false) }
     var showFCastDialog by remember { mutableStateOf(false) }
+    var showThemePicker by remember { mutableStateOf(false) }
+    var showLanguagePicker by remember { mutableStateOf(false) }
     var showCountryPicker by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
 
@@ -124,8 +135,19 @@ fun TvSettingsScreen(
 
     val coverArtOptions = remember { listOf("off", "musicbrainz", "itunes", "auto") }
     val startupOptions = remember { listOf("last", "stations", "favorites", "history") }
-    val languageOptions = remember {
-        listOf("system", "en", "de", "fr", "es", "it", "nl", "pl", "pt", "ru", "tr", "ar", "ja", "zh")
+
+    val themeEntries = stringArrayResource(R.array.theme_entries)
+    val themeValues = stringArrayResource(R.array.theme_values)
+    val currentThemeLabel = remember(settingsState.themeName, themeEntries, themeValues) {
+        val idx = themeValues.indexOf(settingsState.themeName)
+        if (idx in themeEntries.indices) themeEntries[idx] else settingsState.themeName
+    }
+
+    val languageEntries = stringArrayResource(R.array.language_entries)
+    val languageValues = stringArrayResource(R.array.language_values)
+    val currentLanguageLabel = remember(settingsState.language, languageEntries, languageValues) {
+        val idx = languageValues.indexOf(settingsState.language)
+        if (idx in languageEntries.indices) languageEntries[idx] else settingsState.language
     }
 
     LazyColumn(
@@ -278,16 +300,24 @@ fun TvSettingsScreen(
             )
         }
 
+        item(key = "setting_theme") {
+            TvSettingsActionRow(
+                icon = Icons.Default.Monitor,
+                title = stringResource(R.string.settings_theme_selection_title),
+                subtitle = currentThemeLabel,
+                value = currentThemeLabel,
+                onClick = { showThemePicker = true },
+                modifier = Modifier.focusProperties { start = railFocusRequester }
+            )
+        }
+
         item(key = "setting_language") {
             TvSettingsActionRow(
                 icon = Icons.Default.Language,
                 title = stringResource(R.string.settings_language),
-                subtitle = settingsState.language.uppercase(),
-                value = settingsState.language.uppercase(),
-                onClick = {
-                    val idx = (languageOptions.indexOf(settingsState.language) + 1) % languageOptions.size
-                    settingsViewModel.updateString("settings_language", languageOptions[idx])
-                },
+                subtitle = currentLanguageLabel,
+                value = currentLanguageLabel,
+                onClick = { showLanguagePicker = true },
                 modifier = Modifier.focusProperties { start = railFocusRequester }
             )
         }
@@ -429,6 +459,34 @@ fun TvSettingsScreen(
     }
     if (showFCastDialog) {
         TvFCastDeviceDialog(onDismiss = { showFCastDialog = false })
+    }
+    if (showThemePicker) {
+        TvListPreferenceDialog(
+            title = stringResource(R.string.settings_theme_selection_title),
+            currentValue = settingsState.themeName,
+            entries = themeEntries,
+            entryValues = themeValues,
+            showSearch = false,
+            onSelect = { selected ->
+                settingsViewModel.updateString("theme_name", selected)
+                showThemePicker = false
+            },
+            onDismiss = { showThemePicker = false }
+        )
+    }
+    if (showLanguagePicker) {
+        TvListPreferenceDialog(
+            title = stringResource(R.string.settings_language),
+            currentValue = settingsState.language,
+            entries = languageEntries,
+            entryValues = languageValues,
+            showSearch = true,
+            onSelect = { selected ->
+                settingsViewModel.updateString("settings_language", selected)
+                showLanguagePicker = false
+            },
+            onDismiss = { showLanguagePicker = false }
+        )
     }
     if (showCountryPicker) {
         TvCategorySinglePickerDialog(
@@ -591,6 +649,153 @@ private fun TvSettingsToggleRow(
                     checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
                     checkedTrackColor = MaterialTheme.colorScheme.primary
                 )
+            )
+        }
+    }
+}
+
+@Composable
+private fun TvListPreferenceDialog(
+    title: String,
+    currentValue: String,
+    entries: Array<String>,
+    entryValues: Array<String>,
+    showSearch: Boolean,
+    onSelect: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var query by remember { mutableStateOf("") }
+    val allOptions = remember(entries, entryValues) {
+        val count = minOf(entries.size, entryValues.size)
+        List(count) { idx -> entries[idx] to entryValues[idx] }
+    }
+    val filteredOptions = remember(query, allOptions) {
+        val trimmed = query.trim()
+        if (trimmed.isEmpty()) {
+            allOptions
+        } else {
+            allOptions.filter { (label, code) ->
+                label.contains(trimmed, ignoreCase = true) ||
+                    code.contains(trimmed, ignoreCase = true)
+            }
+        }
+    }
+
+    val listState = rememberLazyListState()
+    val searchFocus = remember { FocusRequester() }
+    val selectedItemFocus = remember { FocusRequester() }
+    val firstItemFocus = remember { FocusRequester() }
+
+    val selectedFilteredIndex = remember(filteredOptions, currentValue) {
+        filteredOptions.indexOfFirst { (_, value) -> value == currentValue }
+    }
+
+    LaunchedEffect(Unit) {
+        if (selectedFilteredIndex >= 0) {
+            listState.scrollToItem(selectedFilteredIndex)
+            withFrameNanos { }
+            runCatching { selectedItemFocus.requestFocus() }
+        } else if (showSearch) {
+            runCatching { searchFocus.requestFocus() }
+        } else if (filteredOptions.isNotEmpty()) {
+            runCatching { firstItemFocus.requestFocus() }
+        }
+    }
+
+    TvDialogFrame(
+        title = title,
+        onDismiss = onDismiss
+    ) {
+        if (showSearch) {
+            TvDirectInputBar(
+                value = query,
+                onValueChange = { query = it },
+                placeholder = stringResource(R.string.searchpreference_search),
+                focusRequester = searchFocus,
+                onSubmit = {
+                    if (filteredOptions.isNotEmpty()) runCatching { firstItemFocus.requestFocus() }
+                },
+                onMoveDown = {
+                    if (filteredOptions.isNotEmpty()) runCatching { firstItemFocus.requestFocus() }
+                }
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+        }
+
+        if (filteredOptions.isEmpty()) {
+            Text(
+                text = stringResource(R.string.searchpreference_no_results),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(vertical = 16.dp)
+            )
+        } else {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f, fill = false),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                itemsIndexed(filteredOptions, key = { _, pair -> pair.second }) { idx, (label, value) ->
+                    val isSelected = value == currentValue
+                    val itemModifier = Modifier
+                        .fillMaxWidth()
+                        .then(if (idx == 0) Modifier.focusRequester(firstItemFocus) else Modifier)
+                        .then(if (isSelected) Modifier.focusRequester(selectedItemFocus) else Modifier)
+                    TvFocusableSurface(
+                        onClick = { onSelect(value) },
+                        selected = isSelected,
+                        shape = RoundedCornerShape(4.dp),
+                        unfocusedColor = MaterialTheme.colorScheme.surfaceContainer,
+                        selectedColor = MaterialTheme.colorScheme.surfaceContainer,
+                        focusedColor = MaterialTheme.colorScheme.surfaceContainer,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                        modifier = itemModifier
+                    ) { _ ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = isSelected,
+                                onClick = null,
+                                colors = RadioButtonDefaults.colors(
+                                    selectedColor = MaterialTheme.colorScheme.primary,
+                                    unselectedColor = MaterialTheme.colorScheme.onSurface
+                                )
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                color = if (isSelected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                },
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+        HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End
+        ) {
+            TvActionButton(
+                label = stringResource(R.string.action_cancel),
+                onClick = onDismiss
             )
         }
     }
