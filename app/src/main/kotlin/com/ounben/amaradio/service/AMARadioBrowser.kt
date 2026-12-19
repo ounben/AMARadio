@@ -436,13 +436,19 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         }
     }
 
-    /** Runs a station search and caches the results so they can be returned page by page. */
+    /**
+     * Runs a station search and caches the results so they can be returned page by page.
+     * Uses the same query clean-up as voice playback (see [voiceQueryCandidates]), because
+     * Android Auto passes voice queries like "BBC 3 mit AMARadio" to the search as well.
+     */
     suspend fun search(query: String): List<MediaItem> {
-        val trimmed = query.trim()
-        if (trimmed.isEmpty()) return emptyList()
-        val listId = MEDIA_ID_SEARCH_PREFIX + trimmed
-        val results = fetchStationsForQuery(trimmed)
-        return createMediaItemsFromStations(results, listId = listId)
+        for (candidate in voiceQueryCandidates(query)) {
+            val results = fetchStationsForQuery(candidate)
+            if (results.isNotEmpty()) {
+                return createMediaItemsFromStations(results, listId = MEDIA_ID_SEARCH_PREFIX + candidate)
+            }
+        }
+        return emptyList()
     }
 
     fun onGetSearchResult(
