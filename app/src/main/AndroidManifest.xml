@@ -101,7 +101,7 @@
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="android.intent.action.MEDIA_PLAY_FROM_SEARCH" />
+                <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
             <!-- Playlist file handlers (.m3u / .m3u8 / .pls) by MIME type -->
