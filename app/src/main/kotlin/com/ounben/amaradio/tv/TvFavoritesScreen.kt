@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -68,6 +69,9 @@ fun TvFavoritesScreen(
     var showAddCustomDialog by rememberSaveable { mutableStateOf(false) }
 
     val listState = rememberLazyListState()
+    LaunchedEffect(showCustomStations, favState.selectedListId) {
+        listState.scrollToItem(0)
+    }
     val activePlaylist = remember(favState.favoriteLists, favState.selectedListId) {
         favState.favoriteLists.find { it.id == favState.selectedListId }
     }

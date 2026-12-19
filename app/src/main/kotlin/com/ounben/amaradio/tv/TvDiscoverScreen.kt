@@ -29,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -87,7 +88,8 @@ fun TvDiscoverScreen(
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var editingFilterTabIndex by rememberSaveable { mutableStateOf<Int?>(null) }
 
-    val listState = rememberLazyListState()
+    val feedListState = rememberLazyListState()
+    val searchListState = rememberLazyListState()
     val firstStationFocus = remember { FocusRequester() }
 
     LaunchedEffect(localUrl) {
@@ -126,6 +128,18 @@ fun TvDiscoverScreen(
     }
 
     val isSearchMode = searchQuery.trim().length >= 2
+
+    // Always show the top search result when entering search or receiving new results
+    LaunchedEffect(isSearchMode, searchQuery, searchState.results) {
+        if (isSearchMode) {
+            searchListState.scrollToItem(0)
+        }
+    }
+
+    // Reset feed scroll position when switching between Local and Filter tabs
+    LaunchedEffect(selectedFeedIndex, activeFilterTab?.id) {
+        feedListState.scrollToItem(0)
+    }
 
     val displayedStations: List<DataRadioStation> = when {
         isSearchMode -> searchState.results
@@ -316,28 +330,31 @@ fun TvDiscoverScreen(
                     }
                 }
                 else -> {
-                    LazyColumn(
-                        state = listState,
-                        contentPadding = PaddingValues(bottom = 12.dp),
-                        modifier = Modifier.fillMaxSize()
-                    ) {
-                        itemsIndexed(
-                            items = displayedStations,
-                            key = { index, s -> "${s.StationUuid}_$index" }
-                        ) { index, station ->
-                            TvStationRow(
-                                station = station,
-                                isPlaying = playingStationUuid == station.StationUuid,
-                                isFavorite = favoriteIds.contains(station.StationUuid),
-                                onClick = {
-                                    station.queue = stationQueue
-                                    onPlayStation(station)
-                                },
-                                onOptionsClick = { onStationOptions(station) },
-                                leadingModifier = Modifier
-                                    .then(if (index == 0) Modifier.focusRequester(firstStationFocus) else Modifier)
-                                    .focusProperties { start = railFocusRequester }
-                            )
+                    val activeListState = if (isSearchMode) searchListState else feedListState
+                    key(isSearchMode) {
+                        LazyColumn(
+                            state = activeListState,
+                            contentPadding = PaddingValues(bottom = 12.dp),
+                            modifier = Modifier.fillMaxSize()
+                        ) {
+                            itemsIndexed(
+                                items = displayedStations,
+                                key = { index, s -> "${s.StationUuid}_$index" }
+                            ) { index, station ->
+                                TvStationRow(
+                                    station = station,
+                                    isPlaying = playingStationUuid == station.StationUuid,
+                                    isFavorite = favoriteIds.contains(station.StationUuid),
+                                    onClick = {
+                                        station.queue = stationQueue
+                                        onPlayStation(station)
+                                    },
+                                    onOptionsClick = { onStationOptions(station) },
+                                    leadingModifier = Modifier
+                                        .then(if (index == 0) Modifier.focusRequester(firstStationFocus) else Modifier)
+                                        .focusProperties { start = railFocusRequester }
+                                )
+                            }
                         }
                     }
                 }
