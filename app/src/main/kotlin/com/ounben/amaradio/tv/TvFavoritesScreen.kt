@@ -38,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.InMemoryStationQueue
 import com.ounben.amaradio.R
 import com.ounben.amaradio.service.PlaybackSource
@@ -71,20 +72,24 @@ fun TvFavoritesScreen(
         favState.favoriteLists.find { it.id == favState.selectedListId }
     }
 
+    val app = remember(context) { context.applicationContext as? AMARadioApp }
     val displayedStations = if (showCustomStations) customState.filteredStations else favState.filteredStations
 
-    val queueSource = when {
-        showCustomStations -> PlaybackSource.SOURCE_CUSTOM
-        favState.selectedListId != null -> PlaybackSource.SOURCE_PLAYLIST
-        else -> PlaybackSource.SOURCE_FAVORITES
-    }
-    val stationQueue = remember(displayedStations, queueSource, favState.selectedListId) {
-        InMemoryStationQueue(
-            context = context.applicationContext,
-            stations = displayedStations,
-            source = queueSource,
-            playlistId = if (!showCustomStations) favState.selectedListId else null
-        )
+    val playlistQueue = remember(showCustomStations, favState.selectedListId, favState.filteredStations) {
+        val selectedListId = favState.selectedListId
+        if (!showCustomStations && selectedListId != null) {
+            val isolatedStations = favState.filteredStations.map { s ->
+                s.copy().apply { playableUrl = s.playableUrl }
+            }
+            InMemoryStationQueue(
+                context = context.applicationContext,
+                stations = isolatedStations,
+                source = PlaybackSource.SOURCE_FAVORITES,
+                playlistId = selectedListId
+            )
+        } else {
+            null
+        }
     }
 
     val removeFromPlaylistLabel = activePlaylist?.let {
@@ -251,8 +256,15 @@ fun TvFavoritesScreen(
                             isPlaying = playingStationUuid == station.StationUuid,
                             isFavorite = favoriteIds.contains(station.StationUuid),
                             onClick = {
-                                station.queue = stationQueue
-                                onPlayStation(station)
+                                val stationToPlay = station.copy().apply {
+                                    playableUrl = station.playableUrl
+                                    queue = when {
+                                        showCustomStations -> app?.customStationManager
+                                        playlistQueue != null -> playlistQueue
+                                        else -> app?.favouriteManager
+                                    }
+                                }
+                                onPlayStation(stationToPlay)
                             },
                             onOptionsClick = {
                                 when {
