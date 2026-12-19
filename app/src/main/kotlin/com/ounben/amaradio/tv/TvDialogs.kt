@@ -981,77 +981,101 @@ fun TvFullscreenNowPlayingOverlay(
                 )
             }
 
-            // Center hero: Artwork + Station/Track info
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(36.dp)
+            // Center hero: Fixed-size Artwork + Static-position Station/Track info (never jumps on station/track change)
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.Center
             ) {
-                if (station != null) {
-                    TrackOrStationArtwork(
-                        artUrl = artUrl,
-                        stationName = station.Name,
-                        stationUuid = station.StationUuid,
-                        stationIconUrl = station.IconUrl,
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(36.dp)
+                ) {
+                    Box(
                         modifier = Modifier
                             .size(230.dp)
                             .border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(6.dp)),
-                        cornerRadius = 6.dp
-                    )
-                }
+                        contentAlignment = Alignment.Center
+                    ) {
+                        if (station != null) {
+                            TrackOrStationArtwork(
+                                artUrl = artUrl,
+                                stationName = station.Name,
+                                stationUuid = station.StationUuid,
+                                stationIconUrl = station.IconUrl,
+                                modifier = Modifier.fillMaxSize(),
+                                cornerRadius = 6.dp
+                            )
+                        }
+                    }
 
-                val songTitle = liveInfo.track.ifBlank { liveInfo.title }.trim()
-                val artistName = liveInfo.artist.trim()
+                    val stationNameText = station?.Name?.ifBlank { null } ?: stringResource(R.string.app_name)
+                    val songTitle = liveInfo.track.ifBlank { liveInfo.title }.trim()
+                    val artistName = liveInfo.artist.trim()
+                    val countryTagsLine = remember(station?.Country, station?.TagsAll) {
+                        listOfNotNull(
+                            station?.Country?.takeIf { it.isNotBlank() },
+                            station?.TagsAll?.takeIf { it.isNotBlank() }
+                        ).joinToString("  •  ")
+                    }
 
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = station?.Name ?: stringResource(R.string.app_name),
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    if (songTitle.isNotBlank()) {
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(230.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        // Slot 1: Station Name (fixed 1 line)
                         Text(
-                            text = songTitle,
+                            text = stationNameText,
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                            minLines = 1,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        // Slot 2: Song Title (fixed 2 lines)
+                        Text(
+                            text = songTitle.ifEmpty { " " },
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface,
+                            minLines = 2,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
-                    }
-                    if (artistName.isNotBlank()) {
+                        // Slot 3: Artist (fixed 1 line)
                         Text(
-                            text = artistName,
+                            text = artistName.ifEmpty { " " },
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 2,
+                            minLines = 1,
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
-                    }
-                    if (station != null && station.Country.isNotBlank()) {
+                        // Slot 4: Country & Tags (fixed 1 line)
                         Text(
-                            text = listOfNotNull(
-                                station.Country.takeIf { it.isNotBlank() },
-                                station.TagsAll.takeIf { it.isNotBlank() }
-                            ).joinToString("  •  "),
+                            text = countryTagsLine.ifEmpty { " " },
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 2,
+                            minLines = 1,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        // Slot 5: Stream Status & Tech Info (fixed 1 line)
+                        Text(
+                            text = techLine.ifEmpty { " " },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = if (playerState.playState == PlayState.Error) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+                            minLines = 1,
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
-                    Text(
-                        text = techLine,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = if (playerState.playState == PlayState.Error) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-                    )
                 }
             }
 
