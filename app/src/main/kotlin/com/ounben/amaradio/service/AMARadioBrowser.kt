@@ -460,7 +460,18 @@ class AMARadioBrowser(private val app: AMARadioApp) {
 
     suspend fun resolveStationByKeywords(query: String): String? = resolvePlaybackByKeywords(query)?.stationId
 
+    /**
+     * Resolves a voice search query to a station. Tries the query as spoken first, then
+     * cleaned-up variants (see [voiceQueryCandidates]), e.g. "BBC 3 mit Test" -> "BBC 3".
+     */
     suspend fun resolvePlaybackByKeywords(query: String): ResolvedMedia? {
+        for (candidate in voiceQueryCandidates(query)) {
+            resolveSingleQuery(candidate)?.let { return it }
+        }
+        return null
+    }
+
+    private suspend fun resolveSingleQuery(query: String): ResolvedMedia? {
         return try {
             val trimmed = query.trim()
             val keywords = trimmed.lowercase(Locale.ROOT).split(Regex("\\s+")).filter { it.isNotBlank() }
@@ -700,6 +711,32 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         const val PLAYLIST_MEDIA_ID_SEPARATOR = "|"
         const val LIST_LEAF_PREFIX = "lststation_"
         const val LIST_MEDIA_ID_SEPARATOR = "|"
+
+        private const val MAX_QUERY_STRIP_STEPS = 2
+        private val TRAILING_APP_CLAUSE = Regex(
+            "\\s+(mit|auf|über|ueber|bei|in|von|on|with|using|from|via)(\\s+\\S+){1,2}$",
+            RegexOption.IGNORE_CASE
+        )
+
+        /**
+         * Voice assistants sometimes leave (parts of) the app name in the query,
+         * e.g. "BBC 3 mit Test" for "Spiele BBC 3 mit Testradio". Returns the query
+         * itself followed by variants with a trailing "mit/auf/with/on ..." clause removed.
+         */
+        @JvmStatic
+        fun voiceQueryCandidates(query: String): List<String> {
+            val candidates = LinkedHashSet<String>()
+            var current = query.trim().replace(Regex("\\s+"), " ")
+            if (current.isEmpty()) return emptyList()
+            candidates.add(current)
+            repeat(MAX_QUERY_STRIP_STEPS) {
+                val stripped = current.replace(TRAILING_APP_CLAUSE, "").trim()
+                if (stripped.isEmpty() || stripped == current) return candidates.toList()
+                candidates.add(stripped)
+                current = stripped
+            }
+            return candidates.toList()
+        }
 
         @JvmStatic
         fun resolvePlayableContentStyle(prefValue: String?): Int {
