@@ -5,7 +5,6 @@ import android.media.AudioManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -994,9 +993,7 @@ fun TvFullscreenNowPlayingOverlay(
                     horizontalArrangement = Arrangement.spacedBy(36.dp)
                 ) {
                     Box(
-                        modifier = Modifier
-                            .size(230.dp)
-                            .border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(6.dp)),
+                        modifier = Modifier.size(230.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         if (station != null) {

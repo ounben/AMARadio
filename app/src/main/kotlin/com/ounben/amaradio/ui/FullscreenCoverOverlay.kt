@@ -10,7 +10,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -49,7 +48,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -182,7 +180,7 @@ fun FullscreenCoverOverlay(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(MaterialTheme.colorScheme.background)
             .onPreviewKeyEvent { keyEvent ->
                 if (!controlsVisible && keyEvent.type == KeyEventType.KeyDown) {
                     when (keyEvent.key) {
@@ -221,7 +219,7 @@ fun FullscreenCoverOverlay(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 AudioOutputSwitcherButton(
-                    tint = Color.White,
+                    tint = MaterialTheme.colorScheme.onBackground,
                     tooltipAbove = false,
                 )
                 AmaradioTooltip(text = "$exitDesc (Esc)", above = false) {
@@ -235,7 +233,7 @@ fun FullscreenCoverOverlay(
                         Icon(
                             imageVector = Icons.Default.FullscreenExit,
                             contentDescription = null,
-                            tint = Color.White,
+                            tint = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.size(28.dp),
                         )
                     }
@@ -258,8 +256,7 @@ fun FullscreenCoverOverlay(
                 Surface(
                     modifier = Modifier.size(artSize),
                     shape = RoundedCornerShape(20.dp),
-                    color = Color(0xFF141414),
-                    border = BorderStroke(1.5.dp, AmaradioAmber.copy(alpha = 0.65f)),
+                    color = MaterialTheme.colorScheme.surface,
                 ) {
                     TrackOrStationArtwork(
                         artUrl = activeArtUrl,
@@ -321,8 +318,7 @@ fun FullscreenCoverOverlay(
                 Surface(
                     modifier = Modifier.size(artSize),
                     shape = RoundedCornerShape(20.dp),
-                    color = Color(0xFF141414),
-                    border = BorderStroke(1.5.dp, AmaradioAmber.copy(alpha = 0.65f)),
+                    color = MaterialTheme.colorScheme.surface,
                 ) {
                     TrackOrStationArtwork(
                         artUrl = activeArtUrl,
@@ -378,7 +374,7 @@ fun FullscreenCoverOverlay(
                         Icon(
                             imageVector = Icons.Default.SkipPrevious,
                             contentDescription = null,
-                            tint = Color.White,
+                            tint = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.size(36.dp),
                         )
                     }
@@ -395,7 +391,7 @@ fun FullscreenCoverOverlay(
                         Icon(
                             imageVector = if (isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
                             contentDescription = null,
-                            tint = AmaradioAmber,
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(64.dp),
                         )
                     }
@@ -412,7 +408,7 @@ fun FullscreenCoverOverlay(
                         Icon(
                             imageVector = Icons.Default.SkipNext,
                             contentDescription = null,
-                            tint = Color.White,
+                            tint = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.size(36.dp),
                         )
                     }
@@ -494,7 +490,7 @@ private fun FullscreenTrackMetadata(
                     text = stationName,
                     style = stationStyle,
                     fontWeight = FontWeight.Bold,
-                    color = AmaradioAmber,
+                    color = MaterialTheme.colorScheme.primary,
                     textAlign = TextAlign.Start,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -515,7 +511,7 @@ private fun FullscreenTrackMetadata(
                     text = songTitle,
                     style = titleStyle,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onBackground,
                     textAlign = TextAlign.Start,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -536,7 +532,7 @@ private fun FullscreenTrackMetadata(
                     text = artistName,
                     style = artistStyle,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onBackground,
                     textAlign = TextAlign.Start,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
