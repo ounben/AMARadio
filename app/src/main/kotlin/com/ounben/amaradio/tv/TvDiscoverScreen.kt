@@ -68,6 +68,7 @@ fun TvDiscoverScreen(
     searchViewModel: SearchViewModel,
     playingStationUuid: String?,
     favoriteIds: Set<String>,
+    resetSearchTrigger: Int = 0,
     contentFocusRequester: FocusRequester,
     railFocusRequester: FocusRequester,
     onPlayStation: (DataRadioStation) -> Unit,
@@ -91,6 +92,17 @@ fun TvDiscoverScreen(
     val feedListState = rememberLazyListState()
     val searchListState = rememberLazyListState()
     val firstStationFocus = remember { FocusRequester() }
+    var lastHandledReset by remember { mutableIntStateOf(resetSearchTrigger) }
+
+    LaunchedEffect(resetSearchTrigger) {
+        if (resetSearchTrigger != lastHandledReset) {
+            lastHandledReset = resetSearchTrigger
+            searchQuery = ""
+            searchViewModel.clearResults()
+            selectedFeedIndex = 0
+            feedListState.scrollToItem(0)
+        }
+    }
 
     LaunchedEffect(localUrl) {
         stationsViewModel.loadStations(localUrl)

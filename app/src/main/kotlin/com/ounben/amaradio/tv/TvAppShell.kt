@@ -43,6 +43,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -166,6 +167,7 @@ fun TvAppShell(
     }
 
     var currentDestination by rememberSaveable { mutableStateOf(initialDestination) }
+    var discoverResetTrigger by rememberSaveable { mutableIntStateOf(0) }
     var isFocusInRail by remember { mutableStateOf(true) }
     var lastBackPressMs by remember { mutableLongStateOf(0L) }
 
@@ -309,6 +311,9 @@ fun TvAppShell(
                             val isDestSelected = currentDestination == dest
                             TvFocusableSurface(
                                 onClick = {
+                                    if (dest == TvDestination.DISCOVER && currentDestination == TvDestination.DISCOVER) {
+                                        discoverResetTrigger++
+                                    }
                                     currentDestination = dest
                                     runCatching { contentFocusRequester.requestFocus() }
                                 },
@@ -400,6 +405,7 @@ fun TvAppShell(
                                 searchViewModel = searchViewModel,
                                 playingStationUuid = playerState.currentStation?.StationUuid,
                                 favoriteIds = mainState.favoriteIds,
+                                resetSearchTrigger = discoverResetTrigger,
                                 contentFocusRequester = contentFocusRequester,
                                 railFocusRequester = activeRailFocusRequester,
                                 onPlayStation = { playerViewModel.play(it) },
