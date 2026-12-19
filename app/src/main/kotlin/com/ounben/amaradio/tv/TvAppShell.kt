@@ -186,9 +186,19 @@ fun TvAppShell(
     val nowPlayingFocusRequester = remember { FocusRequester() }
 
     val activeRailFocusRequester = railFocusRequesters[currentDestination] ?: remember { FocusRequester() }
+    var wasFullscreenPlayer by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         runCatching { activeRailFocusRequester.requestFocus() }
+    }
+
+    LaunchedEffect(showFullscreenPlayer) {
+        if (showFullscreenPlayer) {
+            wasFullscreenPlayer = true
+        } else if (wasFullscreenPlayer) {
+            wasFullscreenPlayer = false
+            runCatching { nowPlayingFocusRequester.requestFocus() }
+        }
     }
 
     fun performShuffle() {

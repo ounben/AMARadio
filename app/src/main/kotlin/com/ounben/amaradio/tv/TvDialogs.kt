@@ -73,6 +73,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -928,8 +929,24 @@ fun TvFullscreenNowPlayingOverlay(
     val station = playerState.currentStation
     val liveInfo = playerState.liveInfo
     val artUrl = liveInfo.artUrl.ifBlank { liveInfo.streamArtUrl }.ifBlank { null }
+    val hasRecord = showRecorder && station != null
+
+    val exitFocus = remember { FocusRequester() }
+    val prevFocus = remember { FocusRequester() }
     val playPauseFocus = remember { FocusRequester() }
+    val nextFocus = remember { FocusRequester() }
+    val favoriteFocus = remember { FocusRequester() }
+    val recordFocus = remember { FocusRequester() }
+    val sleepFocus = remember { FocusRequester() }
+    val eqFocus = remember { FocusRequester() }
+    var lastBottomFocus by remember { mutableStateOf(playPauseFocus) }
+
     LaunchedEffect(Unit) { runCatching { playPauseFocus.requestFocus() } }
+    LaunchedEffect(hasRecord) {
+        if (!hasRecord && lastBottomFocus === recordFocus) {
+            lastBottomFocus = playPauseFocus
+        }
+    }
 
     val statusText = when (playerState.playState) {
         PlayState.Playing -> stringResource(R.string.notify_play)
@@ -974,7 +991,17 @@ fun TvFullscreenNowPlayingOverlay(
                 TvActionButton(
                     label = stringResource(R.string.action_exit_fullscreen),
                     icon = Icons.Default.FullscreenExit,
-                    onClick = onDismiss
+                    onClick = onDismiss,
+                    modifier = Modifier
+                        .focusRequester(exitFocus)
+                        .focusProperties {
+                            up = FocusRequester.Cancel
+                            start = FocusRequester.Cancel
+                            end = FocusRequester.Cancel
+                            down = if (lastBottomFocus === recordFocus && !hasRecord) playPauseFocus else lastBottomFocus
+                            next = prevFocus
+                            previous = eqFocus
+                        }
                 )
             }
 
@@ -1074,7 +1101,10 @@ fun TvFullscreenNowPlayingOverlay(
                 }
             }
 
-            // Bottom transport controls
+            // Bottom transport controls with explicit trapped D-Pad focus order
+            val afterFavoriteFocus = if (hasRecord) recordFocus else sleepFocus
+            val beforeSleepFocus = if (hasRecord) recordFocus else favoriteFocus
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,
@@ -1084,7 +1114,18 @@ fun TvFullscreenNowPlayingOverlay(
                     icon = Icons.Default.SkipPrevious,
                     contentDescription = stringResource(R.string.action_skip_to_previous),
                     onClick = onPrevious,
-                    size = 56.dp
+                    size = 56.dp,
+                    modifier = Modifier
+                        .focusRequester(prevFocus)
+                        .onFocusChanged { if (it.isFocused) lastBottomFocus = prevFocus }
+                        .focusProperties {
+                            up = exitFocus
+                            down = FocusRequester.Cancel
+                            start = FocusRequester.Cancel
+                            end = playPauseFocus
+                            next = playPauseFocus
+                            previous = exitFocus
+                        }
                 )
                 Spacer(modifier = Modifier.width(16.dp))
                 TvIconButton(
@@ -1094,14 +1135,35 @@ fun TvFullscreenNowPlayingOverlay(
                     highlighted = true,
                     size = 68.dp,
                     iconSize = 48.dp,
-                    modifier = Modifier.focusRequester(playPauseFocus)
+                    modifier = Modifier
+                        .focusRequester(playPauseFocus)
+                        .onFocusChanged { if (it.isFocused) lastBottomFocus = playPauseFocus }
+                        .focusProperties {
+                            up = exitFocus
+                            down = FocusRequester.Cancel
+                            start = prevFocus
+                            end = nextFocus
+                            next = nextFocus
+                            previous = prevFocus
+                        }
                 )
                 Spacer(modifier = Modifier.width(16.dp))
                 TvIconButton(
                     icon = Icons.Default.SkipNext,
                     contentDescription = stringResource(R.string.action_skip_to_next),
                     onClick = onNext,
-                    size = 56.dp
+                    size = 56.dp,
+                    modifier = Modifier
+                        .focusRequester(nextFocus)
+                        .onFocusChanged { if (it.isFocused) lastBottomFocus = nextFocus }
+                        .focusProperties {
+                            up = exitFocus
+                            down = FocusRequester.Cancel
+                            start = playPauseFocus
+                            end = favoriteFocus
+                            next = favoriteFocus
+                            previous = playPauseFocus
+                        }
                 )
                 Spacer(modifier = Modifier.width(28.dp))
                 TvIconButton(
@@ -1109,16 +1171,38 @@ fun TvFullscreenNowPlayingOverlay(
                     contentDescription = stringResource(R.string.action_favorite),
                     onClick = onToggleFavorite,
                     highlighted = playerState.isFavorite,
-                    size = 52.dp
+                    size = 52.dp,
+                    modifier = Modifier
+                        .focusRequester(favoriteFocus)
+                        .onFocusChanged { if (it.isFocused) lastBottomFocus = favoriteFocus }
+                        .focusProperties {
+                            up = exitFocus
+                            down = FocusRequester.Cancel
+                            start = nextFocus
+                            end = afterFavoriteFocus
+                            next = afterFavoriteFocus
+                            previous = nextFocus
+                        }
                 )
-                if (showRecorder && station != null) {
+                if (hasRecord) {
                     Spacer(modifier = Modifier.width(14.dp))
                     TvIconButton(
                         icon = if (isRecording) Icons.Filled.Stop else Icons.Filled.RadioButtonChecked,
                         contentDescription = stringResource(if (isRecording) R.string.action_stop_recording else R.string.action_record),
                         onClick = onToggleRecord,
                         danger = isRecording,
-                        size = 52.dp
+                        size = 52.dp,
+                        modifier = Modifier
+                            .focusRequester(recordFocus)
+                            .onFocusChanged { if (it.isFocused) lastBottomFocus = recordFocus }
+                            .focusProperties {
+                                up = exitFocus
+                                down = FocusRequester.Cancel
+                                start = favoriteFocus
+                                end = sleepFocus
+                                next = sleepFocus
+                                previous = favoriteFocus
+                            }
                     )
                 }
                 Spacer(modifier = Modifier.width(14.dp))
@@ -1127,14 +1211,36 @@ fun TvFullscreenNowPlayingOverlay(
                     contentDescription = stringResource(R.string.nav_item_add_sleep),
                     onClick = onOpenSleepTimer,
                     highlighted = playerState.sleepTimerRemainingMinutes > 0,
-                    size = 52.dp
+                    size = 52.dp,
+                    modifier = Modifier
+                        .focusRequester(sleepFocus)
+                        .onFocusChanged { if (it.isFocused) lastBottomFocus = sleepFocus }
+                        .focusProperties {
+                            up = exitFocus
+                            down = FocusRequester.Cancel
+                            start = beforeSleepFocus
+                            end = eqFocus
+                            next = eqFocus
+                            previous = beforeSleepFocus
+                        }
                 )
                 Spacer(modifier = Modifier.width(14.dp))
                 TvIconButton(
                     icon = Icons.Default.Equalizer,
                     contentDescription = stringResource(R.string.settings_equalizer),
                     onClick = onOpenVolumeAudio,
-                    size = 52.dp
+                    size = 52.dp,
+                    modifier = Modifier
+                        .focusRequester(eqFocus)
+                        .onFocusChanged { if (it.isFocused) lastBottomFocus = eqFocus }
+                        .focusProperties {
+                            up = exitFocus
+                            down = FocusRequester.Cancel
+                            start = sleepFocus
+                            end = FocusRequester.Cancel
+                            next = exitFocus
+                            previous = sleepFocus
+                        }
                 )
             }
         }
