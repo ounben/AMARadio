@@ -718,24 +718,59 @@ class AMARadioBrowser(private val app: AMARadioApp) {
             RegexOption.IGNORE_CASE
         )
 
+        private val LETTER_DIGIT_BOUNDARY = Regex("(?<=\\p{L})(?=\\d)|(?<=\\d)(?=\\p{L})")
+
         /**
-         * Voice assistants sometimes leave (parts of) the app name in the query,
-         * e.g. "BBC 3 mit Test" for "Spiele BBC 3 mit Testradio". Returns the query
-         * itself followed by variants with a trailing "mit/auf/with/on ..." clause removed.
+         * Builds the search variants for a voice query, most specific first:
+         * - spelled-out letters joined ("W C R B" -> "WCRB"), tried before the query itself,
+         *   because single letters would match almost any station name,
+         * - the query as spoken,
+         * - letters and digits separated ("bbc3" -> "bbc 3", matches "BBC Radio 3"),
+         * and the same again with a trailing "mit/auf/with/on ..." clause removed, because
+         * voice assistants sometimes leave (parts of) the app name in the query
+         * ("BBC 3 mit Test" for "Spiele BBC 3 mit Testradio").
          */
         @JvmStatic
         fun voiceQueryCandidates(query: String): List<String> {
-            val candidates = LinkedHashSet<String>()
             var current = query.trim().replace(Regex("\\s+"), " ")
             if (current.isEmpty()) return emptyList()
-            candidates.add(current)
+            val candidates = LinkedHashSet<String>()
+            addQueryVariants(current, candidates)
             repeat(MAX_QUERY_STRIP_STEPS) {
                 val stripped = current.replace(TRAILING_APP_CLAUSE, "").trim()
                 if (stripped.isEmpty() || stripped == current) return candidates.toList()
-                candidates.add(stripped)
+                addQueryVariants(stripped, candidates)
                 current = stripped
             }
             return candidates.toList()
+        }
+
+        private fun addQueryVariants(query: String, out: MutableSet<String>) {
+            val joined = joinSpelledLetters(query)
+            if (joined != query) out.add(joined)
+            out.add(query)
+            val split = query.replace(LETTER_DIGIT_BOUNDARY, " ")
+            if (split != query) out.add(split)
+        }
+
+        /** Joins runs of two or more single-letter words: "W C R B 99" -> "WCRB 99". */
+        private fun joinSpelledLetters(query: String): String {
+            val result = ArrayList<String>()
+            val run = StringBuilder()
+            fun flushRun() {
+                if (run.isNotEmpty()) result.add(run.toString())
+                run.clear()
+            }
+            for (token in query.split(' ')) {
+                if (token.length == 1 && token[0].isLetter()) {
+                    run.append(token)
+                } else {
+                    flushRun()
+                    result.add(token)
+                }
+            }
+            flushRun()
+            return result.joinToString(" ")
         }
 
         @JvmStatic

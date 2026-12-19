@@ -12,7 +12,7 @@ internal class AMARadioBrowserVoiceQueryTest {
 
     @Test
     fun `whitespace is normalised and empty query yields no candidates`() {
-        assertEquals(listOf("bb3"), AMARadioBrowser.voiceQueryCandidates("  bb3 "))
+        assertEquals(listOf("WCRB"), AMARadioBrowser.voiceQueryCandidates("  WCRB "))
         assertEquals(emptyList<String>(), AMARadioBrowser.voiceQueryCandidates("   "))
     }
 
@@ -29,6 +29,26 @@ internal class AMARadioBrowserVoiceQueryTest {
         assertEquals(
             listOf("WCRB on AMA Radio", "WCRB"),
             AMARadioBrowser.voiceQueryCandidates("WCRB on AMA Radio")
+        )
+    }
+
+    @Test
+    fun `letters and digits are separated as fallback`() {
+        assertEquals(listOf("bbc3", "bbc 3"), AMARadioBrowser.voiceQueryCandidates("bbc3"))
+        assertEquals(
+            listOf("bbc3 mit Test", "bbc 3 mit Test", "bbc3", "bbc 3"),
+            AMARadioBrowser.voiceQueryCandidates("bbc3 mit Test")
+        )
+        assertEquals(listOf("99.5 WCRB"), AMARadioBrowser.voiceQueryCandidates("99.5 WCRB"))
+    }
+
+    @Test
+    fun `spelled out letters are joined and tried first`() {
+        assertEquals(listOf("WCRB", "W C R B"), AMARadioBrowser.voiceQueryCandidates("W C R B"))
+        assertEquals(listOf("WC RB"), AMARadioBrowser.voiceQueryCandidates("WC RB"))
+        assertEquals(
+            listOf("WCRB mit Test", "W C R B mit Test", "WCRB", "W C R B"),
+            AMARadioBrowser.voiceQueryCandidates("W C R B mit Test")
         )
     }
 
