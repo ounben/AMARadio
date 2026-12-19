@@ -10,7 +10,6 @@ import androidx.media3.session.LibraryResult
 import androidx.media3.session.MediaLibraryService.LibraryParams
 import androidx.media3.session.MediaLibraryService.MediaLibrarySession
 import androidx.media3.session.MediaSession
-import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionError
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
@@ -36,12 +35,8 @@ class MediaSessionCallback(
 
     override fun onConnect(session: MediaSession, controller: MediaSession.ControllerInfo): MediaSession.ConnectionResult {
         return try {
-            val sessionCommands = MediaSession.ConnectionResult.DEFAULT_SESSION_COMMANDS.buildUpon()
-                .add(SessionCommand.COMMAND_CODE_LIBRARY_GET_CHILDREN)
-                .add(SessionCommand.COMMAND_CODE_LIBRARY_GET_ITEM)
-                .add(SessionCommand.COMMAND_CODE_LIBRARY_GET_LIBRARY_ROOT)
-                .add(SessionCommand.COMMAND_CODE_LIBRARY_SUBSCRIBE)
-                .build()
+            // Grant all library commands (incl. search / unsubscribe) to browsers like Android Auto
+            val sessionCommands = MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS
 
             val playerCommands = MediaSession.ConnectionResult.DEFAULT_PLAYER_COMMANDS.buildUpon()
                 .add(Player.COMMAND_SEEK_TO_NEXT)
@@ -90,11 +85,25 @@ class MediaSessionCallback(
     }
 
     override fun onSearch(session: MediaLibrarySession, browser: MediaSession.ControllerInfo, query: String, params: LibraryParams?): ListenableFuture<LibraryResult<Void>> {
+        return scope.future {
+            try {
+                val count = amaradioBrowser.search(query).size
+                session.notifySearchResultChanged(browser, query, count, params)
+                LibraryResult.ofVoid()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.w(TAG, "onSearch failed for query='$query'", t)
+                LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
+            }
+        }
+    }
+
+    override fun onGetSearchResult(session: MediaLibrarySession, browser: MediaSession.ControllerInfo, query: String, page: Int, pageSize: Int, params: LibraryParams?): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
         return try {
-            session.notifySearchResultChanged(browser, query, 10, params)
-            Futures.immediateFuture(LibraryResult.ofVoid())
+            amaradioBrowser.onGetSearchResult(browser, query, page, pageSize, params)
         } catch (t: Throwable) {
-            Log.w(TAG, "onSearch failed for query='$query'", t)
+            Log.e(TAG, "onGetSearchResult failed for query='$query'", t)
             Futures.immediateFuture(LibraryResult.ofError(SessionError.ERROR_UNKNOWN))
         }
     }

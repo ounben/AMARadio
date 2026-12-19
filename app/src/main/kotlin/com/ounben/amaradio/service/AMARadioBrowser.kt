@@ -64,6 +64,8 @@ class AMARadioBrowser(private val app: AMARadioApp) {
 
             val rootExtras = Bundle(params?.extras ?: Bundle.EMPTY).apply {
                 putBoolean("android.media.browse.CONTENT_STYLE_SUPPORTED", true)
+                // Enables the search entry (magnifier) for AMARadio in Android Auto
+                putBoolean(EXTRAS_KEY_SEARCH_SUPPORTED, true)
                 putInt(
                     MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE,
                     MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_CATEGORY_LIST_ITEM
@@ -434,19 +436,29 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         }
     }
 
-    fun onSearch(browser: MediaSession.ControllerInfo, query: String, params: LibraryParams?): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
+    /** Runs a station search and caches the results so they can be returned page by page. */
+    suspend fun search(query: String): List<MediaItem> {
+        val trimmed = query.trim()
+        if (trimmed.isEmpty()) return emptyList()
+        val listId = MEDIA_ID_SEARCH_PREFIX + trimmed
+        val results = fetchStationsForQuery(trimmed)
+        return createMediaItemsFromStations(results, listId = listId)
+    }
+
+    fun onGetSearchResult(
+        browser: MediaSession.ControllerInfo,
+        query: String,
+        page: Int,
+        pageSize: Int,
+        params: LibraryParams?
+    ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
         return scope.future {
             try {
-                val results = fetchStationsForQuery(query)
-                val listId = MEDIA_ID_SEARCH_PREFIX + query.trim()
-                LibraryResult.ofItemList(
-                    ImmutableList.copyOf(createMediaItemsFromStations(results, listId = listId)),
-                    params
-                )
+                LibraryResult.ofItemList(paginate(search(query), page, pageSize), params)
             } catch (e: CancellationException) {
                 throw e
             } catch (t: Throwable) {
-                Log.e(TAG, "onSearch failed for query='$query'", t)
+                Log.e(TAG, "onGetSearchResult failed for query='$query'", t)
                 LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
             }
         }
@@ -698,6 +710,7 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         const val PREF_KEY_ANDROID_AUTO_LAYOUT = "settings_android_auto_layout"
         const val ANDROID_AUTO_LAYOUT_LIST = "list"
         const val ANDROID_AUTO_LAYOUT_GRID = "grid"
+        const val EXTRAS_KEY_SEARCH_SUPPORTED = "android.media.browse.SEARCH_SUPPORTED"
         const val MEDIA_ID_ROOT = "root_id"
         const val MEDIA_ID_FILTERS_GROUP = "filters_group_id"
         const val MEDIA_ID_MUSICS_FAVORITE = "favorites_id"
