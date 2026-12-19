@@ -54,7 +54,6 @@ import com.ounben.amaradio.alarm.RadioAlarmTimeCalculator
 import com.ounben.amaradio.database.user.AMARadioUserDatabase
 import com.ounben.amaradio.database.user.RecordEntity
 import com.ounben.amaradio.recorder.RecordManager
-import com.ounben.amaradio.recorder.RecordingPlayerDialog
 import com.ounben.amaradio.recorder.schedule.RecordingSchedule
 import com.ounben.amaradio.recorder.schedule.RecordingScheduleManager
 import com.ounben.amaradio.recorder.schedule.RecordingScheduleTimeCalculator
@@ -525,7 +524,7 @@ fun TvRecordingsAndTimersScreen(
     }
 
     playingRecord?.let { rec ->
-        RecordingPlayerDialog(
+        TvRecordingPlayerDialog(
             record = rec,
             onDismiss = { playingRecord = null }
         )

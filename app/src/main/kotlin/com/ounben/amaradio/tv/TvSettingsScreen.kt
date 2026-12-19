@@ -62,12 +62,9 @@ import com.ounben.amaradio.cast.CastManager
 import com.ounben.amaradio.cast.fcast.FCastManager
 import com.ounben.amaradio.service.PlaybackSource
 import com.ounben.amaradio.station.DataRadioStation
-import com.ounben.amaradio.ui.DynamicRangeCompressionDialog
-import com.ounben.amaradio.ui.FCastDeviceDialog
 import com.ounben.amaradio.ui.FilterViewModel
 import com.ounben.amaradio.ui.ServerInfoViewModel
 import com.ounben.amaradio.ui.SettingsViewModel
-import com.ounben.amaradio.ui.StationGainDialog
 import com.ounben.amaradio.ui.drcModeLabel
 import com.ounben.amaradio.ui.launchSystemAudioOutputSwitcher
 
@@ -425,13 +422,13 @@ fun TvSettingsScreen(
         TvEqualizerDialog(station = null, onDismiss = { showEqualizerDialog = false })
     }
     if (showDrcDialog) {
-        DynamicRangeCompressionDialog(station = null, onDismiss = { showDrcDialog = false })
+        TvDynamicRangeCompressionDialog(station = null, onDismiss = { showDrcDialog = false })
     }
     if (showStationGainDialog && currentStation != null) {
-        StationGainDialog(station = currentStation, onDismiss = { showStationGainDialog = false })
+        TvStationGainDialog(station = currentStation, onDismiss = { showStationGainDialog = false })
     }
     if (showFCastDialog) {
-        FCastDeviceDialog(onDismiss = { showFCastDialog = false })
+        TvFCastDeviceDialog(onDismiss = { showFCastDialog = false })
     }
     if (showCountryPicker) {
         TvCategorySinglePickerDialog(

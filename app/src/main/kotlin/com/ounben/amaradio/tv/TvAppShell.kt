@@ -76,7 +76,6 @@ import com.ounben.amaradio.recorder.RecordManager
 import com.ounben.amaradio.recorder.schedule.isRecordingFeatureEnabled
 import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.ui.CustomStationsViewModel
-import com.ounben.amaradio.ui.DynamicRangeCompressionDialog
 import com.ounben.amaradio.ui.FilterViewModel
 import com.ounben.amaradio.ui.LocalManagerType
 import com.ounben.amaradio.ui.LocalStationsViewModel
@@ -87,7 +86,6 @@ import com.ounben.amaradio.ui.PlayerViewModel
 import com.ounben.amaradio.ui.SearchViewModel
 import com.ounben.amaradio.ui.ServerInfoViewModel
 import com.ounben.amaradio.ui.SettingsViewModel
-import com.ounben.amaradio.ui.StationGainDialog
 import com.ounben.amaradio.ui.StationsViewModel
 import com.ounben.amaradio.ui.TrackOrStationArtwork
 import com.ounben.amaradio.ui.showAppToast
@@ -557,10 +555,10 @@ fun TvAppShell(
         TvEqualizerDialog(station = null, onDismiss = { showEqualizerDialog = false })
     }
     if (showDrcDialog) {
-        DynamicRangeCompressionDialog(station = null, onDismiss = { showDrcDialog = false })
+        TvDynamicRangeCompressionDialog(station = null, onDismiss = { showDrcDialog = false })
     }
     if (showStationGainDialog && playerState.currentStation != null) {
-        StationGainDialog(station = playerState.currentStation!!, onDismiss = { showStationGainDialog = false })
+        TvStationGainDialog(station = playerState.currentStation!!, onDismiss = { showStationGainDialog = false })
     }
 }
 

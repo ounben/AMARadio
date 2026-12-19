@@ -103,9 +103,7 @@ import com.ounben.amaradio.players.PlayState
 import com.ounben.amaradio.recorder.RecordManager
 import com.ounben.amaradio.service.PlayerServiceUtil
 import com.ounben.amaradio.station.DataRadioStation
-import com.ounben.amaradio.ui.DynamicRangeCompressionDialog
 import com.ounben.amaradio.ui.PlayerViewModel
-import com.ounben.amaradio.ui.StationGainDialog
 import com.ounben.amaradio.ui.TrackOrStationArtwork
 import com.ounben.amaradio.ui.drcModeLabel
 import com.ounben.amaradio.ui.equalizerPresetLabel
@@ -515,13 +513,13 @@ fun TvStationContextDialog(
         )
     }
     if (showGainDialog) {
-        StationGainDialog(station = station, onDismiss = { showGainDialog = false })
+        TvStationGainDialog(station = station, onDismiss = { showGainDialog = false })
     }
     if (showEqDialog) {
         TvEqualizerDialog(station = station, onDismiss = { showEqDialog = false })
     }
     if (showDrcDialog) {
-        DynamicRangeCompressionDialog(station = station, onDismiss = { showDrcDialog = false })
+        TvDynamicRangeCompressionDialog(station = station, onDismiss = { showDrcDialog = false })
     }
 }
 
