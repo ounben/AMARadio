@@ -101,72 +101,89 @@ class MediaSessionCallback(
 
     override fun onSetMediaItems(session: MediaSession, controller: MediaSession.ControllerInfo, mediaItems: MutableList<MediaItem>, startIndex: Int, startPositionMs: Long): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
         return scope.future {
-            try {
-                val resolvedItems = mediaItems.map { item ->
-                    var finalItem = item
-                    try {
-                        val searchQuery = item.requestMetadata.searchQuery
+            val service = context as? PlayerService
+            var hadSearchRequest = false
+            val resolvedItems = mediaItems.mapNotNull { item ->
+                try {
+                    // Items that already carry a playable URI need no resolution.
+                    if (item.localConfiguration != null) return@mapNotNull item
 
-                        // 1. Resolve Search Query or Browsed MediaId to Station ID (+ optional Playlist ID)
-                        val resolved = if (!searchQuery.isNullOrEmpty()) {
-                            amaradioBrowser.resolvePlaybackByKeywords(searchQuery)
+                    val searchQuery = item.requestMetadata.searchQuery
+                    val isSearch = searchQuery != null || item.mediaId.isEmpty()
+                    if (isSearch) hadSearchRequest = true
+
+                    // 1. Resolve Search Query (voice command) or Browsed MediaId to Station ID (+ optional Playlist/List ID)
+                    val resolved = if (!searchQuery.isNullOrBlank()) {
+                        amaradioBrowser.resolvePlaybackByKeywords(searchQuery)
+                    } else {
+                        val sid = AMARadioBrowser.stationIdFromMediaId(item.mediaId)
+                        if (sid.isNotEmpty()) {
+                            AMARadioBrowser.ResolvedMedia(
+                                stationId = sid,
+                                playlistId = AMARadioBrowser.playlistIdFromMediaId(item.mediaId),
+                                listId = AMARadioBrowser.listIdFromMediaId(item.mediaId)
+                            )
                         } else {
-                            val sid = AMARadioBrowser.stationIdFromMediaId(item.mediaId)
-                            if (sid.isNotEmpty()) {
-                                AMARadioBrowser.ResolvedMedia(
-                                    stationId = sid,
-                                    playlistId = AMARadioBrowser.playlistIdFromMediaId(item.mediaId),
-                                    listId = AMARadioBrowser.listIdFromMediaId(item.mediaId)
-                                )
-                            } else {
-                                null
-                            }
+                            null
                         }
-                        val stationId = resolved?.stationId
-                        val playlistId = resolved?.playlistId
-                        val listId = resolved?.listId
-
-                        if (!stationId.isNullOrEmpty()) {
-                            // 2. Notify Service to start playback with proper warnings/history/list queue
-                            val intent = Intent(BROADCAST_PLAY_STATION_BY_ID)
-                            intent.putExtra(EXTRA_STATION_ID, stationId)
-                            if (!playlistId.isNullOrEmpty()) {
-                                intent.putExtra(EXTRA_PLAYLIST_ID, playlistId)
-                            }
-                            if (!listId.isNullOrEmpty()) {
-                                intent.putExtra(EXTRA_LIST_ID, listId)
-                            }
-                            AppEventManager.sendEvent(intent)
-
-                            // 3. Build valid MediaItem for immediate player preparation
-                            val service = context as? PlayerService
-                            val station = service?.amaradioBrowser?.getStationById(stationId)
-                            if (station != null) {
-                                val streamUrl = (if (!station.playableUrl.isNullOrEmpty()) station.playableUrl else station.StreamUrl) ?: ""
-                                if (streamUrl.isNotEmpty()) {
-                                    val fullMetadata = com.ounben.amaradio.players.exoplayer.Media3Utils.buildMetadata(station)
-                                    finalItem = com.ounben.amaradio.players.exoplayer.Media3Utils.buildLiveMediaItem(
-                                        streamUrl.toUri(),
-                                        fullMetadata,
-                                        station.StationUuid
-                                    )
-                                }
-                            }
-                        }
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (t: Throwable) {
-                        Log.e(TAG, "Failed to resolve media item ${item.mediaId} in onSetMediaItems", t)
                     }
-                    finalItem
+                    val stationId = resolved?.stationId
+                    if (stationId.isNullOrEmpty()) {
+                        Log.w(TAG, "Could not resolve media item mediaId='${item.mediaId}' query='$searchQuery'")
+                        return@mapNotNull null
+                    }
+
+                    // 2. Load the station (falls back to global station DB) so both the
+                    //    returned MediaItem and the PlayerService can resolve it.
+                    val station = amaradioBrowser.getOrLoadStationById(stationId)
+                    val streamUrl = station?.let {
+                        (if (!it.playableUrl.isNullOrEmpty()) it.playableUrl else it.StreamUrl) ?: ""
+                    }.orEmpty()
+                    if (station == null || streamUrl.isEmpty()) {
+                        Log.w(TAG, "No playable stream for stationId=$stationId")
+                        return@mapNotNull null
+                    }
+
+                    // 3. Notify Service to start playback with proper warnings/history/list queue
+                    val intent = Intent(BROADCAST_PLAY_STATION_BY_ID)
+                    intent.putExtra(EXTRA_STATION_ID, stationId)
+                    resolved.playlistId?.takeIf { it.isNotEmpty() }?.let { intent.putExtra(EXTRA_PLAYLIST_ID, it) }
+                    resolved.listId?.takeIf { it.isNotEmpty() }?.let { intent.putExtra(EXTRA_LIST_ID, it) }
+                    AppEventManager.sendEvent(intent)
+
+                    // 4. Build valid MediaItem for immediate player preparation
+                    com.ounben.amaradio.players.exoplayer.Media3Utils.buildLiveMediaItem(
+                        streamUrl.toUri(),
+                        com.ounben.amaradio.players.exoplayer.Media3Utils.buildMetadata(station),
+                        station.StationUuid
+                    )
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    Log.e(TAG, "Failed to resolve media item ${item.mediaId} in onSetMediaItems", t)
+                    null
                 }
-                MediaSession.MediaItemsWithStartPosition(resolvedItems, startIndex, startPositionMs)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (t: Throwable) {
-                Log.e(TAG, "onSetMediaItems failed", t)
-                MediaSession.MediaItemsWithStartPosition(mediaItems, startIndex, startPositionMs)
             }
+
+            if (resolvedItems.isNotEmpty()) {
+                val safeStartIndex = if (resolvedItems.size == mediaItems.size) startIndex else 0
+                return@future MediaSession.MediaItemsWithStartPosition(resolvedItems, safeStartIndex, startPositionMs)
+            }
+
+            // Nothing resolvable. For an unspecific voice request ("Play AMARadio") resume
+            // the last station; otherwise fail cleanly instead of handing the player items
+            // without a URI (which surfaces as an "internal error" in Android Auto).
+            val allEmptyQueries = hadSearchRequest && mediaItems.all { it.requestMetadata.searchQuery.isNullOrBlank() }
+            if (allEmptyQueries) {
+                val app = context.applicationContext as? com.ounben.amaradio.AMARadioApp
+                val station = service?.itsCurrentStation
+                    ?: app?.let { PlaybackSource.awaitAndGetLastPlayedStation(it) }
+                    ?: app?.historyManager?.first
+                    ?: app?.favouriteManager?.first
+                    ?: app?.customStationManager?.first
+                buildResumptionResult(service, station)?.let { return@future it }
+            }
+            throw UnsupportedOperationException("No playable station found for request")
         }
     }
 

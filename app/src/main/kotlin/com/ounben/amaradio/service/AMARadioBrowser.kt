@@ -531,12 +531,18 @@ class AMARadioBrowser(private val app: AMARadioApp) {
                 orderBy = "Name",
                 reverse = 0
             )
-            results.find { entity ->
+            val match = results.find { entity ->
                 val name = entity.name?.lowercase(Locale.ROOT) ?: ""
                 keywords.all { name.contains(it) }
-            }?.let { return ResolvedMedia(it.stationUuid) }
-
-            results.firstOrNull()?.stationUuid?.let { ResolvedMedia(it) }
+            } ?: results.firstOrNull()
+            match?.let { entity ->
+                // Cache the station so getStationById() can resolve it for playback.
+                // Stations from the global DB are not in favorites/history/custom lists.
+                val station = entity.toDataStation()
+                if (station.StationUuid.isEmpty()) return null
+                stationIdToStation[station.StationUuid] = station
+                ResolvedMedia(station.StationUuid)
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (t: Throwable) {
@@ -655,6 +661,25 @@ class AMARadioBrowser(private val app: AMARadioApp) {
             }
         }
         return mediaItems
+    }
+
+    /**
+     * Like [getStationById], but falls back to the global station database
+     * (and caches the result) when the station is not known in memory.
+     */
+    suspend fun getOrLoadStationById(stationId: String): DataRadioStation? {
+        getStationById(stationId)?.let { return it }
+        if (stationId.isEmpty()) return null
+        return try {
+            stationDao.getStationByUuid(stationId)?.toDataStation()?.also {
+                stationIdToStation[stationId] = it
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.w(TAG, "getOrLoadStationById failed for stationId=$stationId", t)
+            null
+        }
     }
 
     companion object {
