@@ -64,6 +64,8 @@ class AMARadioBrowser(private val app: AMARadioApp) {
 
             val rootExtras = Bundle(params?.extras ?: Bundle.EMPTY).apply {
                 putBoolean("android.media.browse.CONTENT_STYLE_SUPPORTED", true)
+                // Enables the search entry (magnifier) for AMARadio in Android Auto
+                putBoolean(EXTRAS_KEY_SEARCH_SUPPORTED, true)
                 putInt(
                     MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE,
                     MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_CATEGORY_LIST_ITEM
@@ -434,19 +436,35 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         }
     }
 
-    fun onSearch(browser: MediaSession.ControllerInfo, query: String, params: LibraryParams?): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
+    /**
+     * Runs a station search and caches the results so they can be returned page by page.
+     * Uses the same query clean-up as voice playback (see [voiceQueryCandidates]), because
+     * Android Auto passes voice queries like "BBC 3 mit AMARadio" to the search as well.
+     */
+    suspend fun search(query: String): List<MediaItem> {
+        for (candidate in voiceQueryCandidates(query)) {
+            val results = fetchStationsForQuery(candidate)
+            if (results.isNotEmpty()) {
+                return createMediaItemsFromStations(results, listId = MEDIA_ID_SEARCH_PREFIX + candidate)
+            }
+        }
+        return emptyList()
+    }
+
+    fun onGetSearchResult(
+        browser: MediaSession.ControllerInfo,
+        query: String,
+        page: Int,
+        pageSize: Int,
+        params: LibraryParams?
+    ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
         return scope.future {
             try {
-                val results = fetchStationsForQuery(query)
-                val listId = MEDIA_ID_SEARCH_PREFIX + query.trim()
-                LibraryResult.ofItemList(
-                    ImmutableList.copyOf(createMediaItemsFromStations(results, listId = listId)),
-                    params
-                )
+                LibraryResult.ofItemList(paginate(search(query), page, pageSize), params)
             } catch (e: CancellationException) {
                 throw e
             } catch (t: Throwable) {
-                Log.e(TAG, "onSearch failed for query='$query'", t)
+                Log.e(TAG, "onGetSearchResult failed for query='$query'", t)
                 LibraryResult.ofError(SessionError.ERROR_UNKNOWN)
             }
         }
@@ -460,7 +478,18 @@ class AMARadioBrowser(private val app: AMARadioApp) {
 
     suspend fun resolveStationByKeywords(query: String): String? = resolvePlaybackByKeywords(query)?.stationId
 
+    /**
+     * Resolves a voice search query to a station. Tries the query as spoken first, then
+     * cleaned-up variants (see [voiceQueryCandidates]), e.g. "BBC 3 mit Test" -> "BBC 3".
+     */
     suspend fun resolvePlaybackByKeywords(query: String): ResolvedMedia? {
+        for (candidate in voiceQueryCandidates(query)) {
+            resolveSingleQuery(candidate)?.let { return it }
+        }
+        return null
+    }
+
+    private suspend fun resolveSingleQuery(query: String): ResolvedMedia? {
         return try {
             val trimmed = query.trim()
             val keywords = trimmed.lowercase(Locale.ROOT).split(Regex("\\s+")).filter { it.isNotBlank() }
@@ -531,12 +560,18 @@ class AMARadioBrowser(private val app: AMARadioApp) {
                 orderBy = "Name",
                 reverse = 0
             )
-            results.find { entity ->
+            val match = results.find { entity ->
                 val name = entity.name?.lowercase(Locale.ROOT) ?: ""
                 keywords.all { name.contains(it) }
-            }?.let { return ResolvedMedia(it.stationUuid) }
-
-            results.firstOrNull()?.stationUuid?.let { ResolvedMedia(it) }
+            } ?: results.firstOrNull()
+            match?.let { entity ->
+                // Cache the station so getStationById() can resolve it for playback.
+                // Stations from the global DB are not in favorites/history/custom lists.
+                val station = entity.toDataStation()
+                if (station.StationUuid.isEmpty()) return null
+                stationIdToStation[station.StationUuid] = station
+                ResolvedMedia(station.StationUuid)
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (t: Throwable) {
@@ -657,11 +692,31 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         return mediaItems
     }
 
+    /**
+     * Like [getStationById], but falls back to the global station database
+     * (and caches the result) when the station is not known in memory.
+     */
+    suspend fun getOrLoadStationById(stationId: String): DataRadioStation? {
+        getStationById(stationId)?.let { return it }
+        if (stationId.isEmpty()) return null
+        return try {
+            stationDao.getStationByUuid(stationId)?.toDataStation()?.also {
+                stationIdToStation[stationId] = it
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.w(TAG, "getOrLoadStationById failed for stationId=$stationId", t)
+            null
+        }
+    }
+
     companion object {
         private const val TAG = "AMARadioBrowser"
         const val PREF_KEY_ANDROID_AUTO_LAYOUT = "settings_android_auto_layout"
         const val ANDROID_AUTO_LAYOUT_LIST = "list"
         const val ANDROID_AUTO_LAYOUT_GRID = "grid"
+        const val EXTRAS_KEY_SEARCH_SUPPORTED = "android.media.browse.SEARCH_SUPPORTED"
         const val MEDIA_ID_ROOT = "root_id"
         const val MEDIA_ID_FILTERS_GROUP = "filters_group_id"
         const val MEDIA_ID_MUSICS_FAVORITE = "favorites_id"
@@ -675,6 +730,67 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         const val PLAYLIST_MEDIA_ID_SEPARATOR = "|"
         const val LIST_LEAF_PREFIX = "lststation_"
         const val LIST_MEDIA_ID_SEPARATOR = "|"
+
+        private const val MAX_QUERY_STRIP_STEPS = 2
+        private val TRAILING_APP_CLAUSE = Regex(
+            "\\s+(mit|auf|über|ueber|bei|in|von|on|with|using|from|via)(\\s+\\S+){1,2}$",
+            RegexOption.IGNORE_CASE
+        )
+
+        private val LETTER_DIGIT_BOUNDARY = Regex("(?<=\\p{L})(?=\\d)|(?<=\\d)(?=\\p{L})")
+
+        /**
+         * Builds the search variants for a voice query, most specific first:
+         * - spelled-out letters joined ("W C R B" -> "WCRB"), tried before the query itself,
+         *   because single letters would match almost any station name,
+         * - the query as spoken,
+         * - letters and digits separated ("bbc3" -> "bbc 3", matches "BBC Radio 3"),
+         * and the same again with a trailing "mit/auf/with/on ..." clause removed, because
+         * voice assistants sometimes leave (parts of) the app name in the query
+         * ("BBC 3 mit Test" for "Spiele BBC 3 mit Testradio").
+         */
+        @JvmStatic
+        fun voiceQueryCandidates(query: String): List<String> {
+            var current = query.trim().replace(Regex("\\s+"), " ")
+            if (current.isEmpty()) return emptyList()
+            val candidates = LinkedHashSet<String>()
+            addQueryVariants(current, candidates)
+            repeat(MAX_QUERY_STRIP_STEPS) {
+                val stripped = current.replace(TRAILING_APP_CLAUSE, "").trim()
+                if (stripped.isEmpty() || stripped == current) return candidates.toList()
+                addQueryVariants(stripped, candidates)
+                current = stripped
+            }
+            return candidates.toList()
+        }
+
+        private fun addQueryVariants(query: String, out: MutableSet<String>) {
+            val joined = joinSpelledLetters(query)
+            if (joined != query) out.add(joined)
+            out.add(query)
+            val split = query.replace(LETTER_DIGIT_BOUNDARY, " ")
+            if (split != query) out.add(split)
+        }
+
+        /** Joins runs of two or more single-letter words: "W C R B 99" -> "WCRB 99". */
+        private fun joinSpelledLetters(query: String): String {
+            val result = ArrayList<String>()
+            val run = StringBuilder()
+            fun flushRun() {
+                if (run.isNotEmpty()) result.add(run.toString())
+                run.clear()
+            }
+            for (token in query.split(' ')) {
+                if (token.length == 1 && token[0].isLetter()) {
+                    run.append(token)
+                } else {
+                    flushRun()
+                    result.add(token)
+                }
+            }
+            flushRun()
+            return result.joinToString(" ")
+        }
 
         @JvmStatic
         fun resolvePlayableContentStyle(prefValue: String?): Int {

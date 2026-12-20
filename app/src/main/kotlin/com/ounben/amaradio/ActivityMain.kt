@@ -37,6 +37,7 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
 
     private lateinit var mainViewModel: MainViewModel
     private var sharedPref: SharedPreferences? = null
+    private var voiceSearchController: com.google.common.util.concurrent.ListenableFuture<androidx.media3.session.MediaController>? = null
     private val scope = CoroutineScope(
         Dispatchers.Main + SupervisorJob() + CoroutineExceptionHandler { _, throwable ->
             Log.e("MAIN", "Uncaught coroutine exception in ActivityMain", throwable)
@@ -444,6 +445,12 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                     intent.action = null
                 }
 
+                android.provider.MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH -> {
+                    val query = intent.getStringExtra(android.app.SearchManager.QUERY).orEmpty()
+                    intent.action = null
+                    playFromVoiceSearch(query)
+                }
+
                 Intent.ACTION_VIEW -> {
                     val uri = intent.data ?: return
                     intent.action = null
@@ -452,6 +459,42 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
             }
         } catch (t: Throwable) {
             Log.e("MAIN", "Failed to handle incoming intent: ${intent.action}", t)
+        }
+    }
+
+    /**
+     * Handles Google Assistant "Play <query> on AMARadio" requests by forwarding the query to
+     * the media session, so it is resolved exactly like Android Auto voice commands
+     * (MediaSessionCallback.onSetMediaItems). An empty query resumes the last station.
+     */
+    private fun playFromVoiceSearch(query: String) {
+        try {
+            voiceSearchController?.let { androidx.media3.session.MediaController.releaseFuture(it) }
+            val token = androidx.media3.session.SessionToken(
+                this,
+                android.content.ComponentName(this, PlayerService::class.java)
+            )
+            val future = androidx.media3.session.MediaController.Builder(this, token).buildAsync()
+            voiceSearchController = future
+            future.addListener({
+                try {
+                    val controller = future.get()
+                    val item = androidx.media3.common.MediaItem.Builder()
+                        .setRequestMetadata(
+                            androidx.media3.common.MediaItem.RequestMetadata.Builder()
+                                .setSearchQuery(query)
+                                .build()
+                        )
+                        .build()
+                    controller.setMediaItem(item)
+                    controller.prepare()
+                    controller.play()
+                } catch (t: Throwable) {
+                    Log.e("MAIN", "Voice search playback failed for query='$query'", t)
+                }
+            }, androidx.core.content.ContextCompat.getMainExecutor(this))
+        } catch (t: Throwable) {
+            Log.e("MAIN", "Failed to start voice search playback for query='$query'", t)
         }
     }
 
@@ -650,6 +693,8 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
     }
 
     override fun onDestroy() {
+        voiceSearchController?.let { androidx.media3.session.MediaController.releaseFuture(it) }
+        voiceSearchController = null
         try {
             sharedPref?.unregisterOnSharedPreferenceChangeListener(this)
         } catch (t: Throwable) {
