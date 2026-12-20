@@ -5,6 +5,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,6 +44,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -50,12 +52,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -183,13 +187,39 @@ fun TvAppShell(
     // Explicit FocusRequesters for deterministic 10-foot D-Pad navigation
     val railFocusRequesters = remember { TvDestination.entries.associateWith { FocusRequester() } }
     val contentFocusRequester = remember { FocusRequester() }
+    val contentPaneFocusRequester = remember { FocusRequester() }
     val nowPlayingFocusRequester = remember { FocusRequester() }
 
     val activeRailFocusRequester = railFocusRequesters[currentDestination] ?: remember { FocusRequester() }
     var wasFullscreenPlayer by remember { mutableStateOf(false) }
+    var focusContentTrigger by remember { mutableIntStateOf(0) }
+    var focusContentFresh by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        runCatching { activeRailFocusRequester.requestFocus() }
+        if (!runCatching { activeRailFocusRequester.requestFocus() }.getOrDefault(false)) {
+            withFrameNanos { }
+            runCatching { activeRailFocusRequester.requestFocus() }
+        }
+    }
+
+    LaunchedEffect(currentDestination, focusContentTrigger) {
+        if (focusContentTrigger > 0) {
+            withFrameNanos { }
+            val moved = if (focusContentFresh) {
+                runCatching { contentFocusRequester.requestFocus() }.getOrDefault(false) ||
+                    runCatching { contentPaneFocusRequester.requestFocus() }.getOrDefault(false)
+            } else {
+                runCatching { contentPaneFocusRequester.requestFocus() }.getOrDefault(false) ||
+                    runCatching { contentFocusRequester.requestFocus() }.getOrDefault(false)
+            }
+            if (!moved) {
+                withFrameNanos { }
+                if (!runCatching { contentPaneFocusRequester.requestFocus() }.getOrDefault(false)) {
+                    runCatching { contentFocusRequester.requestFocus() }
+                }
+            }
+            focusContentFresh = false
+        }
     }
 
     LaunchedEffect(showFullscreenPlayer) {
@@ -321,11 +351,13 @@ fun TvAppShell(
                             val isDestSelected = currentDestination == dest
                             TvFocusableSurface(
                                 onClick = {
+                                    val switchingDestination = currentDestination != dest
                                     if (dest == TvDestination.DISCOVER && currentDestination == TvDestination.DISCOVER) {
                                         discoverResetTrigger++
                                     }
                                     currentDestination = dest
-                                    runCatching { contentFocusRequester.requestFocus() }
+                                    focusContentFresh = switchingDestination || dest == TvDestination.DISCOVER
+                                    focusContentTrigger++
                                 },
                                 selected = isDestSelected,
                                 shape = RoundedCornerShape(4.dp),
@@ -337,7 +369,7 @@ fun TvAppShell(
                                     .fillMaxWidth()
                                     .focusRequester(railRequester)
                                     .focusProperties {
-                                        end = contentFocusRequester
+                                        end = contentPaneFocusRequester
                                     }
                             ) { _ ->
                                 Row(
@@ -373,7 +405,7 @@ fun TvAppShell(
                         modifier = Modifier
                             .fillMaxWidth()
                             .focusProperties {
-                                end = contentFocusRequester
+                                end = contentPaneFocusRequester
                                 down = nowPlayingFocusRequester
                             }
                     ) { _ ->
@@ -407,76 +439,86 @@ fun TvAppShell(
                         .weight(1f)
                         .fillMaxHeight()
                 ) {
-                    when (currentDestination) {
-                        TvDestination.DISCOVER -> {
-                            TvDiscoverScreen(
-                                stationsViewModel = stationsViewModel,
-                                filterViewModel = filterViewModel,
-                                searchViewModel = searchViewModel,
-                                playingStationUuid = playerState.currentStation?.StationUuid,
-                                favoriteIds = mainState.favoriteIds,
-                                localCountry = settingsState.localCountry,
-                                onSelectLocalCountry = { code ->
-                                    settingsViewModel.updateString("settings_manual_country_code", code)
-                                },
-                                resetSearchTrigger = discoverResetTrigger,
-                                contentFocusRequester = contentFocusRequester,
-                                railFocusRequester = activeRailFocusRequester,
-                                onPlayStation = { playerViewModel.play(it) },
-                                onStationOptions = { station ->
-                                    contextRequest = TvStationContextRequest(station = station)
+                    key(currentDestination) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .focusRequester(contentPaneFocusRequester)
+                                .focusRestorer()
+                                .focusGroup()
+                        ) {
+                            when (currentDestination) {
+                                TvDestination.DISCOVER -> {
+                                    TvDiscoverScreen(
+                                        stationsViewModel = stationsViewModel,
+                                        filterViewModel = filterViewModel,
+                                        searchViewModel = searchViewModel,
+                                        playingStationUuid = playerState.currentStation?.StationUuid,
+                                        favoriteIds = mainState.favoriteIds,
+                                        localCountry = settingsState.localCountry,
+                                        onSelectLocalCountry = { code ->
+                                            settingsViewModel.updateString("settings_manual_country_code", code)
+                                        },
+                                        resetSearchTrigger = discoverResetTrigger,
+                                        contentFocusRequester = contentFocusRequester,
+                                        railFocusRequester = activeRailFocusRequester,
+                                        onPlayStation = { playerViewModel.play(it) },
+                                        onStationOptions = { station ->
+                                            contextRequest = TvStationContextRequest(station = station)
+                                        }
+                                    )
                                 }
-                            )
-                        }
-                        TvDestination.FAVORITES -> {
-                            TvFavoritesScreen(
-                                favoritesViewModel = favoritesViewModel,
-                                customStationsViewModel = customStationsViewModel,
-                                playingStationUuid = playerState.currentStation?.StationUuid,
-                                favoriteIds = mainState.favoriteIds,
-                                contentFocusRequester = contentFocusRequester,
-                                railFocusRequester = activeRailFocusRequester,
-                                onPlayStation = { playerViewModel.play(it) },
-                                onStationOptions = { station, extraLabel, extraAction ->
-                                    contextRequest = TvStationContextRequest(station, extraLabel, extraAction)
+                                TvDestination.FAVORITES -> {
+                                    TvFavoritesScreen(
+                                        favoritesViewModel = favoritesViewModel,
+                                        customStationsViewModel = customStationsViewModel,
+                                        playingStationUuid = playerState.currentStation?.StationUuid,
+                                        favoriteIds = mainState.favoriteIds,
+                                        contentFocusRequester = contentFocusRequester,
+                                        railFocusRequester = activeRailFocusRequester,
+                                        onPlayStation = { playerViewModel.play(it) },
+                                        onStationOptions = { station, extraLabel, extraAction ->
+                                            contextRequest = TvStationContextRequest(station, extraLabel, extraAction)
+                                        }
+                                    )
                                 }
-                            )
-                        }
-                        TvDestination.HISTORY -> {
-                            TvHistoryScreen(
-                                historyViewModel = historyViewModel,
-                                trackHistoryViewModel = trackHistoryViewModel,
-                                playingStationUuid = playerState.currentStation?.StationUuid,
-                                favoriteIds = mainState.favoriteIds,
-                                contentFocusRequester = contentFocusRequester,
-                                railFocusRequester = activeRailFocusRequester,
-                                onPlayStation = { playerViewModel.play(it) },
-                                onStationOptions = { station, extraLabel, extraAction ->
-                                    contextRequest = TvStationContextRequest(station, extraLabel, extraAction)
+                                TvDestination.HISTORY -> {
+                                    TvHistoryScreen(
+                                        historyViewModel = historyViewModel,
+                                        trackHistoryViewModel = trackHistoryViewModel,
+                                        playingStationUuid = playerState.currentStation?.StationUuid,
+                                        favoriteIds = mainState.favoriteIds,
+                                        contentFocusRequester = contentFocusRequester,
+                                        railFocusRequester = activeRailFocusRequester,
+                                        onPlayStation = { playerViewModel.play(it) },
+                                        onStationOptions = { station, extraLabel, extraAction ->
+                                            contextRequest = TvStationContextRequest(station, extraLabel, extraAction)
+                                        }
+                                    )
                                 }
-                            )
-                        }
-                        TvDestination.RECORDINGS -> {
-                            TvRecordingsAndTimersScreen(
-                                showRecorder = showRecorder,
-                                currentStation = playerState.currentStation,
-                                sleepTimerRemainingMinutes = playerState.sleepTimerRemainingMinutes,
-                                contentFocusRequester = contentFocusRequester,
-                                railFocusRequester = activeRailFocusRequester,
-                                onOpenSleepTimer = { showSleepTimerDialog = true }
-                            )
-                        }
-                        TvDestination.SETTINGS -> {
-                            TvSettingsScreen(
-                                settingsViewModel = settingsViewModel,
-                                serverInfoViewModel = serverInfoViewModel,
-                                filterViewModel = filterViewModel,
-                                currentStation = playerState.currentStation,
-                                contentFocusRequester = contentFocusRequester,
-                                railFocusRequester = activeRailFocusRequester,
-                                onExportBackup = onExportBackup,
-                                onImportBackup = onImportBackup
-                            )
+                                TvDestination.RECORDINGS -> {
+                                    TvRecordingsAndTimersScreen(
+                                        showRecorder = showRecorder,
+                                        currentStation = playerState.currentStation,
+                                        sleepTimerRemainingMinutes = playerState.sleepTimerRemainingMinutes,
+                                        contentFocusRequester = contentFocusRequester,
+                                        railFocusRequester = activeRailFocusRequester,
+                                        onOpenSleepTimer = { showSleepTimerDialog = true }
+                                    )
+                                }
+                                TvDestination.SETTINGS -> {
+                                    TvSettingsScreen(
+                                        settingsViewModel = settingsViewModel,
+                                        serverInfoViewModel = serverInfoViewModel,
+                                        filterViewModel = filterViewModel,
+                                        currentStation = playerState.currentStation,
+                                        contentFocusRequester = contentFocusRequester,
+                                        railFocusRequester = activeRailFocusRequester,
+                                        onExportBackup = onExportBackup,
+                                        onImportBackup = onImportBackup
+                                    )
+                                }
+                            }
                         }
                     }
                 }

@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -101,7 +102,9 @@ fun TvHistoryScreen(
     ) {
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .focusRestorer()
         ) {
             item(key = "history_stations_tab") {
                 TvChip(
@@ -149,7 +152,9 @@ fun TvHistoryScreen(
                     LazyColumn(
                         state = stationsListState,
                         contentPadding = PaddingValues(bottom = 12.dp),
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .focusRestorer()
                     ) {
                         itemsIndexed(
                             items = historyState.filteredStations,
@@ -187,7 +192,9 @@ fun TvHistoryScreen(
                         state = tracksListState,
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                         contentPadding = PaddingValues(bottom = 12.dp),
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .focusRestorer()
                     ) {
                         items(count = tracks.itemCount, key = { idx -> tracks[idx]?.uid ?: "placeholder_$idx" }) { index ->
                             val track = tracks[index] ?: return@items
