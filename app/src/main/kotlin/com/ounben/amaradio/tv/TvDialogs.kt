@@ -120,6 +120,7 @@ fun TvDialogFrame(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
+    maxWidth: androidx.compose.ui.unit.Dp = 720.dp,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Dialog(
@@ -129,7 +130,7 @@ fun TvDialogFrame(
         Surface(
             modifier = modifier
                 .padding(horizontal = TvOverscanHorizontal, vertical = 16.dp)
-                .widthIn(min = 480.dp, max = 720.dp)
+                .widthIn(min = 480.dp, max = maxWidth)
                 .heightIn(max = 492.dp)
                 .fillMaxWidth(),
             shape = RoundedCornerShape(6.dp),

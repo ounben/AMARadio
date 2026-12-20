@@ -9,13 +9,19 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.itemsIndexed as gridItemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Refresh
@@ -24,6 +30,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -68,6 +75,8 @@ fun TvDiscoverScreen(
     searchViewModel: SearchViewModel,
     playingStationUuid: String?,
     favoriteIds: Set<String>,
+    localCountry: String = "SYSTEM",
+    onSelectLocalCountry: (String) -> Unit = {},
     resetSearchTrigger: Int = 0,
     contentFocusRequester: FocusRequester,
     railFocusRequester: FocusRequester,
@@ -75,7 +84,13 @@ fun TvDiscoverScreen(
     onStationOptions: (DataRadioStation) -> Unit
 ) {
     val context = LocalContext.current
-    val countryCode = remember(context) { Utils.getCountryCode(context).ifBlank { "DE" } }
+    val countryCode = remember(context, localCountry) {
+        if (localCountry.isNotBlank() && !localCountry.equals("SYSTEM", ignoreCase = true)) {
+            localCountry.trim().uppercase(Locale.ROOT)
+        } else {
+            Utils.getCountryCode(context).ifBlank { "CH" }
+        }
+    }
     val localUrl = remember(countryCode) {
         "json/stations/bycountrycodeexact/$countryCode?order=clickcount&reverse=true"
     }
@@ -88,6 +103,7 @@ fun TvDiscoverScreen(
     var selectedFeedIndex by rememberSaveable { mutableIntStateOf(0) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var editingFilterTabIndex by rememberSaveable { mutableStateOf<Int?>(null) }
+    var showLocalCountryPicker by rememberSaveable { mutableStateOf(false) }
 
     val feedListState = rememberLazyListState()
     val searchListState = rememberLazyListState()
@@ -226,7 +242,13 @@ fun TvDiscoverScreen(
                         label = localTabTitle,
                         selected = selectedFeedIndex == 0,
                         icon = Icons.Default.Public,
-                        onClick = { selectedFeedIndex = 0 },
+                        onClick = {
+                            if (selectedFeedIndex == 0) {
+                                showLocalCountryPicker = true
+                            } else {
+                                selectedFeedIndex = 0
+                            }
+                        },
                         modifier = Modifier.focusProperties { start = railFocusRequester }
                     )
                 }
@@ -268,6 +290,15 @@ fun TvDiscoverScreen(
                 }
 
                 if (selectedFeedIndex == 0) {
+                    item(key = "pick_local_country") {
+                        TvChip(
+                            label = stringResource(R.string.filter_select_country),
+                            selected = false,
+                            icon = Icons.Default.Public,
+                            onClick = { showLocalCountryPicker = true }
+                        )
+                    }
+
                     item(key = "refresh_local") {
                         TvChip(
                             label = stringResource(R.string.refresh),
@@ -372,6 +403,24 @@ fun TvDiscoverScreen(
                 }
             }
         }
+    }
+
+    if (showLocalCountryPicker) {
+        TvCategorySinglePickerDialog(
+            title = stringResource(R.string.filter_select_country),
+            options = filterState.countries,
+            columns = 4,
+            showCount = false,
+            onSelect = { item ->
+                onSelectLocalCountry(item.code.uppercase(Locale.ROOT))
+                showLocalCountryPicker = false
+            },
+            onClear = {
+                onSelectLocalCountry("SYSTEM")
+                showLocalCountryPicker = false
+            },
+            onDismiss = { showLocalCountryPicker = false }
+        )
     }
 
     // Dedicated D-Pad Filter Editor Dialog
@@ -564,6 +613,7 @@ private fun TvFilterEditorDialog(
             title = stringResource(R.string.filter_select_country),
             options = filterState.countries,
             initialSelectedCodes = initialCodes,
+            columns = 4,
             onConfirm = { selected ->
                 if (selected.isEmpty()) filterViewModel.clearCountry(tabIndex)
                 else filterViewModel.onMultiCountrySelect(tabIndex, selected)
@@ -578,6 +628,9 @@ private fun TvFilterEditorDialog(
         TvCategorySinglePickerDialog(
             title = stringResource(R.string.filter_select_language),
             options = filterState.languages,
+            columns = 4,
+            showCount = false,
+            sortByCountDesc = true,
             onSelect = { item ->
                 filterViewModel.onLanguageSelect(tabIndex, item.code, item.label)
                 filterViewModel.performSearch(tabIndex)
@@ -596,6 +649,9 @@ private fun TvFilterEditorDialog(
         TvCategorySinglePickerDialog(
             title = stringResource(R.string.filter_tag),
             options = filterState.tags,
+            columns = 4,
+            showCount = false,
+            sortByCountDesc = true,
             onSelect = { item ->
                 filterViewModel.onTagSelect(tabIndex, item.code)
                 filterViewModel.performSearch(tabIndex)
@@ -633,9 +689,12 @@ private fun TvFilterConfigRow(
 ) {
     TvFocusableSurface(
         onClick = onClick,
+        unfocusedColor = MaterialTheme.colorScheme.surfaceVariant,
+        selectedColor = MaterialTheme.colorScheme.surfaceVariant,
+        focusedColor = MaterialTheme.colorScheme.surfaceContainerHighest,
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
-    ) { _ ->
+    ) { isFocused ->
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -644,6 +703,7 @@ private fun TvFilterConfigRow(
             Text(
                 text = label,
                 style = MaterialTheme.typography.bodyLarge,
+                fontWeight = if (isFocused) FontWeight.Bold else FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.width(12.dp))
@@ -662,14 +722,14 @@ private fun TvFilterConfigRow(
 }
 
 /**
- * 10-foot Multi-Selection Dialog (Countries) with top Clear/Cancel/OK bar AND instant
- * D-Pad Right -> OK / D-Pad Left -> Clear shortcut from any row in the list.
+ * 10-foot Multi-Selection Dialog (Countries) with top Clear/Cancel/OK bar and 4-column grid layout.
  */
 @Composable
 fun TvCategoryMultiPickerDialog(
     title: String,
     options: List<FilterViewModel.CategoryItem>,
     initialSelectedCodes: Set<String>,
+    columns: Int = 4,
     onConfirm: (List<FilterViewModel.CategoryItem>) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -685,10 +745,19 @@ fun TvCategoryMultiPickerDialog(
     val clearFocus = remember { FocusRequester() }
     val firstItemFocus = remember { FocusRequester() }
     val searchFocus = remember { FocusRequester() }
+    val gridState = rememberLazyGridState()
+    val listState = rememberLazyListState()
 
     LaunchedEffect(Unit) { runCatching { searchFocus.requestFocus() } }
+    LaunchedEffect(query) {
+        if (columns > 1) gridState.scrollToItem(0) else listState.scrollToItem(0)
+    }
 
-    TvDialogFrame(title = title, onDismiss = onDismiss) {
+    TvDialogFrame(
+        title = title,
+        maxWidth = if (columns > 1) 860.dp else 720.dp,
+        onDismiss = onDismiss
+    ) {
         TvDirectInputBar(
             value = query,
             onValueChange = { query = it },
@@ -703,7 +772,6 @@ fun TvCategoryMultiPickerDialog(
         )
         Spacer(modifier = Modifier.height(10.dp))
 
-        // Top action bar: always 1 D-Pad step away (or D-Pad Right -> OK, Left -> Clear from any row!)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -738,56 +806,120 @@ fun TvCategoryMultiPickerDialog(
         HorizontalDivider(color = MaterialTheme.colorScheme.outline)
         Spacer(modifier = Modifier.height(8.dp))
 
-        LazyColumn(
-            modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            itemsIndexed(filtered, key = { idx, item -> "${item.code}_$idx" }) { index, item ->
-                val code = item.code.trim()
-                val isChecked = selectedCodes.any { it.equals(code, ignoreCase = true) }
-                TvFocusableSurface(
-                    onClick = {
-                        if (isChecked) {
-                            selectedCodes.removeAll { it.equals(code, ignoreCase = true) }
-                        } else {
-                            selectedCodes.add(code)
-                        }
-                    },
-                    selected = isChecked,
-                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .then(if (index == 0) Modifier.focusRequester(firstItemFocus) else Modifier)
-                        .focusProperties {
-                            end = okFocus
-                            start = clearFocus
-                        }
-                ) { _ ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        if (item.emoji.isNotEmpty()) {
-                            Text(item.emoji, style = MaterialTheme.typography.titleMedium)
-                        }
-                        Text(
-                            text = item.label,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.weight(1f),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Checkbox(
-                            checked = isChecked,
-                            onCheckedChange = null,
-                            colors = CheckboxDefaults.colors(
-                                checkedColor = MaterialTheme.colorScheme.primary,
-                                uncheckedColor = MaterialTheme.colorScheme.onSurface,
-                                checkmarkColor = MaterialTheme.colorScheme.onPrimary
+        if (columns > 1) {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(columns),
+                state = gridState,
+                modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                gridItemsIndexed(filtered, key = { idx, item -> "${item.code}_$idx" }) { index, item ->
+                    val code = item.code.trim()
+                    val isChecked = selectedCodes.any { it.equals(code, ignoreCase = true) }
+                    TvFocusableSurface(
+                        onClick = {
+                            if (isChecked) {
+                                selectedCodes.removeAll { it.equals(code, ignoreCase = true) }
+                            } else {
+                                selectedCodes.add(code)
+                            }
+                        },
+                        selected = isChecked,
+                        unfocusedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        selectedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        focusedColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .then(if (index == 0) Modifier.focusRequester(firstItemFocus) else Modifier)
+                    ) { isFocused ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            if (item.emoji.isNotEmpty()) {
+                                Text(item.emoji, style = MaterialTheme.typography.titleMedium)
+                            }
+                            Text(
+                                text = item.label,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = if (isChecked || isFocused) FontWeight.Bold else FontWeight.SemiBold,
+                                color = if (isChecked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
-                        )
+                            if (isChecked) {
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                itemsIndexed(filtered, key = { idx, item -> "${item.code}_$idx" }) { index, item ->
+                    val code = item.code.trim()
+                    val isChecked = selectedCodes.any { it.equals(code, ignoreCase = true) }
+                    TvFocusableSurface(
+                        onClick = {
+                            if (isChecked) {
+                                selectedCodes.removeAll { it.equals(code, ignoreCase = true) }
+                            } else {
+                                selectedCodes.add(code)
+                            }
+                        },
+                        selected = isChecked,
+                        unfocusedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        selectedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        focusedColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .then(if (index == 0) Modifier.focusRequester(firstItemFocus) else Modifier)
+                            .focusProperties {
+                                end = okFocus
+                                start = clearFocus
+                            }
+                    ) { isFocused ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            if (item.emoji.isNotEmpty()) {
+                                Text(item.emoji, style = MaterialTheme.typography.titleMedium)
+                            }
+                            Text(
+                                text = item.label,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = if (isChecked || isFocused) FontWeight.Bold else FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Checkbox(
+                                checked = isChecked,
+                                onCheckedChange = null,
+                                colors = CheckboxDefaults.colors(
+                                    checkedColor = MaterialTheme.colorScheme.primary,
+                                    uncheckedColor = MaterialTheme.colorScheme.onSurface,
+                                    checkmarkColor = MaterialTheme.colorScheme.onPrimary
+                                )
+                            )
+                        }
                     }
                 }
             }
@@ -799,22 +931,44 @@ fun TvCategoryMultiPickerDialog(
 fun TvCategorySinglePickerDialog(
     title: String,
     options: List<FilterViewModel.CategoryItem>,
+    columns: Int = 1,
+    showCount: Boolean = true,
+    sortByCountDesc: Boolean = false,
     onSelect: (FilterViewModel.CategoryItem) -> Unit,
     onClear: (() -> Unit)? = null,
     onDismiss: () -> Unit
 ) {
     var query by remember { mutableStateOf("") }
-    val filtered = remember(query, options) {
-        SearchUtils.filterAndSortCategories(options, query)
+    val baseOptions = remember(options, sortByCountDesc) {
+        if (sortByCountDesc) {
+            options.sortedWith(
+                compareByDescending<FilterViewModel.CategoryItem> { it.count }
+                    .thenBy { it.label.lowercase(Locale.ROOT) }
+            )
+        } else {
+            options
+        }
+    }
+    val filtered = remember(query, baseOptions) {
+        SearchUtils.filterAndSortCategories(baseOptions, query)
     }
 
     val firstItemFocus = remember { FocusRequester() }
     val cancelFocus = remember { FocusRequester() }
     val searchFocus = remember { FocusRequester() }
+    val gridState = rememberLazyGridState()
+    val listState = rememberLazyListState()
 
     LaunchedEffect(Unit) { runCatching { searchFocus.requestFocus() } }
+    LaunchedEffect(query) {
+        if (columns > 1) gridState.scrollToItem(0) else listState.scrollToItem(0)
+    }
 
-    TvDialogFrame(title = title, onDismiss = onDismiss) {
+    TvDialogFrame(
+        title = title,
+        maxWidth = if (columns > 1) 860.dp else 720.dp,
+        onDismiss = onDismiss
+    ) {
         TvDirectInputBar(
             value = query,
             onValueChange = { query = it },
@@ -850,41 +1004,96 @@ fun TvCategorySinglePickerDialog(
         HorizontalDivider(color = MaterialTheme.colorScheme.outline)
         Spacer(modifier = Modifier.height(8.dp))
 
-        LazyColumn(
-            modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            itemsIndexed(filtered, key = { idx, item -> "${item.code}_$idx" }) { index, item ->
-                TvFocusableSurface(
-                    onClick = { onSelect(item) },
-                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .then(if (index == 0) Modifier.focusRequester(firstItemFocus) else Modifier)
-                        .focusProperties { end = cancelFocus }
-                ) { _ ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        if (item.emoji.isNotEmpty()) {
-                            Text(item.emoji, style = MaterialTheme.typography.titleMedium)
-                        }
-                        Text(
-                            text = item.label,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.weight(1f),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        if (item.count > 0) {
+        if (columns > 1) {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(columns),
+                state = gridState,
+                modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                gridItemsIndexed(filtered, key = { idx, item -> "${item.code}_$idx" }) { index, item ->
+                    TvFocusableSurface(
+                        onClick = { onSelect(item) },
+                        unfocusedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        selectedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        focusedColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .then(if (index == 0) Modifier.focusRequester(firstItemFocus) else Modifier)
+                    ) { isFocused ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            if (item.emoji.isNotEmpty()) {
+                                Text(item.emoji, style = MaterialTheme.typography.titleMedium)
+                            }
                             Text(
-                                text = "${item.count}",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.onSurface
+                                text = item.label,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = if (isFocused) FontWeight.Bold else FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
+                            if (showCount && item.count > 0) {
+                                Text(
+                                    text = "${item.count}",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                itemsIndexed(filtered, key = { idx, item -> "${item.code}_$idx" }) { index, item ->
+                    TvFocusableSurface(
+                        onClick = { onSelect(item) },
+                        unfocusedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        selectedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        focusedColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .then(if (index == 0) Modifier.focusRequester(firstItemFocus) else Modifier)
+                            .focusProperties { end = cancelFocus }
+                    ) { isFocused ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            if (item.emoji.isNotEmpty()) {
+                                Text(item.emoji, style = MaterialTheme.typography.titleMedium)
+                            }
+                            Text(
+                                text = item.label,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = if (isFocused) FontWeight.Bold else FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            if (showCount && item.count > 0) {
+                                Text(
+                                    text = "${item.count}",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
                         }
                     }
                 }

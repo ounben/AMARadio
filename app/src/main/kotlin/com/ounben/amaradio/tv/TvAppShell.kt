@@ -415,6 +415,10 @@ fun TvAppShell(
                                 searchViewModel = searchViewModel,
                                 playingStationUuid = playerState.currentStation?.StationUuid,
                                 favoriteIds = mainState.favoriteIds,
+                                localCountry = settingsState.localCountry,
+                                onSelectLocalCountry = { code ->
+                                    settingsViewModel.updateString("settings_manual_country_code", code)
+                                },
                                 resetSearchTrigger = discoverResetTrigger,
                                 contentFocusRequester = contentFocusRequester,
                                 railFocusRequester = activeRailFocusRequester,

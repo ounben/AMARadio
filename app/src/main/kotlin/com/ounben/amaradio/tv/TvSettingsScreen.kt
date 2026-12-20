@@ -13,6 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.itemsIndexed as gridItemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -21,6 +25,7 @@ import androidx.compose.material.icons.automirrored.filled.LiveHelp
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.Cast
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.CloudUpload
@@ -481,6 +486,7 @@ fun TvSettingsScreen(
             entries = languageEntries,
             entryValues = languageValues,
             showSearch = true,
+            columns = 4,
             onSelect = { selected ->
                 settingsViewModel.updateString("settings_language", selected)
                 showLanguagePicker = false
@@ -492,6 +498,8 @@ fun TvSettingsScreen(
         TvCategorySinglePickerDialog(
             title = stringResource(R.string.filter_select_country),
             options = filterState.countries,
+            columns = 4,
+            showCount = false,
             onSelect = { item ->
                 settingsViewModel.updateString("settings_manual_country_code", item.code.uppercase())
                 showCountryPicker = false
@@ -661,6 +669,7 @@ private fun TvListPreferenceDialog(
     entries: Array<String>,
     entryValues: Array<String>,
     showSearch: Boolean,
+    columns: Int = 1,
     onSelect: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -682,6 +691,7 @@ private fun TvListPreferenceDialog(
     }
 
     val listState = rememberLazyListState()
+    val gridState = rememberLazyGridState()
     val searchFocus = remember { FocusRequester() }
     val selectedItemFocus = remember { FocusRequester() }
     val firstItemFocus = remember { FocusRequester() }
@@ -692,7 +702,8 @@ private fun TvListPreferenceDialog(
 
     LaunchedEffect(Unit) {
         if (selectedFilteredIndex >= 0) {
-            listState.scrollToItem(selectedFilteredIndex)
+            if (columns > 1) gridState.scrollToItem(selectedFilteredIndex)
+            else listState.scrollToItem(selectedFilteredIndex)
             withFrameNanos { }
             runCatching { selectedItemFocus.requestFocus() }
         } else if (showSearch) {
@@ -702,8 +713,15 @@ private fun TvListPreferenceDialog(
         }
     }
 
+    LaunchedEffect(query) {
+        if (query.isNotEmpty()) {
+            if (columns > 1) gridState.scrollToItem(0) else listState.scrollToItem(0)
+        }
+    }
+
     TvDialogFrame(
         title = title,
+        maxWidth = if (columns > 1) 860.dp else 720.dp,
         onDismiss = onDismiss
     ) {
         if (showSearch) {
@@ -729,6 +747,62 @@ private fun TvListPreferenceDialog(
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(vertical = 16.dp)
             )
+        } else if (columns > 1) {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(columns),
+                state = gridState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f, fill = false),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                gridItemsIndexed(filteredOptions, key = { _, pair -> pair.second }) { idx, (label, value) ->
+                    val isSelected = value == currentValue
+                    val itemModifier = Modifier
+                        .fillMaxWidth()
+                        .then(if (idx == 0) Modifier.focusRequester(firstItemFocus) else Modifier)
+                        .then(if (isSelected) Modifier.focusRequester(selectedItemFocus) else Modifier)
+                    TvFocusableSurface(
+                        onClick = { onSelect(value) },
+                        selected = isSelected,
+                        shape = RoundedCornerShape(4.dp),
+                        unfocusedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        selectedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        focusedColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                        modifier = itemModifier
+                    ) { isFocused ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = if (isSelected || isFocused) FontWeight.Bold else FontWeight.SemiBold,
+                                color = if (isSelected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                },
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                            if (isSelected) {
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         } else {
             LazyColumn(
                 state = listState,
@@ -747,12 +821,12 @@ private fun TvListPreferenceDialog(
                         onClick = { onSelect(value) },
                         selected = isSelected,
                         shape = RoundedCornerShape(4.dp),
-                        unfocusedColor = MaterialTheme.colorScheme.surfaceContainer,
-                        selectedColor = MaterialTheme.colorScheme.surfaceContainer,
-                        focusedColor = MaterialTheme.colorScheme.surfaceContainer,
+                        unfocusedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        selectedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        focusedColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
                         modifier = itemModifier
-                    ) { _ ->
+                    ) { isFocused ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically
@@ -769,7 +843,7 @@ private fun TvListPreferenceDialog(
                             Text(
                                 text = label,
                                 style = MaterialTheme.typography.bodyLarge,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                fontWeight = if (isSelected || isFocused) FontWeight.Bold else FontWeight.SemiBold,
                                 color = if (isSelected) {
                                     MaterialTheme.colorScheme.primary
                                 } else {
