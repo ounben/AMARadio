@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.PauseCircle
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.RadioButtonChecked
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.SkipNext
@@ -105,6 +106,7 @@ enum class TvDestination(
     val icon: ImageVector
 ) {
     DISCOVER(R.string.nav_item_stations, Icons.Default.Radio),
+    SEARCH(R.string.action_search, Icons.Default.Search),
     FAVORITES(R.string.nav_item_starred, Icons.Default.Star),
     HISTORY(R.string.nav_item_history, Icons.Default.History),
     RECORDINGS(R.string.tab_recordings, Icons.Filled.RadioButtonChecked),
@@ -353,7 +355,7 @@ fun TvAppShell(
                             .weight(1f)
                             .fillMaxWidth()
                             .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(5.dp)
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         TvDestination.entries.forEach { dest ->
                             val railRequester = railFocusRequesters.getValue(dest)
@@ -370,7 +372,7 @@ fun TvAppShell(
                                         discoverResetTrigger++
                                     }
                                     currentDestination = dest
-                                    focusContentFresh = switchingDestination || dest == TvDestination.DISCOVER
+                                    focusContentFresh = switchingDestination || dest == TvDestination.DISCOVER || dest == TvDestination.SEARCH
                                     focusContentTrigger++
                                 },
                                 selected = isDestSelected,
@@ -378,7 +380,7 @@ fun TvAppShell(
                                 unfocusedColor = MaterialTheme.colorScheme.surface,
                                 selectedColor = MaterialTheme.colorScheme.surface,
                                 focusedColor = MaterialTheme.colorScheme.surface,
-                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 7.dp),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .focusRequester(railRequester)
@@ -466,7 +468,6 @@ fun TvAppShell(
                                     TvDiscoverScreen(
                                         stationsViewModel = stationsViewModel,
                                         filterViewModel = filterViewModel,
-                                        searchViewModel = searchViewModel,
                                         playingStationUuid = playerState.currentStation?.StationUuid,
                                         favoriteIds = mainState.favoriteIds,
                                         isGridView = isStationGridView,
@@ -475,7 +476,22 @@ fun TvAppShell(
                                         onSelectLocalCountry = { code ->
                                             settingsViewModel.updateString("settings_manual_country_code", code)
                                         },
-                                        resetSearchTrigger = discoverResetTrigger,
+                                        resetFeedTrigger = discoverResetTrigger,
+                                        contentFocusRequester = contentFocusRequester,
+                                        railFocusRequester = activeRailFocusRequester,
+                                        onPlayStation = { playerViewModel.play(it) },
+                                        onStationOptions = { station ->
+                                            contextRequest = TvStationContextRequest(station = station)
+                                        }
+                                    )
+                                }
+                                TvDestination.SEARCH -> {
+                                    TvSearchScreen(
+                                        searchViewModel = searchViewModel,
+                                        playingStationUuid = playerState.currentStation?.StationUuid,
+                                        favoriteIds = mainState.favoriteIds,
+                                        isGridView = isStationGridView,
+                                        onToggleGridView = toggleStationGridView,
                                         contentFocusRequester = contentFocusRequester,
                                         railFocusRequester = activeRailFocusRequester,
                                         onPlayStation = { playerViewModel.play(it) },

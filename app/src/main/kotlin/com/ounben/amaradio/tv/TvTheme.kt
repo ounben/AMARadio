@@ -850,6 +850,7 @@ fun TvDirectInputBar(
     placeholder: String,
     modifier: Modifier = Modifier,
     focusRequester: FocusRequester = remember { FocusRequester() },
+    startFocusRequester: FocusRequester? = null,
     downFocusRequester: FocusRequester? = null,
     imeAction: ImeAction = ImeAction.Search,
     showVoiceButton: Boolean = false,
@@ -938,8 +939,11 @@ fun TvDirectInputBar(
                     .defaultMinSize(minHeight = 48.dp)
                     .focusRequester(focusRequester)
                     .then(
-                        if (downFocusRequester != null) {
-                            Modifier.focusProperties { down = downFocusRequester }
+                        if (startFocusRequester != null || downFocusRequester != null) {
+                            Modifier.focusProperties {
+                                if (startFocusRequester != null) start = startFocusRequester
+                                if (downFocusRequester != null) down = downFocusRequester
+                            }
                         } else {
                             Modifier
                         }
