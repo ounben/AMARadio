@@ -20,9 +20,11 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Tune
@@ -48,6 +50,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -75,6 +78,8 @@ fun TvDiscoverScreen(
     searchViewModel: SearchViewModel,
     playingStationUuid: String?,
     favoriteIds: Set<String>,
+    isGridView: Boolean = true,
+    onToggleGridView: () -> Unit = {},
     localCountry: String = "SYSTEM",
     onSelectLocalCountry: (String) -> Unit = {},
     resetSearchTrigger: Int = 0,
@@ -107,6 +112,9 @@ fun TvDiscoverScreen(
 
     val feedListState = rememberLazyListState()
     val searchListState = rememberLazyListState()
+    val feedGridState = rememberLazyGridState()
+    val searchGridState = rememberLazyGridState()
+    val feedChipsFocusRequester = remember { FocusRequester() }
     val firstStationFocus = remember { FocusRequester() }
     var lastHandledReset by remember { mutableIntStateOf(resetSearchTrigger) }
 
@@ -117,6 +125,7 @@ fun TvDiscoverScreen(
             searchViewModel.clearResults()
             selectedFeedIndex = 0
             feedListState.scrollToItem(0)
+            feedGridState.scrollToItem(0)
         }
     }
 
@@ -161,12 +170,14 @@ fun TvDiscoverScreen(
     LaunchedEffect(isSearchMode, searchQuery, searchState.results) {
         if (isSearchMode) {
             searchListState.scrollToItem(0)
+            searchGridState.scrollToItem(0)
         }
     }
 
     // Reset feed scroll position when switching between Local and Filter tabs
     LaunchedEffect(selectedFeedIndex, activeFilterTab?.id) {
         feedListState.scrollToItem(0)
+        feedGridState.scrollToItem(0)
     }
 
     val displayedStations: List<DataRadioStation> = when {
@@ -216,6 +227,7 @@ fun TvDiscoverScreen(
             onValueChange = { searchQuery = it },
             placeholder = stringResource(R.string.searchpreference_search),
             focusRequester = contentFocusRequester,
+            downFocusRequester = if (!isSearchMode) feedChipsFocusRequester else null,
             showVoiceButton = true,
             onSubmit = {
                 if (displayedStations.isNotEmpty()) {
@@ -223,19 +235,24 @@ fun TvDiscoverScreen(
                 }
             },
             onMoveDown = {
-                if (displayedStations.isNotEmpty()) {
+                if (!isSearchMode) {
+                    runCatching { feedChipsFocusRequester.requestFocus() }
+                } else if (displayedStations.isNotEmpty()) {
                     runCatching { firstStationFocus.requestFocus() }
                 }
             },
             modifier = Modifier.focusProperties { start = railFocusRequester }
         )
 
-        // 2. Feed & Saved Filter Tabs Row (Horizontal LazyRow)
+        // 2. Feed & Saved Filter Tabs Row (Horizontal LazyRow, includes quick Grid/List toggle)
         if (!isSearchMode) {
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = PaddingValues(vertical = 2.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(feedChipsFocusRequester)
+                    .focusRestorer()
             ) {
                 item(key = "feed_local") {
                     TvChip(
@@ -308,14 +325,23 @@ fun TvDiscoverScreen(
                         )
                     }
                 }
+
+                item(key = "toggle_view_mode") {
+                    TvChip(
+                        label = stringResource(if (isGridView) R.string.action_list_view else R.string.action_grid_view),
+                        selected = false,
+                        icon = if (isGridView) Icons.AutoMirrored.Filled.List else Icons.Default.GridView,
+                        onClick = onToggleGridView
+                    )
+                }
             }
         }
 
-        // Result count / status header
+        // Result count / status header (toggle button only shown here during search when chips row is hidden)
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             val headerTitle = when {
                 isSearchMode -> "${stringResource(R.string.action_search)}: \"$searchQuery\""
@@ -336,9 +362,16 @@ fun TvDiscoverScreen(
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
+            if (isSearchMode) {
+                TvStationViewToggleButton(
+                    isGridView = isGridView,
+                    onToggle = onToggleGridView,
+                    modifier = Modifier.focusProperties { start = railFocusRequester }
+                )
+            }
         }
 
-        // 4. Vertical Stations List
+        // 4. Stations Grid / List
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when {
                 isLoading -> {
@@ -374,31 +407,24 @@ fun TvDiscoverScreen(
                 }
                 else -> {
                     val activeListState = if (isSearchMode) searchListState else feedListState
-                    key(isSearchMode) {
-                        LazyColumn(
-                            state = activeListState,
-                            contentPadding = PaddingValues(bottom = 12.dp),
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            itemsIndexed(
-                                items = displayedStations,
-                                key = { index, s -> "${s.StationUuid}_$index" }
-                            ) { index, station ->
-                                TvStationRow(
-                                    station = station,
-                                    isPlaying = playingStationUuid == station.StationUuid,
-                                    isFavorite = favoriteIds.contains(station.StationUuid),
-                                    onClick = {
-                                        station.queue = stationQueue
-                                        onPlayStation(station)
-                                    },
-                                    onOptionsClick = { onStationOptions(station) },
-                                    leadingModifier = Modifier
-                                        .then(if (index == 0) Modifier.focusRequester(firstStationFocus) else Modifier)
-                                        .focusProperties { start = railFocusRequester }
-                                )
-                            }
-                        }
+                    val activeGridState = if (isSearchMode) searchGridState else feedGridState
+                    key(isSearchMode, isGridView) {
+                        TvStationCollection(
+                            stations = displayedStations,
+                            isGridView = isGridView,
+                            playingStationUuid = playingStationUuid,
+                            favoriteIds = favoriteIds,
+                            listState = activeListState,
+                            gridState = activeGridState,
+                            railFocusRequester = railFocusRequester,
+                            firstStationFocusRequester = firstStationFocus,
+                            upFocusRequester = if (!isSearchMode) feedChipsFocusRequester else null,
+                            onStationClick = { station ->
+                                station.queue = stationQueue
+                                onPlayStation(station)
+                            },
+                            onStationOptions = onStationOptions
+                        )
                     }
                 }
             }

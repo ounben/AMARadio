@@ -70,6 +70,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.preference.PreferenceManager
 import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.R
 import com.ounben.amaradio.audio.DynamicRangeCompressionMode
@@ -174,6 +175,19 @@ fun TvAppShell(
     var discoverResetTrigger by rememberSaveable { mutableIntStateOf(0) }
     var isFocusInRail by remember { mutableStateOf(true) }
     var lastBackPressMs by remember { mutableLongStateOf(0L) }
+
+    val tvPrefs = remember(context) { PreferenceManager.getDefaultSharedPreferences(context) }
+    var isStationGridView by rememberSaveable {
+        mutableStateOf(
+            runCatching { tvPrefs.getBoolean("tv_stations_grid_view", true) }.getOrDefault(true)
+        )
+    }
+    val toggleStationGridView = {
+        val next = !isStationGridView
+        isStationGridView = next
+        runCatching { tvPrefs.edit().putBoolean("tv_stations_grid_view", next).apply() }
+        Unit
+    }
 
     // Shared overlays & context dialogs
     var contextRequest by remember { mutableStateOf<TvStationContextRequest?>(null) }
@@ -455,6 +469,8 @@ fun TvAppShell(
                                         searchViewModel = searchViewModel,
                                         playingStationUuid = playerState.currentStation?.StationUuid,
                                         favoriteIds = mainState.favoriteIds,
+                                        isGridView = isStationGridView,
+                                        onToggleGridView = toggleStationGridView,
                                         localCountry = settingsState.localCountry,
                                         onSelectLocalCountry = { code ->
                                             settingsViewModel.updateString("settings_manual_country_code", code)
@@ -474,6 +490,8 @@ fun TvAppShell(
                                         customStationsViewModel = customStationsViewModel,
                                         playingStationUuid = playerState.currentStation?.StationUuid,
                                         favoriteIds = mainState.favoriteIds,
+                                        isGridView = isStationGridView,
+                                        onToggleGridView = toggleStationGridView,
                                         contentFocusRequester = contentFocusRequester,
                                         railFocusRequester = activeRailFocusRequester,
                                         onPlayStation = { playerViewModel.play(it) },
@@ -488,6 +506,8 @@ fun TvAppShell(
                                         trackHistoryViewModel = trackHistoryViewModel,
                                         playingStationUuid = playerState.currentStation?.StationUuid,
                                         favoriteIds = mainState.favoriteIds,
+                                        isGridView = isStationGridView,
+                                        onToggleGridView = toggleStationGridView,
                                         contentFocusRequester = contentFocusRequester,
                                         railFocusRequester = activeRailFocusRequester,
                                         onPlayStation = { playerViewModel.play(it) },

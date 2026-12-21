@@ -9,15 +9,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -53,6 +55,8 @@ fun TvFavoritesScreen(
     customStationsViewModel: CustomStationsViewModel,
     playingStationUuid: String?,
     favoriteIds: Set<String>,
+    isGridView: Boolean = true,
+    onToggleGridView: () -> Unit = {},
     contentFocusRequester: FocusRequester,
     railFocusRequester: FocusRequester,
     onPlayStation: (DataRadioStation) -> Unit,
@@ -69,8 +73,12 @@ fun TvFavoritesScreen(
     var showAddCustomDialog by rememberSaveable { mutableStateOf(false) }
 
     val listState = rememberLazyListState()
+    val gridState = rememberLazyGridState()
+    val chipsFocusRequester = remember { FocusRequester() }
+    val playlistActionsFocusRequester = remember { FocusRequester() }
     LaunchedEffect(showCustomStations, favState.selectedListId) {
         listState.scrollToItem(0)
+        gridState.scrollToItem(0)
     }
     val activePlaylist = remember(favState.favoriteLists, favState.selectedListId) {
         favState.favoriteLists.find { it.id == favState.selectedListId }
@@ -105,11 +113,14 @@ fun TvFavoritesScreen(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Horizontal LazyRow of Playlists + Custom Stations + Creation Actions
+        // Horizontal LazyRow of Playlists + Custom Stations + Creation Actions + View Toggle
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(vertical = 2.dp),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .focusRequester(chipsFocusRequester)
+                .focusRestorer()
         ) {
             item(key = "all_favorites") {
                 TvChip(
@@ -165,13 +176,26 @@ fun TvFavoritesScreen(
                     onClick = { showAddCustomDialog = true }
                 )
             }
+
+            item(key = "toggle_view_mode") {
+                TvChip(
+                    label = stringResource(if (isGridView) R.string.action_list_view else R.string.action_grid_view),
+                    selected = false,
+                    icon = if (isGridView) Icons.AutoMirrored.Filled.List else Icons.Default.GridView,
+                    onClick = onToggleGridView
+                )
+            }
         }
 
         // Playlist Management Bar (when a custom playlist is active)
-        if (!showCustomStations && activePlaylist != null) {
+        val hasPlaylistActions = !showCustomStations && activePlaylist != null
+        if (hasPlaylistActions) {
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(playlistActionsFocusRequester)
+                    .focusRestorer()
             ) {
                 item(key = "rename_playlist") {
                     TvChip(
@@ -218,7 +242,7 @@ fun TvFavoritesScreen(
             )
         }
 
-        // Vertical Station List
+        // Stations Grid / List
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             if (displayedStations.isEmpty()) {
                 Column(
@@ -246,47 +270,40 @@ fun TvFavoritesScreen(
                     }
                 }
             } else {
-                LazyColumn(
-                    state = listState,
-                    contentPadding = PaddingValues(bottom = 12.dp),
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    itemsIndexed(
-                        items = displayedStations,
-                        key = { index, station -> "${station.StationUuid}_$index" }
-                    ) { _, station ->
-                        TvStationRow(
-                            station = station,
-                            isPlaying = playingStationUuid == station.StationUuid,
-                            isFavorite = favoriteIds.contains(station.StationUuid),
-                            onClick = {
-                                val stationToPlay = station.copy().apply {
-                                    playableUrl = station.playableUrl
-                                    queue = when {
-                                        showCustomStations -> app?.customStationManager
-                                        playlistQueue != null -> playlistQueue
-                                        else -> app?.favouriteManager
-                                    }
-                                }
-                                onPlayStation(stationToPlay)
-                            },
-                            onOptionsClick = {
-                                when {
-                                    showCustomStations -> onStationOptions(
-                                        station,
-                                        deleteCustomLabel
-                                    ) { customStationsViewModel.remove(station.StationUuid) }
-                                    activePlaylist != null -> onStationOptions(
-                                        station,
-                                        removeFromPlaylistLabel
-                                    ) { favoritesViewModel.removeStationFromSelectedList(station.StationUuid) }
-                                    else -> onStationOptions(station, null, null)
-                                }
-                            },
-                            leadingModifier = Modifier.focusProperties { start = railFocusRequester }
-                        )
+                TvStationCollection(
+                    stations = displayedStations,
+                    isGridView = isGridView,
+                    playingStationUuid = playingStationUuid,
+                    favoriteIds = favoriteIds,
+                    listState = listState,
+                    gridState = gridState,
+                    railFocusRequester = railFocusRequester,
+                    upFocusRequester = if (hasPlaylistActions) playlistActionsFocusRequester else chipsFocusRequester,
+                    onStationClick = { station ->
+                        val stationToPlay = station.copy().apply {
+                            playableUrl = station.playableUrl
+                            queue = when {
+                                showCustomStations -> app?.customStationManager
+                                playlistQueue != null -> playlistQueue
+                                else -> app?.favouriteManager
+                            }
+                        }
+                        onPlayStation(stationToPlay)
+                    },
+                    onStationOptions = { station ->
+                        when {
+                            showCustomStations -> onStationOptions(
+                                station,
+                                deleteCustomLabel
+                            ) { customStationsViewModel.remove(station.StationUuid) }
+                            activePlaylist != null -> onStationOptions(
+                                station,
+                                removeFromPlaylistLabel
+                            ) { favoritesViewModel.removeStationFromSelectedList(station.StationUuid) }
+                            else -> onStationOptions(station, null, null)
+                        }
                     }
-                }
+                )
             }
         }
     }

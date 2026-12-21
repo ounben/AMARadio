@@ -12,10 +12,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.PlayCircle
@@ -65,6 +67,8 @@ fun TvHistoryScreen(
     trackHistoryViewModel: TrackHistoryViewModel,
     playingStationUuid: String?,
     favoriteIds: Set<String>,
+    isGridView: Boolean = true,
+    onToggleGridView: () -> Unit = {},
     contentFocusRequester: FocusRequester,
     railFocusRequester: FocusRequester,
     onPlayStation: (DataRadioStation) -> Unit,
@@ -83,7 +87,9 @@ fun TvHistoryScreen(
     var selectedTrack by remember { mutableStateOf<TrackHistoryEntry?>(null) }
 
     val stationsListState = rememberLazyListState()
+    val stationsGridState = rememberLazyGridState()
     val tracksListState = rememberLazyListState()
+    val topChipsFocusRequester = remember { FocusRequester() }
     val dateFormat = remember { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT) }
 
     val stationQueue = remember(historyState.filteredStations) {
@@ -104,6 +110,7 @@ fun TvHistoryScreen(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier
                 .fillMaxWidth()
+                .focusRequester(topChipsFocusRequester)
                 .focusRestorer()
         ) {
             item(key = "history_stations_tab") {
@@ -124,6 +131,16 @@ fun TvHistoryScreen(
                     icon = Icons.Default.LibraryMusic,
                     onClick = { selectedSubTab = 1 }
                 )
+            }
+            if (selectedSubTab == 0) {
+                item(key = "history_view_toggle") {
+                    TvChip(
+                        label = stringResource(if (isGridView) R.string.action_list_view else R.string.action_grid_view),
+                        selected = false,
+                        icon = if (isGridView) Icons.AutoMirrored.Filled.List else Icons.Default.GridView,
+                        onClick = onToggleGridView
+                    )
+                }
             }
             item(key = "history_clear_btn") {
                 TvChip(
@@ -149,34 +166,25 @@ fun TvHistoryScreen(
                         )
                     }
                 } else {
-                    LazyColumn(
-                        state = stationsListState,
-                        contentPadding = PaddingValues(bottom = 12.dp),
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .focusRestorer()
-                    ) {
-                        itemsIndexed(
-                            items = historyState.filteredStations,
-                            key = { index, station -> "${station.StationUuid}_$index" }
-                        ) { _, station ->
-                            TvStationRow(
-                                station = station,
-                                isPlaying = playingStationUuid == station.StationUuid,
-                                isFavorite = favoriteIds.contains(station.StationUuid),
-                                onClick = {
-                                    station.queue = stationQueue
-                                    onPlayStation(station)
-                                },
-                                onOptionsClick = {
-                                    onStationOptions(station, deleteLabel) {
-                                        app.historyManager.remove(station.StationUuid)
-                                    }
-                                },
-                                leadingModifier = Modifier.focusProperties { start = railFocusRequester }
-                            )
+                    TvStationCollection(
+                        stations = historyState.filteredStations,
+                        isGridView = isGridView,
+                        playingStationUuid = playingStationUuid,
+                        favoriteIds = favoriteIds,
+                        listState = stationsListState,
+                        gridState = stationsGridState,
+                        railFocusRequester = railFocusRequester,
+                        upFocusRequester = topChipsFocusRequester,
+                        onStationClick = { station ->
+                            station.queue = stationQueue
+                            onPlayStation(station)
+                        },
+                        onStationOptions = { station ->
+                            onStationOptions(station, deleteLabel) {
+                                app.historyManager.remove(station.StationUuid)
+                            }
                         }
-                    }
+                    )
                 }
             } else {
                 if (tracks.itemCount == 0) {

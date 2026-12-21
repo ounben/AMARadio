@@ -20,6 +20,7 @@ import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -31,12 +32,21 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.itemsIndexed as gridItemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
@@ -62,7 +72,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -89,6 +101,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -550,6 +563,244 @@ fun TvStationRow(
 }
 
 /**
+ * Compact 10-foot toggle button for quickly switching station screens between Grid and List view.
+ */
+@Composable
+fun TvStationViewToggleButton(
+    isGridView: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    TvFocusableSurface(
+        onClick = onToggle,
+        shape = RoundedCornerShape(4.dp),
+        unfocusedColor = MaterialTheme.colorScheme.surfaceVariant,
+        selectedColor = MaterialTheme.colorScheme.surfaceVariant,
+        focusedColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+        modifier = modifier.defaultMinSize(minHeight = 36.dp)
+    ) { isFocused ->
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Icon(
+                imageVector = if (isGridView) Icons.AutoMirrored.Filled.List else Icons.Default.GridView,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+                tint = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = stringResource(if (isGridView) R.string.action_list_view else R.string.action_grid_view),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = if (isFocused) FontWeight.Bold else FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1
+            )
+        }
+    }
+}
+
+/**
+ * 10-foot station grid card with solid opaque AMARadio surfaces, crisp white focus border,
+ * amber active playback accent, favorite star badge, and Long-Press / Menu-key options trigger.
+ */
+@Composable
+fun TvStationGridCard(
+    station: DataRadioStation,
+    isPlaying: Boolean,
+    isFavorite: Boolean,
+    onClick: () -> Unit,
+    onOptionsClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val flagEmoji = remember(station.CountryCode) { EmojiUtils.getFlagEmoji(station.CountryCode) ?: "" }
+    val tagsText = remember(station.TagsAll) {
+        station.TagsAll
+            .replace('\n', ' ')
+            .replace('\r', ' ')
+            .split(",")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .joinToString(", ")
+    }
+    val metaLine = remember(flagEmoji, tagsText, station.CountryCode) {
+        when {
+            flagEmoji.isNotEmpty() && tagsText.isNotEmpty() -> "$flagEmoji $tagsText"
+            tagsText.isNotEmpty() -> tagsText
+            flagEmoji.isNotEmpty() -> flagEmoji
+            else -> station.CountryCode.trim()
+        }
+    }
+
+    TvFocusableSurface(
+        onClick = onClick,
+        onLongClick = onOptionsClick,
+        selected = isPlaying,
+        shape = RoundedCornerShape(4.dp),
+        unfocusedColor = MaterialTheme.colorScheme.surfaceVariant,
+        selectedColor = MaterialTheme.colorScheme.surfaceVariant,
+        focusedColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+        modifier = modifier.fillMaxWidth()
+    ) { _ ->
+        Box(modifier = Modifier.fillMaxWidth()) {
+            if (isFavorite) {
+                Icon(
+                    imageVector = Icons.Filled.Star,
+                    contentDescription = stringResource(R.string.accessibility_favorite_selected),
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .size(18.dp),
+                    tint = MaterialTheme.colorScheme.primary
+                )
+            }
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.Start
+            ) {
+                StationIcon(
+                    stationName = station.Name,
+                    stationUuid = station.StationUuid,
+                    iconUrl = station.IconUrl,
+                    modifier = Modifier
+                        .size(76.dp)
+                        .align(Alignment.CenterHorizontally),
+                    cornerRadius = 4.dp
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = station.Name.ifBlank { station.StreamUrl },
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isPlaying) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Start,
+                    minLines = 2,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = metaLine.ifBlank { " " },
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Start,
+                    minLines = 1,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Shared 10-foot station container supporting both Grid View (default on TV) and List View
+ * with deterministic D-Pad rail exit (column 0 in Grid, every row in List) and focus restoration.
+ */
+@Composable
+fun TvStationCollection(
+    stations: List<DataRadioStation>,
+    isGridView: Boolean,
+    playingStationUuid: String?,
+    favoriteIds: Set<String>,
+    listState: LazyListState,
+    gridState: LazyGridState,
+    railFocusRequester: FocusRequester,
+    onStationClick: (DataRadioStation) -> Unit,
+    onStationOptions: (DataRadioStation) -> Unit,
+    modifier: Modifier = Modifier,
+    firstStationFocusRequester: FocusRequester? = null,
+    upFocusRequester: FocusRequester? = null
+) {
+    if (isGridView) {
+        BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+            val gridColumns = maxOf(3, (maxWidth / 150.dp).toInt())
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(gridColumns),
+                state = gridState,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                contentPadding = PaddingValues(top = 2.dp, bottom = 12.dp),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .focusRestorer()
+            ) {
+                gridItemsIndexed(
+                    items = stations,
+                    key = { index, s -> "${s.StationUuid}_$index" }
+                ) { index, station ->
+                    val isFirstColumn = index % gridColumns == 0
+                    val isFirstRow = index < gridColumns
+                    val cardModifier = Modifier
+                        .then(
+                            if (index == 0 && firstStationFocusRequester != null) {
+                                Modifier.focusRequester(firstStationFocusRequester)
+                            } else {
+                                Modifier
+                            }
+                        )
+                        .then(
+                            if (isFirstColumn || (isFirstRow && upFocusRequester != null)) {
+                                Modifier.focusProperties {
+                                    if (isFirstColumn) start = railFocusRequester
+                                    if (isFirstRow && upFocusRequester != null) up = upFocusRequester
+                                }
+                            } else {
+                                Modifier
+                            }
+                        )
+                    TvStationGridCard(
+                        station = station,
+                        isPlaying = playingStationUuid == station.StationUuid,
+                        isFavorite = favoriteIds.contains(station.StationUuid),
+                        onClick = { onStationClick(station) },
+                        onOptionsClick = { onStationOptions(station) },
+                        modifier = cardModifier
+                    )
+                }
+            }
+        }
+    } else {
+        LazyColumn(
+            state = listState,
+            contentPadding = PaddingValues(bottom = 12.dp),
+            modifier = modifier
+                .fillMaxSize()
+                .focusRestorer()
+        ) {
+            itemsIndexed(
+                items = stations,
+                key = { index, s -> "${s.StationUuid}_$index" }
+            ) { index, station ->
+                TvStationRow(
+                    station = station,
+                    isPlaying = playingStationUuid == station.StationUuid,
+                    isFavorite = favoriteIds.contains(station.StationUuid),
+                    onClick = { onStationClick(station) },
+                    onOptionsClick = { onStationOptions(station) },
+                    leadingModifier = Modifier
+                        .then(
+                            if (index == 0 && firstStationFocusRequester != null) {
+                                Modifier.focusRequester(firstStationFocusRequester)
+                            } else {
+                                Modifier
+                            }
+                        )
+                        .focusProperties {
+                            start = railFocusRequester
+                            if (index == 0 && upFocusRequester != null) up = upFocusRequester
+                        }
+                )
+            }
+        }
+    }
+}
+
+/**
  * Allows typing directly from a hardware/emulator keyboard on a focused click-to-edit field.
  */
 fun Modifier.tvDirectTypingInterceptor(
@@ -599,6 +850,7 @@ fun TvDirectInputBar(
     placeholder: String,
     modifier: Modifier = Modifier,
     focusRequester: FocusRequester = remember { FocusRequester() },
+    downFocusRequester: FocusRequester? = null,
     imeAction: ImeAction = ImeAction.Search,
     showVoiceButton: Boolean = false,
     onSubmit: () -> Unit = {},
@@ -685,6 +937,13 @@ fun TvDirectInputBar(
                     .weight(1f)
                     .defaultMinSize(minHeight = 48.dp)
                     .focusRequester(focusRequester)
+                    .then(
+                        if (downFocusRequester != null) {
+                            Modifier.focusProperties { down = downFocusRequester }
+                        } else {
+                            Modifier
+                        }
+                    )
                     .tvDirectTypingInterceptor(
                         currentText = value,
                         onTextChange = onValueChange,
@@ -831,7 +1090,12 @@ fun TvDirectInputBar(
                 icon = Icons.Default.Clear,
                 contentDescription = stringResource(R.string.accessibility_clear_text),
                 onClick = { onValueChange("") },
-                size = 48.dp
+                size = 48.dp,
+                modifier = if (downFocusRequester != null) {
+                    Modifier.focusProperties { down = downFocusRequester }
+                } else {
+                    Modifier
+                }
             )
         }
 
@@ -843,7 +1107,12 @@ fun TvDirectInputBar(
                     runCatching { voiceLauncher.launch(voiceIntent) }
                 },
                 highlighted = false,
-                size = 48.dp
+                size = 48.dp,
+                modifier = if (downFocusRequester != null) {
+                    Modifier.focusProperties { down = downFocusRequester }
+                } else {
+                    Modifier
+                }
             )
         }
     }
