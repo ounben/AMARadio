@@ -3,14 +3,46 @@ package com.ounben.amaradio
 import android.content.Context
 import android.util.Log
 import com.ounben.amaradio.database.toCustomEntity
+import com.ounben.amaradio.database.toDataStation
 import com.ounben.amaradio.station.DataRadioStation
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.security.MessageDigest
+import java.util.Date
 import java.util.UUID
 
 class CustomStationManager(ctx: Context) : StationSaveManager(ctx) {
+
+    private val orderPersister = SerializedOrderPersister<List<DataRadioStation>>(
+        scope = scope,
+        dispatcher = Dispatchers.IO,
+        onError = { t -> Log.e(TAG, "Failed to persist custom station order", t) }
+    ) { orderedStations ->
+        val existing = userDb.customStationDao().getAllCustomStations()
+        val existingByUuid = existing.associateBy { it.StationUuid }
+        val seen = HashSet<String>(orderedStations.size)
+        val merged = ArrayList<com.ounben.amaradio.database.user.CustomStationEntity>(
+            maxOf(orderedStations.size, existing.size)
+        )
+        val fallbackAddedAt = Date()
+        for (station in orderedStations) {
+            if (!seen.add(station.StationUuid)) continue
+            val prev = existingByUuid[station.StationUuid]
+            merged.add(
+                station.toCustomEntity(merged.size).copy(
+                    addedAt = prev?.addedAt ?: fallbackAddedAt
+                )
+            )
+        }
+        for (prev in existing) {
+            if (seen.add(prev.StationUuid)) {
+                merged.add(prev.copy(displayOrder = merged.size))
+            }
+        }
+        userDb.customStationDao().updateAll(merged)
+    }
 
     override fun getSaveId(): String = "custom"
 
@@ -58,7 +90,7 @@ class CustomStationManager(ctx: Context) : StationSaveManager(ctx) {
         }
     }
 
-    private fun DataRadioStation.toFavoriteEntitySync(order: Int, addedAt: java.util.Date) = com.ounben.amaradio.database.user.FavoriteEntity(
+    private fun DataRadioStation.toFavoriteEntitySync(order: Int, addedAt: Date) = com.ounben.amaradio.database.user.FavoriteEntity(
         StationUuid = StationUuid, Name = Name, Url = StreamUrl, Favicon = IconUrl,
         Homepage = HomePageUrl, Country = Country, CountryCode = CountryCode, 
         Tags = TagsAll, Language = Language, Codec = Codec, Bitrate = Bitrate,
@@ -68,7 +100,7 @@ class CustomStationManager(ctx: Context) : StationSaveManager(ctx) {
         addedAt = addedAt, displayOrder = order
     )
 
-    private fun DataRadioStation.toHistoryEntitySync(lastPlayedAt: java.util.Date) = com.ounben.amaradio.database.user.HistoryEntity(
+    private fun DataRadioStation.toHistoryEntitySync(lastPlayedAt: Date) = com.ounben.amaradio.database.user.HistoryEntity(
         StationUuid = StationUuid, Name = Name, Url = StreamUrl, Favicon = IconUrl,
         Homepage = HomePageUrl, Country = Country, CountryCode = CountryCode, 
         Tags = TagsAll, Language = Language, Codec = Codec, Bitrate = Bitrate,
@@ -97,19 +129,22 @@ class CustomStationManager(ctx: Context) : StationSaveManager(ctx) {
     }
 
     override fun persistOrder(stations: List<DataRadioStation>) {
-        scope.launch(Dispatchers.IO) {
-            try {
-                val entities = stations.mapIndexed { index, station ->
-                    station.toCustomEntity(index)
-                }
-                userDb.customStationDao().updateAll(entities)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (t: Throwable) {
-                Log.e(TAG, "Failed to persist custom station order", t)
-            }
-        }
+        val snapshot = stations.toList()
+        val mergedOptimistic = mergeOptimisticStationOrder(snapshot, getList())
+        updateInMem(mergedOptimistic)
+        orderPersister.submit(snapshot)
     }
+
+    override suspend fun awaitPendingPersistence() {
+        orderPersister.awaitIdle()
+    }
+
+    override suspend fun getOrderedStationsFromDb(): List<DataRadioStation> =
+        withContext(Dispatchers.IO) {
+            awaitLoaded()
+            awaitPendingPersistence()
+            userDb.customStationDao().getAllCustomStations().map { it.toDataStation() }
+        }
 
     companion object {
         private const val TAG = "CustomStationManager"

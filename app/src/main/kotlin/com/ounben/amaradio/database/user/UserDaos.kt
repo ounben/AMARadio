@@ -5,10 +5,10 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface FavoriteDao {
-    @Query("SELECT * FROM station_favourite ORDER BY displayOrder ASC")
+    @Query("SELECT * FROM station_favourite ORDER BY displayOrder ASC, addedAt ASC")
     fun getAllFavoritesFlow(): Flow<List<FavoriteEntity>>
 
-    @Query("SELECT * FROM station_favourite ORDER BY displayOrder ASC")
+    @Query("SELECT * FROM station_favourite ORDER BY displayOrder ASC, addedAt ASC")
     suspend fun getAllFavorites(): List<FavoriteEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -105,10 +105,10 @@ interface FilterTabDao {
 
 @Dao
 interface CustomStationDao {
-    @Query("SELECT * FROM custom_station ORDER BY displayOrder ASC")
+    @Query("SELECT * FROM custom_station ORDER BY displayOrder ASC, addedAt ASC")
     fun getAllCustomStationsFlow(): Flow<List<CustomStationEntity>>
 
-    @Query("SELECT * FROM custom_station ORDER BY displayOrder ASC")
+    @Query("SELECT * FROM custom_station ORDER BY displayOrder ASC, addedAt ASC")
     suspend fun getAllCustomStations(): List<CustomStationEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

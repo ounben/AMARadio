@@ -1082,6 +1082,7 @@ fun ReorderableStationList(
     onFavoriteClick: (DataRadioStation) -> Unit,
     isFavorite: (String) -> Boolean,
     onReorder: (List<DataRadioStation>) -> Unit,
+    reorderEnabled: Boolean = true,
     onDeleteClick: ((DataRadioStation) -> Unit)? = null,
     onLongClick: ((DataRadioStation) -> Unit)? = null,
     activePlaylistName: String? = null,
@@ -1096,12 +1097,36 @@ fun ReorderableStationList(
     val stationsLocal = remember { mutableStateListOf<DataRadioStation>() }
     var stationWithOptions by rememberSaveable { mutableStateOf<DataRadioStation?>(null) }
     var stationToMove by remember { mutableStateOf<Pair<Int, DataRadioStation>?>(null) }
+    var isDraggingAny by remember { mutableStateOf(false) }
+    var hasPendingDragOrder by remember { mutableStateOf(false) }
+    var lastSubmittedOrderUuids by remember { mutableStateOf<List<String>?>(null) }
     
     val listState = rememberLazyListState()
     val gridState = rememberLazyGridState()
     val firstItemFocusRequester = remember { FocusRequester() }
 
-    LaunchedEffect(stations) {
+    val commitOrder: (List<DataRadioStation>) -> Unit = { newOrder ->
+        if (reorderEnabled) {
+            lastSubmittedOrderUuids = newOrder.map { it.StationUuid }
+            onReorder(newOrder)
+        }
+    }
+
+    LaunchedEffect(stations, isDraggingAny) {
+        if (isDraggingAny) return@LaunchedEffect
+        val incomingUuids = stations.map { it.StationUuid }
+        val pendingUuids = lastSubmittedOrderUuids
+        if (pendingUuids != null) {
+            if (incomingUuids == pendingUuids) {
+                lastSubmittedOrderUuids = null
+            } else if (incomingUuids.size == pendingUuids.size && incomingUuids.toSet() == pendingUuids.toSet()) {
+                // Waiting for our just-submitted order to round-trip through ViewModel
+                return@LaunchedEffect
+            } else {
+                // Membership changed (added/removed/filtered), accept incoming list
+                lastSubmittedOrderUuids = null
+            }
+        }
         if (stationsLocal.toList() != stations) {
             stationsLocal.clear()
             stationsLocal.addAll(stations)
@@ -1136,8 +1161,9 @@ fun ReorderableStationList(
 
     if (isGrid) {
         val reorderableState = rememberReorderableLazyGridState(gridState) { from, to ->
+            if (!reorderEnabled) return@rememberReorderableLazyGridState
             stationsLocal.add(to.index, stationsLocal.removeAt(from.index))
-            onReorder(stationsLocal.toList())
+            hasPendingDragOrder = true
         }
         val columnCount = rememberGridColumnCount(gridState)
 
@@ -1154,26 +1180,28 @@ fun ReorderableStationList(
                 ReorderableItem(reorderableState, key = station.StationUuid) { isDragging ->
                     val itemScope = this
                     val reorderLabel = stringResource(R.string.accessibility_reorder_station, station.Name)
-                    val customActionsList = remember(index, stationsLocal.size, moveToTopLabel, moveUpLabel, moveDownLabel) {
+                    val customActionsList = remember(index, stationsLocal.size, moveToTopLabel, moveUpLabel, moveDownLabel, reorderEnabled) {
                         val list = mutableListOf<CustomAccessibilityAction>()
-                        if (index > 0) {
-                            list.add(CustomAccessibilityAction(label = moveToTopLabel) {
-                                stationsLocal.add(0, stationsLocal.removeAt(index))
-                                onReorder(stationsLocal.toList())
-                                true
-                            })
-                            list.add(CustomAccessibilityAction(label = moveUpLabel) {
-                                stationsLocal.add(index - 1, stationsLocal.removeAt(index))
-                                onReorder(stationsLocal.toList())
-                                true
-                            })
-                        }
-                        if (index < stationsLocal.lastIndex) {
-                            list.add(CustomAccessibilityAction(label = moveDownLabel) {
-                                stationsLocal.add(index + 1, stationsLocal.removeAt(index))
-                                onReorder(stationsLocal.toList())
-                                true
-                            })
+                        if (reorderEnabled) {
+                            if (index > 0) {
+                                list.add(CustomAccessibilityAction(label = moveToTopLabel) {
+                                    stationsLocal.add(0, stationsLocal.removeAt(index))
+                                    commitOrder(stationsLocal.toList())
+                                    true
+                                })
+                                list.add(CustomAccessibilityAction(label = moveUpLabel) {
+                                    stationsLocal.add(index - 1, stationsLocal.removeAt(index))
+                                    commitOrder(stationsLocal.toList())
+                                    true
+                                })
+                            }
+                            if (index < stationsLocal.lastIndex) {
+                                list.add(CustomAccessibilityAction(label = moveDownLabel) {
+                                    stationsLocal.add(index + 1, stationsLocal.removeAt(index))
+                                    commitOrder(stationsLocal.toList())
+                                    true
+                                })
+                            }
                         }
                         list
                     }
@@ -1201,27 +1229,43 @@ fun ReorderableStationList(
                             showFavoriteIcon = showFavoriteIcon,
                             focusRequester = if (index == 0) firstItemFocusRequester else null,
                             itemCollectionInfo = gridItemCollectionInfo(index, columnCount),
-                            dragHandle = { dragModifier ->
-                                with(itemScope) {
-                                    Box(
-                                        modifier = dragModifier
-                                            .size(48.dp)
-                                            .clickable(role = Role.Button) { stationToMove = index to station }
-                                            .draggableHandle()
-                                            .semantics(mergeDescendants = true) {
-                                                contentDescription = reorderLabel
-                                                customActions = customActionsList
-                                            },
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.DragHandle,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.onSurface,
-                                            modifier = Modifier.size(24.dp)
-                                        )
+                            dragHandle = if (reorderEnabled) {
+                                { dragModifier ->
+                                    with(itemScope) {
+                                        Box(
+                                            modifier = dragModifier
+                                                .size(48.dp)
+                                                .clickable(role = Role.Button) { stationToMove = index to station }
+                                                .draggableHandle(
+                                                    onDragStarted = {
+                                                        isDraggingAny = true
+                                                        hasPendingDragOrder = false
+                                                    },
+                                                    onDragStopped = {
+                                                        isDraggingAny = false
+                                                        if (hasPendingDragOrder) {
+                                                            hasPendingDragOrder = false
+                                                            commitOrder(stationsLocal.toList())
+                                                        }
+                                                    }
+                                                )
+                                                .semantics(mergeDescendants = true) {
+                                                    contentDescription = reorderLabel
+                                                    customActions = customActionsList
+                                                },
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.DragHandle,
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.onSurface,
+                                                modifier = Modifier.size(24.dp)
+                                            )
+                                        }
                                     }
                                 }
+                            } else {
+                                null
                             }
                         )
                     }
@@ -1230,8 +1274,9 @@ fun ReorderableStationList(
         }
     } else {
         val reorderableState = rememberReorderableLazyListState(listState) { from, to ->
+            if (!reorderEnabled) return@rememberReorderableLazyListState
             stationsLocal.add(to.index, stationsLocal.removeAt(from.index))
-            onReorder(stationsLocal.toList())
+            hasPendingDragOrder = true
         }
 
         BoxWithConstraints(modifier = modifier.fillMaxSize()) {
@@ -1249,26 +1294,28 @@ fun ReorderableStationList(
                     val elevation by animateDpAsState(if (isDragging) 8.dp else 0.dp)
                     val reorderLabel = stringResource(R.string.accessibility_reorder_station, station.Name)
 
-                    val customActionsList = remember(index, stationsLocal.size, moveToTopLabel, moveUpLabel, moveDownLabel) {
+                    val customActionsList = remember(index, stationsLocal.size, moveToTopLabel, moveUpLabel, moveDownLabel, reorderEnabled) {
                         val list = mutableListOf<CustomAccessibilityAction>()
-                        if (index > 0) {
-                            list.add(CustomAccessibilityAction(label = moveToTopLabel) {
-                                stationsLocal.add(0, stationsLocal.removeAt(index))
-                                onReorder(stationsLocal.toList())
-                                true
-                            })
-                            list.add(CustomAccessibilityAction(label = moveUpLabel) {
-                                stationsLocal.add(index - 1, stationsLocal.removeAt(index))
-                                onReorder(stationsLocal.toList())
-                                true
-                            })
-                        }
-                        if (index < stationsLocal.lastIndex) {
-                            list.add(CustomAccessibilityAction(label = moveDownLabel) {
-                                stationsLocal.add(index + 1, stationsLocal.removeAt(index))
-                                onReorder(stationsLocal.toList())
-                                true
-                            })
+                        if (reorderEnabled) {
+                            if (index > 0) {
+                                list.add(CustomAccessibilityAction(label = moveToTopLabel) {
+                                    stationsLocal.add(0, stationsLocal.removeAt(index))
+                                    commitOrder(stationsLocal.toList())
+                                    true
+                                })
+                                list.add(CustomAccessibilityAction(label = moveUpLabel) {
+                                    stationsLocal.add(index - 1, stationsLocal.removeAt(index))
+                                    commitOrder(stationsLocal.toList())
+                                    true
+                                })
+                            }
+                            if (index < stationsLocal.lastIndex) {
+                                list.add(CustomAccessibilityAction(label = moveDownLabel) {
+                                    stationsLocal.add(index + 1, stationsLocal.removeAt(index))
+                                    commitOrder(stationsLocal.toList())
+                                    true
+                                })
+                            }
                         }
                         list
                     }
@@ -1298,28 +1345,44 @@ fun ReorderableStationList(
                                 showFavoriteIcon = showFavoriteIcon,
                                 focusRequester = if (index == 0) firstItemFocusRequester else null,
                                 itemCollectionInfo = listItemCollectionInfo(index),
-                                dragHandle = { dragModifier ->
-                                    with(itemScope) {
-                                        Box(
-                                            modifier = dragModifier
-                                                .width(56.dp)
-                                                .heightIn(min = 48.dp)
-                                                .clickable(role = Role.Button) { stationToMove = index to station }
-                                                .draggableHandle()
-                                                .semantics(mergeDescendants = true) {
-                                                    contentDescription = reorderLabel
-                                                    customActions = customActionsList
-                                                },
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Default.DragHandle,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.onSurface,
-                                                modifier = Modifier.size(24.dp)
-                                            )
+                                dragHandle = if (reorderEnabled) {
+                                    { dragModifier ->
+                                        with(itemScope) {
+                                            Box(
+                                                modifier = dragModifier
+                                                    .width(56.dp)
+                                                    .heightIn(min = 48.dp)
+                                                    .clickable(role = Role.Button) { stationToMove = index to station }
+                                                    .draggableHandle(
+                                                        onDragStarted = {
+                                                            isDraggingAny = true
+                                                            hasPendingDragOrder = false
+                                                        },
+                                                        onDragStopped = {
+                                                            isDraggingAny = false
+                                                            if (hasPendingDragOrder) {
+                                                                hasPendingDragOrder = false
+                                                                commitOrder(stationsLocal.toList())
+                                                            }
+                                                        }
+                                                    )
+                                                    .semantics(mergeDescendants = true) {
+                                                        contentDescription = reorderLabel
+                                                        customActions = customActionsList
+                                                    },
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Default.DragHandle,
+                                                    contentDescription = null,
+                                                    tint = MaterialTheme.colorScheme.onSurface,
+                                                    modifier = Modifier.size(24.dp)
+                                                )
+                                            }
                                         }
                                     }
+                                } else {
+                                    null
                                 }
                             )
                             HorizontalDivider(
@@ -1342,7 +1405,7 @@ fun ReorderableStationList(
             allStations = stationsLocal.toList(),
             onPositionSelected = { targetIndex ->
                 stationsLocal.add(targetIndex, stationsLocal.removeAt(currentIndex))
-                onReorder(stationsLocal.toList())
+                commitOrder(stationsLocal.toList())
                 stationToMove = null
             },
             onDismiss = { stationToMove = null }

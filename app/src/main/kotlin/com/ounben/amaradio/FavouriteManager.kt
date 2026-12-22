@@ -7,18 +7,98 @@ import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
 import android.os.Build
 import android.util.Log
+import com.ounben.amaradio.database.toDataStation
 import com.ounben.amaradio.database.user.FavoriteEntity
 import com.ounben.amaradio.station.DataRadioStation
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Date
 import kotlin.math.min
+
+internal fun buildReorderedFavoriteEntities(
+    orderedStations: List<DataRadioStation>,
+    existingEntities: List<FavoriteEntity>,
+    fallbackAddedAt: Date = Date()
+): List<FavoriteEntity> {
+    val existingByUuid = existingEntities.associateBy { it.StationUuid }
+    val seen = HashSet<String>(orderedStations.size)
+    val merged = ArrayList<FavoriteEntity>(maxOf(orderedStations.size, existingEntities.size))
+
+    for (station in orderedStations) {
+        if (!seen.add(station.StationUuid)) continue
+        val existing = existingByUuid[station.StationUuid]
+        merged.add(
+            FavoriteEntity(
+                StationUuid = station.StationUuid,
+                Name = station.Name,
+                Url = station.StreamUrl,
+                Favicon = station.IconUrl,
+                Homepage = station.HomePageUrl,
+                Country = station.Country,
+                CountryCode = station.CountryCode,
+                Tags = station.TagsAll,
+                Language = station.Language,
+                Codec = station.Codec,
+                Bitrate = station.Bitrate,
+                Votes = station.Votes,
+                Subcountry = station.State,
+                clickcount = station.ClickCount,
+                ClickTrend = station.ClickTrend,
+                LastChangeTime = station.LastChangeTime,
+                Creation = station.Creation,
+                ChangeUuid = station.ChangeUuid,
+                LastCheckOkTime = station.LastCheckOkTime,
+                addedAt = existing?.addedAt ?: fallbackAddedAt,
+                displayOrder = merged.size
+            )
+        )
+    }
+
+    // Preserve any existing favorites not in orderedStations (e.g. concurrent add or filtered view)
+    for (existing in existingEntities) {
+        if (seen.add(existing.StationUuid)) {
+            merged.add(existing.copy(displayOrder = merged.size))
+        }
+    }
+
+    return merged
+}
+
+internal fun mergeOptimisticStationOrder(
+    orderedStations: List<DataRadioStation>,
+    currentStations: List<DataRadioStation>
+): List<DataRadioStation> {
+    val seen = HashSet<String>(orderedStations.size)
+    val merged = ArrayList<DataRadioStation>(maxOf(orderedStations.size, currentStations.size))
+    for (station in orderedStations) {
+        if (seen.add(station.StationUuid)) {
+            merged.add(station)
+        }
+    }
+    for (existing in currentStations) {
+        if (seen.add(existing.StationUuid)) {
+            merged.add(existing)
+        }
+    }
+    return merged
+}
 
 class FavouriteManager(ctx: Context) : StationSaveManager(ctx) {
 
     companion object {
         private const val TAG = "FavouriteManager"
+    }
+
+    private val orderPersister = SerializedOrderPersister<List<DataRadioStation>>(
+        scope = scope,
+        dispatcher = Dispatchers.IO,
+        onError = { t -> Log.e(TAG, "Failed to persist favourites order", t) }
+    ) { orderedStations ->
+        val existing = userDb.favoriteDao().getAllFavorites()
+        val entities = buildReorderedFavoriteEntities(orderedStations, existing)
+        userDb.favoriteDao().updateAll(entities)
     }
 
     override fun getSaveId(): String {
@@ -44,29 +124,22 @@ class FavouriteManager(ctx: Context) : StationSaveManager(ctx) {
     }
 
     override fun persistOrder(stations: List<DataRadioStation>) {
-        scope.launch(Dispatchers.IO) {
-            try {
-                val entities = stations.mapIndexed { index, station ->
-                    station.toFavoriteEntityInternal(index)
-                }
-                userDb.favoriteDao().updateAll(entities)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (t: Throwable) {
-                Log.e(TAG, "Failed to persist favourites order", t)
-            }
-        }
+        val snapshot = stations.toList()
+        val mergedOptimistic = mergeOptimisticStationOrder(snapshot, getList())
+        updateInMem(mergedOptimistic)
+        orderPersister.submit(snapshot)
     }
 
-    private fun DataRadioStation.toFavoriteEntityInternal(order: Int) = FavoriteEntity(
-        StationUuid = StationUuid, Name = Name, Url = StreamUrl, Favicon = IconUrl,
-        Homepage = HomePageUrl, Country = Country, CountryCode = CountryCode, 
-        Tags = TagsAll, Language = Language, Codec = Codec, Bitrate = Bitrate,
-        Votes = Votes, Subcountry = State, clickcount = ClickCount, 
-        ClickTrend = ClickTrend, LastChangeTime = LastChangeTime, 
-        Creation = Creation, ChangeUuid = ChangeUuid, LastCheckOkTime = LastCheckOkTime,
-        addedAt = Date(), displayOrder = order
-    )
+    override suspend fun awaitPendingPersistence() {
+        orderPersister.awaitIdle()
+    }
+
+    override suspend fun getOrderedStationsFromDb(): List<DataRadioStation> =
+        withContext(Dispatchers.IO) {
+            awaitLoaded()
+            awaitPendingPersistence()
+            userDb.favoriteDao().getAllFavorites().map { it.toDataStation() }
+        }
 
     init {
         stationStatusListener = object : StationStatusListener {

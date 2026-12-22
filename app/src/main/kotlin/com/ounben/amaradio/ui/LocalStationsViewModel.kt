@@ -250,6 +250,7 @@ class LocalStationsViewModel(application: Application, private val type: LocalMa
     }
 
     fun updateAllOrder(stations: List<DataRadioStation>) {
+        if (_query.value.isNotEmpty()) return
         try {
             val activeListId = if (type == LocalManagerType.FAVOURITES) _selectedListId.value else null
             if (activeListId != null) {

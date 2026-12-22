@@ -370,6 +370,7 @@ private fun StarredStationsListPane(
                 onFavoriteClick = onFavoriteClick,
                 isFavorite = isFavorite,
                 onReorder = onReorder,
+                reorderEnabled = favUiState.query.isEmpty(),
                 activePlaylistName = activePlaylist?.name,
                 onRemoveFromPlaylistClick = if (activePlaylist != null) {
                     { station -> onRemoveFromPlaylist(station.StationUuid) }

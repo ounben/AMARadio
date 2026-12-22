@@ -75,14 +75,14 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                     try {
                         val success = withContext(Dispatchers.IO) {
                             try {
-                                val os = contentResolver.openOutputStream(uri)
+                                val os = BackupFileHelper.openTruncatingOutputStream(this@ActivityMain, uri)
                                 if (os == null) {
                                     Log.e("MAIN", "Failed to open output stream for M3U export: $uri")
                                     false
                                 } else {
                                     os.use { stream ->
                                         val writer = stream.bufferedWriter(Charsets.UTF_8)
-                                        app.favouriteManager.exportM3U(writer)
+                                        app.favouriteManager.exportM3UFromDb(writer)
                                     }
                                 }
                             } catch (e: CancellationException) {
@@ -755,7 +755,7 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                     mimeType = "audio/x-mpegurl",
                     chooserTitle = getString(R.string.nav_item_save_playlist)
                 ) { stream ->
-                    app.favouriteManager.exportM3U(stream.bufferedWriter(Charsets.UTF_8))
+                    app.favouriteManager.exportM3UFromDb(stream.bufferedWriter(Charsets.UTF_8))
                 }
                 when (result) {
                     is BackupFileHelper.FallbackExportResult.SavedToDownloads -> {

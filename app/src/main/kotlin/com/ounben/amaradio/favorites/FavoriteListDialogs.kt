@@ -458,8 +458,28 @@ fun ManageFavoriteListsDialog(
 ) {
     val listsLocal = remember { mutableStateListOf<FavoriteListEntity>() }
     var listToMove by remember { mutableStateOf<Pair<Int, FavoriteListEntity>?>(null) }
+    var isDraggingAny by remember { mutableStateOf(false) }
+    var hasPendingDragOrder by remember { mutableStateOf(false) }
+    var lastSubmittedIds by remember { mutableStateOf<List<String>?>(null) }
 
-    LaunchedEffect(lists) {
+    val commitListsOrder: (List<FavoriteListEntity>) -> Unit = { newOrder ->
+        lastSubmittedIds = newOrder.map { it.id }
+        onReorder(newOrder)
+    }
+
+    LaunchedEffect(lists, isDraggingAny) {
+        if (isDraggingAny) return@LaunchedEffect
+        val incomingIds = lists.map { it.id }
+        val pendingIds = lastSubmittedIds
+        if (pendingIds != null) {
+            if (incomingIds == pendingIds) {
+                lastSubmittedIds = null
+            } else if (incomingIds.size == pendingIds.size && incomingIds.toSet() == pendingIds.toSet()) {
+                return@LaunchedEffect
+            } else {
+                lastSubmittedIds = null
+            }
+        }
         if (listsLocal.toList() != lists) {
             listsLocal.clear()
             listsLocal.addAll(lists)
@@ -469,7 +489,7 @@ fun ManageFavoriteListsDialog(
     val lazyListState = rememberLazyListState()
     val reorderableState = rememberReorderableLazyListState(lazyListState) { from, to ->
         listsLocal.add(to.index, listsLocal.removeAt(from.index))
-        onReorder(listsLocal.toList())
+        hasPendingDragOrder = true
     }
 
     val moveToTopLabel = stringResource(R.string.action_move_to_top)
@@ -517,19 +537,19 @@ fun ManageFavoriteListsDialog(
                                     if (index > 0) {
                                         actions.add(CustomAccessibilityAction(label = moveToTopLabel) {
                                             listsLocal.add(0, listsLocal.removeAt(index))
-                                            onReorder(listsLocal.toList())
+                                            commitListsOrder(listsLocal.toList())
                                             true
                                         })
                                         actions.add(CustomAccessibilityAction(label = moveUpLabel) {
                                             listsLocal.add(index - 1, listsLocal.removeAt(index))
-                                            onReorder(listsLocal.toList())
+                                            commitListsOrder(listsLocal.toList())
                                             true
                                         })
                                     }
                                     if (index < listsLocal.lastIndex) {
                                         actions.add(CustomAccessibilityAction(label = moveDownLabel) {
                                             listsLocal.add(index + 1, listsLocal.removeAt(index))
-                                            onReorder(listsLocal.toList())
+                                            commitListsOrder(listsLocal.toList())
                                             true
                                         })
                                     }
@@ -618,7 +638,19 @@ fun ManageFavoriteListsDialog(
                                                     modifier = Modifier
                                                         .size(48.dp)
                                                         .clickable(role = Role.Button) { listToMove = index to list }
-                                                        .draggableHandle()
+                                                        .draggableHandle(
+                                                            onDragStarted = {
+                                                                isDraggingAny = true
+                                                                hasPendingDragOrder = false
+                                                            },
+                                                            onDragStopped = {
+                                                                isDraggingAny = false
+                                                                if (hasPendingDragOrder) {
+                                                                    hasPendingDragOrder = false
+                                                                    commitListsOrder(listsLocal.toList())
+                                                                }
+                                                            }
+                                                        )
                                                         .semantics(mergeDescendants = true) {
                                                             contentDescription = reorderLabel
                                                             customActions = customActionsList
@@ -737,7 +769,7 @@ fun ManageFavoriteListsDialog(
             allLists = listsLocal.toList(),
             onPositionSelected = { targetIndex ->
                 listsLocal.add(targetIndex, listsLocal.removeAt(currentIndex))
-                onReorder(listsLocal.toList())
+                commitListsOrder(listsLocal.toList())
                 listToMove = null
             },
             onDismiss = { listToMove = null }
@@ -1572,14 +1604,11 @@ fun rememberPlaylistM3UActions(
         listToExport = null
         if (uri == null || targetList == null) return@rememberLauncherForActivityResult
         val app = context.applicationContext as? AMARadioApp ?: return@rememberLauncherForActivityResult
-        val orderedStations = app.favoriteListManager.getOrderedStationsForListSync(
-            targetList.id,
-            app.favouriteManager.getList()
-        )
         coroutineScope.launch {
             val success = withContext(Dispatchers.IO) {
                 try {
-                    context.contentResolver.openOutputStream(uri)?.use { stream ->
+                    val orderedStations = app.favoriteListManager.getOrderedStationsForListFromDb(targetList.id)
+                    BackupFileHelper.openTruncatingOutputStream(context, uri)?.use { stream ->
                         app.favouriteManager.exportM3U(
                             writer = stream.bufferedWriter(Charsets.UTF_8),
                             stations = orderedStations,
@@ -1812,10 +1841,6 @@ fun rememberPlaylistM3UActions(
                     if (app == null) {
                         Utils.showToast(context, R.string.notify_save_playlist_nok)
                     } else {
-                        val orderedStations = app.favoriteListManager.getOrderedStationsForListSync(
-                            list.id,
-                            app.favouriteManager.getList()
-                        )
                         coroutineScope.launch {
                             try {
                                 val result = BackupFileHelper.exportWithFallback(
@@ -1824,6 +1849,7 @@ fun rememberPlaylistM3UActions(
                                     mimeType = "audio/x-mpegurl",
                                     chooserTitle = exportPlaylistTitle
                                 ) { stream ->
+                                    val orderedStations = app.favoriteListManager.getOrderedStationsForListFromDb(list.id)
                                     app.favouriteManager.exportM3U(
                                         writer = stream.bufferedWriter(Charsets.UTF_8),
                                         stations = orderedStations,

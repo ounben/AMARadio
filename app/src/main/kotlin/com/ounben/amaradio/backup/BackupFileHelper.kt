@@ -195,6 +195,22 @@ object BackupFileHelper {
     }
 
     /**
+     * Opens an [OutputStream] for [uri] with `"wt"` (write + truncate) so overwriting an existing
+     * document on Android 10+ never leaves trailing bytes from a longer previous file.
+     * Falls back to default mode if the provider does not support `"wt"`.
+     */
+    fun openTruncatingOutputStream(context: Context, uri: Uri): OutputStream? {
+        return try {
+            context.contentResolver.openOutputStream(uri, "wt")
+                ?: context.contentResolver.openOutputStream(uri)
+        } catch (_: UnsupportedOperationException) {
+            context.contentResolver.openOutputStream(uri)
+        } catch (_: IllegalArgumentException) {
+            context.contentResolver.openOutputStream(uri)
+        }
+    }
+
+    /**
      * Permission-free export fallback when `ACTION_CREATE_DOCUMENT` is unavailable:
      * 1. On API 29+ (Android 10+), saves directly into `Downloads/AMARadio/` via `MediaStore.Downloads`.
      * 2. On API 26–28 (or if `MediaStore.Downloads` fails), writes to `cacheDir/shared_exports/`

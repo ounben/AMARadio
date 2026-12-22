@@ -11,9 +11,84 @@ import com.ounben.amaradio.database.user.HistoryEntity
 import com.ounben.amaradio.station.DataRadioStation
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.io.Reader
 import java.io.Writer
 import java.util.Date
+
+/**
+ * Serializes asynchronous order persistence so out-of-order IO completions can never overwrite
+ * a newer order with an older one. If multiple snapshots arrive while a write is in progress,
+ * intermediate snapshots are conflated and only the latest snapshot is persisted next.
+ */
+internal class SerializedOrderPersister<T>(
+    private val scope: CoroutineScope,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val onError: (Throwable) -> Unit = {},
+    private val persist: suspend (T) -> Unit
+) {
+    private val lock = Any()
+    private val mutex = Mutex()
+    private var latestPending: T? = null
+    private var hasPending: Boolean = false
+    private var activeJob: Job? = null
+
+    fun submit(snapshot: T) {
+        synchronized(lock) {
+            latestPending = snapshot
+            hasPending = true
+            if (activeJob?.isActive == true) {
+                return
+            }
+            activeJob = scope.launch(dispatcher) {
+                drainLoop()
+            }
+        }
+    }
+
+    private suspend fun drainLoop() {
+        try {
+            while (true) {
+                val next: T = synchronized(lock) {
+                    if (!hasPending) {
+                        activeJob = null
+                        return
+                    }
+                    val value = latestPending
+                    latestPending = null
+                    hasPending = false
+                    @Suppress("UNCHECKED_CAST")
+                    value as T
+                }
+                try {
+                    mutex.withLock {
+                        persist(next)
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    onError(t)
+                }
+            }
+        } catch (e: CancellationException) {
+            synchronized(lock) {
+                hasPending = false
+                latestPending = null
+                activeJob = null
+            }
+            throw e
+        }
+    }
+
+    suspend fun awaitIdle() {
+        while (true) {
+            val job = synchronized(lock) { activeJob } ?: break
+            job.join()
+        }
+        mutex.withLock { }
+    }
+}
 
 open class StationSaveManager(protected val context: Context) {
     interface StationStatusListener {
@@ -96,7 +171,7 @@ open class StationSaveManager(protected val context: Context) {
         }
     }
 
-    private fun updateInMem(stations: List<DataRadioStation>) = synchronized(this) {
+    protected open fun updateInMem(stations: List<DataRadioStation>) = synchronized(this) {
         listStations.clear()
         stationsSet.clear()
         stations.forEach { 
@@ -280,6 +355,19 @@ open class StationSaveManager(protected val context: Context) {
         val stations: List<DataRadioStation>
     )
 
+    open suspend fun awaitPendingPersistence() {}
+
+    open suspend fun getOrderedStationsFromDb(): List<DataRadioStation> {
+        awaitLoaded()
+        awaitPendingPersistence()
+        return getList()
+    }
+
+    suspend fun exportM3UFromDb(writer: Writer): Boolean {
+        val stations = getOrderedStationsFromDb()
+        return exportM3U(writer, stations)
+    }
+
     fun exportM3U(writer: Writer): Boolean = exportM3U(writer, getList())
 
     fun exportM3U(
@@ -461,7 +549,7 @@ class InMemoryStationQueue(
         updateInMem(stations)
     }
 
-    fun updateInMem(stations: List<DataRadioStation>) = synchronized(this) {
+    public override fun updateInMem(stations: List<DataRadioStation>) = synchronized(this) {
         listStations.clear()
         stationsSet.clear()
         stations.forEach {
