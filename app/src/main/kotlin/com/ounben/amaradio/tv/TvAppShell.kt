@@ -23,6 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.PauseCircle
@@ -194,6 +195,7 @@ fun TvAppShell(
 
     // Shared overlays & context dialogs
     var contextRequest by remember { mutableStateOf<TvStationContextRequest?>(null) }
+    var stationToAssignPlaylists by remember { mutableStateOf<DataRadioStation?>(null) }
     var shareTrackTarget by remember { mutableStateOf<TvTrackShareTarget?>(null) }
     var showSleepTimerDialog by rememberSaveable { mutableStateOf(false) }
     var showVolumeAudioDialog by rememberSaveable { mutableStateOf(false) }
@@ -201,6 +203,12 @@ fun TvAppShell(
     var showEqualizerDialog by rememberSaveable { mutableStateOf(false) }
     var showDrcDialog by rememberSaveable { mutableStateOf(false) }
     var showStationGainDialog by rememberSaveable { mutableStateOf(false) }
+
+    val allPlaylistItems by app.favoriteListManager.allItemsFlow.collectAsStateWithLifecycle()
+    val isCurrentStationInAnyPlaylist = remember(playerState.currentStation?.StationUuid, allPlaylistItems) {
+        val uuid = playerState.currentStation?.StationUuid ?: return@remember false
+        allPlaylistItems.any { it.stationUuid == uuid }
+    }
 
     fun openCurrentTrackShare() {
         val station = playerState.currentStation
@@ -359,7 +367,7 @@ fun TvAppShell(
                         )
                         Text(
                             text = "TV",
-                            style = MaterialTheme.typography.labelLarge,
+                            style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1
@@ -587,11 +595,16 @@ fun TvAppShell(
                 bandwidthFlow = playerViewModel.bandwidth,
                 showRecorder = showRecorder,
                 isRecording = recState.isRecording,
+                isInPlaylist = isCurrentStationInAnyPlaylist,
                 nowPlayingFocusRequester = nowPlayingFocusRequester,
                 onPrevious = { playerViewModel.skipToPrevious() },
                 onPlayPause = { playerViewModel.togglePlayPause() },
                 onNext = { playerViewModel.skipToNext() },
                 onToggleFavorite = { playerViewModel.toggleFavorite() },
+                onManagePlaylists = {
+                    val station = playerState.currentStation ?: return@TvNowPlayingBar
+                    stationToAssignPlaylists = station
+                },
                 onToggleRecord = {
                     val station = playerState.currentStation ?: return@TvNowPlayingBar
                     if (recState.isRecording) recordManager.stopRecording()
@@ -611,10 +624,15 @@ fun TvAppShell(
                 bandwidth = bandwidth,
                 showRecorder = showRecorder,
                 isRecording = recState.isRecording,
+                isInPlaylist = isCurrentStationInAnyPlaylist,
                 onPrevious = { playerViewModel.skipToPrevious() },
                 onPlayPause = { playerViewModel.togglePlayPause() },
                 onNext = { playerViewModel.skipToNext() },
                 onToggleFavorite = { playerViewModel.toggleFavorite() },
+                onManagePlaylists = {
+                    val station = playerState.currentStation ?: return@TvFullscreenNowPlayingOverlay
+                    stationToAssignPlaylists = station
+                },
                 onToggleRecord = {
                     val station = playerState.currentStation ?: return@TvFullscreenNowPlayingOverlay
                     if (recState.isRecording) recordManager.stopRecording()
@@ -629,6 +647,14 @@ fun TvAppShell(
     }
 
     // --- SHARED TV DIALOGS ---
+    stationToAssignPlaylists?.let { station ->
+        TvAssignPlaylistsDialog(
+            station = station,
+            app = app,
+            onDismiss = { stationToAssignPlaylists = null }
+        )
+    }
+
     shareTrackTarget?.let { target ->
         TvTrackShareDialog(
             target = target,
@@ -694,11 +720,13 @@ private fun TvNowPlayingBar(
     bandwidthFlow: StateFlow<String>,
     showRecorder: Boolean,
     isRecording: Boolean,
+    isInPlaylist: Boolean,
     nowPlayingFocusRequester: FocusRequester,
     onPrevious: () -> Unit,
     onPlayPause: () -> Unit,
     onNext: () -> Unit,
     onToggleFavorite: () -> Unit,
+    onManagePlaylists: () -> Unit,
     onToggleRecord: () -> Unit,
     onShareTrack: () -> Unit,
     onOpenSleepTimer: () -> Unit,
@@ -854,6 +882,14 @@ private fun TvNowPlayingBar(
                     onClick = onToggleFavorite,
                     tint = if (playerState.isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                 )
+                if (station != null) {
+                    TvMiniPlayerIconButton(
+                        icon = Icons.AutoMirrored.Filled.PlaylistAdd,
+                        contentDescription = stringResource(R.string.favorite_list_assign_title),
+                        onClick = onManagePlaylists,
+                        tint = if (isInPlaylist) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                    )
+                }
                 if (showRecorder && station != null) {
                     TvMiniPlayerIconButton(
                         icon = if (isRecording) Icons.Filled.Stop else Icons.Filled.RadioButtonChecked,

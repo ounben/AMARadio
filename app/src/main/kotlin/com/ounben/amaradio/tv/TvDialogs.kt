@@ -597,7 +597,17 @@ fun TvAssignPlaylistsDialog(
         }
     }
     var showCreateDialog by remember { mutableStateOf(false) }
+    val createFocus = remember { FocusRequester() }
+    val firstListFocus = remember { FocusRequester() }
     val saveFocus = remember { FocusRequester() }
+
+    LaunchedEffect(lists.isEmpty()) {
+        if (lists.isNotEmpty()) {
+            runCatching { firstListFocus.requestFocus() }
+        } else {
+            runCatching { createFocus.requestFocus() }
+        }
+    }
 
     TvDialogFrame(
         title = stringResource(R.string.favorite_list_assign_title),
@@ -612,6 +622,8 @@ fun TvAssignPlaylistsDialog(
         ) {
             TvActionButton(
                 label = stringResource(R.string.favorite_list_create),
+                icon = Icons.Default.Add,
+                modifier = Modifier.focusRequester(createFocus),
                 onClick = { showCreateDialog = true }
             )
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -641,17 +653,22 @@ fun TvAssignPlaylistsDialog(
                 modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(lists, key = { it.id }) { list: FavoriteListEntity ->
+                items(lists.size, key = { idx -> lists[idx].id }) { index ->
+                    val list: FavoriteListEntity = lists[index]
                     val checked = selectedIds.contains(list.id)
                     TvFocusableSurface(
                         onClick = {
                             if (checked) selectedIds.remove(list.id) else selectedIds.add(list.id)
                         },
                         selected = checked,
+                        unfocusedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        selectedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        focusedColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                         modifier = Modifier
                             .fillMaxWidth()
+                            .then(if (index == 0) Modifier.focusRequester(firstListFocus) else Modifier)
                             .focusProperties { end = saveFocus }
-                    ) { _ ->
+                    ) { isFocused ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
@@ -660,7 +677,8 @@ fun TvAssignPlaylistsDialog(
                             Text(
                                 text = list.name,
                                 style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = if (checked || isFocused) FontWeight.Bold else FontWeight.SemiBold,
+                                color = if (checked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.weight(1f)
                             )
                             Checkbox(
@@ -917,10 +935,12 @@ fun TvFullscreenNowPlayingOverlay(
     bandwidth: String,
     showRecorder: Boolean,
     isRecording: Boolean,
+    isInPlaylist: Boolean,
     onPrevious: () -> Unit,
     onPlayPause: () -> Unit,
     onNext: () -> Unit,
     onToggleFavorite: () -> Unit,
+    onManagePlaylists: () -> Unit,
     onToggleRecord: () -> Unit,
     onShareTrack: () -> Unit,
     onOpenSleepTimer: () -> Unit,
@@ -932,6 +952,7 @@ fun TvFullscreenNowPlayingOverlay(
     val station = playerState.currentStation
     val liveInfo = playerState.liveInfo
     val artUrl = liveInfo.artUrl.ifBlank { liveInfo.streamArtUrl }.ifBlank { null }
+    val hasPlaylist = station != null
     val hasRecord = showRecorder && station != null
     val hasShare = station != null || liveInfo.track.isNotBlank() || liveInfo.title.isNotBlank()
 
@@ -940,6 +961,7 @@ fun TvFullscreenNowPlayingOverlay(
     val playPauseFocus = remember { FocusRequester() }
     val nextFocus = remember { FocusRequester() }
     val favoriteFocus = remember { FocusRequester() }
+    val playlistFocus = remember { FocusRequester() }
     val recordFocus = remember { FocusRequester() }
     val shareFocus = remember { FocusRequester() }
     val sleepFocus = remember { FocusRequester() }
@@ -947,8 +969,11 @@ fun TvFullscreenNowPlayingOverlay(
     var lastBottomFocus by remember { mutableStateOf(playPauseFocus) }
 
     LaunchedEffect(Unit) { runCatching { playPauseFocus.requestFocus() } }
-    LaunchedEffect(hasRecord, hasShare) {
-        if ((!hasRecord && lastBottomFocus === recordFocus) || (!hasShare && lastBottomFocus === shareFocus)) {
+    LaunchedEffect(hasPlaylist, hasRecord, hasShare) {
+        if ((!hasPlaylist && lastBottomFocus === playlistFocus) ||
+            (!hasRecord && lastBottomFocus === recordFocus) ||
+            (!hasShare && lastBottomFocus === shareFocus)
+        ) {
             lastBottomFocus = playPauseFocus
         }
     }
@@ -1004,6 +1029,7 @@ fun TvFullscreenNowPlayingOverlay(
                             start = FocusRequester.Cancel
                             end = FocusRequester.Cancel
                             down = when {
+                                lastBottomFocus === playlistFocus && !hasPlaylist -> playPauseFocus
                                 lastBottomFocus === recordFocus && !hasRecord -> playPauseFocus
                                 lastBottomFocus === shareFocus && !hasShare -> playPauseFocus
                                 else -> lastBottomFocus
@@ -1112,12 +1138,16 @@ fun TvFullscreenNowPlayingOverlay(
 
             // Bottom transport controls with explicit trapped D-Pad focus order
             val afterFavoriteFocus = when {
-                hasRecord -> recordFocus
+                hasPlaylist -> playlistFocus
                 hasShare -> shareFocus
                 else -> sleepFocus
             }
-            val afterRecordFocus = if (hasShare) shareFocus else sleepFocus
-            val beforeShareFocus = if (hasRecord) recordFocus else favoriteFocus
+            val afterPlaylistFocus = if (hasRecord) recordFocus else shareFocus
+            val beforeShareFocus = when {
+                hasRecord -> recordFocus
+                hasPlaylist -> playlistFocus
+                else -> favoriteFocus
+            }
             val beforeSleepFocus = if (hasShare) shareFocus else favoriteFocus
 
             Row(
@@ -1199,6 +1229,27 @@ fun TvFullscreenNowPlayingOverlay(
                             previous = nextFocus
                         }
                 )
+                if (hasPlaylist) {
+                    Spacer(modifier = Modifier.width(14.dp))
+                    TvIconButton(
+                        icon = Icons.AutoMirrored.Filled.PlaylistAdd,
+                        contentDescription = stringResource(R.string.favorite_list_assign_title),
+                        onClick = onManagePlaylists,
+                        highlighted = isInPlaylist,
+                        size = 52.dp,
+                        modifier = Modifier
+                            .focusRequester(playlistFocus)
+                            .onFocusChanged { if (it.isFocused) lastBottomFocus = playlistFocus }
+                            .focusProperties {
+                                up = exitFocus
+                                down = FocusRequester.Cancel
+                                start = favoriteFocus
+                                end = afterPlaylistFocus
+                                next = afterPlaylistFocus
+                                previous = favoriteFocus
+                            }
+                    )
+                }
                 if (hasRecord) {
                     Spacer(modifier = Modifier.width(14.dp))
                     TvIconButton(
@@ -1213,10 +1264,10 @@ fun TvFullscreenNowPlayingOverlay(
                             .focusProperties {
                                 up = exitFocus
                                 down = FocusRequester.Cancel
-                                start = favoriteFocus
-                                end = afterRecordFocus
-                                next = afterRecordFocus
-                                previous = favoriteFocus
+                                start = playlistFocus
+                                end = shareFocus
+                                next = shareFocus
+                                previous = playlistFocus
                             }
                     )
                 }

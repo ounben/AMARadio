@@ -86,6 +86,7 @@ fun TvHistoryScreen(
     var selectedSubTab by rememberSaveable { mutableIntStateOf(0) }
     var showClearConfirm by rememberSaveable { mutableStateOf(false) }
     var selectedTrack by remember { mutableStateOf<TrackHistoryEntry?>(null) }
+    var stationForPlaylists by remember { mutableStateOf<DataRadioStation?>(null) }
 
     val stationsListState = rememberLazyListState()
     val stationsGridState = rememberLazyGridState()
@@ -264,25 +265,46 @@ fun TvHistoryScreen(
                 subtitle = formattedDate
             )
         }
+        suspend fun resolveTrackStation(stationUuid: String): DataRadioStation? {
+            return withContext(Dispatchers.IO) {
+                app.historyManager.getById(stationUuid)
+                    ?: app.favouriteManager.getById(stationUuid)
+                    ?: app.customStationManager.getById(stationUuid)
+                    ?: AMARadioDatabase.getDatabase(context).stationDao()
+                        .getStationByUuid(stationUuid)?.toDataStation()
+            }
+        }
         TvTrackShareDialog(
             target = target,
             onDismiss = { selectedTrack = null },
             onPlayStation = {
                 scope.launch {
-                    val station = withContext(Dispatchers.IO) {
-                        app.historyManager.getById(track.stationUuid)
-                            ?: app.favouriteManager.getById(track.stationUuid)
-                            ?: app.customStationManager.getById(track.stationUuid)
-                            ?: AMARadioDatabase.getDatabase(context).stationDao()
-                                .getStationByUuid(track.stationUuid)?.toDataStation()
-                    }
+                    val station = resolveTrackStation(track.stationUuid)
                     if (station != null) {
                         onPlayStation(station)
                     } else {
                         showAppToast(context, R.string.error_station_load)
                     }
                 }
+            },
+            onAddToPlaylist = {
+                scope.launch {
+                    val station = resolveTrackStation(track.stationUuid)
+                    if (station != null) {
+                        stationForPlaylists = station
+                    } else {
+                        showAppToast(context, R.string.error_station_load)
+                    }
+                }
             }
+        )
+    }
+
+    stationForPlaylists?.let { station ->
+        TvAssignPlaylistsDialog(
+            station = station,
+            app = app,
+            onDismiss = { stationForPlaylists = null }
         )
     }
 }

@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.ContentCopy
@@ -108,7 +109,8 @@ private data class TvTrackServiceGroup(
 fun TvTrackShareDialog(
     target: TvTrackShareTarget,
     onDismiss: () -> Unit,
-    onPlayStation: (() -> Unit)? = null
+    onPlayStation: (() -> Unit)? = null,
+    onAddToPlaylist: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val cleanQuery = remember(target) { target.formattedQuery() }
@@ -215,6 +217,21 @@ fun TvTrackShareDialog(
                                 onDismiss()
                             },
                             modifier = playMod
+                        )
+                    }
+                }
+
+                if (onAddToPlaylist != null) {
+                    val playlistMod = nextFocusModifier()
+                    item(key = "tv_share_playlist") {
+                        TvShareActionRow(
+                            label = stringResource(R.string.action_manage_station_playlists),
+                            icon = Icons.AutoMirrored.Filled.PlaylistAdd,
+                            onClick = {
+                                onAddToPlaylist()
+                                onDismiss()
+                            },
+                            modifier = playlistMod
                         )
                     }
                 }

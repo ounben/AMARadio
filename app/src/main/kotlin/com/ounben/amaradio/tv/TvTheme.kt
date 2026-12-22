@@ -195,6 +195,7 @@ fun TvFocusableSurface(
     selectedBorderColor: Color = MaterialTheme.colorScheme.primary,
     showUnfocusedBorder: Boolean = true,
     contentPadding: PaddingValues = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+    contentAlignment: Alignment = Alignment.TopStart,
     onFocused: (() -> Unit)? = null,
     content: @Composable (isFocused: Boolean) -> Unit
 ) {
@@ -244,7 +245,10 @@ fun TvFocusableSurface(
         tonalElevation = 0.dp,
         shadowElevation = 0.dp
     ) {
-        Box(modifier = Modifier.padding(contentPadding)) {
+        Box(
+            modifier = Modifier.padding(contentPadding),
+            contentAlignment = contentAlignment
+        ) {
             content(isFocused)
         }
     }
@@ -269,6 +273,7 @@ fun TvChip(
         focusedColor = MaterialTheme.colorScheme.surfaceVariant,
         selectedBorderColor = if (accentDanger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center,
         modifier = modifier.defaultMinSize(minHeight = 42.dp)
     ) { _ ->
         val contentTint = when {
@@ -328,6 +333,7 @@ fun TvActionButton(
         focusedColor = if (!enabled) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant,
         selectedBorderColor = if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center,
         modifier = modifier.defaultMinSize(minHeight = 44.dp)
     ) { _ ->
         val contentTint = when {
@@ -577,12 +583,13 @@ fun TvStationViewToggleButton(
         unfocusedColor = MaterialTheme.colorScheme.surfaceVariant,
         selectedColor = MaterialTheme.colorScheme.surfaceVariant,
         focusedColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center,
         modifier = modifier.defaultMinSize(minHeight = 36.dp)
     ) { isFocused ->
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)
         ) {
             Icon(
                 imageVector = if (isGridView) Icons.AutoMirrored.Filled.List else Icons.Default.GridView,
