@@ -41,7 +41,14 @@ class CustomStationManager(ctx: Context) : StationSaveManager(ctx) {
                 merged.add(prev.copy(displayOrder = merged.size))
             }
         }
+        if (merged.size > orderedStations.size) {
+            Log.w(
+                TAG,
+                "Preserved ${merged.size - orderedStations.size} existing custom station(s) omitted from reorder snapshot (requested=${orderedStations.size}, existing=${existing.size})"
+            )
+        }
         userDb.customStationDao().updateAll(merged)
+        Log.d(TAG, "Persisted custom station order to Room (count=${merged.size})")
     }
 
     override fun getSaveId(): String = "custom"
@@ -129,21 +136,41 @@ class CustomStationManager(ctx: Context) : StationSaveManager(ctx) {
     }
 
     override fun persistOrder(stations: List<DataRadioStation>) {
-        val snapshot = stations.toList()
-        val mergedOptimistic = mergeOptimisticStationOrder(snapshot, getList())
-        updateInMem(mergedOptimistic)
-        orderPersister.submit(snapshot)
+        try {
+            val snapshot = stations.toList()
+            val mergedOptimistic = mergeOptimisticStationOrder(snapshot, getList())
+            updateInMem(mergedOptimistic)
+            orderPersister.submit(snapshot)
+            Log.d(TAG, "Queued custom station order persistence (count=${snapshot.size}, optimistic=${mergedOptimistic.size})")
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to queue custom station order persistence (count=${stations.size})", t)
+        }
     }
 
     override suspend fun awaitPendingPersistence() {
-        orderPersister.awaitIdle()
+        try {
+            orderPersister.awaitIdle()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed awaiting pending custom station order persistence", t)
+        }
     }
 
     override suspend fun getOrderedStationsFromDb(): List<DataRadioStation> =
         withContext(Dispatchers.IO) {
-            awaitLoaded()
-            awaitPendingPersistence()
-            userDb.customStationDao().getAllCustomStations().map { it.toDataStation() }
+            try {
+                awaitLoaded()
+                awaitPendingPersistence()
+                val stations = userDb.customStationDao().getAllCustomStations().map { it.toDataStation() }
+                Log.d(TAG, "Loaded ${stations.size} ordered custom stations from Room")
+                stations
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed reading ordered custom stations from Room, falling back to in-memory cache", t)
+                getList()
+            }
         }
 
     companion object {

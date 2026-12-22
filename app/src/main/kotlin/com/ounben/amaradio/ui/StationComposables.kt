@@ -1112,6 +1112,21 @@ fun ReorderableStationList(
         }
     }
 
+    val moveStationSafely: (fromIndex: Int, toIndex: Int, source: String) -> Boolean = { fromIndex, toIndex, source ->
+        if (fromIndex !in stationsLocal.indices || toIndex !in stationsLocal.indices) {
+            android.util.Log.w(
+                "ReorderableStationList",
+                "Ignoring out-of-bounds station reorder ($source): from=$fromIndex, to=$toIndex, size=${stationsLocal.size}"
+            )
+            false
+        } else if (fromIndex == toIndex) {
+            false
+        } else {
+            stationsLocal.add(toIndex, stationsLocal.removeAt(fromIndex))
+            true
+        }
+    }
+
     LaunchedEffect(stations, isDraggingAny) {
         if (isDraggingAny) return@LaunchedEffect
         val incomingUuids = stations.map { it.StationUuid }
@@ -1162,8 +1177,9 @@ fun ReorderableStationList(
     if (isGrid) {
         val reorderableState = rememberReorderableLazyGridState(gridState) { from, to ->
             if (!reorderEnabled) return@rememberReorderableLazyGridState
-            stationsLocal.add(to.index, stationsLocal.removeAt(from.index))
-            hasPendingDragOrder = true
+            if (moveStationSafely(from.index, to.index, "grid_drag")) {
+                hasPendingDragOrder = true
+            }
         }
         val columnCount = rememberGridColumnCount(gridState)
 
@@ -1185,20 +1201,23 @@ fun ReorderableStationList(
                         if (reorderEnabled) {
                             if (index > 0) {
                                 list.add(CustomAccessibilityAction(label = moveToTopLabel) {
-                                    stationsLocal.add(0, stationsLocal.removeAt(index))
-                                    commitOrder(stationsLocal.toList())
+                                    if (moveStationSafely(index, 0, "grid_a11y_top")) {
+                                        commitOrder(stationsLocal.toList())
+                                    }
                                     true
                                 })
                                 list.add(CustomAccessibilityAction(label = moveUpLabel) {
-                                    stationsLocal.add(index - 1, stationsLocal.removeAt(index))
-                                    commitOrder(stationsLocal.toList())
+                                    if (moveStationSafely(index, index - 1, "grid_a11y_up")) {
+                                        commitOrder(stationsLocal.toList())
+                                    }
                                     true
                                 })
                             }
                             if (index < stationsLocal.lastIndex) {
                                 list.add(CustomAccessibilityAction(label = moveDownLabel) {
-                                    stationsLocal.add(index + 1, stationsLocal.removeAt(index))
-                                    commitOrder(stationsLocal.toList())
+                                    if (moveStationSafely(index, index + 1, "grid_a11y_down")) {
+                                        commitOrder(stationsLocal.toList())
+                                    }
                                     true
                                 })
                             }
@@ -1275,8 +1294,9 @@ fun ReorderableStationList(
     } else {
         val reorderableState = rememberReorderableLazyListState(listState) { from, to ->
             if (!reorderEnabled) return@rememberReorderableLazyListState
-            stationsLocal.add(to.index, stationsLocal.removeAt(from.index))
-            hasPendingDragOrder = true
+            if (moveStationSafely(from.index, to.index, "list_drag")) {
+                hasPendingDragOrder = true
+            }
         }
 
         BoxWithConstraints(modifier = modifier.fillMaxSize()) {
@@ -1299,20 +1319,23 @@ fun ReorderableStationList(
                         if (reorderEnabled) {
                             if (index > 0) {
                                 list.add(CustomAccessibilityAction(label = moveToTopLabel) {
-                                    stationsLocal.add(0, stationsLocal.removeAt(index))
-                                    commitOrder(stationsLocal.toList())
+                                    if (moveStationSafely(index, 0, "list_a11y_top")) {
+                                        commitOrder(stationsLocal.toList())
+                                    }
                                     true
                                 })
                                 list.add(CustomAccessibilityAction(label = moveUpLabel) {
-                                    stationsLocal.add(index - 1, stationsLocal.removeAt(index))
-                                    commitOrder(stationsLocal.toList())
+                                    if (moveStationSafely(index, index - 1, "list_a11y_up")) {
+                                        commitOrder(stationsLocal.toList())
+                                    }
                                     true
                                 })
                             }
                             if (index < stationsLocal.lastIndex) {
                                 list.add(CustomAccessibilityAction(label = moveDownLabel) {
-                                    stationsLocal.add(index + 1, stationsLocal.removeAt(index))
-                                    commitOrder(stationsLocal.toList())
+                                    if (moveStationSafely(index, index + 1, "list_a11y_down")) {
+                                        commitOrder(stationsLocal.toList())
+                                    }
                                     true
                                 })
                             }
@@ -1404,8 +1427,9 @@ fun ReorderableStationList(
             currentIndex = currentIndex,
             allStations = stationsLocal.toList(),
             onPositionSelected = { targetIndex ->
-                stationsLocal.add(targetIndex, stationsLocal.removeAt(currentIndex))
-                commitOrder(stationsLocal.toList())
+                if (moveStationSafely(currentIndex, targetIndex, "position_picker")) {
+                    commitOrder(stationsLocal.toList())
+                }
                 stationToMove = null
             },
             onDismiss = { stationToMove = null }

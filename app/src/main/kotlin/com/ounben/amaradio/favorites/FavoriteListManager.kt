@@ -11,6 +11,7 @@ import com.ounben.amaradio.database.user.FavoriteListItemEntity
 import com.ounben.amaradio.station.DataRadioStation
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -110,20 +111,29 @@ object FavoriteListHelper {
 
 class FavoriteListManager(private val context: Context) {
 
+    companion object {
+        private const val TAG = "FavoriteListManager"
+    }
+
     private val userDb by lazy { AMARadioUserDatabase.getDatabase(context) }
     private val dao by lazy { userDb.favoriteListDao() }
-    private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+    private val scope = CoroutineScope(
+        Dispatchers.Main + SupervisorJob() + CoroutineExceptionHandler { _, throwable ->
+            Log.e(TAG, "Uncaught coroutine exception in FavoriteListManager", throwable)
+        }
+    )
 
     private val listsOrderPersister = SerializedOrderPersister<List<FavoriteListEntity>>(
         scope = scope,
         dispatcher = Dispatchers.IO,
-        onError = { t -> Log.e("FavoriteListManager", "Failed persisting favorite lists order", t) }
+        onError = { t -> Log.e(TAG, "Failed persisting favorite lists order", t) }
     ) { orderedLists ->
         val updated = orderedLists.mapIndexed { index, list ->
             list.copy(displayOrder = index)
         }
         if (updated.isNotEmpty()) {
             dao.updateLists(updated)
+            Log.d(TAG, "Persisted favorite lists order to Room (count=${updated.size})")
         }
     }
 
@@ -135,7 +145,7 @@ class FavoriteListManager(private val context: Context) {
             SerializedOrderPersister(
                 scope = scope,
                 dispatcher = Dispatchers.IO,
-                onError = { t -> Log.e("FavoriteListManager", "Failed persisting order for playlist $id", t) }
+                onError = { t -> Log.e(TAG, "Failed persisting order for playlist $id", t) }
             ) { orderedStations ->
                 val existingItems = dao.getItemsForList(id)
                 val existingByUuid = existingItems.associateBy { it.stationUuid }
@@ -162,7 +172,14 @@ class FavoriteListManager(private val context: Context) {
                         items.add(existing.copy(displayOrder = items.size))
                     }
                 }
+                if (items.size > orderedStations.size) {
+                    Log.w(
+                        TAG,
+                        "Preserved ${items.size - orderedStations.size} playlist item(s) omitted from reorder snapshot (listId=$id, requested=${orderedStations.size}, existing=${existingItems.size})"
+                    )
+                }
                 dao.replaceListItems(id, items)
+                Log.d(TAG, "Persisted playlist station order to Room (listId=$id, count=${items.size})")
             }
         }
     }
@@ -294,12 +311,17 @@ class FavoriteListManager(private val context: Context) {
     }
 
     fun persistListsOrder(orderedLists: List<FavoriteListEntity>) {
-        val snapshot = orderedLists.mapIndexed { index, list ->
-            list.copy(displayOrder = index)
+        try {
+            val snapshot = orderedLists.mapIndexed { index, list ->
+                list.copy(displayOrder = index)
+            }
+            if (snapshot.isEmpty()) return
+            _listsFlow.value = snapshot
+            listsOrderPersister.submit(snapshot)
+            Log.d(TAG, "Queued favorite lists order persistence (count=${snapshot.size})")
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to queue favorite lists order persistence (count=${orderedLists.size})", t)
         }
-        if (snapshot.isEmpty()) return
-        _listsFlow.value = snapshot
-        listsOrderPersister.submit(snapshot)
     }
 
     fun setStationLists(station: DataRadioStation, selectedListIds: Set<String>) {
@@ -380,60 +402,81 @@ class FavoriteListManager(private val context: Context) {
     }
 
     fun persistListOrder(listId: String, orderedStations: List<DataRadioStation>) {
-        val snapshot = orderedStations.toList()
-        // Optimistically update in-memory items for this playlist so UI/sync reads stay consistent
-        val currentItems = _allItemsFlow.value
-        val existingForList = currentItems.filter { it.listId == listId }
-        val existingByUuid = existingForList.associateBy { it.stationUuid }
-        val otherItems = currentItems.filter { it.listId != listId }
-        val now = System.currentTimeMillis()
-        val seen = HashSet<String>(snapshot.size)
-        val reorderedForList = ArrayList<FavoriteListItemEntity>(
-            maxOf(snapshot.size, existingForList.size)
-        )
-        for (station in snapshot) {
-            if (!seen.add(station.StationUuid)) continue
-            val existing = existingByUuid[station.StationUuid]
-            reorderedForList.add(
-                FavoriteListItemEntity(
-                    listId = listId,
-                    stationUuid = station.StationUuid,
-                    displayOrder = reorderedForList.size,
-                    addedAt = existing?.addedAt ?: now
-                )
+        try {
+            val snapshot = orderedStations.toList()
+            // Optimistically update in-memory items for this playlist so UI/sync reads stay consistent
+            val currentItems = _allItemsFlow.value
+            val existingForList = currentItems.filter { it.listId == listId }
+            val existingByUuid = existingForList.associateBy { it.stationUuid }
+            val otherItems = currentItems.filter { it.listId != listId }
+            val now = System.currentTimeMillis()
+            val seen = HashSet<String>(snapshot.size)
+            val reorderedForList = ArrayList<FavoriteListItemEntity>(
+                maxOf(snapshot.size, existingForList.size)
             )
-        }
-        for (existing in existingForList) {
-            if (seen.add(existing.stationUuid)) {
-                reorderedForList.add(existing.copy(displayOrder = reorderedForList.size))
+            for (station in snapshot) {
+                if (!seen.add(station.StationUuid)) continue
+                val existing = existingByUuid[station.StationUuid]
+                reorderedForList.add(
+                    FavoriteListItemEntity(
+                        listId = listId,
+                        stationUuid = station.StationUuid,
+                        displayOrder = reorderedForList.size,
+                        addedAt = existing?.addedAt ?: now
+                    )
+                )
             }
+            for (existing in existingForList) {
+                if (seen.add(existing.stationUuid)) {
+                    reorderedForList.add(existing.copy(displayOrder = reorderedForList.size))
+                }
+            }
+            _allItemsFlow.value = otherItems + reorderedForList
+            persisterForList(listId).submit(snapshot)
+            Log.d(TAG, "Queued playlist order persistence (listId=$listId, count=${snapshot.size})")
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to queue playlist order persistence (listId=$listId, count=${orderedStations.size})", t)
         }
-        _allItemsFlow.value = otherItems + reorderedForList
-        persisterForList(listId).submit(snapshot)
     }
 
     suspend fun awaitPendingPersistence(listId: String? = null) {
-        listsOrderPersister.awaitIdle()
-        if (listId != null) {
-            listItemPersisters[listId]?.awaitIdle()
-        } else {
-            for (persister in listItemPersisters.values) {
-                persister.awaitIdle()
+        try {
+            listsOrderPersister.awaitIdle()
+            if (listId != null) {
+                listItemPersisters[listId]?.awaitIdle()
+            } else {
+                for (persister in listItemPersisters.values) {
+                    persister.awaitIdle()
+                }
             }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed awaiting pending playlist order persistence (listId=${listId ?: "ALL"})", t)
         }
     }
 
     suspend fun getOrderedStationsForListFromDb(listId: String): List<DataRadioStation> =
         withContext(Dispatchers.IO) {
-            awaitLoaded()
-            (context.applicationContext as? AMARadioApp)?.favouriteManager?.let { favMgr ->
-                favMgr.awaitLoaded()
-                favMgr.awaitPendingPersistence()
+            try {
+                awaitLoaded()
+                (context.applicationContext as? AMARadioApp)?.favouriteManager?.let { favMgr ->
+                    favMgr.awaitLoaded()
+                    favMgr.awaitPendingPersistence()
+                }
+                awaitPendingPersistence(listId)
+                val allFavorites = userDb.favoriteDao().getAllFavorites().map { it.toDataStation() }
+                val listItems = dao.getItemsForList(listId)
+                val ordered = FavoriteListHelper.filterStationsForList(allFavorites, listItems, listId)
+                Log.d(TAG, "Loaded ${ordered.size} ordered stations from Room for playlist=$listId")
+                ordered
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed reading ordered stations for playlist=$listId from Room, falling back to in-memory cache", t)
+                val allFavorites = (context.applicationContext as? AMARadioApp)?.favouriteManager?.getList().orEmpty()
+                getOrderedStationsForListSync(listId, allFavorites)
             }
-            awaitPendingPersistence(listId)
-            val allFavorites = userDb.favoriteDao().getAllFavorites().map { it.toDataStation() }
-            val listItems = dao.getItemsForList(listId)
-            FavoriteListHelper.filterStationsForList(allFavorites, listItems, listId)
         }
 
     fun getOrderedStationsForListSync(listId: String, allFavorites: List<DataRadioStation>): List<DataRadioStation> {

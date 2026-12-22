@@ -72,6 +72,7 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                     return@let
                 }
                 scope.launch {
+                    Log.i("MAIN", "Starting M3U export (All Favorites) to uri=$uri")
                     try {
                         val success = withContext(Dispatchers.IO) {
                             try {
@@ -88,19 +89,26 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                             } catch (e: CancellationException) {
                                 throw e
                             } catch (t: Throwable) {
-                                Log.e("MAIN", "M3U save failed", t)
+                                Log.e("MAIN", "M3U save failed for uri=$uri", t)
                                 false
                             }
                         }
                         if (success) {
+                            Log.i("MAIN", "M3U export (All Favorites) succeeded for uri=$uri")
                             Utils.showToast(this@ActivityMain, R.string.notify_save_playlist_ok)
                         } else {
-                            Log.w("MAIN", "M3U export returned false for uri=$uri")
+                            Log.w("MAIN", "M3U export (All Favorites) returned false for uri=$uri")
+                            Utils.showToast(this@ActivityMain, R.string.notify_save_playlist_nok)
                         }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (t: Throwable) {
-                        Log.e("MAIN", "M3U save handler failed", t)
+                        Log.e("MAIN", "M3U save handler failed for uri=$uri", t)
+                        try {
+                            Utils.showToast(this@ActivityMain, R.string.notify_save_playlist_nok)
+                        } catch (toastError: Throwable) {
+                            Log.w("MAIN", "Failed to show M3U export error toast", toastError)
+                        }
                     }
                 }
             }
@@ -746,8 +754,14 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
     }
 
     private fun exportM3UFallback() {
-        val app = application as? AMARadioApp ?: return
+        val app = application as? AMARadioApp
+        if (app == null) {
+            Log.e("MAIN", "M3U fallback export failed: application is not AMARadioApp")
+            Utils.showToast(this, R.string.notify_save_playlist_nok)
+            return
+        }
         scope.launch {
+            Log.i("MAIN", "Starting M3U fallback export (All Favorites) as $DEFAULT_M3U_EXPORT_NAME")
             try {
                 val result = BackupFileHelper.exportWithFallback(
                     context = this@ActivityMain,
@@ -755,10 +769,18 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                     mimeType = "audio/x-mpegurl",
                     chooserTitle = getString(R.string.nav_item_save_playlist)
                 ) { stream ->
-                    app.favouriteManager.exportM3UFromDb(stream.bufferedWriter(Charsets.UTF_8))
+                    try {
+                        app.favouriteManager.exportM3UFromDb(stream.bufferedWriter(Charsets.UTF_8))
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("MAIN", "M3U fallback export write failed", t)
+                        false
+                    }
                 }
                 when (result) {
                     is BackupFileHelper.FallbackExportResult.SavedToDownloads -> {
+                        Log.i("MAIN", "M3U fallback export saved to Downloads: ${result.displayPath}")
                         val msg = try {
                             getString(R.string.playlist_export_saved_downloads, result.displayPath)
                         } catch (_: Throwable) {
@@ -766,8 +788,11 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                         }
                         Utils.showToast(this@ActivityMain, msg)
                     }
-                    BackupFileHelper.FallbackExportResult.SharedViaChooser -> Unit
+                    BackupFileHelper.FallbackExportResult.SharedViaChooser -> {
+                        Log.i("MAIN", "M3U fallback export shared via chooser")
+                    }
                     BackupFileHelper.FallbackExportResult.Failed -> {
+                        Log.w("MAIN", "M3U fallback export failed")
                         Utils.showToast(this@ActivityMain, R.string.error_no_file_manager)
                     }
                 }
@@ -775,7 +800,11 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                 throw e
             } catch (t: Throwable) {
                 Log.e("MAIN", "M3U fallback export failed", t)
-                Utils.showToast(this@ActivityMain, R.string.notify_save_playlist_nok)
+                try {
+                    Utils.showToast(this@ActivityMain, R.string.notify_save_playlist_nok)
+                } catch (toastError: Throwable) {
+                    Log.w("MAIN", "Failed to show M3U fallback error toast", toastError)
+                }
             }
         }
     }

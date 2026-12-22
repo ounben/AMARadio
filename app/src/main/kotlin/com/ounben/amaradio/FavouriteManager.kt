@@ -98,7 +98,14 @@ class FavouriteManager(ctx: Context) : StationSaveManager(ctx) {
     ) { orderedStations ->
         val existing = userDb.favoriteDao().getAllFavorites()
         val entities = buildReorderedFavoriteEntities(orderedStations, existing)
+        if (entities.size > orderedStations.size) {
+            Log.w(
+                TAG,
+                "Preserved ${entities.size - orderedStations.size} existing favourite(s) omitted from reorder snapshot (requested=${orderedStations.size}, existing=${existing.size})"
+            )
+        }
         userDb.favoriteDao().updateAll(entities)
+        Log.d(TAG, "Persisted favourites order to Room (count=${entities.size})")
     }
 
     override fun getSaveId(): String {
@@ -109,7 +116,10 @@ class FavouriteManager(ctx: Context) : StationSaveManager(ctx) {
         scope.launch(Dispatchers.IO) {
             try {
                 val newList = getList().toMutableList()
-                if (fromIndex !in newList.indices || toIndex !in newList.indices) return@launch
+                if (fromIndex !in newList.indices || toIndex !in newList.indices) {
+                    Log.w(TAG, "Ignored out-of-bounds favourite reorder ($fromIndex -> $toIndex, size=${newList.size})")
+                    return@launch
+                }
                 
                 val item = newList.removeAt(fromIndex)
                 newList.add(toIndex, item)
@@ -124,21 +134,41 @@ class FavouriteManager(ctx: Context) : StationSaveManager(ctx) {
     }
 
     override fun persistOrder(stations: List<DataRadioStation>) {
-        val snapshot = stations.toList()
-        val mergedOptimistic = mergeOptimisticStationOrder(snapshot, getList())
-        updateInMem(mergedOptimistic)
-        orderPersister.submit(snapshot)
+        try {
+            val snapshot = stations.toList()
+            val mergedOptimistic = mergeOptimisticStationOrder(snapshot, getList())
+            updateInMem(mergedOptimistic)
+            orderPersister.submit(snapshot)
+            Log.d(TAG, "Queued favourites order persistence (count=${snapshot.size}, optimistic=${mergedOptimistic.size})")
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to queue favourites order persistence (count=${stations.size})", t)
+        }
     }
 
     override suspend fun awaitPendingPersistence() {
-        orderPersister.awaitIdle()
+        try {
+            orderPersister.awaitIdle()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed awaiting pending favourites order persistence", t)
+        }
     }
 
     override suspend fun getOrderedStationsFromDb(): List<DataRadioStation> =
         withContext(Dispatchers.IO) {
-            awaitLoaded()
-            awaitPendingPersistence()
-            userDb.favoriteDao().getAllFavorites().map { it.toDataStation() }
+            try {
+                awaitLoaded()
+                awaitPendingPersistence()
+                val stations = userDb.favoriteDao().getAllFavorites().map { it.toDataStation() }
+                Log.d(TAG, "Loaded ${stations.size} ordered favourites from Room for export")
+                stations
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed reading ordered favourites from Room, falling back to in-memory cache", t)
+                getList()
+            }
         }
 
     init {

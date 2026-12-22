@@ -364,8 +364,16 @@ open class StationSaveManager(protected val context: Context) {
     }
 
     suspend fun exportM3UFromDb(writer: Writer): Boolean {
-        val stations = getOrderedStationsFromDb()
-        return exportM3U(writer, stations)
+        return try {
+            val stations = getOrderedStationsFromDb()
+            Log.i(TAG, "Exporting ${stations.size} stations from DB to M3U (saveId=${getSaveId()})")
+            exportM3U(writer, stations)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "DB-backed M3U export failed (saveId=${getSaveId()})", t)
+            false
+        }
     }
 
     fun exportM3U(writer: Writer): Boolean = exportM3U(writer, getList())
@@ -377,6 +385,10 @@ open class StationSaveManager(protected val context: Context) {
         playlistName: String? = null
     ): Boolean {
         return try {
+            Log.d(
+                TAG,
+                "Writing M3U: count=${stations.size}, playlistId=${playlistId ?: "ALL"}, playlistName=${playlistName ?: "<none>"}"
+            )
             com.ounben.amaradio.favorites.FavoritePlaylistM3U.writeM3U(
                 writer = writer,
                 stations = stations,
@@ -385,7 +397,11 @@ open class StationSaveManager(protected val context: Context) {
             )
             true
         } catch (t: Throwable) {
-            Log.e(TAG, "M3U export failed", t)
+            Log.e(
+                TAG,
+                "M3U export failed (count=${stations.size}, playlistId=${playlistId ?: "ALL"})",
+                t
+            )
             false
         }
     }

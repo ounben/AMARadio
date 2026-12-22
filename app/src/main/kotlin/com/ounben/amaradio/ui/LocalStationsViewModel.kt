@@ -250,7 +250,10 @@ class LocalStationsViewModel(application: Application, private val type: LocalMa
     }
 
     fun updateAllOrder(stations: List<DataRadioStation>) {
-        if (_query.value.isNotEmpty()) return
+        if (_query.value.isNotEmpty()) {
+            Log.d(TAG, "Ignoring reorder while search filter is active (queryLength=${_query.value.length})")
+            return
+        }
         try {
             val activeListId = if (type == LocalManagerType.FAVOURITES) _selectedListId.value else null
             if (activeListId != null) {
@@ -259,7 +262,7 @@ class LocalStationsViewModel(application: Application, private val type: LocalMa
                 manager.persistOrder(stations)
             }
         } catch (t: Throwable) {
-            Log.e(TAG, "Failed to persist station order", t)
+            Log.e(TAG, "Failed to persist station order (type=$type, count=${stations.size})", t)
         }
     }
 }

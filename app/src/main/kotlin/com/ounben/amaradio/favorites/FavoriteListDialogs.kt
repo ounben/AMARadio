@@ -486,10 +486,26 @@ fun ManageFavoriteListsDialog(
         }
     }
 
+    val moveListSafely: (fromIndex: Int, toIndex: Int, source: String) -> Boolean = { fromIndex, toIndex, source ->
+        if (fromIndex !in listsLocal.indices || toIndex !in listsLocal.indices) {
+            Log.w(
+                "ManageFavoriteListsDialog",
+                "Ignoring out-of-bounds playlist reorder ($source): from=$fromIndex, to=$toIndex, size=${listsLocal.size}"
+            )
+            false
+        } else if (fromIndex == toIndex) {
+            false
+        } else {
+            listsLocal.add(toIndex, listsLocal.removeAt(fromIndex))
+            true
+        }
+    }
+
     val lazyListState = rememberLazyListState()
     val reorderableState = rememberReorderableLazyListState(lazyListState) { from, to ->
-        listsLocal.add(to.index, listsLocal.removeAt(from.index))
-        hasPendingDragOrder = true
+        if (moveListSafely(from.index, to.index, "drag")) {
+            hasPendingDragOrder = true
+        }
     }
 
     val moveToTopLabel = stringResource(R.string.action_move_to_top)
@@ -536,20 +552,23 @@ fun ManageFavoriteListsDialog(
                                     val actions = mutableListOf<CustomAccessibilityAction>()
                                     if (index > 0) {
                                         actions.add(CustomAccessibilityAction(label = moveToTopLabel) {
-                                            listsLocal.add(0, listsLocal.removeAt(index))
-                                            commitListsOrder(listsLocal.toList())
+                                            if (moveListSafely(index, 0, "a11y_top")) {
+                                                commitListsOrder(listsLocal.toList())
+                                            }
                                             true
                                         })
                                         actions.add(CustomAccessibilityAction(label = moveUpLabel) {
-                                            listsLocal.add(index - 1, listsLocal.removeAt(index))
-                                            commitListsOrder(listsLocal.toList())
+                                            if (moveListSafely(index, index - 1, "a11y_up")) {
+                                                commitListsOrder(listsLocal.toList())
+                                            }
                                             true
                                         })
                                     }
                                     if (index < listsLocal.lastIndex) {
                                         actions.add(CustomAccessibilityAction(label = moveDownLabel) {
-                                            listsLocal.add(index + 1, listsLocal.removeAt(index))
-                                            commitListsOrder(listsLocal.toList())
+                                            if (moveListSafely(index, index + 1, "a11y_down")) {
+                                                commitListsOrder(listsLocal.toList())
+                                            }
                                             true
                                         })
                                     }
@@ -768,8 +787,9 @@ fun ManageFavoriteListsDialog(
             currentIndex = currentIndex,
             allLists = listsLocal.toList(),
             onPositionSelected = { targetIndex ->
-                listsLocal.add(targetIndex, listsLocal.removeAt(currentIndex))
-                commitListsOrder(listsLocal.toList())
+                if (moveListSafely(currentIndex, targetIndex, "position_picker")) {
+                    commitListsOrder(listsLocal.toList())
+                }
                 listToMove = null
             },
             onDismiss = { listToMove = null }
@@ -1603,30 +1623,58 @@ fun rememberPlaylistM3UActions(
         val targetList = listToExport
         listToExport = null
         if (uri == null || targetList == null) return@rememberLauncherForActivityResult
-        val app = context.applicationContext as? AMARadioApp ?: return@rememberLauncherForActivityResult
+        val app = context.applicationContext as? AMARadioApp
+        if (app == null) {
+            Log.e("PlaylistM3UActions", "Playlist M3U export failed: application is not AMARadioApp")
+            Utils.showToast(context, R.string.notify_save_playlist_nok)
+            return@rememberLauncherForActivityResult
+        }
         coroutineScope.launch {
-            val success = withContext(Dispatchers.IO) {
+            Log.i("PlaylistM3UActions", "Starting playlist M3U export for listId=${targetList.id} to uri=$uri")
+            try {
+                val success = withContext(Dispatchers.IO) {
+                    try {
+                        val orderedStations = app.favoriteListManager.getOrderedStationsForListFromDb(targetList.id)
+                        val os = BackupFileHelper.openTruncatingOutputStream(context, uri)
+                        if (os == null) {
+                            Log.e("PlaylistM3UActions", "Failed to open output stream for playlist M3U export (listId=${targetList.id}, uri=$uri)")
+                            false
+                        } else {
+                            os.use { stream ->
+                                app.favouriteManager.exportM3U(
+                                    writer = stream.bufferedWriter(Charsets.UTF_8),
+                                    stations = orderedStations,
+                                    playlistId = targetList.id,
+                                    playlistName = targetList.name
+                                )
+                            }
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        Log.e("PlaylistM3UActions", "Playlist M3U export failed for listId=${targetList.id}, uri=$uri", t)
+                        false
+                    }
+                }
+                if (success) {
+                    Log.i("PlaylistM3UActions", "Playlist M3U export succeeded for listId=${targetList.id}")
+                } else {
+                    Log.w("PlaylistM3UActions", "Playlist M3U export returned false for listId=${targetList.id}, uri=$uri")
+                }
+                Utils.showToast(
+                    context,
+                    if (success) R.string.notify_save_playlist_ok else R.string.notify_save_playlist_nok
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e("PlaylistM3UActions", "Playlist M3U export handler failed for listId=${targetList.id}", t)
                 try {
-                    val orderedStations = app.favoriteListManager.getOrderedStationsForListFromDb(targetList.id)
-                    BackupFileHelper.openTruncatingOutputStream(context, uri)?.use { stream ->
-                        app.favouriteManager.exportM3U(
-                            writer = stream.bufferedWriter(Charsets.UTF_8),
-                            stations = orderedStations,
-                            playlistId = targetList.id,
-                            playlistName = targetList.name
-                        )
-                    } ?: false
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (t: Throwable) {
-                    Log.e("PlaylistM3UActions", "Playlist M3U export failed", t)
-                    false
+                    Utils.showToast(context, R.string.notify_save_playlist_nok)
+                } catch (toastError: Throwable) {
+                    Log.w("PlaylistM3UActions", "Failed to show playlist export error toast", toastError)
                 }
             }
-            Utils.showToast(
-                context,
-                if (success) R.string.notify_save_playlist_ok else R.string.notify_save_playlist_nok
-            )
         }
     }
 
@@ -1839,9 +1887,11 @@ fun rememberPlaylistM3UActions(
                     listToExport = null
                     val app = context.applicationContext as? AMARadioApp
                     if (app == null) {
+                        Log.e("PlaylistM3UActions", "Playlist M3U fallback export failed: application is not AMARadioApp")
                         Utils.showToast(context, R.string.notify_save_playlist_nok)
                     } else {
                         coroutineScope.launch {
+                            Log.i("PlaylistM3UActions", "Starting playlist M3U fallback export for listId=${list.id} as $suggestedName")
                             try {
                                 val result = BackupFileHelper.exportWithFallback(
                                     context = context,
@@ -1849,16 +1899,24 @@ fun rememberPlaylistM3UActions(
                                     mimeType = "audio/x-mpegurl",
                                     chooserTitle = exportPlaylistTitle
                                 ) { stream ->
-                                    val orderedStations = app.favoriteListManager.getOrderedStationsForListFromDb(list.id)
-                                    app.favouriteManager.exportM3U(
-                                        writer = stream.bufferedWriter(Charsets.UTF_8),
-                                        stations = orderedStations,
-                                        playlistId = list.id,
-                                        playlistName = list.name
-                                    )
+                                    try {
+                                        val orderedStations = app.favoriteListManager.getOrderedStationsForListFromDb(list.id)
+                                        app.favouriteManager.exportM3U(
+                                            writer = stream.bufferedWriter(Charsets.UTF_8),
+                                            stations = orderedStations,
+                                            playlistId = list.id,
+                                            playlistName = list.name
+                                        )
+                                    } catch (e: CancellationException) {
+                                        throw e
+                                    } catch (t: Throwable) {
+                                        Log.e("PlaylistM3UActions", "Playlist M3U fallback export write failed for listId=${list.id}", t)
+                                        false
+                                    }
                                 }
                                 when (result) {
                                     is BackupFileHelper.FallbackExportResult.SavedToDownloads -> {
+                                        Log.i("PlaylistM3UActions", "Playlist M3U fallback export saved to Downloads: ${result.displayPath} (listId=${list.id})")
                                         val msg = try {
                                             context.resources.getString(R.string.playlist_export_saved_downloads, result.displayPath)
                                         } catch (_: Throwable) {
@@ -1866,16 +1924,23 @@ fun rememberPlaylistM3UActions(
                                         }
                                         Utils.showToast(context, msg)
                                     }
-                                    BackupFileHelper.FallbackExportResult.SharedViaChooser -> Unit
+                                    BackupFileHelper.FallbackExportResult.SharedViaChooser -> {
+                                        Log.i("PlaylistM3UActions", "Playlist M3U fallback export shared via chooser (listId=${list.id})")
+                                    }
                                     BackupFileHelper.FallbackExportResult.Failed -> {
+                                        Log.w("PlaylistM3UActions", "Playlist M3U fallback export failed (listId=${list.id})")
                                         Utils.showToast(context, R.string.error_no_file_manager)
                                     }
                                 }
                             } catch (e: CancellationException) {
                                 throw e
                             } catch (t: Throwable) {
-                                Log.e("PlaylistM3UActions", "Playlist M3U fallback export failed", t)
-                                Utils.showToast(context, R.string.notify_save_playlist_nok)
+                                Log.e("PlaylistM3UActions", "Playlist M3U fallback export failed for listId=${list.id}", t)
+                                try {
+                                    Utils.showToast(context, R.string.notify_save_playlist_nok)
+                                } catch (toastError: Throwable) {
+                                    Log.w("PlaylistM3UActions", "Failed to show playlist fallback error toast", toastError)
+                                }
                             }
                         }
                     }

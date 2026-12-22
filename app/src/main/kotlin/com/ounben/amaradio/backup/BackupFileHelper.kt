@@ -200,13 +200,27 @@ object BackupFileHelper {
      * Falls back to default mode if the provider does not support `"wt"`.
      */
     fun openTruncatingOutputStream(context: Context, uri: Uri): OutputStream? {
+        try {
+            val truncating = context.contentResolver.openOutputStream(uri, "wt")
+            if (truncating != null) {
+                Log.d(TAG, "Opened truncating output stream (mode=wt) for uri=$uri")
+                return truncating
+            }
+            Log.w(TAG, "openOutputStream(mode=wt) returned null for uri=$uri, falling back to default mode")
+        } catch (t: Throwable) {
+            Log.w(TAG, "openOutputStream(mode=wt) failed for uri=$uri, falling back to default mode", t)
+        }
         return try {
-            context.contentResolver.openOutputStream(uri, "wt")
-                ?: context.contentResolver.openOutputStream(uri)
-        } catch (_: UnsupportedOperationException) {
-            context.contentResolver.openOutputStream(uri)
-        } catch (_: IllegalArgumentException) {
-            context.contentResolver.openOutputStream(uri)
+            context.contentResolver.openOutputStream(uri).also { stream ->
+                if (stream == null) {
+                    Log.e(TAG, "Fallback openOutputStream returned null for uri=$uri")
+                } else {
+                    Log.d(TAG, "Opened fallback output stream (default mode) for uri=$uri")
+                }
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "Failed to open output stream for uri=$uri", t)
+            null
         }
     }
 
