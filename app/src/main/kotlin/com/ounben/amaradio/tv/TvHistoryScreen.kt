@@ -1,5 +1,8 @@
 package com.ounben.amaradio.tv
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,7 +12,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -17,10 +22,12 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -198,71 +205,29 @@ fun TvHistoryScreen(
                 } else {
                     LazyColumn(
                         state = tracksListState,
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
                         contentPadding = PaddingValues(bottom = 12.dp),
                         modifier = Modifier
                             .fillMaxSize()
                             .focusRestorer()
                     ) {
-                        items(count = tracks.itemCount, key = { idx -> tracks[idx]?.uid ?: "placeholder_$idx" }) { index ->
+                        items(
+                            count = tracks.itemCount,
+                            key = { index ->
+                                val track = tracks.peek(index)
+                                if (track != null) "${track.uid}_$index" else "placeholder_$index"
+                            },
+                            contentType = { "track" }
+                        ) { index ->
                             val track = tracks[index] ?: return@items
-                            val titleText = when {
-                                track.artist.isNotBlank() && track.track.isNotBlank() -> "${track.artist} — ${track.track}"
-                                track.title.isNotBlank() -> track.title
-                                track.track.isNotBlank() -> track.track
-                                else -> track.stationName
-                            }
-                            TvFocusableSurface(
+                            TvTrackHistoryRow(
+                                track = track,
+                                formattedTime = track.getFormattedTime(context),
                                 onClick = { selectedTrack = track },
-                                shape = RoundedCornerShape(4.dp),
-                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .focusProperties { start = railFocusRequester }
-                            ) { _ ->
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(14.dp)
-                                ) {
-                                    TrackOrStationArtwork(
-                                        artUrl = track.artUrl?.takeIf { it.isNotBlank() },
-                                        stationName = track.stationName,
-                                        stationUuid = track.stationUuid,
-                                        stationIconUrl = track.stationIconUrl,
-                                        modifier = Modifier.size(48.dp),
-                                        cornerRadius = 4.dp
-                                    )
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        if (track.stationName.isNotBlank()) {
-                                            Text(
-                                                text = track.stationName,
-                                                style = MaterialTheme.typography.labelSmall,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.primary,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                        }
-                                        Text(
-                                            text = titleText,
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                        Spacer(modifier = Modifier.height(2.dp))
-                                        Text(
-                                            text = dateFormat.format(track.startTime),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                    }
+                                modifier = Modifier.focusProperties {
+                                    start = railFocusRequester
+                                    if (index == 0) up = topChipsFocusRequester
                                 }
-                            }
+                            )
                         }
                     }
                 }
@@ -291,14 +256,26 @@ fun TvHistoryScreen(
     }
 
     selectedTrack?.let { track ->
-        val displayTitle = when {
-            track.artist.isNotBlank() && track.track.isNotBlank() -> "${track.artist} — ${track.track}"
-            track.title.isNotBlank() -> track.title
-            else -> track.track
+        val displayTitle = track.track.ifBlank { track.title }.ifBlank { track.stationName }
+        val displayArtist = if (track.track.isNotBlank()) track.artist else ""
+        val formattedTrackInfo = remember(track) {
+            if (track.artist.isNotBlank() && track.track.isNotBlank()) {
+                "${track.artist} - ${track.track}"
+            } else {
+                track.title.ifBlank { track.track }.ifBlank { track.stationName }
+            }.trim()
+        }
+        val subtitleText = remember(track, dateFormat) {
+            val formattedDate = dateFormat.format(track.startTime)
+            if (track.stationName.isNotBlank()) {
+                "${track.stationName}  •  $formattedDate"
+            } else {
+                formattedDate
+            }
         }
         TvDialogFrame(
-            title = displayTitle.ifBlank { track.stationName },
-            subtitle = "${track.stationName}  •  ${dateFormat.format(track.startTime)}",
+            title = displayTitle,
+            subtitle = subtitleText,
             onDismiss = { selectedTrack = null }
         ) {
             Row(
@@ -308,7 +285,7 @@ fun TvHistoryScreen(
             ) {
                 TrackOrStationArtwork(
                     artUrl = track.artUrl?.takeIf { it.isNotBlank() },
-                    stationName = track.stationName,
+                    stationName = track.stationName.ifEmpty { track.stationUuid },
                     stationUuid = track.stationUuid,
                     stationIconUrl = track.stationIconUrl,
                     modifier = Modifier.size(96.dp),
@@ -318,28 +295,31 @@ fun TvHistoryScreen(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
+                    Text(
+                        text = displayTitle,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    if (displayArtist.isNotBlank() && displayArtist != displayTitle) {
+                        Text(
+                            text = displayArtist,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                     if (track.stationName.isNotBlank()) {
                         Text(
                             text = track.stationName,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                    val songTitle = track.track.ifBlank { track.title }
-                    if (songTitle.isNotBlank()) {
-                        Text(
-                            text = songTitle,
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                    if (track.artist.isNotBlank()) {
-                        Text(
-                            text = track.artist,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
@@ -347,8 +327,22 @@ fun TvHistoryScreen(
             Spacer(modifier = Modifier.height(20.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
+                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)
             ) {
+                if (formattedTrackInfo.isNotBlank()) {
+                    TvActionButton(
+                        label = stringResource(R.string.action_copy_info),
+                        icon = Icons.Default.ContentCopy,
+                        onClick = {
+                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                            if (clipboard != null) {
+                                clipboard.setPrimaryClip(ClipData.newPlainText("Track info", formattedTrackInfo))
+                                showAppToast(context, R.string.notify_track_info_copied)
+                            }
+                            selectedTrack = null
+                        }
+                    )
+                }
                 TvActionButton(
                     label = stringResource(R.string.detail_play),
                     icon = Icons.Default.PlayCircle,
@@ -373,5 +367,85 @@ fun TvHistoryScreen(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun TvTrackHistoryRow(
+    track: TrackHistoryEntry,
+    formattedTime: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val displayTitle = track.track.ifBlank { track.title }.ifBlank { track.stationName }
+    val displayArtist = if (track.track.isNotBlank()) track.artist else ""
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 2.dp, horizontal = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TvFocusableSurface(
+                onClick = onClick,
+                selected = false,
+                showUnfocusedBorder = false,
+                shape = RoundedCornerShape(4.dp),
+                unfocusedColor = MaterialTheme.colorScheme.background,
+                selectedColor = MaterialTheme.colorScheme.background,
+                focusedColor = MaterialTheme.colorScheme.background,
+                contentPadding = PaddingValues(vertical = 6.dp, horizontal = 8.dp),
+                modifier = modifier.fillMaxWidth()
+            ) { _ ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    TrackOrStationArtwork(
+                        artUrl = track.artUrl?.takeIf { it.isNotBlank() },
+                        stationName = track.stationName.ifEmpty { track.stationUuid },
+                        stationUuid = track.stationUuid,
+                        stationIconUrl = track.stationIconUrl,
+                        modifier = Modifier.size(48.dp),
+                        cornerRadius = 4.dp
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = displayTitle,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        if (displayArtist.isNotBlank() && displayArtist != displayTitle) {
+                            Text(
+                                text = displayArtist,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                    if (formattedTime.isNotBlank()) {
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(
+                            text = formattedTime,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
+        }
+        HorizontalDivider(
+            modifier = Modifier.padding(horizontal = 12.dp),
+            thickness = 0.5.dp,
+            color = MaterialTheme.colorScheme.outline
+        )
     }
 }
