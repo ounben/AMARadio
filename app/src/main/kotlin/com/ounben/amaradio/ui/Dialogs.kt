@@ -1061,7 +1061,7 @@ fun TrackOptionsDialog(
             com.ounben.amaradio.Utils.applyAdjacentMultiWindowFlags(context, intent)
             context.startActivity(intent)
         } catch (_: Throwable) {
-            openExternalUrl("https://duckduckgo.com/?q=$encodedQuery")
+            openExternalUrl("https://www.google.com/search?q=$encodedQuery")
         }
     }
 
