@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
@@ -193,12 +194,30 @@ fun TvAppShell(
 
     // Shared overlays & context dialogs
     var contextRequest by remember { mutableStateOf<TvStationContextRequest?>(null) }
+    var shareTrackTarget by remember { mutableStateOf<TvTrackShareTarget?>(null) }
     var showSleepTimerDialog by rememberSaveable { mutableStateOf(false) }
     var showVolumeAudioDialog by rememberSaveable { mutableStateOf(false) }
     var showFullscreenPlayer by rememberSaveable { mutableStateOf(false) }
     var showEqualizerDialog by rememberSaveable { mutableStateOf(false) }
     var showDrcDialog by rememberSaveable { mutableStateOf(false) }
     var showStationGainDialog by rememberSaveable { mutableStateOf(false) }
+
+    fun openCurrentTrackShare() {
+        val station = playerState.currentStation
+        val liveInfo = playerState.liveInfo
+        val songTitle = liveInfo.track.ifBlank { liveInfo.title }.trim()
+        val artistName = if (liveInfo.track.isNotBlank()) liveInfo.artist.trim() else ""
+        if (station == null && songTitle.isBlank() && artistName.isBlank()) return
+        val artUrl = liveInfo.artUrl.ifBlank { liveInfo.streamArtUrl }.ifBlank { null }
+        shareTrackTarget = TvTrackShareTarget(
+            trackTitle = songTitle.ifBlank { station?.Name ?: "" },
+            artist = artistName,
+            stationName = station?.Name ?: "",
+            stationUuid = station?.StationUuid ?: "",
+            stationIconUrl = station?.IconUrl,
+            artUrl = artUrl
+        )
+    }
 
     // Explicit FocusRequesters for deterministic 10-foot D-Pad navigation
     val railFocusRequesters = remember { TvDestination.entries.associateWith { FocusRequester() } }
@@ -578,6 +597,7 @@ fun TvAppShell(
                     if (recState.isRecording) recordManager.stopRecording()
                     else recordManager.startRecording(station)
                 },
+                onShareTrack = { openCurrentTrackShare() },
                 onOpenSleepTimer = { showSleepTimerDialog = true },
                 onOpenVolumeAudio = { showVolumeAudioDialog = true },
                 onExpandFullscreen = { showFullscreenPlayer = true }
@@ -600,6 +620,7 @@ fun TvAppShell(
                     if (recState.isRecording) recordManager.stopRecording()
                     else recordManager.startRecording(station)
                 },
+                onShareTrack = { openCurrentTrackShare() },
                 onOpenSleepTimer = { showSleepTimerDialog = true },
                 onOpenVolumeAudio = { showVolumeAudioDialog = true },
                 onDismiss = { showFullscreenPlayer = false }
@@ -608,6 +629,13 @@ fun TvAppShell(
     }
 
     // --- SHARED TV DIALOGS ---
+    shareTrackTarget?.let { target ->
+        TvTrackShareDialog(
+            target = target,
+            onDismiss = { shareTrackTarget = null }
+        )
+    }
+
     contextRequest?.let { req ->
         val isFav = mainState.favoriteIds.contains(req.station.StationUuid)
         TvStationContextDialog(
@@ -672,6 +700,7 @@ private fun TvNowPlayingBar(
     onNext: () -> Unit,
     onToggleFavorite: () -> Unit,
     onToggleRecord: () -> Unit,
+    onShareTrack: () -> Unit,
     onOpenSleepTimer: () -> Unit,
     onOpenVolumeAudio: () -> Unit,
     onExpandFullscreen: () -> Unit
@@ -831,6 +860,13 @@ private fun TvNowPlayingBar(
                         contentDescription = stringResource(if (isRecording) R.string.action_stop_recording else R.string.action_record),
                         onClick = onToggleRecord,
                         tint = if (isRecording) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
+                    )
+                }
+                if (station != null || songTitle.isNotBlank() || artistName.isNotBlank()) {
+                    TvMiniPlayerIconButton(
+                        icon = Icons.Default.Share,
+                        contentDescription = stringResource(R.string.detail_share),
+                        onClick = onShareTrack
                     )
                 }
                 TvMiniPlayerIconButton(

@@ -40,6 +40,7 @@ import androidx.compose.material.icons.filled.PauseCircle
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.SpeakerGroup
@@ -921,6 +922,7 @@ fun TvFullscreenNowPlayingOverlay(
     onNext: () -> Unit,
     onToggleFavorite: () -> Unit,
     onToggleRecord: () -> Unit,
+    onShareTrack: () -> Unit,
     onOpenSleepTimer: () -> Unit,
     onOpenVolumeAudio: () -> Unit,
     onDismiss: () -> Unit
@@ -931,6 +933,7 @@ fun TvFullscreenNowPlayingOverlay(
     val liveInfo = playerState.liveInfo
     val artUrl = liveInfo.artUrl.ifBlank { liveInfo.streamArtUrl }.ifBlank { null }
     val hasRecord = showRecorder && station != null
+    val hasShare = station != null || liveInfo.track.isNotBlank() || liveInfo.title.isNotBlank()
 
     val exitFocus = remember { FocusRequester() }
     val prevFocus = remember { FocusRequester() }
@@ -938,13 +941,14 @@ fun TvFullscreenNowPlayingOverlay(
     val nextFocus = remember { FocusRequester() }
     val favoriteFocus = remember { FocusRequester() }
     val recordFocus = remember { FocusRequester() }
+    val shareFocus = remember { FocusRequester() }
     val sleepFocus = remember { FocusRequester() }
     val eqFocus = remember { FocusRequester() }
     var lastBottomFocus by remember { mutableStateOf(playPauseFocus) }
 
     LaunchedEffect(Unit) { runCatching { playPauseFocus.requestFocus() } }
-    LaunchedEffect(hasRecord) {
-        if (!hasRecord && lastBottomFocus === recordFocus) {
+    LaunchedEffect(hasRecord, hasShare) {
+        if ((!hasRecord && lastBottomFocus === recordFocus) || (!hasShare && lastBottomFocus === shareFocus)) {
             lastBottomFocus = playPauseFocus
         }
     }
@@ -999,7 +1003,11 @@ fun TvFullscreenNowPlayingOverlay(
                             up = FocusRequester.Cancel
                             start = FocusRequester.Cancel
                             end = FocusRequester.Cancel
-                            down = if (lastBottomFocus === recordFocus && !hasRecord) playPauseFocus else lastBottomFocus
+                            down = when {
+                                lastBottomFocus === recordFocus && !hasRecord -> playPauseFocus
+                                lastBottomFocus === shareFocus && !hasShare -> playPauseFocus
+                                else -> lastBottomFocus
+                            }
                             next = prevFocus
                             previous = eqFocus
                         }
@@ -1103,8 +1111,14 @@ fun TvFullscreenNowPlayingOverlay(
             }
 
             // Bottom transport controls with explicit trapped D-Pad focus order
-            val afterFavoriteFocus = if (hasRecord) recordFocus else sleepFocus
-            val beforeSleepFocus = if (hasRecord) recordFocus else favoriteFocus
+            val afterFavoriteFocus = when {
+                hasRecord -> recordFocus
+                hasShare -> shareFocus
+                else -> sleepFocus
+            }
+            val afterRecordFocus = if (hasShare) shareFocus else sleepFocus
+            val beforeShareFocus = if (hasRecord) recordFocus else favoriteFocus
+            val beforeSleepFocus = if (hasShare) shareFocus else favoriteFocus
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -1200,9 +1214,29 @@ fun TvFullscreenNowPlayingOverlay(
                                 up = exitFocus
                                 down = FocusRequester.Cancel
                                 start = favoriteFocus
+                                end = afterRecordFocus
+                                next = afterRecordFocus
+                                previous = favoriteFocus
+                            }
+                    )
+                }
+                if (hasShare) {
+                    Spacer(modifier = Modifier.width(14.dp))
+                    TvIconButton(
+                        icon = Icons.Default.Share,
+                        contentDescription = stringResource(R.string.detail_share),
+                        onClick = onShareTrack,
+                        size = 52.dp,
+                        modifier = Modifier
+                            .focusRequester(shareFocus)
+                            .onFocusChanged { if (it.isFocused) lastBottomFocus = shareFocus }
+                            .focusProperties {
+                                up = exitFocus
+                                down = FocusRequester.Cancel
+                                start = beforeShareFocus
                                 end = sleepFocus
                                 next = sleepFocus
-                                previous = favoriteFocus
+                                previous = beforeShareFocus
                             }
                     )
                 }

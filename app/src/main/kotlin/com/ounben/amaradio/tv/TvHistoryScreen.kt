@@ -1,8 +1,5 @@
 package com.ounben.amaradio.tv
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -22,11 +18,9 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.LibraryMusic
-import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -258,115 +252,38 @@ fun TvHistoryScreen(
     selectedTrack?.let { track ->
         val displayTitle = track.track.ifBlank { track.title }.ifBlank { track.stationName }
         val displayArtist = if (track.track.isNotBlank()) track.artist else ""
-        val formattedTrackInfo = remember(track) {
-            if (track.artist.isNotBlank() && track.track.isNotBlank()) {
-                "${track.artist} - ${track.track}"
-            } else {
-                track.title.ifBlank { track.track }.ifBlank { track.stationName }
-            }.trim()
+        val formattedDate = remember(track, dateFormat) { dateFormat.format(track.startTime) }
+        val target = remember(track, displayTitle, displayArtist, formattedDate) {
+            TvTrackShareTarget(
+                trackTitle = displayTitle,
+                artist = displayArtist,
+                stationName = track.stationName,
+                stationUuid = track.stationUuid,
+                stationIconUrl = track.stationIconUrl,
+                artUrl = track.artUrl?.takeIf { it.isNotBlank() },
+                subtitle = formattedDate
+            )
         }
-        val subtitleText = remember(track, dateFormat) {
-            val formattedDate = dateFormat.format(track.startTime)
-            if (track.stationName.isNotBlank()) {
-                "${track.stationName}  •  $formattedDate"
-            } else {
-                formattedDate
-            }
-        }
-        TvDialogFrame(
-            title = displayTitle,
-            subtitle = subtitleText,
-            onDismiss = { selectedTrack = null }
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                TrackOrStationArtwork(
-                    artUrl = track.artUrl?.takeIf { it.isNotBlank() },
-                    stationName = track.stationName.ifEmpty { track.stationUuid },
-                    stationUuid = track.stationUuid,
-                    stationIconUrl = track.stationIconUrl,
-                    modifier = Modifier.size(96.dp),
-                    cornerRadius = 6.dp
-                )
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    Text(
-                        text = displayTitle,
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    if (displayArtist.isNotBlank() && displayArtist != displayTitle) {
-                        Text(
-                            text = displayArtist,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
+        TvTrackShareDialog(
+            target = target,
+            onDismiss = { selectedTrack = null },
+            onPlayStation = {
+                scope.launch {
+                    val station = withContext(Dispatchers.IO) {
+                        app.historyManager.getById(track.stationUuid)
+                            ?: app.favouriteManager.getById(track.stationUuid)
+                            ?: app.customStationManager.getById(track.stationUuid)
+                            ?: AMARadioDatabase.getDatabase(context).stationDao()
+                                .getStationByUuid(track.stationUuid)?.toDataStation()
                     }
-                    if (track.stationName.isNotBlank()) {
-                        Text(
-                            text = track.stationName,
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                    if (station != null) {
+                        onPlayStation(station)
+                    } else {
+                        showAppToast(context, R.string.error_station_load)
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(20.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)
-            ) {
-                if (formattedTrackInfo.isNotBlank()) {
-                    TvActionButton(
-                        label = stringResource(R.string.action_copy_info),
-                        icon = Icons.Default.ContentCopy,
-                        onClick = {
-                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                            if (clipboard != null) {
-                                clipboard.setPrimaryClip(ClipData.newPlainText("Track info", formattedTrackInfo))
-                                showAppToast(context, R.string.notify_track_info_copied)
-                            }
-                            selectedTrack = null
-                        }
-                    )
-                }
-                TvActionButton(
-                    label = stringResource(R.string.detail_play),
-                    icon = Icons.Default.PlayCircle,
-                    primary = true,
-                    onClick = {
-                        scope.launch {
-                            val station = withContext(Dispatchers.IO) {
-                                app.historyManager.getById(track.stationUuid)
-                                    ?: app.favouriteManager.getById(track.stationUuid)
-                                    ?: app.customStationManager.getById(track.stationUuid)
-                                    ?: AMARadioDatabase.getDatabase(context).stationDao()
-                                        .getStationByUuid(track.stationUuid)?.toDataStation()
-                            }
-                            if (station != null) {
-                                onPlayStation(station)
-                            } else {
-                                showAppToast(context, R.string.error_station_load)
-                            }
-                            selectedTrack = null
-                        }
-                    }
-                )
-            }
-        }
+        )
     }
 }
 
