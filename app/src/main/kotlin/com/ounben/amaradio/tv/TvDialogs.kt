@@ -124,12 +124,43 @@ fun TvDialogFrame(
     maxWidth: androidx.compose.ui.unit.Dp = 720.dp,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    // Swallow any lingering D-Pad confirm key repeats / KeyUp from the long-press that opened
+    // this dialog so releasing OK never immediately triggers the initially focused action.
+    var seenFreshConfirmKeyDown by remember { mutableStateOf(false) }
+
     Dialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            dismissOnBackPress = true,
+            dismissOnClickOutside = false
+        )
     ) {
         Surface(
             modifier = modifier
+                .onPreviewKeyEvent { keyEvent ->
+                    if (isTvConfirmKey(keyEvent.key)) {
+                        when (keyEvent.type) {
+                            KeyEventType.KeyDown -> {
+                                if (keyEvent.nativeKeyEvent.repeatCount == 0) {
+                                    seenFreshConfirmKeyDown = true
+                                    return@onPreviewKeyEvent false
+                                } else if (!seenFreshConfirmKeyDown) {
+                                    return@onPreviewKeyEvent true
+                                }
+                            }
+                            KeyEventType.KeyUp -> {
+                                if (!seenFreshConfirmKeyDown) {
+                                    return@onPreviewKeyEvent true
+                                }
+                                seenFreshConfirmKeyDown = false
+                                return@onPreviewKeyEvent false
+                            }
+                            else -> Unit
+                        }
+                    }
+                    false
+                }
                 .padding(horizontal = TvOverscanHorizontal, vertical = 16.dp)
                 .widthIn(min = 480.dp, max = maxWidth)
                 .heightIn(max = 492.dp)

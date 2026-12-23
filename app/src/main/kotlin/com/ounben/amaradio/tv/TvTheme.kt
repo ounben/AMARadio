@@ -175,6 +175,12 @@ fun AmaradioTvTheme(
     }
 }
 
+internal fun isTvConfirmKey(key: Key): Boolean =
+    key == Key.DirectionCenter ||
+        key == Key.Enter ||
+        key == Key.NumPadEnter ||
+        key == Key.ButtonA
+
 /**
  * Shared D-Pad container with strict solid opaque AMARadio surfaces, crisp focus border,
  * zero translucent ripple/focus overlays, and long-press/menu-key context trigger.
@@ -200,6 +206,7 @@ fun TvFocusableSurface(
     content: @Composable (isFocused: Boolean) -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
+    var confirmKeyPressedOnSelf by remember { mutableStateOf(false) }
     val interactionSource = remember { MutableInteractionSource() }
     val backgroundColor = when {
         isFocused -> focusedColor
@@ -218,15 +225,48 @@ fun TvFocusableSurface(
             .clip(shape)
             .onFocusChanged { state ->
                 isFocused = state.isFocused
+                if (!state.isFocused) {
+                    confirmKeyPressedOnSelf = false
+                }
                 if (state.isFocused) {
                     onFocused?.invoke()
                 }
             }
             .onPreviewKeyEvent { keyEvent ->
-                if (enabled && onLongClick != null && keyEvent.type == KeyEventType.KeyDown) {
+                if (!enabled) return@onPreviewKeyEvent false
+
+                if (onLongClick != null &&
+                    keyEvent.type == KeyEventType.KeyDown &&
+                    keyEvent.nativeKeyEvent.repeatCount == 0
+                ) {
                     if (keyEvent.key == Key.Menu || keyEvent.key == Key.Info) {
                         onLongClick()
                         return@onPreviewKeyEvent true
+                    }
+                }
+
+                // Prevent D-Pad long-press key repeats and the subsequent KeyUp release from
+                // activating a newly focused button (e.g. inside a context dialog just opened by
+                // onLongClick). Only accept clicks whose initial KeyDown (repeatCount == 0)
+                // occurred on this surface.
+                if (isTvConfirmKey(keyEvent.key) || keyEvent.key == Key.Spacebar) {
+                    when (keyEvent.type) {
+                        KeyEventType.KeyDown -> {
+                            if (keyEvent.nativeKeyEvent.repeatCount == 0) {
+                                confirmKeyPressedOnSelf = true
+                                return@onPreviewKeyEvent false
+                            } else {
+                                return@onPreviewKeyEvent true
+                            }
+                        }
+                        KeyEventType.KeyUp -> {
+                            if (!confirmKeyPressedOnSelf) {
+                                return@onPreviewKeyEvent true
+                            }
+                            confirmKeyPressedOnSelf = false
+                            return@onPreviewKeyEvent false
+                        }
+                        else -> Unit
                     }
                 }
                 false
