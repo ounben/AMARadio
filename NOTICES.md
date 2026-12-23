@@ -38,17 +38,12 @@ This project incorporates components from the following third-party software lib
 * **License**: [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 * **Website**: [https://coil-kt.github.io/coil/](https://coil-kt.github.io/coil/)
 
-### 5. Reorderable
-* **Copyright**: © Calvin S.
-* **License**: [MIT License](https://opensource.org/licenses/MIT)
-* **Website**: [https://github.com/calvinnor/reorderable](https://github.com/calvinnor/reorderable)
-
-### 6. Apache Commons Text
+### 5. Apache Commons Text
 * **Copyright**: © The Apache Software Foundation
 * **License**: [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 * **Website**: [https://commons.apache.org/proper/commons-text/](https://commons.apache.org/proper/commons-text/)
 
-### 7. Google Play Services & Play Core SDKs
+### 6. Google Play Services & Play Core SDKs
 * **Copyright**: © Google LLC
 * **License**: Google Play Services Terms of Service / Apache License 2.0
 * **Components**:
@@ -56,7 +51,7 @@ This project incorporates components from the following third-party software lib
   * Google Play Services Integrity
   * Google Play Core In-App Review KTX
 
-### 8. Radio-Browser Open API
+### 7. Radio-Browser Open API
 * **Copyright**: Maintained by the Radio-Browser Community
 * **License**: [Creative Commons CC0 1.0 Universal / Open Data](https://creativecommons.org/publicdomain/zero/1.0/)
 * **Website**: [https://www.radio-browser.info/](https://www.radio-browser.info/)
@@ -79,26 +74,4 @@ distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
-```
-
-### MIT License
-
-```text
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 ```

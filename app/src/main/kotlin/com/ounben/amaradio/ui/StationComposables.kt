@@ -17,9 +17,6 @@ import androidx.compose.ui.draganddrop.mimeTypes
 import androidx.compose.ui.draganddrop.toAndroidDragEvent
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.material.icons.filled.DragHandle
-import sh.calvin.reorderable.rememberReorderableLazyListState
-import sh.calvin.reorderable.rememberReorderableLazyGridState
-import sh.calvin.reorderable.ReorderableItem
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.zIndex
@@ -1193,7 +1190,7 @@ fun ReorderableStationList(
             contentPadding = PaddingValues(8.dp)
         ) {
             itemsIndexed(stationsLocal, key = { _, s -> s.StationUuid }) { index, station ->
-                ReorderableItem(reorderableState, key = station.StationUuid) { isDragging ->
+                ReorderableItem(reorderableState, key = station.StationUuid, enabled = reorderEnabled) { isDragging ->
                     val itemScope = this
                     val reorderLabel = stringResource(R.string.accessibility_reorder_station, station.Name)
                     val customActionsList = remember(index, stationsLocal.size, moveToTopLabel, moveUpLabel, moveDownLabel, reorderEnabled) {
@@ -1309,7 +1306,7 @@ fun ReorderableStationList(
                 contentPadding = PaddingValues(start = horizontalPadding, end = horizontalPadding, bottom = 80.dp)
             ) {
             itemsIndexed(stationsLocal, key = { _, s -> s.StationUuid }) { index, station ->
-                ReorderableItem(reorderableState, key = station.StationUuid) { isDragging ->
+                ReorderableItem(reorderableState, key = station.StationUuid, enabled = reorderEnabled) { isDragging ->
                     val itemScope = this
                     val elevation by animateDpAsState(if (isDragging) 8.dp else 0.dp)
                     val reorderLabel = stringResource(R.string.accessibility_reorder_station, station.Name)
