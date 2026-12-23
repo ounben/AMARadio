@@ -362,6 +362,7 @@ fun Modifier.verticalScrollbar(
     endMargin: Dp = 2.dp,
     verticalMargin: Dp = 4.dp,
     minThumbHeight: Dp = 28.dp,
+    trackColor: Color? = null,
 ): Modifier = drawWithContent {
     drawContent()
     if (!state.canScrollForward && !state.canScrollBackward) return@drawWithContent
@@ -394,6 +395,15 @@ fun Modifier.verticalScrollbar(
     val thumbTop = marginPx + scrollFraction * (trackHeight - thumbHeight)
     val thumbLeft = (size.width - widthPx - endMargin.toPx()).coerceAtLeast(0f)
 
+    if (trackColor != null) {
+        drawRoundRect(
+            color = trackColor,
+            topLeft = Offset(thumbLeft, marginPx),
+            size = Size(widthPx, trackHeight),
+            cornerRadius = CornerRadius(widthPx / 2f, widthPx / 2f),
+        )
+    }
+
     drawRoundRect(
         color = color,
         topLeft = Offset(thumbLeft, thumbTop),
@@ -413,6 +423,7 @@ fun Modifier.verticalScrollbar(
     endMargin: Dp = 2.dp,
     verticalMargin: Dp = 4.dp,
     minThumbHeight: Dp = 28.dp,
+    trackColor: Color? = null,
 ): Modifier = drawWithContent {
     drawContent()
     if (!state.canScrollForward && !state.canScrollBackward) return@drawWithContent
@@ -446,6 +457,15 @@ fun Modifier.verticalScrollbar(
     }
     val thumbTop = marginPx + scrollFraction * (trackHeight - thumbHeight)
     val thumbLeft = (size.width - widthPx - endMargin.toPx()).coerceAtLeast(0f)
+
+    if (trackColor != null) {
+        drawRoundRect(
+            color = trackColor,
+            topLeft = Offset(thumbLeft, marginPx),
+            size = Size(widthPx, trackHeight),
+            cornerRadius = CornerRadius(widthPx / 2f, widthPx / 2f),
+        )
+    }
 
     drawRoundRect(
         color = color,

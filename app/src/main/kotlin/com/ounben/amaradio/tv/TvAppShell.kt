@@ -9,9 +9,11 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -756,7 +758,7 @@ private fun TvNowPlayingBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .padding(horizontal = 12.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -769,15 +771,21 @@ private fun TvNowPlayingBar(
                 unfocusedColor = MaterialTheme.colorScheme.surfaceVariant,
                 selectedColor = MaterialTheme.colorScheme.surfaceVariant,
                 focusedColor = MaterialTheme.colorScheme.surfaceVariant,
-                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp),
+                contentPadding = PaddingValues(3.dp),
                 modifier = Modifier.weight(1f)
             ) { _ ->
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Min),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    val artworkModifier = Modifier
+                        .fillMaxHeight()
+                        .aspectRatio(1f, matchHeightConstraintsFirst = true)
+
                     if (station != null) {
-                        Box(modifier = Modifier.size(60.dp), contentAlignment = Alignment.Center) {
+                        Box(modifier = artworkModifier, contentAlignment = Alignment.Center) {
                             TrackOrStationArtwork(
                                 artUrl = activeArtUrl,
                                 stationName = stationName,
@@ -789,8 +797,7 @@ private fun TvNowPlayingBar(
                         }
                     } else {
                         Box(
-                            modifier = Modifier
-                                .size(60.dp)
+                            modifier = artworkModifier
                                 .clip(RoundedCornerShape(4.dp))
                                 .background(MaterialTheme.colorScheme.surfaceContainer),
                             contentAlignment = Alignment.Center
@@ -803,7 +810,7 @@ private fun TvNowPlayingBar(
                         }
                     }
 
-                    Spacer(modifier = Modifier.width(16.dp))
+                    Spacer(modifier = Modifier.width(12.dp))
 
                     Column(
                         modifier = Modifier.weight(1f),

@@ -112,6 +112,7 @@ import com.ounben.amaradio.ui.AmaradioDarkColorScheme
 import com.ounben.amaradio.ui.AmaradioLightColorScheme
 import com.ounben.amaradio.ui.AmaradioTypography
 import com.ounben.amaradio.ui.StationIcon
+import com.ounben.amaradio.ui.verticalScrollbar
 import com.ounben.amaradio.utils.EmojiUtils
 import com.ounben.amaradio.utils.LocaleUtils
 
@@ -763,17 +764,28 @@ fun TvStationCollection(
     firstStationFocusRequester: FocusRequester? = null,
     upFocusRequester: FocusRequester? = null
 ) {
+    val scrollbarThumbColor = MaterialTheme.colorScheme.primary
+    val scrollbarTrackColor = MaterialTheme.colorScheme.surfaceVariant
+
     if (isGridView) {
         BoxWithConstraints(modifier = modifier.fillMaxSize()) {
-            val gridColumns = maxOf(3, (maxWidth / 150.dp).toInt())
+            val gridColumns = maxOf(3, ((maxWidth - 12.dp) / 150.dp).toInt())
             LazyVerticalGrid(
                 columns = GridCells.Fixed(gridColumns),
                 state = gridState,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
-                contentPadding = PaddingValues(top = 2.dp, bottom = 12.dp),
+                contentPadding = PaddingValues(top = 2.dp, end = 12.dp, bottom = 12.dp),
                 modifier = Modifier
                     .fillMaxSize()
+                    .verticalScrollbar(
+                        state = gridState,
+                        color = scrollbarThumbColor,
+                        trackColor = scrollbarTrackColor,
+                        width = 5.dp,
+                        endMargin = 2.dp,
+                        minThumbHeight = 32.dp
+                    )
                     .focusRestorer()
             ) {
                 gridItemsIndexed(
@@ -814,9 +826,17 @@ fun TvStationCollection(
     } else {
         LazyColumn(
             state = listState,
-            contentPadding = PaddingValues(bottom = 12.dp),
+            contentPadding = PaddingValues(end = 12.dp, bottom = 12.dp),
             modifier = modifier
                 .fillMaxSize()
+                .verticalScrollbar(
+                    state = listState,
+                    color = scrollbarThumbColor,
+                    trackColor = scrollbarTrackColor,
+                    width = 5.dp,
+                    endMargin = 2.dp,
+                    minThumbHeight = 32.dp
+                )
                 .focusRestorer()
         ) {
             itemsIndexed(

@@ -57,6 +57,7 @@ import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.ui.LocalStationsViewModel
 import com.ounben.amaradio.ui.TrackOrStationArtwork
 import com.ounben.amaradio.ui.showAppToast
+import com.ounben.amaradio.ui.verticalScrollbar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -200,9 +201,17 @@ fun TvHistoryScreen(
                 } else {
                     LazyColumn(
                         state = tracksListState,
-                        contentPadding = PaddingValues(bottom = 12.dp),
+                        contentPadding = PaddingValues(end = 12.dp, bottom = 12.dp),
                         modifier = Modifier
                             .fillMaxSize()
+                            .verticalScrollbar(
+                                state = tracksListState,
+                                color = MaterialTheme.colorScheme.primary,
+                                trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                width = 5.dp,
+                                endMargin = 2.dp,
+                                minThumbHeight = 32.dp
+                            )
                             .focusRestorer()
                     ) {
                         items(
