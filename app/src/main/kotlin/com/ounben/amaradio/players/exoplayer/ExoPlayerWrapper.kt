@@ -14,6 +14,7 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Metadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.HttpDataSource
@@ -199,10 +200,15 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
             .setLoadControl(loadControl)
             .setMediaSourceFactory(strictMediaSourceFactory)
             .build().apply {
-                trackSelectionParameters = trackSelectionParameters
-                    .buildUpon()
-                    .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
-                    .build()
+                try {
+                    trackSelectionParameters = trackSelectionParameters
+                        .buildUpon()
+                        .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
+                        .build()
+                    Log.d("ExoPlayerWrapper", "Video tracks disabled for audio-only playback")
+                } catch (t: Throwable) {
+                    Log.w("ExoPlayerWrapper", "Failed to disable video tracks on ExoPlayer", t)
+                }
             }
 
         // Pre-allocate a valid audioSessionId synchronously on init so PlayerService can
@@ -272,6 +278,7 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
             val errorHandlingPolicy = CustomLoadErrorHandlingPolicy()
 
             val audioSource = if (isHls) {
+                Log.d("ExoPlayerWrapper", "Preparing HLS audio-only source (ignoreH264=true, chunkless=true): $streamUrl")
                 HlsMediaSource.Factory(baseFactory)
                     .setExtractorFactory(
                         DefaultHlsExtractorFactory(
@@ -493,6 +500,29 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
                 stateListener?.onStateChanged(PlayState.Paused)
             } else if (internalPlayer.playbackState == Player.STATE_READY) {
                 stateListener?.onStateChanged(PlayState.Playing)
+            }
+        }
+
+        override fun onTracksChanged(tracks: Tracks) {
+            try {
+                val videoGroups = tracks.groups.count { it.type == C.TRACK_TYPE_VIDEO }
+                if (videoGroups > 0) {
+                    val hasSelectedAudio = tracks.groups.any { it.type == C.TRACK_TYPE_AUDIO && it.isSelected }
+                    val hasSelectedVideo = tracks.groups.any { it.type == C.TRACK_TYPE_VIDEO && it.isSelected }
+                    if (hasSelectedVideo || !hasSelectedAudio) {
+                        Log.w(
+                            "ExoPlayerWrapper",
+                            "Video-bearing stream track selection anomaly (videoGroups=$videoGroups, videoSelected=$hasSelectedVideo, audioSelected=$hasSelectedAudio, isHls=$isHls, url=$streamUrl)"
+                        )
+                    } else {
+                        Log.i(
+                            "ExoPlayerWrapper",
+                            "Ignored $videoGroups video track group(s) in stream; playing audio-only (isHls=$isHls, url=$streamUrl)"
+                        )
+                    }
+                }
+            } catch (t: Throwable) {
+                Log.w("ExoPlayerWrapper", "onTracksChanged diagnostics failed", t)
             }
         }
 

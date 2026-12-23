@@ -77,6 +77,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
+import androidx.media3.common.Tracks
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
@@ -1078,10 +1079,15 @@ fun TvRecordingPlayerDialog(
                 .setLooper(Looper.getMainLooper())
                 .setMediaSourceFactory(mediaSourceFactory)
                 .build().apply {
-                    trackSelectionParameters = trackSelectionParameters
-                        .buildUpon()
-                        .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
-                        .build()
+                    try {
+                        trackSelectionParameters = trackSelectionParameters
+                            .buildUpon()
+                            .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
+                            .build()
+                        Log.d(TV_DIALOGS_TAG, "Video tracks disabled for TV recording playback: ${record.fileUri}")
+                    } catch (t: Throwable) {
+                        Log.w(TV_DIALOGS_TAG, "Failed to disable video tracks on TV recording ExoPlayer", t)
+                    }
                     setMediaItem(MediaItem.fromUri(record.fileUri.toUri()))
                     setPlaybackSpeed(1.0f)
                     prepare()
@@ -1182,6 +1188,29 @@ fun TvRecordingPlayerDialog(
                         }
                     } catch (t: Throwable) {
                         Log.w(TV_DIALOGS_TAG, "onPlaybackStateChanged handling failed (state=$state)", t)
+                    }
+                }
+
+                override fun onTracksChanged(tracks: Tracks) {
+                    try {
+                        val videoGroups = tracks.groups.count { it.type == C.TRACK_TYPE_VIDEO }
+                        if (videoGroups > 0) {
+                            val hasSelectedAudio = tracks.groups.any { it.type == C.TRACK_TYPE_AUDIO && it.isSelected }
+                            val hasSelectedVideo = tracks.groups.any { it.type == C.TRACK_TYPE_VIDEO && it.isSelected }
+                            if (hasSelectedVideo || !hasSelectedAudio) {
+                                Log.w(
+                                    TV_DIALOGS_TAG,
+                                    "TV recording video track selection anomaly (videoGroups=$videoGroups, videoSelected=$hasSelectedVideo, audioSelected=$hasSelectedAudio, uri=${record.fileUri})"
+                                )
+                            } else {
+                                Log.i(
+                                    TV_DIALOGS_TAG,
+                                    "Ignored $videoGroups video track group(s) in TV recording; playing audio-only (${record.fileUri})"
+                                )
+                            }
+                        }
+                    } catch (t: Throwable) {
+                        Log.w(TV_DIALOGS_TAG, "onTracksChanged diagnostics failed for ${record.fileUri}", t)
                     }
                 }
 

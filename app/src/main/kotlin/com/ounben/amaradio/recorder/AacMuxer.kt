@@ -136,12 +136,16 @@ object AacMuxer {
      */
     internal fun probeBestMpegTsAudioTrack(inputFile: File, startOffset: Long = 0L): TsAudioProbeResult? {
         val discoveredTracks = LinkedHashMap<Int, Format?>()
+        var ignoredVideoTracks = 0
         var tracksEnded = false
 
         val tsExtractor = createHlsTsExtractor()
         tsExtractor.init(object : ExtractorOutput {
             override fun track(id: Int, type: Int): TrackOutput {
                 if (type != C.TRACK_TYPE_AUDIO) {
+                    if (type == C.TRACK_TYPE_VIDEO) {
+                        ignoredVideoTracks++
+                    }
                     return DiscardingTrackOutput()
                 }
                 discoveredTracks.putIfAbsent(id, null)
@@ -210,6 +214,10 @@ object AacMuxer {
                 mime.equals(MimeTypes.AUDIO_MPEG, ignoreCase = true) && mp3Candidate == null -> mp3Candidate = candidate
                 fallbackCandidate == null -> fallbackCandidate = candidate
             }
+        }
+
+        if (ignoredVideoTracks > 0) {
+            Log.i(TAG, "MPEG-TS probe ignored $ignoredVideoTracks video track(s) in ${inputFile.name}")
         }
 
         return aacCandidate ?: mp3Candidate ?: fallbackCandidate
@@ -385,6 +393,7 @@ object AacMuxer {
     }
 
     private fun createHlsTsExtractor(): TsExtractor {
+        Log.d(TAG, "Creating HLS TsExtractor with FLAG_IGNORE_H264_STREAM")
         return TsExtractor(
             TsExtractor.MODE_HLS,
             TsExtractor.FLAG_EMIT_RAW_SUBTITLE_DATA,

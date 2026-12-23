@@ -78,8 +78,13 @@ class IcyDataSource(
         if (!isHls) {
             builder.header("Icy-MetaData", "1")
         } else {
-            HttpUtil.buildRangeRequestHeader(dataSpec.position, dataSpec.length)?.let { rangeHeader ->
-                builder.header("Range", rangeHeader)
+            try {
+                HttpUtil.buildRangeRequestHeader(dataSpec.position, dataSpec.length)?.let { rangeHeader ->
+                    builder.header("Range", rangeHeader)
+                    Log.d("IcyDataSource", "Applying HLS Range header '$rangeHeader' for ${dataSpec.uri}")
+                }
+            } catch (t: Throwable) {
+                Log.w("IcyDataSource", "Failed to build HLS Range header (pos=${dataSpec.position}, len=${dataSpec.length})", t)
             }
         }
 
@@ -119,6 +124,7 @@ class IcyDataSource(
         if (!response.isSuccessful) {
             val code = response.code
             val headers = response.headers.toMultimap()
+            Log.w("IcyDataSource", "HTTP $code for ${request.url} (isHls=$isHls)")
             response.close()
             activeCall = null
             throw HttpDataSource.InvalidResponseCodeException(code, null, null, headers, dataSpec!!, ByteArray(0))
@@ -126,7 +132,17 @@ class IcyDataSource(
 
         // Record the final post-redirect URL so HLS relative segment/variant URIs resolve against
         // the redirected host (e.g. CDN) rather than the initial redirector URL.
-        resolvedUri = response.request.url.toString().toUri()
+        val finalUrl = response.request.url.toString()
+        val initialUrl = request.url.toString()
+        if (finalUrl != initialUrl) {
+            Log.i("IcyDataSource", "HTTP redirect resolved (isHls=$isHls): $initialUrl -> $finalUrl")
+        }
+        resolvedUri = try {
+            finalUrl.toUri()
+        } catch (t: Throwable) {
+            Log.w("IcyDataSource", "Failed to parse resolved redirect URI '$finalUrl', keeping original", t)
+            dataSpec?.uri
+        }
         responseBody = response.body
         // NO EXTRA BUFFER: Use the direct stream. OkHttp is already efficient.
         // This removes the potential "waiting for buffer to fill" delay at start.

@@ -41,6 +41,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
+import androidx.media3.common.Tracks
 import androidx.media3.exoplayer.ExoPlayer
 import com.ounben.amaradio.R
 import com.ounben.amaradio.database.user.RecordEntity
@@ -115,10 +116,15 @@ fun RecordingPlayerDialog(
                 .setLooper(android.os.Looper.getMainLooper())
                 .setMediaSourceFactory(mediaSourceFactory)
                 .build().apply {
-                    trackSelectionParameters = trackSelectionParameters
-                        .buildUpon()
-                        .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
-                        .build()
+                    try {
+                        trackSelectionParameters = trackSelectionParameters
+                            .buildUpon()
+                            .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
+                            .build()
+                        Log.d(TAG, "Video tracks disabled for recording playback: ${record.fileUri}")
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "Failed to disable video tracks on recording ExoPlayer", t)
+                    }
                     setMediaItem(MediaItem.fromUri(Uri.parse(record.fileUri)))
                     setPlaybackSpeed(1.0f)
                     prepare()
@@ -222,6 +228,29 @@ fun RecordingPlayerDialog(
                         }
                     } catch (t: Throwable) {
                         Log.w(TAG, "onPlaybackStateChanged handling failed (state=$state)", t)
+                    }
+                }
+
+                override fun onTracksChanged(tracks: Tracks) {
+                    try {
+                        val videoGroups = tracks.groups.count { it.type == C.TRACK_TYPE_VIDEO }
+                        if (videoGroups > 0) {
+                            val hasSelectedAudio = tracks.groups.any { it.type == C.TRACK_TYPE_AUDIO && it.isSelected }
+                            val hasSelectedVideo = tracks.groups.any { it.type == C.TRACK_TYPE_VIDEO && it.isSelected }
+                            if (hasSelectedVideo || !hasSelectedAudio) {
+                                Log.w(
+                                    TAG,
+                                    "Recording video track selection anomaly (videoGroups=$videoGroups, videoSelected=$hasSelectedVideo, audioSelected=$hasSelectedAudio, uri=${record.fileUri})"
+                                )
+                            } else {
+                                Log.i(
+                                    TAG,
+                                    "Ignored $videoGroups video track group(s) in recording; playing audio-only (${record.fileUri})"
+                                )
+                            }
+                        }
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "onTracksChanged diagnostics failed for ${record.fileUri}", t)
                     }
                 }
 
