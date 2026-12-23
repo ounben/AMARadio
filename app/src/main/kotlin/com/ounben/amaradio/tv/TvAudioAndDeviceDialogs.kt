@@ -1078,6 +1078,10 @@ fun TvRecordingPlayerDialog(
                 .setLooper(Looper.getMainLooper())
                 .setMediaSourceFactory(mediaSourceFactory)
                 .build().apply {
+                    trackSelectionParameters = trackSelectionParameters
+                        .buildUpon()
+                        .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
+                        .build()
                     setMediaItem(MediaItem.fromUri(record.fileUri.toUri()))
                     setPlaybackSpeed(1.0f)
                     prepare()

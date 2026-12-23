@@ -115,6 +115,10 @@ fun RecordingPlayerDialog(
                 .setLooper(android.os.Looper.getMainLooper())
                 .setMediaSourceFactory(mediaSourceFactory)
                 .build().apply {
+                    trackSelectionParameters = trackSelectionParameters
+                        .buildUpon()
+                        .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
+                        .build()
                     setMediaItem(MediaItem.fromUri(Uri.parse(record.fileUri)))
                     setPlaybackSpeed(1.0f)
                     prepare()

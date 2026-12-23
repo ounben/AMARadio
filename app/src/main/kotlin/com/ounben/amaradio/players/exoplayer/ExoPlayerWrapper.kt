@@ -198,7 +198,12 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
             .setAudioAttributes(audioAttributes, false)
             .setLoadControl(loadControl)
             .setMediaSourceFactory(strictMediaSourceFactory)
-            .build()
+            .build().apply {
+                trackSelectionParameters = trackSelectionParameters
+                    .buildUpon()
+                    .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
+                    .build()
+            }
 
         // Pre-allocate a valid audioSessionId synchronously on init so PlayerService can
         // broadcast ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION during PrePlaying before the
@@ -492,6 +497,7 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
         }
 
         override fun onPlayerError(error: PlaybackException) {
+            Log.e("ExoPlayerWrapper", "ExoPlayer error (code=${error.errorCodeName}, isHls=$isHls, url=$streamUrl)", error)
             val messageId = if (!Utils.hasAnyConnection(context)) {
                 R.string.error_no_connection
             } else {

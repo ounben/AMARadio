@@ -390,7 +390,7 @@ object AacMuxer {
             TsExtractor.FLAG_EMIT_RAW_SUBTITLE_DATA,
             SubtitleParser.Factory.UNSUPPORTED,
             TimestampAdjuster(0L),
-            DefaultTsPayloadReaderFactory(0),
+            DefaultTsPayloadReaderFactory(DefaultTsPayloadReaderFactory.FLAG_IGNORE_H264_STREAM),
             TsExtractor.DEFAULT_TIMESTAMP_SEARCH_BYTES
         )
     }

@@ -3,11 +3,13 @@ package com.ounben.amaradio.players.exoplayer
 import android.net.Uri
 import android.util.Log
 import androidx.annotation.VisibleForTesting
+import androidx.core.net.toUri
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.HttpDataSource.HttpDataSourceException
+import androidx.media3.datasource.HttpUtil
 import androidx.media3.datasource.TransferListener
 import com.ounben.amaradio.station.live.ShoutcastInfo
 import com.ounben.amaradio.station.live.StreamLiveInfo
@@ -40,6 +42,7 @@ class IcyDataSource(
     }
 
     private var dataSpec: DataSpec? = null
+    private var resolvedUri: Uri? = null
     private var responseBody: ResponseBody? = null
     private var byteStream: InputStream? = null
     private var responseHeaders: Map<String, List<String>> = HashMap()
@@ -74,6 +77,10 @@ class IcyDataSource(
         builder.header("Accept", "*/*")
         if (!isHls) {
             builder.header("Icy-MetaData", "1")
+        } else {
+            HttpUtil.buildRangeRequestHeader(dataSpec.position, dataSpec.length)?.let { rangeHeader ->
+                builder.header("Range", rangeHeader)
+            }
         }
 
         // 2. Add headers from DataSpec (avoiding overwriting mandatory ones)
@@ -117,6 +124,9 @@ class IcyDataSource(
             throw HttpDataSource.InvalidResponseCodeException(code, null, null, headers, dataSpec!!, ByteArray(0))
         }
 
+        // Record the final post-redirect URL so HLS relative segment/variant URIs resolve against
+        // the redirected host (e.g. CDN) rather than the initial redirector URL.
+        resolvedUri = response.request.url.toString().toUri()
         responseBody = response.body
         // NO EXTRA BUFFER: Use the direct stream. OkHttp is already efficient.
         // This removes the potential "waiting for buffer to fill" delay at start.
@@ -161,6 +171,7 @@ class IcyDataSource(
         responseBody?.closeQuietly()
         responseBody = null
         lastMetadataString = null
+        resolvedUri = null
         dataSpec = null
     }
 
@@ -277,7 +288,7 @@ class IcyDataSource(
         }
     }
 
-    override fun getUri(): Uri? = dataSpec?.uri
+    override fun getUri(): Uri? = resolvedUri ?: dataSpec?.uri
 
     override fun setRequestProperty(name: String, value: String) {
         synchronized(requestProperties) {
