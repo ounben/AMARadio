@@ -27,10 +27,23 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.guava.future
+import kotlinx.coroutines.withContext
 import java.util.Locale
 
 class AMARadioBrowser(private val app: AMARadioApp) {
     private val stationIdToStation = java.util.concurrent.ConcurrentHashMap<String, DataRadioStation>()
+    private data class CachedSearchResult(
+        val items: List<MediaItem>,
+        val timestampMs: Long
+    )
+    private val searchResultCache: MutableMap<String, CachedSearchResult> =
+        java.util.Collections.synchronizedMap(
+            object : LinkedHashMap<String, CachedSearchResult>(8, 0.75f, true) {
+                override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, CachedSearchResult>?): Boolean {
+                    return size > 10
+                }
+            }
+        )
     private val listIdToStations: MutableMap<String, List<DataRadioStation>> =
         java.util.Collections.synchronizedMap(
             object : LinkedHashMap<String, List<DataRadioStation>>(16, 0.75f, true) {
@@ -330,8 +343,8 @@ class AMARadioBrowser(private val app: AMARadioApp) {
                 codec = null,
                 bitrate = 0,
                 bitrateOperator = ">=",
-                orderBy = "Name",
-                reverse = 0
+                orderBy = "clickcount",
+                reverse = 1
             ).map { it.toDataStation() }
         } catch (e: CancellationException) {
             throw e
@@ -437,18 +450,30 @@ class AMARadioBrowser(private val app: AMARadioApp) {
     }
 
     /**
-     * Runs a station search and caches the results so they can be returned page by page.
-     * Uses the same query clean-up as voice playback (see [voiceQueryCandidates]), because
-     * Android Auto passes voice queries like "BBC 3 mit AMARadio" to the search as well.
+     * Runs a station search and caches the results briefly so [onGetSearchResult] can serve
+     * pages without re-querying the database. Uses the same query clean-up as voice playback
+     * (see [voiceQueryCandidates]), because Android Auto passes voice queries like
+     * "BBC 3 mit AMARadio" to the search as well.
      */
-    suspend fun search(query: String): List<MediaItem> {
+    suspend fun search(query: String): List<MediaItem> = withContext(Dispatchers.IO) {
+        val cacheKey = query.trim().lowercase(Locale.ROOT)
+        if (cacheKey.isEmpty()) return@withContext emptyList()
+        val now = System.currentTimeMillis()
+        searchResultCache[cacheKey]?.let { cached ->
+            if (now - cached.timestampMs <= SEARCH_CACHE_TTL_MS) {
+                return@withContext cached.items
+            }
+        }
         for (candidate in voiceQueryCandidates(query)) {
             val results = fetchStationsForQuery(candidate)
             if (results.isNotEmpty()) {
-                return createMediaItemsFromStations(results, listId = MEDIA_ID_SEARCH_PREFIX + candidate)
+                val items = createMediaItemsFromStations(results, listId = MEDIA_ID_SEARCH_PREFIX + candidate)
+                searchResultCache[cacheKey] = CachedSearchResult(items, now)
+                return@withContext items
             }
         }
-        return emptyList()
+        searchResultCache[cacheKey] = CachedSearchResult(emptyList(), now)
+        emptyList()
     }
 
     fun onGetSearchResult(
@@ -482,11 +507,23 @@ class AMARadioBrowser(private val app: AMARadioApp) {
      * Resolves a voice search query to a station. Tries the query as spoken first, then
      * cleaned-up variants (see [voiceQueryCandidates]), e.g. "BBC 3 mit Test" -> "BBC 3".
      */
-    suspend fun resolvePlaybackByKeywords(query: String): ResolvedMedia? {
-        for (candidate in voiceQueryCandidates(query)) {
-            resolveSingleQuery(candidate)?.let { return it }
+    suspend fun resolvePlaybackByKeywords(query: String): ResolvedMedia? = withContext(Dispatchers.IO) {
+        val candidates = voiceQueryCandidates(query)
+        if (candidates.isEmpty()) return@withContext null
+        try {
+            app.userDbMigrationJob?.join()
+            app.favouriteManager.awaitLoaded()
+            app.historyManager.awaitLoaded()
+            app.customStationManager.awaitLoaded()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed awaiting user station managers before voice resolution", t)
         }
-        return null
+        for (candidate in candidates) {
+            resolveSingleQuery(candidate)?.let { return@withContext it }
+        }
+        null
     }
 
     private suspend fun resolveSingleQuery(query: String): ResolvedMedia? {
@@ -557,8 +594,8 @@ class AMARadioBrowser(private val app: AMARadioApp) {
                 codec = null,
                 bitrate = 0,
                 bitrateOperator = ">=",
-                orderBy = "Name",
-                reverse = 0
+                orderBy = "clickcount",
+                reverse = 1
             )
             val match = results.find { entity ->
                 val name = entity.name?.lowercase(Locale.ROOT) ?: ""
@@ -699,15 +736,17 @@ class AMARadioBrowser(private val app: AMARadioApp) {
     suspend fun getOrLoadStationById(stationId: String): DataRadioStation? {
         getStationById(stationId)?.let { return it }
         if (stationId.isEmpty()) return null
-        return try {
-            stationDao.getStationByUuid(stationId)?.toDataStation()?.also {
-                stationIdToStation[stationId] = it
+        return withContext(Dispatchers.IO) {
+            try {
+                stationDao.getStationByUuid(stationId)?.toDataStation()?.also {
+                    stationIdToStation[stationId] = it
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.w(TAG, "getOrLoadStationById failed for stationId=$stationId", t)
+                null
             }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (t: Throwable) {
-            Log.w(TAG, "getOrLoadStationById failed for stationId=$stationId", t)
-            null
         }
     }
 
@@ -731,9 +770,10 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         const val LIST_LEAF_PREFIX = "lststation_"
         const val LIST_MEDIA_ID_SEPARATOR = "|"
 
+        private const val SEARCH_CACHE_TTL_MS = 30_000L
         private const val MAX_QUERY_STRIP_STEPS = 2
         private val TRAILING_APP_CLAUSE = Regex(
-            "\\s+(mit|auf|über|ueber|bei|in|von|on|with|using|from|via)(\\s+\\S+){1,2}$",
+            "\\s+(mit|auf|über|ueber|bei|in|von|on|with|using|from|via|avec|sur|dans|par|con|en|por|su|nel|nella|met|op|com|no|na|pelo|pela|med|på|przez|přes|pres)(\\s+\\S+){1,2}$",
             RegexOption.IGNORE_CASE
         )
 

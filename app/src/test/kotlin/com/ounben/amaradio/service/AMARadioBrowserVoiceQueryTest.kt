@@ -56,4 +56,44 @@ internal class AMARadioBrowserVoiceQueryTest {
     fun `query consisting only of a clause is kept`() {
         assertEquals(listOf("mit Test"), AMARadioBrowser.voiceQueryCandidates("mit Test"))
     }
+
+    @Test
+    fun `trailing app name clauses in additional languages are removed as fallback`() {
+        assertEquals(
+            listOf("France Inter sur AMA Radio", "France Inter"),
+            AMARadioBrowser.voiceQueryCandidates("France Inter sur AMA Radio")
+        )
+        assertEquals(
+            listOf("Radio Nacional con AMA Radio", "Radio Nacional"),
+            AMARadioBrowser.voiceQueryCandidates("Radio Nacional con AMA Radio")
+        )
+        assertEquals(
+            listOf("RAI Radio 1 su AMA Radio", "RAI Radio 1"),
+            AMARadioBrowser.voiceQueryCandidates("RAI Radio 1 su AMA Radio")
+        )
+        assertEquals(
+            listOf("NPO Radio 1 met AMA Radio", "NPO Radio 1"),
+            AMARadioBrowser.voiceQueryCandidates("NPO Radio 1 met AMA Radio")
+        )
+        assertEquals(
+            listOf("Antena 1 com AMA Radio", "Antena 1"),
+            AMARadioBrowser.voiceQueryCandidates("Antena 1 com AMA Radio")
+        )
+        assertEquals(
+            listOf("SR P3 med AMA Radio", "SR P 3 med AMA Radio", "SR P3", "SR P 3"),
+            AMARadioBrowser.voiceQueryCandidates("SR P3 med AMA Radio")
+        )
+        assertEquals(
+            listOf("RMF FM przez AMA Radio", "RMF FM"),
+            AMARadioBrowser.voiceQueryCandidates("RMF FM przez AMA Radio")
+        )
+    }
+
+    @Test
+    fun `station name containing preposition is always tried unmodified first`() {
+        assertEquals(
+            listOf("Rock in Rio", "Rock"),
+            AMARadioBrowser.voiceQueryCandidates("Rock in Rio")
+        )
+    }
 }
