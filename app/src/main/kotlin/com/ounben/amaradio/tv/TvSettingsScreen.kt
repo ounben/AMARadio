@@ -127,6 +127,7 @@ fun TvSettingsScreen(
     var showThemePicker by remember { mutableStateOf(false) }
     var showLanguagePicker by remember { mutableStateOf(false) }
     var showCountryPicker by remember { mutableStateOf(false) }
+    var showCoverArtDialog by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
 
     val drcMode = DynamicRangeCompressionMode.fromPrefValue(settingsState.dynamicRangeCompression)
@@ -139,7 +140,6 @@ fun TvSettingsScreen(
     }
     val currentCastBackend = CastBackend.resolve(settingsState.castBackend, CastManager.isGoogleCastSupported)
 
-    val coverArtOptions = remember { listOf("off", "musicbrainz", "itunes", "auto") }
     val startupOptions = remember { listOf("last", "stations", "favorites", "history") }
 
     val themeEntries = stringArrayResource(R.array.theme_entries)
@@ -292,10 +292,7 @@ fun TvSettingsScreen(
                 title = stringResource(R.string.settings_cover_art_lookup),
                 subtitle = coverLabel,
                 value = coverLabel,
-                onClick = {
-                    val idx = (coverArtOptions.indexOf(settingsState.coverArtProvider) + 1) % coverArtOptions.size
-                    settingsViewModel.updateString("settings_cover_art_provider", coverArtOptions[idx])
-                },
+                onClick = { showCoverArtDialog = true },
                 modifier = Modifier.focusProperties { start = railFocusRequester }
             )
         }
@@ -470,6 +467,9 @@ fun TvSettingsScreen(
     }
     if (showFCastDialog) {
         TvFCastDeviceDialog(onDismiss = { showFCastDialog = false })
+    }
+    if (showCoverArtDialog) {
+        TvCoverArtSettingsDialog(onDismiss = { showCoverArtDialog = false })
     }
     if (showThemePicker) {
         TvListPreferenceDialog(

@@ -1,12 +1,16 @@
 package com.ounben.amaradio.tv
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.media.AudioManager
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,12 +36,16 @@ import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.automirrored.filled.VolumeDown
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Compress
 import androidx.compose.material.icons.filled.Equalizer
 import androidx.compose.material.icons.filled.FullscreenExit
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PauseCircle
 import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Share
@@ -94,12 +102,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.core.content.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.preference.PreferenceManager
 import com.ounben.amaradio.AMARadioApp
 import com.ounben.amaradio.R
 import com.ounben.amaradio.audio.DynamicRangeCompressionMode
 import com.ounben.amaradio.audio.EqualizerPreset
 import com.ounben.amaradio.audio.InAppEqualizerManager
+import com.ounben.amaradio.coverart.CoverArtLookupService
+import com.ounben.amaradio.coverart.CoverArtProvider
 import com.ounben.amaradio.database.user.FavoriteListEntity
 import com.ounben.amaradio.players.PlayState
 import com.ounben.amaradio.recorder.RecordManager
@@ -980,6 +992,43 @@ fun TvFullscreenNowPlayingOverlay(
 ) {
     BackHandler { onDismiss() }
 
+    val context = LocalContext.current
+    val sharedPrefs = remember(context) {
+        runCatching { PreferenceManager.getDefaultSharedPreferences(context) }.getOrNull()
+    }
+    var coverArtProvider by remember(sharedPrefs) {
+        mutableStateOf(
+            runCatching {
+                CoverArtProvider.fromPrefValue(
+                    sharedPrefs?.getString(
+                        CoverArtLookupService.PREF_COVER_ART_PROVIDER,
+                        CoverArtProvider.OFF.prefValue
+                    )
+                )
+            }.getOrDefault(CoverArtProvider.OFF)
+        )
+    }
+    DisposableEffect(sharedPrefs) {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
+            if (key == CoverArtLookupService.PREF_COVER_ART_PROVIDER) {
+                coverArtProvider = runCatching {
+                    CoverArtProvider.fromPrefValue(
+                        prefs.getString(
+                            CoverArtLookupService.PREF_COVER_ART_PROVIDER,
+                            CoverArtProvider.OFF.prefValue
+                        )
+                    )
+                }.getOrDefault(CoverArtProvider.OFF)
+            }
+        }
+        runCatching { sharedPrefs?.registerOnSharedPreferenceChangeListener(listener) }
+        onDispose {
+            runCatching { sharedPrefs?.unregisterOnSharedPreferenceChangeListener(listener) }
+        }
+    }
+    val isCoverArtOff = coverArtProvider == CoverArtProvider.OFF
+    var showCoverArtDialog by remember { mutableStateOf(false) }
+
     val station = playerState.currentStation
     val liveInfo = playerState.liveInfo
     val artUrl = liveInfo.artUrl.ifBlank { liveInfo.streamArtUrl }.ifBlank { null }
@@ -988,6 +1037,7 @@ fun TvFullscreenNowPlayingOverlay(
     val hasShare = station != null || liveInfo.track.isNotBlank() || liveInfo.title.isNotBlank()
 
     val exitFocus = remember { FocusRequester() }
+    val coverHintFocus = remember { FocusRequester() }
     val prevFocus = remember { FocusRequester() }
     val playPauseFocus = remember { FocusRequester() }
     val nextFocus = remember { FocusRequester() }
@@ -1000,6 +1050,11 @@ fun TvFullscreenNowPlayingOverlay(
     var lastBottomFocus by remember { mutableStateOf(playPauseFocus) }
 
     LaunchedEffect(Unit) { runCatching { playPauseFocus.requestFocus() } }
+    LaunchedEffect(showCoverArtDialog, isCoverArtOff) {
+        if (!showCoverArtDialog && !isCoverArtOff) {
+            runCatching { playPauseFocus.requestFocus() }
+        }
+    }
     LaunchedEffect(hasPlaylist, hasRecord, hasShare) {
         if ((!hasPlaylist && lastBottomFocus === playlistFocus) ||
             (!hasRecord && lastBottomFocus === recordFocus) ||
@@ -1049,6 +1104,12 @@ fun TvFullscreenNowPlayingOverlay(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
+                val resolvedBottomFocus = when {
+                    lastBottomFocus === playlistFocus && !hasPlaylist -> playPauseFocus
+                    lastBottomFocus === recordFocus && !hasRecord -> playPauseFocus
+                    lastBottomFocus === shareFocus && !hasShare -> playPauseFocus
+                    else -> lastBottomFocus
+                }
                 TvActionButton(
                     label = stringResource(R.string.action_exit_fullscreen),
                     icon = Icons.Default.FullscreenExit,
@@ -1059,25 +1120,31 @@ fun TvFullscreenNowPlayingOverlay(
                             up = FocusRequester.Cancel
                             start = FocusRequester.Cancel
                             end = FocusRequester.Cancel
-                            down = when {
-                                lastBottomFocus === playlistFocus && !hasPlaylist -> playPauseFocus
-                                lastBottomFocus === recordFocus && !hasRecord -> playPauseFocus
-                                lastBottomFocus === shareFocus && !hasShare -> playPauseFocus
-                                else -> lastBottomFocus
-                            }
-                            next = prevFocus
+                            down = if (isCoverArtOff) coverHintFocus else resolvedBottomFocus
+                            next = if (isCoverArtOff) coverHintFocus else prevFocus
                             previous = eqFocus
                         }
                 )
             }
 
             // Center hero: Fixed-size Artwork + Static-position Station/Track info (never jumps on station/track change)
+            val resolvedBottomFocusForHint = when {
+                lastBottomFocus === playlistFocus && !hasPlaylist -> playPauseFocus
+                lastBottomFocus === recordFocus && !hasRecord -> playPauseFocus
+                lastBottomFocus === shareFocus && !hasShare -> playPauseFocus
+                else -> lastBottomFocus
+            }
             Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth(),
                 contentAlignment = Alignment.Center
             ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(20.dp)
+                ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -1165,9 +1232,60 @@ fun TvFullscreenNowPlayingOverlay(
                         )
                     }
                 }
+
+                if (isCoverArtOff) {
+                    TvFocusableSurface(
+                        onClick = { showCoverArtDialog = true },
+                        shape = RoundedCornerShape(6.dp),
+                        unfocusedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        selectedColor = MaterialTheme.colorScheme.surfaceVariant,
+                        focusedColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .focusRequester(coverHintFocus)
+                            .focusProperties {
+                                up = exitFocus
+                                down = resolvedBottomFocusForHint
+                                start = FocusRequester.Cancel
+                                end = FocusRequester.Cancel
+                                previous = exitFocus
+                                next = prevFocus
+                            }
+                    ) { _ ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Info,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Text(
+                                text = stringResource(R.string.cover_art_disabled_hint),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Icon(
+                                imageVector = Icons.Default.ChevronRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                }
+                }
             }
 
             // Bottom transport controls with explicit trapped D-Pad focus order
+            val upFromBottomFocus = if (isCoverArtOff) coverHintFocus else exitFocus
             val afterFavoriteFocus = when {
                 hasPlaylist -> playlistFocus
                 hasShare -> shareFocus
@@ -1195,12 +1313,12 @@ fun TvFullscreenNowPlayingOverlay(
                         .focusRequester(prevFocus)
                         .onFocusChanged { if (it.isFocused) lastBottomFocus = prevFocus }
                         .focusProperties {
-                            up = exitFocus
+                            up = upFromBottomFocus
                             down = FocusRequester.Cancel
                             start = FocusRequester.Cancel
                             end = playPauseFocus
                             next = playPauseFocus
-                            previous = exitFocus
+                            previous = upFromBottomFocus
                         }
                 )
                 Spacer(modifier = Modifier.width(16.dp))
@@ -1215,7 +1333,7 @@ fun TvFullscreenNowPlayingOverlay(
                         .focusRequester(playPauseFocus)
                         .onFocusChanged { if (it.isFocused) lastBottomFocus = playPauseFocus }
                         .focusProperties {
-                            up = exitFocus
+                            up = upFromBottomFocus
                             down = FocusRequester.Cancel
                             start = prevFocus
                             end = nextFocus
@@ -1233,7 +1351,7 @@ fun TvFullscreenNowPlayingOverlay(
                         .focusRequester(nextFocus)
                         .onFocusChanged { if (it.isFocused) lastBottomFocus = nextFocus }
                         .focusProperties {
-                            up = exitFocus
+                            up = upFromBottomFocus
                             down = FocusRequester.Cancel
                             start = playPauseFocus
                             end = favoriteFocus
@@ -1252,7 +1370,7 @@ fun TvFullscreenNowPlayingOverlay(
                         .focusRequester(favoriteFocus)
                         .onFocusChanged { if (it.isFocused) lastBottomFocus = favoriteFocus }
                         .focusProperties {
-                            up = exitFocus
+                            up = upFromBottomFocus
                             down = FocusRequester.Cancel
                             start = nextFocus
                             end = afterFavoriteFocus
@@ -1272,7 +1390,7 @@ fun TvFullscreenNowPlayingOverlay(
                             .focusRequester(playlistFocus)
                             .onFocusChanged { if (it.isFocused) lastBottomFocus = playlistFocus }
                             .focusProperties {
-                                up = exitFocus
+                                up = upFromBottomFocus
                                 down = FocusRequester.Cancel
                                 start = favoriteFocus
                                 end = afterPlaylistFocus
@@ -1293,7 +1411,7 @@ fun TvFullscreenNowPlayingOverlay(
                             .focusRequester(recordFocus)
                             .onFocusChanged { if (it.isFocused) lastBottomFocus = recordFocus }
                             .focusProperties {
-                                up = exitFocus
+                                up = upFromBottomFocus
                                 down = FocusRequester.Cancel
                                 start = playlistFocus
                                 end = shareFocus
@@ -1313,7 +1431,7 @@ fun TvFullscreenNowPlayingOverlay(
                             .focusRequester(shareFocus)
                             .onFocusChanged { if (it.isFocused) lastBottomFocus = shareFocus }
                             .focusProperties {
-                                up = exitFocus
+                                up = upFromBottomFocus
                                 down = FocusRequester.Cancel
                                 start = beforeShareFocus
                                 end = sleepFocus
@@ -1333,7 +1451,7 @@ fun TvFullscreenNowPlayingOverlay(
                         .focusRequester(sleepFocus)
                         .onFocusChanged { if (it.isFocused) lastBottomFocus = sleepFocus }
                         .focusProperties {
-                            up = exitFocus
+                            up = upFromBottomFocus
                             down = FocusRequester.Cancel
                             start = beforeSleepFocus
                             end = eqFocus
@@ -1351,7 +1469,7 @@ fun TvFullscreenNowPlayingOverlay(
                         .focusRequester(eqFocus)
                         .onFocusChanged { if (it.isFocused) lastBottomFocus = eqFocus }
                         .focusProperties {
-                            up = exitFocus
+                            up = upFromBottomFocus
                             down = FocusRequester.Cancel
                             start = sleepFocus
                             end = FocusRequester.Cancel
@@ -1360,6 +1478,157 @@ fun TvFullscreenNowPlayingOverlay(
                         }
                 )
             }
+        }
+    }
+
+    if (showCoverArtDialog) {
+        TvCoverArtSettingsDialog(onDismiss = { showCoverArtDialog = false })
+    }
+}
+
+/**
+ * TV-native Online Album Art Lookup dialog showing the required privacy notice
+ * ([R.string.cover_art_privacy_notice]) and D-Pad selectable provider options.
+ */
+@Composable
+fun TvCoverArtSettingsDialog(
+    onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    val sharedPrefs = remember(context) {
+        runCatching { PreferenceManager.getDefaultSharedPreferences(context) }.getOrNull()
+    }
+    var currentProvider by remember(sharedPrefs) {
+        mutableStateOf(
+            runCatching {
+                CoverArtProvider.fromPrefValue(
+                    sharedPrefs?.getString(
+                        CoverArtLookupService.PREF_COVER_ART_PROVIDER,
+                        CoverArtProvider.OFF.prefValue
+                    )
+                )
+            }.getOrDefault(CoverArtProvider.OFF)
+        )
+    }
+
+    fun applyProvider(provider: CoverArtProvider) {
+        currentProvider = provider
+        runCatching {
+            sharedPrefs?.edit {
+                putString(CoverArtLookupService.PREF_COVER_ART_PROVIDER, provider.prefValue)
+                if (provider != CoverArtProvider.OFF) {
+                    putString("settings_cover_art_last_provider", provider.prefValue)
+                }
+            }
+        }
+    }
+
+    val options = listOf(
+        CoverArtProvider.OFF to stringResource(R.string.cover_art_provider_off),
+        CoverArtProvider.AUTO to stringResource(R.string.cover_art_provider_auto),
+        CoverArtProvider.MUSICBRAINZ to stringResource(R.string.cover_art_provider_musicbrainz),
+        CoverArtProvider.ITUNES to stringResource(R.string.cover_art_provider_itunes)
+    )
+    val initialFocusRequester = remember { FocusRequester() }
+
+    LaunchedEffect(Unit) {
+        runCatching { initialFocusRequester.requestFocus() }
+    }
+
+    TvDialogFrame(
+        title = stringResource(R.string.settings_cover_art_lookup),
+        onDismiss = onDismiss,
+        maxWidth = 680.dp
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f, fill = false)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            options.forEach { (provider, label) ->
+                val isSelected = currentProvider == provider
+                TvFocusableSurface(
+                    onClick = { applyProvider(provider) },
+                    selected = isSelected,
+                    shape = RoundedCornerShape(4.dp),
+                    unfocusedColor = MaterialTheme.colorScheme.surfaceVariant,
+                    selectedColor = MaterialTheme.colorScheme.surfaceVariant,
+                    focusedColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(if (isSelected) Modifier.focusRequester(initialFocusRequester) else Modifier)
+                ) { isFocused ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = if (isSelected || isFocused) FontWeight.Bold else FontWeight.SemiBold,
+                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.weight(1f)
+                        )
+                        if (isSelected) {
+                            Icon(
+                                imageVector = Icons.Default.Check,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            // Privacy Notice Card
+            Surface(
+                shape = RoundedCornerShape(6.dp),
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                tonalElevation = 0.dp
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.Top,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.PrivacyTip,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .padding(top = 2.dp)
+                            .size(18.dp)
+                    )
+                    Text(
+                        text = stringResource(R.string.cover_art_privacy_notice),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End
+        ) {
+            TvActionButton(
+                label = stringResource(R.string.action_ok),
+                primary = true,
+                onClick = onDismiss
+            )
         }
     }
 }
