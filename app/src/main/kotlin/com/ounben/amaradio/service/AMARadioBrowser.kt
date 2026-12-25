@@ -451,9 +451,9 @@ class AMARadioBrowser(private val app: AMARadioApp) {
 
     /**
      * Runs a station search and caches the results briefly so [onGetSearchResult] can serve
-     * pages without re-querying the database. Uses the same query clean-up as voice playback
-     * (see [voiceQueryCandidates]), because Android Auto passes voice queries like
-     * "BBC 3 mit AMARadio" to the search as well.
+     * pages without re-querying the database. Uses language-agnostic query clean-up and
+     * best-match keyword fallback (see [voiceQueryCandidates] and [selectBestMatchingStations])
+     * because Android Auto passes voice queries with leftover app names or assistant verbs.
      */
     suspend fun search(query: String): List<MediaItem> = withContext(Dispatchers.IO) {
         val cacheKey = query.trim().lowercase(Locale.ROOT)
@@ -464,13 +464,20 @@ class AMARadioBrowser(private val app: AMARadioApp) {
                 return@withContext cached.items
             }
         }
-        for (candidate in voiceQueryCandidates(query)) {
+        val appName = resolveAppName()
+        for (candidate in voiceQueryCandidates(query, appName)) {
             val results = fetchStationsForQuery(candidate)
             if (results.isNotEmpty()) {
                 val items = createMediaItemsFromStations(results, listId = MEDIA_ID_SEARCH_PREFIX + candidate)
                 searchResultCache[cacheKey] = CachedSearchResult(items, now)
                 return@withContext items
             }
+        }
+        val fallbackResults = searchBestMatchStations(query, appName)
+        if (fallbackResults.isNotEmpty()) {
+            val items = createMediaItemsFromStations(fallbackResults, listId = MEDIA_ID_SEARCH_PREFIX + cacheKey)
+            searchResultCache[cacheKey] = CachedSearchResult(items, now)
+            return@withContext items
         }
         searchResultCache[cacheKey] = CachedSearchResult(emptyList(), now)
         emptyList()
@@ -505,10 +512,12 @@ class AMARadioBrowser(private val app: AMARadioApp) {
 
     /**
      * Resolves a voice search query to a station. Tries the query as spoken first, then
-     * cleaned-up variants (see [voiceQueryCandidates]), e.g. "BBC 3 mit Test" -> "BBC 3".
+     * language-agnostic cleaned variants (see [voiceQueryCandidates]), and finally a
+     * language-agnostic best-match token scoring fallback across user lists and the global DB.
      */
     suspend fun resolvePlaybackByKeywords(query: String): ResolvedMedia? = withContext(Dispatchers.IO) {
-        val candidates = voiceQueryCandidates(query)
+        val appName = resolveAppName()
+        val candidates = voiceQueryCandidates(query, appName)
         if (candidates.isEmpty()) return@withContext null
         try {
             app.userDbMigrationJob?.join()
@@ -523,7 +532,74 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         for (candidate in candidates) {
             resolveSingleQuery(candidate)?.let { return@withContext it }
         }
-        null
+        resolveBestMatchFallback(query, appName)
+    }
+
+    private fun resolveAppName(): String {
+        return try {
+            app.getString(R.string.app_name)
+        } catch (_: Throwable) {
+            DEFAULT_APP_NAME
+        }
+    }
+
+    private suspend fun resolveBestMatchFallback(query: String, appName: String): ResolvedMedia? {
+        return try {
+            val tokens = extractBestMatchTokens(query, appName)
+            if (tokens.size < 2) return null
+
+            // Check user lists first (favorites, history, custom stations)
+            selectBestMatchingStations(tokens, app.favouriteManager.getList()) { it.Name }
+                .firstOrNull()
+                ?.let { return ResolvedMedia(it.StationUuid, listId = MEDIA_ID_MUSICS_FAVORITE) }
+
+            selectBestMatchingStations(tokens, app.historyManager.getList()) { it.Name }
+                .firstOrNull()
+                ?.let { return ResolvedMedia(it.StationUuid, listId = MEDIA_ID_MUSICS_HISTORY) }
+
+            selectBestMatchingStations(tokens, app.customStationManager.getList()) { it.Name }
+                .firstOrNull()
+                ?.let { return ResolvedMedia(it.StationUuid, listId = MEDIA_ID_MUSICS_CUSTOM) }
+
+            // Fall back to global station DB ranked by token coverage & clickcount
+            val bestGlobal = searchBestMatchStations(query, appName).firstOrNull()
+            bestGlobal?.let { station ->
+                if (station.StationUuid.isEmpty()) return null
+                stationIdToStation[station.StationUuid] = station
+                ResolvedMedia(station.StationUuid)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "resolveBestMatchFallback failed for query='$query'", t)
+            null
+        }
+    }
+
+    private suspend fun searchBestMatchStations(query: String, appName: String): List<DataRadioStation> {
+        return try {
+            val tokens = extractBestMatchTokens(query, appName)
+            if (tokens.size < 2) return emptyList()
+            val lookupTokens = selectLookupTokens(tokens)
+            if (lookupTokens.isEmpty()) return emptyList()
+
+            val seen = LinkedHashMap<String, DataRadioStation>()
+            for (token in lookupTokens) {
+                val hits = stationDao.searchStations(token)
+                for (entity in hits) {
+                    if (entity.stationUuid.isNotEmpty() && !seen.containsKey(entity.stationUuid)) {
+                        seen[entity.stationUuid] = entity.toDataStation()
+                    }
+                }
+            }
+            if (seen.isEmpty()) return emptyList()
+            selectBestMatchingStations(tokens, seen.values.toList()) { it.Name }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.e(TAG, "searchBestMatchStations failed for query='$query'", t)
+            emptyList()
+        }
     }
 
     private suspend fun resolveSingleQuery(query: String): ResolvedMedia? {
@@ -771,37 +847,260 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         const val LIST_MEDIA_ID_SEPARATOR = "|"
 
         private const val SEARCH_CACHE_TTL_MS = 30_000L
-        private const val MAX_QUERY_STRIP_STEPS = 2
-        private val TRAILING_APP_CLAUSE = Regex(
-            "\\s+(mit|auf|über|ueber|bei|in|von|on|with|using|from|via|avec|sur|dans|par|con|en|por|su|nel|nella|met|op|com|no|na|pelo|pela|med|på|przez|přes|pres)(\\s+\\S+){1,2}$",
-            RegexOption.IGNORE_CASE
+        private const val DEFAULT_APP_NAME = "AMARadio"
+        private const val MAX_BEST_MATCH_LOOKUP_TOKENS = 3
+
+        private val WHITESPACE_REGEX = Regex("\\s+")
+        private val LETTER_DIGIT_BOUNDARY = Regex("(?<=\\p{L})(?=\\d)|(?<=\\d)(?=\\p{L})")
+        private val CAMEL_SPLIT_BOUNDARY = Regex("(?<=\\p{Lu})(?=\\p{Lu}\\p{Ll})|(?<=\\p{Ll})(?=\\p{Lu})")
+        private val NON_WORD_SPLIT = Regex("[^\\p{L}\\p{Nd}]+")
+        private val EDGE_PUNCTUATION = Regex("^[\\p{Punct}\\s]+|[\\p{Punct}\\s]+$")
+        private val GENERIC_MEDIA_WORDS = setOf(
+            "radio", "fm", "am", "hd", "tv", "live", "music",
+            "stream", "online", "web", "app", "station", "channel", "audio", "sound"
         )
 
-        private val LETTER_DIGIT_BOUNDARY = Regex("(?<=\\p{L})(?=\\d)|(?<=\\d)(?=\\p{L})")
-
         /**
-         * Builds the search variants for a voice query, most specific first:
+         * Builds language-agnostic search variants for a voice query, most specific first:
          * - spelled-out letters joined ("W C R B" -> "WCRB"), tried before the query itself,
-         *   because single letters would match almost any station name,
          * - the query as spoken,
          * - letters and digits separated ("bbc3" -> "bbc 3", matches "BBC Radio 3"),
-         * and the same again with a trailing "mit/auf/with/on ..." clause removed, because
-         * voice assistants sometimes leave (parts of) the app name in the query
-         * ("BBC 3 mit Test" for "Spiele BBC 3 mit Testradio").
+         * - dynamic removal of the app name (e.g. "AMARadio" / "AMA Radio", leading or trailing,
+         *   with attached particles like "AMARadioで" / "AMARadio에서" / "AMARadio'da") and any
+         *   single adjacent connector word in any language.
+         */
+        @JvmOverloads
+        @JvmStatic
+        fun voiceQueryCandidates(query: String, appName: String? = null): List<String> {
+            val base = query.trim().replace(WHITESPACE_REGEX, " ")
+            if (base.isEmpty()) return emptyList()
+            val candidates = LinkedHashSet<String>()
+            addQueryVariants(base, candidates)
+
+            val scriptSplit = splitLatinScriptTransitions(base).replace(WHITESPACE_REGEX, " ").trim()
+            val appRegex = buildAppNamePattern(appName)
+            val appMatch = appRegex.find(scriptSplit) ?: return candidates.toList()
+
+            val beforeRaw = scriptSplit.substring(0, appMatch.range.first).replace(EDGE_PUNCTUATION, "").trim()
+            val afterRaw = scriptSplit.substring(appMatch.range.last + 1).replace(EDGE_PUNCTUATION, "").trim()
+            val beforeTokens = if (beforeRaw.isEmpty()) emptyList() else beforeRaw.split(' ')
+            val afterTokens = if (afterRaw.isEmpty()) emptyList() else afterRaw.split(' ')
+
+            // App name near the end (e.g. "BBC 3 on AMA Radio", "BBC 3 على AMARadio", "BBC 3 AMARadio ile")
+            if (beforeTokens.isNotEmpty() && afterTokens.size <= 1) {
+                addQueryVariants(beforeRaw, candidates)
+                if (beforeTokens.size >= 2 && !beforeTokens.last().all { it.isDigit() }) {
+                    val withoutConnector = beforeTokens.dropLast(1).joinToString(" ").replace(EDGE_PUNCTUATION, "").trim()
+                    if (hasMeaningfulStationToken(joinSpelledLetters(withoutConnector))) {
+                        addQueryVariants(withoutConnector, candidates)
+                    }
+                }
+            }
+
+            // App name near the start (e.g. "AMARadio で BBC 3", "AMARadio에서 BBC 3", "AMARadio'da BBC 3")
+            if (afterTokens.isNotEmpty() && beforeTokens.size <= 1) {
+                addQueryVariants(afterRaw, candidates)
+                if (afterTokens.size >= 2 && !afterTokens.first().all { it.isDigit() }) {
+                    val withoutConnector = afterTokens.drop(1).joinToString(" ").replace(EDGE_PUNCTUATION, "").trim()
+                    if (hasMeaningfulStationToken(joinSpelledLetters(withoutConnector))) {
+                        addQueryVariants(withoutConnector, candidates)
+                    }
+                }
+            }
+
+            return candidates.toList()
+        }
+
+        /**
+         * Extracts normalized tokens for language-agnostic best-match scoring by removing the
+         * app name, separating script/digit transitions, and joining spelled-out single letters.
+         */
+        @JvmOverloads
+        @JvmStatic
+        fun extractBestMatchTokens(query: String, appName: String? = null): List<String> {
+            val scriptSplit = splitLatinScriptTransitions(query).replace(WHITESPACE_REGEX, " ").trim()
+            if (scriptSplit.isEmpty()) return emptyList()
+            val withoutApp = buildAppNamePattern(appName).replace(scriptSplit, " ")
+                .replace(WHITESPACE_REGEX, " ")
+                .trim()
+            if (withoutApp.isEmpty()) return emptyList()
+            val joined = joinSpelledLetters(withoutApp)
+            val expanded = joined.replace(LETTER_DIGIT_BOUNDARY, " ")
+            val tokens = LinkedHashSet<String>()
+            for (raw in expanded.lowercase(Locale.ROOT).split(NON_WORD_SPLIT)) {
+                if (raw.isNotEmpty()) tokens.add(raw)
+            }
+            return tokens.toList()
+        }
+
+        /**
+         * Selects the most informative tokens (up to [MAX_BEST_MATCH_LOOKUP_TOKENS]) to query
+         * the station database during best-match fallback, excluding generic words like "radio".
          */
         @JvmStatic
-        fun voiceQueryCandidates(query: String): List<String> {
-            var current = query.trim().replace(Regex("\\s+"), " ")
-            if (current.isEmpty()) return emptyList()
-            val candidates = LinkedHashSet<String>()
-            addQueryVariants(current, candidates)
-            repeat(MAX_QUERY_STRIP_STEPS) {
-                val stripped = current.replace(TRAILING_APP_CLAUSE, "").trim()
-                if (stripped.isEmpty() || stripped == current) return candidates.toList()
-                addQueryVariants(stripped, candidates)
-                current = stripped
+        fun selectLookupTokens(tokens: List<String>): List<String> {
+            val letterTokens = tokens.filter { token ->
+                token.length >= 2 && token !in GENERIC_MEDIA_WORDS && token.any { it.isLetter() }
             }
-            return candidates.toList()
+            if (letterTokens.isNotEmpty()) {
+                return letterTokens.sortedByDescending { it.length }.take(MAX_BEST_MATCH_LOOKUP_TOKENS)
+            }
+            return tokens.filter { it.length >= 2 && it !in GENERIC_MEDIA_WORDS }
+                .sortedByDescending { it.length }
+                .take(MAX_BEST_MATCH_LOOKUP_TOKENS)
+        }
+
+        /**
+         * Ranks candidate stations by how many query tokens match their name, independent of the
+         * spoken language. Foreign verbs, particles, or leftover app words simply score 0 and are
+         * ignored, while strict anti-false-positive guards reject generic or coincidental matches.
+         */
+        @JvmStatic
+        fun <T> selectBestMatchingStations(
+            queryTokens: List<String>,
+            candidates: List<T>,
+            nameExtractor: (T) -> String
+        ): List<T> {
+            if (queryTokens.isEmpty() || candidates.isEmpty()) return emptyList()
+            val meaningfulQueryTokens = queryTokens.filter { token ->
+                token.length >= 2 || token.all { it.isDigit() }
+            }
+            if (meaningfulQueryTokens.isEmpty()) return emptyList()
+
+            data class ScoredCandidate(
+                val item: T,
+                val originalIndex: Int,
+                val matchedTokens: Int,
+                val wholeWordMatches: Int,
+                val nonGenericMatches: Int
+            )
+
+            val scored = ArrayList<ScoredCandidate>()
+            candidates.forEachIndexed { index, candidate ->
+                val rawName = nameExtractor(candidate).trim()
+                if (rawName.isEmpty()) return@forEachIndexed
+                val nameLower = rawName.lowercase(Locale.ROOT)
+                val expandedName = splitLatinScriptTransitions(rawName)
+                    .replace(LETTER_DIGIT_BOUNDARY, " ")
+                    .lowercase(Locale.ROOT)
+                val stationWords = HashSet<String>()
+                for (w in nameLower.split(NON_WORD_SPLIT)) {
+                    if (w.isNotEmpty()) stationWords.add(w)
+                }
+                for (w in expandedName.split(NON_WORD_SPLIT)) {
+                    if (w.isNotEmpty()) stationWords.add(w)
+                }
+
+                var matched = 0
+                var wholeWord = 0
+                var nonGeneric = 0
+                var strongSingleWholeWord = false
+
+                for (token in meaningfulQueryTokens) {
+                    val isGeneric = token in GENERIC_MEDIA_WORDS
+                    if (token in stationWords) {
+                        matched++
+                        wholeWord++
+                        if (!isGeneric) {
+                            nonGeneric++
+                            if (token.length >= 3 && token.any { it.isLetter() }) {
+                                strongSingleWholeWord = true
+                            }
+                        }
+                    } else if (token.length >= 3 && token.any { it.isLetter() } && nameLower.contains(token)) {
+                        matched++
+                        if (!isGeneric) nonGeneric++
+                    }
+                }
+
+                // Anti-false-positive guard:
+                // - Must match at least one non-generic token (never match only "radio"/"fm").
+                // - Either >= 2 tokens match, or a single strong whole-word match (len >= 3) on a short query.
+                val accepted = nonGeneric >= 1 && (
+                    matched >= 2 || (matched == 1 && strongSingleWholeWord && queryTokens.size <= 3)
+                )
+                if (accepted) {
+                    scored.add(ScoredCandidate(candidate, index, matched, wholeWord, nonGeneric))
+                }
+            }
+
+            if (scored.isEmpty()) return emptyList()
+            val bestMatched = scored.maxOf { it.matchedTokens }
+            return scored
+                .filter { it.matchedTokens >= maxOf(1, bestMatched - 1) }
+                .sortedWith(
+                    compareByDescending<ScoredCandidate> { it.matchedTokens }
+                        .thenByDescending { it.nonGenericMatches }
+                        .thenByDescending { it.wholeWordMatches }
+                        .thenBy { it.originalIndex }
+                )
+                .map { it.item }
+        }
+
+        private fun buildAppNamePattern(appName: String?): Regex {
+            val effective = appName?.trim()?.takeIf { it.isNotEmpty() } ?: DEFAULT_APP_NAME
+            val variants = LinkedHashSet<String>()
+            variants.add(effective)
+            val camelSpaced = effective.replace(CAMEL_SPLIT_BOUNDARY, " ").replace(WHITESPACE_REGEX, " ").trim()
+            if (camelSpaced.isNotEmpty()) variants.add(camelSpaced)
+            val compact = effective.replace(WHITESPACE_REGEX, "")
+            if (compact.isNotEmpty()) variants.add(compact)
+            if (compact.length > 5 && compact.endsWith("radio", ignoreCase = true)) {
+                val prefix = compact.dropLast(5)
+                if (prefix.isNotEmpty()) variants.add("$prefix Radio")
+            }
+            val patternBody = variants
+                .sortedByDescending { it.length }
+                .joinToString("|") { variant ->
+                    variant.split(WHITESPACE_REGEX)
+                        .filter { it.isNotBlank() }
+                        .joinToString("\\s+") { Regex.escape(it) }
+                }
+            return Regex(
+                "(?<![\\p{L}\\p{Nd}])(?:$patternBody)(?:['’][\\p{L}]+)?(?![\\p{L}\\p{Nd}])",
+                RegexOption.IGNORE_CASE
+            )
+        }
+
+        /**
+         * Inserts a space at transitions between Latin letters and non-Latin letter scripts
+         * (e.g. "AMARadioでBBC 3を再生" -> "AMARadio で BBC 3 を再生") while preserving accented
+         * Latin words like "Münster" or "Café" untouched.
+         */
+        private fun splitLatinScriptTransitions(text: String): String {
+            if (text.length < 2) return text
+            val out = StringBuilder(text.length + 4)
+            var prevScript: Character.UnicodeScript? = null
+            var i = 0
+            while (i < text.length) {
+                val cp = text.codePointAt(i)
+                val charCount = Character.charCount(cp)
+                val script = Character.UnicodeScript.of(cp)
+                val isLetter = Character.isLetter(cp)
+                if (isLetter && prevScript != null) {
+                    val prevIsLatin = prevScript == Character.UnicodeScript.LATIN
+                    val currIsLatin = script == Character.UnicodeScript.LATIN
+                    if (prevIsLatin != currIsLatin &&
+                        prevScript != Character.UnicodeScript.COMMON &&
+                        prevScript != Character.UnicodeScript.INHERITED &&
+                        script != Character.UnicodeScript.COMMON &&
+                        script != Character.UnicodeScript.INHERITED
+                    ) {
+                        out.append(' ')
+                    }
+                }
+                out.appendCodePoint(cp)
+                prevScript = if (isLetter) script else null
+                i += charCount
+            }
+            return out.toString()
+        }
+
+        private fun hasMeaningfulStationToken(text: String): Boolean {
+            if (text.isBlank()) return false
+            return text.split(NON_WORD_SPLIT).any { token ->
+                token.length >= 2 && token.any { it.isLetter() }
+            }
         }
 
         private fun addQueryVariants(query: String, out: MutableSet<String>) {
