@@ -1,0 +1,5 @@
+New in 1.70 (since 1.69):
+- Android TV / Google TV (#205): Dedicated 10-foot UI with D-Pad navigation, Grid/List views, Search, Track History, QR sharing, Album Art dialog, scroll indicators & TV banner.
+- HLS & Video Streams (#209): Disabled video tracks in ExoPlayer/Recorder, fixed HTTP 302 HLS redirects & ignored H.264 streams.
+- M3U Export Order (#208): Fixed All Favorites export order & persistence.
+- Native Compose drag-to-reorder & AndroidX library updates.

@@ -3,6 +3,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.70] - 2026-12-25
+### Added
+- **Native Android TV / Google TV Interface (#205)**: Added a dedicated 10-foot Leanback experience (`TvMainActivity`, `TvAppShell`, `TvTheme`, `TvDiscoverScreen`, `TvSearchScreen`, `TvFavoritesScreen`, `TvHistoryScreen`, `TvRecordingsAndTimersScreen`, `TvSettingsScreen`, `TvDialogs`, `TvAudioAndDeviceDialogs`, `TvTrackShareDialog`, `TvQrCode`, `TvQrCodeGeneratorTest`) with full D-Pad focus navigation, Grid and List station views, dedicated Search and Track History screens, TV-native dialogs (Equalizer, DRC, Station Gain, Sleep Timer, FCast, Playlists, Grid Picker, and Online Album Art lookup with privacy notice), offline QR code track sharing, vertical scroll indicators (`ScrollNavigation.kt`), aligned mini-player artwork, static fullscreen cover layout, light/dark themes, and new AMARadio TV banner assets (`drawable-*/tv_banner.png`, `docs/Figma/`).
+
+### Changed
+- **Native Compose Reorderable Lists & Grids**: Removed the external `sh.calvin.reorderable` dependency (`app/build.gradle`, `gradle/libs.versions.toml`, `NOTICES.md`) and replaced it with a native Jetpack Compose drag-to-reorder implementation (`ReorderableLazy.kt`) supporting 2D grid hit-testing, smooth edge auto-scrolling, and cancel/drop handling, verified by unit tests (`ReorderableLazyTest.kt`).
+- **Track Web Search Engine**: Switched the track share dialog's web search link from DuckDuckGo to Google (`Dialogs.kt`).
+- **Dependency Updates**: Updated `androidx.media3` (`1.11.2`), `play-services-integrity` (`1.7.0`), `activity-compose` (`1.13.1`), `core-ktx` (`1.20.0`), and `fragment-ktx` (`1.9.2`) in `gradle/libs.versions.toml`.
+
+### Fixed
+- **HLS Streams with Video Tracks & HTTP 302 Redirects (#209)**: Explicitly disabled video track selection (`C.TRACK_TYPE_VIDEO`) across all ExoPlayer instances (`ExoPlayerWrapper.kt`, `RecordingPlayer.kt`, `TvAudioAndDeviceDialogs.kt`), configured `AacMuxer` with `FLAG_IGNORE_H264_STREAM`, resolved post-redirect final URIs in `IcyDataSource.getUri()` so relative HLS segments resolve after HTTP 302 redirects, and added hardened error handling and debug logging.
+- **M3U Favorites Export Order (#208)**: Fixed *"Export All Favorites"* station ordering and custom order persistence (`FavouriteManager.kt`, `FavoriteListManager.kt`, `CustomStationManager.kt`, `StationSaveManager.kt`, `UserDaos.kt`, `FavoriteListDialogs.kt`, `StationComposables.kt`, `ActivityMain.kt`, `BackupFileHelper.kt`), hardened M3U error handling/logging, and added unit tests (`FavouriteOrderPersistenceTest.kt`).
+- **TV D-Pad Long-Press Context Dialog (#205)**: Prevented lingering D-Pad confirm key repeats and `KeyUp` events from immediately closing newly opened station context dialogs in TV Grid View (`TvTheme.kt`, `TvDialogs.kt`).
+
 ## [1.69] - 2026-12-18
 ### Added
 - **Equalizer Presets (#146)**: Added built-in audio equalizer presets (`EqualizerPreset.kt`, `InAppEqualizerManager.kt`, `AudioDialogs.kt`) with localized labels across 89 languages and unit tests (`EqualizerPresetTest`).
