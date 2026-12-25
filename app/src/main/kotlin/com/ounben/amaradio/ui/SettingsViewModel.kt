@@ -44,6 +44,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         val volumeNormalization: Boolean = false,
         val dynamicRangeCompression: String = com.ounben.amaradio.audio.DynamicRangeCompressionMode.OFF.prefValue,
         val coverArtProvider: String = "off",
+        val loadIcons: Boolean = com.ounben.amaradio.Utils.DEFAULT_LOAD_ICONS,
         val castBackend: String = com.ounben.amaradio.cast.CastBackend.defaultBackend(
             com.ounben.amaradio.cast.CastManager.isGoogleCastSupported
         ).prefValue,
@@ -127,6 +128,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                         )
                     ).prefValue,
                     coverArtProvider = sharedPref.getString("settings_cover_art_provider", "off") ?: "off",
+                    loadIcons = sharedPref.getBoolean(
+                        com.ounben.amaradio.Utils.PREF_LOAD_ICONS,
+                        com.ounben.amaradio.Utils.DEFAULT_LOAD_ICONS
+                    ),
                     castBackend = com.ounben.amaradio.cast.CastBackend.resolve(
                         sharedPref.getString(com.ounben.amaradio.cast.CastBackend.PREF_KEY, null),
                         com.ounben.amaradio.cast.CastManager.isGoogleCastSupported

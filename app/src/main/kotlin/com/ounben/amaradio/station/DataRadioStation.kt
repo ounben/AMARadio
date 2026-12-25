@@ -225,11 +225,9 @@ data class DataRadioStation(
         val appContext = context.applicationContext ?: context
         shortcutScope.launch {
             try {
-                val url = if (!hasIcon()) {
-                    Utils.resourceToUri(appContext.resources, R.mipmap.ic_elgato_launcher).toString()
-                } else {
-                    IconUrl
-                }
+                val effectiveIconUrl = Utils.resolveEffectiveStationIconUrl(appContext, IconUrl)
+                val url = effectiveIconUrl
+                    ?: Utils.resourceToUri(appContext.resources, R.mipmap.ic_elgato_launcher).toString()
 
                 val request = ImageRequest.Builder(appContext)
                     .data(url)

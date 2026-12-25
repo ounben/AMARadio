@@ -22,6 +22,7 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 private const val INVALID_CONTENT_ID: Long = -1
@@ -49,7 +50,10 @@ class TvChannelManager(val app: AMARadioApp) {
                     }
 
                     if (channelId != INVALID_CONTENT_ID) {
-                        app.favouriteManager.stationsFlow.collect {
+                        combine(
+                            app.favouriteManager.stationsFlow,
+                            Utils.observeLoadIcons(app)
+                        ) { _, _ -> Unit }.collect {
                             publishStarred()
                         }
                     }
@@ -132,11 +136,19 @@ class TvChannelManager(val app: AMARadioApp) {
                         setContentId(station.StationUuid)
                         setType(TvContractCompat.PreviewPrograms.TYPE_STATION)
                         setTitle(station.Name)
-                        if (station.IconUrl.isNotBlank()) {
-                            val iconUri = station.IconUrl.toUri()
-                            setPosterArtUri(iconUri)
-                            setLogoUri(iconUri)
+                        val effectiveIconUrl = Utils.resolveEffectiveStationIconUrl(app, station.IconUrl)
+                        val iconUri = if (effectiveIconUrl != null) {
+                            effectiveIconUrl.toUri()
+                        } else {
+                            StationIconProvider.getIconUri(
+                                uuid = station.StationUuid,
+                                name = station.Name,
+                                remoteUrl = null,
+                                allowRemoteIcons = false
+                            )
                         }
+                        setPosterArtUri(iconUri)
+                        setLogoUri(iconUri)
                         setIntent(intent)
                         setLive(true)
                         build()

@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import androidx.glance.ImageProvider
 import com.ounben.amaradio.R
+import com.ounben.amaradio.Utils
 import com.ounben.amaradio.utils.StationIconProvider
 
 object WidgetImageLoader {
@@ -14,13 +15,18 @@ object WidgetImageLoader {
      * This handles Caching, Downloading and Placeholders in a robust way.
      */
     fun getStationImage(
-        @Suppress("UNUSED_PARAMETER") context: Context,
+        context: Context,
         stationUuid: String,
         stationName: String,
         remoteUrl: String? = null
     ): ImageProvider {
         return try {
-            val uri = StationIconProvider.getIconUri(stationUuid, stationName, remoteUrl)
+            val uri = StationIconProvider.getIconUri(
+                uuid = stationUuid,
+                name = stationName,
+                remoteUrl = remoteUrl,
+                allowRemoteIcons = Utils.shouldLoadIcons(context)
+            )
             // Explicitly use the factory function for Uris from glance-appwidget
             androidx.glance.appwidget.ImageProvider(uri)
         } catch (t: Throwable) {

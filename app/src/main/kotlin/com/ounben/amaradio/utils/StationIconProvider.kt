@@ -9,6 +9,7 @@ import android.os.ParcelFileDescriptor
 import android.util.Log
 import androidx.core.net.toUri
 import coil.imageLoader
+import com.ounben.amaradio.Utils
 import java.io.File
 import java.io.FileOutputStream
 
@@ -18,18 +19,28 @@ class StationIconProvider : ContentProvider() {
         private const val TAG = "IconProvider"
         const val AUTHORITY = "com.ounben.amaradio.stationicons"
 
-        fun getIconUri(uuid: String, name: String, remoteUrl: String? = null): Uri {
+        fun getIconUri(
+            uuid: String,
+            name: String,
+            remoteUrl: String? = null,
+            allowRemoteIcons: Boolean = Utils.isLoadIconsEnabledCached()
+        ): Uri {
             val builder = Uri.Builder()
                 .scheme("content")
                 .authority(AUTHORITY)
                 .appendPath(uuid)
                 .appendQueryParameter("name", name)
 
-            if (!remoteUrl.isNullOrBlank() && remoteUrl != "null") {
-                builder.appendQueryParameter("url", remoteUrl)
+            if (!allowRemoteIcons) {
+                builder.appendQueryParameter("logos", "0")
+            }
+
+            val effectiveUrl = Utils.resolveEffectiveStationIconUrl(remoteUrl, allowRemoteIcons)
+            if (effectiveUrl != null) {
+                builder.appendQueryParameter("url", effectiveUrl)
                 // Pass through timestamp if present to invalidate external caches (Android Auto)
                 try {
-                    val uri = remoteUrl.toUri()
+                    val uri = effectiveUrl.toUri()
                     if (uri.isHierarchical) {
                         uri.getQueryParameter("t")?.let { builder.appendQueryParameter("t", it) }
                     }
@@ -66,27 +77,9 @@ class StationIconProvider : ContentProvider() {
             }
 
             val ctx = context ?: return null
+            val allowRemoteIcons = Utils.shouldLoadIcons(ctx)
 
-            // 1. Suche im permanenten Ordner station_icons
-            val iconDir = File(ctx.filesDir, "station_icons")
-            val iconFile = File(iconDir, "$stationUuid.jpg")
-            val dirCanonical = iconDir.canonicalPath
-            val fileCanonical = iconFile.canonicalPath
-            if (!fileCanonical.startsWith("$dirCanonical${File.separator}")) {
-                Log.w(TAG, "Rejected path traversal attempt for segment: $stationUuid")
-                return null
-            }
-
-            // Nur zurückgeben, wenn die Datei existiert und KEIN kleiner Platzhalter ist
-            if (iconFile.exists() && iconFile.length() > 2048) { // Echte Bilder sind meist > 2KB
-                try {
-                    return ParcelFileDescriptor.open(iconFile, ParcelFileDescriptor.MODE_READ_ONLY)
-                } catch (t: Throwable) {
-                    Log.w(TAG, "Failed to open cached station icon for $stationUuid", t)
-                }
-            }
-
-            // 1b. Check if remoteUrl is a local file path
+            // 1. Check if remoteUrl is a local file path (custom user icon — always allowed)
             if (!remoteUrl.isNullOrBlank() && remoteUrl.startsWith("file:/")) {
                 try {
                     val localPath = remoteUrl.toUri().path
@@ -101,22 +94,43 @@ class StationIconProvider : ContentProvider() {
                 }
             }
 
-            // 2. Fallback: Suche in Coils internem Cache (wo die App-Liste ihre Bilder speichert)
-            if (!remoteUrl.isNullOrBlank() && remoteUrl != "null") {
-                try {
-                    // Wir schauen direkt in den Coil Disk Cache. Das ist pfeilschnell und ohne Netzwerk.
-                    val snapshot = ctx.imageLoader.diskCache?.get(remoteUrl)
-                    snapshot?.use {
-                        val coilFile = it.data.toFile()
-                        if (coilFile.exists()) {
-                            if (!iconDir.exists()) iconDir.mkdirs()
-                            // Kopiere das echte Bild in unseren station_icons Ordner
-                            coilFile.copyTo(iconFile, overwrite = true)
-                            return ParcelFileDescriptor.open(iconFile, ParcelFileDescriptor.MODE_READ_ONLY)
-                        }
+            if (allowRemoteIcons) {
+                // 2. Suche im permanenten Ordner station_icons
+                val iconDir = File(ctx.filesDir, "station_icons")
+                val iconFile = File(iconDir, "$stationUuid.jpg")
+                val dirCanonical = iconDir.canonicalPath
+                val fileCanonical = iconFile.canonicalPath
+                if (!fileCanonical.startsWith("$dirCanonical${File.separator}")) {
+                    Log.w(TAG, "Rejected path traversal attempt for segment: $stationUuid")
+                    return null
+                }
+
+                // Nur zurückgeben, wenn die Datei existiert und KEIN kleiner Platzhalter ist
+                if (iconFile.exists() && iconFile.length() > 2048) { // Echte Bilder sind meist > 2KB
+                    try {
+                        return ParcelFileDescriptor.open(iconFile, ParcelFileDescriptor.MODE_READ_ONLY)
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "Failed to open cached station icon for $stationUuid", t)
                     }
-                } catch (t: Throwable) {
-                    Log.e(TAG, "Coil cache lookup failed for $stationUuid", t)
+                }
+
+                // 3. Fallback: Suche in Coils internem Cache (wo die App-Liste ihre Bilder speichert)
+                if (!remoteUrl.isNullOrBlank() && remoteUrl != "null") {
+                    try {
+                        // Wir schauen direkt in den Coil Disk Cache. Das ist pfeilschnell und ohne Netzwerk.
+                        val snapshot = ctx.imageLoader.diskCache?.get(remoteUrl)
+                        snapshot?.use {
+                            val coilFile = it.data.toFile()
+                            if (coilFile.exists()) {
+                                if (!iconDir.exists()) iconDir.mkdirs()
+                                // Kopiere das echte Bild in unseren station_icons Ordner
+                                coilFile.copyTo(iconFile, overwrite = true)
+                                return ParcelFileDescriptor.open(iconFile, ParcelFileDescriptor.MODE_READ_ONLY)
+                            }
+                        }
+                    } catch (t: Throwable) {
+                        Log.e(TAG, "Coil cache lookup failed for $stationUuid", t)
+                    }
                 }
             }
 

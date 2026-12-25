@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.Compress
 import androidx.compose.material.icons.filled.Equalizer
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Monitor
 import androidx.compose.material.icons.filled.Public
@@ -293,6 +294,19 @@ fun TvSettingsScreen(
                 subtitle = coverLabel,
                 value = coverLabel,
                 onClick = { showCoverArtDialog = true },
+                modifier = Modifier.focusProperties { start = railFocusRequester }
+            )
+        }
+
+        item(key = "setting_load_icons") {
+            TvSettingsToggleRow(
+                icon = Icons.Default.Image,
+                title = stringResource(R.string.settings_load_icons),
+                subtitle = stringResource(
+                    if (settingsState.loadIcons) R.string.settings_load_icons_on else R.string.settings_load_icons_off
+                ),
+                checked = settingsState.loadIcons,
+                onToggle = { com.ounben.amaradio.Utils.setLoadIcons(context, it) },
                 modifier = Modifier.focusProperties { start = railFocusRequester }
             )
         }

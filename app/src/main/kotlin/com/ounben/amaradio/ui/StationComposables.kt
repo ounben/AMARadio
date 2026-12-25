@@ -92,6 +92,7 @@ import coil.compose.AsyncImagePainter
 import coil.request.CachePolicy
 import coil.request.ImageRequest
 import com.ounben.amaradio.R
+import com.ounben.amaradio.Utils
 import com.ounben.amaradio.data.DataCategory
 import com.ounben.amaradio.history.TrackHistoryEntry
 import com.ounben.amaradio.station.DataRadioStation
@@ -137,8 +138,10 @@ fun StationIcon(
     val context = LocalContext.current
     val placeholderText = remember(stationName) { StationPlaceholderUtils.extractPlaceholderText(stationName) }
     val placeholderColor = remember(stationUuid) { Color(StationPlaceholderUtils.getPlaceholderColor(stationUuid)) }
+    val loadIcons by Utils.observeLoadIcons(context).collectAsStateWithLifecycle()
+    val isLocalIcon = Utils.isLocalIconUrl(iconUrl)
 
-    if (androidx.compose.ui.platform.LocalInspectionMode.current) {
+    if (androidx.compose.ui.platform.LocalInspectionMode.current || (!loadIcons && !isLocalIcon)) {
         Box(
             modifier = modifier
                 .clip(RoundedCornerShape(cornerRadius))
@@ -155,16 +158,16 @@ fun StationIcon(
         return
     }
 
-    val finalIconUri = remember(stationUuid, iconUrl) {
+    val finalIconUri = remember(stationUuid, iconUrl, loadIcons) {
         try {
             val iconDir = File(context.filesDir, "station_icons")
             val iconFile = File(iconDir, "$stationUuid.jpg")
 
-            if (!iconUrl.isNullOrBlank() && iconUrl.startsWith("file:/")) {
+            if (isLocalIcon && !iconUrl.isNullOrBlank()) {
                 android.net.Uri.parse(iconUrl)
             } else if (iconFile.exists()) {
                 StationIconProvider.getIconUri(stationUuid, stationName)
-            } else if (!iconUrl.isNullOrBlank() && iconUrl != "null" && iconUrl.startsWith("http")) {
+            } else if (Utils.isRemoteIconUrl(iconUrl)) {
                 android.net.Uri.parse(iconUrl)
             } else {
                 StationIconProvider.getIconUri(stationUuid, stationName)
@@ -175,8 +178,8 @@ fun StationIcon(
         }
     }
 
-    var isLoading by remember { mutableStateOf(true) }
-    var isError by remember { mutableStateOf(false) }
+    var isLoading by remember(finalIconUri) { mutableStateOf(true) }
+    var isError by remember(finalIconUri) { mutableStateOf(false) }
 
     val imageRequest = remember(finalIconUri, stationUuid) {
         ImageRequest.Builder(context)

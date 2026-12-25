@@ -502,6 +502,15 @@ fun SettingsScreen(
                 if (showCoverArtDialog) {
                     CoverArtSettingsDialog(onDismiss = { showCoverArtDialog = false })
                 }
+                SettingsSwitch(
+                    title = stringResource(R.string.settings_load_icons),
+                    summary = stringResource(
+                        if (uiState.loadIcons) R.string.settings_load_icons_on else R.string.settings_load_icons_off
+                    ),
+                    checked = uiState.loadIcons,
+                    icon = Icons.Default.Image,
+                    onCheckedChange = { com.ounben.amaradio.Utils.setLoadIcons(context, it) }
+                )
                 val hasShakeSensor = remember(context) {
                     com.ounben.amaradio.shake.ShakeDetector.isSupported(context)
                 }

@@ -167,7 +167,7 @@ class CastPlayerWrapper(private val castPlayer: CastPlayer) : PlayerWrapper {
                                     if (!artist.isNullOrEmpty()) {
                                         putString(com.google.android.gms.cast.MediaMetadata.KEY_SUBTITLE, artist)
                                     }
-                                    val remoteArtworkUrl = extractRemoteArtworkUrl(metadata?.artworkUri)
+                                    val remoteArtworkUrl = extractRemoteArtworkUrl(context, metadata?.artworkUri)
                                     val finalArtworkUrl = if (!remoteArtworkUrl.isNullOrBlank()) {
                                         remoteArtworkUrl
                                     } else {
@@ -240,12 +240,16 @@ class CastPlayerWrapper(private val castPlayer: CastPlayer) : PlayerWrapper {
         }
     }
 
-    private fun extractRemoteArtworkUrl(uri: android.net.Uri?): String? {
+    private fun extractRemoteArtworkUrl(context: Context, uri: android.net.Uri?): String? {
         if (uri == null) return null
         return try {
             val candidate = when (uri.scheme?.lowercase()) {
                 "http", "https" -> uri.toString()
-                "content" -> if (uri.isHierarchical) uri.getQueryParameter("url") else null
+                "content" -> if (uri.isHierarchical && com.ounben.amaradio.Utils.shouldLoadIcons(context)) {
+                    uri.getQueryParameter("url")
+                } else {
+                    null
+                }
                 else -> null
             }?.trim()
             candidate?.takeIf {

@@ -416,7 +416,9 @@ fun AddEditCustomStationDialog(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
                 ) {
-                    val model = iconUri ?: station?.IconUrl?.ifEmpty { null }
+                    val dialogContext = LocalContext.current
+                    val loadIcons by Utils.observeLoadIcons(dialogContext).collectAsStateWithLifecycle()
+                    val model: Any? = iconUri ?: Utils.resolveEffectiveStationIconUrl(station?.IconUrl, loadIcons)
                     if (model != null) {
                         AsyncImage(
                             model = model,

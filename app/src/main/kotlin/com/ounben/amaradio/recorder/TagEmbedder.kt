@@ -333,15 +333,17 @@ object TagEmbedder {
 
     private fun getStationJpegBytes(context: Context, stationUuid: String, stationName: String): ByteArray? {
         return try {
-            val iconDir = File(context.filesDir, "station_icons")
-            val iconFile = File(iconDir, "$stationUuid.jpg")
+            if (com.ounben.amaradio.Utils.shouldLoadIcons(context)) {
+                val iconDir = File(context.filesDir, "station_icons")
+                val iconFile = File(iconDir, "$stationUuid.jpg")
 
-            if (iconFile.exists()) {
-                return try {
-                    iconFile.readBytes()
-                } catch (t: Throwable) {
-                    Log.w("TagEmbedder", "Failed to read icon bytes for $stationUuid", t)
-                    null
+                if (iconFile.exists()) {
+                    return try {
+                        iconFile.readBytes()
+                    } catch (t: Throwable) {
+                        Log.w("TagEmbedder", "Failed to read icon bytes for $stationUuid", t)
+                        null
+                    }
                 }
             }
 

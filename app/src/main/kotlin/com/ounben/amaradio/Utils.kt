@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.ApplicationInfo
 import android.content.pm.ShortcutInfo
 import android.content.res.Configuration
@@ -19,6 +20,7 @@ import android.util.Log
 import android.util.TypedValue
 import android.webkit.MimeTypeMap
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.preference.PreferenceManager
 import com.ounben.amaradio.players.selector.PlayerType
@@ -30,6 +32,9 @@ import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.ui.showAppToast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -56,10 +61,13 @@ import kotlin.time.Duration.Companion.milliseconds
 
 object Utils {
     private const val TAG = "Utils"
+    const val PREF_LOAD_ICONS = "load_icons"
+    const val DEFAULT_LOAD_ICONS = true
     private val HLS_STREAM_PATTERN: Pattern = Pattern.compile(".*\\.m3u8([#?\\s].*)?$")
 
-    @Volatile
-    private var loadIcons = -1
+    private val _loadIconsFlow = MutableStateFlow(DEFAULT_LOAD_ICONS)
+    private val loadIconsListenerRegistered = AtomicBoolean(false)
+    private var loadIconsPrefListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
     private val testing = AtomicBoolean(false)
     private val clickThrottleMap = ConcurrentHashMap<String, Long>()
     private const val CLICK_THROTTLE_MS = 5000L
@@ -75,6 +83,7 @@ object Utils {
             Log.w(TAG, "Failed to read ApplicationInfo flags", t)
             isDebug = false
         }
+        initLoadIconsObserver(context)
     }
 
     @JvmStatic
@@ -580,17 +589,91 @@ object Utils {
         }
     }
 
+    private fun initLoadIconsObserver(context: Context) {
+        try {
+            val appContext = context.applicationContext ?: context
+            val prefs = PreferenceManager.getDefaultSharedPreferences(appContext)
+            _loadIconsFlow.value = prefs.getBoolean(PREF_LOAD_ICONS, DEFAULT_LOAD_ICONS)
+            if (loadIconsListenerRegistered.compareAndSet(false, true)) {
+                val listener = SharedPreferences.OnSharedPreferenceChangeListener { sharedPrefs, key ->
+                    if (key == PREF_LOAD_ICONS || key == null) {
+                        try {
+                            _loadIconsFlow.value = sharedPrefs.getBoolean(PREF_LOAD_ICONS, DEFAULT_LOAD_ICONS)
+                        } catch (t: Throwable) {
+                            Log.w(TAG, "Failed to refresh load_icons preference on change", t)
+                        }
+                    }
+                }
+                loadIconsPrefListener = listener
+                prefs.registerOnSharedPreferenceChangeListener(listener)
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to initialize load_icons observer", t)
+        }
+    }
+
     @JvmStatic
     fun shouldLoadIcons(context: Context): Boolean {
-        if (loadIcons != -1) return loadIcons == 1
         return try {
-            val result = PreferenceManager.getDefaultSharedPreferences(context.applicationContext).getBoolean("load_icons", false)
-            loadIcons = if (result) 1 else 0
+            val appContext = context.applicationContext ?: context
+            val result = PreferenceManager.getDefaultSharedPreferences(appContext)
+                .getBoolean(PREF_LOAD_ICONS, DEFAULT_LOAD_ICONS)
+            _loadIconsFlow.value = result
             result
         } catch (t: Throwable) {
             Log.w(TAG, "Failed to read load_icons preference", t)
-            false
+            DEFAULT_LOAD_ICONS
         }
+    }
+
+    @JvmStatic
+    fun isLoadIconsEnabledCached(): Boolean = _loadIconsFlow.value
+
+    @JvmStatic
+    fun observeLoadIcons(context: Context): StateFlow<Boolean> {
+        initLoadIconsObserver(context)
+        return _loadIconsFlow.asStateFlow()
+    }
+
+    @JvmStatic
+    fun setLoadIcons(context: Context, enabled: Boolean) {
+        _loadIconsFlow.value = enabled
+        try {
+            val appContext = context.applicationContext ?: context
+            PreferenceManager.getDefaultSharedPreferences(appContext).edit {
+                putBoolean(PREF_LOAD_ICONS, enabled)
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to persist load_icons preference", t)
+        }
+    }
+
+    @JvmStatic
+    fun isLocalIconUrl(url: String?): Boolean {
+        val trimmed = url?.trim() ?: return false
+        return trimmed.startsWith("file:", ignoreCase = true) ||
+            trimmed.startsWith("content:", ignoreCase = true) ||
+            trimmed.startsWith("android.resource:", ignoreCase = true)
+    }
+
+    @JvmStatic
+    fun isRemoteIconUrl(url: String?): Boolean {
+        val trimmed = url?.trim() ?: return false
+        return trimmed.startsWith("http://", ignoreCase = true) ||
+            trimmed.startsWith("https://", ignoreCase = true)
+    }
+
+    @JvmStatic
+    fun resolveEffectiveStationIconUrl(iconUrl: String?, loadRemoteIcons: Boolean): String? {
+        val trimmed = iconUrl?.trim()
+        if (trimmed.isNullOrEmpty() || trimmed.equals("null", ignoreCase = true)) return null
+        if (!loadRemoteIcons && !isLocalIconUrl(trimmed)) return null
+        return trimmed
+    }
+
+    @JvmStatic
+    fun resolveEffectiveStationIconUrl(context: Context, iconUrl: String?): String? {
+        return resolveEffectiveStationIconUrl(iconUrl, shouldLoadIcons(context))
     }
 
     @JvmStatic

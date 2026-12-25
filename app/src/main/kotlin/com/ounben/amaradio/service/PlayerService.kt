@@ -619,12 +619,13 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 app.historyManager.stationsFlow,
                 app.favouriteManager.stationsFlow,
                 app.favoriteListManager.listsFlow,
-                app.favoriteListManager.allItemsFlow
-            ) { h, f, lists, items ->
-                (h to f) to (lists to items)
+                app.favoriteListManager.allItemsFlow,
+                Utils.observeLoadIcons(this@PlayerService)
+            ) { h, f, lists, items, loadIcons ->
+                Triple(h to f, lists to items, loadIcons)
             }
             .distinctUntilChanged()
-            .collect { (_, playlistPair) ->
+            .collect { (_, playlistPair, _) ->
                 try {
                     val lists = playlistPair.first
                     // Debounce to settle DB transactions
@@ -2157,6 +2158,22 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             } catch (t: Throwable) {
                 Log.w(CoverArtLookupService.TAG, "[PlayerService] coverArtPrefListener failed", t)
             }
+        } else if (key == Utils.PREF_LOAD_ICONS) {
+            try {
+                // Keep cached load_icons flag synchronized before refreshing metadata
+                Utils.shouldLoadIcons(this@PlayerService)
+                handler?.post {
+                    try {
+                        currentStationBitmap = null
+                        currentStationArtworkBytes = null
+                        updateMetadata(forceArtworkRefresh = true)
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to refresh station artwork after load_icons change", t)
+                    }
+                }
+            } catch (t: Throwable) {
+                Log.w(tag, "load_icons preference listener failed", t)
+            }
         }
     }
 
@@ -2518,6 +2535,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
     }
 
     private suspend fun fetchStationBitmap(station: DataRadioStation): Bitmap? {
+        val allowRemoteIcons = Utils.shouldLoadIcons(this)
         val iconFile = try {
             val iconDir = File(filesDir, "station_icons").apply { if (!exists()) mkdirs() }
             File(iconDir, "${station.StationUuid}.jpg")
@@ -2525,7 +2543,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             null
         }
 
-        // 1. CHECK: If IconUrl is a local file, prioritize it
+        // 1. CHECK: If IconUrl is a local file, prioritize it (never requires network)
         if (station.IconUrl.startsWith("file:/")) {
             try {
                 // Strip query parameters (?t=...) for File matching
@@ -2549,50 +2567,52 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             } catch (_: Throwable) {}
         }
 
-        // 2. STRIKT: Im UUID-basierten Cache nachsehen (den die Liste befüllt)
-        if (iconFile != null && iconFile.exists()) {
-            try {
-                val request = ImageRequest.Builder(this)
-                    .data(iconFile)
-                    .size(320, 320)
-                    .allowHardware(false)
-                    .build()
-                val result = imageLoader.execute(request)
-                if (result is SuccessResult) {
-                    val bitmap = (result.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
-                        ?.takeUnless { it.isRecycled }
-                    if (bitmap != null) return bitmap
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Throwable) {}
-        }
-
-        // 3. STRIKT: Über URL laden (falls vorhanden)
-        if (station.IconUrl.isNotEmpty() && station.IconUrl.startsWith("http")) {
-            try {
-                val request = ImageRequest.Builder(this)
-                    .data(station.IconUrl)
-                    .size(320, 320)
-                    .allowHardware(false)
-                    .build()
-                val result = imageLoader.execute(request)
-                if (result is SuccessResult) {
-                    val bitmap = result.drawable.toBitmap(320, 320, Bitmap.Config.ARGB_8888)
-                    if (!bitmap.isRecycled) {
-                        if (iconFile != null) saveBitmapToFile(bitmap, iconFile)
-                        return bitmap
+        if (allowRemoteIcons) {
+            // 2. STRIKT: Im UUID-basierten Cache nachsehen (den die Liste befüllt)
+            if (iconFile != null && iconFile.exists()) {
+                try {
+                    val request = ImageRequest.Builder(this)
+                        .data(iconFile)
+                        .size(320, 320)
+                        .allowHardware(false)
+                        .build()
+                    val result = imageLoader.execute(request)
+                    if (result is SuccessResult) {
+                        val bitmap = (result.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap
+                            ?.takeUnless { it.isRecycled }
+                        if (bitmap != null) return bitmap
                     }
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Throwable) {}
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Throwable) {}
+            }
+
+            // 3. STRIKT: Über URL laden (falls vorhanden)
+            if (Utils.isRemoteIconUrl(station.IconUrl)) {
+                try {
+                    val request = ImageRequest.Builder(this)
+                        .data(station.IconUrl)
+                        .size(320, 320)
+                        .allowHardware(false)
+                        .build()
+                    val result = imageLoader.execute(request)
+                    if (result is SuccessResult) {
+                        val bitmap = result.drawable.toBitmap(320, 320, Bitmap.Config.ARGB_8888)
+                        if (!bitmap.isRecycled) {
+                            if (iconFile != null) saveBitmapToFile(bitmap, iconFile)
+                            return bitmap
+                        }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Throwable) {}
+            }
         }
 
-        // 4. FALLBACK: Platzhalter generieren und speichern (Wichtig für Android Auto/Notifications)
+        // 4. FALLBACK: Platzhalter generieren (und nur speichern, wenn Remote-Logos aktiv sind)
         return try {
             val placeholder = StationPlaceholderUtils.createPlaceholderBitmap(station.Name, station.StationUuid)
-            if (iconFile != null) saveBitmapToFile(placeholder, iconFile)
+            if (allowRemoteIcons && iconFile != null) saveBitmapToFile(placeholder, iconFile)
             placeholder
         } catch (t: Throwable) {
             if (Utils.isDebug) Log.w(tag, "Placeholder bitmap creation failed", t)
