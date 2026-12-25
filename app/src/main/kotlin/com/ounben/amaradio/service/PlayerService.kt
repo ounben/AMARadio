@@ -353,11 +353,25 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             action == androidx.media3.session.MediaSessionService.SERVICE_INTERFACE ||
             action == "android.media.browse.MediaBrowserService"
 
+    private fun isCurrentStationFavorite(): Boolean {
+        val uuid = itsCurrentStation?.StationUuid
+        if (uuid.isNullOrEmpty()) return false
+        return try {
+            (application as? AMARadioApp)?.favouriteManager?.has(uuid) == true
+        } catch (t: Throwable) {
+            Log.w(tag, "isCurrentStationFavorite check failed for uuid=$uuid", t)
+            false
+        }
+    }
+
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
     private fun syncMediaSessionButtonPreferences() {
         try {
             mediaSession?.setMediaButtonPreferences(
-                MediaSessionCallback.buildMediaButtonPreferences(this)
+                MediaSessionCallback.buildMediaButtonPreferences(
+                    context = this,
+                    isCurrentStationFavorite = isCurrentStationFavorite()
+                )
             )
         } catch (t: Throwable) {
             Log.w(tag, "syncMediaSessionButtonPreferences failed", t)
@@ -388,7 +402,12 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 .setId(sessionId)
                 .setSessionActivity(sessionActivityPendingIntent)
                 .setBitmapLoader(CoilBitmapLoader(this))
-                .setMediaButtonPreferences(MediaSessionCallback.buildMediaButtonPreferences(this))
+                .setMediaButtonPreferences(
+                    MediaSessionCallback.buildMediaButtonPreferences(
+                        context = this,
+                        isCurrentStationFavorite = isCurrentStationFavorite()
+                    )
+                )
                 .setSessionExtras(Bundle().apply { putString("android.media.metadata.ATTRIBUTION_TAG", "player_service") })
                 .build()
                 .also { mediaSession = it }
@@ -577,6 +596,19 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             notificationManager?.createNotificationChannel(channel)
         } catch (t: Throwable) {
             Log.e(tag, "Failed to create player notification channel", t)
+        }
+
+        // Keep Android Auto / MediaSession favorite star icon in sync whenever favorites change
+        serviceScope.launch {
+            try {
+                app.favouriteManager.stationsFlow.collect {
+                    handler?.post { syncMediaSessionButtonPreferences() }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.w(tag, "Favorites flow observer for MediaSession button state failed", t)
+            }
         }
 
         // 5. Observe History, Favorites & Favorite Playlists for Media3 Library updates (Android Auto Sync)
@@ -1734,6 +1766,36 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             } catch (t: Throwable) {
                 Log.e(tag, "playRandomStationFromMediaSession failed", t)
             }
+        }
+    }
+
+    /**
+     * Adds the currently selected/playing station to favorites from a MediaSession controller
+     * (e.g. Android Auto Star button). Intentionally add-only so tapping an already-favorited
+     * station while driving cannot accidentally remove it.
+     */
+    fun addCurrentStationToFavoritesFromMediaSession() {
+        try {
+            val app = application as? AMARadioApp ?: run {
+                Log.w(tag, "addCurrentStationToFavoritesFromMediaSession aborted: application is not AMARadioApp")
+                return
+            }
+            val station = itsCurrentStation ?: run {
+                if (Utils.isDebug) {
+                    Log.d(tag, "addCurrentStationToFavoritesFromMediaSession: no current station")
+                }
+                return
+            }
+            if (station.StationUuid.isEmpty()) return
+            if (!app.favouriteManager.has(station.StationUuid)) {
+                app.favouriteManager.add(station)
+                if (Utils.isDebug) {
+                    Log.d(tag, "addCurrentStationToFavoritesFromMediaSession: added '${station.Name}' to favorites")
+                }
+            }
+            handler?.post { syncMediaSessionButtonPreferences() }
+        } catch (t: Throwable) {
+            Log.e(tag, "addCurrentStationToFavoritesFromMediaSession failed", t)
         }
     }
 

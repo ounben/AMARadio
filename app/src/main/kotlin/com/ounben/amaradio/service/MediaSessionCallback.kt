@@ -40,8 +40,9 @@ class MediaSessionCallback(
 
     override fun onConnect(session: MediaSession, controller: MediaSession.ControllerInfo): MediaSession.ConnectionResult {
         return try {
-            // Grant all library commands (incl. search / unsubscribe) plus custom Shuffle command
+            // Grant all library commands (incl. search / unsubscribe) plus custom Favorite & Shuffle commands
             val sessionCommands = MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon()
+                .add(ADD_FAVORITE_SESSION_COMMAND)
                 .add(SHUFFLE_SESSION_COMMAND)
                 .build()
 
@@ -70,19 +71,36 @@ class MediaSessionCallback(
         customCommand: SessionCommand,
         args: Bundle
     ): ListenableFuture<SessionResult> {
-        if (customCommand.customAction == COMMAND_SHUFFLE_PLAY) {
-            return try {
-                val service = context as? PlayerService
-                if (service != null) {
-                    service.playRandomStationFromMediaSession()
-                    Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
-                } else {
-                    Log.w(TAG, "onCustomCommand($COMMAND_SHUFFLE_PLAY): context is not PlayerService")
+        when (customCommand.customAction) {
+            COMMAND_ADD_FAVORITE -> {
+                return try {
+                    val service = context as? PlayerService
+                    if (service != null) {
+                        service.addCurrentStationToFavoritesFromMediaSession()
+                        Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
+                    } else {
+                        Log.w(TAG, "onCustomCommand($COMMAND_ADD_FAVORITE): context is not PlayerService")
+                        Futures.immediateFuture(SessionResult(SessionError.ERROR_UNKNOWN))
+                    }
+                } catch (t: Throwable) {
+                    Log.e(TAG, "onCustomCommand($COMMAND_ADD_FAVORITE) failed", t)
                     Futures.immediateFuture(SessionResult(SessionError.ERROR_UNKNOWN))
                 }
-            } catch (t: Throwable) {
-                Log.e(TAG, "onCustomCommand($COMMAND_SHUFFLE_PLAY) failed", t)
-                Futures.immediateFuture(SessionResult(SessionError.ERROR_UNKNOWN))
+            }
+            COMMAND_SHUFFLE_PLAY -> {
+                return try {
+                    val service = context as? PlayerService
+                    if (service != null) {
+                        service.playRandomStationFromMediaSession()
+                        Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
+                    } else {
+                        Log.w(TAG, "onCustomCommand($COMMAND_SHUFFLE_PLAY): context is not PlayerService")
+                        Futures.immediateFuture(SessionResult(SessionError.ERROR_UNKNOWN))
+                    }
+                } catch (t: Throwable) {
+                    Log.e(TAG, "onCustomCommand($COMMAND_SHUFFLE_PLAY) failed", t)
+                    Futures.immediateFuture(SessionResult(SessionError.ERROR_UNKNOWN))
+                }
             }
         }
         return super.onCustomCommand(session, controller, customCommand, args)
@@ -323,6 +341,8 @@ class MediaSessionCallback(
     companion object {
         private const val TAG = "MediaSessionCallback"
         const val PREF_KEY_SHOW_SHUFFLE_BUTTON = "settings_show_shuffle_button"
+        const val COMMAND_ADD_FAVORITE = "com.ounben.amaradio.COMMAND_ADD_FAVORITE"
+        val ADD_FAVORITE_SESSION_COMMAND = SessionCommand(COMMAND_ADD_FAVORITE, Bundle.EMPTY)
         const val COMMAND_SHUFFLE_PLAY = "com.ounben.amaradio.COMMAND_SHUFFLE_PLAY"
         val SHUFFLE_SESSION_COMMAND = SessionCommand(COMMAND_SHUFFLE_PLAY, Bundle.EMPTY)
         const val BROADCAST_PLAY_STATION_BY_ID = "PLAY_STATION_BY_ID"
@@ -340,20 +360,56 @@ class MediaSessionCallback(
             true
         }
 
-        fun buildMediaButtonPreferences(context: Context): List<CommandButton> {
-            if (!isShuffleButtonEnabled(context)) return emptyList()
-            val label = try {
-                context.getString(R.string.action_shuffle_play)
-            } catch (_: Throwable) {
-                "Shuffle"
+        /**
+         * Builds the ordered list of Media3 custom buttons for Android Auto / SystemUI:
+         * 1. Favorite star (filled when already a favorite, outlined when not; always first so
+         *    toggling Shuffle off never shifts its position).
+         * 2. Shuffle button (optional, follows [PREF_KEY_SHOW_SHUFFLE_BUTTON]).
+         */
+        fun buildMediaButtonPreferences(
+            context: Context,
+            isCurrentStationFavorite: Boolean = false
+        ): List<CommandButton> {
+            val buttons = ArrayList<CommandButton>(2)
+
+            val favoriteIcon = if (isCurrentStationFavorite) {
+                CommandButton.ICON_STAR_FILLED
+            } else {
+                CommandButton.ICON_STAR_UNFILLED
             }
-            return listOf(
-                CommandButton.Builder(CommandButton.ICON_SHUFFLE_ON)
-                    .setDisplayName(label)
-                    .setSessionCommand(SHUFFLE_SESSION_COMMAND)
+            val favoriteLabel = try {
+                if (isCurrentStationFavorite) {
+                    context.getString(R.string.action_favorite)
+                } else {
+                    context.getString(R.string.action_starred_add)
+                }
+            } catch (_: Throwable) {
+                if (isCurrentStationFavorite) "Favorite" else "Add to favorites"
+            }
+            buttons.add(
+                CommandButton.Builder(favoriteIcon)
+                    .setDisplayName(favoriteLabel)
+                    .setSessionCommand(ADD_FAVORITE_SESSION_COMMAND)
                     .setEnabled(true)
                     .build()
             )
+
+            if (isShuffleButtonEnabled(context)) {
+                val shuffleLabel = try {
+                    context.getString(R.string.action_shuffle_play)
+                } catch (_: Throwable) {
+                    "Shuffle"
+                }
+                buttons.add(
+                    CommandButton.Builder(CommandButton.ICON_SHUFFLE_ON)
+                        .setDisplayName(shuffleLabel)
+                        .setSessionCommand(SHUFFLE_SESSION_COMMAND)
+                        .setEnabled(true)
+                        .build()
+                )
+            }
+
+            return buttons
         }
     }
 }
