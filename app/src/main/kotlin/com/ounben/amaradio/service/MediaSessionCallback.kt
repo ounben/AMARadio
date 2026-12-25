@@ -2,19 +2,24 @@ package com.ounben.amaradio.service
 
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import android.util.Log
 import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
+import androidx.media3.session.CommandButton
 import androidx.media3.session.LibraryResult
 import androidx.media3.session.MediaLibraryService.LibraryParams
 import androidx.media3.session.MediaLibraryService.MediaLibrarySession
 import androidx.media3.session.MediaSession
+import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionError
+import androidx.media3.session.SessionResult
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import com.ounben.amaradio.AppEventManager
+import com.ounben.amaradio.R
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -35,8 +40,10 @@ class MediaSessionCallback(
 
     override fun onConnect(session: MediaSession, controller: MediaSession.ControllerInfo): MediaSession.ConnectionResult {
         return try {
-            // Grant all library commands (incl. search / unsubscribe) to browsers like Android Auto
-            val sessionCommands = MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS
+            // Grant all library commands (incl. search / unsubscribe) plus custom Shuffle command
+            val sessionCommands = MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon()
+                .add(SHUFFLE_SESSION_COMMAND)
+                .build()
 
             val playerCommands = MediaSession.ConnectionResult.DEFAULT_PLAYER_COMMANDS.buildUpon()
                 .add(Player.COMMAND_SEEK_TO_NEXT)
@@ -55,6 +62,30 @@ class MediaSessionCallback(
             Log.e(TAG, "onConnect failed, falling back to default", t)
             super.onConnect(session, controller)
         }
+    }
+
+    override fun onCustomCommand(
+        session: MediaSession,
+        controller: MediaSession.ControllerInfo,
+        customCommand: SessionCommand,
+        args: Bundle
+    ): ListenableFuture<SessionResult> {
+        if (customCommand.customAction == COMMAND_SHUFFLE_PLAY) {
+            return try {
+                val service = context as? PlayerService
+                if (service != null) {
+                    service.playRandomStationFromMediaSession()
+                    Futures.immediateFuture(SessionResult(SessionResult.RESULT_SUCCESS))
+                } else {
+                    Log.w(TAG, "onCustomCommand($COMMAND_SHUFFLE_PLAY): context is not PlayerService")
+                    Futures.immediateFuture(SessionResult(SessionError.ERROR_UNKNOWN))
+                }
+            } catch (t: Throwable) {
+                Log.e(TAG, "onCustomCommand($COMMAND_SHUFFLE_PLAY) failed", t)
+                Futures.immediateFuture(SessionResult(SessionError.ERROR_UNKNOWN))
+            }
+        }
+        return super.onCustomCommand(session, controller, customCommand, args)
     }
 
     override fun onGetLibraryRoot(session: MediaLibrarySession, browser: MediaSession.ControllerInfo, params: LibraryParams?): ListenableFuture<LibraryResult<MediaItem>> {
@@ -291,11 +322,38 @@ class MediaSessionCallback(
 
     companion object {
         private const val TAG = "MediaSessionCallback"
+        const val PREF_KEY_SHOW_SHUFFLE_BUTTON = "settings_show_shuffle_button"
+        const val COMMAND_SHUFFLE_PLAY = "com.ounben.amaradio.COMMAND_SHUFFLE_PLAY"
+        val SHUFFLE_SESSION_COMMAND = SessionCommand(COMMAND_SHUFFLE_PLAY, Bundle.EMPTY)
         const val BROADCAST_PLAY_STATION_BY_ID = "PLAY_STATION_BY_ID"
         const val EXTRA_STATION_ID = "STATION_ID"
         const val EXTRA_PLAYLIST_ID = "PLAYLIST_ID"
         const val EXTRA_LIST_ID = "LIST_ID"
         const val ACTION_PLAY_STATION_BY_UUID = "PLAY_STATION_BY_UUID"
         const val EXTRA_STATION_UUID = "STATION_UUID"
+
+        fun isShuffleButtonEnabled(context: Context): Boolean = try {
+            androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
+                .getBoolean(PREF_KEY_SHOW_SHUFFLE_BUTTON, true)
+        } catch (t: Throwable) {
+            Log.w(TAG, "Failed to read $PREF_KEY_SHOW_SHUFFLE_BUTTON preference", t)
+            true
+        }
+
+        fun buildMediaButtonPreferences(context: Context): List<CommandButton> {
+            if (!isShuffleButtonEnabled(context)) return emptyList()
+            val label = try {
+                context.getString(R.string.action_shuffle_play)
+            } catch (_: Throwable) {
+                "Shuffle"
+            }
+            return listOf(
+                CommandButton.Builder(CommandButton.ICON_SHUFFLE_ON)
+                    .setDisplayName(label)
+                    .setSessionCommand(SHUFFLE_SESSION_COMMAND)
+                    .setEnabled(true)
+                    .build()
+            )
+        }
     }
 }

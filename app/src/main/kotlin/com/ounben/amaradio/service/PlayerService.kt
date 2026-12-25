@@ -127,6 +127,15 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             Log.w(tag, "shakePrefListener failed for key=$key", t)
         }
     }
+    private val mediaButtonPrefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        try {
+            if (key == MediaSessionCallback.PREF_KEY_SHOW_SHUFFLE_BUTTON || key == "settings_language") {
+                handler?.post { syncMediaSessionButtonPreferences() }
+            }
+        } catch (t: Throwable) {
+            Log.w(tag, "mediaButtonPrefListener failed for key=$key", t)
+        }
+    }
     private var radioPlayer: RadioPlayer? = null
     private var currentForwardingPlayer: Player? = null
     private var audioManager: AudioManager? = null
@@ -344,6 +353,18 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             action == androidx.media3.session.MediaSessionService.SERVICE_INTERFACE ||
             action == "android.media.browse.MediaBrowserService"
 
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    private fun syncMediaSessionButtonPreferences() {
+        try {
+            mediaSession?.setMediaButtonPreferences(
+                MediaSessionCallback.buildMediaButtonPreferences(this)
+            )
+        } catch (t: Throwable) {
+            Log.w(tag, "syncMediaSessionButtonPreferences failed", t)
+        }
+    }
+
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
     private fun ensureMediaSession(): MediaLibrarySession? {
         mediaSession?.let { return it }
         val initialPlayer = currentForwardingPlayer ?: radioPlayer?.player
@@ -367,6 +388,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 .setId(sessionId)
                 .setSessionActivity(sessionActivityPendingIntent)
                 .setBitmapLoader(CoilBitmapLoader(this))
+                .setMediaButtonPreferences(MediaSessionCallback.buildMediaButtonPreferences(this))
                 .setSessionExtras(Bundle().apply { putString("android.media.metadata.ATTRIBUTION_TAG", "player_service") })
                 .build()
                 .also { mediaSession = it }
@@ -404,6 +426,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             sharedPref = PreferenceManager.getDefaultSharedPreferences(this)
             sharedPref?.registerOnSharedPreferenceChangeListener(coverArtPrefListener)
             sharedPref?.registerOnSharedPreferenceChangeListener(shakePrefListener)
+            sharedPref?.registerOnSharedPreferenceChangeListener(mediaButtonPrefListener)
         } catch (t: Throwable) {
             Log.e(tag, "Failed to initialize SharedPreferences in PlayerService", t)
         }
@@ -643,6 +666,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         backgroundShakeDetector = null
         try { sharedPref?.unregisterOnSharedPreferenceChangeListener(coverArtPrefListener) } catch (t: Throwable) { Log.w(tag, "Failed to unregister pref listener", t) }
         try { sharedPref?.unregisterOnSharedPreferenceChangeListener(shakePrefListener) } catch (t: Throwable) { Log.w(tag, "Failed to unregister shake pref listener", t) }
+        try { sharedPref?.unregisterOnSharedPreferenceChangeListener(mediaButtonPrefListener) } catch (t: Throwable) { Log.w(tag, "Failed to unregister media button pref listener", t) }
         clearTrackCoverArt()
         try { serviceScope.cancel() } catch (t: Throwable) { Log.w(tag, "Failed to cancel serviceScope", t) }
         try { stop() } catch (t: Throwable) { Log.w(tag, "stop() failed during onDestroy", t) }
@@ -1145,11 +1169,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     }
 
                     // 2. Ensure MediaSession is aware of the changes
-                    try {
-                        mediaSession?.setCustomLayout(listOf())
-                    } catch (t: Throwable) {
-                        Log.w(tag, "setCustomLayout failed in setStation", t)
-                    }
+                    syncMediaSessionButtonPreferences()
                     updateNotification(if (radioPlayer?.isPlaying() == true) PlayState.Playing else PlayState.Paused)
 
                     if (Utils.isDebug) {
@@ -1331,11 +1351,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
         // Sync with MediaSession immediately on the Main thread
         // No heavy metadata replacement here to avoid disrupting the Pause transition
-        try {
-            mediaSession?.setCustomLayout(listOf())
-        } catch (t: Throwable) {
-            Log.w(tag, "setCustomLayout failed in pause", t)
-        }
+        syncMediaSessionButtonPreferences()
     }
 
     fun next() {
@@ -1647,6 +1663,80 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         }
     }
 
+    /**
+     * Plays a random station triggered from a MediaSession controller (e.g. Android Auto Shuffle button).
+     * Mirrors the main app's shuffle scope: shuffles within Favorites / the active Favorite Playlist
+     * when currently listening to Favorites, otherwise picks randomly from the full station database.
+     */
+    fun playRandomStationFromMediaSession() {
+        val app = application as? AMARadioApp ?: run {
+            Log.w(tag, "playRandomStationFromMediaSession aborted: application is not AMARadioApp")
+            return
+        }
+        val currentStation = itsCurrentStation
+        val currentUuid = currentStation?.StationUuid
+        serviceScope.launch(Dispatchers.IO) {
+            try {
+                val activeQueue = currentStation?.queue
+                val isFavoritesScope = activeQueue === app.favouriteManager ||
+                    (activeQueue is com.ounben.amaradio.InMemoryStationQueue &&
+                        (activeQueue.source == PlaybackSource.SOURCE_FAVORITES || !activeQueue.playlistId.isNullOrEmpty()))
+
+                val fromFavorites = if (currentStation != null && isFavoritesScope) {
+                    try {
+                        val resolvedQueue = PlaybackSource.queueForSkip(app, currentStation)
+                        val queueList = resolvedQueue.getList()
+                        if (queueList.size > 1) {
+                            val picked = com.ounben.amaradio.shake.ShakeSettings.pickRandomExcluding(
+                                queueList,
+                                currentUuid
+                            )
+                            picked?.copy()?.apply {
+                                playableUrl = picked.playableUrl
+                                this.queue = resolvedQueue
+                            }
+                        } else {
+                            null
+                        }
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to pick random station from favorites queue, falling back to database", t)
+                        null
+                    }
+                } else {
+                    null
+                }
+
+                val target = fromFavorites ?: run {
+                    val dao = com.ounben.amaradio.database.AMARadioDatabase.getDatabase(applicationContext).stationDao()
+                    val entity = if (!currentUuid.isNullOrBlank()) {
+                        dao.getRandomStationExcluding(currentUuid) ?: dao.getRandomStation()
+                    } else {
+                        dao.getRandomStation()
+                    }
+                    entity?.toDataStation()
+                }
+                if (target == null) {
+                    Log.w(tag, "playRandomStationFromMediaSession: no random station available")
+                    return@launch
+                }
+
+                if (Utils.isDebug) {
+                    Log.d(
+                        tag,
+                        "playRandomStationFromMediaSession: playing '${target.Name}' (fromFavorites=${fromFavorites != null})"
+                    )
+                }
+                withContext(Dispatchers.Main) {
+                    playWithoutWarnings(target)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                Log.e(tag, "playRandomStationFromMediaSession failed", t)
+            }
+        }
+    }
+
     fun resume() {
         try {
             if (Utils.isDebug) Log.d(tag, "resuming playback.")
@@ -1742,11 +1832,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         stopMeteredConnectionListener()
 
         // Final sync to show Play button instead of nothing in Android Media Player
-        try {
-            mediaSession?.setCustomLayout(listOf())
-        } catch (t: Throwable) {
-            Log.w(tag, "setCustomLayout failed in stop()", t)
-        }
+        syncMediaSessionButtonPreferences()
         try {
             WidgetUpdateHelper.updateAllWidgets(this, itsCurrentStation, false, null)
         } catch (t: Throwable) {
@@ -2349,7 +2435,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                         }
                     }
 
-                    try { mediaSession?.setCustomLayout(listOf()) } catch (_: Exception) {}
+                    syncMediaSessionButtonPreferences()
                     val notifPlayState = when {
                         radioPlayer?.playState == PlayState.PrePlaying -> PlayState.PrePlaying
                         radioPlayer?.isPlaying() == true -> PlayState.Playing
@@ -2513,7 +2599,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         handler?.post {
             try {
                 // Force a refresh of the MediaSession state for system UI (Lockscreen/Quick Settings)
-                try { mediaSession?.setCustomLayout(listOf()) } catch (t: Throwable) { Log.w(tag, "setCustomLayout failed in updateNotification", t) }
+                syncMediaSessionButtonPreferences()
 
                 when (logicalState) {
                     PlayState.Idle -> {
