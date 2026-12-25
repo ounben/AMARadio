@@ -848,6 +848,7 @@ class AMARadioBrowser(private val app: AMARadioApp) {
 
         private const val SEARCH_CACHE_TTL_MS = 30_000L
         private const val DEFAULT_APP_NAME = "AMARadio"
+        private const val MAX_QUERY_STRIP_STEPS = 2
         private const val MAX_BEST_MATCH_LOOKUP_TOKENS = 3
 
         private val WHITESPACE_REGEX = Regex("\\s+")
@@ -855,19 +856,24 @@ class AMARadioBrowser(private val app: AMARadioApp) {
         private val CAMEL_SPLIT_BOUNDARY = Regex("(?<=\\p{Lu})(?=\\p{Lu}\\p{Ll})|(?<=\\p{Ll})(?=\\p{Lu})")
         private val NON_WORD_SPLIT = Regex("[^\\p{L}\\p{Nd}]+")
         private val EDGE_PUNCTUATION = Regex("^[\\p{Punct}\\s]+|[\\p{Punct}\\s]+$")
+        private val TRAILING_APP_CLAUSE = Regex(
+            "\\s+(mit|auf|über|ueber|bei|in|von|on|with|using|from|via|avec|sur|dans|par|con|en|por|su|nel|nella|met|op|com|no|na|pelo|pela|med|på|przez|přes|pres)(\\s+\\S+){1,2}$",
+            RegexOption.IGNORE_CASE
+        )
         private val GENERIC_MEDIA_WORDS = setOf(
             "radio", "fm", "am", "hd", "tv", "live", "music",
             "stream", "online", "web", "app", "station", "channel", "audio", "sound"
         )
 
         /**
-         * Builds language-agnostic search variants for a voice query, most specific first:
-         * - spelled-out letters joined ("W C R B" -> "WCRB"), tried before the query itself,
-         * - the query as spoken,
-         * - letters and digits separated ("bbc3" -> "bbc 3", matches "BBC Radio 3"),
-         * - dynamic removal of the app name (e.g. "AMARadio" / "AMA Radio", leading or trailing,
-         *   with attached particles like "AMARadioで" / "AMARadio에서" / "AMARadio'da") and any
-         *   single adjacent connector word in any language.
+         * Builds search variants for a voice query, most specific first:
+         * 1. Spelled-out letters joined ("W C R B" -> "WCRB"), query as spoken, and
+         *    letters/digits separated ("bbc3" -> "bbc 3").
+         * 2. Language-agnostic dynamic removal of the app name (e.g. "AMARadio" / "AMA Radio",
+         *    leading or trailing, with attached particles like "AMARadioで" / "AMARadio에서" /
+         *    "AMARadio'da") and any single adjacent connector word in any language.
+         * 3. Trailing preposition clause fallback ([TRAILING_APP_CLAUSE]) for cases where the
+         *    assistant truncated or replaced the app name (e.g. "BBC 3 mit Test", "Jazz on radio app").
          */
         @JvmOverloads
         @JvmStatic
@@ -877,35 +883,46 @@ class AMARadioBrowser(private val app: AMARadioApp) {
             val candidates = LinkedHashSet<String>()
             addQueryVariants(base, candidates)
 
+            // Stage 2: Dynamic app-name stripping (language-agnostic, leading or trailing)
             val scriptSplit = splitLatinScriptTransitions(base).replace(WHITESPACE_REGEX, " ").trim()
             val appRegex = buildAppNamePattern(appName)
-            val appMatch = appRegex.find(scriptSplit) ?: return candidates.toList()
+            val appMatch = appRegex.find(scriptSplit)
+            if (appMatch != null) {
+                val beforeRaw = scriptSplit.substring(0, appMatch.range.first).replace(EDGE_PUNCTUATION, "").trim()
+                val afterRaw = scriptSplit.substring(appMatch.range.last + 1).replace(EDGE_PUNCTUATION, "").trim()
+                val beforeTokens = if (beforeRaw.isEmpty()) emptyList() else beforeRaw.split(' ')
+                val afterTokens = if (afterRaw.isEmpty()) emptyList() else afterRaw.split(' ')
 
-            val beforeRaw = scriptSplit.substring(0, appMatch.range.first).replace(EDGE_PUNCTUATION, "").trim()
-            val afterRaw = scriptSplit.substring(appMatch.range.last + 1).replace(EDGE_PUNCTUATION, "").trim()
-            val beforeTokens = if (beforeRaw.isEmpty()) emptyList() else beforeRaw.split(' ')
-            val afterTokens = if (afterRaw.isEmpty()) emptyList() else afterRaw.split(' ')
+                // App name near the end (e.g. "BBC 3 on AMA Radio", "BBC 3 على AMARadio", "BBC 3 AMARadio ile")
+                if (beforeTokens.isNotEmpty() && afterTokens.size <= 1) {
+                    addQueryVariants(beforeRaw, candidates)
+                    if (beforeTokens.size >= 2 && !beforeTokens.last().all { it.isDigit() }) {
+                        val withoutConnector = beforeTokens.dropLast(1).joinToString(" ").replace(EDGE_PUNCTUATION, "").trim()
+                        if (hasMeaningfulStationToken(joinSpelledLetters(withoutConnector))) {
+                            addQueryVariants(withoutConnector, candidates)
+                        }
+                    }
+                }
 
-            // App name near the end (e.g. "BBC 3 on AMA Radio", "BBC 3 على AMARadio", "BBC 3 AMARadio ile")
-            if (beforeTokens.isNotEmpty() && afterTokens.size <= 1) {
-                addQueryVariants(beforeRaw, candidates)
-                if (beforeTokens.size >= 2 && !beforeTokens.last().all { it.isDigit() }) {
-                    val withoutConnector = beforeTokens.dropLast(1).joinToString(" ").replace(EDGE_PUNCTUATION, "").trim()
-                    if (hasMeaningfulStationToken(joinSpelledLetters(withoutConnector))) {
-                        addQueryVariants(withoutConnector, candidates)
+                // App name near the start (e.g. "AMARadio で BBC 3", "AMARadio에서 BBC 3", "AMARadio'da BBC 3")
+                if (afterTokens.isNotEmpty() && beforeTokens.size <= 1) {
+                    addQueryVariants(afterRaw, candidates)
+                    if (afterTokens.size >= 2 && !afterTokens.first().all { it.isDigit() }) {
+                        val withoutConnector = afterTokens.drop(1).joinToString(" ").replace(EDGE_PUNCTUATION, "").trim()
+                        if (hasMeaningfulStationToken(joinSpelledLetters(withoutConnector))) {
+                            addQueryVariants(withoutConnector, candidates)
+                        }
                     }
                 }
             }
 
-            // App name near the start (e.g. "AMARadio で BBC 3", "AMARadio에서 BBC 3", "AMARadio'da BBC 3")
-            if (afterTokens.isNotEmpty() && beforeTokens.size <= 1) {
-                addQueryVariants(afterRaw, candidates)
-                if (afterTokens.size >= 2 && !afterTokens.first().all { it.isDigit() }) {
-                    val withoutConnector = afterTokens.drop(1).joinToString(" ").replace(EDGE_PUNCTUATION, "").trim()
-                    if (hasMeaningfulStationToken(joinSpelledLetters(withoutConnector))) {
-                        addQueryVariants(withoutConnector, candidates)
-                    }
-                }
+            // Stage 3: Fallback trailing preposition clause stripping when app name was truncated/replaced
+            var current = base
+            repeat(MAX_QUERY_STRIP_STEPS) {
+                val stripped = current.replace(TRAILING_APP_CLAUSE, "").trim()
+                if (stripped.isEmpty() || stripped == current) return candidates.toList()
+                addQueryVariants(stripped, candidates)
+                current = stripped
             }
 
             return candidates.toList()

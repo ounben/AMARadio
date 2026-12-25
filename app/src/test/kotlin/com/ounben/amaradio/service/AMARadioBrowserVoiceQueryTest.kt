@@ -67,8 +67,16 @@ internal class AMARadioBrowserVoiceQueryTest {
     }
 
     @Test
-    fun `station names with prepositions or accented latin letters are preserved untouched`() {
-        assertEquals(listOf("Rock in Rio"), AMARadioBrowser.voiceQueryCandidates("Rock in Rio"))
+    fun `trailing preposition clause fallback handles truncated or replaced app names`() {
+        assertEquals(listOf("BBC 3 mit Test", "BBC 3"), AMARadioBrowser.voiceQueryCandidates("BBC 3 mit Test"))
+        assertEquals(listOf("WCRB mit der App", "WCRB"), AMARadioBrowser.voiceQueryCandidates("WCRB mit der App"))
+        assertEquals(listOf("Jazz on radio app", "Jazz"), AMARadioBrowser.voiceQueryCandidates("Jazz on radio app"))
+        assertEquals(listOf("mit Test"), AMARadioBrowser.voiceQueryCandidates("mit Test"))
+    }
+
+    @Test
+    fun `station names with prepositions or accented latin letters are tried unmodified first`() {
+        assertEquals(listOf("Rock in Rio", "Rock"), AMARadioBrowser.voiceQueryCandidates("Rock in Rio"))
         assertEquals(listOf("Radio Münster"), AMARadioBrowser.voiceQueryCandidates("Radio Münster"))
         assertEquals(listOf("Café del Mar"), AMARadioBrowser.voiceQueryCandidates("Café del Mar"))
     }
