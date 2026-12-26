@@ -691,6 +691,7 @@ fun CustomFilterField(
                                 onValueChange = onValueChange,
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .disableAutofillContextMenu()
                                     .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
                                     .semantics {
                                         contentDescription = label
@@ -828,7 +829,7 @@ fun MultiSearchableSelectionDialog(
                             }
                         }
                     } else null,
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).focusRequester(focusRequester),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).disableAutofillContextMenu().focusRequester(focusRequester),
                     singleLine = true,
                     shape = RoundedCornerShape(8.dp),
                     colors = OutlinedTextFieldDefaults.colors(
@@ -1000,7 +1001,7 @@ fun SearchableSelectionDialog(
                             }
                         }
                     } else null,
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).focusRequester(focusRequester),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).disableAutofillContextMenu().focusRequester(focusRequester),
                     singleLine = true,
                     shape = RoundedCornerShape(8.dp),
                     colors = OutlinedTextFieldDefaults.colors(

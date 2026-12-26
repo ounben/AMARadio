@@ -147,6 +147,7 @@ import com.ounben.amaradio.ui.DialogScrollNavigationRow
 import com.ounben.amaradio.ui.MAX_BOTTOM_SHEET_WIDTH
 import com.ounben.amaradio.ui.StationIcon
 import com.ounben.amaradio.ui.adaptiveHorizontalContentPadding
+import com.ounben.amaradio.ui.disableAutofillContextMenu
 import com.ounben.amaradio.ui.listItemSemantics
 import com.ounben.amaradio.ui.showAppToast
 import com.ounben.amaradio.ui.verticalScrollbar
@@ -1259,6 +1260,7 @@ fun RecordingScheduleEditorSheet(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 56.dp)
+                        .disableAutofillContextMenu()
                         .focusRequester(durationFocusRequester)
                         .onFocusChanged { focusState ->
                             val gainedFocus = focusState.isFocused && !isDurationFieldFocused
@@ -1704,6 +1706,7 @@ fun RecordingScheduleEditorSheet(
         ) {
             DatePicker(
                 state = datePickerState,
+                modifier = Modifier.disableAutofillContextMenu(),
                 colors = datePickerColors
             )
         }
@@ -2220,7 +2223,11 @@ internal fun AccessibleTimePickerDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 if (useKeyboardInput) {
-                    TimeInput(state = timePickerState, colors = timeInputColors)
+                    TimeInput(
+                        state = timePickerState,
+                        modifier = Modifier.disableAutofillContextMenu(),
+                        colors = timeInputColors
+                    )
                 } else {
                     TimePicker(state = timePickerState, colors = timePickerColors)
                 }

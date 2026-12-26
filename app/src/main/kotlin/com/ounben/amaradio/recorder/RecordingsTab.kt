@@ -67,6 +67,7 @@ import com.ounben.amaradio.ui.BindScrollNavigation
 import com.ounben.amaradio.ui.SolidRedError
 import com.ounben.amaradio.ui.StationIcon
 import com.ounben.amaradio.ui.amaradioFocusHover
+import com.ounben.amaradio.ui.disableAutofillContextMenu
 import com.ounben.amaradio.ui.listItemCollectionInfo
 import com.ounben.amaradio.ui.onSecondaryClick
 import com.ounben.amaradio.ui.verticalScrollbar
@@ -762,6 +763,7 @@ fun RecordingFilterHeader(
         ) {
             DatePicker(
                 state = datePickerState,
+                modifier = Modifier.disableAutofillContextMenu(),
                 colors = customDatePickerColors
             )
         }

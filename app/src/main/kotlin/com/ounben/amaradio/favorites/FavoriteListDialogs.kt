@@ -100,6 +100,7 @@ import com.ounben.amaradio.ui.BindListScrollRangeAccessibility
 import com.ounben.amaradio.ui.DialogScrollNavigationRow
 import com.ounben.amaradio.ui.StationDragSessionState
 import com.ounben.amaradio.ui.StationIcon
+import com.ounben.amaradio.ui.disableAutofillContextMenu
 import com.ounben.amaradio.ui.listItemSemantics
 import com.ounben.amaradio.ui.stationDropTarget
 import com.ounben.amaradio.ui.verticalScrollbar
@@ -396,7 +397,7 @@ fun CreateEditFavoriteListDialog(
                 onValueChange = { text = it },
                 label = { Text(stringResource(R.string.favorite_list_name_hint)) },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().disableAutofillContextMenu(),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = AmaradioAmber,
                     unfocusedBorderColor = MaterialTheme.colorScheme.outline,

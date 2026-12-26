@@ -110,6 +110,7 @@ import com.ounben.amaradio.ui.BindScrollNavigation
 import com.ounben.amaradio.ui.MAX_BOTTOM_SHEET_WIDTH
 import com.ounben.amaradio.ui.StationIcon
 import com.ounben.amaradio.ui.adaptiveHorizontalContentPadding
+import com.ounben.amaradio.ui.disableAutofillContextMenu
 import com.ounben.amaradio.ui.showAppToast
 import com.ounben.amaradio.ui.verticalScrollbar
 import java.text.DateFormatSymbols
@@ -1185,7 +1186,11 @@ fun RadioAlarmEditorSheet(
                 }
             }
         ) {
-            DatePicker(state = datePickerState, colors = datePickerColors)
+            DatePicker(
+                state = datePickerState,
+                modifier = Modifier.disableAutofillContextMenu(),
+                colors = datePickerColors
+            )
         }
     }
 

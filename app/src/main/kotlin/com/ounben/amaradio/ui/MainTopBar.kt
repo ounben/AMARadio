@@ -111,6 +111,7 @@ fun MainTopBar(
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 56.dp)
+                            .disableAutofillContextMenu()
                             .focusRequester(focusRequester)
                             .onFocusChanged { onSearchFieldFocusChanged(it.isFocused) },
                         placeholder = { Text(stringResource(R.string.searchpreference_search), color = MaterialTheme.colorScheme.onSurfaceVariant) },

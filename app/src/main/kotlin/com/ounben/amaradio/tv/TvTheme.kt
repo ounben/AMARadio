@@ -112,6 +112,7 @@ import com.ounben.amaradio.ui.AmaradioDarkColorScheme
 import com.ounben.amaradio.ui.AmaradioLightColorScheme
 import com.ounben.amaradio.ui.AmaradioTypography
 import com.ounben.amaradio.ui.StationIcon
+import com.ounben.amaradio.ui.disableAutofillContextMenu
 import com.ounben.amaradio.ui.verticalScrollbar
 import com.ounben.amaradio.utils.EmojiUtils
 import com.ounben.amaradio.utils.LocaleUtils
@@ -1107,6 +1108,7 @@ fun TvDirectInputBar(
                         ),
                         modifier = Modifier
                             .weight(1f)
+                            .disableAutofillContextMenu()
                             .focusRequester(editFocusRequester)
                             .onFocusChanged { state ->
                                 if (state.hasFocus) {

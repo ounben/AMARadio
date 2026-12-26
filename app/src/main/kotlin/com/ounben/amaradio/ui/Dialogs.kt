@@ -300,6 +300,7 @@ fun ProxySettingsDialogCompose(onDismiss: () -> Unit) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .disableAutofillContextMenu()
                     .verticalScrollbar(scrollState)
                     .verticalScroll(scrollState),
                 verticalArrangement = Arrangement.spacedBy(8.dp)

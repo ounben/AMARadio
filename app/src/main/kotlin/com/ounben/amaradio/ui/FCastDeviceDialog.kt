@@ -287,7 +287,7 @@ fun FCastDeviceDialog(
                             unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
                             cursorColor = AmaradioAmber
                         ),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth().disableAutofillContextMenu()
                     )
                 }
             },
