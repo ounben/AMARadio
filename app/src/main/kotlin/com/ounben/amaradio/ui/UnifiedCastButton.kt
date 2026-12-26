@@ -64,7 +64,7 @@ fun CastButton(modifier: Modifier = Modifier) {
 
     DisposableEffect(sharedPref) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
-            if (key == CastBackend.PREF_KEY) {
+            if (key == CastBackend.PREF_KEY || key == null) {
                 activeBackend = CastBackend.resolve(
                     try { prefs.getString(CastBackend.PREF_KEY, null) } catch (_: Throwable) { null },
                     CastManager.isGoogleCastSupported
@@ -89,6 +89,7 @@ fun CastButton(modifier: Modifier = Modifier) {
         CastBackend.GOOGLE_CAST -> GoogleCastButton(modifier)
         CastBackend.FCAST -> FCastButton(modifier)
         CastBackend.UPNP -> FCastButton(modifier) // Fallback until UPnP backend is implemented
+        CastBackend.NONE -> Unit
     }
 }
 

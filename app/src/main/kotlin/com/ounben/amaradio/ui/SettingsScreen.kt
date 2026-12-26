@@ -549,6 +549,7 @@ fun SettingsScreen(
                             com.ounben.amaradio.cast.CastBackend.GOOGLE_CAST -> stringResource(R.string.cast_backend_google_cast)
                             com.ounben.amaradio.cast.CastBackend.FCAST -> stringResource(R.string.cast_backend_fcast)
                             com.ounben.amaradio.cast.CastBackend.UPNP -> stringResource(R.string.cast_backend_upnp)
+                            com.ounben.amaradio.cast.CastBackend.NONE -> stringResource(R.string.drc_mode_off)
                         }
                     }.toTypedArray()
                     val castValues = availableCastBackends.map { it.prefValue }.toTypedArray()

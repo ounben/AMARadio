@@ -221,6 +221,10 @@ class CastManager private constructor(context: Context) {
 
     fun ensureInitializedAsync(context: Context, onInitialized: ((CastContext) -> Unit)? = null) {
         try {
+            if (CastBackend.resolve(appContext, isGoogleCastSupported) != CastBackend.GOOGLE_CAST) {
+                Log.d(TAG, "Google Cast is disabled in settings; skipping CastContext initialization")
+                return
+            }
             if (Build.VERSION.SDK_INT >= 37 &&
                 ContextCompat.checkSelfPermission(appContext, Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED
             ) {
@@ -283,9 +287,14 @@ class CastManager private constructor(context: Context) {
         } catch (e: Exception) {
             Log.e(TAG, "Error ending current CastSession", e)
         }
+        releaseDiscoveryLock()
     }
 
     fun openCastDialog(activity: FragmentActivity) {
+        if (CastBackend.resolve(appContext, isGoogleCastSupported) != CastBackend.GOOGLE_CAST) {
+            Log.d(TAG, "Google Cast is disabled in settings; ignoring openCastDialog")
+            return
+        }
         acquireDiscoveryLock()
         ensureInitializedAsync(activity) { ctx ->
             try {

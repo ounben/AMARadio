@@ -172,6 +172,13 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                     } catch (t: Throwable) {
                         Log.w(TAG, "Failed to disconnect Google Cast session on backend switch", t)
                     }
+                } else {
+                    try {
+                        val appContext = getApplication<Application>().applicationContext
+                        com.ounben.amaradio.cast.CastManager.getInstance(appContext)?.ensureInitializedAsync(appContext)
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "Failed to initialize Google Cast on backend switch", t)
+                    }
                 }
                 if (selected != com.ounben.amaradio.cast.CastBackend.FCAST) {
                     try {

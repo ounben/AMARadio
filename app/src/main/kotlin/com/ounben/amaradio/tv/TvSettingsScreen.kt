@@ -133,11 +133,7 @@ fun TvSettingsScreen(
 
     val drcMode = DynamicRangeCompressionMode.fromPrefValue(settingsState.dynamicRangeCompression)
     val castBackends = remember {
-        if (CastManager.isGoogleCastSupported) {
-            listOf(CastBackend.GOOGLE_CAST, CastBackend.FCAST)
-        } else {
-            listOf(CastBackend.FCAST)
-        }
+        CastBackend.availableBackends(CastManager.isGoogleCastSupported)
     }
     val currentCastBackend = CastBackend.resolve(settingsState.castBackend, CastManager.isGoogleCastSupported)
 
@@ -250,6 +246,7 @@ fun TvSettingsScreen(
                     CastBackend.GOOGLE_CAST -> stringResource(R.string.cast_backend_google_cast)
                     CastBackend.FCAST -> stringResource(R.string.cast_backend_fcast)
                     CastBackend.UPNP -> stringResource(R.string.cast_backend_upnp)
+                    CastBackend.NONE -> stringResource(R.string.drc_mode_off)
                 }
                 TvSettingsActionRow(
                     icon = Icons.Default.Cast,
@@ -265,15 +262,17 @@ fun TvSettingsScreen(
             }
         }
 
-        item(key = "setting_fcast_devices") {
-            TvSettingsActionRow(
-                icon = Icons.Default.Cast,
-                title = stringResource(R.string.fcast_dialog_title),
-                subtitle = if (isFCasting) stringResource(R.string.fcast_connected_content_desc) else stringResource(R.string.fcast_connect),
-                value = if (isFCasting) "●" else "",
-                onClick = { showFCastDialog = true },
-                modifier = Modifier.focusProperties { start = railFocusRequester }
-            )
+        if (currentCastBackend == CastBackend.FCAST) {
+            item(key = "setting_fcast_devices") {
+                TvSettingsActionRow(
+                    icon = Icons.Default.Cast,
+                    title = stringResource(R.string.fcast_dialog_title),
+                    subtitle = if (isFCasting) stringResource(R.string.fcast_connected_content_desc) else stringResource(R.string.fcast_connect),
+                    value = if (isFCasting) "●" else "",
+                    onClick = { showFCastDialog = true },
+                    modifier = Modifier.focusProperties { start = railFocusRequester }
+                )
+            }
         }
 
         // --- PLAYBACK & DISPLAY ---

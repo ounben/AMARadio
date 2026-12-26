@@ -1,18 +1,22 @@
 package com.ounben.amaradio.cast
 
+import android.content.Context
+import androidx.preference.PreferenceManager
+
 enum class CastBackend(val prefValue: String) {
     GOOGLE_CAST("google_cast"),
     FCAST("fcast"),
-    UPNP("upnp");
+    UPNP("upnp"),
+    NONE("none");
 
     companion object {
         const val PREF_KEY = "settings_cast_backend"
 
         fun availableBackends(googleCastSupported: Boolean): List<CastBackend> {
             return if (googleCastSupported) {
-                listOf(GOOGLE_CAST)
+                listOf(GOOGLE_CAST, FCAST, NONE)
             } else {
-                listOf(FCAST)
+                listOf(FCAST, NONE)
             }
         }
 
@@ -28,6 +32,16 @@ enum class CastBackend(val prefValue: String) {
             } else {
                 defaultBackend(googleCastSupported)
             }
+        }
+
+        fun resolve(context: Context, googleCastSupported: Boolean): CastBackend {
+            val prefValue = try {
+                val appContext = context.applicationContext ?: context
+                PreferenceManager.getDefaultSharedPreferences(appContext).getString(PREF_KEY, null)
+            } catch (_: Throwable) {
+                null
+            }
+            return resolve(prefValue, googleCastSupported)
         }
     }
 }
