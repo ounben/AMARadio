@@ -152,6 +152,7 @@ class DynamicRangeCompressorManager(
     private var dynamicsProcessing: Any? = null // android.media.audiofx.DynamicsProcessing on API 28+
     private var attachedSessionId: Int = 0
     private var lastActiveSessionId: Int = 0
+    private var appliedMode: DynamicRangeCompressionMode? = null
     private var activeStationUuid: String? = null
     private var hardwareSupported: Boolean = isApiSupported
 
@@ -395,6 +396,10 @@ class DynamicRangeCompressorManager(
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val existing = dynamicsProcessing as? DynamicsProcessing
+            if (existing != null && attachedSessionId == audioSessionId && appliedMode == effectiveMode) {
+                return
+            }
             val dp = ensureHardwareAttachedLocked(audioSessionId) ?: return
             applyPresetLocked(dp, effectiveMode, preset)
         }
@@ -494,6 +499,8 @@ class DynamicRangeCompressorManager(
                 return
             }
 
+            appliedMode = mode
+
             if (Utils.isDebug) {
                 Log.d(
                     TAG,
@@ -513,6 +520,7 @@ class DynamicRangeCompressorManager(
         val prevSessionId = attachedSessionId
         dynamicsProcessing = null
         attachedSessionId = 0
+        appliedMode = null
         if (dp == null) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             val effect = dp as? DynamicsProcessing ?: return

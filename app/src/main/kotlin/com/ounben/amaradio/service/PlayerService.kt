@@ -726,13 +726,18 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
         super.onDestroy()
     }
 
-    private fun ensureForegroundStarted() {
+    private fun ensureForegroundStarted(playState: PlayState = PlayState.Idle) {
         if (!notificationIsActive) {
             try {
                 val station = itsCurrentStation
                 val title = station?.Name ?: getString(R.string.app_name)
                 val subtitle = getDisplaySubtitle().ifEmpty { title }
-                val notification = buildNotificationObject(title, subtitle, title, PlayState.Idle)
+                val ticker = if (playState == PlayState.PrePlaying) {
+                    resources.getString(R.string.notify_pre_play)
+                } else {
+                    title
+                }
+                val notification = buildNotificationObject(title, subtitle, ticker, playState)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     startForeground(NOTIFY_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
                 } else {
@@ -1325,6 +1330,9 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
             lastPlayStartTime = 0 // Reset timer for new playback
             this.pauseReason = PauseReason.NONE
             streamInfo = null
+            // Promote to foreground synchronously BEFORE requesting audio focus so Android 17
+            // background audio hardening sees an active mediaPlayback FGS on resume.
+            ensureForegroundStarted(PlayState.PrePlaying)
             updateNotification(PlayState.PrePlaying)
 
             val focusResult = acquireAudioFocusAsync(generation)
@@ -1334,9 +1342,6 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
 
             if (focusResult == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
                 acquireWakeLockAndWifiLock()
-                if (radioPlayer?.isLocal == true) {
-                    openAudioEffectControlSessionIfNeeded(radioPlayer?.audioSessionId ?: 0)
-                }
                 radioPlayer?.setVolume(FULL_VOLUME)
                 station?.let { radioPlayer?.play(it) }
             } else if (focusResult == AudioManager.AUDIOFOCUS_REQUEST_FAILED) {
@@ -2897,8 +2902,14 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 handler?.post { updateBackgroundShakeDetector() }
                 if (!isTransitioning) {
                     closeAudioEffectControlSession()
+                    val app = applicationContext as? AMARadioApp
                     try {
-                        (applicationContext as? AMARadioApp)?.dynamicRangeCompressorManager?.releaseSession()
+                        app?.inAppEqualizerManager?.releaseSession()
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to release EQ session on user pause", t)
+                    }
+                    try {
+                        app?.dynamicRangeCompressorManager?.releaseSession()
                     } catch (t: Throwable) {
                         Log.w(tag, "Failed to release DRC session on user pause", t)
                     }
@@ -2946,12 +2957,21 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                     }
                 }
             } else if (status == PlayState.PrePlaying) {
-                // Open the system AudioEffect session and arm DRC early while buffering so DSPs/limiters
-                // attach BEFORE the first audio frame plays (prevents loud startup pops/bursts).
+                // Open the system AudioEffect session and arm EQ/DRC early while buffering so
+                // DSPs/limiters attach BEFORE the first audio frame plays (prevents startup pops).
                 if (audioSessionId > 0) {
                     openAudioEffectControlSessionIfNeeded(audioSessionId)
+                    val app = applicationContext as? AMARadioApp
                     try {
-                        (applicationContext as? AMARadioApp)?.dynamicRangeCompressorManager?.onPlaybackSessionActive(
+                        app?.inAppEqualizerManager?.onPlaybackSessionActive(
+                            audioSessionId,
+                            itsCurrentStation?.StationUuid
+                        )
+                    } catch (t: Throwable) {
+                        Log.w(tag, "Failed to arm EQ session during PrePlaying", t)
+                    }
+                    try {
+                        app?.dynamicRangeCompressorManager?.onPlaybackSessionActive(
                             audioSessionId,
                             itsCurrentStation?.StationUuid
                         )
@@ -2963,7 +2983,7 @@ class PlayerService : MediaLibraryService(), RadioPlayer.PlayerListener {
                 // Only close AudioEffect / EQ / DRC sessions on real pause/stop/error, NOT during
                 // station transitions where ExoPlayer briefly enters Idle before the next stream.
                 closeAudioEffectControlSession()
-                if (status == PlayState.Idle || status == PlayState.Error) {
+                if (status == PlayState.Paused || status == PlayState.Idle || status == PlayState.Error) {
                     val app = applicationContext as? AMARadioApp
                     try {
                         app?.inAppEqualizerManager?.releaseSession()

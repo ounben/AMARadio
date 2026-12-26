@@ -77,6 +77,9 @@ class InAppEqualizerManager(
 
     private var equalizer: Equalizer? = null
     private var attachedSessionId: Int = 0
+    private var playbackSessionActive: Boolean = false
+    private var appliedEnabled: Boolean? = null
+    private var appliedBands: List<Short>? = null
     private var activeStationUuid: String? = null
     private var editingStationUuid: String? = null
     private var dialogOpen: Boolean = false
@@ -135,6 +138,7 @@ class InAppEqualizerManager(
                 }
                 if (audioSessionId <= 0) return
 
+                playbackSessionActive = true
                 val needsHardware = isEffectiveEqEnabledLocked() || dialogOpen
                 if (needsHardware) {
                     ensureHardwareAttachedLocked(audioSessionId)
@@ -174,11 +178,12 @@ class InAppEqualizerManager(
     }
 
     /**
-     * Called when playback stops or PlayerService is destroyed.
+     * Called when playback pauses/stops or PlayerService is destroyed.
      */
     fun releaseSession() {
         synchronized(lock) {
             try {
+                playbackSessionActive = false
                 releaseHardwareLocked()
                 refreshUiStateLocked()
             } catch (t: Throwable) {
@@ -208,16 +213,18 @@ class InAppEqualizerManager(
     }
 
     /**
-     * Closes the Equalizer UI and releases native resources if neither global nor active station EQ is enabled.
+     * Closes the Equalizer UI and releases native resources if playback is not active or
+     * neither global nor active station EQ is enabled.
      */
     fun onDialogClosed() {
         synchronized(lock) {
             try {
                 dialogOpen = false
                 editingStationUuid = null
-                if (!isEffectiveEqEnabledLocked()) {
+                if (!playbackSessionActive || !isEffectiveEqEnabledLocked()) {
                     releaseHardwareLocked()
                 }
+                refreshUiStateLocked()
             } catch (t: Throwable) {
                 Log.e(TAG, "Failed while closing equalizer dialog", t)
             }
@@ -430,7 +437,10 @@ class InAppEqualizerManager(
             val stationOverride = stationAudioManager.getStationEqProfile(activeStationUuid)
             val effectiveEnabled = stationOverride != null || isGlobalEnabled
             if (!effectiveEnabled) {
+                if (appliedEnabled == false) return
                 eq.enabled = false
+                appliedEnabled = false
+                appliedBands = null
                 return
             }
 
@@ -443,11 +453,18 @@ class InAppEqualizerManager(
             val effectiveBands = resolveBandsForCurrentLayoutLocked(activePreset, savedBands)
 
             val bandCount = eq.numberOfBands.toInt().coerceAtLeast(0)
+            val coercedBands = List(bandCount) { i ->
+                coerceBandLevelLocked(effectiveBands.getOrElse(i) { 0.toShort() })
+            }
+            if (appliedEnabled == true && appliedBands == coercedBands) {
+                return
+            }
             for (i in 0 until bandCount) {
-                val lvl = coerceBandLevelLocked(effectiveBands.getOrElse(i) { 0.toShort() })
-                eq.setBandLevel(i.toShort(), lvl)
+                eq.setBandLevel(i.toShort(), coercedBands[i])
             }
             eq.enabled = true
+            appliedEnabled = true
+            appliedBands = coercedBands
         } catch (t: Throwable) {
             Log.w(TAG, "Failed to apply effective EQ profile", t)
         }
@@ -626,6 +643,8 @@ class InAppEqualizerManager(
         val eq = equalizer
         equalizer = null
         attachedSessionId = 0
+        appliedEnabled = null
+        appliedBands = null
         if (eq == null) return
         try {
             eq.enabled = false
