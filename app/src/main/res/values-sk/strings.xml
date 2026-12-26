@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Prepísať</string>
     <string name="notify_load_playlist_nok">Nepodarilo sa importovať z %1$s/%2$s</string>
     <string name="notify_load_playlist_now">Importuje sa z %1$s/%2$s, čakajte prosím.</string>
-    <string name="notify_load_playlist_ok">Importovaných %1$d staníc z %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">Importovaných %1$d staníc</string>
     <string name="notify_save_playlist_nok">Nepodarilo sa exportovať do %1$s/%2$s</string>
     <string name="notify_save_playlist_now">Exportuje sa do %1$s/%2$s, čakajte prosím.</string>
     <string name="notify_save_playlist_ok">Úspešne exportované do %1$s/%2$s</string>

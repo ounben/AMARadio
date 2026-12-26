@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Bhala phezu kwalo</string>
     <string name="notify_load_playlist_nok">Ayikwazanga ukulanda kusuka ku-%1$s/%2$s</string>
     <string name="notify_load_playlist_now">Ilanda kusuka ku-%1$s/%2$s, sicela ulinde.</string>
-    <string name="notify_load_playlist_ok">Kulandwe iziteshi ezingu-%1$d kusuka ku-%2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">Kulandwe iziteshi ezingu-%1$d</string>
     <string name="notify_save_playlist_nok">Ayikwazanga ukukhiphela ku-%1$s/%2$s</string>
     <string name="notify_save_playlist_now">Ikhiphela ku-%1$s/%2$s, sicela ulinde.</string>
     <string name="notify_save_playlist_ok">Ikhiphele ku-%1$s/%2$s ngempumelelo</string>

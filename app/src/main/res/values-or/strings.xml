@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">ପୁନର୍ଲିଖନ କରନ୍ତୁ</string>
     <string name="notify_load_playlist_nok">%1$s/%2$s ରୁ ଆମଦାନୀ ହୋଇପାରିଲା ନାହିଁ</string>
     <string name="notify_load_playlist_now">%1$s/%2$s ରୁ ଆମଦାନୀ ହେଉଛି, ଦୟାକରି ଅପେକ୍ଷା କରନ୍ତୁ।</string>
-    <string name="notify_load_playlist_ok">%2$s/%3$s ରୁ %1$d ଷ୍ଟେସନ୍ ଆମଦାନୀ ହୋଇଛି</string>
+    <string name="notify_load_playlist_ok">%1$d ଷ୍ଟେସନ୍ ଆମଦାନୀ ହୋଇଛି</string>
     <string name="notify_save_playlist_nok">%1$s/%2$s କୁ ଏକ୍ସପୋର୍ଟ ହୋଇପାରିଲା ନାହିଁ</string>
     <string name="notify_save_playlist_now">%1$s/%2$s କୁ ଏକ୍ସପୋର୍ଟ ହେଉଛି, ଦୟାକରି ଅପେକ୍ଷା କରନ୍ତୁ।</string>
     <string name="notify_save_playlist_ok">%1$s/%2$s କୁ ସଫଳତାର ସହିତ ଏକ୍ସପୋର୍ଟ ହୋଇଛି</string>

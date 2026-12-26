@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">மேலெழுது</string>
     <string name="notify_load_playlist_nok">%1$s/%2$s-இலிருந்து இறக்குமதி செய்ய முடியவில்லை</string>
     <string name="notify_load_playlist_now">%1$s/%2$s-இலிருந்து இறக்குமதி செய்யப்படுகிறது, தயவுசெய்து காத்திருக்கவும்.</string>
-    <string name="notify_load_playlist_ok">%2$s/%3$s-இலிருந்து %1$d நிலையங்கள் இறக்குமதி செய்யப்பட்டன</string>
+    <string name="notify_load_playlist_ok">%1$d நிலையங்கள் இறக்குமதி செய்யப்பட்டன</string>
     <string name="notify_save_playlist_nok">%1$s/%2$s-இல் ஏற்றுமதி செய்ய முடியவில்லை</string>
     <string name="notify_save_playlist_now">%1$s/%2$s-இல் ஏற்றுமதி செய்யப்படுகிறது, தயவுசெய்து காத்திருக்கவும்.</string>
     <string name="notify_save_playlist_ok">%1$s/%2$s-இல் வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது</string>

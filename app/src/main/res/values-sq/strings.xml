@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Mbishkruaj</string>
     <string name="notify_load_playlist_nok">Nuk mund të importohej nga %1$s/%2$s</string>
     <string name="notify_load_playlist_now">Duke importuar nga %1$s/%2$s, ju lutem prisni.</string>
-    <string name="notify_load_playlist_ok">U importuan %1$d stacione nga %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">U importuan %1$d stacione</string>
     <string name="notify_save_playlist_nok">Nuk mund të eksportohej në %1$s/%2$s</string>
     <string name="notify_save_playlist_now">Duke eksportuar në %1$s/%2$s, ju lutem prisni.</string>
     <string name="notify_save_playlist_ok">Eksportimi në %1$s/%2$s u krye me sukses</string>

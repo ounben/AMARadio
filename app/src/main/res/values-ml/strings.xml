@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">ഓവർറൈറ്റ് ചെയ്യുക</string>
     <string name="notify_load_playlist_nok">%1$s/%2$s-ൽ നിന്ന് ഇമ്പോർട്ട് ചെയ്യാൻ കഴിഞ്ഞില്ല</string>
     <string name="notify_load_playlist_now">%1$s/%2$s-ൽ നിന്ന് ഇമ്പോർട്ട് ചെയ്യുന്നു, ദയവായി കാത്തിരിക്കുക.</string>
-    <string name="notify_load_playlist_ok">%2$s/%3$s-ൽ നിന്ന് %1$d സ്റ്റേഷനുകൾ ഇമ്പോർട്ട് ചെയ്തു</string>
+    <string name="notify_load_playlist_ok">%1$d സ്റ്റേഷനുകൾ ഇമ്പോർട്ട് ചെയ്തു</string>
     <string name="notify_save_playlist_nok">%1$s/%2$s-ലേക്ക് എക്‌സ്‌പോർട്ട് ചെയ്യാൻ കഴിഞ്ഞില്ല</string>
     <string name="notify_save_playlist_now">%1$s/%2$s-ലേക്ക് എക്‌സ്‌പോർട്ട് ചെയ്യുന്നു, ദയവായി കാത്തിരിക്കുക.</string>
     <string name="notify_save_playlist_ok">%1$s/%2$s-ലേക്ക് വിജയകരമായി എക്‌സ്‌പോർട്ട് ചെയ്തു</string>

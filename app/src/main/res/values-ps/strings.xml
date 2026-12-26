@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">بدلول</string>
     <string name="notify_load_playlist_nok">له %1$s/%2$s څخه داخلول ناکام شول</string>
     <string name="notify_load_playlist_now">له %1$s/%2$s څخه داخلېږي، مهرباني وکړئ انتظار وکړئ.</string>
-    <string name="notify_load_playlist_ok">له %2$s/%3$s څخه %1$d سټېشنونه داخل شول</string>
+    <string name="notify_load_playlist_ok">%1$d سټېشنونه داخل شول</string>
     <string name="notify_save_playlist_nok">په %1$s/%2$s کې خوندي کول ناکام شول</string>
     <string name="notify_save_playlist_now">په %1$s/%2$s کې خوندي کېږي، مهرباني وکړئ انتظار وکړئ.</string>
     <string name="notify_save_playlist_ok">په %1$s/%2$s کې په بریالیتوب سره خوندي شول</string>

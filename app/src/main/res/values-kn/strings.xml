@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">ಓವರ್‌ರೈಟ್</string>
     <string name="notify_load_playlist_nok">%1$s/%2$s ನಿಂದ ಆಮದು ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
     <string name="notify_load_playlist_now">%1$s/%2$s ನಿಂದ ಆಮದು ಮಾಡಲಾಗುತ್ತಿದೆ, ದಯವಿಟ್ಟು ಕಾಯಿರಿ.</string>
-    <string name="notify_load_playlist_ok">%2$s/%3$s ನಿಂದ %1$d ಸ್ಟೇಷನ್‌ಗಳನ್ನು ಆಮದು ಮಾಡಿಕೊಳ್ಳಲಾಗಿದೆ</string>
+    <string name="notify_load_playlist_ok">%1$d ಸ್ಟೇಷನ್‌ಗಳನ್ನು ಆಮದು ಮಾಡಿಕೊಳ್ಳಲಾಗಿದೆ</string>
     <string name="notify_save_playlist_nok">%1$s/%2$s ಗೆ ರಫ್ತು ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
     <string name="notify_save_playlist_now">%1$s/%2$s ಗೆ ರಫ್ತು ಮಾಡಲಾಗುತ್ತಿದೆ, ದಯವಿಟ್ಟು ಕಾಯಿರಿ.</string>
     <string name="notify_save_playlist_ok">%1$s/%2$s ಗೆ ಯಶಸ್ವಿಯಾಗಿ ರಫ್ತು ಮಾಡಲಾಗಿದೆ</string>

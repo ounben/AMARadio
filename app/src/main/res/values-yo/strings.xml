@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Pààrọ̀</string>
     <string name="notify_load_playlist_nok">Kò le mú wọ̀ láti %1$s/%2$s</string>
     <string name="notify_load_playlist_now">Ń mú wọ̀ láti %1$s/%2$s, jọ̀wọ́ dúró díẹ̀.</string>
-    <string name="notify_load_playlist_ok">Mú wọ̀ %1$d àwọn ilé-iṣẹ́ láti %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">Mú wọ̀ %1$d àwọn ilé-iṣẹ́</string>
     <string name="notify_save_playlist_nok">Kò le fi ránṣẹ́ sí %1$s/%2$s</string>
     <string name="notify_save_playlist_now">Ń fi ránṣẹ́ sí %1$s/%2$s, jọ̀wọ́ dúró díẹ̀.</string>
     <string name="notify_save_playlist_ok">Fi ránṣẹ́ sí %1$s/%2$s ní àseyọrí</string>

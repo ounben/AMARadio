@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Кайра жазуу</string>
     <string name="notify_load_playlist_nok">%1$s/%2$s ичинен импорттоо мүмкүн болбоду</string>
     <string name="notify_load_playlist_now">%1$s/%2$s ичинен импорттолууда, күтө туруңуз.</string>
-    <string name="notify_load_playlist_ok">%2$s/%3$s ичинен %1$d радиостанция импорттолду</string>
+    <string name="notify_load_playlist_ok">%1$d радиостанция импорттолду</string>
     <string name="notify_save_playlist_nok">%1$s/%2$s ичине экспорттоо мүмкүн болбоду</string>
     <string name="notify_save_playlist_now">%1$s/%2$s ичине экспорттолууда, күтө туруңуз.</string>
     <string name="notify_save_playlist_ok">%1$s/%2$s ичине ийгиликтүү экспорттолду</string>

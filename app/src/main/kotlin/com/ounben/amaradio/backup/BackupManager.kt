@@ -349,9 +349,11 @@ object BackupManager {
             }
             val userDb = AMARadioUserDatabase.getDatabase(app)
 
-            val favorites = app.favouriteManager.getList()
-            val customStations = app.customStationManager.getList()
+            val favorites = app.favouriteManager.getOrderedStationsFromDb()
+            val customStations = app.customStationManager.getOrderedStationsFromDb()
             val filterTabs = userDb.filterTabDao().getAllTabs()
+            app.favoriteListManager.awaitLoaded()
+            app.favoriteListManager.awaitPendingPersistence()
             val favoriteLists = userDb.favoriteListDao().getAllLists()
             val favoriteListItems = userDb.favoriteListDao().getAllItems()
             val stationAudioSettings = userDb.stationAudioDao().getAll()

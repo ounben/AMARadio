@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">اوور رائٹ کریں</string>
     <string name="notify_load_playlist_nok">%1$s/%2$s سے امپورٹ نہیں ہو سکا</string>
     <string name="notify_load_playlist_now">%1$s/%2$s سے امپورٹ ہو رہا ہے، براہ کرم انتظار کریں۔</string>
-    <string name="notify_load_playlist_ok">%2$s/%3$s سے %1$d اسٹیشنز امپورٹ کر لیے گئے</string>
+    <string name="notify_load_playlist_ok">%1$d اسٹیشنز امپورٹ کر لیے گئے</string>
     <string name="notify_save_playlist_nok">%1$s/%2$s پر ایکسپورٹ نہیں ہو سکا</string>
     <string name="notify_save_playlist_now">%1$s/%2$s پر ایکسپورٹ ہو رہا ہے، براہ کرم انتظار کریں۔</string>
     <string name="notify_save_playlist_ok">%1$s/%2$s پر کامیابی سے ایکسپورٹ ہو گیا</string>

@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Дахин бичих</string>
     <string name="notify_load_playlist_nok">%1$s/%2$s-с импортлох боломжгүй</string>
     <string name="notify_load_playlist_now">%1$s/%2$s-с импортлож байна, түр хүлээнэ үү.</string>
-    <string name="notify_load_playlist_ok">%2$s/%3$s-с %1$d радио станц импортлогдлоо</string>
+    <string name="notify_load_playlist_ok">%1$d радио станц импортлогдлоо</string>
     <string name="notify_save_playlist_nok">%1$s/%2$s руу экспортлох боломжгүй</string>
     <string name="notify_save_playlist_now">%1$s/%2$s руу экспортлож байна, түр хүлээнэ үү.</string>
     <string name="notify_save_playlist_ok">%1$s/%2$s руу амжилттай экспортлогдлоо</string>

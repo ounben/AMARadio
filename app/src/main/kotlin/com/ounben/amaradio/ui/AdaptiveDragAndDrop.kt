@@ -492,14 +492,7 @@ private fun handleDroppedPlaylistUris(
 
             if (totalStationsImported > 0) {
                 val msg = try {
-                    val template = context.getString(R.string.notify_load_playlist_ok)
-                    String.format(
-                        java.util.Locale.getDefault(),
-                        template,
-                        totalStationsImported,
-                        "",
-                        if (uris.size > 1) "(${uris.size})" else resolveUriDisplayName(context, uris.first()).orEmpty(),
-                    )
+                    context.getString(R.string.notify_load_playlist_ok, totalStationsImported)
                 } catch (_: Throwable) {
                     "$totalStationsImported"
                 }

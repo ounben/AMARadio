@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">ఓవర్‌రైట్ చేయి</string>
     <string name="notify_load_playlist_nok">%1$s/%2$s నుండి దిగుమతి చేయడం సాధ్యపడలేదు</string>
     <string name="notify_load_playlist_now">%1$s/%2$s నుండి దిగుమతి చేస్తోంది, దయచేసి వేచి ఉండండి.</string>
-    <string name="notify_load_playlist_ok">%2$s/%3$s నుండి %1$d స్టేషన్లు దిగుమతి చేయబడ్డాయి</string>
+    <string name="notify_load_playlist_ok">%1$d స్టేషన్లు దిగుమతి చేయబడ్డాయి</string>
     <string name="notify_save_playlist_nok">%1$s/%2$s కి ఎగుమతి చేయడం సాధ్యపడలేదు</string>
     <string name="notify_save_playlist_now">%1$s/%2$s కి ఎగుమతి చేస్తోంది, దయచేసి వేచి ఉండండి.</string>
     <string name="notify_save_playlist_ok">%1$s/%2$s కి విజయవంతంగా ఎగుమతి చేయబడింది</string>

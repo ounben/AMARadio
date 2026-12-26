@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">ਓਵਰਰਾਈਟ ਕਰੋ</string>
     <string name="notify_load_playlist_nok">%1$s/%2$s ਤੋਂ ਇੰਪੋਰਟ ਨਹੀਂ ਹੋ ਸਕਿਆ</string>
     <string name="notify_load_playlist_now">%1$s/%2$s ਤੋਂ ਇੰਪੋਰਟ ਹੋ ਰਿਹਾ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਉਡੀਕੋ।</string>
-    <string name="notify_load_playlist_ok">%2$s/%3$s ਤੋਂ %1$d ਸਟੇਸ਼ਨ ਇੰਪੋਰਟ ਕੀਤੇ ਗਏ</string>
+    <string name="notify_load_playlist_ok">%1$d ਸਟੇਸ਼ਨ ਇੰਪੋਰਟ ਕੀਤੇ ਗਏ</string>
     <string name="notify_save_playlist_nok">%1$s/%2$s ਵਿੱਚ ਐਕਸਪੋਰਟ ਨਹੀਂ ਹੋ ਸਕਿਆ</string>
     <string name="notify_save_playlist_now">%1$s/%2$s ਵਿੱਚ ਐਕਸਪੋਰਟ ਹੋ ਰਿਹਾ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਉਡੀਕੋ।</string>
     <string name="notify_save_playlist_ok">%1$s/%2$s ਵਿੱਚ ਸਫਲਤਾਪੂਰਵਕ ਐਕਸਪੋਰਟ ਕੀਤਾ ਗਿਆ</string>

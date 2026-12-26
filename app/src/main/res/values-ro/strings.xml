@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Suprascrie</string>
     <string name="notify_load_playlist_nok">Nu s-a putut importa din %1$s/%2$s</string>
     <string name="notify_load_playlist_now">Se importă din %1$s/%2$s, vă rugăm așteptați.</string>
-    <string name="notify_load_playlist_ok">S-au importat %1$d posturi din %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">S-au importat %1$d posturi</string>
     <string name="notify_save_playlist_nok">Nu s-a putut exporta în %1$s/%2$s</string>
     <string name="notify_save_playlist_now">Se exportă în %1$s/%2$s, vă rugăm așteptați.</string>
     <string name="notify_save_playlist_ok">Exportat în %1$s/%2$s cu succes</string>

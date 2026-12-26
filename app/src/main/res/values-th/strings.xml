@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">เขียนทับ</string>
     <string name="notify_load_playlist_nok">ไม่สามารถนำเข้าจาก %1$s/%2$s</string>
     <string name="notify_load_playlist_now">กำลังนำเข้าจาก %1$s/%2$s กรุณารอสักครู่</string>
-    <string name="notify_load_playlist_ok">นำเข้าสถานี %1$d สถานีจาก %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">นำเข้าสถานี %1$d สถานี</string>
     <string name="notify_save_playlist_nok">ไม่สามารถส่งออกไปยัง %1$s/%2$s</string>
     <string name="notify_save_playlist_now">กำลังส่งออกไปยัง %1$s/%2$s กรุณารอสักครู่</string>
     <string name="notify_save_playlist_ok">ส่งออกไปยัง %1$s/%2$s สำเร็จ</string>

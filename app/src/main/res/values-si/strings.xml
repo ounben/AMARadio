@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">යටපත් කරන්න</string>
     <string name="notify_load_playlist_nok">%1$s/%2$s වෙතින් ආනයනය කළ නොහැකි විය</string>
     <string name="notify_load_playlist_now">%1$s/%2$s වෙතින් ආනයනය කරමින් පවතී, කරුණාකර රැඳී සිටින්න.</string>
-    <string name="notify_load_playlist_ok">%2$s/%3$s වෙතින් නාලිකා %1$d ක් ආනයනය කරන ලදී</string>
+    <string name="notify_load_playlist_ok">නාලිකා %1$d ක් ආනයනය කරන ලදී</string>
     <string name="notify_save_playlist_nok">%1$s/%2$s වෙත අපනයනය කළ නොහැකි විය</string>
     <string name="notify_save_playlist_now">%1$s/%2$s වෙත අපනයනය කරමින් පවතී, කරුණාකර රැඳී සිටින්න.</string>
     <string name="notify_save_playlist_ok">%1$s/%2$s වෙත සාර්ථකව අපනයනය කරන ලදී</string>

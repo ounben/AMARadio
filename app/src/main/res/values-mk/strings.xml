@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Препиши</string>
     <string name="notify_load_playlist_nok">Не може да се увезе од %1$s/%2$s</string>
     <string name="notify_load_playlist_now">Се увезува од %1$s/%2$s, ве молиме почекајте.</string>
-    <string name="notify_load_playlist_ok">Увезени %1$d станици од %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">Увезени %1$d станици</string>
     <string name="notify_save_playlist_nok">Не може да се извезе во %1$s/%2$s</string>
     <string name="notify_save_playlist_now">Се извезува во %1$s/%2$s, ве молиме почекајте.</string>
     <string name="notify_save_playlist_ok">Успешно извезено во %1$s/%2$s</string>

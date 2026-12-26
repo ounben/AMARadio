@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Badilisha</string>
     <string name="notify_load_playlist_nok">Haikuweza kuingiza kutoka %1$s/%2$s</string>
     <string name="notify_load_playlist_now">Inaingiza kutoka %1$s/%2$s, tafadhali subiri.</string>
-    <string name="notify_load_playlist_ok">Imeingiza vituo %1$d kutoka %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">Imeingiza vituo %1$d</string>
     <string name="notify_save_playlist_nok">Haikuweza kuhamisha kwenda %1$s/%2$s</string>
     <string name="notify_save_playlist_now">Inahamisha kwenda %1$s/%2$s, tafadhali subiri.</string>
     <string name="notify_save_playlist_ok">Imehamishwa kwenda %1$s/%2$s kwa mafanikio</string>

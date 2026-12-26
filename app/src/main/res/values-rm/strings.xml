@@ -91,7 +91,7 @@
     <string name="label_button_overwrite">Recuvrir</string>
     <string name="notify_load_playlist_nok">Betg pussaivel dad importar da %1$s/%2$s</string>
     <string name="notify_load_playlist_now">Importar da %1$s/%2$s, p.s.v. spitgar.</string>
-    <string name="notify_load_playlist_ok">Importà cun success %1$d staziuns da %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">Importà cun success %1$d staziuns</string>
     <string name="notify_save_playlist_nok">Betg pussaivel dad exportar sin %1$s/%2$s</string>
     <string name="notify_save_playlist_now">Exportar sin %1$s/%2$s, p.s.v. spitgar.</string>
     <string name="notify_save_playlist_ok">Exportà cun success sin %1$s/%2$s</string>

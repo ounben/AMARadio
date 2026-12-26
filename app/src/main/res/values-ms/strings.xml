@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Tulis ganti</string>
     <string name="notify_load_playlist_nok">Tidak dapat mengimport daripada %1$s/%2$s</string>
     <string name="notify_load_playlist_now">Mengimport daripada %1$s/%2$s, sila tunggu.</string>
-    <string name="notify_load_playlist_ok">Diimport %1$d stesen daripada %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">Diimport %1$d stesen</string>
     <string name="notify_save_playlist_nok">Tidak dapat mengeksport ke %1$s/%2$s</string>
     <string name="notify_save_playlist_now">Mengeksport ke %1$s/%2$s, sila tunggu.</string>
     <string name="notify_save_playlist_ok">Berjaya dieksport ke %1$s/%2$s</string>

@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Ghi đè</string>
     <string name="notify_load_playlist_nok">Không thể nhập từ %1$s/%2$s</string>
     <string name="notify_load_playlist_now">Đang nhập từ %1$s/%2$s, vui lòng đợi.</string>
-    <string name="notify_load_playlist_ok">Đã nhập %1$d đài từ %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">Đã nhập %1$d đài</string>
     <string name="notify_save_playlist_nok">Không thể xuất sang %1$s/%2$s</string>
     <string name="notify_save_playlist_now">Đang xuất sang %1$s/%2$s, vui lòng đợi.</string>
     <string name="notify_save_playlist_ok">Đã xuất sang %1$s/%2$s thành công</string>

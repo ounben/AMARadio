@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Skriv över</string>
     <string name="notify_load_playlist_nok">Kunde inte importera från %1$s/%2$s</string>
     <string name="notify_load_playlist_now">Importerar från %1$s/%2$s, vänligen vänta.</string>
-    <string name="notify_load_playlist_ok">Importerade %1$d stationer från %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">Importerade %1$d stationer</string>
     <string name="notify_save_playlist_nok">Kunde inte exportera till %1$s/%2$s</string>
     <string name="notify_save_playlist_now">Exporterar till %1$s/%2$s, vänligen vänta.</string>
     <string name="notify_save_playlist_ok">Exporterades till %1$s/%2$s framgångsrikt</string>

@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Perrašyti</string>
     <string name="notify_load_playlist_nok">Nepavyko importuoti iš %1$s/%2$s</string>
     <string name="notify_load_playlist_now">Importuojama iš %1$s/%2$s, palaukite.</string>
-    <string name="notify_load_playlist_ok">Importuota %1$d stočių iš %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">Importuota %1$d stočių</string>
     <string name="notify_save_playlist_nok">Nepavyko eksportuoti į %1$s/%2$s</string>
     <string name="notify_save_playlist_now">Eksportuojama į %1$s/%2$s, palaukite.</string>
     <string name="notify_save_playlist_ok">Sėkmingai eksportuota į %1$s/%2$s</string>

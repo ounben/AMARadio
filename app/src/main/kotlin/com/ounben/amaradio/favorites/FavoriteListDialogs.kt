@@ -1761,14 +1761,7 @@ fun rememberPlaylistM3UActions(
                     try {
                         app.favoriteListManager.addStationsToFavoritesPreservingOrder(pending.stations)
                         val msg = try {
-                            val template = context.resources.getString(R.string.notify_load_playlist_ok)
-                            String.format(
-                                java.util.Locale.getDefault(),
-                                template,
-                                pending.stations.size,
-                                "",
-                                pending.playlistName
-                            )
+                            context.resources.getString(R.string.notify_load_playlist_ok, pending.stations.size)
                         } catch (_: Throwable) {
                             "${pending.stations.size}"
                         }

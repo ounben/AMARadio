@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Ikteb fuqu</string>
     <string name="notify_load_playlist_nok">Ma setax jiġi importat minn %1$s/%2$s</string>
     <string name="notify_load_playlist_now">Qed jiġi importat minn %1$s/%2$s, jekk jogħġbok stenna.</string>
-    <string name="notify_load_playlist_ok">Ġew importati %1$d stazzjon minn %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">Ġew importati %1$d stazzjon</string>
     <string name="notify_save_playlist_nok">Ma setax jiġi esportat lejn %1$s/%2$s</string>
     <string name="notify_save_playlist_now">Qed jiġi esportat lejn %1$s/%2$s, jekk jogħġbok stenna.</string>
     <string name="notify_save_playlist_ok">Esportat lejn %1$s/%2$s b\'suċċess</string>

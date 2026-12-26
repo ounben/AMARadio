@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">איבערשרײַבן</string>
     <string name="notify_load_playlist_nok">נישט געקענט אימפּאָרטירן פֿון %1$s/%2$s</string>
     <string name="notify_load_playlist_now">אימפּאָרטירט פֿון %1$s/%2$s, ביטע וואַרט.</string>
-    <string name="notify_load_playlist_ok">אימפּאָרטירט %1$d סטענציעס פֿון %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">אימפּאָרטירט %1$d סטענציעס</string>
     <string name="notify_save_playlist_nok">נישט געקענט עקספּאָרטירן צו %1$s/%2$s</string>
     <string name="notify_save_playlist_now">עקספּאָרטירט צו %1$s/%2$s, ביטע וואַרט.</string>
     <string name="notify_save_playlist_ok">עקספּאָרטירט צו %1$s/%2$s מיט הצלחה</string>

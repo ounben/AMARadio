@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">เขียนທັບ</string>
     <string name="notify_load_playlist_nok">ບໍ່ສາມາດນຳເຂົ້າຈາກ %1$s/%2$s</string>
     <string name="notify_load_playlist_now">ກຳລັງນຳເຂົ້າຈາກ %1$s/%2$s, ກະລຸນາຖໍ້າທ່າ.</string>
-    <string name="notify_load_playlist_ok">ນຳເຂົ້າ %1$d ສະຖານີຈາກ %2$s/%3$s ແລ້ວ</string>
+    <string name="notify_load_playlist_ok">ນຳເຂົ້າ %1$d ສະຖານີແລ້ວ</string>
     <string name="notify_save_playlist_nok">ບໍ່ສາມາດສົ່ງອອກไปยัง %1$s/%2$s</string>
     <string name="notify_save_playlist_now">ກຳລັງສົ່ງອອກไปยัง %1$s/%2$s, ກະລຸນາຖໍ້າທ່າ.</string>
     <string name="notify_save_playlist_ok">ສົ່ງອອກไปยัง %1$s/%2$s ສຳເລັດແລ້ວ</string>

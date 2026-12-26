@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">ထပ်ရေးမည်</string>
     <string name="notify_load_playlist_nok">%1$s/%2$s မှ ထည့်သွင်း၍မရပါ</string>
     <string name="notify_load_playlist_now">%1$s/%2$s မှ ထည့်သွင်းနေသည်၊ ခေတ္တစောင့်ပါ။</string>
-    <string name="notify_load_playlist_ok">%2$s/%3$s မှ လိုင်းပေါင်း %1$d ခု ထည့်သွင်းပြီးပါပြီ</string>
+    <string name="notify_load_playlist_ok">လိုင်းပေါင်း %1$d ခု ထည့်သွင်းပြီးပါပြီ</string>
     <string name="notify_save_playlist_nok">%1$s/%2$s သို့ သိမ်းဆည်း၍မရပါ</string>
     <string name="notify_save_playlist_now">%1$s/%2$s သို့ သိမ်းဆည်းနေသည်၊ ခေတ္တစောင့်ပါ။</string>
     <string name="notify_save_playlist_ok">%1$s/%2$s သို့ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ</string>

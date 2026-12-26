@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Skriv over</string>
     <string name="notify_load_playlist_nok">Kunne ikkje importera frå %1$s/%2$s</string>
     <string name="notify_load_playlist_now">Importerer frå %1$s/%2$s, vent litt.</string>
-    <string name="notify_load_playlist_ok">Importert %1$d kanalar frå %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">Importert %1$d kanalar</string>
     <string name="notify_save_playlist_nok">Kunne ikkje eksportera til %1$s/%2$s</string>
     <string name="notify_save_playlist_now">Eksporterer til %1$s/%2$s, vent litt.</string>
     <string name="notify_save_playlist_ok">Eksportering til %1$s/%2$s vellykka</string>

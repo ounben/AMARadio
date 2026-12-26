@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Pārrakstīt</string>
     <string name="notify_load_playlist_nok">Neizdevās importēt no %1$s/%2$s</string>
     <string name="notify_load_playlist_now">Importē no %1$s/%2$s, lūdzu, uzgaidiet.</string>
-    <string name="notify_load_playlist_ok">Importētas %1$d stacijas no %2$s/%3$s</string>
+    <string name="notify_load_playlist_ok">Importētas %1$d stacijas</string>
     <string name="notify_save_playlist_nok">Neizdevās eksportēt uz %1$s/%2$s</string>
     <string name="notify_save_playlist_now">Eksportē uz %1$s/%2$s, lūdzu, uzgaidiet.</string>
     <string name="notify_save_playlist_ok">Eksportēšana uz %1$s/%2$s noritēja veiksmīgi</string>

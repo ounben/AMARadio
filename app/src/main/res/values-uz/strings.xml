@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">Almashtirish</string>
     <string name="notify_load_playlist_nok">%1$s/%2$s dan import qilib boʻlmadi</string>
     <string name="notify_load_playlist_now">%1$s/%2$s dan import qilinmoqda, iltimos kuting.</string>
-    <string name="notify_load_playlist_ok">%2$s/%3$s dan %1$d ta stansiya import qilindi</string>
+    <string name="notify_load_playlist_ok">%1$d ta stansiya import qilindi</string>
     <string name="notify_save_playlist_nok">%1$s/%2$s ga eksport qilib boʻlmadi</string>
     <string name="notify_save_playlist_now">%1$s/%2$s ga eksport qilinmoqda, iltimos kuting.</string>
     <string name="notify_save_playlist_ok">%1$s/%2$s ga muvaffaqiyatli eksport qilindi</string>

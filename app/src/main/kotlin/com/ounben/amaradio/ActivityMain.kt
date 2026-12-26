@@ -168,14 +168,7 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                             } else {
                                 app.favouriteManager.addMultiple(loadedStations)
                                 val msg = try {
-                                    val template = getString(R.string.notify_load_playlist_ok)
-                                    String.format(
-                                        java.util.Locale.getDefault(),
-                                        template,
-                                        loadedStations.size,
-                                        "",
-                                        uri.lastPathSegment.orEmpty()
-                                    )
+                                    getString(R.string.notify_load_playlist_ok, loadedStations.size)
                                 } catch (t: Throwable) {
                                     Log.w("MAIN", "Failed to format notify_load_playlist_ok", t)
                                     "${loadedStations.size}"
@@ -208,7 +201,7 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                     try {
                         val success = withContext(Dispatchers.IO) {
                             try {
-                                val os = appContext.contentResolver.openOutputStream(uri)
+                                val os = BackupFileHelper.openTruncatingOutputStream(appContext, uri)
                                 if (os == null) {
                                     Log.e("MAIN", "Failed to open output stream for backup export: $uri")
                                     false
@@ -752,14 +745,7 @@ class ActivityMain : AppCompatActivity(), SharedPreferences.OnSharedPreferenceCh
                     } else {
                         app.favouriteManager.addMultiple(loadedStations)
                         val msg = try {
-                            val template = getString(R.string.notify_load_playlist_ok)
-                            String.format(
-                                java.util.Locale.getDefault(),
-                                template,
-                                loadedStations.size,
-                                "",
-                                displayName.orEmpty()
-                            )
+                            getString(R.string.notify_load_playlist_ok, loadedStations.size)
                         } catch (_: Throwable) {
                             "${loadedStations.size}"
                         }

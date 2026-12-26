@@ -84,7 +84,7 @@
     <string name="label_button_overwrite">ओभरराइट</string>
     <string name="notify_load_playlist_nok">%1$s/%2$s बाट आयात गर्न सकिएန</string>
     <string name="notify_load_playlist_now">%1$s/%2$s बाट आयात गरिँदैछ, कृपया प्रतीक्षा गर्नुहोस्।</string>
-    <string name="notify_load_playlist_ok">%2$s/%3$s बाट %1$d स्टेशनहरू आयात गरियो</string>
+    <string name="notify_load_playlist_ok">%1$d स्टेशनहरू आयात गरियो</string>
     <string name="notify_save_playlist_nok">%1$s/%2$s मा निर्यात गर्न सकिएन</string>
     <string name="notify_save_playlist_now">%1$s/%2$s मा निर्यात गरिँदैछ, कृपया प्रतीक्षा गर्नुहोस्।</string>
     <string name="notify_save_playlist_ok">सफलतापूर्वक %1$s/%2$s मा निर्यात गरियो</string>

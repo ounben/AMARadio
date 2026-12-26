@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
 import com.ounben.amaradio.R
 import com.ounben.amaradio.Utils
+import com.ounben.amaradio.backup.BackupFileHelper
 import com.ounben.amaradio.backup.BackupManager
 import com.ounben.amaradio.cast.CastManager
 import com.ounben.amaradio.database.AMARadioDatabase
@@ -54,7 +55,7 @@ class TvMainActivity : AppCompatActivity(), SharedPreferences.OnSharedPreference
                 lifecycleScope.launch {
                     val success = withContext(Dispatchers.IO) {
                         runCatching {
-                            appContext.contentResolver.openOutputStream(uri)?.use { stream ->
+                            BackupFileHelper.openTruncatingOutputStream(appContext, uri)?.use { stream ->
                                 BackupManager.exportBackup(appContext, stream)
                             } ?: false
                         }.getOrDefault(false)
