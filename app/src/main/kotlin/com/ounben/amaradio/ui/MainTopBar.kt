@@ -223,17 +223,6 @@ fun MainTopBar(
                         horizontalArrangement = Arrangement.End,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        if (!androidx.compose.ui.platform.LocalInspectionMode.current) {
-                            CastButton(modifier = Modifier.size(48.dp).amaradioFocusHover(shape = CircleShape))
-                        }
-
-                        // Record Button with Timer
-                        com.ounben.amaradio.recorder.RecordButtonWithTimer(
-                            currentStation = currentStation,
-                            iconSize = 24.dp,
-                            modifier = Modifier.size(48.dp).amaradioFocusHover(shape = CircleShape)
-                        )
-
                         val searchDesc = stringResource(R.string.action_search)
                         AmaradioTooltip(text = "$searchDesc (Ctrl+F)") {
                             IconButton(
@@ -250,15 +239,32 @@ fun MainTopBar(
                             }
                         }
 
+                        // Record Button with Timer
+                        com.ounben.amaradio.recorder.RecordButtonWithTimer(
+                            currentStation = currentStation,
+                            iconSize = 24.dp,
+                            modifier = Modifier.size(48.dp).amaradioFocusHover(shape = CircleShape)
+                        )
+
+                        if (!androidx.compose.ui.platform.LocalInspectionMode.current) {
+                            CastButton(modifier = Modifier.size(48.dp).amaradioFocusHover(shape = CircleShape))
+                        }
+
+                        var showMenu by remember { mutableStateOf(false) }
+                        val menuDesc = stringResource(R.string.accessibility_menu)
                         val isSleepTimerActive = sleepTimerRemainingMinutes > 0
                         val configuration = LocalConfiguration.current
                         val locale = remember(configuration) {
                             configuration.locales.takeIf { !it.isEmpty }?.get(0) ?: java.util.Locale.getDefault()
                         }
-                        val sleepTimerStateDescription = if (isSleepTimerActive) {
-                            val remainingDuration = remember(sleepTimerRemainingMinutes, locale) {
+                        val remainingDuration = remember(sleepTimerRemainingMinutes, locale) {
+                            if (sleepTimerRemainingMinutes > 0) {
                                 formatAccessibleDuration(sleepTimerRemainingMinutes.toLong() * 60_000L, locale)
+                            } else {
+                                null
                             }
+                        }
+                        val sleepTimerStateDescription = if (remainingDuration != null) {
                             stringResource(
                                 R.string.accessibility_sleep_timer_active_remaining,
                                 remainingDuration
@@ -266,34 +272,7 @@ fun MainTopBar(
                         } else {
                             null
                         }
-                        val sleepTimerDesc = stringResource(R.string.nav_item_add_sleep)
-                        AmaradioTooltip(text = sleepTimerStateDescription ?: sleepTimerDesc) {
-                            IconButton(
-                                onClick = onSleepTimerClick,
-                                modifier = Modifier
-                                    .size(48.dp)
-                                    .amaradioFocusHover(shape = CircleShape)
-                                    .semantics {
-                                        if (sleepTimerStateDescription != null) {
-                                            stateDescription = sleepTimerStateDescription
-                                        }
-                                    }
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Bedtime,
-                                    contentDescription = sleepTimerDesc,
-                                    tint = if (isSleepTimerActive) {
-                                        MaterialTheme.colorScheme.tertiary
-                                    } else {
-                                        MaterialTheme.colorScheme.onSurface
-                                    },
-                                    modifier = Modifier.size(24.dp)
-                                )
-                            }
-                        }
-
-                        var showMenu by remember { mutableStateOf(false) }
-                        val menuDesc = stringResource(R.string.accessibility_menu)
+                        val sleepTimerLabel = stringResource(R.string.nav_item_add_sleep)
                         Box {
                             AmaradioTooltip(text = menuDesc) {
                                 IconButton(
@@ -334,6 +313,34 @@ fun MainTopBar(
                             colors = menuItemColors,
                             onClick = {
                                 onFilterClick()
+                                showMenu = false
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = {
+                                Text(
+                                    text = if (remainingDuration != null) {
+                                        "$sleepTimerLabel ($remainingDuration)"
+                                    } else {
+                                        sleepTimerLabel
+                                    }
+                                )
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Outlined.Bedtime,
+                                    contentDescription = null,
+                                    tint = if (isSleepTimerActive) AmaradioAmber else MaterialTheme.colorScheme.onSurface
+                                )
+                            },
+                            colors = menuItemColors,
+                            modifier = Modifier.semantics {
+                                if (sleepTimerStateDescription != null) {
+                                    stateDescription = sleepTimerStateDescription
+                                }
+                            },
+                            onClick = {
+                                onSleepTimerClick()
                                 showMenu = false
                             }
                         )

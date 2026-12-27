@@ -8,11 +8,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,6 +23,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -46,8 +45,6 @@ import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -110,6 +107,7 @@ import com.ounben.amaradio.ui.BindScrollNavigation
 import com.ounben.amaradio.ui.MAX_BOTTOM_SHEET_WIDTH
 import com.ounben.amaradio.ui.StationIcon
 import com.ounben.amaradio.ui.adaptiveHorizontalContentPadding
+import com.ounben.amaradio.ui.amaradioFocusHover
 import com.ounben.amaradio.ui.disableAutofillContextMenu
 import com.ounben.amaradio.ui.showAppToast
 import com.ounben.amaradio.ui.verticalScrollbar
@@ -868,35 +866,22 @@ fun RadioAlarmEditorSheet(
                 }
             )
 
-            // Direct Weekday Repeat Selector (Material 3 FilterChips with >= 48dp touch targets)
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            // Direct Weekday Repeat Selector (uniform top label + single-row 7-day buttons)
+            Column(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
                         .semantics(mergeDescendants = true) {},
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Icon(
-                            imageVector = if (isRepeating) Icons.Default.Repeat else Icons.Default.Event,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        Text(
-                            text = stringResource(R.string.image_button_repeat),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
+                    Text(
+                        text = stringResource(R.string.image_button_repeat),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                     Text(
                         text = if (isRepeating) {
                             RadioAlarmTimeCalculator.formatWeekdaySummary(
@@ -907,17 +892,18 @@ fun RadioAlarmEditorSheet(
                         } else {
                             stringResource(R.string.image_button_dont_repeat)
                         },
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = if (isRepeating) FontWeight.Bold else FontWeight.Normal,
                         color = if (isRepeating) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
 
-                FlowRow(
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     orderedWeekdays.forEach { dayOfWeek ->
                         val isDaySelected = dayOfWeek in repeatDays
@@ -925,48 +911,52 @@ fun RadioAlarmEditorSheet(
                         val fullName = weekdayFullNames.getOrNull(dayOfWeek)
                             ?.takeIf { it.isNotBlank() }
                             ?: shortLabel
-                        FilterChip(
-                            selected = isDaySelected,
-                            onClick = {
-                                errorMessage = null
-                                repeatDays = if (isDaySelected) {
-                                    repeatDays - dayOfWeek
-                                } else {
-                                    repeatDays + dayOfWeek
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = if (isDaySelected) AmaradioAmber else MaterialTheme.colorScheme.surfaceVariant,
+                            border = BorderStroke(
+                                width = if (isDaySelected) 1.5.dp else 1.dp,
+                                color = if (isDaySelected) AmaradioAmber else MaterialTheme.colorScheme.outline
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp)
+                                .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                                .semantics {
+                                    contentDescription = fullName
                                 }
-                            },
-                            label = {
+                                .toggleable(
+                                    value = isDaySelected,
+                                    role = Role.Checkbox,
+                                    onValueChange = { checked ->
+                                        errorMessage = null
+                                        repeatDays = if (checked) {
+                                            repeatDays + dayOfWeek
+                                        } else {
+                                            repeatDays - dayOfWeek
+                                        }
+                                    }
+                                )
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 48.dp)
+                                    .padding(horizontal = 2.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
                                 Text(
                                     text = shortLabel,
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
+                                    color = if (isDaySelected) Color.Black else MaterialTheme.colorScheme.onSurface,
                                     textAlign = TextAlign.Center,
+                                    maxLines = 1,
+                                    softWrap = false,
                                     modifier = Modifier.clearAndSetSemantics {}
                                 )
-                            },
-                            shape = RoundedCornerShape(8.dp),
-                            border = FilterChipDefaults.filterChipBorder(
-                                enabled = true,
-                                selected = isDaySelected,
-                                borderColor = MaterialTheme.colorScheme.outline,
-                                selectedBorderColor = AmaradioAmber,
-                                borderWidth = 1.dp,
-                                selectedBorderWidth = 1.dp
-                            ),
-                            colors = FilterChipDefaults.filterChipColors(
-                                containerColor = MaterialTheme.colorScheme.surface,
-                                labelColor = MaterialTheme.colorScheme.onSurface,
-                                selectedContainerColor = AmaradioAmber,
-                                selectedLabelColor = Color.Black
-                            ),
-                            horizontalArrangement = Arrangement.Center,
-                            contentPadding = PaddingValues(horizontal = 4.dp),
-                            modifier = Modifier
-                                .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                                .semantics {
-                                    contentDescription = fullName
-                                }
-                        )
+                            }
+                        }
                     }
                 }
             }
