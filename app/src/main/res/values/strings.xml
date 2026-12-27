@@ -613,6 +613,14 @@
     <string name="schedule_recording_error_failed">Could not schedule recording.</string>
     <string name="schedule_recording_time_picker_switch_to_input">Switch to keyboard input</string>
     <string name="schedule_recording_time_picker_switch_to_clock">Switch to clock dial</string>
+    <string name="label_time_zone">Time zone</string>
+    <string name="schedule_recording_tz_device">Device time</string>
+    <string name="schedule_recording_tz_station">Station time</string>
+    <string name="schedule_recording_tz_station_with_name">Station: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Device time: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Select time zone</string>
+    <string name="schedule_recording_tz_section_station">Station time zone</string>
+    <string name="schedule_recording_tz_section_all">All time zones</string>
     <string name="recording_ends_at_remaining">Ends %1$s (%2$s left)</string>
     <string name="recording_ends_at">Ends at %1$s</string>
     <string name="recording_end_tomorrow">Tomorrow, %1$s</string>

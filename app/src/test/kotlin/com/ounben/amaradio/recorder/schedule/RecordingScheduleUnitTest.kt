@@ -770,4 +770,268 @@ class RecordingScheduleUnitTest {
         assertEquals("1234", sanitizedLong.text)
         assertEquals(androidx.compose.ui.text.TextRange(4), sanitizedLong.selection)
     }
+
+    @Test
+    fun scheduleCodec_preservesTimeZoneIdAndDefaultsLegacyToNull() {
+        val station = DataRadioStation(Name = "WNYC", StationUuid = "wnyc-1", StreamUrl = "https://example.com/wnyc")
+        val withTz = RecordingSchedule.fromStation(
+            id = "with-tz",
+            station = station,
+            startTimeMs = 1_900_000_000_000L,
+            endTimeMs = 1_900_003_600_000L,
+            timeZoneId = "America/New_York"
+        )
+        val withoutTz = RecordingSchedule.fromStation(
+            id = "without-tz",
+            station = station,
+            startTimeMs = 1_900_007_200_000L,
+            endTimeMs = 1_900_010_800_000L
+        )
+
+        val decoded = RecordingScheduleCodec.decode(RecordingScheduleCodec.encode(listOf(withTz, withoutTz)))
+        assertEquals(2, decoded.size)
+        val decodedWithTz = decoded.first { it.id == "with-tz" }
+        assertEquals("America/New_York", decodedWithTz.timeZoneId)
+        assertTrue(decodedWithTz.hasCustomTimeZone)
+        assertEquals("America/New_York", decodedWithTz.effectiveTimeZone(TimeZone.getTimeZone("Europe/Berlin")).id)
+
+        val decodedWithoutTz = decoded.first { it.id == "without-tz" }
+        assertNull(decodedWithoutTz.timeZoneId)
+        assertFalse(decodedWithoutTz.hasCustomTimeZone)
+
+        val legacyJson = """
+            [
+              {
+                "id": "legacy-no-tz",
+                "stationUuid": "wnyc-1",
+                "stationName": "WNYC",
+                "streamUrl": "https://example.com/wnyc",
+                "startTimeMs": 1900000000000,
+                "endTimeMs": 1900003600000
+              }
+            ]
+        """.trimIndent()
+        val decodedLegacy = RecordingScheduleCodec.decode(legacyJson)
+        assertEquals(1, decodedLegacy.size)
+        assertNull(decodedLegacy[0].timeZoneId)
+        assertFalse(decodedLegacy[0].hasCustomTimeZone)
+        assertEquals("Europe/Berlin", decodedLegacy[0].effectiveTimeZone(TimeZone.getTimeZone("Europe/Berlin")).id)
+    }
+
+    @Test
+    fun timeZoneHelper_normalizeAndResolve_handlesValidAndInvalidIds() {
+        val fallback = TimeZone.getTimeZone("Europe/Berlin")
+
+        assertEquals("America/New_York", RecordingScheduleTimeZoneHelper.normalizeTimeZoneId(" America/New_York "))
+        assertEquals("UTC", RecordingScheduleTimeZoneHelper.normalizeTimeZoneId("UTC"))
+        assertNull(RecordingScheduleTimeZoneHelper.normalizeTimeZoneId(null))
+        assertNull(RecordingScheduleTimeZoneHelper.normalizeTimeZoneId("   "))
+        assertNull(RecordingScheduleTimeZoneHelper.normalizeTimeZoneId("Invalid/Nowhere"))
+
+        assertEquals("Asia/Tokyo", RecordingScheduleTimeZoneHelper.resolveTimeZone("Asia/Tokyo", fallback).id)
+        assertEquals("Europe/Berlin", RecordingScheduleTimeZoneHelper.resolveTimeZone("Invalid/Nowhere", fallback).id)
+        assertEquals("Europe/Berlin", RecordingScheduleTimeZoneHelper.resolveTimeZone(null, fallback).id)
+    }
+
+    @Test
+    fun timeZoneHelper_suggestStationTimeZones_matchesCountryAndState() {
+        val bbc = DataRadioStation(Name = "BBC Radio 4", CountryCode = "GB", State = "London")
+        val bbcSuggestion = RecordingScheduleTimeZoneHelper.suggestStationTimeZones(bbc)
+        assertEquals("Europe/London", bbcSuggestion.recommendedZoneId)
+        assertEquals(listOf("Europe/London"), bbcSuggestion.candidateZoneIds)
+
+        val nhk = DataRadioStation(Name = "NHK", CountryCode = "JP")
+        val nhkSuggestion = RecordingScheduleTimeZoneHelper.suggestStationTimeZones(nhk)
+        assertEquals("Asia/Tokyo", nhkSuggestion.recommendedZoneId)
+
+        // Germany with simulated ICU sub-zone Europe/Busingen deduplicates to Europe/Berlin
+        val dlf = DataRadioStation(Name = "DLF", CountryCode = "DE")
+        val dlfSuggestion = RecordingScheduleTimeZoneHelper.suggestStationTimeZones(
+            station = dlf,
+            countryZoneProvider = { listOf("Europe/Busingen", "Europe/Berlin") }
+        )
+        assertEquals("Europe/Berlin", dlfSuggestion.recommendedZoneId)
+        assertEquals(listOf("Europe/Berlin"), dlfSuggestion.candidateZoneIds)
+
+        // Multi-zone US station with state resolves specifically
+        val kqed = DataRadioStation(Name = "KQED", CountryCode = "US", State = "California")
+        val kqedSuggestion = RecordingScheduleTimeZoneHelper.suggestStationTimeZones(kqed)
+        assertEquals("America/Los_Angeles", kqedSuggestion.recommendedZoneId)
+        assertEquals("America/Los_Angeles", kqedSuggestion.candidateZoneIds.first())
+
+        val wnyc = DataRadioStation(Name = "WNYC", CountryCode = "US", State = "New York")
+        assertEquals("America/New_York", RecordingScheduleTimeZoneHelper.suggestStationTimeZones(wnyc).recommendedZoneId)
+
+        // Multi-zone US station without state offers candidates without guessing one
+        val genericUs = DataRadioStation(Name = "NPR", CountryCode = "US", State = "")
+        val genericUsSuggestion = RecordingScheduleTimeZoneHelper.suggestStationTimeZones(genericUs)
+        assertNull(genericUsSuggestion.recommendedZoneId)
+        assertTrue(genericUsSuggestion.candidateZoneIds.size >= 4)
+
+        // Australia state matching (Queensland does not observe DST)
+        val abcBrisbane = DataRadioStation(Name = "ABC Brisbane", CountryCode = "AU", State = "Queensland")
+        assertEquals("Australia/Brisbane", RecordingScheduleTimeZoneHelper.suggestStationTimeZones(abcBrisbane).recommendedZoneId)
+
+        // Spain mainland vs Canary Islands
+        val rneMadrid = DataRadioStation(Name = "RNE", CountryCode = "ES", State = "")
+        assertEquals("Europe/Madrid", RecordingScheduleTimeZoneHelper.suggestStationTimeZones(rneMadrid).recommendedZoneId)
+        val canarias = DataRadioStation(Name = "Canarias Radio", CountryCode = "ES", State = "Canary Islands")
+        assertEquals("Atlantic/Canary", RecordingScheduleTimeZoneHelper.suggestStationTimeZones(canarias).recommendedZoneId)
+
+        // Custom station without country code
+        val custom = DataRadioStation(Name = "My Stream", CountryCode = "")
+        val customSuggestion = RecordingScheduleTimeZoneHelper.suggestStationTimeZones(custom)
+        assertNull(customSuggestion.recommendedZoneId)
+        assertTrue(customSuggestion.candidateZoneIds.isEmpty())
+    }
+
+    @Test
+    fun repeatingSchedule_dstTransitionInCustomTimeZone_keepsStationWallClockTime() {
+        // US springs forward on Sunday, March 8, 2026 (2:00 -> 3:00), while Europe/Berlin is still in CET (UTC+1)
+        val nyTz = TimeZone.getTimeZone("America/New_York")
+        val berlinTz = TimeZone.getTimeZone("Europe/Berlin")
+
+        // Before US DST: Monday, March 2, 2026 12:00 UTC
+        val beforeDstNow = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            set(2026, Calendar.MARCH, 2, 12, 0, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+
+        val beforeDstWindow = RecordingScheduleTimeCalculator.computeNextRepeatingWindow(
+            repeatDays = setOf(Calendar.MONDAY),
+            startHour = 20,
+            startMinute = 0,
+            endHour = 21,
+            endMinute = 0,
+            nowMs = beforeDstNow,
+            timeZone = nyTz
+        )
+
+        // In New York: Monday 20:00 EST (UTC-5) => Tuesday 02:00 CET in Berlin (UTC+1)
+        assertEquals(20 to 0, RecordingScheduleTimeCalculator.extractLocalHourMinute(beforeDstWindow.startTimeMs, nyTz))
+        assertEquals(2 to 0, RecordingScheduleTimeCalculator.extractLocalHourMinute(beforeDstWindow.startTimeMs, berlinTz))
+
+        // After US DST (before EU DST): Monday, March 9, 2026 12:00 UTC
+        val afterUsDstNow = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            set(2026, Calendar.MARCH, 9, 12, 0, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+
+        val afterUsDstWindow = RecordingScheduleTimeCalculator.computeNextRepeatingWindow(
+            repeatDays = setOf(Calendar.MONDAY),
+            startHour = 20,
+            startMinute = 0,
+            endHour = 21,
+            endMinute = 0,
+            nowMs = afterUsDstNow,
+            timeZone = nyTz
+        )
+
+        // Still Monday 20:00 in New York (EDT, UTC-4) => now Tuesday 01:00 CET in Berlin (shifted by 1 hour!)
+        assertEquals(20 to 0, RecordingScheduleTimeCalculator.extractLocalHourMinute(afterUsDstWindow.startTimeMs, nyTz))
+        assertEquals(1 to 0, RecordingScheduleTimeCalculator.extractLocalHourMinute(afterUsDstWindow.startTimeMs, berlinTz))
+        assertEquals(60L * 60L * 1000L, afterUsDstWindow.durationMs)
+    }
+
+    @Test
+    fun timeZoneHelper_formatDeviceLocalWindow_handlesSameOffsetSameDayAndDayShift() {
+        val berlinTz = TimeZone.getTimeZone("Europe/Berlin")
+        val parisTz = TimeZone.getTimeZone("Europe/Paris")
+        val londonTz = TimeZone.getTimeZone("Europe/London")
+        val laTz = TimeZone.getTimeZone("America/Los_Angeles")
+
+        val weekdayShort = listOf("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
+        val weekdayFull = arrayOf("", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
+
+        // Same UTC offset (Paris vs Berlin) returns null
+        val parisDate = RecordingScheduleTimeCalculator.localDateToUtcMidnightMillis(2026, Calendar.JANUARY, 15)
+        val parisWindow = RecordingScheduleTimeCalculator.computeWindow(parisDate, 20, 0, 21, 0, parisTz)
+        assertNull(
+            RecordingScheduleTimeZoneHelper.formatDeviceLocalWindow(
+                startTimeMs = parisWindow.startTimeMs,
+                endTimeMs = parisWindow.endTimeMs,
+                isRepeating = false,
+                scheduleTimeZone = parisTz,
+                is24Hour = true,
+                locale = Locale.US,
+                deviceTimeZone = berlinTz
+            )
+        )
+
+        // Different offset, same day (London 20:00-21:00 -> Berlin 21:00-22:00)
+        val londonWindow = RecordingScheduleTimeCalculator.computeWindow(parisDate, 20, 0, 21, 0, londonTz)
+        val londonPreview = RecordingScheduleTimeZoneHelper.formatDeviceLocalWindow(
+            startTimeMs = londonWindow.startTimeMs,
+            endTimeMs = londonWindow.endTimeMs,
+            isRepeating = false,
+            scheduleTimeZone = londonTz,
+            is24Hour = true,
+            locale = Locale.US,
+            deviceTimeZone = berlinTz
+        )
+        assertEquals("21:00 – 22:00", londonPreview?.visualText)
+        assertEquals("21:00 – 22:00", londonPreview?.accessibleText)
+
+        // Repeating multi-day schedule with day shift:
+        // Los Angeles (UTC-8 in Jan) Sunday + Wednesday 21:00-22:00 -> Berlin (UTC+1) Monday + Thursday 06:00-07:00
+        val sundayJan18 = RecordingScheduleTimeCalculator.localDateToUtcMidnightMillis(2026, Calendar.JANUARY, 18)
+        val laWindow = RecordingScheduleTimeCalculator.computeWindow(sundayJan18, 21, 0, 22, 0, laTz)
+        val laRepeatingPreview = RecordingScheduleTimeZoneHelper.formatDeviceLocalWindow(
+            startTimeMs = laWindow.startTimeMs,
+            endTimeMs = laWindow.endTimeMs,
+            isRepeating = true,
+            scheduleTimeZone = laTz,
+            is24Hour = true,
+            locale = Locale.GERMANY, // Monday-first ordering
+            repeatDays = setOf(Calendar.SUNDAY, Calendar.WEDNESDAY),
+            weekdayShortLabels = weekdayShort,
+            weekdayFullNames = weekdayFull,
+            deviceTimeZone = berlinTz
+        )
+        assertEquals("Mon, Thu, 06:00 – 07:00", laRepeatingPreview?.visualText)
+        assertEquals("Monday, Thursday, 06:00 – 07:00", laRepeatingPreview?.accessibleText)
+
+        // One-shot schedule with day shift includes local date
+        val laOneShotPreview = RecordingScheduleTimeZoneHelper.formatDeviceLocalWindow(
+            startTimeMs = laWindow.startTimeMs,
+            endTimeMs = laWindow.endTimeMs,
+            isRepeating = false,
+            scheduleTimeZone = laTz,
+            is24Hour = true,
+            locale = Locale.US,
+            deviceTimeZone = berlinTz
+        )
+        assertTrue(laOneShotPreview!!.visualText.contains("06:00 – 07:00"))
+        assertTrue(laOneShotPreview.visualText.contains("19")) // Jan 19 in Berlin
+        assertTrue(laOneShotPreview.accessibleText.contains("06:00 – 07:00"))
+    }
+
+    @Test
+    fun timeZoneHelper_formatUtcOffsetAndAccessibleLabel_avoidsRawSlashesAndUnderscores() {
+        assertEquals("UTC+0", RecordingScheduleTimeZoneHelper.formatUtcOffset(0))
+        assertEquals("UTC-5", RecordingScheduleTimeZoneHelper.formatUtcOffset(-5 * 3_600_000))
+        assertEquals("UTC+5:30", RecordingScheduleTimeZoneHelper.formatUtcOffset(5 * 3_600_000 + 30 * 60_000))
+        assertEquals("UTC-3:30", RecordingScheduleTimeZoneHelper.formatUtcOffset(-(3 * 3_600_000 + 30 * 60_000)))
+
+        val jan2026 = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            set(2026, Calendar.JANUARY, 15, 12, 0, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+
+        val nyLabel = RecordingScheduleTimeZoneHelper.formatAccessibleLabel(
+            timeZoneId = "America/New_York",
+            atMillis = jan2026,
+            locale = Locale.US
+        )
+        assertTrue(nyLabel.contains("New York"))
+        assertTrue(nyLabel.contains("UTC-5"))
+        assertFalse(nyLabel.contains("/"))
+        assertFalse(nyLabel.contains("_"))
+
+        val kolkataShort = RecordingScheduleTimeZoneHelper.formatShortLabel(
+            timeZoneId = "Asia/Kolkata",
+            atMillis = jan2026
+        )
+        assertEquals("Kolkata (UTC+5:30)", kolkataShort)
+    }
 }

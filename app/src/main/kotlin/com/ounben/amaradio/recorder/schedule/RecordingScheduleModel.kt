@@ -66,15 +66,27 @@ data class RecordingSchedule(
     val repeatDays: Set<Int> = emptySet(),
     val playAudio: Boolean = false,
     val enabled: Boolean = true,
-    val createdAtMs: Long = System.currentTimeMillis()
+    val createdAtMs: Long = System.currentTimeMillis(),
+    /**
+     * Optional IANA time zone ID (e.g. "America/New_York", "Europe/London") in which
+     * [startHour]:[startMinute], [endHour]:[endMinute], and [repeatDays] are evaluated.
+     * `null` means the device's current local time zone ([TimeZone.getDefault]).
+     */
+    val timeZoneId: String? = null
 ) {
     val isRepeating: Boolean
         get() = repeatDays.isNotEmpty()
 
+    val hasCustomTimeZone: Boolean
+        get() = !timeZoneId.isNullOrBlank()
+
     val durationMs: Long
         get() = (endTimeMs - startTimeMs).coerceAtLeast(0L)
 
-    fun effectiveStartHourMinute(timeZone: TimeZone = TimeZone.getDefault()): Pair<Int, Int> {
+    fun effectiveTimeZone(defaultTimeZone: TimeZone = TimeZone.getDefault()): TimeZone =
+        RecordingScheduleTimeZoneHelper.resolveTimeZone(timeZoneId, defaultTimeZone)
+
+    fun effectiveStartHourMinute(timeZone: TimeZone = effectiveTimeZone()): Pair<Int, Int> {
         return if (startHour in 0..23 && startMinute in 0..59) {
             startHour to startMinute
         } else {
@@ -82,7 +94,7 @@ data class RecordingSchedule(
         }
     }
 
-    fun effectiveEndHourMinute(timeZone: TimeZone = TimeZone.getDefault()): Pair<Int, Int> {
+    fun effectiveEndHourMinute(timeZone: TimeZone = effectiveTimeZone()): Pair<Int, Int> {
         return if (endHour in 0..23 && endMinute in 0..59) {
             endHour to endMinute
         } else {
@@ -121,17 +133,20 @@ data class RecordingSchedule(
             playAudio: Boolean = false,
             enabled: Boolean = true,
             id: String = UUID.randomUUID().toString(),
-            createdAtMs: Long = System.currentTimeMillis()
+            createdAtMs: Long = System.currentTimeMillis(),
+            timeZoneId: String? = null
         ): RecordingSchedule {
+            val normalizedTzId = RecordingScheduleTimeZoneHelper.normalizeTimeZoneId(timeZoneId)
+            val scheduleTz = RecordingScheduleTimeZoneHelper.resolveTimeZone(normalizedTzId)
             val resolvedStart = if (startHour in 0..23 && startMinute in 0..59) {
                 startHour to startMinute
             } else {
-                RecordingScheduleTimeCalculator.extractLocalHourMinute(startTimeMs)
+                RecordingScheduleTimeCalculator.extractLocalHourMinute(startTimeMs, scheduleTz)
             }
             val resolvedEnd = if (endHour in 0..23 && endMinute in 0..59) {
                 endHour to endMinute
             } else {
-                RecordingScheduleTimeCalculator.extractLocalHourMinute(endTimeMs)
+                RecordingScheduleTimeCalculator.extractLocalHourMinute(endTimeMs, scheduleTz)
             }
             return RecordingSchedule(
                 id = id,
@@ -157,7 +172,8 @@ data class RecordingSchedule(
                 repeatDays = repeatDays.filter { it in Calendar.SUNDAY..Calendar.SATURDAY }.toSet(),
                 playAudio = playAudio,
                 enabled = enabled,
-                createdAtMs = createdAtMs
+                createdAtMs = createdAtMs,
+                timeZoneId = normalizedTzId
             )
         }
     }
@@ -522,13 +538,22 @@ object RecordingScheduleTimeCalculator {
         )
     }
 
-    fun formatClockTime(context: Context, epochMs: Long, locale: Locale = Locale.getDefault()): String {
+    fun formatClockTime(
+        context: Context,
+        epochMs: Long,
+        locale: Locale = Locale.getDefault(),
+        timeZone: TimeZone = TimeZone.getDefault()
+    ): String {
         return try {
             val is24Hour = DateFormat.is24HourFormat(context)
             val pattern = if (is24Hour) "HH:mm" else "h:mm a"
-            SimpleDateFormat(pattern, locale).format(Date(epochMs))
+            SimpleDateFormat(pattern, locale).apply {
+                this.timeZone = timeZone
+            }.format(Date(epochMs))
         } catch (_: Throwable) {
-            SimpleDateFormat("HH:mm", Locale.US).format(Date(epochMs))
+            SimpleDateFormat("HH:mm", Locale.US).apply {
+                this.timeZone = timeZone
+            }.format(Date(epochMs))
         }
     }
 
@@ -756,7 +781,7 @@ object RecordingScheduleTimeCalculator {
         schedule: RecordingSchedule,
         weekdayLabels: List<String>,
         locale: Locale = Locale.getDefault(),
-        timeZone: TimeZone = TimeZone.getDefault()
+        timeZone: TimeZone = schedule.effectiveTimeZone()
     ): String {
         return if (schedule.isRepeating) {
             val firstDay = Calendar.getInstance(locale).firstDayOfWeek
@@ -772,12 +797,13 @@ object RecordingScheduleTimeCalculator {
         context: Context,
         startTimeMs: Long,
         endTimeMs: Long,
-        locale: Locale = Locale.getDefault()
+        locale: Locale = Locale.getDefault(),
+        timeZone: TimeZone = TimeZone.getDefault()
     ): String {
-        val startDate = formatLocalDate(startTimeMs, locale)
-        val endDate = formatLocalDate(endTimeMs, locale)
-        val startClock = formatClockTime(context, startTimeMs, locale)
-        val endClock = formatClockTime(context, endTimeMs, locale)
+        val startDate = formatLocalDate(startTimeMs, locale, timeZone)
+        val endDate = formatLocalDate(endTimeMs, locale, timeZone)
+        val startClock = formatClockTime(context, startTimeMs, locale, timeZone)
+        val endClock = formatClockTime(context, endTimeMs, locale, timeZone)
         return if (startDate == endDate) {
             "$startDate, $startClock – $endClock"
         } else {
@@ -791,21 +817,32 @@ object RecordingScheduleTimeCalculator {
         weekdayLabels: List<String>,
         locale: Locale = Locale.getDefault()
     ): String {
-        if (!schedule.isRepeating) {
-            return formatScheduleSummary(context, schedule.startTimeMs, schedule.endTimeMs, locale)
+        val scheduleTz = schedule.effectiveTimeZone()
+        val baseSummary = if (!schedule.isRepeating) {
+            formatScheduleSummary(context, schedule.startTimeMs, schedule.endTimeMs, locale, scheduleTz)
+        } else {
+            val is24Hour = try {
+                DateFormat.is24HourFormat(context)
+            } catch (_: Throwable) {
+                true
+            }
+            val (sH, sM) = schedule.effectiveStartHourMinute(scheduleTz)
+            val (eH, eM) = schedule.effectiveEndHourMinute(scheduleTz)
+            val startClock = formatClockTime(sH, sM, is24Hour, locale)
+            val endClock = formatClockTime(eH, eM, is24Hour, locale)
+            val firstDay = Calendar.getInstance(locale).firstDayOfWeek
+            val days = formatWeekdaySummary(schedule.repeatDays, weekdayLabels, firstDay)
+            if (days.isNotBlank()) "$startClock – $endClock · $days" else "$startClock – $endClock"
         }
-        val is24Hour = try {
-            DateFormat.is24HourFormat(context)
-        } catch (_: Throwable) {
-            true
+        return if (schedule.hasCustomTimeZone && !RecordingScheduleTimeZoneHelper.isSameTimeZone(schedule.timeZoneId)) {
+            val tzLabel = RecordingScheduleTimeZoneHelper.formatShortLabel(
+                timeZoneId = schedule.timeZoneId,
+                atMillis = schedule.startTimeMs
+            )
+            "$baseSummary · $tzLabel"
+        } else {
+            baseSummary
         }
-        val (sH, sM) = schedule.effectiveStartHourMinute()
-        val (eH, eM) = schedule.effectiveEndHourMinute()
-        val startClock = formatClockTime(sH, sM, is24Hour, locale)
-        val endClock = formatClockTime(eH, eM, is24Hour, locale)
-        val firstDay = Calendar.getInstance(locale).firstDayOfWeek
-        val days = formatWeekdaySummary(schedule.repeatDays, weekdayLabels, firstDay)
-        return if (days.isNotBlank()) "$startClock – $endClock · $days" else "$startClock – $endClock"
     }
 
     fun formatScheduleAccessibility(
@@ -826,8 +863,8 @@ object RecordingScheduleTimeCalculator {
         }
         val startDate = longDate(startTimeMs)
         val endDate = longDate(endTimeMs)
-        val startClock = formatClockTime(context, startTimeMs, locale)
-        val endClock = formatClockTime(context, endTimeMs, locale)
+        val startClock = formatClockTime(context, startTimeMs, locale, timeZone)
+        val endClock = formatClockTime(context, endTimeMs, locale, timeZone)
         return if (localDayKey(startTimeMs, timeZone) == localDayKey(endTimeMs, timeZone)) {
             "$startClock – $endClock, $startDate"
         } else {
@@ -840,36 +877,47 @@ object RecordingScheduleTimeCalculator {
         schedule: RecordingSchedule,
         repeatPrefix: String,
         locale: Locale = Locale.getDefault(),
-        timeZone: TimeZone = TimeZone.getDefault()
+        timeZone: TimeZone = schedule.effectiveTimeZone()
     ): String {
-        if (!schedule.isRepeating) {
-            return formatScheduleAccessibility(context, schedule.startTimeMs, schedule.endTimeMs, locale, timeZone)
-        }
-        val is24Hour = try {
-            DateFormat.is24HourFormat(context)
-        } catch (_: Throwable) {
-            true
-        }
-        val (sH, sM) = schedule.effectiveStartHourMinute(timeZone)
-        val (eH, eM) = schedule.effectiveEndHourMinute(timeZone)
-        val startClock = formatClockTime(sH, sM, is24Hour, locale)
-        val endClock = formatClockTime(eH, eM, is24Hour, locale)
-        val firstDay = Calendar.getInstance(locale).firstDayOfWeek
-        val fullWeekdays = try {
-            java.text.DateFormatSymbols.getInstance(locale).weekdays
-        } catch (_: Throwable) {
-            emptyArray()
-        }
-        val names = orderedWeekdays(firstDay)
-            .filter { it in schedule.repeatDays }
-            .mapNotNull { dayOfWeek ->
-                fullWeekdays.getOrNull(dayOfWeek)?.takeIf { it.isNotBlank() }
-            }
-            .joinToString(", ")
-        return if (names.isNotBlank()) {
-            "$startClock – $endClock, $repeatPrefix: $names"
+        val baseAccessible = if (!schedule.isRepeating) {
+            formatScheduleAccessibility(context, schedule.startTimeMs, schedule.endTimeMs, locale, timeZone)
         } else {
-            "$startClock – $endClock, $repeatPrefix"
+            val is24Hour = try {
+                DateFormat.is24HourFormat(context)
+            } catch (_: Throwable) {
+                true
+            }
+            val (sH, sM) = schedule.effectiveStartHourMinute(timeZone)
+            val (eH, eM) = schedule.effectiveEndHourMinute(timeZone)
+            val startClock = formatClockTime(sH, sM, is24Hour, locale)
+            val endClock = formatClockTime(eH, eM, is24Hour, locale)
+            val firstDay = Calendar.getInstance(locale).firstDayOfWeek
+            val fullWeekdays = try {
+                java.text.DateFormatSymbols.getInstance(locale).weekdays
+            } catch (_: Throwable) {
+                emptyArray()
+            }
+            val names = orderedWeekdays(firstDay)
+                .filter { it in schedule.repeatDays }
+                .mapNotNull { dayOfWeek ->
+                    fullWeekdays.getOrNull(dayOfWeek)?.takeIf { it.isNotBlank() }
+                }
+                .joinToString(", ")
+            if (names.isNotBlank()) {
+                "$startClock – $endClock, $repeatPrefix: $names"
+            } else {
+                "$startClock – $endClock, $repeatPrefix"
+            }
+        }
+        return if (schedule.hasCustomTimeZone && !RecordingScheduleTimeZoneHelper.isSameTimeZone(schedule.timeZoneId)) {
+            val tzAccessible = RecordingScheduleTimeZoneHelper.formatAccessibleLabel(
+                timeZoneId = schedule.timeZoneId,
+                atMillis = schedule.startTimeMs,
+                locale = locale
+            )
+            "$baseAccessible, $tzAccessible"
+        } else {
+            baseAccessible
         }
     }
 

@@ -81,17 +81,20 @@ class RecordingScheduleManager private constructor(context: Context) {
                 ) {
                     continue
                 }
+                val normalizedTzId = RecordingScheduleTimeZoneHelper.normalizeTimeZoneId(raw.timeZoneId)
+                val scheduleTz = RecordingScheduleTimeZoneHelper.resolveTimeZone(normalizedTzId)
                 val normalized = when {
                     raw.isRepeating -> {
-                        val (sH, sM) = raw.effectiveStartHourMinute()
-                        val (eH, eM) = raw.effectiveEndHourMinute()
+                        val (sH, sM) = raw.effectiveStartHourMinute(scheduleTz)
+                        val (eH, eM) = raw.effectiveEndHourMinute(scheduleTz)
                         val nextWindow = RecordingScheduleTimeCalculator.computeNextRepeatingWindow(
                             startHour = sH,
                             startMinute = sM,
                             endHour = eH,
                             endMinute = eM,
                             repeatDays = raw.repeatDays,
-                            nowMs = now
+                            nowMs = now,
+                            timeZone = scheduleTz
                         )
                         raw.copy(
                             startTimeMs = nextWindow.startTimeMs,
@@ -99,7 +102,8 @@ class RecordingScheduleManager private constructor(context: Context) {
                             startHour = sH,
                             startMinute = sM,
                             endHour = eH,
-                            endMinute = eM
+                            endMinute = eM,
+                            timeZoneId = normalizedTzId
                         )
                     }
                     raw.endTimeMs <= now -> {
@@ -107,9 +111,9 @@ class RecordingScheduleManager private constructor(context: Context) {
                         continue
                     }
                     raw.startTimeMs <= now -> {
-                        raw.copy(enabled = false)
+                        raw.copy(enabled = false, timeZoneId = normalizedTzId)
                     }
-                    else -> raw
+                    else -> raw.copy(timeZoneId = normalizedTzId)
                 }
                 cancelStartAlarmOnly(normalized.id)
                 store.upsert(normalized)
@@ -268,6 +272,7 @@ class RecordingScheduleManager private constructor(context: Context) {
         endMinute: Int,
         repeatDays: Set<Int> = emptySet(),
         playAudio: Boolean = false,
+        timeZoneId: String? = null,
         existingScheduleId: String? = null
     ): ScheduleResult {
         return try {
@@ -287,6 +292,8 @@ class RecordingScheduleManager private constructor(context: Context) {
             }
 
             val now = System.currentTimeMillis()
+            val normalizedTzId = RecordingScheduleTimeZoneHelper.normalizeTimeZoneId(timeZoneId)
+            val scheduleTz = RecordingScheduleTimeZoneHelper.resolveTimeZone(normalizedTzId)
             val validRepeatDays = repeatDays.filter { it in java.util.Calendar.SUNDAY..java.util.Calendar.SATURDAY }.toSet()
             val window = RecordingScheduleTimeCalculator.computeScheduleWindow(
                 selectedDateUtcMillis = selectedDateUtcMillis,
@@ -295,7 +302,8 @@ class RecordingScheduleManager private constructor(context: Context) {
                 endHour = endHour,
                 endMinute = endMinute,
                 repeatDays = validRepeatDays,
-                nowMs = now
+                nowMs = now,
+                timeZone = scheduleTz
             )
             val validationError = RecordingScheduleTimeCalculator.validateWindow(
                 window = window,
@@ -320,7 +328,8 @@ class RecordingScheduleManager private constructor(context: Context) {
                 playAudio = playAudio,
                 enabled = true,
                 id = existing?.id ?: existingScheduleId ?: java.util.UUID.randomUUID().toString(),
-                createdAtMs = existing?.createdAtMs ?: now
+                createdAtMs = existing?.createdAtMs ?: now,
+                timeZoneId = normalizedTzId
             )
 
             if (existing != null) {
@@ -338,7 +347,8 @@ class RecordingScheduleManager private constructor(context: Context) {
                 "${if (existing != null) "Updated" else "Scheduled"} recording [${schedule.id}] for '${schedule.stationName}' " +
                     "from ${schedule.startTimeMs} to ${schedule.endTimeMs} " +
                     "(duration=${schedule.durationMs / 1000L}s, repeating=${schedule.isRepeating}, days=${schedule.repeatDays}, " +
-                    "playAudio=${schedule.playAudio}, batteryUnrestricted=${isIgnoringBatteryOptimizations()})"
+                    "playAudio=${schedule.playAudio}, timeZone=${schedule.timeZoneId ?: "device"}, " +
+                    "batteryUnrestricted=${isIgnoringBatteryOptimizations()})"
             )
             ScheduleResult.Success(schedule)
         } catch (t: Throwable) {
@@ -377,8 +387,9 @@ class RecordingScheduleManager private constructor(context: Context) {
             }
 
             val now = System.currentTimeMillis()
-            val (sH, sM) = existing.effectiveStartHourMinute()
-            val (eH, eM) = existing.effectiveEndHourMinute()
+            val scheduleTz = existing.effectiveTimeZone()
+            val (sH, sM) = existing.effectiveStartHourMinute(scheduleTz)
+            val (eH, eM) = existing.effectiveEndHourMinute(scheduleTz)
             val nextWindow = when {
                 existing.isRepeating -> RecordingScheduleTimeCalculator.computeNextRepeatingWindow(
                     startHour = sH,
@@ -386,7 +397,8 @@ class RecordingScheduleManager private constructor(context: Context) {
                     endHour = eH,
                     endMinute = eM,
                     repeatDays = existing.repeatDays,
-                    nowMs = now
+                    nowMs = now,
+                    timeZone = scheduleTz
                 )
                 existing.startTimeMs > now + RecordingScheduleTimeCalculator.MIN_LEAD_TIME_MS &&
                     existing.endTimeMs > existing.startTimeMs -> ScheduleWindow(
@@ -399,7 +411,8 @@ class RecordingScheduleManager private constructor(context: Context) {
                     startMinute = sM,
                     endHour = eH,
                     endMinute = eM,
-                    nowMs = now
+                    nowMs = now,
+                    timeZone = scheduleTz
                 )
             }
 
@@ -545,15 +558,17 @@ class RecordingScheduleManager private constructor(context: Context) {
                     }
                 } else if (schedule.startTimeMs > now) {
                     val targetSchedule = if (schedule.isRepeating) {
-                        val (sH, sM) = schedule.effectiveStartHourMinute()
-                        val (eH, eM) = schedule.effectiveEndHourMinute()
+                        val scheduleTz = schedule.effectiveTimeZone()
+                        val (sH, sM) = schedule.effectiveStartHourMinute(scheduleTz)
+                        val (eH, eM) = schedule.effectiveEndHourMinute(scheduleTz)
                         val nextWindow = RecordingScheduleTimeCalculator.computeNextRepeatingWindow(
                             startHour = sH,
                             startMinute = sM,
                             endHour = eH,
                             endMinute = eM,
                             repeatDays = schedule.repeatDays,
-                            nowMs = now
+                            nowMs = now,
+                            timeZone = scheduleTz
                         )
                         if (nextWindow.startTimeMs != schedule.startTimeMs || nextWindow.endTimeMs != schedule.endTimeMs) {
                             schedule.copy(
@@ -780,15 +795,17 @@ class RecordingScheduleManager private constructor(context: Context) {
 
     private fun advanceOrRemoveSchedule(schedule: RecordingSchedule, referenceNowMs: Long) {
         if (schedule.isRepeating) {
-            val (sH, sM) = schedule.effectiveStartHourMinute()
-            val (eH, eM) = schedule.effectiveEndHourMinute()
+            val scheduleTz = schedule.effectiveTimeZone()
+            val (sH, sM) = schedule.effectiveStartHourMinute(scheduleTz)
+            val (eH, eM) = schedule.effectiveEndHourMinute(scheduleTz)
             val nextWindow = RecordingScheduleTimeCalculator.computeNextRepeatingWindow(
                 startHour = sH,
                 startMinute = sM,
                 endHour = eH,
                 endMinute = eM,
                 repeatDays = schedule.repeatDays,
-                nowMs = referenceNowMs
+                nowMs = referenceNowMs,
+                timeZone = scheduleTz
             )
             val updated = schedule.copy(
                 startTimeMs = nextWindow.startTimeMs,

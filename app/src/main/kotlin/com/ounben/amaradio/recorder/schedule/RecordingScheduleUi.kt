@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -47,9 +48,11 @@ import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.Schedule
@@ -155,6 +158,7 @@ import kotlinx.coroutines.delay
 import java.text.DateFormatSymbols
 import java.util.Calendar
 import java.util.Locale
+import java.util.TimeZone
 import kotlin.time.Duration.Companion.milliseconds
 
 /**
@@ -536,36 +540,104 @@ private fun RecordingScheduleCard(
     val deleteLabel = stringResource(R.string.action_delete)
     val repeatLabel = stringResource(R.string.image_button_repeat)
     val playAudioLabel = stringResource(R.string.label_play_audio)
+    val deviceEquivalentTemplate = stringResource(R.string.schedule_recording_tz_device_equivalent)
 
-    val clockRange = remember(schedule, is24Hour, locale) {
-        val startHm = schedule.effectiveStartHourMinute()
-        val endHm = schedule.effectiveEndHourMinute()
+    val scheduleTimeZone = remember(schedule.timeZoneId) {
+        schedule.effectiveTimeZone()
+    }
+    val isCustomTimeZone = remember(schedule.timeZoneId) {
+        schedule.hasCustomTimeZone && !RecordingScheduleTimeZoneHelper.isSameTimeZone(schedule.timeZoneId)
+    }
+    val weekdayFullNames = remember(locale) {
+        try {
+            DateFormatSymbols.getInstance(locale).weekdays
+        } catch (_: Throwable) {
+            emptyArray()
+        }
+    }
+
+    val clockRange = remember(schedule, is24Hour, locale, scheduleTimeZone) {
+        val startHm = schedule.effectiveStartHourMinute(scheduleTimeZone)
+        val endHm = schedule.effectiveEndHourMinute(scheduleTimeZone)
         val startClock = RecordingScheduleTimeCalculator.formatClockTime(startHm.first, startHm.second, is24Hour, locale)
         val endClock = RecordingScheduleTimeCalculator.formatClockTime(endHm.first, endHm.second, is24Hour, locale)
         "$startClock – $endClock"
     }
 
-    val scheduleDetail = remember(schedule, weekdayShortLabels, locale) {
-        RecordingScheduleTimeCalculator.formatScheduleDetail(schedule, weekdayShortLabels, locale)
+    val scheduleDetail = remember(schedule, weekdayShortLabels, locale, scheduleTimeZone) {
+        RecordingScheduleTimeCalculator.formatScheduleDetail(schedule, weekdayShortLabels, locale, scheduleTimeZone)
     }
     val durationText = remember(schedule.durationMs, locale) {
         formatAccessibleDuration(schedule.durationMs, locale)
     }
-    val accessibleWindow = remember(schedule, repeatLabel, locale) {
+    val tzShortLabel = remember(schedule.timeZoneId, schedule.startTimeMs, isCustomTimeZone) {
+        if (isCustomTimeZone) {
+            RecordingScheduleTimeZoneHelper.formatShortLabel(
+                timeZoneId = schedule.timeZoneId,
+                atMillis = schedule.startTimeMs
+            )
+        } else {
+            null
+        }
+    }
+    val localConversion = remember(
+        schedule.startTimeMs,
+        schedule.endTimeMs,
+        schedule.isRepeating,
+        schedule.repeatDays,
+        scheduleTimeZone,
+        isCustomTimeZone,
+        is24Hour,
+        locale,
+        weekdayShortLabels
+    ) {
+        if (isCustomTimeZone) {
+            RecordingScheduleTimeZoneHelper.formatDeviceLocalWindow(
+                startTimeMs = schedule.startTimeMs,
+                endTimeMs = schedule.endTimeMs,
+                isRepeating = schedule.isRepeating,
+                scheduleTimeZone = scheduleTimeZone,
+                is24Hour = is24Hour,
+                locale = locale,
+                repeatDays = schedule.repeatDays,
+                weekdayShortLabels = weekdayShortLabels,
+                weekdayFullNames = weekdayFullNames
+            )
+        } else {
+            null
+        }
+    }
+    val accessibleWindow = remember(schedule, repeatLabel, locale, scheduleTimeZone) {
         RecordingScheduleTimeCalculator.formatScheduleAccessibility(
             context = context,
             schedule = schedule,
             repeatPrefix = repeatLabel,
-            locale = locale
+            locale = locale,
+            timeZone = scheduleTimeZone
         )
     }
     val timeSummaryDesc = buildString {
-        append("$accessibleWindow, $durationText, ${schedule.stationName}")
+        append(accessibleWindow)
+        if (localConversion != null) {
+            append(", ")
+            append(
+                try {
+                    String.format(locale, deviceEquivalentTemplate, localConversion.accessibleText)
+                } catch (_: Throwable) {
+                    localConversion.accessibleText
+                }
+            )
+        }
+        append(", $durationText, ${schedule.stationName}")
         if (schedule.playAudio) {
             append(", $playAudioLabel")
         }
     }
-    val switchDesc = "$scheduleLabel: $clockRange, ${schedule.stationName}"
+    val switchDesc = if (tzShortLabel != null) {
+        "$scheduleLabel: $clockRange, $tzShortLabel, ${schedule.stationName}"
+    } else {
+        "$scheduleLabel: $clockRange, ${schedule.stationName}"
+    }
     val stationEditDesc = "${schedule.stationName}, $clockRange"
     val deleteDesc = "$deleteLabel: $clockRange, ${schedule.stationName}"
     val contentColor = if (schedule.enabled) {
@@ -638,6 +710,38 @@ private fun RecordingScheduleCard(
                                 contentDescription = null,
                                 tint = if (schedule.enabled) AmaradioAmber else contentColor,
                                 modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                    if (tzShortLabel != null) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        val tzInfoLine = if (localConversion != null) {
+                            val localPart = try {
+                                String.format(locale, deviceEquivalentTemplate, localConversion.visualText)
+                            } catch (_: Throwable) {
+                                localConversion.visualText
+                            }
+                            "$tzShortLabel · $localPart"
+                        } else {
+                            tzShortLabel
+                        }
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Public,
+                                contentDescription = null,
+                                tint = if (schedule.enabled) AmaradioAmber else contentColor,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Text(
+                                text = tzInfoLine,
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.Medium,
+                                color = if (schedule.enabled) AmaradioAmber else contentColor,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
@@ -768,12 +872,13 @@ fun RecordingScheduleEditorSheet(
     }
 
     val initialSelection = remember(editingSchedule) {
-        val defaultSelection = RecordingScheduleTimeCalculator.defaultSelection()
+        val initialTz = editingSchedule?.effectiveTimeZone() ?: TimeZone.getDefault()
+        val defaultSelection = RecordingScheduleTimeCalculator.defaultSelection(timeZone = initialTz)
         if (editingSchedule == null) {
             defaultSelection
         } else {
-            val startHm = editingSchedule.effectiveStartHourMinute()
-            val endHm = editingSchedule.effectiveEndHourMinute()
+            val startHm = editingSchedule.effectiveStartHourMinute(initialTz)
+            val endHm = editingSchedule.effectiveEndHourMinute(initialTz)
             val now = System.currentTimeMillis()
             val oneShotDateUtc = if (!editingSchedule.isRepeating) {
                 val baseMs = if (editingSchedule.startTimeMs > now + RecordingScheduleTimeCalculator.MIN_LEAD_TIME_MS) {
@@ -784,10 +889,11 @@ fun RecordingScheduleEditorSheet(
                         startMinute = startHm.second,
                         endHour = endHm.first,
                         endMinute = endHm.second,
-                        nowMs = now
+                        nowMs = now,
+                        timeZone = initialTz
                     ).startTimeMs
                 }
-                RecordingScheduleTimeCalculator.dateUtcMillisFromLocalTimestamp(baseMs)
+                RecordingScheduleTimeCalculator.dateUtcMillisFromLocalTimestamp(baseMs, timeZone = initialTz)
             } else {
                 defaultSelection.dateUtcMillis
             }
@@ -809,10 +915,17 @@ fun RecordingScheduleEditorSheet(
     var selectedStation by remember(editingSchedule?.id, initialStation) {
         mutableStateOf(editingSchedule?.toDataRadioStation() ?: initialStation)
     }
+    var selectedTimeZoneId by remember(editingSchedule?.id) {
+        mutableStateOf(editingSchedule?.timeZoneId)
+    }
+    val activeTimeZone = remember(selectedTimeZoneId) {
+        RecordingScheduleTimeZoneHelper.resolveTimeZone(selectedTimeZoneId)
+    }
     var selectedDateUtcMillis by remember(editingSchedule?.id) {
+        val initialTz = editingSchedule?.effectiveTimeZone() ?: TimeZone.getDefault()
         mutableLongStateOf(
             initialSelection.dateUtcMillis.coerceAtLeast(
-                RecordingScheduleTimeCalculator.todayUtcMidnightMillis()
+                RecordingScheduleTimeCalculator.todayUtcMidnightMillis(timeZone = initialTz)
             )
         )
     }
@@ -854,9 +967,29 @@ fun RecordingScheduleEditorSheet(
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     var showStationPicker by remember { mutableStateOf(false) }
+    var showTimeZonePicker by remember { mutableStateOf(false) }
     var showDatePicker by remember { mutableStateOf(false) }
     var showStartTimePicker by remember { mutableStateOf(false) }
     var showDeleteConfirm by remember { mutableStateOf(false) }
+
+    val stationTzSuggestion = remember(
+        selectedStation?.StationUuid,
+        selectedStation?.CountryCode,
+        selectedStation?.State
+    ) {
+        RecordingScheduleTimeZoneHelper.suggestStationTimeZones(selectedStation)
+    }
+
+    fun applyTimeZoneSelection(newTimeZoneId: String?) {
+        val normalized = RecordingScheduleTimeZoneHelper.normalizeTimeZoneId(newTimeZoneId)
+        selectedTimeZoneId = normalized
+        val nextTz = RecordingScheduleTimeZoneHelper.resolveTimeZone(normalized)
+        val minDateInNextTz = RecordingScheduleTimeCalculator.todayUtcMidnightMillis(timeZone = nextTz)
+        if (selectedDateUtcMillis < minDateInNextTz) {
+            selectedDateUtcMillis = minDateInNextTz
+        }
+        errorMessage = null
+    }
 
     val weekdayShortLabels = stringArrayResource(R.array.weekdays).toList()
     val weekdayFullNames = remember(locale) {
@@ -888,6 +1021,11 @@ fun RecordingScheduleEditorSheet(
     val endTimeLabel = stringResource(R.string.label_end_time)
     val durationLabel = stringResource(R.string.label_duration)
     val minutesLabel = stringResource(R.string.label_minutes)
+    val timeZoneLabel = stringResource(R.string.label_time_zone)
+    val deviceTimeLabel = stringResource(R.string.schedule_recording_tz_device)
+    val stationTimeLabel = stringResource(R.string.schedule_recording_tz_station)
+    val stationTimeWithNameTemplate = stringResource(R.string.schedule_recording_tz_station_with_name)
+    val deviceEquivalentTemplate = stringResource(R.string.schedule_recording_tz_device_equivalent)
 
     val parsedDurationMinutes: Int = durationMinutesText.toIntOrNull() ?: 0
     val durationError: String? = when {
@@ -909,20 +1047,22 @@ fun RecordingScheduleEditorSheet(
     val endHour = endHourMinute.first
     val endMinute = endHourMinute.second
 
-    val computedWindow = remember(selectedDateUtcMillis, startHour, startMinute, endHour, endMinute, repeatDays) {
+    val computedWindow = remember(selectedDateUtcMillis, startHour, startMinute, endHour, endMinute, repeatDays, activeTimeZone) {
         RecordingScheduleTimeCalculator.computeScheduleWindow(
             selectedDateUtcMillis = selectedDateUtcMillis,
             startHour = startHour,
             startMinute = startMinute,
             endHour = endHour,
             endMinute = endMinute,
-            repeatDays = repeatDays
+            repeatDays = repeatDays,
+            timeZone = activeTimeZone
         )
     }
     val isOneShotStartInPast = !isRepeating && RecordingScheduleTimeCalculator.isStartInPast(
         selectedDateUtcMillis = selectedDateUtcMillis,
         startHour = startHour,
-        startMinute = startMinute
+        startMinute = startMinute,
+        timeZone = activeTimeZone
     )
 
     val formattedDate = remember(selectedDateUtcMillis, locale) {
@@ -937,11 +1077,11 @@ fun RecordingScheduleEditorSheet(
     val formattedEnd = remember(endHour, endMinute, is24Hour, locale) {
         RecordingScheduleTimeCalculator.formatClockTime(endHour, endMinute, is24Hour, locale)
     }
-    val formattedEndDate = remember(computedWindow.endTimeMs, locale) {
-        RecordingScheduleTimeCalculator.formatLocalDate(computedWindow.endTimeMs, locale)
+    val formattedEndDate = remember(computedWindow.endTimeMs, locale, activeTimeZone) {
+        RecordingScheduleTimeCalculator.formatLocalDate(computedWindow.endTimeMs, locale, activeTimeZone)
     }
-    val accessibleEndDate = remember(computedWindow.endTimeMs, locale) {
-        RecordingScheduleTimeCalculator.formatAccessibleLocalDate(computedWindow.endTimeMs, locale)
+    val accessibleEndDate = remember(computedWindow.endTimeMs, locale, activeTimeZone) {
+        RecordingScheduleTimeCalculator.formatAccessibleLocalDate(computedWindow.endTimeMs, locale, activeTimeZone)
     }
     val durationText = remember(effectiveDurationMinutes, locale) {
         RecordingScheduleTimeCalculator.formatAccessibleMinutes(effectiveDurationMinutes, locale)
@@ -951,6 +1091,47 @@ fun RecordingScheduleEditorSheet(
         stringResource(R.string.schedule_recording_next_day_note, formattedEndDate)
     } else {
         null
+    }
+    val localConversion = remember(
+        computedWindow.startTimeMs,
+        computedWindow.endTimeMs,
+        isRepeating,
+        selectedTimeZoneId,
+        repeatDays,
+        activeTimeZone,
+        is24Hour,
+        locale,
+        weekdayShortLabels
+    ) {
+        if (selectedTimeZoneId == null) {
+            null
+        } else {
+            RecordingScheduleTimeZoneHelper.formatDeviceLocalWindow(
+                startTimeMs = computedWindow.startTimeMs,
+                endTimeMs = computedWindow.endTimeMs,
+                isRepeating = isRepeating,
+                scheduleTimeZone = activeTimeZone,
+                is24Hour = is24Hour,
+                locale = locale,
+                repeatDays = repeatDays,
+                weekdayShortLabels = weekdayShortLabels,
+                weekdayFullNames = weekdayFullNames
+            )
+        }
+    }
+    val localConversionVisual = localConversion?.let { preview ->
+        try {
+            String.format(locale, deviceEquivalentTemplate, preview.visualText)
+        } catch (_: Throwable) {
+            preview.visualText
+        }
+    }
+    val localConversionAccessible = localConversion?.let { preview ->
+        try {
+            String.format(locale, deviceEquivalentTemplate, preview.accessibleText)
+        } catch (_: Throwable) {
+            preview.accessibleText
+        }
     }
     val endDisplayValue = if (isRepeating) {
         formattedEnd
@@ -973,6 +1154,10 @@ fun RecordingScheduleEditorSheet(
         }
         append(". ")
         append(durationSummaryText)
+        if (localConversionAccessible != null) {
+            append(". ")
+            append(localConversionAccessible)
+        }
     }
 
     val displayedError = errorMessage ?: durationError ?: if (isOneShotStartInPast) errPastTime else null
@@ -1098,6 +1283,176 @@ fun RecordingScheduleEditorSheet(
                     showStationPicker = true
                 }
             )
+
+            // Time Zone Selector (placed before Date & Time so TalkBack reading order matches time interpretation)
+            val deviceTzShort = remember(computedWindow.startTimeMs) {
+                RecordingScheduleTimeZoneHelper.formatShortLabel(null, computedWindow.startTimeMs)
+            }
+            val deviceTzAccessible = remember(computedWindow.startTimeMs, locale) {
+                RecordingScheduleTimeZoneHelper.formatAccessibleLabel(null, computedWindow.startTimeMs, locale)
+            }
+            val activeTzDisplay = remember(selectedTimeZoneId, computedWindow.startTimeMs, deviceTimeLabel, deviceTzShort) {
+                if (selectedTimeZoneId == null) {
+                    "$deviceTimeLabel · $deviceTzShort"
+                } else {
+                    RecordingScheduleTimeZoneHelper.formatShortLabel(selectedTimeZoneId, computedWindow.startTimeMs)
+                }
+            }
+            val activeTzAccessible = remember(selectedTimeZoneId, computedWindow.startTimeMs, locale, deviceTimeLabel, deviceTzAccessible) {
+                if (selectedTimeZoneId == null) {
+                    "$deviceTimeLabel, $deviceTzAccessible"
+                } else {
+                    RecordingScheduleTimeZoneHelper.formatAccessibleLabel(selectedTimeZoneId, computedWindow.startTimeMs, locale)
+                }
+            }
+            val hasDifferentStationZone = remember(stationTzSuggestion) {
+                stationTzSuggestion.candidateZoneIds.any { !RecordingScheduleTimeZoneHelper.isSameTimeZone(it) }
+            }
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                ScheduleSelectorRow(
+                    icon = Icons.Default.Public,
+                    label = timeZoneLabel,
+                    value = activeTzDisplay,
+                    accessibleValue = activeTzAccessible,
+                    valueColor = if (selectedTimeZoneId != null) AmaradioAmber else null,
+                    onClick = {
+                        errorMessage = null
+                        showTimeZonePicker = true
+                    }
+                )
+
+                if (hasDifferentStationZone) {
+                    val recommendedZoneId = stationTzSuggestion.recommendedZoneId
+                    val isDeviceSelected = selectedTimeZoneId == null
+                    val isStationSelected = if (recommendedZoneId != null) {
+                        selectedTimeZoneId == recommendedZoneId
+                    } else {
+                        selectedTimeZoneId != null && selectedTimeZoneId in stationTzSuggestion.candidateZoneIds
+                    }
+                    val stationChipText = when {
+                        recommendedZoneId != null -> try {
+                            String.format(
+                                locale,
+                                stationTimeWithNameTemplate,
+                                RecordingScheduleTimeZoneHelper.cityNameOf(recommendedZoneId)
+                            )
+                        } catch (_: Throwable) {
+                            stationTimeLabel
+                        }
+                        isStationSelected && selectedTimeZoneId != null -> try {
+                            String.format(
+                                locale,
+                                stationTimeWithNameTemplate,
+                                RecordingScheduleTimeZoneHelper.cityNameOf(selectedTimeZoneId!!)
+                            )
+                        } catch (_: Throwable) {
+                            stationTimeLabel
+                        }
+                        else -> stationTimeLabel
+                    }
+                    val deviceChipDesc = "$timeZoneLabel: $deviceTimeLabel, $deviceTzAccessible"
+                    val stationChipDesc = if (recommendedZoneId != null) {
+                        "$timeZoneLabel: $stationTimeLabel, ${
+                            RecordingScheduleTimeZoneHelper.formatAccessibleLabel(
+                                recommendedZoneId,
+                                computedWindow.startTimeMs,
+                                locale
+                            )
+                        }"
+                    } else {
+                        "$timeZoneLabel: $stationTimeLabel, ${stringResource(R.string.schedule_recording_tz_picker_title)}"
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        FilterChip(
+                            selected = isDeviceSelected,
+                            onClick = { applyTimeZoneSelection(null) },
+                            label = {
+                                Text(
+                                    text = deviceTimeLabel,
+                                    fontWeight = if (isDeviceSelected) FontWeight.Bold else FontWeight.Medium,
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.clearAndSetSemantics {}
+                                )
+                            },
+                            shape = RoundedCornerShape(8.dp),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = isDeviceSelected,
+                                borderColor = MaterialTheme.colorScheme.outline,
+                                selectedBorderColor = AmaradioAmber,
+                                borderWidth = 1.dp,
+                                selectedBorderWidth = 1.dp
+                            ),
+                            colors = FilterChipDefaults.filterChipColors(
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                labelColor = MaterialTheme.colorScheme.onSurface,
+                                selectedContainerColor = AmaradioAmber,
+                                selectedLabelColor = Color.Black
+                            ),
+                            horizontalArrangement = Arrangement.Center,
+                            contentPadding = PaddingValues(horizontal = 8.dp),
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp)
+                                .semantics {
+                                    contentDescription = deviceChipDesc
+                                }
+                        )
+                        FilterChip(
+                            selected = isStationSelected,
+                            onClick = {
+                                if (recommendedZoneId != null) {
+                                    applyTimeZoneSelection(recommendedZoneId)
+                                } else {
+                                    errorMessage = null
+                                    showTimeZonePicker = true
+                                }
+                            },
+                            label = {
+                                Text(
+                                    text = stationChipText,
+                                    fontWeight = if (isStationSelected) FontWeight.Bold else FontWeight.Medium,
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.clearAndSetSemantics {}
+                                )
+                            },
+                            shape = RoundedCornerShape(8.dp),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = isStationSelected,
+                                borderColor = MaterialTheme.colorScheme.outline,
+                                selectedBorderColor = AmaradioAmber,
+                                borderWidth = 1.dp,
+                                selectedBorderWidth = 1.dp
+                            ),
+                            colors = FilterChipDefaults.filterChipColors(
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                labelColor = MaterialTheme.colorScheme.onSurface,
+                                selectedContainerColor = AmaradioAmber,
+                                selectedLabelColor = Color.Black
+                            ),
+                            horizontalArrangement = Arrangement.Center,
+                            contentPadding = PaddingValues(horizontal = 8.dp),
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp)
+                                .semantics {
+                                    contentDescription = stationChipDesc
+                                }
+                        )
+                    }
+                }
+            }
 
             // Start Date Selector (disabled when weekly repeat is active; full weekday announced to TalkBack)
             ScheduleSelectorRow(
@@ -1310,6 +1665,14 @@ fun RecordingScheduleEditorSheet(
                     if (nextDayNoteText != null) {
                         Text(
                             text = nextDayNoteText,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = AmaradioAmber,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                    if (localConversionVisual != null) {
+                        Text(
+                            text = localConversionVisual,
                             style = MaterialTheme.typography.bodySmall,
                             color = AmaradioAmber,
                             fontWeight = FontWeight.SemiBold
@@ -1536,6 +1899,7 @@ fun RecordingScheduleEditorSheet(
                                         endMinute = endMinute,
                                         repeatDays = repeatDays,
                                         playAudio = playAudio,
+                                        timeZoneId = selectedTimeZoneId,
                                         existingScheduleId = editingSchedule?.id
                                     )
                                 ) {
@@ -1613,9 +1977,27 @@ fun RecordingScheduleEditorSheet(
         )
     }
 
+    if (showTimeZonePicker) {
+        ScheduleTimeZonePickerDialog(
+            selectedTimeZoneId = selectedTimeZoneId,
+            stationSuggestion = stationTzSuggestion,
+            referenceTimeMs = computedWindow.startTimeMs,
+            locale = locale,
+            onSelect = { chosenZoneId ->
+                applyTimeZoneSelection(chosenZoneId)
+                showTimeZonePicker = false
+            },
+            onDismiss = { showTimeZonePicker = false }
+        )
+    }
+
     if (showDatePicker) {
-        val todayUtcMillis = remember { RecordingScheduleTimeCalculator.todayUtcMidnightMillis() }
-        val currentYear = remember { Calendar.getInstance().get(Calendar.YEAR) }
+        val todayUtcMillis = remember(activeTimeZone) {
+            RecordingScheduleTimeCalculator.todayUtcMidnightMillis(timeZone = activeTimeZone)
+        }
+        val currentYear = remember(activeTimeZone) {
+            Calendar.getInstance(activeTimeZone).get(Calendar.YEAR)
+        }
         val selectableDates = remember(todayUtcMillis, currentYear) {
             object : SelectableDates {
                 override fun isSelectableDate(utcTimeMillis: Long): Boolean =
@@ -1720,7 +2102,13 @@ fun RecordingScheduleEditorSheet(
             is24Hour = is24Hour,
             validateTime = if (!isRepeating) {
                 { hour, minute ->
-                    if (RecordingScheduleTimeCalculator.isStartInPast(selectedDateUtcMillis, hour, minute)) {
+                    if (RecordingScheduleTimeCalculator.isStartInPast(
+                            selectedDateUtcMillis = selectedDateUtcMillis,
+                            startHour = hour,
+                            startMinute = minute,
+                            timeZone = activeTimeZone
+                        )
+                    ) {
                         errPastTime
                     } else {
                         null
@@ -2648,6 +3036,355 @@ internal fun ScheduleStationPickerDialog(
                 )
             }
         }
+    )
+}
+
+@Composable
+private fun ScheduleTimeZonePickerDialog(
+    selectedTimeZoneId: String?,
+    stationSuggestion: StationTimeZoneSuggestion,
+    referenceTimeMs: Long,
+    locale: Locale,
+    onSelect: (String?) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val focusManager = LocalFocusManager.current
+    var searchQuery by remember { mutableStateOf("") }
+
+    val deviceTimeLabel = stringResource(R.string.schedule_recording_tz_device)
+    val stationSectionLabel = stringResource(R.string.schedule_recording_tz_section_station)
+    val allSectionLabel = stringResource(R.string.schedule_recording_tz_section_all)
+
+    val deviceTzShort = remember(referenceTimeMs) {
+        RecordingScheduleTimeZoneHelper.formatShortLabel(null, referenceTimeMs)
+    }
+    val deviceTzAccessible = remember(referenceTimeMs, locale) {
+        RecordingScheduleTimeZoneHelper.formatAccessibleLabel(null, referenceTimeMs, locale)
+    }
+    val deviceSearchable = remember(deviceTimeLabel, deviceTzShort, deviceTzAccessible, locale) {
+        "$deviceTimeLabel $deviceTzShort $deviceTzAccessible ${TimeZone.getDefault().id}".lowercase(locale)
+    }
+
+    val allOptions = remember(referenceTimeMs, locale) {
+        RecordingScheduleTimeZoneHelper.allSelectableTimeZones(referenceTimeMs, locale)
+    }
+    val stationOptions = remember(stationSuggestion, referenceTimeMs, locale) {
+        stationSuggestion.candidateZoneIds.mapNotNull { zoneId ->
+            RecordingScheduleTimeZoneHelper.buildTimeZoneOption(zoneId, referenceTimeMs, locale)
+        }
+    }
+
+    val trimmedQuery = searchQuery.trim()
+    val showDeviceOption = remember(trimmedQuery, deviceSearchable, locale) {
+        trimmedQuery.isEmpty() || deviceSearchable.contains(trimmedQuery.lowercase(locale))
+    }
+    val filteredAllOptions = remember(allOptions, trimmedQuery, locale) {
+        if (trimmedQuery.isEmpty()) {
+            allOptions
+        } else {
+            allOptions.filter { RecordingScheduleTimeZoneHelper.matchesQuery(it, trimmedQuery, locale) }
+        }
+    }
+
+    val stationOptionIds = remember(stationOptions) { stationOptions.map { it.id }.toSet() }
+    val remainingAllOptions = remember(filteredAllOptions, trimmedQuery, stationOptionIds) {
+        if (trimmedQuery.isEmpty() && stationOptionIds.isNotEmpty()) {
+            filteredAllOptions.filterNot { it.id in stationOptionIds }
+        } else {
+            filteredAllOptions
+        }
+    }
+
+    val listState = rememberLazyListState()
+    val firstItemFocusRequester = remember { FocusRequester() }
+    val lastItemFocusRequester = remember { FocusRequester() }
+
+    LaunchedEffect(trimmedQuery) {
+        listState.scrollToItem(0)
+    }
+
+    val totalSelectableCount = (if (showDeviceOption) 1 else 0) +
+        (if (trimmedQuery.isEmpty()) stationOptions.size else 0) +
+        remainingAllOptions.size
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surface,
+        titleContentColor = MaterialTheme.colorScheme.onSurface,
+        textContentColor = MaterialTheme.colorScheme.onSurface,
+        tonalElevation = 0.dp,
+        title = {
+            Text(
+                text = stringResource(R.string.schedule_recording_tz_picker_title),
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.semantics { heading() }
+            )
+        },
+        text = {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    placeholder = { Text(stringResource(R.string.searchpreference_search)) },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Default.Search,
+                            contentDescription = null,
+                            tint = AmaradioAmber
+                        )
+                    },
+                    trailingIcon = if (searchQuery.isNotEmpty()) {
+                        {
+                            IconButton(onClick = { searchQuery = "" }) {
+                                Icon(
+                                    imageVector = Icons.Default.Clear,
+                                    contentDescription = stringResource(R.string.accessibility_clear_text),
+                                    tint = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                    } else {
+                        null
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(8.dp),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = AmaradioAmber,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        cursorColor = AmaradioAmber
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .disableAutofillContextMenu()
+                )
+
+                if (totalSelectableCount == 0) {
+                    Text(
+                        text = stringResource(R.string.searchpreference_no_results),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier
+                            .padding(vertical = 12.dp)
+                            .semantics { liveRegion = LiveRegionMode.Polite }
+                    )
+                } else {
+                    BindListScrollRangeAccessibility(
+                        listState = listState,
+                        enabled = totalSelectableCount > 0
+                    )
+                    var runningIndex = 0
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        LazyColumn(
+                            state = listState,
+                            contentPadding = if (totalSelectableCount > 1) {
+                                PaddingValues(bottom = 112.dp)
+                            } else {
+                                PaddingValues(0.dp)
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(max = 360.dp)
+                                .verticalScrollbar(listState)
+                        ) {
+                            if (showDeviceOption) {
+                                val itemIdx = runningIndex++
+                                val isSelected = selectedTimeZoneId == null
+                                item(key = "tz_device") {
+                                    TimeZonePickerOptionRow(
+                                        headline = deviceTimeLabel,
+                                        supporting = deviceTzShort,
+                                        accessibleDescription = "$deviceTimeLabel, $deviceTzAccessible",
+                                        isSelected = isSelected,
+                                        listIndex = itemIdx,
+                                        modifier = when {
+                                            totalSelectableCount <= 1 -> Modifier
+                                            itemIdx == 0 -> Modifier.focusRequester(firstItemFocusRequester)
+                                            itemIdx == totalSelectableCount - 1 -> Modifier.focusRequester(lastItemFocusRequester)
+                                            else -> Modifier
+                                        },
+                                        onClick = { onSelect(null) }
+                                    )
+                                }
+                            }
+
+                            if (trimmedQuery.isEmpty() && stationOptions.isNotEmpty()) {
+                                item(key = "tz_header_station") {
+                                    Text(
+                                        text = stationSectionLabel,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = AmaradioAmber,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                                            .semantics { heading() }
+                                    )
+                                }
+                                val stationStartIdx = runningIndex
+                                runningIndex += stationOptions.size
+                                itemsIndexed(
+                                    items = stationOptions,
+                                    key = { _, opt -> "tz_station_${opt.id}" }
+                                ) { offset, option ->
+                                    val itemIdx = stationStartIdx + offset
+                                    val isSelected = selectedTimeZoneId == option.id
+                                    val accessibleDesc = RecordingScheduleTimeZoneHelper.formatAccessibleLabel(
+                                        option.id,
+                                        referenceTimeMs,
+                                        locale
+                                    )
+                                    TimeZonePickerOptionRow(
+                                        headline = option.city,
+                                        supporting = "${option.displayName} · ${option.utcOffsetLabel}",
+                                        accessibleDescription = accessibleDesc,
+                                        isSelected = isSelected,
+                                        listIndex = itemIdx,
+                                        modifier = when {
+                                            totalSelectableCount <= 1 -> Modifier
+                                            itemIdx == 0 -> Modifier.focusRequester(firstItemFocusRequester)
+                                            itemIdx == totalSelectableCount - 1 -> Modifier.focusRequester(lastItemFocusRequester)
+                                            else -> Modifier
+                                        },
+                                        onClick = { onSelect(option.id) }
+                                    )
+                                }
+                            }
+
+                            if (remainingAllOptions.isNotEmpty()) {
+                                if (trimmedQuery.isEmpty()) {
+                                    item(key = "tz_header_all") {
+                                        Text(
+                                            text = allSectionLabel,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                                                .semantics { heading() }
+                                        )
+                                    }
+                                }
+                                val allStartIdx = runningIndex
+                                itemsIndexed(
+                                    items = remainingAllOptions,
+                                    key = { _, opt -> "tz_all_${opt.id}" }
+                                ) { offset, option ->
+                                    val itemIdx = allStartIdx + offset
+                                    val isSelected = selectedTimeZoneId == option.id
+                                    val accessibleDesc = RecordingScheduleTimeZoneHelper.formatAccessibleLabel(
+                                        option.id,
+                                        referenceTimeMs,
+                                        locale
+                                    )
+                                    TimeZonePickerOptionRow(
+                                        headline = option.city,
+                                        supporting = "${option.displayName} · ${option.utcOffsetLabel}",
+                                        accessibleDescription = accessibleDesc,
+                                        isSelected = isSelected,
+                                        listIndex = itemIdx,
+                                        modifier = when {
+                                            totalSelectableCount <= 1 -> Modifier
+                                            itemIdx == 0 -> Modifier.focusRequester(firstItemFocusRequester)
+                                            itemIdx == totalSelectableCount - 1 -> Modifier.focusRequester(lastItemFocusRequester)
+                                            else -> Modifier
+                                        },
+                                        onClick = { onSelect(option.id) }
+                                    )
+                                }
+                            }
+                        }
+
+                        if (totalSelectableCount > 1) {
+                            DialogScrollNavigationRow(
+                                listState = listState,
+                                firstItemFocusRequester = firstItemFocusRequester,
+                                lastItemFocusRequester = lastItemFocusRequester,
+                                modifier = Modifier
+                                    .align(Alignment.BottomEnd)
+                                    .padding(end = 8.dp, bottom = 8.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+            ) {
+                Text(
+                    text = stringResource(R.string.label_button_cancel),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    )
+}
+
+@Composable
+private fun TimeZonePickerOptionRow(
+    headline: String,
+    supporting: String,
+    accessibleDescription: String,
+    isSelected: Boolean,
+    listIndex: Int,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    ListItem(
+        headlineContent = {
+            Text(
+                text = headline,
+                color = if (isSelected) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
+                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.clearAndSetSemantics {}
+            )
+        },
+        supportingContent = {
+            Text(
+                text = supporting,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.clearAndSetSemantics {}
+            )
+        },
+        trailingContent = if (isSelected) {
+            {
+                Icon(
+                    imageVector = Icons.Filled.Check,
+                    contentDescription = null,
+                    tint = AmaradioAmber
+                )
+            }
+        } else {
+            null
+        },
+        modifier = modifier
+            .heightIn(min = 52.dp)
+            .listItemSemantics(listIndex)
+            .semantics(mergeDescendants = true) {
+                contentDescription = accessibleDescription
+            }
+            .selectable(
+                selected = isSelected,
+                role = Role.RadioButton,
+                onClick = onClick
+            ),
+        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
     )
 }
 
