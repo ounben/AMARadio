@@ -3,6 +3,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.71] - 2026-12-27
+### Added
+- **Scheduled Recording Time Zone Support (#207, FOSS)**: Added IANA time zone support for scheduled recordings (`RecordingScheduleTimeZoneHelper.kt`, `RecordingScheduleModel.kt`, `RecordingScheduleCoordinator.kt`, `RecordingScheduleUi.kt`, `RecordingScheduleUnitTest.kt`) with automatic station time zone suggestions from country/state metadata, searchable time zone picker, DST-safe scheduling, live device-local conversion previews, and full TalkBack announcements.
+- **Android Auto Shuffle & Favorite Actions**: Added Shuffle (honoring the main app's shuffle setting) and add-to-Favorites custom actions to the Android Auto media session (`MediaSessionCallback.kt`, `PlayerService.kt`).
+- **Show Favicons Setting (#102)**: Added a setting to enable or disable station favicons across the mobile app, TV settings, widgets, notifications, embedded recording tags, and Cast/FCast (`SettingsScreen.kt`, `SettingsViewModel.kt`, `TvSettingsScreen.kt`, `StationIconProvider.kt`, `Utils.kt`, `PlayerService.kt`, `WidgetImageLoader.kt`, `UtilsTest.kt`).
+- **Cast Backend "None" Option (#212)**: Added a `None` option alongside Google Cast and FCast in cast settings (`CastBackend.kt`, `CastManager.kt`, `UnifiedCastButton.kt`, `SettingsScreen.kt`, `SettingsViewModel.kt`, `TvSettingsScreen.kt`, `CastBackendTest.kt`) to completely hide and disable casting.
+
+### Changed
+- **Scheduled Recording & Alarm Editor UI**: Aligned `RecordingScheduleEditorSheet`, `ScheduleStationPickerDialog`, and `ScheduleTimeZonePickerDialog` to the AMARadio Filter dialog design with vertical scroll indicators, uniform field labels, `surfaceVariant` controls, and single-row weekday repeat buttons in both `RecordingScheduleUi.kt` and `RadioAlarmUi.kt`.
+- **Top Bar Order & Sleep Timer Placement**: Moved the Sleep Timer into the top overflow menu (showing remaining time and active amber highlight) and standardized top bar action order to Search, Recording, and Cast/FCast (`MainTopBar.kt`).
+- **ZIP Backup Import Confirmation**: Simplified ZIP backup import count messaging across mobile and TV import dialogs (`BackupManager.kt`, `ActivityMain.kt`, `FavoriteListDialogs.kt`, `AdaptiveDragAndDrop.kt`, `TvMainActivity.kt`, `values-*/strings.xml`).
+
+### Fixed
+- **Android Auto Voice Search & Station Search (#206 by @jmozmoz)**: Fixed voice search playback internal errors by caching resolved stations and adding `getOrLoadStationById` fallback; enabled Media3 library search commands and paged `onGetSearchResult`; fixed the `MEDIA_PLAY_FROM_SEARCH` intent filter and forwarding in `ActivityMain`; and improved voice query normalization (spelled-out callsigns, concatenated digits, trailing app-name cleanup, clickcount ranking, cold-start readiness, and empty-list fallback) with unit tests (`AMARadioBrowser.kt`, `MediaSessionCallback.kt`, `ActivityMain.kt`, `AndroidManifest.xml`, `AMARadioBrowserVoiceQueryTest.kt`).
+- **Android 15/17 Audio Silence After Pause & Background Resume (#213, #214)**: Released in-app `Equalizer` and `DynamicsProcessing` audio effect sessions symmetrically on `PlayState.Paused` and ensured `startForeground()` runs before `requestAudioFocus()` when resuming from background (`PlayerService.kt`, `InAppEqualizerManager.kt`, `DynamicRangeCompressorManager.kt`).
+- **Compose Text Field Autofill Context Menu Crash (#210)**: Prevented `IllegalStateException: LayoutNode should be attached to an owner` crashes on Android 17 (SDK 37) by filtering the Autofill action from Compose text field floating toolbars via `Modifier.disableAutofillContextMenu()` (`ComposeUtils.kt` and text input fields across app and TV dialogs).
+
 ## [1.70] - 2026-12-25
 ### Added
 - **Native Android TV / Google TV Interface (#205)**: Added a dedicated 10-foot Leanback experience (`TvMainActivity`, `TvAppShell`, `TvTheme`, `TvDiscoverScreen`, `TvSearchScreen`, `TvFavoritesScreen`, `TvHistoryScreen`, `TvRecordingsAndTimersScreen`, `TvSettingsScreen`, `TvDialogs`, `TvAudioAndDeviceDialogs`, `TvTrackShareDialog`, `TvQrCode`, `TvQrCodeGeneratorTest`) with full D-Pad focus navigation, Grid and List station views, dedicated Search and Track History screens, TV-native dialogs (Equalizer, DRC, Station Gain, Sleep Timer, FCast, Playlists, Grid Picker, and Online Album Art lookup with privacy notice), offline QR code track sharing, vertical scroll indicators (`ScrollNavigation.kt`), aligned mini-player artwork, static fullscreen cover layout, light/dark themes, and new AMARadio TV banner assets (`drawable-*/tv_banner.png`, `docs/Figma/`).

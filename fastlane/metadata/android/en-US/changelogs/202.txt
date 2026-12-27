@@ -1,0 +1,5 @@
+New in 1.71 (since 1.70):
+- Scheduled Recording Time Zones (#207): Schedule recordings in station or any IANA time zone with DST support, local time preview & updated AMARadio dialog UI.
+- Android Auto (#206): Fixed voice & station search, added Shuffle and Favorite buttons.
+- Settings (#102, #212): Toggle station favicons, Cast/FCast/None option, Sleep Timer moved to top menu.
+- Fixes (#210, #213, #214): Android 15/17 audio resume after pause & text field Autofill crash.
