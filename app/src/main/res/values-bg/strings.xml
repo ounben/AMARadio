@@ -581,4 +581,12 @@
     <string name="shake_action_record">Записване на текущата станция</string>
     <string name="shake_action_record_desc">Разклатете веднъж за старт на записа, разклатете отново за спиране</string>
     <string name="shake_recording_started">Записването започна: %1$s</string>
+    <string name="label_time_zone">Часова зона</string>
+    <string name="schedule_recording_tz_device">Време на устройството</string>
+    <string name="schedule_recording_tz_station">Час на станцията</string>
+    <string name="schedule_recording_tz_station_with_name">Станция: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Време на устройството: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Изберете часова зона</string>
+    <string name="schedule_recording_tz_section_station">Часова зона на станцията</string>
+    <string name="schedule_recording_tz_section_all">Всички часови зони</string>
 </resources>

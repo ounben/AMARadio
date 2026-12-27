@@ -579,4 +579,12 @@
     <string name="shake_action_record">ضبط ایستگاه فعلی</string>
     <string name="shake_action_record_desc">برای شروع ضبط یک بار تکان دهید، برای توقف دوباره تکان دهید</string>
     <string name="shake_recording_started">ضبط شروع شد: %1$s</string>
+    <string name="label_time_zone">منطقه زمانی</string>
+    <string name="schedule_recording_tz_device">زمان دستگاه</string>
+    <string name="schedule_recording_tz_station">زمان ایستگاه</string>
+    <string name="schedule_recording_tz_station_with_name">ایستگاه: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">زمان دستگاه: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">منطقه زمانی را انتخاب کنید</string>
+    <string name="schedule_recording_tz_section_station">منطقه زمانی ایستگاه</string>
+    <string name="schedule_recording_tz_section_all">همه مناطق زمانی</string>
 </resources>

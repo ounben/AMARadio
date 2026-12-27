@@ -579,4 +579,12 @@
     <string name="shake_action_record">বৰ্তমানৰ ষ্টেচন ৰেকৰ্ড কৰক</string>
     <string name="shake_action_record_desc">ৰেকৰ্ডিং আৰম্ভ কৰিবলৈ এবাৰ জোকাৰক, বন্ধ কৰিবলৈ আকৌ জোকাৰক</string>
     <string name="shake_recording_started">ৰেকৰ্ডিং আৰম্ভ হ\'ল: %1$s</string>
+    <string name="label_time_zone">সময় মণ্ডল</string>
+    <string name="schedule_recording_tz_device">ডিভাইচৰ সময়</string>
+    <string name="schedule_recording_tz_station">ষ্টেচনৰ সময়</string>
+    <string name="schedule_recording_tz_station_with_name">ষ্টেচন: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">ডিভাইচৰ সময়: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">সময় মণ্ডল নিৰ্বাচন কৰক</string>
+    <string name="schedule_recording_tz_section_station">ষ্টেচনৰ সময় মণ্ডল</string>
+    <string name="schedule_recording_tz_section_all">সকলো সময় মণ্ডল</string>
 </resources>

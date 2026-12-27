@@ -579,4 +579,12 @@
     <string name="shake_action_record">Учурдагы станцияны жаздыруу</string>
     <string name="shake_action_record_desc">Жаздырууну баштоо үчүн бир жолу силкиңиз, токтотуу үчүн кайра силкиңиз</string>
     <string name="shake_recording_started">Жаздыруу башталды: %1$s</string>
+    <string name="label_time_zone">Убакыт алкагы</string>
+    <string name="schedule_recording_tz_device">Түзмөк убактысы</string>
+    <string name="schedule_recording_tz_station">Станция убактысы</string>
+    <string name="schedule_recording_tz_station_with_name">Станция: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Түзмөк убактысы: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Убакыт алкагын тандаңыз</string>
+    <string name="schedule_recording_tz_section_station">Станциянын убакыт алкагы</string>
+    <string name="schedule_recording_tz_section_all">Бардык убакыт алкактары</string>
 </resources>

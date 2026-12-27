@@ -579,4 +579,12 @@
     <string name="shake_action_record">Înregistrează postul curent</string>
     <string name="shake_action_record_desc">Agitați o dată pentru a începe înregistrarea, agitați din nou pentru a opri</string>
     <string name="shake_recording_started">Înregistrarea a început: %1$s</string>
+    <string name="label_time_zone">Fus orar</string>
+    <string name="schedule_recording_tz_device">Ora dispozitivului</string>
+    <string name="schedule_recording_tz_station">Ora postului</string>
+    <string name="schedule_recording_tz_station_with_name">Post: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Ora dispozitivului: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Selectați fusul orar</string>
+    <string name="schedule_recording_tz_section_station">Fusul orar al postului</string>
+    <string name="schedule_recording_tz_section_all">Toate fusurile orare</string>
 </resources>

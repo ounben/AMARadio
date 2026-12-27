@@ -579,4 +579,12 @@
     <string name="shake_action_record">Registra la stazione corrente</string>
     <string name="shake_action_record_desc">Agita una volta per avviare la registrazione, agita di nuovo per fermare</string>
     <string name="shake_recording_started">Registrazione avviata: %1$s</string>
+    <string name="label_time_zone">Fuso orario</string>
+    <string name="schedule_recording_tz_device">Ora del dispositivo</string>
+    <string name="schedule_recording_tz_station">Ora della stazione</string>
+    <string name="schedule_recording_tz_station_with_name">Stazione: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Ora del dispositivo: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Seleziona il fuso orario</string>
+    <string name="schedule_recording_tz_section_station">Fuso orario della stazione</string>
+    <string name="schedule_recording_tz_section_all">Tutti i fusi orari</string>
 </resources>

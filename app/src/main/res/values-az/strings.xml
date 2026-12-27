@@ -581,4 +581,12 @@
     <string name="shake_action_record">Cari stansiyanı yazın</string>
     <string name="shake_action_record_desc">Yazmağa başlamaq üçün bir dəfə silkələyin, dayandırmaq üçün yenidən silkələyin</string>
     <string name="shake_recording_started">Yazma başladı: %1$s</string>
+    <string name="label_time_zone">Saat qurşağı</string>
+    <string name="schedule_recording_tz_device">Cihaz vaxtı</string>
+    <string name="schedule_recording_tz_station">Stansiya vaxtı</string>
+    <string name="schedule_recording_tz_station_with_name">Stansiya: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Cihaz vaxtı: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Saat qurşağını seçin</string>
+    <string name="schedule_recording_tz_section_station">Stansiya saat qurşağı</string>
+    <string name="schedule_recording_tz_section_all">Bütün saat qurşaqları</string>
 </resources>

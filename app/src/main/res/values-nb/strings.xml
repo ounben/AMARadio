@@ -579,4 +579,12 @@
     <string name="shake_action_record">Ta opp gjeldende stasjon</string>
     <string name="shake_action_record_desc">Rist én gang for å starte opptaket, rist igjen for å stoppe</string>
     <string name="shake_recording_started">Opptak startet: %1$s</string>
+    <string name="label_time_zone">Tidssone</string>
+    <string name="schedule_recording_tz_device">Enhetstid</string>
+    <string name="schedule_recording_tz_station">Stasjonstid</string>
+    <string name="schedule_recording_tz_station_with_name">Stasjon: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Enhetstid: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Velg tidssone</string>
+    <string name="schedule_recording_tz_section_station">Stasjonens tidssone</string>
+    <string name="schedule_recording_tz_section_all">Alle tidssoner</string>
 </resources>

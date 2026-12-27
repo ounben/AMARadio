@@ -579,4 +579,12 @@
     <string name="shake_action_record">اوسنی سټېشن ثبت کړئ</string>
     <string name="shake_action_record_desc">د ثبت پیل کولو لپاره یو ځل وخوځوئ، د درولو لپاره بیا وخوځوئ</string>
     <string name="shake_recording_started">ثبت پیل شو: %1$s</string>
+    <string name="label_time_zone">د وخت زون</string>
+    <string name="schedule_recording_tz_device">د وسیلې وخت</string>
+    <string name="schedule_recording_tz_station">د سټېشن وخت</string>
+    <string name="schedule_recording_tz_station_with_name">سټېشن: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">د وسیلې وخت: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">د وخت زون وټاکئ</string>
+    <string name="schedule_recording_tz_section_station">د سټېشن د وخت زون</string>
+    <string name="schedule_recording_tz_section_all">ټول وخت زونونه</string>
 </resources>

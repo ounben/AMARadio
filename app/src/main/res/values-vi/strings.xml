@@ -579,4 +579,12 @@
     <string name="shake_action_record">Ghi đài hiện tại</string>
     <string name="shake_action_record_desc">Lắc một lần để bắt đầu ghi, lắc lại để dừng</string>
     <string name="shake_recording_started">Đã bắt đầu ghi: %1$s</string>
+    <string name="label_time_zone">Múi giờ</string>
+    <string name="schedule_recording_tz_device">Giờ thiết bị</string>
+    <string name="schedule_recording_tz_station">Giờ của đài</string>
+    <string name="schedule_recording_tz_station_with_name">Đài: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Giờ thiết bị: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Chọn múi giờ</string>
+    <string name="schedule_recording_tz_section_station">Múi giờ của đài</string>
+    <string name="schedule_recording_tz_section_all">Tất cả múi giờ</string>
 </resources>

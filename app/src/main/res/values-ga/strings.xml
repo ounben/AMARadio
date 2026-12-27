@@ -579,4 +579,12 @@
     <string name="shake_action_record">Taifead stáisiún reatha</string>
     <string name="shake_action_record_desc">Croith uair amháin chun taifeadadh a thosú, croith arís chun stopadh</string>
     <string name="shake_recording_started">Taifeadadh tosaithe: %1$s</string>
+    <string name="label_time_zone">Crios ama</string>
+    <string name="schedule_recording_tz_device">Am an ghléis</string>
+    <string name="schedule_recording_tz_station">Am an stáisiúin</string>
+    <string name="schedule_recording_tz_station_with_name">Stáisiún: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Am an ghléis: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Roghnaigh crios ama</string>
+    <string name="schedule_recording_tz_section_station">Crios ama an stáisiúin</string>
+    <string name="schedule_recording_tz_section_all">Gach crios ama</string>
 </resources>

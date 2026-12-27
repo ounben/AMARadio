@@ -579,4 +579,12 @@
     <string name="shake_action_record">ବର୍ତ୍ତମାନର ଷ୍ଟେସନ୍ ରେକର୍ଡ କରନ୍ତୁ</string>
     <string name="shake_action_record_desc">ରେକର୍ଡିଂ ଆରମ୍ଭ କରିବାକୁ ଥରେ ହଲାନ୍ତୁ, ବନ୍ଦ କରିବାକୁ ପୁଣି ହଲାନ୍ତୁ</string>
     <string name="shake_recording_started">ରେକର୍ଡିଂ ଆରମ୍ଭ ହେଲା: %1$s</string>
+    <string name="label_time_zone">ସମୟ ମଣ୍ଡଳ</string>
+    <string name="schedule_recording_tz_device">ଉପକରଣ ସମୟ</string>
+    <string name="schedule_recording_tz_station">ଷ୍ଟେସନ୍ ସମୟ</string>
+    <string name="schedule_recording_tz_station_with_name">ଷ୍ଟେସନ୍: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">ଉପକରଣ ସମୟ: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">ସମୟ ମଣ୍ଡଳ ଚୟନ କରନ୍ତୁ</string>
+    <string name="schedule_recording_tz_section_station">ଷ୍ଟେସନ୍ ସମୟ ମଣ୍ଡଳ</string>
+    <string name="schedule_recording_tz_section_all">ସମସ୍ତ ସମୟ ମଣ୍ଡଳ</string>
 </resources>

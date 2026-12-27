@@ -579,4 +579,12 @@
     <string name="shake_action_record">Spela in aktuell station</string>
     <string name="shake_action_record_desc">Skaka en gång för att starta inspelningen, skaka igen för att stoppa</string>
     <string name="shake_recording_started">Inspelning startad: %1$s</string>
+    <string name="label_time_zone">Tidszon</string>
+    <string name="schedule_recording_tz_device">Enhetstid</string>
+    <string name="schedule_recording_tz_station">Stationstid</string>
+    <string name="schedule_recording_tz_station_with_name">Station: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Enhetstid: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Välj tidszon</string>
+    <string name="schedule_recording_tz_section_station">Stationens tidszon</string>
+    <string name="schedule_recording_tz_section_all">Alla tidszoner</string>
 </resources>

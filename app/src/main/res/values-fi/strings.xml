@@ -579,4 +579,12 @@
     <string name="shake_action_record">Tallenna nykyinen asema</string>
     <string name="shake_action_record_desc">Ravista kerran aloittaaksesi tallennuksen, ravista uudelleen lopettaaksesi</string>
     <string name="shake_recording_started">Tallennus aloitettu: %1$s</string>
+    <string name="label_time_zone">Aikavyöhyke</string>
+    <string name="schedule_recording_tz_device">Laitteen aika</string>
+    <string name="schedule_recording_tz_station">Aseman aika</string>
+    <string name="schedule_recording_tz_station_with_name">Asema: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Laitteen aika: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Valitse aikavyöhyke</string>
+    <string name="schedule_recording_tz_section_station">Aseman aikavyöhyke</string>
+    <string name="schedule_recording_tz_section_all">Kaikki aikavyöhykkeet</string>
 </resources>

@@ -579,4 +579,12 @@
     <string name="shake_action_record">Ṣe àkọsílẹ̀ ìbùdó lọ́wọ́lọ́wọ́</string>
     <string name="shake_action_record_desc">Gbọn lẹ́ẹ̀kan láti bẹ̀rẹ̀ àkọsílẹ̀, gbọn lẹ́ẹ̀kan sí i láti dá dúró</string>
     <string name="shake_recording_started">Àkọsílẹ̀ ti bẹ̀rẹ̀: %1$s</string>
+    <string name="label_time_zone">Agbègbè àkókò</string>
+    <string name="schedule_recording_tz_device">Àkókò ẹ̀rọ</string>
+    <string name="schedule_recording_tz_station">Àkókò ìbùdó</string>
+    <string name="schedule_recording_tz_station_with_name">Ìbùdó: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Àkókò ẹ̀rọ: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Yan agbègbè àkókò</string>
+    <string name="schedule_recording_tz_section_station">Agbègbè àkókò ìbùdó</string>
+    <string name="schedule_recording_tz_section_all">Gbogbo agbègbè àkókò</string>
 </resources>

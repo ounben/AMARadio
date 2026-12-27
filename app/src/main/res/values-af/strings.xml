@@ -634,4 +634,20 @@
     <string name="recording_saf_picker_unavailable">Vouerkieser is nie op hierdie toestel beskikbaar nie. Opname sal in appberging gestoor word.</string>
     <string name="recording_saved_app_storage">Opname gestoor in appberging. Gebruik "Voer uit na vouer" in Opnames om dit na gedeelde berging te kopieer.</string>
     <string name="settings_drc_title">Kompressor</string>
+
+    <string name="backup_export_saved_downloads">Rugsteun gestoor na%1$s</string>
+    <string name="backup_import_invalid_file">Geselekteerde lêer is nie \'n geldige AMARadio-rugsteun nie</string>
+    <string name="backup_import_confirm_title">Herstel rugsteun?</string>
+    <string name="backup_import_confirm_message">Herstel \"%1$s\"?\n\nGunstelinge:%2$d\nGepasmaakte stasies:%3$d\nSnitlyste:%4$d\n\nBestaande instellings kan dalk oorskryf word.</string>
+    <string name="backup_import_confirm_action">Herstel</string>
+    <string name="playlist_export_saved_downloads">Snitlys gestoor na%1$s</string>
+    <string name="label_time_zone">Tydsone</string>
+    <string name="schedule_recording_tz_device">Toestel tyd</string>
+    <string name="schedule_recording_tz_station">Stasie tyd</string>
+    <string name="schedule_recording_tz_station_with_name">Stasie:%1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Toesteltyd:%1$s</string>
+    <string name="schedule_recording_tz_section_all">Alle tydsones</string>
+    <string name="shake_action_record">Neem huidige stasie op</string>
+    <string name="shake_action_record_desc">Skud een keer om op te neem, skud weer om te stop</string>
+    <string name="shake_recording_started">Opname het begin:%1$s</string>
 </resources>

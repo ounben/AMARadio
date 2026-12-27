@@ -579,4 +579,12 @@
     <string name="shake_action_record">Rekam stasiun saat ini</string>
     <string name="shake_action_record_desc">Goyangkan sekali untuk mulai merekam, goyangkan lagi untuk berhenti</string>
     <string name="shake_recording_started">Perekaman dimulai: %1$s</string>
+    <string name="label_time_zone">Zona waktu</string>
+    <string name="schedule_recording_tz_device">Waktu perangkat</string>
+    <string name="schedule_recording_tz_station">Waktu stasiun</string>
+    <string name="schedule_recording_tz_station_with_name">Stasiun: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Waktu perangkat: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Pilih zona waktu</string>
+    <string name="schedule_recording_tz_section_station">Zona waktu stasiun</string>
+    <string name="schedule_recording_tz_section_all">Semua zona waktu</string>
 </resources>

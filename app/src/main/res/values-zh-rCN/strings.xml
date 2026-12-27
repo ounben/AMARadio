@@ -579,4 +579,12 @@
     <string name="shake_action_record">录制当前电台</string>
     <string name="shake_action_record_desc">摇晃一次开始录音，再摇晃一次停止</string>
     <string name="shake_recording_started">已开始录音：%1$s</string>
+    <string name="label_time_zone">时区</string>
+    <string name="schedule_recording_tz_device">设备时间</string>
+    <string name="schedule_recording_tz_station">电台时间</string>
+    <string name="schedule_recording_tz_station_with_name">电台：%1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">设备时间：%1$s</string>
+    <string name="schedule_recording_tz_picker_title">选择时区</string>
+    <string name="schedule_recording_tz_section_station">电台时区</string>
+    <string name="schedule_recording_tz_section_all">所有时区</string>
 </resources>

@@ -579,4 +579,12 @@
     <string name="shake_action_record">ਮੌਜੂਦਾ ਸਟੇਸ਼ਨ ਰਿਕਾਰਡ ਕਰੋ</string>
     <string name="shake_action_record_desc">ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਇੱਕ ਵਾਰ ਹਿਲਾਓ, ਰੋਕਣ ਲਈ ਮੁੜ ਹਿਲਾਓ</string>
     <string name="shake_recording_started">ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਹੋਈ: %1$s</string>
+    <string name="label_time_zone">ਸਮਾਂ ਖੇਤਰ</string>
+    <string name="schedule_recording_tz_device">ਡਿਵਾਈਸ ਦਾ ਸਮਾਂ</string>
+    <string name="schedule_recording_tz_station">ਸਟੇਸ਼ਨ ਦਾ ਸਮਾਂ</string>
+    <string name="schedule_recording_tz_station_with_name">ਸਟੇਸ਼ਨ: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">ਡਿਵਾਈਸ ਦਾ ਸਮਾਂ: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">ਸਮਾਂ ਖੇਤਰ ਚੁਣੋ</string>
+    <string name="schedule_recording_tz_section_station">ਸਟੇਸ਼ਨ ਦਾ ਸਮਾਂ ਖੇਤਰ</string>
+    <string name="schedule_recording_tz_section_all">ਸਾਰੇ ਸਮਾਂ ਖੇਤਰ</string>
 </resources>

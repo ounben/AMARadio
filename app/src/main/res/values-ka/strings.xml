@@ -579,4 +579,12 @@
     <string name="shake_action_record">მიმდინარე სადგურის ჩაწერა</string>
     <string name="shake_action_record_desc">შეანჯღრიეთ ერთხელ ჩაწერის დასაწყებად, კვლავ შეანჯღრიეთ გასაჩერებლად</string>
     <string name="shake_recording_started">ჩაწერა დაიწყო: %1$s</string>
+    <string name="label_time_zone">დროის სარტყელი</string>
+    <string name="schedule_recording_tz_device">მოწყობილობის დრო</string>
+    <string name="schedule_recording_tz_station">სადგურის დრო</string>
+    <string name="schedule_recording_tz_station_with_name">სადგური: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">მოწყობილობის დრო: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">აირჩიეთ დროის სარტყელი</string>
+    <string name="schedule_recording_tz_section_station">სადგურის დროის სარტყელი</string>
+    <string name="schedule_recording_tz_section_all">ყველა დროის სარტყელი</string>
 </resources>

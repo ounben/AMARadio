@@ -579,4 +579,12 @@
     <string name="shake_action_record">Одоогийн станцыг бичих</string>
     <string name="shake_action_record_desc">Бичлэг эхлэхийн тулд нэг удаа сэгсэрч, зогсоохын тулд дахин сэгсэрнэ үү</string>
     <string name="shake_recording_started">Бичлэг эхэлсэн: %1$s</string>
+    <string name="label_time_zone">Цагийн бүс</string>
+    <string name="schedule_recording_tz_device">Төхөөрөмжийн цаг</string>
+    <string name="schedule_recording_tz_station">Станцын цаг</string>
+    <string name="schedule_recording_tz_station_with_name">Станц: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Төхөөрөмжийн цаг: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Цагийн бүс сонгоно уу</string>
+    <string name="schedule_recording_tz_section_station">Станцын цагийн бүс</string>
+    <string name="schedule_recording_tz_section_all">Бүх цагийн бүс</string>
 </resources>

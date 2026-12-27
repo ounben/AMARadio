@@ -579,4 +579,12 @@
     <string name="shake_action_record">Irreġistra l-istazzjon kurrenti</string>
     <string name="shake_action_record_desc">Ħawwad darba biex tibda tirrekordja, erġa\' ħawwad biex tieqaf</string>
     <string name="shake_recording_started">Ir-reġistrazzjoni bdiet: %1$s</string>
+    <string name="label_time_zone">Żona tal-ħin</string>
+    <string name="schedule_recording_tz_device">Ħin tal-apparat</string>
+    <string name="schedule_recording_tz_station">Ħin tal-istazzjon</string>
+    <string name="schedule_recording_tz_station_with_name">Stazzjon: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Ħin tal-apparat: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Agħżel iż-żona tal-ħin</string>
+    <string name="schedule_recording_tz_section_station">Żona tal-ħin tal-istazzjon</string>
+    <string name="schedule_recording_tz_section_all">Iż-żoni tal-ħin kollha</string>
 </resources>

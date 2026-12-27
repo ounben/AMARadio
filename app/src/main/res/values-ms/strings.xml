@@ -579,4 +579,12 @@
     <string name="shake_action_record">Rakam stesen semasa</string>
     <string name="shake_action_record_desc">Goncang sekali untuk mula merakam, goncang lagi untuk berhenti</string>
     <string name="shake_recording_started">Rakaman bermula: %1$s</string>
+    <string name="label_time_zone">Zon masa</string>
+    <string name="schedule_recording_tz_device">Masa peranti</string>
+    <string name="schedule_recording_tz_station">Masa stesen</string>
+    <string name="schedule_recording_tz_station_with_name">Stesen: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Masa peranti: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Pilih zon masa</string>
+    <string name="schedule_recording_tz_section_station">Zon masa stesen</string>
+    <string name="schedule_recording_tz_section_all">Semua zon masa</string>
 </resources>

@@ -581,4 +581,12 @@
     <string name="shake_action_record">تسجيل المحطة الحالية</string>
     <string name="shake_action_record_desc">اهتز مرة واحدة لبدء التسجيل، ثم اهتز مرة أخرى للإيقاف</string>
     <string name="shake_recording_started">بدأ التسجيل: %1$s</string>
+    <string name="label_time_zone">المنطقة الزمنية</string>
+    <string name="schedule_recording_tz_device">وقت الجهاز</string>
+    <string name="schedule_recording_tz_station">وقت المحطة</string>
+    <string name="schedule_recording_tz_station_with_name">المحطة: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">وقت الجهاز: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">اختر المنطقة الزمنية</string>
+    <string name="schedule_recording_tz_section_station">المنطقة الزمنية للمحطة</string>
+    <string name="schedule_recording_tz_section_all">جميع المناطق الزمنية</string>
 </resources>

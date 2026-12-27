@@ -579,4 +579,12 @@
     <string name="shake_action_record">Regjistro stacionin aktual</string>
     <string name="shake_action_record_desc">Shkundni një herë për të filluar regjistrimin, shkundni sërish për të ndaluar</string>
     <string name="shake_recording_started">Regjistrimi filloi: %1$s</string>
+    <string name="label_time_zone">Zona kohore</string>
+    <string name="schedule_recording_tz_device">Ora e pajisjes</string>
+    <string name="schedule_recording_tz_station">Ora e stacionit</string>
+    <string name="schedule_recording_tz_station_with_name">Stacioni: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Ora e pajisjes: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Zgjidhni zonën kohore</string>
+    <string name="schedule_recording_tz_section_station">Zona kohore e stacionit</string>
+    <string name="schedule_recording_tz_section_all">Të gjitha zonat kohore</string>
 </resources>

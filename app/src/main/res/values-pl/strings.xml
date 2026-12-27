@@ -579,4 +579,12 @@
     <string name="shake_action_record">Nagraj bieżącą stację</string>
     <string name="shake_action_record_desc">Potrząśnij raz, aby rozpocząć nagrywanie, potrząśnij ponownie, aby zatrzymać</string>
     <string name="shake_recording_started">Rozpoczęto nagrywanie: %1$s</string>
+    <string name="label_time_zone">Strefa czasowa</string>
+    <string name="schedule_recording_tz_device">Czas urządzenia</string>
+    <string name="schedule_recording_tz_station">Czas stacji</string>
+    <string name="schedule_recording_tz_station_with_name">Stacja: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Czas urządzenia: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Wybierz strefę czasową</string>
+    <string name="schedule_recording_tz_section_station">Strefa czasowa stacji</string>
+    <string name="schedule_recording_tz_section_all">Wszystkie strefy czasowe</string>
 </resources>

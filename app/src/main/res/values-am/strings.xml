@@ -581,4 +581,12 @@
     <string name="shake_action_record">የአሁኑን ጣቢያ ይቅረጹ</string>
     <string name="shake_action_record_desc">መቅዳት ለመጀመር አንዴ ይንቀጥቀጡ፣ ለማቆም እንደገና ይንቀጥቀጡ</string>
     <string name="shake_recording_started">መቅዳት ተጀምሯል: %1$s</string>
+    <string name="label_time_zone">የሰዓት ሰቅ</string>
+    <string name="schedule_recording_tz_device">የመሣሪያ ጊዜ</string>
+    <string name="schedule_recording_tz_station">የጣቢያ ጊዜ</string>
+    <string name="schedule_recording_tz_station_with_name">ጣቢያ: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">የመሣሪያ ጊዜ: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">የሰዓት ሰቅ ይምረጡ</string>
+    <string name="schedule_recording_tz_section_station">የጣቢያ የሰዓት ሰቅ</string>
+    <string name="schedule_recording_tz_section_all">ሁሉም የሰዓት ሰቆች</string>
 </resources>

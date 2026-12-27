@@ -579,4 +579,12 @@
     <string name="shake_action_record">Rekodi kituo cha sasa</string>
     <string name="shake_action_record_desc">Tikisa mara moja ili kuanza kurekodi, tikisa tena ili kusimamisha</string>
     <string name="shake_recording_started">Kurekodi kumeanza: %1$s</string>
+    <string name="label_time_zone">Eneo la saa</string>
+    <string name="schedule_recording_tz_device">Muda wa kifaa</string>
+    <string name="schedule_recording_tz_station">Muda wa kituo</string>
+    <string name="schedule_recording_tz_station_with_name">Kituo: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Muda wa kifaa: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Chagua eneo la saa</string>
+    <string name="schedule_recording_tz_section_station">Eneo la saa la kituo</string>
+    <string name="schedule_recording_tz_section_all">Maeneo yote ya saa</string>
 </resources>

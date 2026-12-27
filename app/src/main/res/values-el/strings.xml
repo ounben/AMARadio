@@ -581,4 +581,12 @@
     <string name="shake_action_record">Εγγραφή τρέχοντος σταθμού</string>
     <string name="shake_action_record_desc">Ανακινήστε μία φορά για έναρξη εγγραφής, ανακινήστε ξανά για διακοπή</string>
     <string name="shake_recording_started">Η εγγραφή ξεκίνησε: %1$s</string>
+    <string name="label_time_zone">Ζώνη ώρας</string>
+    <string name="schedule_recording_tz_device">Ώρα συσκευής</string>
+    <string name="schedule_recording_tz_station">Ώρα σταθμού</string>
+    <string name="schedule_recording_tz_station_with_name">Σταθμός: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Ώρα συσκευής: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Επιλέξτε ζώνη ώρας</string>
+    <string name="schedule_recording_tz_section_station">Ζώνη ώρας σταθμού</string>
+    <string name="schedule_recording_tz_section_all">Όλες οι ζώνες ώρας</string>
 </resources>

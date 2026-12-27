@@ -579,4 +579,12 @@
     <string name="shake_action_record">Huidige zender opnemen</string>
     <string name="shake_action_record_desc">Schud één keer om de opname te starten, schud opnieuw om te stoppen</string>
     <string name="shake_recording_started">Opname gestart: %1$s</string>
+    <string name="label_time_zone">Tijdzone</string>
+    <string name="schedule_recording_tz_device">Apparaattijd</string>
+    <string name="schedule_recording_tz_station">Zendertijd</string>
+    <string name="schedule_recording_tz_station_with_name">Zender: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Apparaattijd: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Selecteer tijdzone</string>
+    <string name="schedule_recording_tz_section_station">Tijdzone van zender</string>
+    <string name="schedule_recording_tz_section_all">Alle tijdzones</string>
 </resources>

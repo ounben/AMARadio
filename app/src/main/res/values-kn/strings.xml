@@ -579,4 +579,12 @@
     <string name="shake_action_record">ಪ್ರಸ್ತುತ ನಿಲ್ದಾಣವನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
     <string name="shake_action_record_desc">ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಲು ಒಮ್ಮೆ ಅಲುಗಾಡಿಸಿ, ನಿಲ್ಲಿಸಲು ಮತ್ತೆ ಅಲುಗಾಡಿಸಿ</string>
     <string name="shake_recording_started">ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭವಾಗಿದೆ: %1$s</string>
+    <string name="label_time_zone">ಸಮಯ ವಲಯ</string>
+    <string name="schedule_recording_tz_device">ಸಾಧನದ ಸಮಯ</string>
+    <string name="schedule_recording_tz_station">ನಿಲ್ದಾಣದ ಸಮಯ</string>
+    <string name="schedule_recording_tz_station_with_name">ನಿಲ್ದಾಣ: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">ಸಾಧನದ ಸಮಯ: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">ಸಮಯ ವಲಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="schedule_recording_tz_section_station">ನಿಲ್ದಾಣದ ಸಮಯ ವಲಯ</string>
+    <string name="schedule_recording_tz_section_all">ಎಲ್ಲಾ ಸಮಯ ವಲಯಗಳು</string>
 </resources>

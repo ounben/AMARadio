@@ -579,4 +579,12 @@
     <string name="shake_action_record">Qopha isiteshi samanje</string>
     <string name="shake_action_record_desc">Nyakazisa kanye ukuze uqale ukurekhoda, nyakazisa futhi ukuze ume</string>
     <string name="shake_recording_started">Ukurekhoda kuqalile: %1$s</string>
+    <string name="label_time_zone">Indawo yesikhathi</string>
+    <string name="schedule_recording_tz_device">Isikhathi sedivayisi</string>
+    <string name="schedule_recording_tz_station">Isikhathi sesiteshi</string>
+    <string name="schedule_recording_tz_station_with_name">Isiteshi: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Isikhathi sedivayisi: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Khetha indawo yesikhathi</string>
+    <string name="schedule_recording_tz_section_station">Indawo yesikhathi sesiteshi</string>
+    <string name="schedule_recording_tz_section_all">Zonke izindawo zesikhathi</string>
 </resources>

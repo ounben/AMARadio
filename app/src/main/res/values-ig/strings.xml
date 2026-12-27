@@ -579,4 +579,12 @@
     <string name="shake_action_record">Dekọọ ọdụ dị ugbu a</string>
     <string name="shake_action_record_desc">Maa jijiji otu ugboro ka ịmalite ndekọ, maa jijiji ọzọ ka ịkwụsị</string>
     <string name="shake_recording_started">Ndekọ amalitela: %1$s</string>
+    <string name="label_time_zone">Mpaghara oge</string>
+    <string name="schedule_recording_tz_device">Oge ngwaọrụ</string>
+    <string name="schedule_recording_tz_station">Oge ọdụ</string>
+    <string name="schedule_recording_tz_station_with_name">Ọdụ: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Oge ngwaọrụ: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Họrọ mpaghara oge</string>
+    <string name="schedule_recording_tz_section_station">Mpaghara oge ọdụ</string>
+    <string name="schedule_recording_tz_section_all">Mpaghara oge niile</string>
 </resources>

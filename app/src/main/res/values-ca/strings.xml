@@ -581,4 +581,12 @@
     <string name="shake_action_record">Grava l\'emissora actual</string>
     <string name="shake_action_record_desc">Sacseja una vegada per començar a gravar, sacseja de nou per aturar</string>
     <string name="shake_recording_started">Gravació iniciada: %1$s</string>
+    <string name="label_time_zone">Zona horària</string>
+    <string name="schedule_recording_tz_device">Hora del dispositiu</string>
+    <string name="schedule_recording_tz_station">Hora de l\'emissora</string>
+    <string name="schedule_recording_tz_station_with_name">Emissora: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Hora del dispositiu: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Seleccioneu la zona horària</string>
+    <string name="schedule_recording_tz_section_station">Zona horària de l\'emissora</string>
+    <string name="schedule_recording_tz_section_all">Totes les zones horàries</string>
 </resources>

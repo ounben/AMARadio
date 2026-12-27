@@ -579,4 +579,12 @@
     <string name="shake_action_record">Ierakstīt pašreizējo staciju</string>
     <string name="shake_action_record_desc">Sakratiet vienreiz, lai sāktu ierakstīšanu, un vēlreiz, lai apturētu</string>
     <string name="shake_recording_started">Ierakstīšana sākta: %1$s</string>
+    <string name="label_time_zone">Laika josla</string>
+    <string name="schedule_recording_tz_device">Ierīces laiks</string>
+    <string name="schedule_recording_tz_station">Stacijas laiks</string>
+    <string name="schedule_recording_tz_station_with_name">Stacija: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Ierīces laiks: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Izvēlieties laika joslu</string>
+    <string name="schedule_recording_tz_section_station">Stacijas laika josla</string>
+    <string name="schedule_recording_tz_section_all">Visas laika joslas</string>
 </resources>

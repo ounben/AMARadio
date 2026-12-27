@@ -579,4 +579,12 @@
     <string name="shake_action_record">רעקאָרדירן די איצטיקע סטאַנציע</string>
     <string name="shake_action_record_desc">שאָקלט איין מאָל כּדי אָנצוהייבן רעקאָרדירן, שאָקלט נאָך אַ מאָל כּדי אָפּצושטעלן</string>
     <string name="shake_recording_started">רעקאָרדינג אָנגעהויבן: %1$s</string>
+    <string name="label_time_zone">צײַט-זאָנע</string>
+    <string name="schedule_recording_tz_device">מכשיר-צײַט</string>
+    <string name="schedule_recording_tz_station">סטאַנציע-צײַט</string>
+    <string name="schedule_recording_tz_station_with_name">סטאַנציע: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">מכשיר-צײַט: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">אויסקלײַבן צײַט-זאָנע</string>
+    <string name="schedule_recording_tz_section_station">סטאַנציע-צײַט-זאָנע</string>
+    <string name="schedule_recording_tz_section_all">אַלע צײַט-זאָנעס</string>
 </resources>

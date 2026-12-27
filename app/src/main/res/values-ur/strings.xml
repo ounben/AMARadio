@@ -579,4 +579,12 @@
     <string name="shake_action_record">موجودہ اسٹیشن ریکارڈ کریں</string>
     <string name="shake_action_record_desc">ریکارڈنگ شروع کرنے کے لیے ایک بار ہلائیں، روکنے کے لیے دوبارہ ہلائیں</string>
     <string name="shake_recording_started">ریکارڈنگ شروع ہو گئی: %1$s</string>
+    <string name="label_time_zone">ٹائم زون</string>
+    <string name="schedule_recording_tz_device">ڈیوائس کا وقت</string>
+    <string name="schedule_recording_tz_station">اسٹیشن کا وقت</string>
+    <string name="schedule_recording_tz_station_with_name">اسٹیشن: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">ڈیوائس کا وقت: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">ٹائم زون منتخب کریں</string>
+    <string name="schedule_recording_tz_section_station">اسٹیشن کا ٹائم زون</string>
+    <string name="schedule_recording_tz_section_all">تمام ٹائم زونز</string>
 </resources>

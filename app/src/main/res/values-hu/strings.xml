@@ -579,4 +579,12 @@
     <string name="shake_action_record">Jelenlegi állomás rögzítése</string>
     <string name="shake_action_record_desc">Rázza meg egyszer a felvétel indításához, rázza meg újra a leállításhoz</string>
     <string name="shake_recording_started">Felvétel elindítva: %1$s</string>
+    <string name="label_time_zone">Időzóna</string>
+    <string name="schedule_recording_tz_device">Eszköz ideje</string>
+    <string name="schedule_recording_tz_station">Állomás ideje</string>
+    <string name="schedule_recording_tz_station_with_name">Állomás: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Válasszon időzónát</string>
+    <string name="schedule_recording_tz_section_station">Állomás időzónája</string>
+    <string name="schedule_recording_tz_section_all">Minden időzóna</string>
+    <string name="schedule_recording_tz_device_equivalent">Eszköz ideje: %1$s</string>
 </resources>

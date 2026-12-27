@@ -579,4 +579,12 @@
     <string name="shake_action_record">વર્તમાન સ્ટેશન રેકોર્ડ કરો</string>
     <string name="shake_action_record_desc">રેકોર્ડિંગ શરૂ કરવા માટે એકવાર હલાવો, બંધ કરવા માટે ફરીથી હલાવો</string>
     <string name="shake_recording_started">રેકોર્ડિંગ શરૂ થયું: %1$s</string>
+    <string name="label_time_zone">સમય ઝોન</string>
+    <string name="schedule_recording_tz_device">ઉપકરણનો સમય</string>
+    <string name="schedule_recording_tz_station">સ્ટેશનનો સમય</string>
+    <string name="schedule_recording_tz_station_with_name">સ્ટેશન: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">ઉપકરણનો સમય: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">સમય ઝોન પસંદ કરો</string>
+    <string name="schedule_recording_tz_section_station">સ્ટેશનનો સમય ઝોન</string>
+    <string name="schedule_recording_tz_section_all">બધા સમય ઝોન</string>
 </resources>

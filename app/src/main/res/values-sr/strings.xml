@@ -579,4 +579,12 @@
     <string name="shake_action_record">Сними тренутну станицу</string>
     <string name="shake_action_record_desc">Протресите једном да започнете снимање, протресите поново да зауставите</string>
     <string name="shake_recording_started">Снимање је почело: %1$s</string>
+    <string name="label_time_zone">Временска зона</string>
+    <string name="schedule_recording_tz_device">Време уређаја</string>
+    <string name="schedule_recording_tz_station">Време станице</string>
+    <string name="schedule_recording_tz_station_with_name">Станица: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Време уређаја: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Изаберите временску зону</string>
+    <string name="schedule_recording_tz_section_station">Временска зона станице</string>
+    <string name="schedule_recording_tz_section_all">Све временске зоне</string>
 </resources>

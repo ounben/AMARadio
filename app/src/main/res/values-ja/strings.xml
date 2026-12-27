@@ -579,4 +579,12 @@
     <string name="shake_action_record">現在の放送局を録音</string>
     <string name="shake_action_record_desc">1回振ると録音を開始し、もう一度振ると停止します</string>
     <string name="shake_recording_started">録音を開始しました: %1$s</string>
+    <string name="label_time_zone">タイムゾーン</string>
+    <string name="schedule_recording_tz_device">端末の時刻</string>
+    <string name="schedule_recording_tz_station">放送局の時刻</string>
+    <string name="schedule_recording_tz_station_with_name">放送局: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">端末の時刻: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">タイムゾーンを選択</string>
+    <string name="schedule_recording_tz_section_station">放送局のタイムゾーン</string>
+    <string name="schedule_recording_tz_section_all">すべてのタイムゾーン</string>
 </resources>

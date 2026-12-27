@@ -579,4 +579,12 @@
     <string name="shake_action_record">Taka upp núverandi stöð</string>
     <string name="shake_action_record_desc">Hristu einu sinni til að hefja upptöku, hristu aftur til að stöðva</string>
     <string name="shake_recording_started">Upptaka hafin: %1$s</string>
+    <string name="label_time_zone">Tímabelti</string>
+    <string name="schedule_recording_tz_device">Tími tækis</string>
+    <string name="schedule_recording_tz_station">Stöðvartími</string>
+    <string name="schedule_recording_tz_station_with_name">Stöð: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Tími tækis: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Veldu tímabelti</string>
+    <string name="schedule_recording_tz_section_station">Tímabelti stöðvar</string>
+    <string name="schedule_recording_tz_section_all">Öll tímabelti</string>
 </resources>

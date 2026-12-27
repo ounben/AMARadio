@@ -579,4 +579,12 @@
     <string name="shake_action_record">தற்போதைய நிலையத்தை பதிவு செய்</string>
     <string name="shake_action_record_desc">பதிவைத் தொடங்க ஒருமுறை குலுக்கவும், நிறுத்த மீண்டும் குலுக்கவும்</string>
     <string name="shake_recording_started">பதிவு தொடங்கியது: %1$s</string>
+    <string name="label_time_zone">நேர மண்டலம்</string>
+    <string name="schedule_recording_tz_device">சாதன நேரம்</string>
+    <string name="schedule_recording_tz_station">நிலைய நேரம்</string>
+    <string name="schedule_recording_tz_station_with_name">நிலையம்: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">சாதன நேரம்: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">நேர மண்டலத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="schedule_recording_tz_section_station">நிலையத்தின் நேர மண்டலம்</string>
+    <string name="schedule_recording_tz_section_all">அனைத்து நேர மண்டலங்களும்</string>
 </resources>

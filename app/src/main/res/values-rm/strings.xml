@@ -579,4 +579,12 @@
     <string name="shake_action_record">Registrar l\'emettur actual</string>
     <string name="shake_action_record_desc">Squassar ina giada per cumenzar a registrar, squassar anc ina giada per fermar</string>
     <string name="shake_recording_started">Registraziun cumenzada: %1$s</string>
+    <string name="label_time_zone">Zona d\'ura</string>
+    <string name="schedule_recording_tz_device">Ura dal apparat</string>
+    <string name="schedule_recording_tz_device_equivalent">Ura dal apparat: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Tscherner la zona d\'ura</string>
+    <string name="schedule_recording_tz_section_all">Tut las zonas d\'ura</string>
+    <string name="schedule_recording_tz_section_station">Zona d\'ura da l\'emettur</string>
+    <string name="schedule_recording_tz_station">Ura da l\'emettur</string>
+    <string name="schedule_recording_tz_station_with_name">Emettur: %1$s</string>
 </resources>

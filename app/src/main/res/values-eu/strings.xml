@@ -579,4 +579,12 @@
     <string name="shake_action_record">Grabatu uneko irratia</string>
     <string name="shake_action_record_desc">Astindu behin grabatzen hasteko, astindu berriro gelditzeko</string>
     <string name="shake_recording_started">Grabaketa hasi da: %1$s</string>
+    <string name="label_time_zone">Ordu-zona</string>
+    <string name="schedule_recording_tz_device">Gailuaren ordua</string>
+    <string name="schedule_recording_tz_station">Irratiaren ordua</string>
+    <string name="schedule_recording_tz_station_with_name">Irratia: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Gailuaren ordua: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Hautatu ordu-zona</string>
+    <string name="schedule_recording_tz_section_station">Irratiaren ordu-zona</string>
+    <string name="schedule_recording_tz_section_all">Ordu-zona guztiak</string>
 </resources>

@@ -579,4 +579,12 @@
     <string name="shake_action_record">වත්මන් නාලිකාව පටිගත කරන්න</string>
     <string name="shake_action_record_desc">පටිගත කිරීම ආරම්භ කිරීමට එක් වරක් සොලවන්න, නැවැත්වීමට නැවත සොලවන්න</string>
     <string name="shake_recording_started">පටිගත කිරීම ආරම්භ විය: %1$s</string>
+    <string name="label_time_zone">වේලා කලාපය</string>
+    <string name="schedule_recording_tz_device">උපාංග වේලාව</string>
+    <string name="schedule_recording_tz_station">නාලිකාවේ වේලාව</string>
+    <string name="schedule_recording_tz_station_with_name">නාලිකාව: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">උපාංග වේලාව: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">වේලා කලාපය තෝරන්න</string>
+    <string name="schedule_recording_tz_section_station">නාලිකාවේ වේලා කලාපය</string>
+    <string name="schedule_recording_tz_section_all">සියලුම වේලා කලාප</string>
 </resources>

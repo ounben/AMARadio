@@ -579,4 +579,12 @@
     <string name="shake_action_record">လက်ရှိဌာနကို အသံသွင်းရန်</string>
     <string name="shake_action_record_desc">အသံသွင်းခြင်း စတင်ရန် တစ်ကြိမ်လှုပ်ခါပါ၊ ရပ်တန့်ရန် ထပ်မံလှုပ်ခါပါ</string>
     <string name="shake_recording_started">အသံသွင်းခြင်း စတင်ပါပြီ: %1$s</string>
+    <string name="label_time_zone">အချိန်ဇုန်</string>
+    <string name="schedule_recording_tz_device">စက်အချိန်</string>
+    <string name="schedule_recording_tz_station">ဌာနအချိန်</string>
+    <string name="schedule_recording_tz_station_with_name">ဌာန: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">စက်အချိန်: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">အချိန်ဇုန် ရွေးချယ်ပါ</string>
+    <string name="schedule_recording_tz_section_station">ဌာန၏ အချိန်ဇုန်</string>
+    <string name="schedule_recording_tz_section_all">အချိန်ဇုန်အားလုံး</string>
 </resources>

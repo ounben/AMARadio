@@ -579,4 +579,12 @@
     <string name="shake_action_record">Ձայնագրել ընթացիկ կայանը</string>
     <string name="shake_action_record_desc">Թափահարեք մեկ անգամ՝ ձայնագրությունը սկսելու համար, նորից՝ դադարեցնելու համար</string>
     <string name="shake_recording_started">Ձայնագրությունը սկսվեց: %1$s</string>
+    <string name="label_time_zone">Ժամային գոտի</string>
+    <string name="schedule_recording_tz_device">Սարքի ժամանակը</string>
+    <string name="schedule_recording_tz_station">Կայանի ժամանակը</string>
+    <string name="schedule_recording_tz_station_with_name">Կայան: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Սարքի ժամանակը: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Ընտրեք ժամային գոտի</string>
+    <string name="schedule_recording_tz_section_station">Կայանի ժամային գոտի</string>
+    <string name="schedule_recording_tz_section_all">Բոլոր ժամային գոտիները</string>
 </resources>

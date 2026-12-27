@@ -579,4 +579,12 @@
     <string name="shake_action_record">Nahrát aktuální stanici</string>
     <string name="shake_action_record_desc">Jedním zatřesením spustíte nahrávání, dalším zatřesením zastavíte</string>
     <string name="shake_recording_started">Nahrávání zahájeno: %1$s</string>
+    <string name="label_time_zone">Časové pásmo</string>
+    <string name="schedule_recording_tz_device">Čas zařízení</string>
+    <string name="schedule_recording_tz_station">Čas stanice</string>
+    <string name="schedule_recording_tz_station_with_name">Stanice: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Čas zařízení: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Vyberte časové pásmo</string>
+    <string name="schedule_recording_tz_section_station">Časové pásmo stanice</string>
+    <string name="schedule_recording_tz_section_all">Všechna časová pásma</string>
 </resources>

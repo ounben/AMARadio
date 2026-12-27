@@ -579,4 +579,12 @@
     <string name="shake_action_record">Grabar emisora actual</string>
     <string name="shake_action_record_desc">Agita una vez para iniciar la grabación, agita de nuevo para detenerla</string>
     <string name="shake_recording_started">Grabación iniciada: %1$s</string>
+    <string name="label_time_zone">Zona horaria</string>
+    <string name="schedule_recording_tz_device">Hora del dispositivo</string>
+    <string name="schedule_recording_tz_station">Hora de la emisora</string>
+    <string name="schedule_recording_tz_station_with_name">Emisora: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Hora del dispositivo: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Seleccionar zona horaria</string>
+    <string name="schedule_recording_tz_section_station">Zona horaria de la emisora</string>
+    <string name="schedule_recording_tz_section_all">Todas las zonas horarias</string>
 </resources>

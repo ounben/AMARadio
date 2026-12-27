@@ -579,4 +579,12 @@
     <string name="shake_action_record">현재 방송국 녹음</string>
     <string name="shake_action_record_desc">한 번 흔들면 녹음을 시작하고, 다시 흔들면 중지합니다</string>
     <string name="shake_recording_started">녹음 시작됨: %1$s</string>
+    <string name="label_time_zone">시간대</string>
+    <string name="schedule_recording_tz_device">기기 시간</string>
+    <string name="schedule_recording_tz_station">방송국 시간</string>
+    <string name="schedule_recording_tz_station_with_name">방송국: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">기기 시간: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">시간대 선택</string>
+    <string name="schedule_recording_tz_section_station">방송국 시간대</string>
+    <string name="schedule_recording_tz_section_all">모든 시간대</string>
 </resources>

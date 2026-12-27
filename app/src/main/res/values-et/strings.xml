@@ -579,4 +579,12 @@
     <string name="shake_action_record">Salvesta praegune jaam</string>
     <string name="shake_action_record_desc">Salvestamise alustamiseks raputage üks kord, peatamiseks raputage uuesti</string>
     <string name="shake_recording_started">Salvestamine algas: %1$s</string>
+    <string name="label_time_zone">Ajavöönd</string>
+    <string name="schedule_recording_tz_device">Seadme aeg</string>
+    <string name="schedule_recording_tz_station">Jaama aeg</string>
+    <string name="schedule_recording_tz_station_with_name">Jaam: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Seadme aeg: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Valige ajavöönd</string>
+    <string name="schedule_recording_tz_section_station">Jaama ajavöönd</string>
+    <string name="schedule_recording_tz_section_all">Kõik ajavööndid</string>
 </resources>

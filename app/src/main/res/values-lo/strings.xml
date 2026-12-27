@@ -579,4 +579,12 @@
     <string name="shake_action_record">ບັນທຶກສະຖານີປັດຈຸບັນ</string>
     <string name="shake_action_record_desc">ສັ່ນໜຶ່ງຄັ້ງເພື່ອເລີ່ມບັນທຶກ, ສັ່ນອີກຄັ້ງເພື່ອຢຸດ</string>
     <string name="shake_recording_started">ເລີ່ມບັນທຶກແລ້ວ: %1$s</string>
+    <string name="label_time_zone">ເຂດເວລາ</string>
+    <string name="schedule_recording_tz_device">ເວລາອຸປະກອນ</string>
+    <string name="schedule_recording_tz_station">ເວລາສະຖານີ</string>
+    <string name="schedule_recording_tz_station_with_name">ສະຖານີ: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">ເວລາອຸປະກອນ: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">ເລືອກເຂດເວລາ</string>
+    <string name="schedule_recording_tz_section_station">ເຂດເວລາສະຖານີ</string>
+    <string name="schedule_recording_tz_section_all">ເຂດເວລາທັງໝົດ</string>
 </resources>

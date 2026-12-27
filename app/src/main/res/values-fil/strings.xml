@@ -579,4 +579,12 @@
     <string name="shake_action_record">I-record ang kasalukuyang istasyon</string>
     <string name="shake_action_record_desc">Iling nang isang beses para magsimulang mag-record, iling ulit para ihinto</string>
     <string name="shake_recording_started">Nagsimula ang pag-record: %1$s</string>
+    <string name="label_time_zone">Time zone</string>
+    <string name="schedule_recording_tz_device">Oras ng device</string>
+    <string name="schedule_recording_tz_station">Oras ng istasyon</string>
+    <string name="schedule_recording_tz_station_with_name">Istasyon: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Oras ng device: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Pumili ng time zone</string>
+    <string name="schedule_recording_tz_section_station">Time zone ng istasyon</string>
+    <string name="schedule_recording_tz_section_all">Lahat ng time zone</string>
 </resources>

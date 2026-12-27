@@ -579,4 +579,12 @@
     <string name="shake_action_record">Posnemi trenutno postajo</string>
     <string name="shake_action_record_desc">Enkrat stresite za začetek snemanja, znova stresite za ustavitev</string>
     <string name="shake_recording_started">Snemanje se je začelo: %1$s</string>
+    <string name="label_time_zone">Časovni pas</string>
+    <string name="schedule_recording_tz_device">Čas naprave</string>
+    <string name="schedule_recording_tz_station">Čas postaje</string>
+    <string name="schedule_recording_tz_station_with_name">Postaja: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Čas naprave: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Izberite časovni pas</string>
+    <string name="schedule_recording_tz_section_station">Časovni pas postaje</string>
+    <string name="schedule_recording_tz_section_all">Vsi časovni pasovi</string>
 </resources>

@@ -579,4 +579,12 @@
     <string name="shake_action_record">Yi rikodin tashar yanzu</string>
     <string name="shake_action_record_desc">Girgiza sau ɗaya don fara rikodi, sake girgiza don tsayawa</string>
     <string name="shake_recording_started">An fara rikodi: %1$s</string>
+    <string name="label_time_zone">Yankin lokaci</string>
+    <string name="schedule_recording_tz_device">Lokacin na\'ura</string>
+    <string name="schedule_recording_tz_station">Lokacin tasha</string>
+    <string name="schedule_recording_tz_station_with_name">Tasha: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Lokacin na\'ura: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Zaɓi yankin lokaci</string>
+    <string name="schedule_recording_tz_section_station">Yankin lokacin tasha</string>
+    <string name="schedule_recording_tz_section_all">Duk yankunan lokaci</string>
 </resources>

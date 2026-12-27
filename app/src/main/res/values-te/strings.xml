@@ -579,4 +579,12 @@
     <string name="shake_action_record">ప్రస్తుత స్టేషన్‌ను రికార్డ్ చేయండి</string>
     <string name="shake_action_record_desc">రికార్డింగ్ ప్రారంభించడానికి ఒకసారి షేక్ చేయండి, ఆపడానికి మళ్లీ షేక్ చేయండి</string>
     <string name="shake_recording_started">రికార్డింగ్ ప్రారంభమైంది: %1$s</string>
+    <string name="label_time_zone">సమయ మండలి</string>
+    <string name="schedule_recording_tz_device">పరికర సమయం</string>
+    <string name="schedule_recording_tz_station">స్టేషన్ సమయం</string>
+    <string name="schedule_recording_tz_station_with_name">స్టేషన్: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">పరికర సమయం: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">సమయ మండలిని ఎంచుకోండి</string>
+    <string name="schedule_recording_tz_section_station">స్టేషన్ సమయ మండలి</string>
+    <string name="schedule_recording_tz_section_all">అన్ని సమయ మండలులు</string>
 </resources>

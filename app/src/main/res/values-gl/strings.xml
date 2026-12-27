@@ -579,4 +579,12 @@
     <string name="shake_action_record">Gravar a emisora actual</string>
     <string name="shake_action_record_desc">Axita unha vez para comezar a gravar, axita de novo para deter</string>
     <string name="shake_recording_started">Gravación iniciada: %1$s</string>
+    <string name="label_time_zone">Fuso horario</string>
+    <string name="schedule_recording_tz_device">Hora do dispositivo</string>
+    <string name="schedule_recording_tz_station">Hora da emisora</string>
+    <string name="schedule_recording_tz_station_with_name">Emisora: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Hora do dispositivo: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Seleccione o fuso horario</string>
+    <string name="schedule_recording_tz_section_station">Fuso horario da emisora</string>
+    <string name="schedule_recording_tz_section_all">Todos os fusos horarios</string>
 </resources>

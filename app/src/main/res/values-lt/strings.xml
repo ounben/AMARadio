@@ -579,4 +579,12 @@
     <string name="shake_action_record">Įrašyti dabartinę stotį</string>
     <string name="shake_action_record_desc">Pakratykite vieną kartą, kad pradėtumėte įrašyti, ir dar kartą, kad sustabdytumėte</string>
     <string name="shake_recording_started">Įrašymas pradėtas: %1$s</string>
+    <string name="label_time_zone">Laiko juosta</string>
+    <string name="schedule_recording_tz_device">Įrenginio laikas</string>
+    <string name="schedule_recording_tz_station">Stoties laikas</string>
+    <string name="schedule_recording_tz_station_with_name">Stotis: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Įrenginio laikas: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Pasirinkite laiko juostą</string>
+    <string name="schedule_recording_tz_section_station">Stoties laiko juosta</string>
+    <string name="schedule_recording_tz_section_all">Visos laiko juostos</string>
 </resources>

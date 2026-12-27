@@ -579,4 +579,12 @@
     <string name="shake_action_record">हालको स्टेसन रेकर्ड गर्नुहोस्</string>
     <string name="shake_action_record_desc">रेकर्डिङ सुरु गर्न एक पटक हल्लाउनुहोस्, रोक्न फेरि हल्लाउनुहोस्</string>
     <string name="shake_recording_started">रेकर्डिङ सुरु भयो: %1$s</string>
+    <string name="label_time_zone">समय क्षेत्र</string>
+    <string name="schedule_recording_tz_device">उपकरणको समय</string>
+    <string name="schedule_recording_tz_station">स्टेसनको समय</string>
+    <string name="schedule_recording_tz_station_with_name">स्टेसन: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">उपकरणको समय: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">समय क्षेत्र छान्नुहोस्</string>
+    <string name="schedule_recording_tz_section_station">स्टेसनको समय क्षेत्र</string>
+    <string name="schedule_recording_tz_section_all">सबै समय क्षेत्रहरू</string>
 </resources>

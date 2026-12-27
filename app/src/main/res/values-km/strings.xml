@@ -579,4 +579,12 @@
     <string name="shake_action_record">ថតស្ថានីយបច្ចុប្បន្ន</string>
     <string name="shake_action_record_desc">ក្រឡុកម្ដងដើម្បីចាប់ផ្ដើមថត ក្រឡុកម្ដងទៀតដើម្បីបញ្ឈប់</string>
     <string name="shake_recording_started">បានចាប់ផ្ដើមថត: %1$s</string>
+    <string name="label_time_zone">តំបន់ពេលវេលា</string>
+    <string name="schedule_recording_tz_device">ម៉ោងឧបករណ៍</string>
+    <string name="schedule_recording_tz_station">ម៉ោងស្ថានីយ</string>
+    <string name="schedule_recording_tz_station_with_name">ស្ថានីយ: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">ម៉ោងឧបករណ៍: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">ជ្រើសរើសតំបន់ពេលវេលា</string>
+    <string name="schedule_recording_tz_section_station">តំបន់ពេលវេលាស្ថានីយ</string>
+    <string name="schedule_recording_tz_section_all">តំបន់ពេលវេលាទាំងអស់</string>
 </resources>

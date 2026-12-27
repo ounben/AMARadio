@@ -581,4 +581,12 @@
     <string name="shake_action_record">Запісаць бягучую станцыю</string>
     <string name="shake_action_record_desc">Страсяніце адзін раз, каб пачаць запіс, і яшчэ раз, каб спыніць</string>
     <string name="shake_recording_started">Запіс пачаўся: %1$s</string>
+    <string name="label_time_zone">Часавы пояс</string>
+    <string name="schedule_recording_tz_device">Час прылады</string>
+    <string name="schedule_recording_tz_station">Час станцыі</string>
+    <string name="schedule_recording_tz_station_with_name">Станцыя: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Час прылады: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Выберыце часавы пояс</string>
+    <string name="schedule_recording_tz_section_station">Часавы пояс станцыі</string>
+    <string name="schedule_recording_tz_section_all">Усе часавыя паясы</string>
 </resources>

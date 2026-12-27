@@ -579,4 +579,12 @@
     <string name="shake_action_record">Geçerli istasyonu kaydet</string>
     <string name="shake_action_record_desc">Kaydı başlatmak için bir kez sallayın, durdurmak için tekrar sallayın</string>
     <string name="shake_recording_started">Kayıt başladı: %1$s</string>
+    <string name="label_time_zone">Saat dilimi</string>
+    <string name="schedule_recording_tz_device">Cihaz saati</string>
+    <string name="schedule_recording_tz_station">İstasyon saati</string>
+    <string name="schedule_recording_tz_station_with_name">İstasyon: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Cihaz saati: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Saat dilimini seçin</string>
+    <string name="schedule_recording_tz_section_station">İstasyon saat dilimi</string>
+    <string name="schedule_recording_tz_section_all">Tüm saat dilimleri</string>
 </resources>

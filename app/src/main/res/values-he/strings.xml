@@ -579,4 +579,12 @@
     <string name="shake_action_record">הקלט את התחנה הנוכחית</string>
     <string name="shake_action_record_desc">נער פעם אחת כדי להתחיל להקליט, נער שוב כדי לעצור</string>
     <string name="shake_recording_started">ההקלטה החלה: %1$s</string>
+    <string name="label_time_zone">אזור זמן</string>
+    <string name="schedule_recording_tz_device">שעון המכשיר</string>
+    <string name="schedule_recording_tz_station">שעון התחנה</string>
+    <string name="schedule_recording_tz_station_with_name">תחנה: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">שעון המכשיר: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">בחר אזור זמן</string>
+    <string name="schedule_recording_tz_section_station">אזור הזמן של התחנה</string>
+    <string name="schedule_recording_tz_section_all">כל אזורי הזמן</string>
 </resources>

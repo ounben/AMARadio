@@ -579,4 +579,12 @@
     <string name="shake_action_record">Aktuellen Sender aufnehmen</string>
     <string name="shake_action_record_desc">Einmal schütteln zum Starten der Aufnahme, erneut schütteln zum Stoppen</string>
     <string name="shake_recording_started">Aufnahme gestartet: %1$s</string>
+    <string name="label_time_zone">Zeitzone</string>
+    <string name="schedule_recording_tz_device">Gerätezeit</string>
+    <string name="schedule_recording_tz_station">Senderzeit</string>
+    <string name="schedule_recording_tz_station_with_name">Sender: %1$s</string>
+    <string name="schedule_recording_tz_device_equivalent">Gerätezeit: %1$s</string>
+    <string name="schedule_recording_tz_picker_title">Zeitzone auswählen</string>
+    <string name="schedule_recording_tz_section_station">Zeitzone des Senders</string>
+    <string name="schedule_recording_tz_section_all">Alle Zeitzonen</string>
 </resources>
