@@ -9,25 +9,27 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -39,6 +41,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.BatteryAlert
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Clear
@@ -101,6 +104,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -135,6 +139,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -148,13 +154,16 @@ import com.ounben.amaradio.ui.BindListScrollRangeAccessibility
 import com.ounben.amaradio.ui.BindScrollNavigation
 import com.ounben.amaradio.ui.DialogScrollNavigationRow
 import com.ounben.amaradio.ui.MAX_BOTTOM_SHEET_WIDTH
+import com.ounben.amaradio.ui.MAX_DIALOG_WIDTH
 import com.ounben.amaradio.ui.StationIcon
 import com.ounben.amaradio.ui.adaptiveHorizontalContentPadding
+import com.ounben.amaradio.ui.amaradioFocusHover
 import com.ounben.amaradio.ui.disableAutofillContextMenu
 import com.ounben.amaradio.ui.listItemSemantics
 import com.ounben.amaradio.ui.showAppToast
 import com.ounben.amaradio.ui.verticalScrollbar
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.text.DateFormatSymbols
 import java.util.Calendar
 import java.util.Locale
@@ -1023,8 +1032,6 @@ fun RecordingScheduleEditorSheet(
     val minutesLabel = stringResource(R.string.label_minutes)
     val timeZoneLabel = stringResource(R.string.label_time_zone)
     val deviceTimeLabel = stringResource(R.string.schedule_recording_tz_device)
-    val stationTimeLabel = stringResource(R.string.schedule_recording_tz_station)
-    val stationTimeWithNameTemplate = stringResource(R.string.schedule_recording_tz_station_with_name)
     val deviceEquivalentTemplate = stringResource(R.string.schedule_recording_tz_device_equivalent)
 
     val parsedDurationMinutes: Int = durationMinutesText.toIntOrNull() ?: 0
@@ -1163,6 +1170,92 @@ fun RecordingScheduleEditorSheet(
     val displayedError = errorMessage ?: durationError ?: if (isOneShotStartInPast) errPastTime else null
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetScrollState = rememberScrollState()
+    val coroutineScope = rememberCoroutineScope()
+
+    fun attemptSave() {
+        try {
+            val station = selectedStation
+            if (station == null) {
+                errorMessage = errNoStation
+                coroutineScope.launch { sheetScrollState.animateScrollTo(0) }
+                return
+            }
+            if (durationError != null) {
+                errorMessage = durationError
+                coroutineScope.launch { sheetScrollState.animateScrollTo(sheetScrollState.maxValue) }
+                return
+            }
+            if (!scheduleManager.canScheduleExactAlarms()) {
+                canExactAlarms = false
+                errorMessage = errPermission
+                coroutineScope.launch { sheetScrollState.animateScrollTo(0) }
+                return
+            }
+            recordingStorageGate.runWithStorage {
+                requestRecordingNotificationPermissionIfNeeded(context)
+                when (
+                    val result = scheduleManager.scheduleRecording(
+                        station = station,
+                        selectedDateUtcMillis = selectedDateUtcMillis,
+                        startHour = startHour,
+                        startMinute = startMinute,
+                        endHour = endHour,
+                        endMinute = endMinute,
+                        repeatDays = repeatDays,
+                        playAudio = playAudio,
+                        timeZoneId = selectedTimeZoneId,
+                        existingScheduleId = editingSchedule?.id
+                    )
+                ) {
+                    is RecordingScheduleManager.ScheduleResult.Success -> {
+                        errorMessage = null
+                        val summary = RecordingScheduleTimeCalculator.formatScheduleSummary(
+                            context = context,
+                            schedule = result.schedule,
+                            weekdayLabels = weekdayShortLabels,
+                            locale = locale
+                        )
+                        val msg = try {
+                            String.format(locale, savedTemplate, station.Name, summary)
+                        } catch (_: Throwable) {
+                            "${station.Name} ($summary)"
+                        }
+                        showAppToast(context, msg)
+                        onDismiss()
+                    }
+
+                    is RecordingScheduleManager.ScheduleResult.ValidationFailed -> {
+                        errorMessage = when (result.error) {
+                            ScheduleValidationError.PAST_START_TIME -> errPastTime
+                            ScheduleValidationError.DURATION_TOO_SHORT -> errDurationShort
+                            ScheduleValidationError.DURATION_TOO_LONG -> errDurationLong
+                        }
+                        coroutineScope.launch { sheetScrollState.animateScrollTo(sheetScrollState.maxValue) }
+                    }
+
+                    RecordingScheduleManager.ScheduleResult.MissingExactAlarmPermission -> {
+                        canExactAlarms = false
+                        errorMessage = errPermission
+                        coroutineScope.launch { sheetScrollState.animateScrollTo(0) }
+                    }
+
+                    RecordingScheduleManager.ScheduleResult.InvalidStation -> {
+                        errorMessage = errInvalidStation
+                        coroutineScope.launch { sheetScrollState.animateScrollTo(sheetScrollState.maxValue) }
+                    }
+
+                    is RecordingScheduleManager.ScheduleResult.Failure -> {
+                        errorMessage = errGeneric
+                        coroutineScope.launch { sheetScrollState.animateScrollTo(sheetScrollState.maxValue) }
+                    }
+                }
+            }
+        } catch (t: Throwable) {
+            Log.e(RECORDING_SCHEDULE_TAG, "Schedule save button failed", t)
+            errorMessage = errGeneric
+        }
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -1176,17 +1269,32 @@ fun RecordingScheduleEditorSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
+                .imePadding()
+                .verticalScrollbar(sheetScrollState)
+                .verticalScroll(sheetScrollState)
                 .padding(horizontal = 20.dp)
-                .padding(top = 16.dp, bottom = 16.dp)
+                .padding(top = 12.dp, bottom = 24.dp)
                 .navigationBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Sheet Header
+            // Sheet Header (Back + full-width Title)
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .amaradioFocusHover(shape = CircleShape)
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.accessibility_back),
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
+                }
                 Text(
                     text = stringResource(
                         if (editingSchedule != null) R.string.action_edit else R.string.action_schedule_recording
@@ -1194,34 +1302,12 @@ fun RecordingScheduleEditorSheet(
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .weight(1f)
                         .semantics { heading() }
                 )
-                if (editingSchedule != null) {
-                    IconButton(
-                        onClick = { showDeleteConfirm = true },
-                        modifier = Modifier.size(48.dp)
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.delete_24),
-                            contentDescription = stringResource(R.string.action_delete),
-                            tint = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                }
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.size(48.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = stringResource(R.string.accessibility_close),
-                        tint = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(24.dp)
-                    )
-                }
             }
 
             if (!canExactAlarms) {
@@ -1273,7 +1359,7 @@ fun RecordingScheduleEditorSheet(
                             iconUrl = station.IconUrl,
                             cornerRadius = 6.dp,
                             modifier = Modifier
-                                .size(34.dp)
+                                .size(32.dp)
                                 .clearAndSetSemantics {}
                         )
                     }
@@ -1305,154 +1391,18 @@ fun RecordingScheduleEditorSheet(
                     RecordingScheduleTimeZoneHelper.formatAccessibleLabel(selectedTimeZoneId, computedWindow.startTimeMs, locale)
                 }
             }
-            val hasDifferentStationZone = remember(stationTzSuggestion) {
-                stationTzSuggestion.candidateZoneIds.any { !RecordingScheduleTimeZoneHelper.isSameTimeZone(it) }
-            }
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                ScheduleSelectorRow(
-                    icon = Icons.Default.Public,
-                    label = timeZoneLabel,
-                    value = activeTzDisplay,
-                    accessibleValue = activeTzAccessible,
-                    valueColor = if (selectedTimeZoneId != null) AmaradioAmber else null,
-                    onClick = {
-                        errorMessage = null
-                        showTimeZonePicker = true
-                    }
-                )
-
-                if (hasDifferentStationZone) {
-                    val recommendedZoneId = stationTzSuggestion.recommendedZoneId
-                    val isDeviceSelected = selectedTimeZoneId == null
-                    val isStationSelected = if (recommendedZoneId != null) {
-                        selectedTimeZoneId == recommendedZoneId
-                    } else {
-                        selectedTimeZoneId != null && selectedTimeZoneId in stationTzSuggestion.candidateZoneIds
-                    }
-                    val stationChipText = when {
-                        recommendedZoneId != null -> try {
-                            String.format(
-                                locale,
-                                stationTimeWithNameTemplate,
-                                RecordingScheduleTimeZoneHelper.cityNameOf(recommendedZoneId)
-                            )
-                        } catch (_: Throwable) {
-                            stationTimeLabel
-                        }
-                        isStationSelected && selectedTimeZoneId != null -> try {
-                            String.format(
-                                locale,
-                                stationTimeWithNameTemplate,
-                                RecordingScheduleTimeZoneHelper.cityNameOf(selectedTimeZoneId!!)
-                            )
-                        } catch (_: Throwable) {
-                            stationTimeLabel
-                        }
-                        else -> stationTimeLabel
-                    }
-                    val deviceChipDesc = "$timeZoneLabel: $deviceTimeLabel, $deviceTzAccessible"
-                    val stationChipDesc = if (recommendedZoneId != null) {
-                        "$timeZoneLabel: $stationTimeLabel, ${
-                            RecordingScheduleTimeZoneHelper.formatAccessibleLabel(
-                                recommendedZoneId,
-                                computedWindow.startTimeMs,
-                                locale
-                            )
-                        }"
-                    } else {
-                        "$timeZoneLabel: $stationTimeLabel, ${stringResource(R.string.schedule_recording_tz_picker_title)}"
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        FilterChip(
-                            selected = isDeviceSelected,
-                            onClick = { applyTimeZoneSelection(null) },
-                            label = {
-                                Text(
-                                    text = deviceTimeLabel,
-                                    fontWeight = if (isDeviceSelected) FontWeight.Bold else FontWeight.Medium,
-                                    textAlign = TextAlign.Center,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.clearAndSetSemantics {}
-                                )
-                            },
-                            shape = RoundedCornerShape(8.dp),
-                            border = FilterChipDefaults.filterChipBorder(
-                                enabled = true,
-                                selected = isDeviceSelected,
-                                borderColor = MaterialTheme.colorScheme.outline,
-                                selectedBorderColor = AmaradioAmber,
-                                borderWidth = 1.dp,
-                                selectedBorderWidth = 1.dp
-                            ),
-                            colors = FilterChipDefaults.filterChipColors(
-                                containerColor = MaterialTheme.colorScheme.surface,
-                                labelColor = MaterialTheme.colorScheme.onSurface,
-                                selectedContainerColor = AmaradioAmber,
-                                selectedLabelColor = Color.Black
-                            ),
-                            horizontalArrangement = Arrangement.Center,
-                            contentPadding = PaddingValues(horizontal = 8.dp),
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp)
-                                .semantics {
-                                    contentDescription = deviceChipDesc
-                                }
-                        )
-                        FilterChip(
-                            selected = isStationSelected,
-                            onClick = {
-                                if (recommendedZoneId != null) {
-                                    applyTimeZoneSelection(recommendedZoneId)
-                                } else {
-                                    errorMessage = null
-                                    showTimeZonePicker = true
-                                }
-                            },
-                            label = {
-                                Text(
-                                    text = stationChipText,
-                                    fontWeight = if (isStationSelected) FontWeight.Bold else FontWeight.Medium,
-                                    textAlign = TextAlign.Center,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.clearAndSetSemantics {}
-                                )
-                            },
-                            shape = RoundedCornerShape(8.dp),
-                            border = FilterChipDefaults.filterChipBorder(
-                                enabled = true,
-                                selected = isStationSelected,
-                                borderColor = MaterialTheme.colorScheme.outline,
-                                selectedBorderColor = AmaradioAmber,
-                                borderWidth = 1.dp,
-                                selectedBorderWidth = 1.dp
-                            ),
-                            colors = FilterChipDefaults.filterChipColors(
-                                containerColor = MaterialTheme.colorScheme.surface,
-                                labelColor = MaterialTheme.colorScheme.onSurface,
-                                selectedContainerColor = AmaradioAmber,
-                                selectedLabelColor = Color.Black
-                            ),
-                            horizontalArrangement = Arrangement.Center,
-                            contentPadding = PaddingValues(horizontal = 8.dp),
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp)
-                                .semantics {
-                                    contentDescription = stationChipDesc
-                                }
-                        )
-                    }
+            ScheduleSelectorRow(
+                icon = Icons.Default.Public,
+                label = timeZoneLabel,
+                value = activeTzDisplay,
+                accessibleValue = activeTzAccessible,
+                valueColor = if (selectedTimeZoneId != null) AmaradioAmber else null,
+                highlighted = selectedTimeZoneId != null,
+                onClick = {
+                    errorMessage = null
+                    showTimeZonePicker = true
                 }
-            }
+            )
 
             // Start Date Selector (disabled when weekly repeat is active; full weekday announced to TalkBack)
             ScheduleSelectorRow(
@@ -1474,242 +1424,241 @@ fun RecordingScheduleEditorSheet(
                 label = startTimeLabel,
                 value = formattedStart,
                 valueColor = AmaradioAmber,
+                highlighted = true,
                 onClick = {
                     errorMessage = null
                     showStartTimePicker = true
                 }
             )
 
-            // Duration Selector (Material 3 FilterChip presets in minutes + Custom Minutes OutlinedTextField)
+            // Duration Selector (uniform field label + preset chips + custom minutes input)
             Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                modifier = Modifier.fillMaxWidth()
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.AccessTime,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(22.dp)
-                    )
-                    Text(
-                        text = durationLabel,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    RecordingScheduleTimeCalculator.DURATION_PRESET_MINUTES.forEach { presetMinutes ->
-                        val isSelected = parsedDurationMinutes == presetMinutes
-                        val shortLabel = "${presetMinutes}m"
-                        val spokenPreset = remember(presetMinutes, locale) {
-                            RecordingScheduleTimeCalculator.formatAccessibleMinutes(presetMinutes, locale)
-                        }
-                        val chipDescription = "$durationLabel: $spokenPreset"
-                        FilterChip(
-                            selected = isSelected,
-                            onClick = {
-                                errorMessage = null
-                                durationFieldValue = selectAllDurationFieldValue(presetMinutes.toString())
-                            },
-                            label = {
-                                Text(
-                                    text = shortLabel,
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                    textAlign = TextAlign.Center,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.clearAndSetSemantics {}
-                                )
-                            },
-                            shape = RoundedCornerShape(8.dp),
-                            border = FilterChipDefaults.filterChipBorder(
-                                enabled = true,
-                                selected = isSelected,
-                                borderColor = MaterialTheme.colorScheme.outline,
-                                selectedBorderColor = AmaradioAmber,
-                                borderWidth = 1.dp,
-                                selectedBorderWidth = 1.dp
-                            ),
-                            colors = FilterChipDefaults.filterChipColors(
-                                containerColor = MaterialTheme.colorScheme.surface,
-                                labelColor = MaterialTheme.colorScheme.onSurface,
-                                iconColor = MaterialTheme.colorScheme.onSurface,
-                                selectedContainerColor = AmaradioAmber,
-                                selectedLabelColor = Color.Black,
-                                selectedLeadingIconColor = Color.Black
-                            ),
-                            horizontalArrangement = Arrangement.Center,
-                            contentPadding = PaddingValues(horizontal = 4.dp),
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp)
-                                .semantics {
-                                    contentDescription = chipDescription
-                                }
-                        )
-                    }
-                }
-
-                val durationFieldColors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = AmaradioAmber,
-                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                    errorBorderColor = MaterialTheme.colorScheme.error,
-                    focusedLabelColor = AmaradioAmber,
-                    unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    errorLabelColor = MaterialTheme.colorScheme.error,
-                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                    cursorColor = AmaradioAmber
+                Text(
+                    text = durationLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
                 )
-                OutlinedTextField(
-                    value = durationFieldValue,
-                    onValueChange = { incoming ->
-                        durationFieldValue = sanitizeDurationFieldValue(incoming)
-                        errorMessage = null
-                    },
-                    label = { Text(text = minutesLabel) },
-                    trailingIcon = if (durationMinutesText.isNotEmpty()) {
-                        {
-                            IconButton(
-                                onClick = {
-                                    durationFieldValue = TextFieldValue(
-                                        text = "",
-                                        selection = TextRange.Zero
-                                    )
-                                    errorMessage = null
-                                    try {
-                                        durationFocusRequester.requestFocus()
-                                    } catch (_: Exception) {
-                                        // Ignore if focus target is not yet attached
-                                    }
-                                }
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Clear,
-                                    contentDescription = stringResource(R.string.accessibility_clear_text),
-                                    tint = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                        }
-                    } else null,
-                    singleLine = true,
-                    isError = durationError != null,
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Number,
-                        imeAction = ImeAction.Done
-                    ),
-                    keyboardActions = KeyboardActions(
-                        onDone = { focusManager.clearFocus() }
-                    ),
-                    shape = RoundedCornerShape(8.dp),
-                    colors = durationFieldColors,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 56.dp)
-                        .disableAutofillContextMenu()
-                        .focusRequester(durationFocusRequester)
-                        .onFocusChanged { focusState ->
-                            val gainedFocus = focusState.isFocused && !isDurationFieldFocused
-                            isDurationFieldFocused = focusState.isFocused
-                            if (gainedFocus && durationFieldValue.text.isNotEmpty()) {
-                                durationFieldValue = selectAllDurationFieldValue(durationFieldValue.text)
-                            }
-                        }
-                )
-            }
 
-            // Automatically calculated End Date & Time summary (live-announced to TalkBack on change)
-            Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .semantics(mergeDescendants = true) {
-                        liveRegion = LiveRegionMode.Polite
-                        contentDescription = endSummaryAccessibleDesc
-                    }
-            ) {
                 Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        RecordingScheduleTimeCalculator.DURATION_PRESET_MINUTES.forEach { presetMinutes ->
+                            val isSelected = parsedDurationMinutes == presetMinutes
+                            val shortLabel = "${presetMinutes}m"
+                            val spokenPreset = remember(presetMinutes, locale) {
+                                RecordingScheduleTimeCalculator.formatAccessibleMinutes(presetMinutes, locale)
+                            }
+                            val chipDescription = "$durationLabel: $spokenPreset"
+                            FilterChip(
+                                selected = isSelected,
+                                onClick = {
+                                    errorMessage = null
+                                    durationFieldValue = selectAllDurationFieldValue(presetMinutes.toString())
+                                },
+                                label = {
+                                    Text(
+                                        text = shortLabel,
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                        textAlign = TextAlign.Center,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.clearAndSetSemantics {}
+                                    )
+                                },
+                                shape = RoundedCornerShape(8.dp),
+                                border = FilterChipDefaults.filterChipBorder(
+                                    enabled = true,
+                                    selected = isSelected,
+                                    borderColor = MaterialTheme.colorScheme.outline,
+                                    selectedBorderColor = AmaradioAmber,
+                                    borderWidth = 1.dp,
+                                    selectedBorderWidth = 1.5.dp
+                                ),
+                                colors = FilterChipDefaults.filterChipColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                    labelColor = MaterialTheme.colorScheme.onSurface,
+                                    iconColor = MaterialTheme.colorScheme.onSurface,
+                                    selectedContainerColor = AmaradioAmber,
+                                    selectedLabelColor = Color.Black,
+                                    selectedLeadingIconColor = Color.Black
+                                ),
+                                horizontalArrangement = Arrangement.Center,
+                                contentPadding = PaddingValues(horizontal = 4.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 48.dp)
+                                    .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                                    .semantics {
+                                        contentDescription = chipDescription
+                                    }
+                            )
+                        }
+                    }
+
+                    val durationFieldColors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = AmaradioAmber,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                        errorBorderColor = MaterialTheme.colorScheme.error,
+                        focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        errorContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        focusedLabelColor = AmaradioAmber,
+                        unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        errorLabelColor = MaterialTheme.colorScheme.error,
+                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                        cursorColor = AmaradioAmber
+                    )
+                    OutlinedTextField(
+                        value = durationFieldValue,
+                        onValueChange = { incoming ->
+                            durationFieldValue = sanitizeDurationFieldValue(incoming)
+                            errorMessage = null
+                        },
+                        placeholder = { Text(text = minutesLabel) },
+                        suffix = {
+                            Text(
+                                text = minutesLabel,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        },
+                        trailingIcon = if (durationMinutesText.isNotEmpty()) {
+                            {
+                                IconButton(
+                                    onClick = {
+                                        durationFieldValue = TextFieldValue(
+                                            text = "",
+                                            selection = TextRange.Zero
+                                        )
+                                        errorMessage = null
+                                        try {
+                                            durationFocusRequester.requestFocus()
+                                        } catch (_: Exception) {
+                                            // Ignore if focus target is not yet attached
+                                        }
+                                    }
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Clear,
+                                        contentDescription = stringResource(R.string.accessibility_clear_text),
+                                        tint = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            }
+                        } else null,
+                        singleLine = true,
+                        isError = durationError != null,
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Number,
+                            imeAction = ImeAction.Done
+                        ),
+                        keyboardActions = KeyboardActions(
+                            onDone = { focusManager.clearFocus() }
+                        ),
+                        shape = RoundedCornerShape(8.dp),
+                        colors = durationFieldColors,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 52.dp)
+                            .disableAutofillContextMenu()
+                            .focusRequester(durationFocusRequester)
+                            .onFocusChanged { focusState ->
+                                val gainedFocus = focusState.isFocused && !isDurationFieldFocused
+                                isDurationFieldFocused = focusState.isFocused
+                                if (gainedFocus && durationFieldValue.text.isNotEmpty()) {
+                                    durationFieldValue = selectAllDurationFieldValue(durationFieldValue.text)
+                                }
+                            }
+                    )
+                }
+            }
+
+            // Automatically calculated End Date & Time summary (uniform top label + live-announced card)
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = endTimeLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .padding(start = 4.dp, bottom = 4.dp)
+                        .clearAndSetSemantics {}
+                )
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                        .semantics(mergeDescendants = true) {
+                            liveRegion = LiveRegionMode.Polite
+                            contentDescription = endSummaryAccessibleDesc
+                        }
                 ) {
-                    Text(
-                        text = endTimeLabel,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = endDisplayValue,
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = durationSummaryText,
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    if (nextDayNoteText != null) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
                         Text(
-                            text = nextDayNoteText,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = AmaradioAmber,
-                            fontWeight = FontWeight.SemiBold
+                            text = endDisplayValue,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
-                    }
-                    if (localConversionVisual != null) {
                         Text(
-                            text = localConversionVisual,
+                            text = durationSummaryText,
                             style = MaterialTheme.typography.bodySmall,
-                            color = AmaradioAmber,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        if (nextDayNoteText != null) {
+                            Text(
+                                text = nextDayNoteText,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = AmaradioAmber,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                        if (localConversionVisual != null) {
+                            Text(
+                                text = localConversionVisual,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = AmaradioAmber,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
                     }
                 }
             }
 
-            // Direct Weekday Repeat Selector (Material 3 FilterChips with >= 48dp touch targets)
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            // Direct Weekday Repeat Selector (uniform top label + single-row 7-day buttons)
+            Column(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
                         .semantics(mergeDescendants = true) {},
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Icon(
-                            imageVector = if (isRepeating) Icons.Default.Repeat else Icons.Default.Event,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        Text(
-                            text = stringResource(R.string.image_button_repeat),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
+                    Text(
+                        text = stringResource(R.string.image_button_repeat),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                     Text(
                         text = if (isRepeating) {
                             RecordingScheduleTimeCalculator.formatWeekdaySummary(
@@ -1720,17 +1669,18 @@ fun RecordingScheduleEditorSheet(
                         } else {
                             stringResource(R.string.image_button_dont_repeat)
                         },
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = if (isRepeating) FontWeight.Bold else FontWeight.Normal,
                         color = if (isRepeating) AmaradioAmber else MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
 
-                FlowRow(
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     orderedWeekdays.forEach { dayOfWeek ->
                         val isDaySelected = dayOfWeek in repeatDays
@@ -1738,48 +1688,52 @@ fun RecordingScheduleEditorSheet(
                         val fullName = weekdayFullNames.getOrNull(dayOfWeek)
                             ?.takeIf { it.isNotBlank() }
                             ?: shortLabel
-                        FilterChip(
-                            selected = isDaySelected,
-                            onClick = {
-                                errorMessage = null
-                                repeatDays = if (isDaySelected) {
-                                    repeatDays - dayOfWeek
-                                } else {
-                                    repeatDays + dayOfWeek
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = if (isDaySelected) AmaradioAmber else MaterialTheme.colorScheme.surfaceVariant,
+                            border = BorderStroke(
+                                width = if (isDaySelected) 1.5.dp else 1.dp,
+                                color = if (isDaySelected) AmaradioAmber else MaterialTheme.colorScheme.outline
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp)
+                                .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                                .semantics {
+                                    contentDescription = fullName
                                 }
-                            },
-                            label = {
+                                .toggleable(
+                                    value = isDaySelected,
+                                    role = Role.Checkbox,
+                                    onValueChange = { checked ->
+                                        errorMessage = null
+                                        repeatDays = if (checked) {
+                                            repeatDays + dayOfWeek
+                                        } else {
+                                            repeatDays - dayOfWeek
+                                        }
+                                    }
+                                )
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 48.dp)
+                                    .padding(horizontal = 2.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
                                 Text(
                                     text = shortLabel,
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
+                                    color = if (isDaySelected) Color.Black else MaterialTheme.colorScheme.onSurface,
                                     textAlign = TextAlign.Center,
+                                    maxLines = 1,
+                                    softWrap = false,
                                     modifier = Modifier.clearAndSetSemantics {}
                                 )
-                            },
-                            shape = RoundedCornerShape(8.dp),
-                            border = FilterChipDefaults.filterChipBorder(
-                                enabled = true,
-                                selected = isDaySelected,
-                                borderColor = MaterialTheme.colorScheme.outline,
-                                selectedBorderColor = AmaradioAmber,
-                                borderWidth = 1.dp,
-                                selectedBorderWidth = 1.dp
-                            ),
-                            colors = FilterChipDefaults.filterChipColors(
-                                containerColor = MaterialTheme.colorScheme.surface,
-                                labelColor = MaterialTheme.colorScheme.onSurface,
-                                selectedContainerColor = AmaradioAmber,
-                                selectedLabelColor = Color.Black
-                            ),
-                            horizontalArrangement = Arrangement.Center,
-                            contentPadding = PaddingValues(horizontal = 4.dp),
-                            modifier = Modifier
-                                .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                                .semantics {
-                                    contentDescription = fullName
-                                }
-                        )
+                            }
+                        }
                     }
                 }
             }
@@ -1789,10 +1743,14 @@ fun RecordingScheduleEditorSheet(
             Surface(
                 shape = RoundedCornerShape(8.dp),
                 color = MaterialTheme.colorScheme.surfaceVariant,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                border = BorderStroke(
+                    width = if (playAudio) 1.5.dp else 1.dp,
+                    color = if (playAudio) AmaradioAmber else MaterialTheme.colorScheme.outline
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 56.dp)
+                    .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
                     .semantics(mergeDescendants = true) {}
                     .toggleable(
                         value = playAudio,
@@ -1821,7 +1779,7 @@ fun RecordingScheduleEditorSheet(
                         text = playAudioLabel,
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = if (playAudio) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f)
                     )
                     Switch(
@@ -1850,112 +1808,70 @@ fun RecordingScheduleEditorSheet(
                 )
             }
 
-            // Bottom Action Buttons (AMARadio 8dp shape)
+            Spacer(modifier = Modifier.height(4.dp))
+
+            // Bottom Action Buttons (matching AMARadio Filter Dialog: Delete/Cancel on left, Solid Amber Save on right)
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                OutlinedButton(
-                    onClick = onDismiss,
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                ) {
-                    Text(
-                        text = stringResource(R.string.label_button_cancel),
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
+                if (editingSchedule != null) {
+                    Button(
+                        onClick = { showDeleteConfirm = true },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFFB71C1C),
+                            contentColor = Color.White
+                        ),
+                        shape = RoundedCornerShape(8.dp),
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.delete_24),
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.action_delete),
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                } else {
+                    OutlinedButton(
+                        onClick = onDismiss,
+                        shape = RoundedCornerShape(8.dp),
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .amaradioFocusHover(shape = RoundedCornerShape(8.dp)),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.label_button_cancel),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
                 }
+
                 Button(
-                    onClick = {
-                        try {
-                            val station = selectedStation
-                            if (station == null) {
-                                errorMessage = errNoStation
-                                return@Button
-                            }
-                            if (durationError != null) {
-                                errorMessage = durationError
-                                return@Button
-                            }
-                            if (!scheduleManager.canScheduleExactAlarms()) {
-                                canExactAlarms = false
-                                errorMessage = errPermission
-                                return@Button
-                            }
-                            recordingStorageGate.runWithStorage {
-                                requestRecordingNotificationPermissionIfNeeded(context)
-                                when (
-                                    val result = scheduleManager.scheduleRecording(
-                                        station = station,
-                                        selectedDateUtcMillis = selectedDateUtcMillis,
-                                        startHour = startHour,
-                                        startMinute = startMinute,
-                                        endHour = endHour,
-                                        endMinute = endMinute,
-                                        repeatDays = repeatDays,
-                                        playAudio = playAudio,
-                                        timeZoneId = selectedTimeZoneId,
-                                        existingScheduleId = editingSchedule?.id
-                                    )
-                                ) {
-                                    is RecordingScheduleManager.ScheduleResult.Success -> {
-                                        errorMessage = null
-                                        val summary = RecordingScheduleTimeCalculator.formatScheduleSummary(
-                                            context = context,
-                                            schedule = result.schedule,
-                                            weekdayLabels = weekdayShortLabels,
-                                            locale = locale
-                                        )
-                                        val msg = try {
-                                            String.format(locale, savedTemplate, station.Name, summary)
-                                        } catch (_: Throwable) {
-                                            "${station.Name} ($summary)"
-                                        }
-                                        showAppToast(context, msg)
-                                        onDismiss()
-                                    }
-
-                                    is RecordingScheduleManager.ScheduleResult.ValidationFailed -> {
-                                        errorMessage = when (result.error) {
-                                            ScheduleValidationError.PAST_START_TIME -> errPastTime
-                                            ScheduleValidationError.DURATION_TOO_SHORT -> errDurationShort
-                                            ScheduleValidationError.DURATION_TOO_LONG -> errDurationLong
-                                        }
-                                    }
-
-                                    RecordingScheduleManager.ScheduleResult.MissingExactAlarmPermission -> {
-                                        canExactAlarms = false
-                                        errorMessage = errPermission
-                                    }
-
-                                    RecordingScheduleManager.ScheduleResult.InvalidStation -> {
-                                        errorMessage = errInvalidStation
-                                    }
-
-                                    is RecordingScheduleManager.ScheduleResult.Failure -> {
-                                        errorMessage = errGeneric
-                                    }
-                                }
-                            }
-                        } catch (t: Throwable) {
-                            Log.e(RECORDING_SCHEDULE_TAG, "Schedule save button failed", t)
-                            errorMessage = errGeneric
-                        }
-                    },
+                    onClick = { attemptSave() },
                     shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = AmaradioAmber,
                         contentColor = Color.Black
                     ),
                     modifier = Modifier
-                        .weight(1f)
                         .heightIn(min = 48.dp)
+                        .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
                 ) {
+                    Icon(
+                        imageVector = Icons.Default.Check,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = stringResource(R.string.action_save),
                         fontWeight = FontWeight.Bold
@@ -2433,24 +2349,31 @@ internal fun ScheduleSelectorRow(
     disabledContentDescription: String? = null,
     accessibleValue: String = value,
     valueColor: Color? = null,
+    highlighted: Boolean = valueColor == AmaradioAmber,
     leadingContent: (@Composable () -> Unit)? = null,
     onClick: () -> Unit
 ) {
     val description = "$label: $accessibleValue"
-    val borderColor = if (enabled) {
-        MaterialTheme.colorScheme.outline
-    } else {
-        MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
+    val isAccent = enabled && highlighted
+    val borderColor = when {
+        !enabled -> MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
+        isAccent -> AmaradioAmber
+        else -> MaterialTheme.colorScheme.outline
     }
     val containerColor = if (enabled) {
-        MaterialTheme.colorScheme.surface
+        MaterialTheme.colorScheme.surfaceVariant
     } else {
         MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
     }
-    val secondaryColor = if (enabled) {
+    val labelColor = if (enabled) {
         MaterialTheme.colorScheme.onSurfaceVariant
     } else {
         MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.42f)
+    }
+    val iconColor = when {
+        !enabled -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.42f)
+        isAccent -> AmaradioAmber
+        else -> MaterialTheme.colorScheme.onSurface
     }
     val primaryColor = if (enabled) {
         valueColor ?: MaterialTheme.colorScheme.onSurface
@@ -2460,7 +2383,8 @@ internal fun ScheduleSelectorRow(
     val rowModifier = if (enabled) {
         Modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp)
+            .heightIn(min = 52.dp)
+            .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
             .semantics(mergeDescendants = true) {
                 contentDescription = description
             }
@@ -2468,48 +2392,59 @@ internal fun ScheduleSelectorRow(
     } else {
         Modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp)
+            .heightIn(min = 52.dp)
             .clearAndSetSemantics {
                 contentDescription = disabledContentDescription ?: description
                 disabled()
             }
     }
-    Surface(
-        shape = RoundedCornerShape(8.dp),
-        border = BorderStroke(1.dp, borderColor),
-        color = containerColor,
-        modifier = rowModifier
-    ) {
-        Row(
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Medium,
+            color = labelColor,
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .padding(start = 4.dp, bottom = 4.dp)
+                .clearAndSetSemantics {}
+        )
+        Surface(
+            shape = RoundedCornerShape(8.dp),
+            border = BorderStroke(width = if (isAccent) 1.5.dp else 1.dp, color = borderColor),
+            color = containerColor,
+            modifier = rowModifier
         ) {
-            if (leadingContent != null) {
-                leadingContent()
-            } else {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = secondaryColor,
-                    modifier = Modifier.size(22.dp)
-                )
-            }
-            Spacer(modifier = Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = secondaryColor
-                )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (leadingContent != null) {
+                    leadingContent()
+                } else {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = iconColor,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = value,
                     style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = if (isAccent) FontWeight.Bold else FontWeight.SemiBold,
                     color = primaryColor,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+                Icon(
+                    imageVector = Icons.Default.ArrowDropDown,
+                    contentDescription = null,
+                    tint = if (enabled) MaterialTheme.colorScheme.onSurface else labelColor,
+                    modifier = Modifier.size(22.dp)
                 )
             }
         }
@@ -2769,32 +2704,66 @@ internal fun ScheduleStationPickerDialog(
             ?: sources.firstOrNull()
     }
 
-    AlertDialog(
+    Dialog(
         onDismissRequest = onDismiss,
-        containerColor = MaterialTheme.colorScheme.surface,
-        titleContentColor = MaterialTheme.colorScheme.onSurface,
-        textContentColor = MaterialTheme.colorScheme.onSurface,
-        tonalElevation = 0.dp,
-        title = {
-            Text(
-                text = stringResource(R.string.action_choose_station),
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.semantics { heading() }
-            )
-        },
-        text = {
-            if (activeSource == null) {
-                Text(
-                    text = stringResource(R.string.schedule_recording_no_stations_available),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            } else {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 0.dp,
+            modifier = Modifier
+                .padding(horizontal = 16.dp)
+                .widthIn(max = MAX_DIALOG_WIDTH)
+                .fillMaxWidth()
+                .fillMaxHeight(0.85f)
+                .imePadding()
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
+                    Text(
+                        text = stringResource(R.string.action_choose_station),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .semantics { heading() }
+                    )
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .amaradioFocusHover(shape = CircleShape)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = stringResource(R.string.label_button_cancel),
+                            tint = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+
+                if (activeSource == null) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth(),
+                        contentAlignment = Alignment.CenterStart
+                    ) {
+                        Text(
+                            text = stringResource(R.string.schedule_recording_no_stations_available),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                } else {
                     val activeLabel = stationSourceLabel(
                         source = activeSource,
                         currentLabel = currentLabel,
@@ -2805,18 +2774,23 @@ internal fun ScheduleStationPickerDialog(
                     val activeLabelWithCount = "$activeLabel (${activeSource.stations.size})"
                     val selectorDescription = "$sourceLabel: $activeLabelWithCount"
 
-                    // Step 1: Source / Playlist selector dropdown
-                    Box(modifier = Modifier.fillMaxWidth()) {
+                    // Step 1: Source / Playlist selector dropdown (AMARadio surfaceVariant field)
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 8.dp)
+                    ) {
                         Surface(
-                            shape = MaterialTheme.shapes.small,
+                            shape = RoundedCornerShape(8.dp),
                             border = BorderStroke(
                                 width = if (sourceMenuExpanded) 1.5.dp else 1.dp,
                                 color = if (sourceMenuExpanded) AmaradioAmber else MaterialTheme.colorScheme.outline
                             ),
-                            color = MaterialTheme.colorScheme.surface,
+                            color = MaterialTheme.colorScheme.surfaceVariant,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 52.dp)
+                                .amaradioFocusHover(shape = RoundedCornerShape(8.dp))
                                 .semantics(mergeDescendants = true) {
                                     contentDescription = selectorDescription
                                 }
@@ -2836,7 +2810,7 @@ internal fun ScheduleStationPickerDialog(
                                 Icon(
                                     imageVector = stationSourceIcon(activeSource.type),
                                     contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurface,
+                                    tint = AmaradioAmber,
                                     modifier = Modifier.size(20.dp)
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
@@ -2882,7 +2856,7 @@ internal fun ScheduleStationPickerDialog(
                                     text = {
                                         Text(
                                             text = itemLabelWithCount,
-                                            color = MaterialTheme.colorScheme.onSurface,
+                                            color = if (isCurrentSource) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
                                             fontWeight = if (isCurrentSource) FontWeight.Bold else FontWeight.Normal,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
@@ -2892,7 +2866,7 @@ internal fun ScheduleStationPickerDialog(
                                         Icon(
                                             imageVector = stationSourceIcon(source.type),
                                             contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.onSurface
+                                            tint = if (isCurrentSource) AmaradioAmber else MaterialTheme.colorScheme.onSurface
                                         )
                                     },
                                     trailingIcon = if (isCurrentSource) {
@@ -2900,7 +2874,7 @@ internal fun ScheduleStationPickerDialog(
                                             Icon(
                                                 imageVector = Icons.Filled.Check,
                                                 contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.onSurface
+                                                tint = AmaradioAmber
                                             )
                                         }
                                     } else {
@@ -2932,17 +2906,20 @@ internal fun ScheduleStationPickerDialog(
                         enabled = activeSource.stations.isNotEmpty()
                     )
 
-                    Box(modifier = Modifier.fillMaxWidth()) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                    ) {
                         LazyColumn(
                             state = listState,
                             contentPadding = if (activeSource.stations.size > 1) {
-                                PaddingValues(bottom = 112.dp)
+                                PaddingValues(top = 4.dp, bottom = 112.dp)
                             } else {
-                                PaddingValues(0.dp)
+                                PaddingValues(vertical = 4.dp)
                             },
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(max = 320.dp)
+                                .fillMaxSize()
                                 .verticalScrollbar(listState)
                         ) {
                             itemsIndexed(
@@ -2955,7 +2932,7 @@ internal fun ScheduleStationPickerDialog(
                                     headlineContent = {
                                         Text(
                                             text = station.Name,
-                                            color = MaterialTheme.colorScheme.onSurface,
+                                            color = if (isStationSelected) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
                                             fontWeight = if (isStationSelected) FontWeight.Bold else FontWeight.SemiBold,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
@@ -2986,14 +2963,14 @@ internal fun ScheduleStationPickerDialog(
                                             Icon(
                                                 imageVector = Icons.Filled.Check,
                                                 contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.onSurface
+                                                tint = AmaradioAmber
                                             )
                                         }
                                     } else {
                                         null
                                     },
                                     modifier = Modifier
-                                        .heightIn(min = 48.dp)
+                                        .heightIn(min = 52.dp)
                                         .then(
                                             when {
                                                 activeSource.stations.size <= 1 -> Modifier
@@ -3006,6 +2983,10 @@ internal fun ScheduleStationPickerDialog(
                                         .semantics { selected = isStationSelected }
                                         .clickable(role = Role.Button) { onSelect(station) },
                                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
+                                )
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(horizontal = 16.dp),
+                                    color = MaterialTheme.colorScheme.outline
                                 )
                             }
                         }
@@ -3022,21 +3003,27 @@ internal fun ScheduleStationPickerDialog(
                         }
                     }
                 }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.heightIn(min = 48.dp),
-                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
-            ) {
-                Text(
-                    text = stringResource(R.string.label_button_cancel),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp),
+                    horizontalArrangement = Arrangement.End
+                ) {
+                    TextButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.label_button_cancel),
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
             }
         }
-    )
+    }
 }
 
 @Composable
@@ -3107,25 +3094,53 @@ private fun ScheduleTimeZonePickerDialog(
         (if (trimmedQuery.isEmpty()) stationOptions.size else 0) +
         remainingAllOptions.size
 
-    AlertDialog(
+    // Matching AMARadio FilterScreen SearchableSelectionDialog
+    Dialog(
         onDismissRequest = onDismiss,
-        containerColor = MaterialTheme.colorScheme.surface,
-        titleContentColor = MaterialTheme.colorScheme.onSurface,
-        textContentColor = MaterialTheme.colorScheme.onSurface,
-        tonalElevation = 0.dp,
-        title = {
-            Text(
-                text = stringResource(R.string.schedule_recording_tz_picker_title),
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.semantics { heading() }
-            )
-        },
-        text = {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 0.dp,
+            modifier = Modifier
+                .padding(horizontal = 16.dp)
+                .widthIn(max = MAX_DIALOG_WIDTH)
+                .fillMaxWidth()
+                .fillMaxHeight(0.85f)
+                .imePadding()
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.schedule_recording_tz_picker_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .semantics { heading() }
+                    )
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .amaradioFocusHover(shape = CircleShape)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = stringResource(R.string.label_button_cancel),
+                            tint = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+
                 OutlinedTextField(
                     value = searchQuery,
                     onValueChange = { searchQuery = it },
@@ -3157,41 +3172,54 @@ private fun ScheduleTimeZonePickerDialog(
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = AmaradioAmber,
                         unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
                         focusedTextColor = MaterialTheme.colorScheme.onSurface,
                         unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
                         cursorColor = AmaradioAmber
                     ),
                     modifier = Modifier
                         .fillMaxWidth()
+                        .padding(bottom = 8.dp)
                         .disableAutofillContextMenu()
                 )
 
                 if (totalSelectableCount == 0) {
-                    Text(
-                        text = stringResource(R.string.searchpreference_no_results),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Box(
                         modifier = Modifier
-                            .padding(vertical = 12.dp)
-                            .semantics { liveRegion = LiveRegionMode.Polite }
-                    )
+                            .weight(1f)
+                            .fillMaxWidth(),
+                        contentAlignment = Alignment.TopStart
+                    ) {
+                        Text(
+                            text = stringResource(R.string.searchpreference_no_results),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .padding(vertical = 12.dp)
+                                .semantics { liveRegion = LiveRegionMode.Polite }
+                        )
+                    }
                 } else {
                     BindListScrollRangeAccessibility(
                         listState = listState,
                         enabled = totalSelectableCount > 0
                     )
                     var runningIndex = 0
-                    Box(modifier = Modifier.fillMaxWidth()) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                    ) {
                         LazyColumn(
                             state = listState,
                             contentPadding = if (totalSelectableCount > 1) {
-                                PaddingValues(bottom = 112.dp)
+                                PaddingValues(top = 4.dp, bottom = 112.dp)
                             } else {
-                                PaddingValues(0.dp)
+                                PaddingValues(vertical = 4.dp)
                             },
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(max = 360.dp)
+                                .fillMaxSize()
                                 .verticalScrollbar(listState)
                         ) {
                             if (showDeviceOption) {
@@ -3224,7 +3252,7 @@ private fun ScheduleTimeZonePickerDialog(
                                         color = AmaradioAmber,
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                                            .padding(horizontal = 16.dp, vertical = 8.dp)
                                             .semantics { heading() }
                                     )
                                 }
@@ -3268,7 +3296,7 @@ private fun ScheduleTimeZonePickerDialog(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                                                .padding(horizontal = 16.dp, vertical = 8.dp)
                                                 .semantics { heading() }
                                         )
                                     }
@@ -3315,21 +3343,27 @@ private fun ScheduleTimeZonePickerDialog(
                         }
                     }
                 }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.heightIn(min = 48.dp),
-                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
-            ) {
-                Text(
-                    text = stringResource(R.string.label_button_cancel),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp),
+                    horizontalArrangement = Arrangement.End
+                ) {
+                    TextButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.label_button_cancel),
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
             }
         }
-    )
+    }
 }
 
 @Composable
@@ -3342,50 +3376,58 @@ private fun TimeZonePickerOptionRow(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    ListItem(
-        headlineContent = {
-            Text(
-                text = headline,
-                color = if (isSelected) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
-                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.clearAndSetSemantics {}
-            )
-        },
-        supportingContent = {
-            Text(
-                text = supporting,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.clearAndSetSemantics {}
-            )
-        },
-        trailingContent = if (isSelected) {
-            {
-                Icon(
-                    imageVector = Icons.Filled.Check,
-                    contentDescription = null,
-                    tint = AmaradioAmber
+    Column(modifier = Modifier.fillMaxWidth()) {
+        ListItem(
+            headlineContent = {
+                Text(
+                    text = headline,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = if (isSelected) AmaradioAmber else MaterialTheme.colorScheme.onSurface,
+                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.clearAndSetSemantics {}
                 )
-            }
-        } else {
-            null
-        },
-        modifier = modifier
-            .heightIn(min = 52.dp)
-            .listItemSemantics(listIndex)
-            .semantics(mergeDescendants = true) {
-                contentDescription = accessibleDescription
-            }
-            .selectable(
-                selected = isSelected,
-                role = Role.RadioButton,
-                onClick = onClick
-            ),
-        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
-    )
+            },
+            supportingContent = {
+                Text(
+                    text = supporting,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.clearAndSetSemantics {}
+                )
+            },
+            trailingContent = if (isSelected) {
+                {
+                    Icon(
+                        imageVector = Icons.Filled.Check,
+                        contentDescription = null,
+                        tint = AmaradioAmber
+                    )
+                }
+            } else {
+                null
+            },
+            modifier = modifier
+                .heightIn(min = 52.dp)
+                .listItemSemantics(listIndex)
+                .semantics(mergeDescendants = true) {
+                    contentDescription = accessibleDescription
+                }
+                .selectable(
+                    selected = isSelected,
+                    role = Role.RadioButton,
+                    onClick = onClick
+                ),
+            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
+        )
+        HorizontalDivider(
+            modifier = Modifier.padding(horizontal = 16.dp),
+            color = MaterialTheme.colorScheme.outline
+        )
+    }
 }
 
 internal fun selectAllDurationFieldValue(text: String): TextFieldValue =
