@@ -49,7 +49,10 @@ class IcyDataSource(
     
     @Volatile
     private var opened = false
-    
+
+    @Volatile
+    private var isCancelled = false
+
     private var activeCall: Call? = null
     private var shoutcastInfo: ShoutcastInfo? = null
 
@@ -64,6 +67,7 @@ class IcyDataSource(
 
     override fun open(dataSpec: DataSpec): Long {
         close()
+        isCancelled = false
         this.dataSpec = dataSpec
         val url = dataSpec.uri.toString().toHttpUrlOrNull()
             ?: throw HttpDataSourceException("Invalid URL", dataSpec, PlaybackException.ERROR_CODE_IO_UNSPECIFIED, HttpDataSourceException.TYPE_OPEN)
@@ -103,10 +107,10 @@ class IcyDataSource(
         }
         
         val request = builder.build()
-        return connect(request)
+        return connect(request, dataSpec)
     }
 
-    private fun connect(request: Request): Long {
+    private fun connect(request: Request, activeDataSpec: DataSpec): Long {
         val call = httpClient.newCall(request)
         activeCall = call
         
@@ -114,10 +118,19 @@ class IcyDataSource(
             call.execute()
         } catch (e: IOException) {
             activeCall = null
-            if (!opened) {
-                throw HttpDataSourceException("Connection cancelled", dataSpec!!, PlaybackException.ERROR_CODE_IO_UNSPECIFIED, HttpDataSourceException.TYPE_OPEN)
+            if (isCancelled || call.isCanceled()) {
+                throw HttpDataSourceException(
+                    "Connection cancelled",
+                    activeDataSpec,
+                    PlaybackException.ERROR_CODE_IO_UNSPECIFIED,
+                    HttpDataSourceException.TYPE_OPEN
+                )
             }
-            throw HttpDataSourceException(e, dataSpec!!, PlaybackException.ERROR_CODE_IO_UNSPECIFIED, HttpDataSourceException.TYPE_OPEN)
+            throw HttpDataSourceException.createForIOException(
+                e,
+                activeDataSpec,
+                HttpDataSourceException.TYPE_OPEN
+            )
         }
 
         responseCode = response.code
@@ -127,7 +140,7 @@ class IcyDataSource(
             Log.w("IcyDataSource", "HTTP $code for ${request.url} (isHls=$isHls)")
             response.close()
             activeCall = null
-            throw HttpDataSource.InvalidResponseCodeException(code, null, null, headers, dataSpec!!, ByteArray(0))
+            throw HttpDataSource.InvalidResponseCodeException(code, null, null, headers, activeDataSpec, ByteArray(0))
         }
 
         // Record the final post-redirect URL so HLS relative segment/variant URIs resolve against
@@ -151,7 +164,7 @@ class IcyDataSource(
         
         opened = true
         dataSourceListener.onDataSourceConnected()
-        transferListener.onTransferStart(this, dataSpec!!, true)
+        transferListener.onTransferStart(this, activeDataSpec, true)
 
         if (!isHls) {
             shoutcastInfo = ShoutcastInfo.Decode(response)
@@ -174,6 +187,7 @@ class IcyDataSource(
     }
 
     override fun close() {
+        isCancelled = true
         opened = false
         activeCall?.cancel()
         activeCall = null
@@ -194,6 +208,7 @@ class IcyDataSource(
     @VisibleForTesting
     internal fun attachTestStream(inputStream: InputStream, metadataInterval: Int) {
         byteStream = inputStream
+        isCancelled = false
         opened = true
         lastMetadataString = null
         metadataBytesToRead = 0
@@ -208,20 +223,21 @@ class IcyDataSource(
     }
 
     override fun read(buffer: ByteArray, offset: Int, readLength: Int): Int {
-        if (!opened) return -1
+        if (!opened || isCancelled) return -1
         if (readLength == 0) return 0
+        val currentDataSpec = dataSpec
         
         try {
             val stream = byteStream ?: return -1
             
             // Loop until we have read at least one byte or reached EOF
-            while (opened) {
+            while (opened && !isCancelled) {
                 // Case 1: Reading metadata payload
                 if (metadataBytesToRead > 0) {
                     val toRead = Math.min(metadataBytesToRead - metadataBufferPos, metadataBuffer.size - metadataBufferPos)
                     val read = stream.read(metadataBuffer, metadataBufferPos, toRead)
                     
-                    if (!opened) return -1 
+                    if (!opened || isCancelled) return -1 
                     if (read == -1) return -1
                     
                     metadataBufferPos += read
@@ -237,7 +253,7 @@ class IcyDataSource(
                 if (bytesUntilMetadata == 0) {
                     val lengthByte = stream.read()
                     
-                    if (!opened) return -1 
+                    if (!opened || isCancelled) return -1 
                     if (lengthByte == -1) return -1
                     
                     val length = lengthByte * 16
@@ -257,7 +273,7 @@ class IcyDataSource(
                 val toRead = Math.min(readLength, bytesUntilMetadata)
                 val bytesRead = stream.read(buffer, offset, toRead)
                 
-                if (!opened) return -1 
+                if (!opened || isCancelled) return -1 
                 if (bytesRead == -1) return -1
                 
                 if (bytesUntilMetadata != Int.MAX_VALUE) {
@@ -265,18 +281,27 @@ class IcyDataSource(
                 }
                 
                 if (bytesRead > 0) {
-                    dataSpec?.let { transferListener.onBytesTransferred(this, it, true, bytesRead) }
+                    currentDataSpec?.let { transferListener.onBytesTransferred(this, it, true, bytesRead) }
                     dataSourceListener.onDataSourceBytesRead(buffer, offset, bytesRead)
                     return bytesRead
                 }
             }
             return -1
         } catch (e: IOException) {
-            if (!opened) return -1
-            throw HttpDataSourceException(e, dataSpec!!, PlaybackException.ERROR_CODE_IO_UNSPECIFIED, HttpDataSourceException.TYPE_READ)
+            if (!opened || isCancelled) return -1
+            throw HttpDataSourceException.createForIOException(
+                e,
+                currentDataSpec ?: dataSpec!!,
+                HttpDataSourceException.TYPE_READ
+            )
         } catch (e: Exception) {
-            if (!opened) return -1
-            throw HttpDataSourceException(e.message ?: "Read error", dataSpec!!, PlaybackException.ERROR_CODE_IO_UNSPECIFIED, HttpDataSourceException.TYPE_READ)
+            if (!opened || isCancelled) return -1
+            throw HttpDataSourceException(
+                e.message ?: "Read error",
+                currentDataSpec ?: dataSpec!!,
+                PlaybackException.ERROR_CODE_IO_UNSPECIFIED,
+                HttpDataSourceException.TYPE_READ
+            )
         }
     }
 

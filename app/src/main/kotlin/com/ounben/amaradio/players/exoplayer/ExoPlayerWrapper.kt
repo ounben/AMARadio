@@ -3,6 +3,7 @@ package com.ounben.amaradio.players.exoplayer
 import android.content.Context
 import android.media.AudioManager
 import android.net.ConnectivityManager
+import android.net.Network
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -46,6 +47,7 @@ import com.ounben.amaradio.players.PlayState
 import com.ounben.amaradio.players.PlayerWrapper
 import com.ounben.amaradio.station.live.ShoutcastInfo
 import com.ounben.amaradio.station.live.StreamLiveInfo
+import okhttp3.ConnectionPool
 import okhttp3.OkHttpClient
 import java.util.Locale
 import java.util.concurrent.TimeUnit
@@ -67,6 +69,16 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
     private var audioSource: MediaSource? = null
     private var currentVolume = 1.0f
     private var fullStopTask: Runnable? = null
+    private val streamConnectionPool = ConnectionPool()
+
+    @Volatile
+    private var lastNetwork: Network? = null
+    @Volatile
+    private var networkLost: Boolean = false
+    @Volatile
+    private var isNetworkCallbackRegistered: Boolean = false
+    @Volatile
+    private var isAwaitingNetworkReconnect: Boolean = false
     
     private var playbackStartTime: Long = 0
     private var stationName: String? = null
@@ -113,15 +125,74 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
         }
     }
 
+    private fun registerNetworkCallbackIfNeeded() {
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return
+        val activeNetwork = try { cm.activeNetwork } catch (_: Exception) { null }
+        if (isNetworkCallbackRegistered) {
+            if (activeNetwork != null) {
+                lastNetwork = activeNetwork
+                networkLost = false
+            }
+            return
+        }
+        lastNetwork = activeNetwork
+        networkLost = (activeNetwork == null)
+        try {
+            cm.registerDefaultNetworkCallback(networkCallback)
+            isNetworkCallbackRegistered = true
+        } catch (e: Exception) {
+            isNetworkCallbackRegistered = false
+            if (Utils.isDebug) Log.w("ExoPlayerWrapper", "Failed to register network callback", e)
+        }
+    }
+
+    private fun unregisterNetworkCallback() {
+        if (!isNetworkCallbackRegistered) return
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+        try { cm?.unregisterNetworkCallback(networkCallback) } catch (_: Exception) {}
+        isNetworkCallbackRegistered = false
+        lastNetwork = null
+        networkLost = false
+    }
+
     private val networkCallback = object : ConnectivityManager.NetworkCallback() {
-        override fun onAvailable(network: android.net.Network) {
-            if (fullStopTask != null && audioSource != null) {
-                Log.i("ExoPlayerWrapper", "Regained connection. Resuming playback.")
-                cancelStopTask()
-                playerThreadHandler.post {
-                    internalPlayer.setMediaSource(audioSource!!, false)
+        override fun onAvailable(network: Network) {
+            playerThreadHandler.post {
+                val previousNetwork = lastNetwork
+                val isRealNetworkChange = (previousNetwork != null && previousNetwork != network) || networkLost
+                lastNetwork = network
+                networkLost = false
+
+                val awaitingReconnect = fullStopTask != null || isAwaitingNetworkReconnect
+                if (isRealNetworkChange || awaitingReconnect) {
+                    streamConnectionPool.evictAll()
+                }
+
+                val currentSource = audioSource ?: return@post
+                val playbackState = internalPlayer.playbackState
+                val isStalledOrIdle = playbackState == Player.STATE_BUFFERING || playbackState == Player.STATE_IDLE
+                val shouldReconnectForHandover = isRealNetworkChange && internalPlayer.playWhenReady && isStalledOrIdle
+
+                if (awaitingReconnect || shouldReconnectForHandover) {
+                    Log.i(
+                        "ExoPlayerWrapper",
+                        "Network available (change=$isRealNetworkChange, awaiting=$awaitingReconnect, state=$playbackState). Resuming playback."
+                    )
+                    isAwaitingNetworkReconnect = false
+                    cancelStopTask()
+                    internalPlayer.setMediaSource(currentSource, true)
                     internalPlayer.prepare()
                     internalPlayer.playWhenReady = true
+                }
+            }
+        }
+
+        override fun onLost(network: Network) {
+            streamConnectionPool.evictAll()
+            playerThreadHandler.post {
+                if (lastNetwork == null || lastNetwork == network) {
+                    networkLost = true
+                    Log.i("ExoPlayerWrapper", "Active network lost ($network). Evicted stream connection pool.")
                 }
             }
         }
@@ -238,9 +309,11 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
         this.lastMetadataTrackKey = null
         isHls = forceHls || Utils.urlIndicatesHlsStream(streamUrl)
         bytesTransferred = 0
+        isAwaitingNetworkReconnect = false
         cancelStopTask()
 
         playerThreadHandler.post {
+            isAwaitingNetworkReconnect = false
             internalPlayer.stop()
             
             if (metadata != null) {
@@ -257,10 +330,11 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
             }
             
             val sharedPref = PreferenceManager.getDefaultSharedPreferences(attributedContext)
-            val connectTimeout = try { sharedPref.getInt("stream_connect_timeout", 10).toLong() } catch (_: Exception) { 10L }
-            val readTimeout = try { sharedPref.getInt("stream_read_timeout", 15).toLong() } catch (_: Exception) { 15L }
+            val connectTimeout = try { sharedPref.getInt("stream_connect_timeout", 5).toLong() } catch (_: Exception) { 5L }
+            val readTimeout = try { sharedPref.getInt("stream_read_timeout", 8).toLong() } catch (_: Exception) { 8L }
 
             val dedicatedClient = httpClient.newBuilder()
+                .connectionPool(streamConnectionPool)
                 .addInterceptor { chain ->
                     val request = chain.request()
                     if (request.method == "HEAD") {
@@ -280,6 +354,7 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
             val audioSource = if (isHls) {
                 Log.d("ExoPlayerWrapper", "Preparing HLS audio-only source (ignoreH264=true, chunkless=true): $streamUrl")
                 HlsMediaSource.Factory(baseFactory)
+                    .setLoadErrorHandlingPolicy(errorHandlingPolicy)
                     .setExtractorFactory(
                         DefaultHlsExtractorFactory(
                             DefaultTsPayloadReaderFactory.FLAG_IGNORE_H264_STREAM,
@@ -301,19 +376,16 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
             internalPlayer.setMediaSource(audioSource, true)
             internalPlayer.prepare()
             internalPlayer.playWhenReady = true
+            registerNetworkCallbackIfNeeded()
         }
-        
-        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
-        try { cm?.unregisterNetworkCallback(networkCallback) } catch (_: Exception) {}
-        try { cm?.registerDefaultNetworkCallback(networkCallback) } catch (_: Exception) {}
     }
 
     override fun pause() {
+        isAwaitingNetworkReconnect = false
         cancelStopTask()
         lastMetadataTrackKey = null
         playerThreadHandler.post {
-            val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
-            try { cm?.unregisterNetworkCallback(networkCallback) } catch (_: Exception) {}
+            unregisterNetworkCallback()
             internalPlayer.playWhenReady = false
             internalPlayer.stop()
             isPlayingFlag = false
@@ -321,14 +393,15 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
     }
 
     override fun stop() {
+        isAwaitingNetworkReconnect = false
         cancelStopTask()
         isPlayingFlag = false
         stationName = null
         lastMetadataTrackKey = null
         if (playerThreadHandler.looper.thread.isAlive) {
             playerThreadHandler.post {
-                val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
-                try { cm?.unregisterNetworkCallback(networkCallback) } catch (_: Exception) {}
+                unregisterNetworkCallback()
+                audioSource = null
                 try {
                     internalPlayer.stop()
                     internalPlayer.clearMediaItems()
@@ -341,13 +414,15 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
     }
 
     override fun release() {
+        isAwaitingNetworkReconnect = false
         cancelStopTask()
         isPlayingFlag = false
         stationName = null
         lastMetadataTrackKey = null
+        audioSource = null
         stationAudioManager.removeListener(stationAudioListener)
-        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
-        try { cm?.unregisterNetworkCallback(networkCallback) } catch (_: Exception) {}
+        unregisterNetworkCallback()
+        streamConnectionPool.evictAll()
         if (playerThreadHandler.looper.thread.isAlive) {
             playerThreadHandler.post {
                 try {
@@ -419,21 +494,40 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
     override fun onDataSourceBytesRead(buffer: ByteArray, offset: Int, length: Int) {}
 
     private fun resumeWhenNetworkConnected() {
-        playerThreadHandler.post {
-            val sharedPrefs = PreferenceManager.getDefaultSharedPreferences(context)
-            val resumeWithin = try { sharedPrefs.getInt("settings_resume_within", 60) } catch (_: Exception) { 60 }
-            if (resumeWithin > 0) {
+        val sharedPrefs = PreferenceManager.getDefaultSharedPreferences(context)
+        val resumeWithin = try { sharedPrefs.getInt("settings_resume_within", 60) } catch (_: Exception) { 60 }
+        if (resumeWithin > 0) {
+            if (isAwaitingNetworkReconnect && fullStopTask != null) {
+                return
+            }
+            isAwaitingNetworkReconnect = true
+            val armStopTask = Runnable {
+                if (!isAwaitingNetworkReconnect) return@Runnable
                 cancelStopTask()
                 fullStopTask = Runnable {
+                    fullStopTask = null
+                    isAwaitingNetworkReconnect = false
                     stop()
                     stateListener?.onPlayerError(R.string.giving_up_resume)
-                    fullStopTask = null
                 }
                 playerThreadHandler.postDelayed(fullStopTask!!, resumeWithin * 1000L)
                 stateListener?.onPlayerWarning(R.string.warning_no_network_trying_resume)
+            }
+            if (Looper.myLooper() == playerThreadHandler.looper) {
+                armStopTask.run()
             } else {
+                playerThreadHandler.post(armStopTask)
+            }
+        } else {
+            isAwaitingNetworkReconnect = false
+            val failTask = Runnable {
                 stop()
                 stateListener?.onPlayerError(R.string.error_stream_reconnect_timeout)
+            }
+            if (Looper.myLooper() == playerThreadHandler.looper) {
+                failTask.run()
+            } else {
+                playerThreadHandler.post(failTask)
             }
         }
     }
@@ -447,7 +541,6 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
 
     private inner class CustomLoadErrorHandlingPolicy : DefaultLoadErrorHandlingPolicy() {
         private val sharedPrefs = PreferenceManager.getDefaultSharedPreferences(context)
-        private fun getSanitizedRetryDelaySettingsMs(): Int = try { sharedPrefs.getInt("settings_retry_delay", 100).coerceAtLeast(10) } catch (_: Exception) { 100 }
 
         override fun getRetryDelayMsFor(loadErrorInfo: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
             val exception = loadErrorInfo.exception
@@ -459,16 +552,18 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
                 val resumeWithinS = try { sharedPrefs.getInt("settings_resume_within", 60) } catch (_: Exception) { 60 }
                 if (resumeWithinS > 0) {
                     resumeWhenNetworkConnected()
-                    return (resumeWithinS * 1000 + getSanitizedRetryDelaySettingsMs()).toLong()
+                    return C.TIME_UNSET
                 }
             }
-            return getSanitizedRetryDelaySettingsMs().toLong()
+            return when (loadErrorInfo.errorCount) {
+                1 -> 500L
+                2 -> 1000L
+                3 -> 2000L
+                else -> 3000L
+            }
         }
 
-        override fun getMinimumLoadableRetryCount(dataType: Int): Int {
-            val retryTimeout = try { sharedPrefs.getInt("settings_retry_timeout", 10) } catch (_: Exception) { 10 }
-            return (retryTimeout * 1000 / getSanitizedRetryDelaySettingsMs()) + 1
-        }
+        override fun getMinimumLoadableRetryCount(dataType: Int): Int = 4
     }
 
     private inner class PlayerEventListener : Player.Listener {
@@ -479,12 +574,31 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
             }
             when (playbackState) {
                 Player.STATE_READY -> {
+                    isAwaitingNetworkReconnect = false
                     cancelStopTask()
                     stateListener?.onStateChanged(if (internalPlayer.playWhenReady) PlayState.Playing else PlayState.Paused)
                 }
                 Player.STATE_BUFFERING -> stateListener?.onStateChanged(PlayState.PrePlaying)
-                Player.STATE_IDLE -> stateListener?.onStateChanged(PlayState.Idle)
-                Player.STATE_ENDED -> stop()
+                Player.STATE_IDLE -> {
+                    if (!isAwaitingNetworkReconnect && fullStopTask == null) {
+                        stateListener?.onStateChanged(PlayState.Idle)
+                    }
+                }
+                Player.STATE_ENDED -> {
+                    if (internalPlayer.playWhenReady && audioSource != null) {
+                        Log.w("ExoPlayerWrapper", "Live stream ended unexpectedly (isHls=$isHls, url=$streamUrl)")
+                        if (!Utils.hasAnyConnection(context)) {
+                            resumeWhenNetworkConnected()
+                            if (isAwaitingNetworkReconnect) {
+                                stateListener?.onStateChanged(PlayState.PrePlaying)
+                            }
+                        } else {
+                            stateListener?.onPlayerError(R.string.error_station_load)
+                        }
+                    } else {
+                        stop()
+                    }
+                }
             }
         }
 
@@ -527,6 +641,13 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
         }
 
         override fun onPlayerError(error: PlaybackException) {
+            if (isAwaitingNetworkReconnect || fullStopTask != null) {
+                Log.i(
+                    "ExoPlayerWrapper",
+                    "Deferring player error while awaiting network reconnect (code=${error.errorCodeName}, isHls=$isHls, url=$streamUrl)"
+                )
+                return
+            }
             Log.e("ExoPlayerWrapper", "ExoPlayer error (code=${error.errorCodeName}, isHls=$isHls, url=$streamUrl)", error)
             val messageId = if (!Utils.hasAnyConnection(context)) {
                 R.string.error_no_connection
@@ -542,7 +663,6 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
                     else -> R.string.error_play_stream
                 }
             }
-            if (fullStopTask != null) stop()
             stateListener?.onPlayerError(messageId)
         }
 
