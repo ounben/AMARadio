@@ -125,6 +125,14 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
         }
     }
 
+    private fun evictStreamPoolAsync() {
+        Thread({
+            try {
+                streamConnectionPool.evictAll()
+            } catch (_: Throwable) {}
+        }, "ExoPlayerPoolEvict").start()
+    }
+
     private fun registerNetworkCallbackIfNeeded() {
         val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return
         val activeNetwork = try { cm.activeNetwork } catch (_: Exception) { null }
@@ -165,7 +173,7 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
 
                 val awaitingReconnect = fullStopTask != null || isAwaitingNetworkReconnect
                 if (isRealNetworkChange || awaitingReconnect) {
-                    streamConnectionPool.evictAll()
+                    evictStreamPoolAsync()
                 }
 
                 val currentSource = audioSource ?: return@post
@@ -188,7 +196,7 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
         }
 
         override fun onLost(network: Network) {
-            streamConnectionPool.evictAll()
+            evictStreamPoolAsync()
             playerThreadHandler.post {
                 if (lastNetwork == null || lastNetwork == network) {
                     networkLost = true
@@ -422,7 +430,7 @@ class ExoPlayerWrapper(private val context: Context, looper: Looper) : PlayerWra
         audioSource = null
         stationAudioManager.removeListener(stationAudioListener)
         unregisterNetworkCallback()
-        streamConnectionPool.evictAll()
+        evictStreamPoolAsync()
         if (playerThreadHandler.looper.thread.isAlive) {
             playerThreadHandler.post {
                 try {
