@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="database" path="radio_browser_database" />
+    <exclude domain="database" path="radio_browser_database-shm" />
+    <exclude domain="database" path="radio_browser_database-wal" />
+    <exclude domain="database" path="radio_browser_database.db" />
+    <exclude domain="database" path="radio_browser_database.db-shm" />
+    <exclude domain="database" path="radio_browser_database.db-wal" />
+</full-backup-content>

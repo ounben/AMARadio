@@ -74,6 +74,8 @@
         android:banner="@drawable/tv_banner"
         android:name=".AMARadioApp"
         android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_elgato_launcher"
         android:roundIcon="@mipmap/ic_elgato_launcher_round"
