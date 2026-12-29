@@ -94,7 +94,8 @@ object BackupManager {
         "user_db_migrated_v1",
         "favourites",
         "history",
-        "filter_tabs_json"
+        "filter_tabs_json",
+        "proxySettings"
     )
 
     /**
@@ -117,7 +118,7 @@ object BackupManager {
         "settings_show_shuffle_button" to TYPE_BOOLEAN,
         "settings_show_scroll_buttons" to TYPE_BOOLEAN,
 
-        // Playback, network & proxy
+        // Playback & network
         "play_external" to TYPE_BOOLEAN,
         "warn_no_wifi" to TYPE_BOOLEAN,
         "pause_when_noisy" to TYPE_BOOLEAN,
@@ -132,7 +133,6 @@ object BackupManager {
         "settings_retry_delay" to TYPE_INT,
         "settings_resume_within" to TYPE_INT,
         "sleep_timer_default_minutes" to TYPE_INT,
-        "proxySettings" to TYPE_STRING,
 
         // Audio processing & equalizer
         "settings_volume_normalization" to TYPE_BOOLEAN,
@@ -653,7 +653,6 @@ object BackupManager {
 
             // 4. Restore App Settings (type-safe, excluding device-specific/runtime keys)
             var restoredLanguage: String? = null
-            var restoredProxy = false
             var restoredAutoDbUpdate = false
             var restoredEqPref = false
             if (data.settings.isNotEmpty()) {
@@ -678,7 +677,6 @@ object BackupManager {
                                 applyRestoredSetting(this, key, strValue, resolvedType)
                                 when (key) {
                                     "settings_language" -> restoredLanguage = strValue
-                                    "proxySettings" -> restoredProxy = true
                                     "settings_auto_db_update" -> restoredAutoDbUpdate = true
                                     "in_app_eq_enabled", "in_app_eq_preset", "in_app_eq_preset_key", "in_app_eq_bands" ->
                                         restoredEqPref = true
@@ -715,13 +713,6 @@ object BackupManager {
             }
 
             // 7. Apply immediate post-restore side effects so changes take effect without restart
-            if (restoredProxy) {
-                try {
-                    app.rebuildHttpClient()
-                } catch (t: Throwable) {
-                    Log.w(TAG, "Failed rebuilding HTTP client after proxy restore", t)
-                }
-            }
             if (restoredAutoDbUpdate) {
                 try {
                     SyncWorker.enqueue(app)

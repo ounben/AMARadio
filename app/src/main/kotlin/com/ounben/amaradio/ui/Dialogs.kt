@@ -54,7 +54,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.core.content.edit
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.preference.PreferenceManager
 import com.ounben.amaradio.R
 import com.ounben.amaradio.Utils
@@ -70,7 +69,6 @@ import com.ounben.amaradio.station.DataRadioStation
 import com.ounben.amaradio.station.StationActions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.net.Proxy
 import java.net.URLEncoder
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -279,165 +277,6 @@ fun PlayerSelectorDialogCompose(
                 colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
             ) {
                 Text(stringResource(R.string.action_cancel), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-    )
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun ProxySettingsDialogCompose(onDismiss: () -> Unit) {
-    val viewModel: ProxyViewModel = viewModel()
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = MaterialTheme.colorScheme.surface,
-        tonalElevation = 0.dp,
-        title = { Text(stringResource(R.string.settings_proxy), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface) },
-        text = {
-            val scrollState = rememberScrollState()
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .disableAutofillContextMenu()
-                    .verticalScrollbar(scrollState)
-                    .verticalScroll(scrollState),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                OutlinedTextField(
-                    value = uiState.host,
-                    onValueChange = viewModel::onHostChange,
-                    label = { Text(stringResource(R.string.hostname)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = AmaradioAmber,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface
-                    )
-                )
-                OutlinedTextField(
-                    value = uiState.port,
-                    onValueChange = viewModel::onPortChange,
-                    label = { Text(stringResource(R.string.port)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = AmaradioAmber,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface
-                    )
-                )
-                
-                var expanded by remember { mutableStateOf(false) }
-                Box {
-                    OutlinedTextField(
-                        value = uiState.type.name,
-                        onValueChange = {},
-                        readOnly = true,
-                        label = { Text("Proxy Type") },
-                        modifier = Modifier.fillMaxWidth(),
-                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = AmaradioAmber,
-                            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                            focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                            unfocusedTextColor = MaterialTheme.colorScheme.onSurface
-                        )
-                    )
-                    Box(modifier = Modifier.matchParentSize().clickable { expanded = true })
-                    DropdownMenu(
-                        expanded = expanded, 
-                        onDismissRequest = { expanded = false },
-                        modifier = Modifier.background(MaterialTheme.colorScheme.surface)
-                    ) {
-                        listOf(Proxy.Type.DIRECT, Proxy.Type.HTTP, Proxy.Type.SOCKS).forEach { type ->
-                            DropdownMenuItem(
-                                text = { Text(type.name, color = MaterialTheme.colorScheme.onSurface) },
-                                onClick = {
-                                    viewModel.onTypeChange(type)
-                                    expanded = false
-                                }
-                            )
-                        }
-                    }
-                }
-
-                OutlinedTextField(
-                    value = uiState.login,
-                    onValueChange = viewModel::onLoginChange,
-                    label = { Text(stringResource(R.string.settings_proxy_login)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = AmaradioAmber,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface
-                    )
-                )
-                OutlinedTextField(
-                    value = uiState.password,
-                    onValueChange = viewModel::onPasswordChange,
-                    label = { Text(stringResource(R.string.settings_proxy_password)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = AmaradioAmber,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface
-                    )
-                )
-
-                if (uiState.testResult.isNotEmpty()) {
-                    Text(
-                        text = uiState.testResult,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 8.dp)
-                    )
-                }
-                
-                if (uiState.isTesting) {
-                    LinearProgressIndicator(
-                        modifier = Modifier.fillMaxWidth(),
-                        color = AmaradioAmber,
-                        trackColor = MaterialTheme.colorScheme.primaryContainer
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    viewModel.save()
-                    onDismiss()
-                },
-                colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
-            ) {
-                Text(stringResource(R.string.action_ok), fontWeight = FontWeight.Bold, color = AmaradioAmber)
-            }
-        },
-        dismissButton = {
-            Row {
-                TextButton(
-                    onClick = { viewModel.testProxy() },
-                    enabled = !uiState.isTesting,
-                    colors = ButtonDefaults.textButtonColors(contentColor = AmaradioAmber)
-                ) {
-                    Text(stringResource(R.string.settings_proxy_action_test), fontWeight = FontWeight.Bold, color = AmaradioAmber)
-                }
-                Spacer(modifier = Modifier.width(8.dp))
-                TextButton(
-                    onClick = onDismiss,
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
-                ) {
-                    Text(stringResource(R.string.action_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
             }
         }
     )

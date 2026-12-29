@@ -144,7 +144,6 @@ fun MainScreen(
     }
 
     var showSleepTimerDialog by rememberSaveable { mutableStateOf(false) }
-    var showProxyDialog by rememberSaveable { mutableStateOf(false) }
     var showInAppEqualizerDialog by rememberSaveable { mutableStateOf(false) }
     val radioAlarmManager = remember(context) { com.ounben.amaradio.alarm.RadioAlarmManager.getInstance(context) }
     val hasActiveAlarm by remember(radioAlarmManager) {
@@ -1271,7 +1270,6 @@ fun MainScreen(
                                 SettingsScreen(
                                     viewModel = viewModel,
                                     serverInfoViewModel = serverInfoViewModel,
-                                    onOpenProxy = { showProxyDialog = true },
                                     onOpenAbout = { 
                                         isPlayerExpanded = false
                                         navController.navigate(Screen.About.route) 
@@ -1559,7 +1557,6 @@ fun MainScreen(
     }
 
     if (showSleepTimerDialog) SleepTimerDialog(onDismiss = { showSleepTimerDialog = false })
-    if (showProxyDialog) ProxySettingsDialogCompose(onDismiss = { showProxyDialog = false })
     if (showInAppEqualizerDialog) {
         InAppEqualizerDialog(
             station = null,

@@ -24,7 +24,6 @@ import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.preference.PreferenceManager
 import com.ounben.amaradio.players.selector.PlayerType
-import com.ounben.amaradio.proxy.ProxySettings
 import com.ounben.amaradio.service.ConnectivityChecker
 import com.ounben.amaradio.service.MediaSessionCallback
 import com.ounben.amaradio.service.PlayerServiceUtil
@@ -42,15 +41,12 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.Call
 import okhttp3.Callback
-import okhttp3.Credentials
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import java.io.File
 import java.io.IOException
-import java.net.InetSocketAddress
-import java.net.Proxy
 import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
@@ -704,26 +700,6 @@ object Utils {
 
     @JvmStatic
     fun isDarkTheme(context: Context): Boolean = getThemeResId(context) == R.style.MyMaterialTheme_Dark
-
-    @JvmStatic
-    fun setOkHttpProxy(builder: OkHttpClient.Builder, proxySettings: ProxySettings): Boolean {
-        return try {
-            if (proxySettings.type == Proxy.Type.DIRECT) return true
-            if (proxySettings.host.isEmpty() || proxySettings.port !in (1..65535)) return false
-            val proxyAddress = InetSocketAddress.createUnresolved(proxySettings.host, proxySettings.port)
-            builder.proxy(Proxy(proxySettings.type, proxyAddress))
-            if (proxySettings.login.isNotEmpty()) {
-                builder.authenticator { _, response ->
-                    val credential = Credentials.basic(proxySettings.login, proxySettings.password)
-                    response.request.newBuilder().header("Proxy-Authorization", credential).build()
-                }
-            }
-            true
-        } catch (t: Throwable) {
-            Log.w(TAG, "Failed to configure OkHttp proxy", t)
-            false
-        }
-    }
 
     @JvmStatic
     fun enableTls12OnPreLollipop(client: OkHttpClient.Builder): OkHttpClient.Builder = client

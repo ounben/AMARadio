@@ -66,7 +66,7 @@ class Recorder(
                     onFinished(null, emptyList())
                     return@launch
                 }
-                val httpClient = app.newHttpClientWithoutProxy()
+                val httpClient = app.newHttpClient()
                     .connectTimeout(15, TimeUnit.SECONDS)
                     .readTimeout(0, TimeUnit.MILLISECONDS)
                     .build()

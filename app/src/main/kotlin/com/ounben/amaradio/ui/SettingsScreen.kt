@@ -64,7 +64,6 @@ private data class CountryJson(
 fun SettingsScreen(
     viewModel: SettingsViewModel,
     serverInfoViewModel: ServerInfoViewModel,
-    onOpenProxy: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenStatistics: () -> Unit,
     onOpenEqualizer: () -> Unit,

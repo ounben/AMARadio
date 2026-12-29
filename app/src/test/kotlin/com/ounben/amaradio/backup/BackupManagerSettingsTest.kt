@@ -53,11 +53,11 @@ class BackupManagerSettingsTest {
             "in_app_eq_bands" to "100,200,0,-100,50",
             "settings_shake_action" to "random",
             "settings_shake_in_background" to true,
-            "proxySettings" to "{\"host\":\"127.0.0.1\",\"port\":8080}",
             "custom_long_pref" to 1766000000000L,
             "custom_float_pref" to 1.75f,
             "custom_set_pref" to setOf("alpha", "beta"),
             // Must be excluded:
+            "proxySettings" to "{\"host\":\"127.0.0.1\",\"port\":8080}",
             "last_db_sync_time" to "2026-12-17",
             "last_view_route" to "favorites",
             "last_played_station_uuid" to "abc",
@@ -89,7 +89,8 @@ class BackupManagerSettingsTest {
             "review_completed",
             "favourites",
             "history",
-            "filter_tabs_json"
+            "filter_tabs_json",
+            "proxySettings"
         ).forEach { excludedKey ->
             assertFalse("Expected $excludedKey to be excluded", exported.settings.containsKey(excludedKey))
             assertFalse("Expected $excludedKey type to be excluded", exported.settingTypes.containsKey(excludedKey))

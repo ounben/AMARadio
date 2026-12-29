@@ -17,7 +17,6 @@ import com.ounben.amaradio.audio.StationAudioManager
 import com.ounben.amaradio.coverart.CoverArtLookupService
 import com.ounben.amaradio.favorites.FavoriteListManager
 import com.ounben.amaradio.history.TrackHistoryRepository
-import com.ounben.amaradio.proxy.ProxySettings
 import com.ounben.amaradio.utils.LocaleUtils
 import com.ounben.amaradio.utils.TvChannelManager
 import kotlinx.coroutines.CancellationException
@@ -275,22 +274,12 @@ class AMARadioApp : Application(), ImageLoaderFactory, WorkConfiguration.Provide
             Log.w(TAG, "Failed to resolve User-Agent, using fallback", t)
             "AMARadio (Android)"
         }
-        val client = try {
-            newHttpClient()
-                .connectTimeout(10.seconds)
-                .writeTimeout(10.seconds)
-                .readTimeout(30.seconds)
-                .addInterceptor(UserAgentInterceptor(userAgent))
-                .build()
-        } catch (t: Throwable) {
-            Log.e(TAG, "Failed to build HTTP client with proxy, falling back without proxy", t)
-            newHttpClientWithoutProxy()
-                .connectTimeout(10.seconds)
-                .writeTimeout(10.seconds)
-                .readTimeout(30.seconds)
-                .addInterceptor(UserAgentInterceptor(userAgent))
-                .build()
-        }
+        val client = newHttpClient()
+            .connectTimeout(10.seconds)
+            .writeTimeout(10.seconds)
+            .readTimeout(30.seconds)
+            .addInterceptor(UserAgentInterceptor(userAgent))
+            .build()
         _httpClient = client
         return client
     }
@@ -303,36 +292,7 @@ class AMARadioApp : Application(), ImageLoaderFactory, WorkConfiguration.Provide
             builder.addInterceptor(it)
         }
 
-        if (!setCurrentOkHttpProxy(builder)) {
-            Log.w(TAG, "Proxy settings invalid")
-        }
         return Utils.enableTls12OnPreLollipop(builder)
-    }
-
-    fun newHttpClientWithoutProxy(): OkHttpClient.Builder {
-        val pool = if (this::connectionPool.isInitialized) connectionPool else ConnectionPool()
-        val builder = OkHttpClient.Builder().connectionPool(pool)
-
-        testsInterceptor?.let {
-            builder.addInterceptor(it)
-        }
-
-        return Utils.enableTls12OnPreLollipop(builder)
-    }
-
-    fun setCurrentOkHttpProxy(builder: OkHttpClient.Builder): Boolean {
-        return try {
-            val sharedPref = PreferenceManager.getDefaultSharedPreferences(this)
-            val proxySettings = ProxySettings.fromPreferences(sharedPref)
-            if (proxySettings != null) {
-                Utils.setOkHttpProxy(builder, proxySettings)
-            } else {
-                true
-            }
-        } catch (t: Throwable) {
-            Log.w(TAG, "Failed to apply OkHttp proxy settings", t)
-            false
-        }
     }
 
     override val workManagerConfiguration: WorkConfiguration
