@@ -12,7 +12,9 @@ Ad-Free - No Paywall - Just Radio
 
 <img width="2212" height="1080" alt="amaradio_wallpaper" src="screenshots/amaradio_wallpaper.jpg" />
 
-**AMARadio** is an open-source Android application for worldwide radio streaming. By leveraging the community-supported [radio-browser.info](https://www.radio-browser.info/) database, AMARadio provides instant access to thousands of stations in a stable, modern, and user-friendly environment.
+**AMARadio** is an open-source Android application for worldwide internet radio streaming. Powered by the community-maintained [radio-browser.info](https://www.radio-browser.info/) catalog, AMARadio provides access to thousands of radio stations across phones, tablets, foldables, Android TV, and Android Auto.
+
+Website: [amaradio.org](https://amaradio.org/) | Privacy Policy: [ounben.com/amaradio/privacy-policy-for-amaradio](https://ounben.com/amaradio/privacy-policy-for-amaradio/)
 
 <div align="left">
   <a href="https://play.google.com/store/apps/details?id=com.ounben.amaradio"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80" /></a>
@@ -27,57 +29,30 @@ Ad-Free - No Paywall - Just Radio
 
 ## Core Philosophy
 
-AMARadio was developed to enable an honest and distraction-free listening experience. The app is **completely ad-free, contains no tracking, and no unnecessary bloatware**. Originally started as a personal project to create a simple and accessible interface for global radio, the app remains consistently transparent and easy to use – for everyone.
+AMARadio is built for a straightforward, distraction-free listening experience. The app is **ad-free and contains no trackers or analytics**. Started as a personal project for an open and simple global radio player, AMARadio focuses on stability, transparency, and practical usability.
 
 ## Acknowledgments
 
-Special thanks to the [RadioDroid](https://github.com/Segler-Alex/RadioDroid) project for the inspiration and ground-breaking work in open-source radio streaming.
+Special thanks to the [RadioDroid](https://github.com/Segler-Alex/RadioDroid) project for its inspiration and foundational work in open-source radio streaming.
 
 ## Key Features
 
-- **Instantaneous UI**: Thanks to a highly optimized architecture, switching between tabs and opening the player occurs without delay or flickering.
-- **Google Cast (Chromecast) Support**: Stream directly to speakers and TVs using the modern **Media3 Cast** framework. Features a native Compose-based connection button for easy device management.
-
-- **Advanced Android Auto Integration**:
-  - **Stability (Media-Anchor)**: Specialized logic to prevent session disconnects during station switches on modern Android versions (15+).
-  - **HLS/TS Support**: Full compatibility with complex Transport Stream formats.
-  - **Optimized UI**: Compact list designs, driver-safe folder hierarchy, and prioritized metadata (Station Name first) for maximum legibility.
-
-- **Modern Home Screen Widgets**: Feature-rich widgets based on **Jetpack Glance**.
-  - **Anti-Ghost Architecture**: Optimized to prevent "black app" entries in Android Recents via direct background service starts.
-  - **Sequential Sync**: High-performance reactive model with Mutex-based update sequencing for 100% state consistency.
-  - **Live Track Info**: Real-time Artist and Song Title displays using optimized Media3 event listeners.
-  - **Professional Previews**: Adaptive XML-based previews in the system widget picker.
-
-- **Custom Radio Stations**: A dedicated management system for personal streams.
-  - **Native Drag & Drop**: Smooth, high-performance reordering using the latest Compose 1.7 APIs.
-  - **Local Image Support**: Use your own icons for personal streams, with automated permanent storage.
-  - **Smart Catalog Matching**: Automatically retrieves metadata and tags if a custom URL matches an entry in the community database.
-
-- **Comprehensive Accessibility**: Fully optimized for **TalkBack** and screen readers. Features semantic grouping of information, localized accessibility strings in over 74 languages, and "speaking" status icons for fluid navigation.
-
-- **Advanced Search & Filtering**: Find stations by Name, Country, Language, or Tags. Metadata for over **11,000 tags** is cached locally in a high-performance SQL database to enable instant offline suggestions.
-
-- **Community Support (Click Counting)**: Supports the global ranking of radio stations by reporting playback clicks directly to the official radio-browser.info API.
-- **Dynamic UI Scaling**: Custom settings allow for the adjustment of the user interface size from Compact to Extra Large. The interface also adapts to landscape and other wide screens, such as car tablets and head units, with a side navigation rail and a player panel that stays visible next to the station lists.
-
-- **Broad Language Support**: Support for over **74 languages**, including a variety of African languages (Afrikaans, Amharic, Swahili, Zulu) with a dedicated in-app language selector.
-
-- **Ogg & Opus Metadata**: Full dynamic track information support for Ogg Vorbis and Opus streams, including seamless updates for chained streams.
-
-- **Modern Design**: Developed with **Jetpack Compose**, featuring seamless support for Dark/Light modes and edge-to-edge system integration.
-
-- **High-Performance Streaming**: A robust engine based on **AndroidX Media3 (ExoPlayer)** with real-time audio thread prioritization, strict audio focus handling, dynamic session management, and asynchronous network processing to prevent UI lag.
-
-- **Optimized Image Loading**: Leverages the **Coil** framework across the entire app, including the Media3 Session, to ensure memory-efficient and lightning-fast delivery of station icons and artwork.
-
-- **Data Consistency**: Specialized logic for instant synchronization between the Smartphone UI, Home Screen Widgets, and Android Auto units using direct SQL access and proactive reactive flows.
-
-- **High Availability**: Integrated failover support via mirror servers ensures uninterrupted station browsing even if the primary database is offline.
-
-- **Smart Management**: Includes a sleep timer, efficient favorites management, and full support for M3U playlist export/import.
-
-- **Robust Data Resilience**: Features a unique **Dual-Database Architecture** that strictly separates the global radio catalog from personal user data (Favorites, History, Filters). This ensures your personal settings are never lost during global database updates.
+- **Build Flavors (`foss` and `play`)**:
+  - **`foss` (F-Droid / GitHub)**: Includes live stream recording, scheduled recordings, and FCast support, with no Google Play Services dependencies.
+  - **`play` (Google Play)**: Includes Google Cast (Media3 Cast) and FCast support; recording features are disabled.
+- **Live & Scheduled Recording (`foss` flavor)**: Record live radio streams directly on-device or schedule recurring, time-zone-aware recordings with an integrated playback view.
+- **Casting Support (Google Cast & FCast)**: Stream audio to external receivers using open-source **FCast** in both flavors, plus **Google Cast (Chromecast)** via AndroidX Media3 Cast in the `play` flavor.
+- **Android TV / Google TV Support**: Dedicated Leanback interface (`TvMainActivity`) with D-Pad navigation, overscan padding, and focus restoration.
+- **Android Auto Integration**: Built on AndroidX Media3 `MediaLibraryService` with a driver-safe folder hierarchy, voice search, HLS/TS support, and session-anchor stability handling for Android 15+.
+- **Home Screen Widgets**: Full and compact widgets built with **Jetpack Glance**, displaying live track metadata, anti-ghost background service controls, Mutex-sequenced state updates, and adaptive system picker previews.
+- **Radio Alarms & Sleep Timer**: Schedule recurring radio alarms and configure a sleep timer directly from the top bar.
+- **Custom Radio Stations & Playlists**: Add personal streams with local icon storage, catalog metadata matching, drag-and-drop reordering (with accessible button/action alternatives), favorite lists, and M3U playlist import/export.
+- **Accessibility**: Built with TalkBack and Jieshuo screen-reader support, scroll-range accessibility events, polite live-region playback announcements, non-gesture reordering alternatives, and high-contrast Light/Dark base surfaces. Accessibility is an ongoing effort; see [ACCESSIBILITY.md](ACCESSIBILITY.md) for tested environments, current limitations, and contributor guidelines.
+- **Search, Filtering & Failover**: Search and filter stations by name, country, language, and locally cached Radio-Browser tags, with automatic mirror server failover and optional click-count reporting to `radio-browser.info`.
+- **Adaptive Layouts & UI Scaling**: In-app UI scaling (`80%` to `125%`) that preserves Android's system font scale, alongside adaptive layouts for tablets, foldables (including tabletop mode), and wide screens with a navigation rail and persistent side player panel.
+- **Broad Language Support**: Available in **87 languages and regional variants** (90 locale resource directories including Android legacy code aliases), including African languages such as Afrikaans, Amharic, Hausa, Igbo, Swahili, Xhosa, Yoruba, and Zulu, with a built-in in-app language selector.
+- **Streaming Engine & Metadata**: Powered by **AndroidX Media3 (ExoPlayer)** with OkHttp data sources, dynamic track metadata (including Ogg Vorbis and chained Opus streams), and Coil image loading.
+- **Dual-Database Architecture**: Uses Room to separate the synced global Radio-Browser catalog (`radio_browser_database`) from personal user data (`user_data.db`: favorites, playlists, history, custom filters, alarms, and recording schedules), keeping personal data intact across catalog updates and Android Auto Backup.
 
 ## Youtube Video
 <p align="left">
@@ -85,7 +60,7 @@ Special thanks to the [RadioDroid](https://github.com/Segler-Alex/RadioDroid) pr
     <img src="https://img.youtube.com/vi/JTJLFj8M1XI/maxresdefault.jpg" alt="AMARadio Video Demo" width="600" />
   </a>
   <br />
-<sub>--> <a href="https://www.youtube.com/watch?v=JTJLFj8M1XI">Watch full video demo on YouTube</a></sub>  </a>
+<sub>--> <a href="https://www.youtube.com/watch?v=JTJLFj8M1XI">Watch full video demo on YouTube</a></sub>
 </p>
 
 
@@ -114,33 +89,36 @@ Special thanks to the [RadioDroid](https://github.com/Segler-Alex/RadioDroid) pr
 ## Getting Started
 
 ### Installation
-You can download the application from the [Google Play Store](https://play.google.com/store/apps/details?id=com.ounben.amaradio), [Obtanium](https://obtainium.imranr.dev/) or the [GitHub releases page](https://github.com/ounben/AMARadio/releases) .
+You can download AMARadio from [F-Droid](https://f-droid.org/packages/com.ounben.amaradio/), the [Google Play Store](https://play.google.com/store/apps/details?id=com.ounben.amaradio), [Obtainium](https://obtainium.imranr.dev/), or the [GitHub releases page](https://github.com/ounben/AMARadio/releases).
 
 ### Building from Source
-To build the project locally, ensure you have the latest version of Android Studio installed.
+To build the project locally, ensure you have a recent version of Android Studio installed.
 
 1. Clone the repository:
    ```bash
    git clone https://github.com/ounben/AMARadio.git
    ```
 2. Open the project in **Android Studio**.
-3. Build using the Gradle wrapper:
+3. Build using the Gradle wrapper (either both flavors or a specific flavor):
    ```bash
-   ./gradlew assembleDebug
+   ./gradlew assembleFossDebug
+   ```
+   or
+   ```bash
+   ./gradlew assemblePlayDebug
    ```
 
 ## Technical Specification
 
 - **Language**: 100% Kotlin
-- **UI Framework**: Jetpack Compose & Material 3
-- **Architecture**: MVVM with Activity-scoped ViewModels for state management
-- **Persistence**:
-  - **Station Catalog**: High-performance SQL for the worldwide radio database.
-  - **User Storage**: Dedicated SQL-based **UserDatabase** for Favorites, History, and custom Filters (migrated from legacy JSON).
-- **Networking**: OkHttp 5 & Coroutines for API communication, Coil for async image loading
-- **Media Engine**: AndroidX Media3 (ExoPlayer & CastPlayer)
-- **Target SDK**: 37 (Android 17)
-- **Minimum SDK**: 26 (Android 8.0)
+- **UI Framework**: Jetpack Compose, Material 3 (Adaptive Layouts), and Jetpack Glance
+- **Architecture**: MVVM with Activity-scoped ViewModels, Kotlin Coroutines, and Paging
+- **Persistence**: Room with Dual-Database Architecture (`AMARadioDatabase` for the station catalog, `AMARadioUserDatabase` for user data) and DataStore
+- **Networking & Images**: OkHttp, Kotlinx Serialization, and Coil
+- **Media & Casting**: AndroidX Media3 (ExoPlayer, HLS, MediaSession, OkHttp DataSource, Cast in the `play` flavor) and FCast (`foss` and `play` flavors)
+- **Background Tasks**: WorkManager
+- **Build Flavors**: `foss` (recording & FCast, no Play Services) and `play` (Google Cast & FCast, Play Review/Integrity, recording disabled)
+- **SDK Levels**: `minSdk 26` (Android 8.0), `targetSdk 37` / `compileSdk 37` (Android 17)
 
 ## UML
 
@@ -148,16 +126,26 @@ To build the project locally, ensure you have the latest version of Android Stud
   <img src="docs/UML/UML_AMARadio_Custom_Favorit.png" width="100%" />
 </p>
 
+## Accessibility
+
+Accessibility priorities, tested environments, known limitations, contributor expectations, and bug-reporting instructions are documented in [ACCESSIBILITY.md](ACCESSIBILITY.md).
+
+## Security
+
+To report security vulnerabilities privately or review our security scope and supported versions, see [SECURITY.md](SECURITY.md).
+
 ## Contributing
 
-Contributions are welcome and appreciated. If you wish to improve the codebase, fix bugs, or update translations, please follow these steps:
-- Report issues via the [GitHub Issue Tracker](https://github.com/ounben/AMARadio/issues).
-- Submit improvements via Pull Requests.
-- Translation updates are highly encouraged to improve global accessibility.
+Contributions are welcome. Before opening an issue or pull request, please review [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md):
+- Report bugs, accessibility barriers, or feature requests via the [GitHub Issue Tracker](https://github.com/ounben/AMARadio/issues).
+- Submit focused improvements via Pull Requests (provide new or modified UI strings in English only in `values/strings.xml`).
+- Review accessibility requirements in [ACCESSIBILITY.md](ACCESSIBILITY.md) for any UI changes.
 
-## Third-Party Software & Notices
+## Privacy & Third-Party Notices
 
-AMARadio incorporates components and open-source libraries under various licenses (including Apache 2.0, MIT, and CC0). For a comprehensive list of all third-party dependencies, copyright notices, and license texts, please see [NOTICES.md](NOTICES.md).
+- **Privacy Policy**: Available online at [ounben.com/amaradio/privacy-policy-for-amaradio](https://ounben.com/amaradio/privacy-policy-for-amaradio/) and in [PrivacyPolicy.md](PrivacyPolicy.md).
+- **Third-Party Software**: AMARadio incorporates open-source components and libraries under various licenses (including Apache 2.0, MIT, and CC0). For the list of third-party dependencies, copyright notices, and license texts, see [NOTICES.md](NOTICES.md).
+- **Website**: [amaradio.org](https://amaradio.org/)
 
 ## License
 

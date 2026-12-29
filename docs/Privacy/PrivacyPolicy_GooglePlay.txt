@@ -58,10 +58,10 @@ The Google Play edition of AMARadio includes the following official Google Play 
 - Google Play Integrity API: Included for app/device integrity verification via Google Play Services when invoked. AMARadio does not collect, store, or link integrity tokens to user identities.
 
 6. Open Source Transparency
-AMARadio's source code is publicly available at https://github.com/ounben/AMARadio.
+AMARadio's source code is publicly available at https://github.com/ounben/AMARadio, and project information is available at https://amaradio.org/.
 
 7. Changes to This Privacy Policy
-We reserve the right to update this Privacy Policy as AMARadio evolves. Any updates will be published on this page with an updated "Last updated" date.
+We reserve the right to update this Privacy Policy as AMARadio evolves. Any updates will be published at https://ounben.com/amaradio/privacy-policy-for-amaradio/ with an updated "Last updated" date.
 
 8. Contact
 For questions regarding data protection, please contact us at ben@ounben.com.

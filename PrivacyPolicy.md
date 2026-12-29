@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-15 (App version 1.68)
 
+Online version: [https://ounben.com/amaradio/privacy-policy-for-amaradio/](https://ounben.com/amaradio/privacy-policy-for-amaradio/) | Website: [https://amaradio.org/](https://amaradio.org/)
+
 Welcome to AMARadio! We are committed to protecting your privacy. This Privacy Policy explains what data AMARadio does (and does not) process, which network requests the app makes, and how the **FOSS** (F-Droid / GitHub) and **Google Play** editions differ.
 
 ## 1. Summary & Data We Do Not Collect
@@ -80,12 +82,12 @@ AMARadio requests only permissions required for its audio and playback features:
 
 ## 6. Open Source Transparency
 
-AMARadio's full source code is publicly available at [https://github.com/ounben/AMARadio](https://github.com/ounben/AMARadio). Anyone can audit the codebase, network endpoints, and build configuration (including reproducible FOSS builds for F-Droid).
+AMARadio's full source code is publicly available at [https://github.com/ounben/AMARadio](https://github.com/ounben/AMARadio), and project information is available at [https://amaradio.org/](https://amaradio.org/). Anyone can audit the codebase, network endpoints, and build configuration (including reproducible FOSS builds for F-Droid).
 
 ## 7. Changes to This Privacy Policy
 
-We may update this Privacy Policy whenever AMARadio introduces new features or changes how external services are used. Updates will be posted on this page with a revised "Last updated" date.
+We may update this Privacy Policy whenever AMARadio introduces new features or changes how external services are used. Updates will be posted on [https://ounben.com/amaradio/privacy-policy-for-amaradio/](https://ounben.com/amaradio/privacy-policy-for-amaradio/) and in this repository with a revised "Last updated" date.
 
 ## 8. Contact Us
 
-If you have any questions about this Privacy Policy, please contact us at [ben@ounben.com](mailto:ben@ounben.com) or open an issue on [GitHub](https://github.com/ounben/AMARadio/issues).
+If you have any questions about this Privacy Policy, please contact us at [ben@ounben.com](mailto:ben@ounben.com) or open an issue on [GitHub](https://github.com/OunBen/AMARadio/issues).
